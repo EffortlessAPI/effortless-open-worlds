@@ -264,12 +264,12 @@ _ƒ marca uma coluna calculada._
 | Is Next to Add | Verdadeiro quando tudo o que segue é verdadeiro: o listed off unit é 1 e o sort order é o next fact sort order. | _Order 7. The fact the Add next fact button switches on._ |
 | Count of Inverse Firings | O total de inverse fired unit entre os firings relacionados a o statement. | _Order 6. Inverse rule applications that conclude this fact._ |
 | Count of Symmetric Firings | O total de symmetric fired unit entre os firings relacionados a o statement. | _Order 6. Symmetric rule applications that conclude this fact._ |
-| Holds Before Chain | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado; o count of inverse firings é maior que 0; ou o count of symmetric firings é maior que 0. | _Order 7. Holds from facts in effect plus the inverse and symmetric rules._ |
+| Holds Before Chain | Verdadeiro quando o IF de o OR de o is in effect; o count of inverse firings é maior que 0; e o count of symmetric firings é maior que 0 e verdadeiro. | _Order 7. TRUE when the fact is in effect or the inverse or symmetric rule concludes it. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Chain Firings | O total de chain fired unit entre os firings relacionados a o statement. | _Order 10. Property chain applications that conclude this fact._ |
-| Holds Before Typing | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “holds before chain” está ativado ou o count of chain firings é maior que 0. | _Order 11. Holds before the domain and range rules apply._ |
+| Holds Before Typing | Verdadeiro quando o IF de o OR de o holds before chain e o count of chain firings é maior que 0 e verdadeiro. | _Order 11. TRUE when the fact holds before the domain and range rules apply. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Type Firings | O total de type fired unit entre os firings relacionados a o statement. | _Order 14. Domain and range applications that conclude this fact._ |
-| Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “holds before typing” está ativado ou o count of type firings é maior que 0. | _Order 15. True when in effect or concluded by an enabled rule; the graph draws it._ |
-| Is Conclusion | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “in effect” não está ativado. | _Order 16. Holds only because a rule concluded it. Drawn dashed._ |
+| Holds | Verdadeiro quando o IF de o OR de o holds before typing e o count of type firings é maior que 0 e verdadeiro. | _Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | Verdadeiro quando o IF de o AND de o holds e o indicador “in effect” não está ativado e verdadeiro. | _Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
 | Holds Unit | Determinado por prioridade: 1 se o indicador “holds” está ativado; em todos os outros casos, 0. | _Order 16. 1 when the fact holds._ |
 | Conclusion Unit | Determinado por prioridade: 1 se o indicador “conclusion” está ativado; em todos os outros casos, 0. | _Order 17. 1 when the fact is a conclusion._ |
 | Parent Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o property é “isParentOf”; em todos os outros casos, 0. | _Order 16. 1 for a holding parent link._ |
@@ -294,9 +294,9 @@ _ƒ marca uma coluna calculada._
 
 | Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | false | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | false | 0 | false | 0 | false | false | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | false | 0 | false | 0 | false | false | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
 
 _ƒ marca uma coluna calculada._
 
@@ -353,9 +353,9 @@ _ƒ marca uma coluna calculada._
 
 | Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Name ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Holds Before Chain ƒ | Second Holds Before Chain ƒ | First Holds Before Typing ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Snap Position ƒ | Second Snap Position ƒ | Inverse Fired Unit ƒ | Symmetric Fired Unit ƒ | Chain Fired Unit ƒ | Type Fired Unit ƒ | Fired Unit ƒ | Pre Chain Fired Unit ƒ | Pre Chain Order Key ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Chosen Unit ƒ | Card Text ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | false | Randy | Marvin | — | Marvin is parent of Randy |    | true | true | false | true | isParentOf | — | — | 1 | false | 1.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 1 | 1000000110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | false | Sharon | Marvin | — | Marvin is parent of Sharon |    | false | false | false | false | isParentOf | — | — | 100001 | false | 0.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 1 | 1000000010000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | false | Stan | Marvin | — | Marvin is parent of Stan |    | false | false | false | false | isParentOf | — | — | 100002 | false | 0.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 1 | 1000000010000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | — | Randy | Marvin | — | Marvin is parent of Randy |    | true | true | — | true | isParentOf | — | — | 1 | false | 1.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 1 | 1000000110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | — | Sharon | Marvin | — | Marvin is parent of Sharon |    | false | — | — | — | isParentOf | — | — | 100001 | false | 0.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 1 | 1000000010000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | — | Stan | Marvin | — | Marvin is parent of Stan |    | false | — | — | — | isParentOf | — | — | 100002 | false | 0.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 1 | 1000000010000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
 
 _ƒ marca uma coluna calculada._
 
@@ -382,9 +382,9 @@ _ƒ marca uma coluna calculada._
 
 | Rule Enabled ƒ | First Holds ƒ | Second Holds ƒ | Subject Label ƒ | Object Label ƒ | Violation Unit ƒ | Alarm Text ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|
-| false | true | false | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
-| false | false | false | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
-| false | false | false | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
+| false | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
+| false | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
+| false | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
 
 _ƒ marca uma coluna calculada._
 
@@ -553,22 +553,23 @@ _ƒ marca uma coluna calculada._
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
-| **Rulebook Tool** | What each rulebook tool adds to the original explainer; the tools panel lists them. | — |
+| **Rulebook Tool** | What each rulebook tool adds, for each form of the rulebook. The explainer page and the ontology form's editor list the ontology form's tools; the concept form's editor lists the concept form's. The two forms are the same facts, so they list the same tools. | — |
 | Label | Um atributo definido. | _The tool's name._ |
-| Adds | Um atributo definido. | _What it adds to the original explainer._ |
-| Href | Um atributo definido. | _Where its link goes; 'editor' means the running rulebook editor._ |
+| Adds | Um atributo definido. | _What it adds, for this form of the rulebook._ |
+| Href | Um atributo definido. | _Where its link goes; 'editor' means this form's running rulebook editor._ |
 | Link Text | Um atributo definido. | _The link's text._ |
 | Sort Order | Um atributo definido. | _Position in the panel._ |
+| Form | Um atributo definido. | _Which form of the rulebook the tool is about: ontology (things, properties, statements) or concept (tables)._ |
 | Name | Igual a label. | _Order 1. The tool's name._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Label | Adds | Href | Link Text | Sort Order | Name ƒ |
-|---|---|---|---|---|---|
-| Interchangeable engines | The same page, computed by Postgres views, generated TypeScript or the generated OWL and SHACL rules. Switch with the control above; nothing else changes. | — | — | 1 | Interchangeable engines |
-| Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | — | — | 2 | Conformance |
-| Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | /rulebook-explainer-dag/pages/index.html | Open the explainer | 3 | Explainer |
+| Label | Adds | Href | Link Text | Sort Order | Form | Name ƒ |
+|---|---|---|---|---|---|---|
+| Interchangeable engines | The same page, computed by Postgres views, generated TypeScript or the generated OWL and SHACL rules. Switch with the control above; nothing else changes. | — | — | 1 | ontology | Interchangeable engines |
+| Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | — | — | 2 | ontology | Conformance |
+| Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | /rulebook-explainer-dag/pages/index.html | Open the explainer | 3 | ontology | Explainer |
 
 _ƒ marca uma coluna calculada._
 
@@ -643,7 +644,7 @@ que o livro de regras já calcula (referenciado como DR-N nas regras definidoras
 - Um layout slot **deve** ter um sort order; um x; e um y.
 - Um page text **deve** ter um text.
 - Um engine **deve** ter um label; um substrate; um description; e um sort order, e registrar se é um default.
-- Um rulebook tool **deve** ter um label; um adds; e um sort order.
+- Um rulebook tool **deve** ter um label; um adds; um sort order; e um form.
 
 ## 4 Regras definidoras
 
@@ -719,12 +720,12 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-62 Is Next to Add** | Um statement é considerado um next to add se tudo o que segue é verdadeiro: o listed off unit é 1 e o sort order é o next fact sort order. |
 | **DR-63 Count of Inverse Firings** | Um statement: count of inverse firings é o total de inverse fired unit entre os firings relacionados a o statement. |
 | **DR-64 Count of Symmetric Firings** | Um statement: count of symmetric firings é o total de symmetric fired unit entre os firings relacionados a o statement. |
-| **DR-65 Holds Before Chain** | Um statement é considerado como satisfazendo: before chain se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado; o count of inverse firings é maior que 0; ou o count of symmetric firings é maior que 0. |
+| **DR-65 Holds Before Chain** | Um statement é considerado como satisfazendo: before chain se o IF de o OR de o is in effect; o count of inverse firings é maior que 0; e o count of symmetric firings é maior que 0 e verdadeiro. |
 | **DR-66 Count of Chain Firings** | Um statement: count of chain firings é o total de chain fired unit entre os firings relacionados a o statement. |
-| **DR-67 Holds Before Typing** | Um statement é considerado como satisfazendo: before typing se pelo menos uma das seguintes é verdadeira: o indicador “holds before chain” está ativado ou o count of chain firings é maior que 0. |
+| **DR-67 Holds Before Typing** | Um statement é considerado como satisfazendo: before typing se o IF de o OR de o holds before chain e o count of chain firings é maior que 0 e verdadeiro. |
 | **DR-68 Count of Type Firings** | Um statement: count of type firings é o total de type fired unit entre os firings relacionados a o statement. |
-| **DR-69 Holds** | Um statement é considerado como satisfazendo: se pelo menos uma das seguintes é verdadeira: o indicador “holds before typing” está ativado ou o count of type firings é maior que 0. |
-| **DR-70 Is Conclusion** | Um statement é considerado um conclusion se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “in effect” não está ativado. |
+| **DR-69 Holds** | Um statement é considerado como satisfazendo: se o IF de o OR de o holds before typing e o count of type firings é maior que 0 e verdadeiro. |
+| **DR-70 Is Conclusion** | Um statement é considerado um conclusion se o IF de o AND de o holds e o indicador “in effect” não está ativado e verdadeiro. |
 | **DR-71 Holds Unit** | O campo “holds unit” do statement é determinado pela seguinte prioridade:<br>1. 1, se o indicador “holds” está ativado;<br>2. em todos os outros casos, 0. |
 | **DR-72 Conclusion Unit** | O campo “conclusion unit” do statement é determinado pela seguinte prioridade:<br>1. 1, se o indicador “conclusion” está ativado;<br>2. em todos os outros casos, 0. |
 | **DR-73 Parent Unit** | O campo “parent unit” do statement é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o property é “isParentOf”;<br>2. em todos os outros casos, 0. |
@@ -870,12 +871,12 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Statements.IsNextToAdd** | fórmula | `And(ListedOffUnit = 1, SortOrder = NextFactSortOrder)` |
 | **Statements.CountOfInverseFirings** | agregado | `Sum(Firings.InverseFiredUnit via Target)` |
 | **Statements.CountOfSymmetricFirings** | agregado | `Sum(Firings.SymmetricFiredUnit via Target)` |
-| **Statements.HoldsBeforeChain** | fórmula | `Or(IsInEffect, CountOfInverseFirings > 0, CountOfSymmetricFirings > 0)` |
+| **Statements.HoldsBeforeChain** | fórmula | `If(Or(IsInEffect, CountOfInverseFirings > 0, CountOfSymmetricFirings > 0), True())` |
 | **Statements.CountOfChainFirings** | agregado | `Sum(Firings.ChainFiredUnit via Target)` |
-| **Statements.HoldsBeforeTyping** | fórmula | `Or(HoldsBeforeChain, CountOfChainFirings > 0)` |
+| **Statements.HoldsBeforeTyping** | fórmula | `If(Or(HoldsBeforeChain, CountOfChainFirings > 0), True())` |
 | **Statements.CountOfTypeFirings** | agregado | `Sum(Firings.TypeFiredUnit via Target)` |
-| **Statements.Holds** | fórmula | `Or(HoldsBeforeTyping, CountOfTypeFirings > 0)` |
-| **Statements.IsConclusion** | fórmula | `And(Holds, Not(IsInEffect))` |
+| **Statements.Holds** | fórmula | `If(Or(HoldsBeforeTyping, CountOfTypeFirings > 0), True())` |
+| **Statements.IsConclusion** | fórmula | `If(And(Holds, Not(IsInEffect)), True())` |
 | **Statements.HoldsUnit** | fórmula | `If(Holds, 1, 0)` |
 | **Statements.ConclusionUnit** | fórmula | `If(IsConclusion, 1, 0)` |
 | **Statements.ParentUnit** | fórmula | `If(And(Holds, Property = "isParentOf"), 1, 0)` |

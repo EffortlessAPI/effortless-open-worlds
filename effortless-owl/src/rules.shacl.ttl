@@ -2182,7 +2182,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_HoldsBeforeChain a sh:
     OPTIONAL { $this talismans-south-park-ontology-explainer:countOfInverseFirings ?count_of_inverse_firings . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:countOfSymmetricFirings ?count_of_symmetric_firings . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_inverse_firings, 0) > 0), false) || COALESCE((COALESCE(?count_of_symmetric_firings, 0) > 0), false)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_inverse_firings, 0) > 0), false) || COALESCE((COALESCE(?count_of_symmetric_firings, 0) > 0), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -2230,7 +2230,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_HoldsBeforeTyping a sh
     $this a talismans-south-park-ontology-explainer:Statements .
     OPTIONAL { $this talismans-south-park-ontology-explainer:countOfChainFirings ?count_of_chain_firings . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:holdsBeforeChain ?holds_before_chain . }
-                BIND((COALESCE(?holds_before_chain, false) || COALESCE((COALESCE(?count_of_chain_firings, 0) > 0), false)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?holds_before_chain, false) || COALESCE((COALESCE(?count_of_chain_firings, 0) > 0), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -2278,7 +2278,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_Holds a sh:NodeShape ;
     $this a talismans-south-park-ontology-explainer:Statements .
     OPTIONAL { $this talismans-south-park-ontology-explainer:countOfTypeFirings ?count_of_type_firings . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:holdsBeforeTyping ?holds_before_typing . }
-                BIND((COALESCE(?holds_before_typing, false) || COALESCE((COALESCE(?count_of_type_firings, 0) > 0), false)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?holds_before_typing, false) || COALESCE((COALESCE(?count_of_type_firings, 0) > 0), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -2297,7 +2297,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_IsConclusion a sh:Node
     $this a talismans-south-park-ontology-explainer:Statements .
     OPTIONAL { $this talismans-south-park-ontology-explainer:holds ?holds . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND((COALESCE(?holds, false) && COALESCE((!(COALESCE(?is_in_effect, false))), false)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE((!(COALESCE(?is_in_effect, false))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .

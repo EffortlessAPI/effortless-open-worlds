@@ -194,6 +194,7 @@
 
   function renderPanels(info) {
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
+    window.RulebookAdmin.nameKinds(T, P.texts);
     document.title = T('page-title');
     $('byline-author').href = T('byline-author-url');
     $('link-article').href = T('link-article-url');
@@ -245,7 +246,7 @@
       head = mine.length === 1 ? T('focus-appears-one', { name: `<strong>${esc(d.name)}</strong>` })
                                : T('focus-appears', { name: `<strong>${esc(d.name)}</strong>`, count: mine.length });
       if (mode === 'tools' && d.thing && d.thing.kind === 'individual') {
-        head += `<p class="counts">${dag('Things.CountOfChildren', d.thing.thing_id, esc(d.thing.count_of_children))} ${esc(T('focus-children'))} · ` +
+        head += `<p class="counts effortless-note">${dag('Things.CountOfChildren', d.thing.thing_id, esc(d.thing.count_of_children))} ${esc(T('focus-children'))} · ` +
           `${dag('Things.CountOfGrandchildren', d.thing.thing_id, esc(d.thing.count_of_grandchildren))} ${esc(T('focus-grandchildren'))}</p>`;
       }
       if (d.picture) {
@@ -273,15 +274,9 @@
     const unsaved = $('unsaved');
     unsaved.textContent = P.unsaved === 1 ? T('unsaved-one') : P.unsaved ? T('unsaved', { count: P.unsaved }) : T('unsaved-none');
     unsaved.classList.toggle('dirty', P.unsaved > 0);
-    $('tools').innerHTML = P.tools.map((t) => {
-      let link = '';
-      if (t.href === 'editor') {
-        link = editor.running ? `<a href="${esc(editor.url)}" target="_blank" rel="noopener">${esc(t.link_text)}</a>` : `<span class="off">${esc(T('admin-editor-off'))}</span>`;
-      } else if (t.href) {
-        link = `<a href="${esc(t.href)}"${t.href.startsWith('/admin') ? '' : ' target="_blank" rel="noopener"'}>${esc(t.link_text)}</a>`;
-      }
-      return `<li><b>${esc(t.label)}</b><span>${esc(t.adds)}</span>${link}</li>`;
-    }).join('');
+    window.RulebookAdmin.showVersion($('version'), T, P.version, P.unsaved);
+    $('tools').innerHTML = window.RulebookAdmin.toolList(P.tools, { T, editor });
+    window.RulebookAdmin.nameKinds(T, P.texts, $('tools'));
   }
 
   function render(listsToo = true) {
@@ -299,26 +294,7 @@
     }
   }
 
-  async function compareEngines() {
-    const box = $('conformance');
-    box.className = 'conformance';
-    box.textContent = T('conformance-running');
-    try {
-      const r = await api('POST', '/api/conformance');
-      const agree = r.differingCount === 0 && r.missingRowCount === 0;
-      box.className = 'conformance' + (agree ? '' : ' differ');
-      const timings = r.engines.map((e) => `${e.label} ${e.ms} ms`).join(' \u00b7 ');
-      box.innerHTML = esc(agree ? T('conformance-agree', { engines: r.engines.length, cells: r.cells })
-                                 : T('conformance-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
-        `<div class="muted">${esc(timings)}</div>` +
-        (r.skipped.length ? `<div class="muted">${r.skipped.map((s) => esc(T('engine-unavailable', { engine: s.label, reason: s.reason }))).join('<br>')}</div>` : '') +
-        (agree ? '' : '<ul>' + r.differing.slice(0, 12).map((d) =>
-          `<li>${esc(d.table)}.${esc(d.field)} of ${esc(d.key)}: ${Object.entries(d.values).map(([k, v]) => `${esc(k)} = ${esc(JSON.stringify(v))}`).join(', ')}</li>`).join('') + '</ul>');
-    } catch (e) {
-      box.className = 'conformance differ';
-      box.textContent = e.message;
-    }
-  }
+  const compareEngines = () => window.RulebookAdmin.compareEngines({ api, T, box: $('conformance') });
 
   // ---------------------------------------------------------------- events
   document.addEventListener('change', (e) => {
@@ -415,9 +391,15 @@
     const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === listed.defaultId && e.ok) || engines.find((e) => e.ok);
     if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
     engineId = mine.id;
-    editor = await api('GET', '/api/admin/editor');
+    editor = await api('GET', '/api/editor?form=ontology');
     P = await api('GET', '/api/page');
     applyLayout('default');
     render();
+    // A file saved from a rulebook editor is taken in by the server: the page shows it, and the tools layer says so.
+    window.RulebookAdmin.watchFiles({
+      api, state: await api('GET', '/api/admin/changes'),
+      reload: () => act('GET', '/api/page', null, (page) => { P = page; }),
+      say: (message, bad) => { $('file-news').textContent = message; $('file-news').classList.toggle('bad', !!bad); },
+    });
   })().catch((e) => { console.error(e); document.body.insertAdjacentHTML('afterbegin', `<p class="alarm">${esc(e.message)}</p>`); });
 })();

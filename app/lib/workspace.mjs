@@ -1,7 +1,11 @@
 // The live rows: the rulebook's stored rows as they are right now, with every
 // edit the page or the admin has made since the last save. Every engine computes
 // from these rows; Save writes them back to the rulebook file.
-import { readHub, storedRows, writeHub } from './hub.mjs';
+import { readHub, storedRows, writeHub, hashOnDisk, contentOf } from './hub.mjs';
+
+// The row of __meta__ that names the rulebook file's version, and what a version is.
+const VERSION_KEY = 'rulebook-version';
+const isVersion = (text) => /^[1-9]\d*$/.test(String(text ?? ''));
 
 function coerce(field, value, table) {
   if (value === undefined) throw new Error(`${table}.${field.name}: no value given`);
@@ -34,13 +38,29 @@ export class Workspace {
     this.reload();
   }
 
-  reload() {
-    this.hub = readHub(this.hubPath);
-    this.tables = this.hub.tables;
-    this.data = storedRows(this.hub);
-    this.saved = storedRows(this.hub);
+  reload() { this.use(readHub(this.hubPath)); }
+
+  use(hub) {
+    this.hub = hub;
+    this.tables = hub.tables;
+    this.data = storedRows(hub);
+    this.saved = storedRows(hub);
     this.index = {};
     for (const name of Object.keys(this.tables)) { this.reindex(name); this.touch(name); }
+  }
+
+  // The file was saved from outside this app (its rulebook editor, or by hand) and nothing is
+  // unsaved here: the rows it holds now are the rows. Says the version this app had, and whether
+  // the file reads differently from what was loaded before (a rewrite that changed nothing does not).
+  // A file with no version, or one that does not parse, is refused and nothing here changes.
+  // undo puts back what was loaded before, for a caller whose next step fails.
+  takeFile() {
+    const loaded = this.hub, was = this.rulebookVersion(), before = contentOf(loaded);
+    const hub = readHub(this.hubPath);
+    const row = (hub.doc.__meta__?.data || []).find((r) => r.MetaKey === VERSION_KEY);
+    if (!row || !isVersion(row.StringValue)) throw new Error(`${this.hubPath} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
+    this.use(hub);
+    return { was, edited: contentOf(hub) !== before, undo: () => this.use(loaded) };
   }
 
   reindex(name) {
@@ -87,10 +107,17 @@ export class Workspace {
     return out;
   }
 
+  // The rulebook file's version row belongs to the file, not to the rows: it is never removed,
+  // never a word, and rows loaded from elsewhere (a workbook, a concept rulebook) do not bring theirs.
+  isVersionRow(name, key) { return name === '__meta__' && String(key) === VERSION_KEY; }
+
   patch(name, key, values) {
     const t = this.table(name);
     const row = this.need(name, key);
     const clean = this.clean(name, values, { partial: true });
+    if (this.isVersionRow(name, key) && 'StringValue' in clean && !isVersion(clean.StringValue)) {
+      throw new Error(`The rulebook's version is a whole number, 1 or more; ${JSON.stringify(clean.StringValue)} is not`);
+    }
     if (t.key in clean && String(clean[t.key]) !== String(key)) throw new Error(`${name}: a row's key (${t.key}) cannot be changed; delete the row and add another`);
     this.checkLinks(name, clean);
     Object.assign(row, clean);
@@ -128,6 +155,7 @@ export class Workspace {
 
   remove(name, key) {
     this.need(name, key);
+    if (this.isVersionRow(name, key)) throw new Error("The rulebook's version row cannot be removed: every page reads it");
     this.data[name] = this.data[name].filter((row) => String(row[this.table(name).key]) !== String(key));
     this.index[name].delete(String(key));
     this.touch(name);
@@ -135,6 +163,7 @@ export class Workspace {
 
   removeMany(name, keys) {
     if (!keys.length) return 0;
+    if (keys.some((k) => this.isVersionRow(name, k))) throw new Error("The rulebook's version row cannot be removed: every page reads it");
     const gone = new Set(keys.map(String));
     const key = this.table(name).key;
     this.data[name] = this.data[name].filter((row) => !gone.has(String(row[key])));
@@ -144,6 +173,7 @@ export class Workspace {
   }
 
   replaceAll(rows) {
+    const version = structuredClone(this.get('__meta__', VERSION_KEY));
     for (const name of Object.keys(this.tables)) {
       if (!Array.isArray(rows[name])) throw new Error(`No rows given for table ${name}`);
       const t = this.table(name);
@@ -156,6 +186,10 @@ export class Workspace {
         if (was) for (const f of t.stored) if (cleaned[f] === null && was[f] === '') cleaned[f] = '';
         return cleaned;
       });
+      if (name === '__meta__' && version) {
+        const at = this.data[name].findIndex((row) => row.MetaKey === VERSION_KEY);
+        if (at < 0) this.data[name].push(version); else this.data[name][at] = version;
+      }
       this.reindex(name);
       this.touch(name);
     }
@@ -190,11 +224,33 @@ export class Workspace {
     return out;
   }
 
-  hubChangedOnDisk() { return readHub(this.hubPath).hash !== this.hub.hash; }
+  hubHashOnDisk() { return hashOnDisk(this.hubPath); }
+  hubChangedOnDisk() { return this.hubHashOnDisk() !== this.hub.hash; }
 
-  save() {
-    const changed = this.changes().total;
-    this.hub = writeHub(this.hub, this.data);
+  // The rulebook file's version: the number its __meta__ carries, which a reader quotes to
+  // name the file they saw. It belongs to the file, so it is stamped by the one writer (save).
+  rulebookVersion() {
+    const row = this.get('__meta__', VERSION_KEY);
+    const n = row && isVersion(row.StringValue) ? Number(row.StringValue) : NaN;
+    if (!Number.isInteger(n)) throw new Error(`${this.hubPath} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
+    return n;
+  }
+
+  // Writes the rows into the file. A save that changes it is the file's next version; a save
+  // the file refuses (it changed on disk) is none. Returns how many rows the save changed.
+  // edited: the file was just taken as someone saved it from outside, with the version number
+  // left as it was; that edit is the next version too, though no row differs from the file now.
+  save({ edited = false } = {}) {
+    const changed = this.changes().total, stamp = changed > 0 || edited;
+    const row = this.get('__meta__', VERSION_KEY);
+    const was = this.rulebookVersion();
+    if (stamp) { row.StringValue = String(was + 1); this.touch('__meta__'); }
+    try {
+      this.hub = writeHub(this.hub, this.data);
+    } catch (e) {
+      if (stamp) { row.StringValue = String(was); this.touch('__meta__'); }
+      throw e;
+    }
     this.tables = this.hub.tables;
     this.saved = storedRows(this.hub);
     return changed;

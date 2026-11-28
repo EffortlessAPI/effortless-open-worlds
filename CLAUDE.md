@@ -27,6 +27,9 @@ engines. The README is the user-facing account; this file is how to work on it.
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.
+- `node --test testing/app/admin-page.test.mjs` drives the admin page itself in headless Chrome
+  (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
+  A page behaviour that broke goes there.
 - The tests download her page each time, so they also report when her page changes. When
   her page and the rulebook disagree, the rulebook is wrong until shown otherwise: read
   her page's script (one inline script) before changing a rule.
@@ -60,6 +63,15 @@ engines. The README is the user-facing account; this file is how to work on it.
   `orchestration/live_substrates.py` (it reuses the harness's runner contract, OWL runner
   and `compare_values`); writing the rulebook file belongs in `app/lib/hub.mjs`.
 
+## Open world: a fact is TRUE or not known, never FALSE (2026-11-27)
+
+Her page: "Removing a statement alone does not say that its opposite is true." `Statements.Holds`,
+`HoldsBeforeChain`, `HoldsBeforeTyping` and `IsConclusion` are `IF(<condition>, TRUE())`: TRUE when stated or
+concluded, blank (not known) otherwise. Never write a formula that makes a fact about the cast FALSE. A
+predicate still reads a blank as FALSE (`erbBlankLogic=coerce`, kept on purpose: a premise that is not known never
+fires a rule, exactly as in her reasoner). `normalize()` in `app/lib/engines.mjs` keeps a blank boolean blank (null).
+`node --test testing/app/open-world.test.mjs` holds it on every engine.
+
 ## Candidate rows are data, with one generator
 
 `Statements`, `Firings` and `DisjointChecks` hold every candidate over the cast.
@@ -67,6 +79,69 @@ engines. The README is the user-facing account; this file is how to work on it.
 proves the rulebook file's own candidates are exactly its output. Anything that adds or
 removes a thing, a literal fact, a property or a property axiom must call `syncCandidates`
 afterwards (the admin's write path and the Add fact form do).
+
+## This rulebook is also the definition of the ontology form
+
+`orchestration/ontology_form.py` (the tools `oss-rulebook-to-ontology-rulebook` and `oss-ontology-rulebook-to-rulebook`)
+reads the model tables here (`Graphs`, `Rules`, `FiringKinds`, `Things`, `Portraits`, `PortraitAliases`, `Properties`,
+`PropertyAxioms`, `Statements`, `Firings`, `DisjointChecks`) as the shape any rulebook is written into. After changing
+any of their fields, run `python3 ../../scripts/tests/test_ontology_form.py` from here.
+
+## The concept form is a view of the same rows, never a second store
+
+`/concepts.html` shows the live rows as their concept rulebook (a table of individuals, a
+table per class, a table or a column per property, `ERBTables` and `ERBFields`) and edits
+them there. See "Two forms of one rulebook" in the README.
+
+- **The mapping is the platform's.** `orchestration/ontology_form.py` decides what a
+  concept table is, makes a class's and a property's table (`edit_concepts`), and turns a
+  concept rulebook back into ontology rows (`inject` over a base). `app/lib/concepts.mjs`
+  hands it the live rows and loads the answer; `app/public/concepts.js` sends the mapping's
+  own edits (`{ op: 'addClass' | 'addProperty' | 'addColumn' | 'retarget' | 'patch' | ... }`).
+  Never decide in the app what a table is, and never shape a concept table there.
+- **Nothing is computed for it.** The mapping needs which facts are in effect and the next
+  numbers a new fact takes. `concepts.mjs` reads `Statements.IsInEffect` and the `Graphs`
+  next numbers from the request's engine and hands them over.
+- **One store.** A concept edit ends in `ws.replaceAll` and `syncCandidates`, like an Excel
+  import. Do not keep a concept document in the server between requests.
+- **Vocabulary is tables and rows.** What structure cannot say goes in `ERBTables` and
+  `ERBFields`; `__meta__` says only which form the document is in.
+- **`ERBTables` and `ERBFields` are the platform's Schema module** (one row per table, one
+  per field, the module's own columns first), with the ontology's attributes as further
+  columns. Rows about other tables and fields are the mirror; the mapping reads only the rows
+  of classes, properties and property columns.
+- **The concept rulebook is also a file**, `concept-rulebook/talismans-southpark-ontology-concepts.json`:
+  a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`) that
+  Save also writes. Never edit it by hand as if it were the hub: an edit there counts only
+  when the app takes the file in (by itself after its rulebook editor's Save, see Rules; or
+  `POST /api/concepts/load-file`). A test fails when the
+  committed file no longer matches the hub; run the step again.
+- **Its rulebook editor** is a second container on ports 43621 (API), 43622 (UI), 43623
+  (Postgres), generated into `concept-rulebook/` like the first one in `effortless-rulebook/`.
+  The concept form's link starts it (`./start.sh --concept-editor` by hand).
+- **Both forms have the same tools, each made from its own rulebook.** A `RulebookTools` row
+  says which form it is about (`Form`: `ontology` or `concept`); `GET /api/tools?form=` gives
+  one form's list and `toolList` (in `admin-shared.js`) draws it on all three pages. The
+  concept rulebook's documentation and explainer are build steps on the concept file
+  (`conceptrulebooktorulespeak`, `conceptrulebooktoexplainerdag`, `conceptexplainertypescript`,
+  after `concept-rulebook`), served under `/concept-rulebook/`. A tool added for one form is
+  added for the other: a test fails when the two lists differ by name, or when a listed link
+  does not answer.
+- Its wording is `concepts-*` in `PageTexts`. `node --test testing/app/concepts.test.mjs`
+  covers it on each engine, through Excel and through the file;
+  `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
+
+## The SDLAF form: `talismans-southpark-sdlaf/` (2026-11-27)
+
+A project of its own inside this one (its own `effortless.json`, database
+`erb_talismans_southpark_sdlaf`): the same world written as an ordinary rulebook, with no
+statement store and no rule engine. Facts are rows and columns of the tables they are about
+(`Individuals`, `Parenthoods`, `Marriages`, `Friendships`, `GradeLevelRecords`, `RoleRecords`) and
+each of her rules is a field, switched by the one `Reasoning` row. It is hand-written and is
+HEAD for itself; nothing generates it yet. Matching it to this project's rulebook (the same
+conclusions from both) is the next step, not done. Build it with `effortless build` in that
+folder and test it with `python3 testing/test_sdlaf.py` there; its README maps each fact and
+rule to its field.
 
 ## Formula traps found here (all three engines must agree)
 
@@ -94,6 +169,22 @@ afterwards (the admin's write path and the Add fact form do).
 - **The original view stays the original.** Anything new (a control, a count, a badge)
   goes in the tools layer (`.tools-only`, or inside `mode === 'tools'`), and its wording in
   `PageTexts`.
+- **What Effortless added looks like it.** A card it added is `class="card effortless"` with
+  an `effortless-tag` inside; a note inside one of her cards is `effortless-note`. All of it
+  is drawn in `--fx`, a colour her page never uses (`style.css`, last section). Do not name a
+  class `fx`: the explainer tool's stylesheet (`dag.css`) owns `.fx` for a formula's text and
+  turns the whole card monospace. Each editor page sets `--fx` to the colour of the form it
+  edits (`--onto` on `/admin.html`, `--concept` on `/concepts.html`).
+- **A control says what kind it is.** A switch is `.switch`; a button does something to the
+  rows; a link that goes somewhere is underlined and carries `data-kind="page"` (another page
+  of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
+  `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
+  words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
+  The original view shows no marks.
+- **The rulebook's version** is the `rulebook-version` row of `__meta__` (a whole number).
+  `Workspace.save()` is the one place that raises it, and only for a save that changes the
+  file; every page shows it top right (`showVersion`). `ws.version` is something else: the
+  in-memory change counter the engines' caches watch.
 - **Save writes stored rows only** (`app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
 - **Loading the database**: the build's `init-db` step fails on most builds (cr-20-02,
@@ -104,13 +195,30 @@ afterwards (the admin's write path and the Add fact form do).
   Postgres.app's client check and the Postgres engine reports itself unavailable.
 - **The rulebook editor** runs in its own container with its own database, on ports
   43611 (API), 43612 (UI), 43613 (Postgres), pinned in `start.sh`. Its Save rewrites the
-  rulebook file with computed copies baked in; the app notices the file changed and
-  reloads on Discard.
+  rulebook file with computed copies baked in; the app takes the file in (next rule).
+- **A rulebook editor is a link, and the app starts it.** `GET /api/editor?form=` says whether a
+  form's editor is running, `POST /api/editor/start?form=` runs this project's own
+  `./start.sh --editor` or `--concept-editor` (never a second launcher), and `/editor.html`
+  is where a link goes while its editor is not running. `editorLink` and `toolList`
+  (`admin-shared.js`) draw the link on every page; never show an editor as a note with no link.
+- **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
+  `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
+  few seconds, from `watchFiles` in `admin-shared.js`). The rules for what is taken and what
+  waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
+  holds each row. Do not add a file watcher or a second poller, and never take a file over
+  unsaved changes or over a later version: what would be lost is not ours to choose.
+- **Nothing in the server waits on another process without a time limit.** `layOut`
+  (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Save; on
+  2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the
+  machine was short of memory, and the app answered nothing for hours. The document goes over
+  as a file now and the call ends after 30 s with an error. Any new call of this kind gets
+  both.
 
 ## Folders
 
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
-  `postgres-bootstrap/`, `rulespeak/`, `explainer/` are build outputs; never edit them.
+  `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
+  never edit them.
 - `bootstrap/` is the earlier chat session's output (a first rulebook read off a
   screenshot, its workbook, docs and OWL). It is history, not input to the build.
 - `conversation.txt` and `original-post.txt` are that session's transcript and the

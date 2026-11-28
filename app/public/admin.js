@@ -3,9 +3,9 @@
 // chosen engine computes them. Save writes the rows back into the rulebook file.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles } = window.RulebookAdmin;   // shared with the other pages
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
-  let texts = {}, live = {}, tables = [], current = null, rows = [], engines = [], explainerReady = false;
+  let texts = {}, live = {}, tables = [], current = null, rows = [], engines = [], explainerReady = false, version = null, fileState = null, seen = null;
   let engineId = localStorage.getItem('erb.backend');
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -41,28 +41,22 @@
     $('save').disabled = !changes.total;
     $('discard').disabled = !changes.total && !hubChangedOnDisk;
     $('changes').hidden = !changes.total;
-    const lines = [];
-    for (const [name, c] of Object.entries(changes.tables)) {
-      for (const k of c.added.slice(0, 15)) lines.push(`<li><b>${esc(name)}</b> + ${esc(k)}</li>`);
-      if (c.added.length > 15) lines.push(`<li><b>${esc(name)}</b> + ${c.added.length - 15} more rows</li>`);
-      for (const k of c.removed.slice(0, 15)) lines.push(`<li><b>${esc(name)}</b> − ${esc(k)}</li>`);
-      if (c.removed.length > 15) lines.push(`<li><b>${esc(name)}</b> − ${c.removed.length - 15} more rows</li>`);
-      for (const ch of c.changed.slice(0, 30)) {
-        lines.push(`<li><b>${esc(name)}</b> ${esc(ch.key)}: ${Object.entries(ch.fields).map(([f, [a, b]]) => `${esc(f)} ${esc(JSON.stringify(a))} → ${esc(JSON.stringify(b))}`).join(', ')}</li>`);
-      }
-      if (c.changed.length > 30) lines.push(`<li><b>${esc(name)}</b> ${c.changed.length - 30} more changed rows</li>`);
-    }
-    $('change-list').innerHTML = lines.join('');
+    $('change-list').innerHTML = changeLines(changes).join('');
+    showVersion($('version'), T, version, changes.total);
   }
 
   // ---------------------------------------------------------------- tables and the grid
   async function loadTables() {
     const r = await api('GET', '/api/admin/tables');
     tables = r.tables;
+    version = r.version;
+    fileState = r;
+    if (seen) seen(r);
     live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
-    document.title = T('admin-title');
+    nameKinds(T, texts);
+    document.title = T('form-switch-ontology');
     $('filter').placeholder = T('admin-filter');
     $('tables').innerHTML = tables.map((t) =>
       `<button type="button" data-table="${esc(t.name)}" aria-pressed="${current === t.name}">${esc(t.name)} <span>${t.rowCount}</span></button>`).join('');
@@ -112,7 +106,6 @@
                  : `<td class="computed"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('') + '</tr>';
     }).join('');
     $('grid').innerHTML = head + '<tbody>' + body + '</tbody>';
-    $('grid').dataset.table = table.name;
     if (showComputed && window.EffortlessExplainer) {
       if (!explainerReady) { window.EffortlessExplainer.init({ mode: 'modal', corner: 'bottom-right' }); explainerReady = true; }
       else window.EffortlessExplainer.enhanceCells(document);
@@ -129,7 +122,8 @@
 
   // ---------------------------------------------------------------- events
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-table],[data-engine],[data-delete]');
+    // Only the table list's buttons open a table: a click anywhere else (a box of the grid) must not redraw it.
+    const t = e.target.closest('#tables [data-table],[data-engine],[data-delete]');
     if (!t) return;
     if (t.dataset.table) busy(() => loadTable(t.dataset.table));
     else if (t.dataset.engine) { engineId = t.dataset.engine; localStorage.setItem('erb.backend', engineId); renderEngines(); if ($('show-computed').checked) busy(() => loadTable(current)); }
@@ -162,41 +156,42 @@
   $('show-computed').addEventListener('change', () => busy(() => loadTable(current)));
   $('save').addEventListener('click', () => busy(async () => { const r = await api('POST', '/api/admin/save'); await loadTables(); say(r.message); }));
   $('discard').addEventListener('click', () => busy(async () => { const r = await api('POST', '/api/admin/discard'); await loadTables(); await loadTable(current); say(r.message); }));
-  $('import').addEventListener('change', (e) => {
+  $('import').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    say('');
-    busy(async () => {
-      const r = await api('POST', '/api/admin/import', null, await file.arrayBuffer());
-      await loadTables(); await loadTable(current);
-      say(r.message + (r.schemaDiffers.length ? ' ' + T('admin-import-schema', { count: r.schemaDiffers.length, examples: r.schemaDiffers.slice(0, 3).join('; ') }) : ''));
-    }).finally(() => { e.target.value = ''; });
+    const body = await file.arrayBuffer();
+    e.target.value = '';
+    jobs.start('import', body);
   });
-  $('compare').addEventListener('click', async () => {
-    const box = $('conformance');
-    box.className = 'conformance'; box.textContent = T('conformance-running');
-    try {
-      const r = await api('POST', '/api/conformance');
-      const agree = r.differingCount === 0 && r.missingRowCount === 0;
-      box.className = 'conformance' + (agree ? '' : ' differ');
-      box.innerHTML = esc(agree ? T('conformance-agree', { engines: r.engines.length, cells: r.cells }) : T('conformance-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
-        `<div class="muted">${esc(r.engines.map((x) => `${x.label} ${x.ms} ms`).join(' · '))}</div>` +
-        (r.skipped.length ? `<div class="muted">${r.skipped.map((s) => esc(T('engine-unavailable', { engine: s.label, reason: s.reason }))).join('<br>')}</div>` : '') +
-        (agree ? '' : '<ul>' + r.differing.slice(0, 25).map((d) => `<li>${esc(d.table)}.${esc(d.field)} of ${esc(d.key)}: ${Object.entries(d.values).map(([k, v]) => `${esc(k)} = ${esc(JSON.stringify(v))}`).join(', ')}</li>`).join('') + '</ul>');
-    } catch (err) { box.className = 'conformance differ'; box.textContent = err.message; }
-  });
+  $('export').addEventListener('click', () => jobs.start('export'));
+  $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25 }));
 
-  // Rebuild: effortless build, then the database, with the log's milestones shown while it runs.
-  async function pollBuild() {
-    const b = await api('GET', '/api/admin/build');
-    const log = $('buildlog');
-    log.hidden = !b.startedAt;
-    log.textContent = b.tail.join('\n');
-    $('rebuild').disabled = b.running;
-    if (b.running) { say(T('admin-build-running')); setTimeout(pollBuild, 3000); }
-    else if (b.finishedAt) { say(T(b.exitCode === 0 ? 'admin-build-done' : 'admin-build-failed'), b.exitCode !== 0); await loadTables(); await loadTable(current); }
-  }
-  $('rebuild').addEventListener('click', () => busy(async () => { await api('POST', '/api/admin/rebuild'); await pollBuild(); }));
+  // The long actions run on the server as jobs (RulebookAdmin.jobs starts and watches them).
+  const JOBS = {
+    rebuild: {
+      control: 'rebuild', text: 'rebuild', label: 'admin-rebuild', running: 'admin-rebuild-running',
+      render(job) { $('buildlog').hidden = !job.startedAt; $('buildlog').textContent = job.tail.join('\n'); },
+      started() { say(T('admin-build-running')); },
+      async done() { say(T('admin-build-done')); await loadTables(); await loadTable(current); },
+      failed: () => T('admin-build-failed'),
+    },
+    export: {
+      control: 'export', text: 'export', label: 'admin-export', running: 'admin-export-running',
+      async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = '/api/admin/jobs/export/download'; },
+      failed: (job) => job.error,
+    },
+    import: {
+      control: 'import', text: 'import-text', label: 'admin-import', running: 'admin-import-running',
+      async done(job) {
+        const r = job.result;
+        await loadTables(); await loadTable(current);
+        say(r.message + (r.schemaDiffers.length ? ' ' + T('admin-import-schema', { count: r.schemaDiffers.length, examples: r.schemaDiffers.slice(0, 3).join('; ') }) : ''));
+      },
+      failed: (job) => job.error,
+    },
+  };
+  const jobs = window.RulebookAdmin.jobs({ api, say, T, $, kinds: JOBS });
+  $('rebuild').addEventListener('click', () => jobs.start('rebuild'));
 
   (async () => {
     const listed = await api('GET', '/api/engines');
@@ -206,9 +201,13 @@
     engineId = mine.id;
     await loadTables();
     await loadTable(tables.find((t) => t.name === 'Statements') ? 'Statements' : tables[0].name);
-    const ed = await api('GET', '/api/admin/editor');
-    if (ed.running) $('editor').href = ed.url; else { $('editor').removeAttribute('href'); $('editor').classList.add('off'); $('editor-note').textContent = T('admin-editor-off'); }
-    const b = await api('GET', '/api/admin/build');
-    if (b.running) pollBuild();
+    const ed = await api('GET', '/api/editor?form=ontology');
+    editorLink($('editor'), $('editor-note'), ed, T);
+    // The ontology form's tools, as the explainer page lists them.
+    $('tools').innerHTML = toolList((await api('GET', '/api/tools?form=ontology')).tools, { T, editor: ed });
+    nameKinds(T, texts, $('tools'));
+    // A file saved from a rulebook editor is taken in by the server: load what this page shows again, and say so.
+    seen = watchFiles({ api, state: fileState, reload: async () => { await loadTables(); await loadTable(current); }, say });
+    for (const kind of Object.keys(JOBS)) await jobs.watch(kind, false);
   })().catch((e) => { console.error(e); say(e.message, true); });
 })();

@@ -85,6 +85,47 @@ test('Save writes the stored rows into the file, as UTF-8, and only when nobody 
   assert.throws(() => ws.save(), /changed on disk/);
 });
 
+test('each Save that changes the file is the rulebook\'s next version, kept in the file', () => {
+  const file = copyOfHub();
+  const ws = new Workspace(file);
+  const first = ws.rulebookVersion();
+  assert.ok(Number.isInteger(first) && first >= 1, `the rulebook's __meta__ names its version: ${first}`);
+  assert.equal(ws.save(), 0);
+  assert.equal(new Workspace(file).rulebookVersion(), first, 'a save that changes nothing is the same version');
+  ws.patch('Rules', 'inverse', { IsEnabled: true });
+  assert.equal(ws.rulebookVersion(), first, 'an unsaved change is not a version yet');
+  assert.equal(ws.save(), 1, 'the version row is the save\'s own stamp, not one of the changed rows it reports');
+  assert.equal(ws.rulebookVersion(), first + 1);
+  assert.equal(ws.changes().total, 0);
+  assert.equal(new Workspace(file).rulebookVersion(), first + 1, 'the file carries its version');
+  // A save the file refuses is not a version.
+  ws.patch('Rules', 'symmetric', { IsEnabled: true });
+  fs.appendFileSync(file, '\n');
+  assert.throws(() => ws.save(), /changed on disk/);
+  assert.equal(ws.rulebookVersion(), first + 1);
+  assert.equal(ws.changes().total, 1, 'and the refused save leaves only the edit unsaved');
+});
+
+test('the version is the file\'s: rows loaded from elsewhere never move it, and it cannot be removed or made a word', () => {
+  const ws = new Workspace(copyOfHub());
+  const version = ws.rulebookVersion();
+  // A workbook or a concept rulebook made before the rulebook had a version: its rows carry none.
+  const without = structuredClone(ws.data);
+  without.__meta__ = without.__meta__.filter((r) => r.MetaKey !== 'rulebook-version');
+  ws.replaceAll(without);
+  assert.equal(ws.rulebookVersion(), version, 'rows without a version row leave the version where it is');
+  // One exported at another version.
+  const other = structuredClone(ws.data);
+  other.__meta__.find((r) => r.MetaKey === 'rulebook-version').StringValue = String(version + 7);
+  ws.replaceAll(other);
+  assert.equal(ws.rulebookVersion(), version, 'rows from another version do not carry their number in');
+  assert.equal(ws.changes().total, 0, 'and neither load is an unsaved change');
+  assert.throws(() => ws.remove('__meta__', 'rulebook-version'), /version/);
+  assert.throws(() => ws.removeMany('__meta__', ['rulebook-version']), /version/);
+  assert.throws(() => ws.patch('__meta__', 'rulebook-version', { StringValue: 'soon' }), /whole number/);
+  assert.equal(ws.rulebookVersion(), version);
+});
+
 for (const engine of ['typescript', 'owl', 'postgres']) {
   test(`admin edits reach the page on the ${engine} engine: a new property, a new name, new wording`, async () => {
     const file = copyOfHub();
@@ -111,8 +152,11 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       page = await api('GET', '/api/page');
       assert.ok(page.conclusions.some((c) => c.card_text.startsWith('Worked out by the both-ways rule from')));
       // 4. Save writes it all into the (temporary) rulebook; Discard after a further edit returns to what was saved.
+      const version = (await api('GET', '/api/page')).version;
       const saved = await api('POST', '/api/admin/save');
       assert.ok(saved.rows > 100);
+      assert.equal(saved.version, version + 1, 'Save answers with the version it made');
+      assert.equal((await api('GET', '/api/page')).version, version + 1, 'and the page shows it');
       assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isSiblingOf'), true);
       await api('POST', '/api/rules/inverse/switch', { on: true });
       assert.equal((await api('GET', '/api/admin/changes')).changes.total, 1);
@@ -215,43 +259,77 @@ if hits != 1:
     sys.exit(f'expected the text once in the workbook, found it {hits} times')
 `;
 
-test('Excel round trip: the export with one cell edited imports as that one change, in seconds', async () => {
+// Export and import are jobs (2026-11-27: the page used to hang for the whole tool run, and an
+// import held every other write up until it finished). The request that starts one answers at
+// once; the page polls the job, exactly as runJob does here.
+async function runJob(base, kind, body) {
+  const started = Date.now();
+  const answer = await fetch(`${base}/api/admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
+  const job = await answer.json();
+  assert.equal(answer.status, 200, job.error);
+  assert.equal(job.running, true, `starting the ${kind} answers while it runs`);
+  assert.ok(Date.now() - started < 2000, `starting the ${kind} answered in ${Date.now() - started} ms, not at once`);
+  return { started, done: () => waitForJob(base, kind) };
+}
+async function waitForJob(base, kind) {
+  for (;;) {
+    const job = await (await fetch(`${base}/api/admin/jobs/${kind}`)).json();
+    if (!job.running) return job;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+}
+
+test('Excel round trip, in the background: the export with one cell edited imports as that one change, in seconds', async () => {
   const file = copyOfHub();
   const port = 43295;
   const app = await startApp({ port, env: { RULEBOOK_PATH: file, XLSX_IMPORT_TIMEOUT_MS: '90000' } });
   try {
     const base = `http://127.0.0.1:${port}`;
-    const exported = await fetch(`${base}/api/admin/export.xlsx`);
-    assert.equal(exported.status, 200, 'the export answers');
+    const exportJob = await (await runJob(base, 'export')).done();
+    assert.equal(exportJob.ok, true, exportJob.error);
+    const exported = await fetch(`${base}/api/admin/jobs/export/download`);
+    assert.equal(exported.status, 200, 'the finished export downloads');
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-xlsx-'));
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await exported.arrayBuffer()));
+    assert.equal(fs.statSync(original).size, exportJob.result.bytes);
 
     const before = new Workspace(file).get('PageTexts', 'admin-title').Text;
     const after = `${before} (edited in Excel)`;
     const edit = spawnSync('python3', ['-c', EDIT_ONE_TEXT, original, edited, before, after], { encoding: 'utf8' });
     assert.equal(edit.status, 0, edit.stderr);
 
-    const started = Date.now();
     // Sent exactly as the admin page sends it (app/public/admin.js): the file's bytes as an
     // ArrayBuffer, with NO content-type header (a browser adds none for an ArrayBuffer body).
     // The test once sent application/octet-stream, so it passed while the page answered
     // "Send the workbook as the request body" (2026-11-26).
     const asThePageSendsIt = (file) => { const b = fs.readFileSync(file); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-    const answer = await fetch(`${base}/api/admin/import`, { method: 'POST', body: asThePageSendsIt(edited) });
-    const body = await answer.json();
-    const seconds = (Date.now() - started) / 1000;
-    assert.equal(answer.status, 200, body.error);
+
+    // While an import runs, an edit is not held up; and since loading the workbook's rows
+    // would then undo that edit, the import refuses instead.
+    const racing = await runJob(base, 'import', asThePageSendsIt(edited));
+    const editStarted = Date.now();
+    await app.api('PATCH', '/api/admin/tables/PageTexts/rows/admin-intro', { Text: 'Edited while the workbook was read' });
+    assert.ok(Date.now() - editStarted < 1500, `an edit during the import waited ${Date.now() - editStarted} ms`);
+    const refused = await racing.done();
+    assert.equal(refused.ok, false, 'the import refuses to undo the edit');
+    assert.equal(refused.error, new Workspace(file).get('PageTexts', 'admin-import-stale').Text);
+    assert.equal((await app.api('GET', '/api/admin/changes')).changes.total, 1, 'only the edit is pending');
+    await app.api('POST', '/api/admin/discard');
+
+    const imported = await runJob(base, 'import', asThePageSendsIt(edited));
+    const job = await imported.done();
+    const seconds = (Date.now() - imported.started) / 1000;
+    assert.equal(job.ok, true, job.error);
     assert.ok(seconds < 60, `the import took ${seconds.toFixed(0)} s`);
-    assert.deepEqual(body.changes, { total: 1, tables: { PageTexts: { added: [], changed: [{ key: 'admin-title', fields: { Text: [before, after] } }], removed: [] } } });
-    assert.deepEqual(body.schemaDiffers, []);
-    assert.deepEqual(body.summary.warnings, [], 'the workbook carried its stored results');
+    assert.deepEqual(job.result.changes, { total: 1, tables: { PageTexts: { added: [], changed: [{ key: 'admin-title', fields: { Text: [before, after] } }], removed: [] } } });
+    assert.deepEqual(job.result.schemaDiffers, []);
+    assert.deepEqual(job.result.summary.warnings, [], 'the workbook carried its stored results');
     // The same workbook unedited changes nothing.
     await app.api('POST', '/api/admin/discard');
-    const again = await fetch(`${base}/api/admin/import`, { method: 'POST', body: asThePageSendsIt(original) });
-    const same = await again.json();
-    assert.equal(again.status, 200, same.error);
-    assert.equal(same.changes.total, 0);
+    const same = await (await runJob(base, 'import', asThePageSendsIt(original))).done();
+    assert.equal(same.ok, true, same.error);
+    assert.equal(same.result.changes.total, 0);
   } finally {
     app.stop();
   }

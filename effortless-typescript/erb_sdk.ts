@@ -823,17 +823,17 @@ export interface StatementsRow {
   count_of_inverse_firings: number | null;
   /** Order 6. Symmetric rule applications that conclude this fact. */
   count_of_symmetric_firings: number | null;
-  /** Order 7. Holds from facts in effect plus the inverse and symmetric rules. */
+  /** Order 7. TRUE when the fact is in effect or the inverse or symmetric rule concludes it. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_before_chain: boolean | null;
   /** Order 10. Property chain applications that conclude this fact. */
   count_of_chain_firings: number | null;
-  /** Order 11. Holds before the domain and range rules apply. */
+  /** Order 11. TRUE when the fact holds before the domain and range rules apply. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_before_typing: boolean | null;
   /** Order 14. Domain and range applications that conclude this fact. */
   count_of_type_firings: number | null;
-  /** Order 15. True when in effect or concluded by an enabled rule; the graph draws it. */
+  /** Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds: boolean | null;
-  /** Order 16. Holds only because a rule concluded it. Drawn dashed. */
+  /** Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE). */
   is_conclusion: boolean | null;
   /** Order 16. 1 when the fact holds. */
   holds_unit: number | null;
@@ -1017,31 +1017,31 @@ export function calcStatementsIsNextToAdd(tc: StatementsRow): boolean | null {
 }
 
 /** Computes the HoldsBeforeChain calculated field.
- *  Order 7. Holds from facts in effect plus the inverse and symmetric rules.
- *  Formula: =OR({{IsInEffect}}, {{CountOfInverseFirings}} > 0, {{CountOfSymmetricFirings}} > 0) */
+ *  Order 7. TRUE when the fact is in effect or the inverse or symmetric rule concludes it. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+ *  Formula: =IF(OR({{IsInEffect}}, {{CountOfInverseFirings}} > 0, {{CountOfSymmetricFirings}} > 0), TRUE()) */
 export function calcStatementsHoldsBeforeChain(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_inverse_firings), ">", vI(0))), erbBool3(erbCmp(vInt(tc.count_of_symmetric_firings), ">", vI(0)))));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_inverse_firings), ">", vI(0))), erbBool3(erbCmp(vInt(tc.count_of_symmetric_firings), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the HoldsBeforeTyping calculated field.
- *  Order 11. Holds before the domain and range rules apply.
- *  Formula: =OR({{HoldsBeforeChain}}, {{CountOfChainFirings}} > 0) */
+ *  Order 11. TRUE when the fact holds before the domain and range rules apply. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+ *  Formula: =IF(OR({{HoldsBeforeChain}}, {{CountOfChainFirings}} > 0), TRUE()) */
 export function calcStatementsHoldsBeforeTyping(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbOr(erbBool3(vBool(tc.holds_before_chain)), erbBool3(erbCmp(vInt(tc.count_of_chain_firings), ">", vI(0)))));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_before_chain)), erbBool3(erbCmp(vInt(tc.count_of_chain_firings), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the Holds calculated field.
- *  Order 15. True when in effect or concluded by an enabled rule; the graph draws it.
- *  Formula: =OR({{HoldsBeforeTyping}}, {{CountOfTypeFirings}} > 0) */
+ *  Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+ *  Formula: =IF(OR({{HoldsBeforeTyping}}, {{CountOfTypeFirings}} > 0), TRUE()) */
 export function calcStatementsHolds(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbOr(erbBool3(vBool(tc.holds_before_typing)), erbBool3(erbCmp(vInt(tc.count_of_type_firings), ">", vI(0)))));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_before_typing)), erbBool3(erbCmp(vInt(tc.count_of_type_firings), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the IsConclusion calculated field.
- *  Order 16. Holds only because a rule concluded it. Drawn dashed.
- *  Formula: =AND({{Holds}}, NOT({{IsInEffect}})) */
+ *  Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
+ *  Formula: =IF(AND({{Holds}}, NOT({{IsInEffect}})), TRUE()) */
 export function calcStatementsIsConclusion(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbNot(erbBool3(vBool(tc.is_in_effect))))));
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbNot(erbBool3(vBool(tc.is_in_effect)))))), () => vB(true), () => Null));
 }
 
 /** Computes the HoldsUnit calculated field.
@@ -1884,7 +1884,7 @@ export function loadEnginesRows(file: string): EnginesRow[] {
 
 // =============================================================================
 // RULEBOOKTOOLS TABLE
-// What each rulebook tool adds to the original explainer; the tools panel lists them.
+// What each rulebook tool adds, for each form of the rulebook. The explainer page and the ontology form's editor list the ontology form's tools; the concept form's editor lists the concept form's. The two forms are the same facts, so they list the same tools.
 // =============================================================================
 
 /** A row in the RulebookTools table. */
@@ -1893,14 +1893,16 @@ export interface RulebookToolsRow {
   rulebook_tool_id: string;
   /** The tool's name. */
   label: string;
-  /** What it adds to the original explainer. */
+  /** What it adds, for this form of the rulebook. */
   adds: string;
-  /** Where its link goes; 'editor' means the running rulebook editor. */
+  /** Where its link goes; 'editor' means this form's running rulebook editor. */
   href: string | null;
   /** The link's text. */
   link_text: string | null;
   /** Position in the panel. */
   sort_order: number;
+  /** Which form of the rulebook the tool is about: ontology (things, properties, statements) or concept (tables). */
+  form: string;
   /** Order 1. The tool's name. */
   name: string | null;
   _erb_errors?: Record<string, string>;
@@ -1913,6 +1915,7 @@ const rulebookToolsFieldTypes: Record<string, FieldType> = {
   href: "*string",
   link_text: "*string",
   sort_order: "int",
+  form: "string",
   name: "*string",
 };
 
@@ -1940,7 +1943,7 @@ export const calculatedFieldCount = 68;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 7, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 8, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -2118,7 +2121,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeLayoutSlots(row as LayoutSlotsRow),
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 102, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 220, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -2130,9 +2133,9 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeEngines(row as EnginesRow),
     lookups: [],
     aggregations: [] },
-  { name: "RulebookTools", file: "rulebook_tools", rulebookRows: 8, fields: rulebookToolsFieldTypes,
-    columns: { rulebook_tool_id: "RulebookToolId", label: "Label", adds: "Adds", href: "Href", link_text: "LinkText", sort_order: "SortOrder", name: "Name" },
-    stored: ["rulebook_tool_id", "label", "adds", "href", "link_text", "sort_order"],
+  { name: "RulebookTools", file: "rulebook_tools", rulebookRows: 18, fields: rulebookToolsFieldTypes,
+    columns: { rulebook_tool_id: "RulebookToolId", label: "Label", adds: "Adds", href: "Href", link_text: "LinkText", sort_order: "SortOrder", form: "Form", name: "Name" },
+    stored: ["rulebook_tool_id", "label", "adds", "href", "link_text", "sort_order", "form"],
     compute: (row: any) => computeRulebookTools(row as RulebookToolsRow),
     lookups: [],
     aggregations: [] },
