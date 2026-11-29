@@ -4,6 +4,7 @@
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -73,6 +74,43 @@ export function readHer(h) {
   };
 }
 
+// This app driven the way her page is (the same clicks), and its page read the way readHer reads hers.
+export function ourApp(api) {
+  const state = { page: null, note: '', formMessage: '' };
+  const apply = (r) => { state.page = r.page; return r; };
+  return {
+    state,
+    async reset() { await api('POST', '/api/admin/discard'); state.page = await api('GET', '/api/page'); state.note = ''; state.formMessage = ''; },
+    async toggleFact(i, on) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/switch`, { on })); },
+    async toggleRule(i, on) { apply(await api('POST', `/api/rules/${encodeURIComponent(state.page.rules[i].rule_id)}/switch`, { on })); },
+    async remove(i) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/remove`)); },
+    async button(id) {
+      const r = apply(await api('POST', `/api/scenarios/${id}/run`));
+      state.note = r.note;
+      if (r.clearsFormMessage) state.formMessage = '';
+    },
+    async add(s, propertyId, o) {
+      state.note = '';
+      const r = apply(await api('POST', '/api/facts', { subject: s, property: propertyId, object: o }));
+      if (r.message !== null) state.formMessage = r.message;
+    },
+  };
+}
+export function readOurs(o) {
+  const p = o.state.page;
+  return {
+    facts: p.facts.map((f) => `${f.is_in_effect ? '[x]' : '[ ]'} ${f.subject_label} ${f.property_label} ${f.object_text}${f.is_built_in ? '' : ' (removable)'}`),
+    rules: p.rules.map((r) => `${r.is_enabled ? '[x]' : '[ ]'} ${r.label}`),
+    conclusions: p.conclusions.length ? p.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`)
+      : [`(empty) ${p.graph.conclusions_message}`],
+    alarms: p.alarms.map((a) => a.alarm_text),
+    nextEnabled: p.scenarios.find((s) => s.scenario_id === 'next').is_available,
+    record: p.record,
+    note: o.state.note,
+    formMessage: o.state.formMessage,
+  };
+}
+
 // ------------------------------------------------------------------ this project's app
 // The test database, loaded from the current build (reloaded when the build's SQL changes).
 export function ensureTestDatabase() {
@@ -94,7 +132,14 @@ export function ensureTestDatabase() {
 export async function startApp({ port = 43298, engine, env = {} }) {
   ensureTestDatabase();
   const base = `http://127.0.0.1:${port}`;
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), DATABASE_URL: TEST_DATABASE_URL, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+  // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
+  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(committedHub()) };
+  // And on the committed model beside it. The server copies the project's own model file beside a hub
+  // named by RULEBOOK_PATH when none is there, and that file holds whatever the running app last saved
+  // (2026-11-28: version 8 of the owner's town, so a fresh test app opened with 3 rows to save).
+  const besideHub = path.join(path.dirname(env.RULEBOOK_PATH || rulebook.RULEBOOK_PATH), path.basename(SDLAF_RULEBOOK));
+  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(committed(SDLAF_RULEBOOK), besideHub);
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), DATABASE_URL: TEST_DATABASE_URL, ...rulebook, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -122,4 +167,27 @@ export function seeded(seed) {
   let state = seed >>> 0;
   const random = () => ((state = (state * 1664525 + 1013904223) >>> 0) / 4294967296);
   return { random, pick: (a) => a[Math.floor(random() * a.length)] };
+}
+
+// ------------------------------------------------------------------ the rulebooks as the repo commits them
+// What a test starts from: the file at git's HEAD, written once to a temporary file. Never the
+// project's own file, which holds whatever was last saved in the running app (2026-11-28: a Save
+// of the owner's test town, Kenny and Butters among them, failed nine tests that read it).
+const committedFiles = {};
+export function committed(relative) {
+  if (!committedFiles[relative]) {
+    const text = execFileSync('git', ['show', `HEAD:./${relative}`], { cwd: PROJECT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-committed-')), path.basename(relative));
+    fs.writeFileSync(file, text);
+    committedFiles[relative] = file;
+  }
+  return committedFiles[relative];
+}
+export const committedHub = () => committed('effortless-rulebook/effortless-rulebook.json');
+const SDLAF_RULEBOOK = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+// A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
+function copyOf(file) {
+  const copy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-app-')), path.basename(file));
+  fs.copyFileSync(file, copy);
+  return copy;
 }

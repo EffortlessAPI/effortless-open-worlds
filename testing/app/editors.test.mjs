@@ -22,12 +22,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
 
-const HUB = path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
+const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-editors-'));
-  const file = path.join(dir, 'talismans-southpark-ontology-rulebook.json');
+  const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
 }
@@ -249,6 +249,11 @@ test('a rulebook saved from its editor is taken in, stamped as the next version,
     //    The concept rulebook follows.
     assert.equal(read(conceptFile).Things.data.find((t) => t.ThingId === 'Marvin').Label, 'Grandpa Marvin');
     assert.deepEqual([state.file.changedOnDisk, versionIn(read(conceptFile))], [false, String(start + 1)]);
+    //    And so does the model's rulebook (found 2026-11-28, when every page's header began counting
+    //    the model's rows: a file taken in left the model's file behind, so Save lit up at once).
+    const modelFile = path.join(path.dirname(hub), 'talismans-southpark-sdlaf-rulebook.json');
+    assert.deepEqual([state.model.changes, state.unsavedTotal, versionIn(read(modelFile))], [0, 0, String(start + 1)], 'nothing is left to save');
+    assert.ok(fs.readFileSync(modelFile, 'utf8').includes('Grandpa Marvin'), 'the model\'s file has the new label');
 
     // 2. Saved again saying the same: no new version, nothing said.
     const news = state.news.id;
@@ -317,7 +322,7 @@ test('a rulebook saved from its editor is taken in, stamped as the next version,
 // then takes an engine that is, and the app's own file is not mistaken for someone's edit.
 test('the first look at the concept rulebook file does not need the default engine', async () => {
   const hub = copyOfHub(), port = 43292;
-  fs.copyFileSync(path.join(PROJECT, 'concept-rulebook', 'talismans-southpark-ontology-concepts.json'), conceptFileOf(hub));
+  fs.copyFileSync(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'), conceptFileOf(hub));
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub, DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_no_such_database' } });
   try {
     assert.equal(app.engines.find((e) => e.id === 'postgres').ok, false, 'Postgres, the default engine, is not there');
@@ -326,6 +331,73 @@ test('the first look at the concept rulebook file does not need the default engi
     assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
     await app.api('POST', '/api/rules/inverse/switch', { on: true });
     assert.equal((await app.api('POST', '/api/admin/save')).concept.written, true, 'and Save writes it');
+  } finally {
+    app.stop();
+  }
+});
+
+// ------------------------------------------------------------------ both changed: the reader chooses which to keep
+// A rulebook saved from outside while there are unsaved changes here is not taken by itself:
+// it is a conflict, and the reader chooses. Keep this app's version: the unsaved changes are
+// saved over the file as the next version, and what the file said is kept as a version of its
+// own (nothing is lost). Keep the file's version: the unsaved changes are dropped and the file
+// is taken in exactly as it is when nothing is unsaved (stamped, the concept rulebook follows).
+test('a rulebook saved from outside over unsaved changes: the reader chooses which version to keep', async () => {
+  const hub = copyOfHub(), conceptFile = conceptFileOf(hub), versionsDir = path.join(path.dirname(hub), '.rulebook-versions');
+  const app = await startApp({ engine: 'typescript', port: 43293, env: { RULEBOOK_PATH: hub } });
+  const rule = (document, id) => document.Rules.data.find((r) => r.RuleId === id).IsEnabled;
+  const label = (document, id) => document.Things.data.find((t) => t.ThingId === id).Label;
+  try {
+    const { api } = app;
+    await api('POST', '/api/admin/save');
+    let state = await api('GET', '/api/admin/changes');
+    const start = state.version;
+    assert.equal(state.conflict, null, 'no conflict while the file is as this app loaded it');
+    await assert.rejects(api('POST', '/api/admin/conflict', { keep: 'mine' }), /no conflict/i);
+
+    // 1. Unsaved here (the chain rule on) and the editor saves a label: a conflict, and both choices are offered.
+    await api('POST', '/api/rules/chain/switch', { on: true });
+    let document = read(hub);
+    document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
+    asAnEditorSaves(hub, document);
+    state = await api('GET', '/api/admin/changes');
+    assert.equal(state.hubChangedOnDisk, true);
+    assert.ok(state.conflict, 'the state names the conflict');
+    assert.equal(state.conflict.unsaved, state.changes.total);
+    assert.match(state.conflict.message, /changed on disk/);
+    assert.ok(state.conflict.keepMine && state.conflict.keepFile, 'with the words of both choices');
+    await assert.rejects(api('POST', '/api/admin/conflict', { keep: 'both' }), /keep is mine or file/);
+
+    //    Keep this app's version: saved over the file as the next version but one; the file's own is kept as a version.
+    let r = await api('POST', '/api/admin/conflict', { keep: 'mine' });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total], [false, null, 0]);
+    assert.equal(state.version, start + 2, 'the file\'s version is the next one, this app\'s the one after it');
+    assert.equal(versionIn(read(hub)), String(start + 2));
+    assert.equal(rule(read(hub), 'chain'), true, 'the file holds the change made here');
+    assert.equal(label(read(hub), 'Randy'), 'Randy', 'and not the editor\'s');
+    const theirs = JSON.parse(fs.readFileSync(path.join(versionsDir, `v${start + 1}.json`), 'utf8'));
+    assert.equal(label(theirs, 'Randy'), 'Randy M.', 'what the editor saved is kept as a version');
+    assert.match(r.message, new RegExp(`v${start + 2}.*v${start + 1}`));
+    assert.equal(versionIn(read(conceptFile)), String(start + 2), 'the concept rulebook follows');
+
+    // 2. Again, and this time keep the file's version: the unsaved change is dropped, the file is taken and stamped.
+    await api('POST', '/api/rules/domain/switch', { on: true });
+    document = read(hub);
+    document.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.';
+    asAnEditorSaves(hub, document);
+    state = await api('GET', '/api/admin/changes');
+    assert.ok(state.conflict);
+    r = await api('POST', '/api/admin/conflict', { keep: 'file' });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total], [false, null, 0]);
+    assert.equal(state.version, start + 3);
+    assert.equal(versionIn(read(hub)), String(start + 3), 'the file is stamped as the next version');
+    assert.equal(label(read(hub), 'Sharon'), 'Sharon M.', 'the editor\'s edit is the rulebook');
+    assert.equal(rule(read(hub), 'domain'), false, 'the change made here is dropped');
+    assert.ok((await api('GET', '/api/page')).things.some((t) => t.label === 'Sharon M.'), 'the page shows it');
+    assert.equal(label(read(conceptFile), 'Sharon'), 'Sharon M.', 'the concept rulebook follows');
+    assert.match(r.message, new RegExp(`v${start + 3}`));
   } finally {
     app.stop();
   }

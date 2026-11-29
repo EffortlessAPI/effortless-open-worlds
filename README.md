@@ -5,7 +5,7 @@ explains ontologies through South Park, and her
 [interactive explainer](https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/)
 lets you switch facts and rules on and watch conclusions appear. This project is that
 explainer rebuilt on one rulebook,
-[`effortless-rulebook/talismans-southpark-ontology-rulebook.json`](effortless-rulebook/talismans-southpark-ontology-rulebook.json),
+[`effortless-rulebook/effortless-rulebook.json`](effortless-rulebook/effortless-rulebook.json),
 and then opened up: the same page runs on three interchangeable execution engines, and the
 model behind it can be edited from the page, an admin, a generated rulebook editor, Excel,
 or the file itself.
@@ -29,6 +29,25 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
+## Three views of one town
+
+The app is three views of the same facts, each richer than the one before. A bar at the top
+of every page steps between them.
+
+1. **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
+   computed by the generated TypeScript, as her page computes in the browser.
+2. **The ontology underneath.** The same page with its rulebook showing: three engines that
+   compute it, every table, a rulebook editor, the documentation, Excel.
+3. **The town as a model.** The same facts held the way a business holds them
+   ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
+   marriages, friendships and enrollments, with each rule a formula and a profile of
+   everything that follows about each person.
+
+Change a fact in any view and the other two show it. Her ontology and the model are two
+rulebooks; what goes between them is the fact pattern (who there is, what is stated, which
+rules are on), and a test walks both through hundreds of states to hold them to the same
+conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
+
 ## What the rulebook tools add
 
 | Tool | What it adds | Where |
@@ -39,8 +58,8 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 | Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/rulespeak.html` |
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save writes the rulebook file. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
-| Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form exports and imports its own workbook the same way. | The admin's Export and Import |
-| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook. Each form's page links to its editor and starts it when it is not running, and a Save made there comes back into the app as the next version. | The link on `/admin.html` and on `/concepts.html` |
+| Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | Excel in the header's bar |
+| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. The header's bar links to the editor of the form the page acts on and starts it when it is not running, and a Save made there comes back into the app as the next version. | Rulebook editor in the header's bar |
 
 The tools list itself is the rulebook's `RulebookTools` table, and the engines are its
 `Engines` table.
@@ -49,28 +68,34 @@ The tools list itself is the rulebook's `RulebookTools` table, and the engines a
 statements) and the concept form (the same facts as tables) each have their own explainer,
 documentation in 16 languages, Excel export and import, rulebook editor and rulebook file,
 and both compare the engines. A tool row says which form it is about (`RulebookTools.Form`):
-the explainer page and the ontology form's editor list the ontology form's tools at the
-bottom, the concept form's editor lists the concept form's. The build makes the concept
+the header's More menu lists the tools of the form the page acts on that the bar does not
+already show (the explainer, the documentation, the file). The build makes the concept
 rulebook's documentation and explainer from the concept rulebook file, with the same two
 generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`.
 
 ### What is hers, what Effortless added, and what each control does
 
-- **One colour marks what Effortless added.** The bar on top, the "Computed by" card, the
-  tools panel and the notes inside her cards are violet and carry an "Effortless" tag; the
-  bar says so in words. Nothing else on the page uses that colour: the rest follows her
-  explainer, in her greens and oranges. In "The original explainer" view only the bar and
-  the link to her page remain.
+- **One header on every page** (2026-11-28). Row 1 is the three views; on the second view its
+  three parts (the page, the ontology form, the concept form) are tabs inside its step. Row 2,
+  the rulebook bar, is the same on every page but her explainer: which engine computes the
+  page and Compare; the version and Save, with what is unsaved, a name for the version,
+  Discard and the versions beside it; then the form the page acts on, in its colour, with its
+  Excel, its rulebook editor and More. One Save writes every rulebook file, so a change made
+  on any page is saved from any page. What there is to say (a saved message, a conflict, how
+  the engines compare) appears under the bar. The header stays at the top while the page
+  scrolls. On her explainer it is the steps alone.
+- **One colour marks what Effortless added.** The rulebook bar, the counts under the page and
+  the notes inside her cards are violet; the sub-tab "The page" says so on hover. Nothing else
+  on the page uses that colour: the rest follows her explainer, in her greens and oranges.
 - **Controls come in three shapes, by what they do.** A *switch* (one track, the chosen one
   filled) picks one of a few and stays here: the view, the engine. A *button* does something
   to the rows: filled is the main one, red undoes work, a down or up arrow means a file
   leaves or comes in. An *underlined link* goes somewhere: `→` is another page of this app,
   `↗` opens in a new tab.
-- **Two editors, one colour each.** The ontology form (blue, a graph) and the concept form
-  (purple, a grid) are the two admin pages over the same rows. Each wears its colour, a tab
-  on top says which one you are editing, and their tools sit in the same four groups: these
-  rows, Excel, the rulebook file, the rulebook editor.
-- **The rulebook's version is top right on every page.** Each Save that changes the file
+- **Two editors, one colour each.** The ontology form (blue) and the concept form (purple) are
+  the two admin pages over the same rows; the model (green) is the third view. The header's
+  tab and the form's part of the bar wear the colour of the form.
+- **The rulebook's version is in the bar on every page.** Each Save that changes the file
   makes the next version; with unsaved changes the label says so, because the page is then
   no longer that version. The number is the `rulebook-version` row of the rulebook's
   `__meta__` table, so it travels in the file (and in the concept rulebook file).
@@ -199,9 +224,11 @@ seconds how things stand, and that is when a file saved from outside the app is 
 | The rulebook file, with nothing unsaved here | Reloads it, brings the candidate facts in line with its things and properties, stamps it as the next version (unless it already carries another number), and writes the concept rulebook file from it |
 | The concept rulebook file, saved from the version the rulebook is at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in both files |
 | Either file, rewritten and saying the same | Nothing |
-| Either file, while there are unsaved changes here | Waits. **Discard changes** reloads the rulebook file; the concept form loads or overwrites the concept rulebook file |
+| The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** saves the rows here over the file as the next version, after keeping what the file said as a version of its own (so `/versions.html` can switch back to it). **Keep the file's version** drops the changes made here and takes the file in as in the first row |
+| The concept rulebook file, while there are unsaved changes here | Waits. The concept form loads or overwrites it |
 | A concept rulebook saved from an earlier version of the rulebook | Waits: laid over the later rulebook it would undo what was saved since. **Load the concept rulebook file** brings it in as unsaved changes to review |
-| Both files at once, a file that does not parse, a concept rulebook the mapping refuses, a concept rulebook that already said something else when the app started | Waits |
+| Both files at once, or a rulebook file that does not parse | Waits, and offers the same choice for the rulebook file |
+| A concept rulebook the mapping refuses, a concept rulebook that already said something else when the app started | Waits |
 
 Whatever was taken in, and whatever is waiting and why, is said on every page (the message
 line of each form, and the engine bar of the explainer with the rulebook tools on).

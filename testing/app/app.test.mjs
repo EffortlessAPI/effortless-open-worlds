@@ -10,15 +10,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, TEST_DATABASE_URL, ensureTestDatabase, startApp, committedHub } from '../her-app/lib.mjs';
 
-const HUB = path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
+const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-hub-'));
-  const file = path.join(dir, 'talismans-southpark-ontology-rulebook.json');
+  const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
 }
@@ -232,6 +232,66 @@ test('Compare the engines reports each engine\'s computation time, not a cache r
     for (const e of compared.engines) assert.equal(typeof computed[e.id], 'number', `${e.id} computed the rows`);
     const wrong = compared.engines.filter((e) => e.ms !== computed[e.id]).map((e) => `${e.label}: shown ${e.ms} ms, the computation took ${computed[e.id]} ms`);
     assert.deepEqual(wrong, []);
+  } finally {
+    app.stop();
+  }
+});
+
+// The time beside "Computed by", on her page and on the model's page, is the engine's own time
+// to compute the rows the page shows. TypeScript and OWL compute every table at once and keep
+// the answer until a row changes, so a read they answer from it takes about a millisecond. The
+// pages timed that read: on 2026-11-28 the model's page said "1 ms" for both, when the
+// computations had taken 6 and 165 ms, and the owner asked whether those engines ran at all.
+test('the time beside the engine is its computation time, not the time to read a kept answer', async () => {
+  const port = 43291;
+  const app = await startApp({ port, env: { RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  try {
+    const get = async (url) => {
+      const r = await fetch(`http://127.0.0.1:${port}${url}`);
+      const j = await r.json();
+      assert.equal(r.status, 200, `${url}: ${j.error}`);
+      return j;
+    };
+    // Postgres keeps no answer: it computes a view each time the view is read.
+    const keeping = (await get('/api/engines')).engines.filter((e) => e.ok && e.id !== 'postgres');
+    assert.ok(keeping.some((e) => e.id === 'typescript'), 'TypeScript is available');
+    const wrong = [];
+    for (const e of keeping) {
+      for (const read of ['first', 'second']) {
+        const hers = await get(`/api/page?backend=${e.id}`);
+        const took = (await get('/api/engines')).engines.find((x) => x.id === e.id).lastMs;
+        if (hers.pageMs !== took) wrong.push(`her page, ${e.label}, ${read} read: shown ${hers.pageMs} ms, the computation took ${took} ms`);
+        const town = await get(`/api/sdlaf?backend=${e.id}`);
+        const modelTook = town.engines.find((x) => x.id === e.id).lastMs;
+        if (town.ms !== modelTook) wrong.push(`the model's page, ${e.label}, ${read} read: shown ${town.ms} ms, the computation took ${modelTook} ms`);
+      }
+    }
+    assert.deepEqual(wrong, []);
+  } finally {
+    app.stop();
+  }
+});
+
+// A build's database step, and any reset, drops the project's database and loads it again from
+// the rulebook file (scripts/erb_project.py reset_db). The Postgres engine went on believing its
+// tables held the rows it had mirrored there, so the views answered for the file's rows. On
+// 2026-11-28 another session's build reloaded the model's database under the running app, whose
+// page then failed with "The engine computed no row Kyle|isParentOf|Shelly of Parenthoods" (a
+// fact stated in the app and not yet saved). A change to a row the file also has is answered
+// wrongly and says nothing, which is what this test does.
+test('the Postgres engine mirrors the live rows again after its database is loaded again from the file', async () => {
+  const app = await startApp({ engine: 'postgres', port: 43290, env: { RULEBOOK_PATH: copyOfHub() } });
+  try {
+    const { api } = app;
+    const cards = async () => (await api('GET', '/api/page')).conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text}`).sort();
+    assert.deepEqual(await cards(), [], 'the stored rows have every rule off');
+    await api('POST', '/api/rules/inverse/switch', { on: true });
+    const live = ['Randy is child of Marvin', 'Shelly is child of Randy', 'Stan is child of Randy'];
+    assert.deepEqual(await cards(), live, 'the rule switched on in the app, not saved');
+    const name = new URL(TEST_DATABASE_URL).pathname.slice(1);
+    execFileSync('psql', ['-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-qAtc', `DROP DATABASE ${name} WITH (FORCE)`]);
+    ensureTestDatabase();   // made again and loaded from the build, as reset_db does
+    assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');
   } finally {
     app.stop();
   }
