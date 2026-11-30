@@ -1,10 +1,11 @@
-// The rulebook's versions (server: /api/versions). This page decides nothing: the list, the
-// hashes and which version the rulebook is on are the server's; a button asks it to save,
+// The rulebook's versions (server: /api/versions; version 1 is the rulebook file, the later ones are
+// kept in the app's database). This page decides nothing: the list, the hashes and which version the
+// rows are on are the server's; a button asks it to save,
 // switch or reset, and the page shows what it then says.
 (function () {
   const $ = (id) => document.getElementById(id);
   const { esc } = window.RulebookAdmin;
-  // The header every page wears: the views, and the rulebook bar acting on the ontology form. Its
+  // The header every page wears: the four tabs, Save, the engine, and More for the ontology form. Its
   // Save (with a name for the version) and Discard are this page's too.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load() });
   let texts = {}, V = null;
@@ -26,9 +27,10 @@
     $('list').innerHTML = [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
       const twin = [...V.versions].find((o) => o.hash === v.hash && o.number < v.number);
-      const name = [v.isOriginal ? T('versions-original') : '', v.name || '', twin ? T('versions-same-as', { number: twin.number }) : ''].filter(Boolean).join(' · ');
+      const name = [v.number === 1 ? T('versions-original') : '', v.name || '', twin ? T('versions-same-as', { number: twin.number }) : ''].filter(Boolean).join(' · ');
       const when = v.savedAt ? new Date(v.savedAt).toLocaleString() : '';
-      const action = here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}">${esc(T('versions-switch'))}</button>`;
+      const first = v.number === 1 ? '' : ` <button type="button" data-first="${v.number}">${esc(T('versions-make-first'))}</button>`;
+      const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}">${esc(T('versions-switch'))}</button>`) + first;
       return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td><td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
     }).join('');
   }
@@ -39,6 +41,13 @@
     try { const r = await api('POST', '/api/versions/reset'); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); }
   });
   $('list').addEventListener('click', async (e) => {
+    const f = e.target.closest('[data-first]');
+    if (f) {
+      if (!window.confirm(T('versions-make-first-confirm', { number: f.dataset.first }))) return;
+      f.disabled = true;
+      try { const r = await api('POST', `/api/versions/${f.dataset.first}/make-first`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); f.disabled = false; }
+      return;
+    }
     const b = e.target.closest('[data-switch]');
     if (!b) return;
     b.disabled = true;

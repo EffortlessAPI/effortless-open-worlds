@@ -11,17 +11,23 @@ article https://jessicatalisman.substack.com/p/what-is-an-ontology), rebuilt on 
 rulebook: `effortless-rulebook/effortless-rulebook.json`. The page in
 `app/` looks and behaves like hers and can be computed by three interchangeable engines
 (Postgres views, generated TypeScript, generated OWL and SHACL rules). Around it sit the
-rulebook tools: an admin over every table, Save back to the rulebook file, Excel export
+rulebook tools: an admin over every table, Save as versions (version 1 is the rulebook file), Excel export
 and import, the generated rulebook editor, the explainer, and live conformance between the
 engines. The README is the user-facing account; this file is how to work on it.
 
 ## Her page is the reference
 
+**The tests run on demand, not after every change** (owner, 2026-11-29: "We don't need to run the app
+tests on every change. The tests can be on demand, or when needed."). Run the one test that covers what
+you changed, when you are about to commit it or when the owner asks; never the whole suite after each
+edit, and never while the owner is using the app on this machine (they start servers, a headless Chrome
+and builds, and `compare-with-her-app.mjs` writes the app's own database).
+
 - `node testing/her-app/compare-app-with-her-app.mjs --engine=all` runs her whole page
   script against a stub document and this project's real server side by side, gives both
   the same random clicks (including names and values the rulebook has never seen), and
-  fails on the first screen that differs, once per engine. Run it after any change to the
-  rulebook or `app/`.
+  fails on the first screen that differs, once per engine. Run it when a change could make
+  her page and this one differ.
 - `node testing/her-app/compare-with-her-app.mjs` runs her reasoner and the Postgres views
   through 224 fact-and-rule states.
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
@@ -31,14 +37,17 @@ engines. The README is the user-facing account; this file is how to work on it.
   (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
   A page behaviour that broke goes there.
 - `node --test testing/app/two-rulebooks.test.mjs` holds the SDLAF model to this rulebook (see
-  "Three views of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
+  "Four tabs, four sides of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
   page in headless Chrome.
 - The tests download her page each time, so they also report when her page changes. When
   her page and the rulebook disagree, the rulebook is wrong until shown otherwise: read
   her page's script (one inline script) before changing a rule.
-- The app tests use their own database (`erb_talismans_southpark_ontology_test`) and a
-  temporary copy of the rulebook (`RULEBOOK_PATH`). `compare-with-her-app.mjs` writes the
-  project's own database directly: stop the app before running it.
+- The app tests use databases of their own and a temporary copy of the rulebook
+  (`RULEBOOK_PATH`). `erb_talismans_southpark_ontology_test` is loaded from the build, and each
+  app a test starts runs on a copy of it named for its port (`freshDatabase` in
+  `testing/her-app/lib.mjs`): the app keeps its versions in its database, so two apps on one
+  would number each other's Saves. `loadDatabase` makes one again the way a build does.
+  `compare-with-her-app.mjs` writes the project's own database directly: stop the app before running it.
 
 ## The app holds no rules, on any engine
 
@@ -127,8 +136,10 @@ them there. See "Two forms of one rulebook" in the README.
   columns. Rows about other tables and fields are the mirror; the mapping reads only the rows
   of classes, properties and property columns.
 - **The concept rulebook is also a file**, `concept-rulebook/talismans-southpark-ontology-concepts.json`:
-  a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`) that
-  Save also writes. Never edit it by hand as if it were the hub: an edit there counts only
+  a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`): the
+  concept form of version 1, which Make v1 also writes (Save never does). An editor's Save of it
+  that the app takes in is the next version, in the database; `conceptFileVersion` in `server.js`
+  is the version the file is the form of. Never edit it by hand as if it were the hub: an edit there counts only
   when the app takes the file in (by itself after its rulebook editor's Save, see Rules; or
   `POST /api/concepts/load-file`). A test fails when the
   committed file no longer matches the hub; run the step again.
@@ -147,20 +158,25 @@ them there. See "Two forms of one rulebook" in the README.
   covers it on each engine, through Excel and through the file;
   `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
 
-## Three views of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-28)
+## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
-The app is three views, in this order, with the same header on every page (`header` in
-`admin-shared.js`; see "One header on every page" below):
+The app is four tabs, ordered from her page to the model, with the same header on every page
+(`header` in `admin-shared.js`; see "One header on every page" below). Owner, 2026-11-29: "We are
+looking at 4 different sides of the same coin ... we can change anything, and then switch to
+another tab, and see those changes."
 
-1. **Talisman's explainer** (`/`, original mode): her page alone. A first visit opens here. It is
-   always computed by the `Engines` row marked `IsDefault` (TypeScript: her page runs in the browser),
-   whatever engine was picked in the tools; `testing/app/explainer-page.test.mjs` holds it.
-2. **The ontology underneath** (`/` in tools mode, `/admin.html`, `/concepts.html`): the same
-   page with its rulebook showing.
-3. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
+1. **Talisman's explainer** (`/`): her page, computed from the ontology rulebook. It is one page
+   (there is no "original" and "tools" mode any more; `?step=1` and `?step=2` land on it). It
+   follows the engine picked in the header like every tab; the `Engines` row marked `IsDefault`
+   (TypeScript) is the one a first visit starts on. `testing/app/explainer-page.test.mjs` holds it.
+2. **The ontology form** (`/admin.html`): every table of the ontology rulebook.
+3. **The concept form** (`/concepts.html`): the same rows as concept tables.
+4. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
 
-Each view may show more than the one before; none may show a different town. A change made
-in any view is in the others on their next read.
+No tab may show a different town. A change made on any tab is on the others at their next read,
+and a tab that has not shown it yet carries a dot until it is visited (`southpark.seen` in
+`sessionStorage`). Her graph can stay open beside tabs 2-4 (Graph in the header: `/?embed=1` in a
+frame, drawn again whenever the rows or the engine change; `admin-page.test.mjs` holds both).
 
 `talismans-southpark-sdlaf/` is a project of its own inside this one (its own
 `effortless.json`, generated substrates, editor on 43631-43633 and database
@@ -181,9 +197,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
   neither. The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
-- **Save writes both files** (and the concept file). `node tools/ontology-to-sdlaf.mjs --check`
-  in the SDLAF folder says whether the two are level; a test fails when the committed files
-  are not.
+- **Make v1 writes both files** (and the concept file); Save writes none (see "The rulebook's
+  versions"). `node tools/ontology-to-sdlaf.mjs --check` in the SDLAF folder says whether the two
+  are level; a test fails when the committed files are not.
 - **The model computes for itself.** The same three engines run it, from its own generated
   code and database (`modelEngines`); the page reads computed values only from them. Its
   Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so nothing else
@@ -193,8 +209,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the live rows again on its next read.)
 - **`node --test testing/app/two-rulebooks.test.mjs` is what "the two say the same" means**:
   hundreds of states from both sides, the same facts in effect, conclusions, contradictions
-  and counts after every step. Run it after any change to either rulebook's formulas, to
-  `FactPatterns` or to `sdlaf.mjs`. Two things it taught: a conclusion is a fact that holds
+  and counts after every step. Run it when a change to either rulebook's formulas, to
+  `FactPatterns` or to `sdlaf.mjs` is about to be committed. Two things it taught: a conclusion is a fact that holds
   and that nobody stated (so the model tells `Holds` from `IsConcluded`), and of a property
   with one current value the statement made last is the only one that can be in effect, even
   switched off (so the record tables keep switched-off rows).
@@ -231,9 +247,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   to Fandom from `Portraits`, never downloaded.
 - **Never present the page as hers.** The byline and footer say it is a rebuild of her
   explainer and link to the original.
-- **The original view stays the original.** Anything new (a control, a count, a badge)
-  goes in the tools layer (`.tools-only`, or inside `mode === 'tools'`), and its wording in
-  `PageTexts`.
+- **Tab 1 keeps her layout, cards and wording.** What Effortless adds there is the header, the
+  hover on derived values, and `effortless-note` lines inside her cards (the town's three counts
+  in her conclusions card); its wording is `PageTexts`. Never add a card of our own to tab 1.
 - **What Effortless added looks like it.** A card it added is `class="card effortless"` with
   an `effortless-tag` inside; a note inside one of her cards is `effortless-note`. All of it
   is drawn in `--fx`, a colour her page never uses (`style.css`, last section). Do not name a
@@ -245,19 +261,29 @@ store and no rule engine. Its README maps each fact and rule to its field.
   of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
-  The original view shows no marks.
-- **The rulebook's versions** (`app/lib/versions.mjs`, `/versions.html`, 2026-11-28). Version 1 is the
-  rulebook as git's HEAD has it; every Save on this machine is the next version, kept whole in
-  `.rulebook-versions/v<n>.json` (git ignores it). A version is named by the SHA-256 of what it says
-  (`describe`: every table's fields and stored rows, without the `rulebook-version` and
-  `version-name` rows of `__meta__`), so two versions that say the same share a hash. Switching
-  lays a version's facts over the current schema and writes every file (the hub, the concept
-  file, the model) as that version; Reset deletes every kept version and goes back to version 1.
-  `Workspace.save()` is still the one place that stamps the number; it asks the store for it.
-  The committed rulebook files carry version 1: keep it so.
+- **The rulebook's versions: version 1 is the file, the rest are rows of the app's database**
+  (`app/lib/versions.mjs`, `/versions.html`; owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP
+  are two VERY DIFFERENT things ... v2, v3, v4 are EPHEMERAL at the project level"). Version 1 is
+  the rulebook file as the app finds it (git's, or a release's), whatever number its `__meta__`
+  carries; the platform builds it, and Effortless Loops watches it. Every Save is the next version,
+  one row of the rulebook's `RulebookVersions` table in the app's own database (`DATABASE_URL`):
+  read from `vw_rulebook_versions`, written to the base table, plain SQL. A database the build loads
+  again has only version 1, so Dev's later versions go with it; a published stage's database keeps
+  its own; an app started again on the same database still has them. A version is named by the
+  SHA-256 of what it says (`contentHash`: every table's fields and stored rows, without the
+  `rulebook-version` and `version-name` rows of `__meta__`), so rows that say what a version says
+  are that version. "Unsaved" means: differs from the version the rows are at (`Workspace.saved`,
+  made by `settle`). **Only Make v1 writes the rulebook file, the concept file and the model file**
+  (`Workspace.writeFile`), and sets the versions kept so far aside (`SetAsideAt`), not deleted:
+  that is the moment the platform should rebuild. Save, Switch, Reset, Discard, a conflict and a
+  file taken in write no file. A rulebook file saved from outside is the new version 1; the versions
+  in the database stay. `RulebookVersions` is in `DATABASE_TABLES` (`app/lib/hub.mjs`): no part of
+  the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
+  `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
+  rulebook files carry version 1: keep it so.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
-- **Save writes stored rows only** (`app/lib/hub.mjs`): never schema, never computed
+- **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
 - **Loading the database**: the build's `init-db` step fails on most builds (cr-20-02,
   the reset script loses its executable bit). Use
@@ -271,8 +297,25 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **A rulebook editor is a link, and the app starts it.** `GET /api/editor?form=` says whether a
   form's editor is running, `POST /api/editor/start?form=` runs this project's own
   `./start.sh --editor` or `--concept-editor` (never a second launcher), and `/editor.html`
-  is where a link goes while its editor is not running. The header's bar draws the link of the
+  is where a link goes while its editor is not running. The header's More draws the link of the
   form the page acts on, on every page; never show an editor as a note with no link.
+- **🛑 Every rulebook editor RUNS, everywhere the app runs, the published site included. Turning an
+  editor off, hiding its link, or saying it is "not available here" is NEVER a fix and never an
+  option to offer** (owner, 2026-11-29: the editor is the point of the demo; a site where it cannot
+  run "literally defeats the entire purpose"). When an editor cannot start somewhere (no Docker on
+  a published site, a missing tool, a port), the bug is that it cannot start: make it start there,
+  in the platform when the platform is what lacks it. A message that says why it has not started
+  yet is fine as a stopgap beside that work, never instead of it.
+- **Where there is no Docker (a published site), the editors run here, under `/editor/<form>/` of
+  the app** (2026-11-29). `start.sh` runs the generated `edit-rulebook.sh --host` (the same editor
+  as this user: its own Postgres cluster, build and state in a folder of its own, on the pinned
+  ports plus a `*_VITE_PORT` for its page), and the app starts it with `EDITOR_BASE_PATH=/editor/<form>/`
+  and passes every request under that path on to it (the pass-through before `express.json` in
+  `server.js`). With Docker it is the container on its own port, as before. The tools that make
+  this work are the platform's: `effortless-rulebook-editor` (`--host`, `EDITOR_BASE_PATH`),
+  `rulebook-to-vite-admin-portal` (its `lib/base.js`), and the stage's `rulebook-editor` tool
+  (`needs` in `effortless-app.json`: Postgres, the CLI, curl, inotify-tools, psmisc).
+  `testing/app/editors.test.mjs` holds the app's side.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
   `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
   few seconds, from the header in `admin-shared.js`). The rules for what is taken and what
@@ -282,18 +325,21 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
   `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
-  `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is first kept as a
-  version, then the rows here are saved over it) or `keep: 'file'` (the unsaved changes are
-  dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved). Its
+  `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is version 1 now, and the
+  rows here are kept as the next version in the database) or `keep: 'file'` (the unsaved changes
+  are dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved).
+  Neither writes a file. Its
   words are `conflict-*` in `PageTexts`. A test in `editors.test.mjs` and one in
   `admin-page.test.mjs` hold it.
 - **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
   UI/UX", with the engine, saving the changes "from anywhere anytime there are changes", Excel and
   the rulebook editor in it). `RulebookAdmin.header` (`admin-shared.js`) draws it into each page's
-  `#app-header`: the steps (on the second view, its three parts as tabs inside its step), then the
-  rulebook bar (engine and Compare; the version and Save with its list of what is unsaved; the
-  form the page acts on, with its Excel, its rulebook editor and More), then the tray (`#message`,
-  `#conflict`, `#conformance`). `GET /api/frame?form=` gives it everything in one request: the
+  `#app-header`: row 1 is the four tabs, then Graph (tabs 2-4), the version, Save with its list of
+  what is unsaved, and More (the form's Excel both ways, its rulebook editor, documentation,
+  explainer and file, and the versions); row 2 is the engine and Compare; then the tray (`#message`,
+  `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
+  back to the tab it came from (`?from=`, the header's `#back`). Owner, 2026-11-29: "the 'more' tab
+  can expand a popup with all of the OTHER places to go based on which of the 4 tabs we're on". `GET /api/frame?form=` gives it everything in one request: the
   ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
   editor, and how things stand. The header is also the one poller (`/api/admin/changes` every few
   seconds) and calls the page's `reload()`; a page calls `H.refresh()` after its own writes. A page
@@ -301,9 +347,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   engine switch, a Save, an Excel button or an editor link of its own. Its words are `bar-*` and
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
-  plus the model's that follow them, so a file taken in (`takeHub`) writes the model's file too.
+  plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
-  (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Save; on
+  (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the
   machine was short of memory, and the app answered nothing for hours. The document goes over
   as a file now and the call ends after 30 s with an error. Any new call of this kind gets

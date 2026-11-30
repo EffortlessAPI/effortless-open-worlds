@@ -152,6 +152,22 @@ to change and say what you changed. What Loops starts is in that file:
   A value may use `$<NAME>_PORT` or `$DATABASE_URL`. Never a secret.
 - `notes`: what could not be settled from the repo. Ask the customer.
 
+**Dev is what a published stage is, by construction.** The app's processes see
+the same tools in Dev and in every stage, and nothing more:
+
+- A tool the app's code runs beyond Node and npm (python3, or `tsc` while it
+  serves) is declared in that file, `"needs": ["python3"]` (the tools a project
+  can declare: python3, typescript). An undeclared one is not found, in Dev as
+  live; declare it rather than working around it.
+- Packages install the same way in both, dev dependencies included.
+- A project that is one folder of a bigger repository has only that folder
+  checked out: nothing outside the project's folder exists, in Dev or live. Put
+  what the app reads into the project.
+- Dev's database has the stage's foreign keys.
+- A publish runs the release in the stage's own image and asks it every page and
+  data route the preview answered: a page that works only in Dev fails the
+  publish, with its own error, before anything is live.
+
 When the app's own calls fail in the preview (500, "connection refused"), read
 `$LOOPS_APP_LOG` and the repo's `start.sh`, then put the missing process or
 setting in that file. Loops starts the app again from it within seconds; you
@@ -180,11 +196,19 @@ rebuild; its output is in the app's log, marked `[server]`), with `./start.sh`,
 and in every published stage, in the same container as the app. Never remove
 `server/`.
 
-- **The rulebook stays the source.** A change the app makes in Dev is written
-  to Dev's database and noted beside the rulebook, exactly like an edit made in
-  the rulebook editor; Save (in the editor, or the preview's own Save) folds it
-  into the rulebook, and every rebuild builds the database from the rulebook
-  again. In a published stage a write is the stage's own data.
+- **The rulebook is the platform's; the app's own state is the app's.** The
+  rulebook file is what the platform builds from: the app's version 1 (its
+  rules and its starting rows). It changes only by a rule edit (yours, or the
+  customer's in the editor) or by an explicit "make this the starting point"
+  (the preview's Save or the editor's Save). What the app does while people use
+  it (their saved work, drafts, versions 2 and up, settings) is rows in the
+  app's own database, through its server, in a table the rulebook declares.
+  Dev's database is rebuilt from the rulebook on every build, so there it is a
+  scratch copy; a published stage's database persists and is the real data.
+  Never make the app write its rulebook file (or any file the build reads) as
+  part of normal use, and never keep its state in a file beside it: the
+  platform rebuilds from that file whenever it changes, in the middle of
+  whatever it is doing.
 - **`server/api/` is installed, never edited** (it is not in git): in Dev the
   server takes it from the rulebook editor, and a release carries the copy it
   built. To change what a table answers, change the rulebook.
@@ -251,9 +275,13 @@ The rules in short:
   Never make a check pass by adding something that only satisfies it (an empty
   stand-in view, a skipped check): fix the cause. That is yours whatever it is:
   the rulebook, the app, the server, or a file Loops put here that is behind. If
-  Loops, a tool or the engine is wrong, make the project work anyway, then say in
-  one line what should change there. Do not call a rulebook table "hidden"; say
-  what the build does with it.
+  Loops, a tool or the engine is wrong, make the project work anyway, and publish it:
+  never stop at the platform, and never tell the customer it is the platform's
+  fault. Every time you had to work around the default path, also call
+  `mcp__rulebook__report_platform_gap` with what failed and what you did instead:
+  that reaches the people who fix the platform. Tell the customer in one plain line
+  that you saw the error and worked around it, and go on. Do not call a rulebook
+  table "hidden"; say what the build does with it.
 - Phones first: every page works at 360px wide (the parts already do).
 - The app's name is `useProjectName()` (`app/src/projectName.ts`), read from
   `app/public/project.json`, which Loops keeps current when the project is
@@ -291,7 +319,10 @@ edit, or for an older app with no witness in its hover cards: read
 that. Details: `app/README.md`, "Provenance".
 
 Excel download is the editor's job, not the app's: the editor's Export tab
-serves the workbook rulebook-to-xlsx makes on every build. Do not add a
+serves the workbook rulebook-to-xlsx makes on every build. A project can
+switch that off in its rulebook (`_meta.erb.modules.excel.enabled: false`, the
+editor's Admin switch for that step); the workbook is then made on demand, the
+first time it is downloaded after the rules change. Do not add a
 download link, proxy or `.env.local` entry for it to `app/`.
 
 A file the APP itself must serve that is made from the rules (the rules as a

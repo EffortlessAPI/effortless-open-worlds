@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
+import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
 import { createEngines, display } from './lib/engines.mjs';
@@ -16,8 +17,8 @@ import { createExplainer } from './lib/explainer.mjs';
 import { syncCandidates } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
-import { createVersions, fromGit, describe, contentHash, NAME_KEY } from './lib/versions.mjs';
-import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
+import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
+import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
@@ -32,15 +33,15 @@ const PORT = Number(process.env.PORT || 43210);
 const DATABASE_URL = process.env.DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SLUG.replace(/-/g, '_')}`;
 // How long a rulebook editor's launcher is given before it is stopped and called failed.
 const EDITOR_START_LIMIT_MS = Number(process.env.EDITOR_START_LIMIT_MS || 15 * 60 * 1000);
-// The rulebook editor's pinned ports (./start.sh --editor starts it on these).
-const EDITOR_UI_URL = `http://localhost:${process.env.RULEBOOK_EDITOR_UI_PORT || 43612}`;
+// The rulebook editor's pinned UI port (./start.sh --editor starts it on it).
+const EDITOR_UI_PORT = Number(process.env.RULEBOOK_EDITOR_UI_PORT || 43612);
 // What starts a rulebook editor: this project's start.sh, with the form's flag.
 const START_SCRIPT = process.env.START_SCRIPT || path.join(PROJECT, 'start.sh');
 // The concept rulebook as a file: what its own rulebook editor (./start.sh --concept-editor)
 // opens and saves. Beside the hub when RULEBOOK_PATH points the app at a copy.
 const CONCEPT_FILE = process.env.CONCEPT_RULEBOOK_PATH
   || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), `${SLUG}-concepts.json`) : path.join(PROJECT, 'concept-rulebook', `${SLUG}-concepts.json`));
-const CONCEPT_EDITOR_UI_URL = `http://localhost:${process.env.CONCEPT_EDITOR_UI_PORT || 43622}`;
+const CONCEPT_EDITOR_UI_PORT = Number(process.env.CONCEPT_EDITOR_UI_PORT || 43622);
 
 // The SDLAF model: the same town as an ordinary rulebook, a project of its own inside this one
 // (its own generated substrates and its own database). Its file sits beside the hub when
@@ -51,44 +52,24 @@ const SDLAF_SOURCE = path.join(SDLAF_DIR, 'effortless-rulebook', `${SDLAF_SLUG}-
 const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), path.basename(SDLAF_SOURCE)) : SDLAF_SOURCE);
 if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(SDLAF_SOURCE, SDLAF_FILE);
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
-const SDLAF_EDITOR_UI_URL = `http://localhost:${process.env.SDLAF_EDITOR_UI_PORT || 43632}`;
+const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
 
-// The versions of the rulebook (lib/versions.mjs): version 1 is the file as the repo has it, every
-// later one a Save on this machine, kept in a folder git ignores (beside the hub's copy when
-// RULEBOOK_PATH points the app at one, so a test never adds to the project's versions).
-const VERSIONS_DIR = process.env.RULEBOOK_VERSIONS_DIR || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), '.rulebook-versions') : path.join(PROJECT, '.rulebook-versions'));
-// RULEBOOK_V1_PATH names another file as version 1 (the tests' copy of the committed rulebook).
-const versions = createVersions({ dir: VERSIONS_DIR, original: process.env.RULEBOOK_V1_PATH
-  ? () => fs.readFileSync(process.env.RULEBOOK_V1_PATH, 'utf8') : fromGit(path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json')) });
-
-const ws = new Workspace(HUB, { nextVersion: (current, hub, rows) => { adopt(); return versions.numberFor(contentHash(hub, rows), current); }, onSaved: (hub) => versions.keep(hub.text) });
-const foundText = ws.hub.text;                   // the file as this app found it (adopt)
-// The file as this app found it is a version too: version 1 when it says what the repo says, a
-// version already kept when it says what that one says, else kept (under its own number when
-// that is free, else as the next one). Done before the first thing that saves, switches or lists
-// versions, not at start, so the app runs where git (how version 1 is read) does not. It never
-// writes the rulebook file: it can run in the middle of a Save.
-let adopted = false;
-function adopt() {
-  if (adopted) return;
-  adopted = true;
-  keepAsVersion(foundText);
+// The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
+// it, what the platform builds; every later one is a Save, kept in this app's database (DATABASE_URL:
+// Dev's goes when the build loads it again, a published stage's stays), never in a file. Only Make v1
+// writes the rulebook file, the concept file and the model file.
+const versions = createVersions({ databaseUrl: DATABASE_URL });
+const ws = new Workspace(HUB);
+// Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
+let first = null;
+function remember() {
+  first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null };
 }
-// A rulebook this app did not save is kept as a version: the file as the app found it, and a file
-// saved from outside that the reader chose to write over. It keeps its own number when that is
-// free; a number already kept, or the one this app is at (at: an edit that left the number alone),
-// is not, and it is then the next one. Returns the number it is kept as.
-function keepAsVersion(text, { at = null } = {}) {
-  const here = describe(text, HUB);
-  const known = versions.list();
-  const same = known.find((v) => v.hash === here.hash);
-  if (same) return same.number;
-  if (here.number > 1 && here.number !== at && !known.some((v) => v.number === here.number)) { versions.keep(text); return here.number; }
-  const doc = JSON.parse(text);
-  const number = versions.next(here.number);
-  doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = String(number);
-  versions.keep(layOut(doc));
-  return number;
+// The rulebook file as the version 1 of a file taken in with the rows here kept (a conflict kept as mine).
+function rememberFile(hub) {
+  const rows = storedRows(hub);
+  rows.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = '1';
+  first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null };
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 const explainer = createExplainer({ ws });
@@ -98,6 +79,23 @@ const concepts = createConcepts({ ws, repoRoot: REPO });
 const model = new Workspace(SDLAF_FILE);
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
+// The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
+// model's rows as the ontology's make them. At the start, and after a rebuild.
+function startFromFiles() {
+  ws.reload();
+  ws.settle(1);
+  remember();
+  model.reload();
+  town.forget();
+  town.level();
+  model.settle(1);
+}
+startFromFiles();
+// The versions there are: 1 (the file) and those kept in the database. The version that says what
+// a hash says, if one does.
+const versionList = async () => [{ number: 1, name: first.name, hash: first.hash, savedAt: null, isOriginal: true },
+  ...(await versions.list()).map((v) => ({ number: v.number, name: v.name, hash: v.hash, savedAt: v.savedAt, isOriginal: false }))];
+const versionOfHash = async (hash) => (await versionList()).find((v) => v.hash === hash) ?? null;
 
 // Tables whose rows decide which candidate facts exist.
 const CANDIDATE_SOURCES = new Set(['Things', 'Properties', 'PropertyAxioms', 'FiringKinds', 'Statements']);
@@ -109,14 +107,33 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => valu
 let writing = Promise.resolve();
 function write(fn) {
   const run = writing.catch(() => {}).then(async () => {
-    const snapshot = ws.snapshot(), modelSnapshot = model.snapshot();
-    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); town.forget(); throw e; }
+    const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion, modelWas = modelFileVersion;
+    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
   });
   writing = run;
   return run;
 }
 
 const app = express();
+// Without Docker the rulebook editors run here, each under /editor/<form>/ (EDITORS, below). A
+// request there goes on to that editor as it came, body and all, and its answer comes back as
+// it is sent (the build log is a stream). An editor that is not running yet: a page asks for it,
+// and /editor.html starts it and comes back when it answers.
+app.use('/editor/:form', (req, res, next) => {
+  const editor = EDITORS[req.params.form];
+  if (!editor?.base) return next();
+  if (req.originalUrl === editor.base.slice(0, -1)) return res.redirect(editor.base);
+  const upstream = http.request({ host: '127.0.0.1', port: editor.port, path: req.originalUrl, method: req.method, headers: req.headers }, (answer) => {
+    res.writeHead(answer.statusCode, answer.headers);
+    answer.pipe(res);
+  });
+  upstream.on('error', (e) => {
+    if (res.headersSent) return res.end();
+    if (req.method === 'GET' && req.accepts('html')) return res.redirect(`/editor.html?form=${editor.form}`);
+    res.status(502).type('text/plain').send(`The ${editor.form} rulebook editor is not answering at ${editor.url} (${e.code || e.message}).`);
+  });
+  req.pipe(upstream);
+});
 app.use(express.json({ limit: '5mb' }));
 // Before the first request that reads or changes rows is answered, the concept rulebook file gets its first look (see firstLook).
 app.use('/api', (req, res, next) => {
@@ -150,17 +167,17 @@ app.get('/api/tools', route(async (req) => ({ tools: explainer.tools(String(req.
 const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, rowCount: ws.rows(t.name).length,
   fields: t.fields.map((f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, relatedTo: f.relatedTo, formula: f.formula, description: f.description })) });
 
-// What the rows are against the rulebook's two files: what differs from the rulebook file, whether
-// either file was saved from outside and is waiting, the file's version, and the last thing a
+// What the rows are against the version they are at and the rulebook's files: what differs from that
+// version, whether a file was saved from outside and is waiting, the version, and the last thing a
 // file saved from outside did here (news), which an open page shows when it sees a new one.
 // revision: a number that moves with every change of the rows, saved or not, so a page of another view knows to load again.
-// How things stand, as every page's header shows it. unsavedTotal is what Save would write: the
-// ontology's changed rows and the model's that follow them (one Save writes both files).
+// How things stand, as every page's header shows it. unsavedTotal is what Save would keep: the
+// ontology's changed rows and the model's that follow them (one Save keeps both, in the database).
 const fileState = () => {
   const changes = ws.changes(), model = modelFileState();
   return { changes, unsavedTotal: changes.total + model.changes, hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model, conflict: conflict(), revision: ws.version, news };
 };
-// The SDLAF rulebook's file against the model's rows (which follow the ontology's): how many rows differ, and its version.
+// The model's rows (which follow the ontology's) against the version they are at: how many differ, and the version.
 const modelFileName = path.relative(PROJECT, SDLAF_FILE);
 const modelFileState = () => ({ file: modelFileName, changes: town.level().changes().total, version: model.rulebookVersion(), changedOnDisk: model.hubChangedOnDisk() });
 
@@ -213,31 +230,35 @@ function nameVersion(name) {
   else if (row) ws.remove('__meta__', NAME_KEY);
 }
 app.post('/api/admin/save', route((req) => write(() => saveAll(req))));
-// overwrite: the rulebook file changed on disk and the reader chose this app's version (see "a conflict").
-async function saveAll(req, { overwrite = false } = {}) {
-  // Rows that say what a version says are that version, under the name it was first saved with.
-  if (ws.changes().total) { adopt(); const same = versions.find(contentHash(ws.hub, ws.data)); nameVersion(same ? same.name : req.body?.name); }
-  const rows = ws.save(overwrite ? { overwrite, edited: true } : {});
-  const message = rows ? fill(explainer.text('admin-saved'), { rows, file: path.relative(PROJECT, HUB) }) : explainer.text('admin-nothing-to-save');
-  // The saved rows have a concept form too: its file follows the save (see "the concept rulebook as a file").
-  const concept = rows || !fs.existsSync(CONCEPT_FILE) ? await saveConceptFile(engineOf(req)) : null;
-  // And they are the model's rows: its file follows too, so its editor, documentation and build see the same town.
-  // The ontology's file is written by now, so a model file that cannot be (someone saved into it from
-  // outside) is said, not thrown: its rows stay unsaved and the next Save tries again.
-  let modelRows = 0, modelMessage = '', modelError = null;
-  try {
-    modelRows = town.level().save({ number: ws.rulebookVersion() });     // the model's file is the same version
-    if (modelRows) modelMessage = fill(modelText('saved-model'), { rows: modelRows, file: modelFileName });
-  } catch (e) { modelError = modelMessage = e.message; }
-  return { rows, version: ws.rulebookVersion(), file: path.relative(PROJECT, HUB), message: [message, concept?.message, modelMessage].filter(Boolean).join(' '), concept,
-    model: { rows: modelRows, version: model.rulebookVersion(), file: modelFileName, error: modelError } };
+// A Save keeps the rows as the next version in this app's database and writes no file. Rows that say
+// what a version says are that version (1, the file, among them), under the name it was first saved
+// with. force: keep them although nothing differs from the version they are at (a conflict kept as
+// mine, when the file under the rows became another version 1).
+async function saveAll(req, { force = false } = {}) {
+  const rows = ws.changes().total, was = ws.rulebookVersion();
+  if (!rows && !force) return { rows: 0, version: was, file: hubName, message: explainer.text('admin-nothing-to-save'), model: { rows: 0, version: was, file: modelFileName, error: null } };
+  const hash = contentHash(ws.hub, ws.data);
+  const same = await versionOfHash(hash);
+  nameVersion(same ? same.name : req.body?.name);
+  const number = same ? same.number : await versions.next(was);
+  if (!same) {
+    const kept = structuredClone(ws.data);
+    kept.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = String(number);
+    await versions.record({ number, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, hash, baseNumber: was, rows: kept });
+  }
+  const modelRows = town.level().changes().total;
+  ws.settle(number);
+  town.level();
+  model.settle(number);
+  return { rows, version: number, file: hubName, message: fill(explainer.text('admin-saved'), { rows, number, file: hubName }),
+    model: { rows: modelRows, version: number, file: modelFileName, error: null } };
 }
 app.post('/api/admin/discard', route(() => write(async () => {
-  ws.reload();
-  model.reload();
+  ws.discard();
+  model.discard();
   town.forget();
   engines.forgetSchema();
-  return { message: explainer.text('admin-discarded'), changes: ws.changes() };
+  return { message: fill(explainer.text('admin-discarded'), { number: ws.rulebookVersion() }), changes: ws.changes() };
 })));
 
 // ------------------------------------------------------------------ jobs: the long admin actions, in the background
@@ -307,7 +328,8 @@ app.post('/api/admin/jobs/rebuild', route(async () => {
     const code = await spawnLogged('python3', [path.join(REPO, 'scripts/erb_project.py'), SLUG, '--reset-db'], REPO, log);
     log.end();
     if (code !== 0) throw new Error(`Loading the database exited ${code}; see ${path.relative(PROJECT, BUILD_LOG)}`);
-    await write(async () => { ws.reload(); engines.forgetSchema(); });
+    // The database was loaded again from the file: the versions after 1 went with it.
+    await write(async () => { startFromFiles(); engines.forgetSchema(); });
   });
 }));
 
@@ -409,12 +431,11 @@ app.post('/api/concepts/rulebook', route((req) => write(async () => {
   return { ...result, ...(await conceptView(engine)) };
 })));
 
-// The concept rulebook as a file. Save writes it from the saved rows, so the rulebook editor
-// opened on it shows what was saved. That editor's own Save rewrites the file, and the file is
-// then taken in (see "a file saved from outside this app"); "Load the concept rulebook file"
-// does the same by hand, as unsaved changes of the ontology. A file that changed on disk since
-// this app wrote, loaded or agreed with it is someone's edit: Save leaves it alone until it is
-// loaded or overwritten here.
+// The concept rulebook as a file: the concept form of version 1, which the build and Make v1 write
+// (Save never does). That editor's own Save rewrites the file, and the file is then taken in (see "a
+// file saved from outside this app"); "Load the concept rulebook file" does the same by hand, as
+// unsaved changes of the ontology. A file that changed on disk since this app wrote, loaded or
+// agreed with it is someone's edit: Make v1 leaves it alone until it is loaded or overwritten here.
 const hashOfFile = (file) => (fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') : null);
 const conceptFileName = path.relative(PROJECT, CONCEPT_FILE);
 // The hash of the file as this app last wrote, loaded or agreed with it. Not known until the
@@ -423,20 +444,35 @@ const conceptFileName = path.relative(PROJECT, CONCEPT_FILE);
 let conceptFileSeen;
 // The file as it is now is the reader's to load or overwrite, and why: { hash, why }.
 let conceptFileHeld = null;
+// The version the file says, as this app last wrote, agreed with or took it in: 1 as the build and
+// Make v1 write it, the next version once an editor's Save of it was taken in (the app never writes
+// that version into the file, so its own __meta__ still says 1), and null once the rulebook file it
+// was the concept form of is no longer version 1 (a rulebook file saved from outside was taken in). A
+// file saved from another version than the rows are at waits for the reader.
+let conceptFileVersion = 1;
+// The version the model's rulebook file is the form of (null: of something earlier, which saving it from outside cannot be placed on).
+let modelFileVersion = 1;
+let modelFileHeld = null;             // the hash of a model file that waits for the reader, with why
+// Where the mapping cannot run (a published site), the concept file is a build output nobody can load or
+// rewrite from here, so it is not watched: no notice, and Make v1 leaves it alone.
 function conceptFileState() {
   const now = hashOfFile(CONCEPT_FILE);
+  if (!concepts.available()) return { file: conceptFileName, exists: now !== null, changedOnDisk: false, why: null };
   return { file: conceptFileName, exists: now !== null, changedOnDisk: now !== null && now !== conceptFileSeen,
     why: conceptFileHeld && conceptFileHeld.hash === now ? conceptFileHeld.why : null };
 }
 async function writeConceptFile(engine) {
   const { concepts: document } = await concepts.view(engine);
   fs.mkdirSync(path.dirname(CONCEPT_FILE), { recursive: true });
-  fs.writeFileSync(CONCEPT_FILE, layOut(document), 'utf8');
+  const text = layOut(document);
+  if (!fs.existsSync(CONCEPT_FILE) || fs.readFileSync(CONCEPT_FILE, 'utf8') !== text) fs.writeFileSync(CONCEPT_FILE, text, 'utf8');
   conceptFileSeen = hashOfFile(CONCEPT_FILE);
   conceptFileHeld = null;
+  conceptFileVersion = ws.rulebookVersion();
 }
-// What Save does with the file, and says about it. The rows are saved either way.
+// What Make v1 does with the file, and says about it. The other files are written either way.
 async function saveConceptFile(engine) {
+  if (!concepts.available()) return { written: false, message: '' };
   if (conceptFileState().changedOnDisk) return { written: false, message: fill(explainer.text('concepts-file-kept'), { file: conceptFileName }) };
   try {
     await writeConceptFile(engine);
@@ -455,8 +491,11 @@ app.post('/api/concepts/load-file', route((req) => write(async () => {
   conceptFileHeld = null;
   return { ...result, message: fill(explainer.text('concepts-file-loaded'), { file: conceptFileName, rows: ws.changes().total }), ...(await conceptView(engine)) };
 })));
+// The concept file is the concept form of version 1, like the rulebook file: overwriting it from the
+// rows here is putting it back to what version 1 says, so the rows must be version 1, all saved.
 app.post('/api/concepts/write-file', route((req) => write(async () => {
   const engine = engineOf(req);
+  if (ws.rulebookVersion() !== 1 || ws.changes().total) throw new Error(`The concept rulebook file is the concept form of version 1, the rulebook file, and the rows here are ${ws.changes().total ? 'not saved' : `version ${ws.rulebookVersion()}`}: switch to version 1 to write it, or make this version the new version 1 on the Versions page (Make v1), which writes it.`);
   await writeConceptFile(engine);
   return { message: fill(explainer.text('concepts-file-written'), { file: conceptFileName }), ...(await conceptView(engine)) };
 })));
@@ -465,13 +504,13 @@ app.post('/api/concepts/write-file', route((req) => write(async () => {
 // Each form of the rulebook is a file, and its rulebook editor saves into it. While nothing is
 // unsaved here, a file saved from outside (its editor, or by hand) is taken in the next time a
 // page asks how things stand:
-//   the rulebook file      is reloaded, the candidate facts its things and properties imply are
-//                          brought in line, and an edit that left the version number alone is
-//                          stamped as the next version; the concept rulebook file follows it.
+//   the rulebook file      is version 1 now: the rows are loaded from it and the candidate facts
+//                          its things and properties imply are brought in line. No file is written;
+//                          the versions kept in the database stay, and can be switched to.
 //   the concept rulebook   is laid over the rows and saved, like any change made in the concept
-//                          form: the rulebook's next version, written to both files. Only a file
-//                          saved from the version the rulebook is at: laid over a later one it
-//                          would undo what was saved since.
+//                          form: the next version, in the database. Only a file saved from the
+//                          version the rows are at: laid over a later one it would undo what was
+//                          saved since.
 // Everything else waits for the reader, and the pages say so once (news): unsaved changes here,
 // both files changed at once, a concept file saved from an earlier version, one the mapping
 // refuses, and one that already said something else when this app started (there is no telling
@@ -503,10 +542,11 @@ function firstLook() {
     const hash = hashOfFile(CONCEPT_FILE);
     conceptFileSeen = null;
     if (hash === null) return;
+    if (!concepts.available()) { conceptFileSeen = hash; return; }
     const snapshot = ws.snapshot();
     try {
       await concepts.lay(engine, conceptFileText());
-      if (ws.changes().total === 0) conceptFileSeen = hash; else hold(hash, explainer.text('file-held-start'));
+      if (ws.changes().total === 0) { conceptFileSeen = hash; conceptFileVersion = ws.rulebookVersion(); } else hold(hash, explainer.text('file-held-start'));
     } catch (e) {
       console.error(`concept rulebook file: ${e.message}`);
       hold(hash, fill(explainer.text('file-held-refused'), { reason: e.message }));
@@ -517,40 +557,37 @@ function firstLook() {
   return looked;
 }
 
-// The rulebook file saved from outside, with nothing unsaved here: it is the rows. It is brought in
-// line with the candidate facts its things and properties imply and, when it reads differently,
-// stamped as the next version (unless it carries another number); the concept rulebook follows.
-// Says what was taken, or nothing when the file was only rewritten. Runs inside a write.
+// The rulebook file saved from outside, with nothing unsaved here. When it reads differently it is the
+// new version 1: its rows are the rows, brought in line with the candidate facts its things and
+// properties imply. Nothing is written. Says what was taken, or nothing when the file was only
+// rewritten (the rows stay the version they are at). Runs inside a write.
 async function takeHub(engine) {
-  const { was, edited, undo } = ws.takeFile();
+  const { edited, undo } = ws.takeFile();
+  if (!edited) return null;                                              // rewritten, saying the same
   try {
     engines.forgetSchema();
     syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
-    const stamp = edited && ws.rulebookVersion() === was;
-    if (stamp || ws.changes().total) ws.save({ edited: stamp });
+    ws.settle(1);
   } catch (e) {
     undo();
     engines.forgetSchema();
     throw e;
   }
-  if (!edited) return null;                                              // rewritten, saying the same
-  const file = await saveConceptFile(engine);
-  // The model's rows follow the ontology's, so its file follows too, as on a Save: a file taken in is
-  // the next version in every file, and nothing is left to save. A model file that cannot be written
-  // (saved into from outside) is said, not thrown, as on a Save.
-  let model = '';
-  try {
-    const rows = town.level().save({ number: ws.rulebookVersion() });
-    if (rows) model = fill(modelText('saved-model'), { rows, file: modelFileName });
-  } catch (e) { model = e.message; }
-  return [fill(explainer.text('file-taken-hub'), { file: hubName, number: ws.rulebookVersion() }), file.message, model].filter(Boolean).join(' ');
+  remember();
+  conceptFileVersion = null;                                             // the concept form of the file before it
+  modelFileVersion = null;                                               // and the model's
+  town.forget();
+  town.level();
+  model.settle(1);
+  return fill(explainer.text('file-taken-hub'), { file: hubName, number: 1 });
 }
 
 // ------------------------------------------------------------------ a conflict: the reader chooses which version to keep
 // The rulebook file changed on disk and was not taken in by itself (there are unsaved changes here,
-// the concept file changed too, or the file was refused). Nothing is lost until the reader chooses:
-//   mine  this app's rows are saved over the file as the next version. What the file said is kept
-//         first as a version of its own (/versions.html), so it can be switched back to.
+// the concept file changed too, or the file was refused). Nothing is lost until the reader chooses,
+// and neither choice writes a file:
+//   mine  the file is version 1 now, and the rows here are kept as a version in the database, unless
+//         they say what a version already says (the file's own among them).
 //   file  the unsaved changes here are dropped and the file is taken in as it is when nothing is
 //         unsaved (takeHub).
 function conflict() {
@@ -567,43 +604,48 @@ app.post('/api/admin/conflict', route((req) => write(async () => {
   if (!ws.hubChangedOnDisk()) throw new Error(fill(explainer.text('conflict-none'), { file: hubName }));
   const engine = engineOf(req);
   if (keep === 'file') {
-    ws.use(ws.hub);                                                      // the unsaved changes go; the file is not read yet
-    model.reload();
+    ws.discard();                                                        // the unsaved changes go; the file is not read yet
+    model.discard();
     town.forget();
     const taken = await takeHub(engine);
     return { message: [explainer.text('conflict-kept-file'), taken || fill(explainer.text('conflict-file-same'), { file: hubName })].join(' '), ...fileState() };
   }
-  adopt();                                                               // the file as the app found it is a version first
-  // A file that is not a rulebook (it does not parse, it has no version) cannot be a version: said, and written over.
+  // A file that is not a rulebook (it does not parse, it has no version) cannot be version 1: said, and
+  // the rows here are kept all the same.
   let kept;
-  try { kept = fill(explainer.text('conflict-file-kept'), { number: keepAsVersion(fs.readFileSync(HUB, 'utf8'), { at: ws.rulebookVersion() }) }); }
-  catch (e) { kept = fill(explainer.text('conflict-file-not-kept'), { reason: e.message }); }
-  const saved = await saveAll(req, { overwrite: true });
-  return { ...saved, message: [fill(explainer.text('conflict-kept-mine'), { file: hubName, number: ws.rulebookVersion() }), kept, saved.concept?.message, saved.model.error].filter(Boolean).join(' '), ...fileState() };
+  try {
+    ws.takeFile({ keepRows: true });
+    rememberFile(ws.hub);
+    conceptFileVersion = null;
+    kept = explainer.text('conflict-file-kept');
+  } catch (e) { kept = fill(explainer.text('conflict-file-not-kept'), { reason: e.message }); }
+  const saved = await saveAll(req, { force: true });
+  return { ...saved, message: [fill(explainer.text('conflict-kept-mine'), { file: hubName, number: saved.version }), kept].filter(Boolean).join(' '), ...fileState() };
 })));
 
 async function takeFiles(engine) {
   await writing.catch(() => {});
   const waiting = () => {
     const hubHash = ws.hubHashOnDisk(), hash = hashOfFile(CONCEPT_FILE);
-    return { hubHash, hash, hub: hubHash !== ws.hub.hash, concept: hash !== null && hash !== conceptFileSeen };
+    const modelHash = model.hubHashOnDisk();
+    return { hubHash, hash, modelHash, hub: hubHash !== ws.hub.hash, concept: concepts.available() && hash !== null && hash !== conceptFileSeen, model: modelHash !== model.hub.hash };
   };
   // What waits for the reader is said once.
   const wait = (w, form, message) => {
-    const key = [w.hub && w.hubHash, w.concept && w.hash, message].join('|');
+    const key = [w.hub && w.hubHash, w.concept && w.hash, w.model && w.modelHash, message].join('|');
     if (told !== key) { told = key; tell(form, message, true); }
   };
   const first = waiting();
-  if (!first.hub && !first.concept) return;
+  if (!first.hub && !first.concept && !first.model) return;
   if (conceptFileSeen === undefined) return;                                   // no engine could take the first look yet
-  if (first.hub ? first.hubHash === hubRefused : conceptFileHeld?.hash === first.hash) return;   // already the reader's, and said
+  if (first.hub ? first.hubHash === hubRefused : first.concept ? conceptFileHeld?.hash === first.hash : modelFileHeld === first.modelHash) return;   // already the reader's, and said
   let taking = null;
   try {
     await write(async () => {
       const w = waiting();
-      if (!w.hub && !w.concept) return;
+      if (!w.hub && !w.concept && !w.model) return;
       if (w.hub && w.hubHash === hubRefused) return;
-      if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE))) return;
+      if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE)) || (w.model && !w.hub && !w.concept && stillBeingWritten(SDLAF_FILE))) return;
       if (w.hub && w.concept) return wait(w, 'ontology', explainer.text('files-both-changed'));
       if (w.hub && ws.changes().total) return wait(w, 'ontology', explainer.text('admin-hub-changed'));
       if (w.hub) {
@@ -612,28 +654,47 @@ async function takeFiles(engine) {
         if (message) tell('ontology', message);
         return;
       }
+      // The model's rulebook file: its stored rows are laid over the ontology like an Excel import's, and kept as the next version.
+      if (!w.concept) {
+        if (modelFileHeld === w.modelHash) return;
+        const file = modelFileName;
+        const holdModel = (why) => { modelFileHeld = w.modelHash; return wait(w, 'model', why); };
+        if (ws.changes().total) return wait(w, 'model', fill(explainer.text('file-model-waiting-unsaved'), { file }));
+        if (modelFileVersion !== ws.rulebookVersion()) return holdModel(fill(explainer.text('file-model-held-base'), { file, number: ws.rulebookVersion() }));
+        taking = { form: 'model', modelHash: w.modelHash };
+        const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
+        model.takeFile({ keepRows: true });                              // the file is what this app compares with now
+        const rows = ws.changes().total;
+        if (rows) await saveAll({ body: {} });                           // the next version, in the database
+        modelFileVersion = ws.rulebookVersion();
+        if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows, number: ws.rulebookVersion() }));
+        return;
+      }
       // The concept rulebook file.
       if (conceptFileHeld?.hash === w.hash) return;                      // already the reader's, and said
       if (ws.changes().total) return wait(w, 'concept', changedText(explainer.text('file-waiting-unsaved')));
       taking = { form: 'concept', hash: w.hash };
       const document = conceptFileText();
-      const base = (document.__meta__?.data || []).find((r) => r.MetaKey === 'rulebook-version')?.StringValue;
-      if (base == null) throw new Error('its __meta__ has no rulebook-version row, so it does not say which version of the rulebook it was saved from');
-      if (String(base) !== String(ws.rulebookVersion())) {
+      const base = conceptFileVersion;
+      if (base === null) return wait(w, 'concept', changedText(hold(w.hash, fill(explainer.text('file-held-earlier'), { file: hubName }))));
+      if (base !== ws.rulebookVersion()) {
         return wait(w, 'concept', changedText(hold(w.hash, fill(explainer.text('file-held-base'), { base, number: ws.rulebookVersion() }))));
       }
       await concepts.lay(engine, document);
       const rows = ws.changes().total;
-      if (!rows) { conceptFileSeen = w.hash; return; }                   // rewritten, saying the same
-      ws.save();
-      await writeConceptFile(engine);
+      if (rows) await saveAll({ body: {} });                             // the next version, in the database
+      conceptFileSeen = w.hash;
+      conceptFileHeld = null;
+      conceptFileVersion = ws.rulebookVersion();
+      if (!rows) return;                                                 // rewritten, saying the same
       tell('concept', fill(explainer.text('file-taken-concept'), { file: conceptFileName, rows, number: ws.rulebookVersion() }));
     });
   } catch (e) {
     // Nothing was taken (the write was undone). The file stays as it is and waits for the reader.
     if (!taking) throw e;
     console.error(`${taking.form} file saved from outside: ${e.message}`);
-    if (taking.form === 'concept') tell('concept', changedText(hold(taking.hash, fill(explainer.text('file-held-refused'), { reason: e.message }))), true);
+    if (taking.form === 'model') { modelFileHeld = taking.modelHash; tell('model', fill(explainer.text('file-model-refused'), { file: modelFileName, reason: e.message }), true); }
+    else if (taking.form === 'concept') tell('concept', changedText(hold(taking.hash, fill(explainer.text('file-held-refused'), { reason: e.message }))), true);
     else { hubRefused = taking.hubHash; tell('ontology', fill(explainer.text('file-refused-hub'), { file: hubName, reason: e.message }), true); }
   }
 }
@@ -708,7 +769,7 @@ async function townView(req) {
     texts: Object.fromEntries(s.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
     engine: id, engines: await modelEngines.list(), ms,
-    unsaved: { ontology: ws.changes().total, model: s.changes().total }, conflict: conflict(), version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, file: modelFileName,
+    unsaved: { ontology: ws.changes().total, model: s.changes().total }, conflict: conflict(), version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), file: modelFileName,
   };
 }
 app.get('/api/sdlaf', route(async (req) => { await takeFiles(engineOf(req)); return townView(req); }));
@@ -757,36 +818,58 @@ app.post('/api/admin/jobs/model-import', express.raw({ type: () => true, limit: 
 }));
 
 // ------------------------------------------------------------------ versions: switch to any, or back to only version 1
-// Switching to a version loads what it says into the rows and writes every file as that
-// version: the ontology rulebook, its concept form and the model. Its facts are laid over the
-// rulebook's current schema, as an Excel import's are (a table the version lacks keeps its rows).
+// Switching to a version loads what it says into the rows: version 1 from the rulebook file, a later
+// one from the database. No file is written. Its facts are laid over the rulebook's current schema,
+// as an Excel import's are (a table the version lacks keeps its rows).
 async function becomeVersion(n, engine) {
-  adopt();
-  const other = parseHub(versions.read(n), `version ${n}`);
-  const theirs = storedRows(other);
-  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, other.tables[name] ? theirs[name] : ws.rows(name)])));
+  const theirs = n === 1 ? first.rows : await versions.read(n);
+  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, theirs[name] ?? ws.rows(name)])));
   syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
-  ws.save({ number: n });
+  ws.settle(n);
   engines.forgetSchema();
   town.forget();
-  town.level().save({ number: n });
-  await writeConceptFile(engine);
+  town.level();
+  model.settle(n);
 }
-const versionsView = () => (adopt(), { current: ws.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-  unsaved: ws.changes().total, versions: versions.list(), conflict: conflict() });
+const versionsView = async () => ({ current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
+  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict() });
+const needVersion = async (n, given) => { if (!(await versionList()).some((v) => v.number === n)) throw new Error(`There is no version ${given}`); };
 app.get('/api/versions', route(async (req) => { await takeFiles(engineOf(req)); return versionsView(); }));
 app.post('/api/versions/:number/switch', route((req) => write(async () => {
   const n = Number(req.params.number);
-  if (!versions.list().some((v) => v.number === n)) throw new Error(`There is no version ${req.params.number}`);
+  await needVersion(n, req.params.number);
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await becomeVersion(n, engineOf(req));
-  return { ...versionsView(), message: fill(explainer.text('versions-switched'), { number: n }) };
+  return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
 app.post('/api/versions/reset', route((req) => write(async () => {
-  adopt();                                          // the file the app found is a version too, and goes with the rest
-  versions.forgetAll();
+  await versions.forgetAll();
   await becomeVersion(1, engineOf(req));
-  return { ...versionsView(), message: explainer.text('versions-reset-done') };
+  return { ...(await versionsView()), message: explainer.text('versions-reset-done') };
+})));
+
+// Make v1: a version becomes version 1. It is written into the rulebook file, the model file and the
+// concept file (the one thing in this app that writes them: the platform then builds it), and the
+// versions kept in the database until now are set aside, not deleted.
+app.post('/api/versions/:number/make-first', route((req) => write(async () => {
+  const n = Number(req.params.number);
+  if (n === 1) throw new Error(explainer.text('versions-make-first-already'));
+  await needVersion(n, req.params.number);
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  for (const [w, file] of [[ws, hubName], [model, modelFileName]]) {
+    if (w.hubChangedOnDisk()) throw new Error(`${file} changed on disk since this app loaded it: settle that first (the rulebook file's conflict, in the header), then make version ${n} the new version 1.`);
+  }
+  const engine = engineOf(req);
+  await becomeVersion(n, engine);
+  ws.writeFile();
+  remember();
+  town.forget();
+  town.level();
+  model.writeFile();
+  modelFileVersion = 1;
+  const concept = await saveConceptFile(engine);
+  await versions.setAside();
+  return { ...(await versionsView()), message: [fill(explainer.text('versions-make-first-done'), { number: n }), concept.message].filter(Boolean).join(' ') };
 })));
 
 // ------------------------------------------------------------------ the rulebook editors (each its own container)
@@ -796,10 +879,27 @@ app.post('/api/versions/reset', route((req) => write(async () => {
 // is this project's own `./start.sh --editor` (or --concept-editor): the platform's launcher,
 // which brings the editor up to date, starts the container and then follows its log for ever.
 // The launcher is let go as soon as the editor answers; the container stays.
+//
+// Where an editor runs. With Docker (a developer's machine) in a container of its own, at its own
+// port. Without it (a published site, which has one address) here, as this app's user
+// (edit-rulebook.sh --host, which start.sh runs when there is no docker), under /editor/<form>/ of
+// this app, which passes every request there on to it (EDITOR_BASE_PATH tells the editor so).
+// `url` is where a link sends a person; `probe` is where this app asks whether it answers.
+// The editors are started by this project's start.sh, which counts docker as `command -v docker`
+// does: a file on the PATH that can run. This app counts it the same way.
+const runnable = (file) => { try { fs.accessSync(file, fs.constants.X_OK); return fs.statSync(file).isFile(); } catch { return false; } };
+const hasDocker = () => (process.env.PATH || '').split(path.delimiter).some((dir) => dir && runnable(path.join(dir, 'docker')));
+const WITHOUT_DOCKER = !hasDocker();
+const editorAt = (form, flag, port) => {
+  const base = `/editor/${form}/`;
+  return WITHOUT_DOCKER
+    ? { form, flag, port, base, url: base, probe: `http://127.0.0.1:${port}${base}__boot/status` }
+    : { form, flag, port, base: null, url: `http://localhost:${port}`, probe: `http://localhost:${port}` };
+};
 const EDITORS = {
-  ontology: { form: 'ontology', url: EDITOR_UI_URL, flag: '--editor' },
-  concept: { form: 'concept', url: CONCEPT_EDITOR_UI_URL, flag: '--concept-editor' },
-  sdlaf: { form: 'sdlaf', url: SDLAF_EDITOR_UI_URL, flag: '--sdlaf-editor' },
+  ontology: editorAt('ontology', '--editor', EDITOR_UI_PORT),
+  concept: editorAt('concept', '--concept-editor', CONCEPT_EDITOR_UI_PORT),
+  sdlaf: editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT),
 };
 const editorOf = (req) => {
   const editor = EDITORS[String(req.query.form ?? '')];
@@ -817,10 +917,25 @@ async function answers(url) {
     clearTimeout(timer);
   }
 }
+// An editor without Docker answers its boot page before its build is done; it is running when the
+// page it serves is the editor itself (its state is ready, or degraded: up with a failed step).
+async function editorAnswers(editor) {
+  if (!editor.base) return answers(editor.probe);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1500);
+  try {
+    const r = await fetch(editor.probe, { signal: controller.signal });
+    return r.ok && ['ready', 'degraded'].includes((await r.json()).state);
+  } catch (e) {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 // running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | stopped
 async function editorState(editor) {
   const { form, url } = editor;
-  if (await answers(url)) return { form, url, state: 'running' };
+  if (await editorAnswers(editor)) return { form, url, state: 'running' };
   if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4) };
   if (editor.failed) return { form, url, state: 'failed', reason: editor.failed };
   return { form, url, state: 'stopped' };
@@ -838,7 +953,8 @@ function startEditor(editor) {
   editor.launcher = launching.then(() => new Promise((resolve) => {
     fs.mkdirSync(RUN_DIR, { recursive: true });
     const log = fs.createWriteStream(path.join(RUN_DIR, `editor-${editor.form}.log`));
-    const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'] });
+    const env = editor.base ? { ...process.env, EDITOR_BASE_PATH: editor.base } : process.env;
+    const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     editor.child = child;
     const keep = (data) => { log.write(data); editor.tail = [...editor.tail, ...String(data).split('\n').map((l) => l.trim()).filter(Boolean)].slice(-12); };
     child.stdout.on('data', keep);
@@ -854,7 +970,7 @@ function startEditor(editor) {
     };
     const began = Date.now();
     const watch = setInterval(async () => {
-      if (await answers(editor.url)) return settle(null);
+      if (await editorAnswers(editor)) return settle(null);
       if (Date.now() - began < EDITOR_START_LIMIT_MS) return;
       settle([`The editor did not answer at ${editor.url} within ${Math.round(EDITOR_START_LIMIT_MS / 1000)} s, so its launcher was stopped.`, ...editor.tail.slice(-6)].join('\n'));
       child.kill();
@@ -862,7 +978,7 @@ function startEditor(editor) {
     const ended = async (why) => {
       log.end();
       editor.child = null;
-      settle((await answers(editor.url)) ? null : [why, ...editor.tail.slice(-6)].join('\n'));
+      settle((await editorAnswers(editor)) ? null : [why, ...editor.tail.slice(-6)].join('\n'));
     };
     child.on('error', (e) => ended(e.message));
     child.on('close', (code) => ended(`${path.relative(PROJECT, START_SCRIPT)} ${editor.flag} ended (${code ?? 'stopped'}) before the editor answered at ${editor.url}.`));
@@ -875,7 +991,7 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => p
 app.get('/api/editor', route((req) => editorState(editorOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);
-  if (!(await answers(editor.url))) startEditor(editor);
+  if (!(await editorAnswers(editor))) startEditor(editor);
   return editorState(editor);
 }));
 
