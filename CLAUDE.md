@@ -281,6 +281,29 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
   `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
   rulebook files carry version 1: keep it so.
+- **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film
+  drilled into "Marvin is grandparent of Stan" and spent its layers on how the English is spelled). A conclusion is marked
+  as the fact that holds (`Statements.Holds` on tab 1; the conclusion flag its `FactPatterns` row names on tab 4); the card
+  or sentence that words it (`Firings.CardText`, `Words`, `Name`) is plain text and carries no mark. Tab 4 has the
+  explainer too, built from the model's own rulebook (`/sdlaf-model/explainer/`) and run on the model's own rows
+  (`GET /api/sdlaf/rows`) with the model's own generated TypeScript, which the server serves from
+  `effortless-typescript/` as the explainer's own `typescript/` folder (a folder named in `init()` is remembered for the
+  whole site and would send tab 1's witness to the model's code). A new derived value on a page gets its mark
+  (`dag(...)` in `sdlaf.js`, built from the pattern and the field, never a table name typed into the page).
+  `node --test testing/app/explainer-opens.test.mjs` holds it: every mark names a real field and row, and what opens
+  behind a conclusion contains no wording field.
+- **The ontology's own tables lead, and the rest is one fold away** (owner, 2026-11-30: "group the ontology tables at the
+  top - and then have a collapsable UI/UX section with the rest of the infrastructure tables"; a fact's line in the file
+  showed 63 values, 51 of them computed). Which tables are the ontology's own is a row of the rulebook: `__meta__`
+  `ontology-tables`, a list in the order they are shown. Tab 2's list (`admin.js`) shows those first and folds every other
+  table under "Behind the page"; the meta tables (`isMeta` in `admin-shared.js`: `ERB*` and `__meta__`) keep their switch
+  inside that section. The rulebook file page (`file.js`) opens on the same view of the file: the ontology's tables with
+  their stored fields and rows only, each other table one line until it is picked under Go to, and a switch each for the
+  computed fields and for the other tables. The file itself is not changed by any of it. A new table is "behind the
+  page" unless that row names it; never type a table's name into a page to say where it is listed. Tab 3's list
+  (`concepts.js`) does the same by what the mapping says each table is: the individuals, classes, relationships and
+  values lead, and the rest of the concept rulebook (its Schema rows, the linked tables, `__meta__`) is folded under
+  the same line. `node --test testing/app/admin-page.test.mjs` holds all three pages.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
