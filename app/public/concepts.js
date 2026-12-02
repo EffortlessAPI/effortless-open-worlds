@@ -136,7 +136,9 @@
           ? line(T('concepts-object-is'), picker('data-retarget="Object"', targetOptions(), p.range || 'Things'))
           : line(T('concepts-value-is'), `<code>${esc(T('concepts-holds-value', { datatype: p.datatype }))}</code>`),
         role === 'relationship' ? line(T('concepts-symmetric'), `<input type="checkbox" data-attribute="IsSymmetric"${a.IsSymmetric ? ' checked' : ''}>`) : '',
+        role === 'relationship' ? line(T('concepts-transitive'), `<input type="checkbox" data-attribute="IsTransitive"${a.IsTransitive ? ' checked' : ''}>`) : '',
         line(T('concepts-inverse-of'), picker('data-attribute="InverseOf"', propertyOptions(name), a.InverseOf, T('concepts-none'))),
+        line(T('concepts-subproperty-of'), `<input type="text" data-attribute="SubPropertyOf" value="${esc(a.SubPropertyOf)}" placeholder="${esc(T('concepts-disjoint-placeholder'))}">`),
         line(T('concepts-chain'), `${picker('data-attribute="ChainFirst"', propertyOptions(), a.ChainFirst, T('concepts-none'))} <i>${esc(T('concepts-chain-then'))}</i> ${picker('data-attribute="ChainSecond"', propertyOptions(), a.ChainSecond, T('concepts-none'))}`),
         line(T('concepts-disjoint-with'), `<input type="text" data-attribute="DisjointWith" value="${esc(a.DisjointWith)}" placeholder="${esc(T('concepts-disjoint-placeholder'))}">`),
         line(T('concepts-user-addable'), `<input type="checkbox" data-attribute="IsUserAddable"${a.IsUserAddable ? ' checked' : ''}>`),
@@ -193,7 +195,10 @@
   const asked = (name) => stored(name).filter((f) => !(f.name === keyOf(name) && (info(name).role === 'class' || isFacts(info(name).role))));
 
   function renderGrid() {
-    const name = current, t = info(name), fields = stored(name), rows = table(name).data;
+    // Rows are shown in the order of their keys (owner, 2026-12-01: "always sort by the id or name column"). An edit to a
+    // fact is a new statement, made after the others, so in the mapping's own order the row just edited jumped to the end.
+    const name = current, t = info(name), fields = stored(name);
+    const rows = [...table(name).data].sort((a, b) => String(a[t.key] ?? '').localeCompare(String(b[t.key] ?? '')));
     const fixedRows = t.role === 'attributes';
     const needle = $('filter').value.trim().toLowerCase();
     const matching = needle ? rows.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : rows;
