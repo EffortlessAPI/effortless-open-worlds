@@ -18,6 +18,7 @@ import { syncCandidates } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
+import { createTownOntology } from './lib/town-ontology.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
 import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
 
@@ -583,6 +584,15 @@ function firstLook() {
     const usable = (await engines.list()).find((e) => e.ok);
     if (!usable) { looked = null; return; }
     const engine = engines.get(usable.id);
+    // The town model is the whole truth (owner, 2026-12-02): its file's facts are the facts. Laid over the rows the
+    // ontology rulebook file gave, they change nothing when the two files are level (the build keeps them so:
+    // the step townfacts); otherwise her ontology's rows follow the town, and that is version 1.
+    const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
+    if (wrote) {
+      ws.settle(1);
+      model.settle(1);
+      console.log(`The town model's file (${modelFileName}) says ${wrote} row(s) the ontology rulebook file does not: her ontology follows the town.`);
+    }
     const hash = hashOfFile(CONCEPT_FILE);
     conceptFileSeen = null;
     if (hash === null) return;
@@ -826,6 +836,37 @@ app.post('/api/sdlaf/edit', route((req) => write(async () => {
 app.get('/api/sdlaf/rows', route(async () => town.level().data));
 app.post('/api/sdlaf/conformance', route(async () => { town.level(); return modelEngines.compare(); }));
 
+// The town as an ontology (rulebook-to-ontology's own runtime over the live rows) and its two readings: what
+// OWL 2 RL concludes in the open world, and what SHACL finds over the rows in hand. A case is asked of a copy.
+const townOntology = createTownOntology({
+  runtimeDir: path.join(SDLAF_DIR, 'ontology', 'runtime'),
+  document: (rows) => rulebookWithRows(model.hub, rows),
+});
+const townRows = () => town.level().data;
+const townKey = (table) => {
+  const t = town.level().tables[table];
+  if (!t) throw new Error(`The town has no table ${table}`);
+  return t.key;
+};
+app.get('/api/sdlaf/ontology', route(async () => {
+  const { reading, from, ontology } = await townOntology.read(townRows());
+  return { reading, from, properties: ontology.Properties.data, axioms: ontology.PropertyAxioms.data,
+    classes: ontology.Things.data.filter((t) => t.Kind === 'class') };
+}));
+app.get('/api/sdlaf/ontology.ttl', async (req, res) => {
+  try { res.type('text/turtle').attachment(`${SDLAF_SLUG}.ttl`).send((await townOntology.read(townRows())).ttl); } catch (e) { res.status(500).type('text/plain').send(e.message); }
+});
+app.get('/api/sdlaf/shapes.ttl', async (req, res) => {
+  try { res.type('text/turtle').attachment(`${SDLAF_SLUG}.shapes.ttl`).send((await townOntology.read(townRows())).shapes); } catch (e) { res.status(500).type('text/plain').send(e.message); }
+});
+app.post('/api/sdlaf/ontology/case', route(async (req) => {
+  const row = town.level().rows('WorldCases').find((r) => r.WorldCaseId === req.body.case);
+  if (!row) throw new Error(`The town has no case ${req.body.case}`);
+  let edits = [];
+  if (row.Edits) { try { edits = JSON.parse(row.Edits); } catch (e) { throw new Error(`WorldCases ${row.WorldCaseId}: its Edits are not JSON (${e.message})`); } }
+  return { case: row, edits, ...(await townOntology.ask(townRows(), edits, townKey)) };
+}));
+
 // The model in Excel, both ways, by the same catalog tools and the same kind of job as the ontology's
 // workbook. What an imported workbook says is stated back as her facts, like any edit made on the page.
 app.post('/api/admin/jobs/model-export', route(async () => {
@@ -1042,7 +1083,8 @@ app.post('/api/editor/start', route(async (req) => {
 }));
 
 app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/rulebook-explainer-dag'), { maxAge: 0 }));
-app.use('/rulespeak', express.static(path.join(PROJECT, 'rulespeak')));
+// /rulespeak (the documentation) is app/public/rulespeak: its build step writes inside the app's folder, so a published
+// stage, which has no generated file from outside it, makes the page at publish (effortless.json, rulebooktorulespeak).
 app.use('/effortless-xlsx', express.static(path.join(PROJECT, 'effortless-xlsx')));
 app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 // The concept rulebook's folder: its file, its documentation and its explainer, as the build wrote them.

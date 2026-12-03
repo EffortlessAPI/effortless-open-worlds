@@ -142,7 +142,9 @@ of a symmetric property, a chain over a chained property) gave a wrong answer in
 - **No rule concludes that a thing is linked to itself** (her reasoner refuses those: `add` returns
   when subject and object are the same). OWL does conclude such links, and what follows from them.
   That is the one place this ontology and an OWL reasoner part ways, and it is written down in the
-  README and counted by the reasoner test, never hidden.
+  README and counted by the reasoner test, never hidden. It is decided (owner, 2026-12-01, asked whether
+  to keep her rule or conclude self links like OWL: "just follow hers"): do not add self links, and do
+  not offer to.
 
 ## What this rebuild added to her ontology (2026-12-01)
 
@@ -249,6 +251,45 @@ them there. See "Two forms of one rulebook" in the README.
   covers it on each engine, through Excel and through the file;
   `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
 
+## The town model is the whole truth; her ontology is one projection of it (2026-12-02)
+
+Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`talismans-southpark-sdlaf/`) says what
+each of its tables and fields is in the ontology, in its own `ERBTables` and `ERBFields` rows (Parenthoods is the
+property isParentOf with the inverse isChildOf, a subproperty of isAncestorOf and disjoint with isSpouseOf; Marriages
+and Friendships are symmetric; Grandparenthoods is the chain; Ancestries is transitive; the grade and role records
+state their rows switched on). Its build step `rulebooktoontology` runs the catalog tool `rulebook-to-ontology`,
+which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
+`testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
+(`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
+functional, one cell). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
+
+Tab 4's "The town as an ontology" (`app/lib/town-ontology.mjs`, `/api/sdlaf/ontology*`) runs that runtime over the
+LIVE rows: the properties with their axioms and where each came from, the open-world reading (OWL 2 RL, owlrl) and
+the closed-world one (SHACL over the rows in hand, before and after the conclusions), and the `WorldCases` rows of
+the town: each makes its `Edits` on a copy and asks both readings. Its words are the town's `PageTexts`.
+`node --test testing/app/town-ontology.test.mjs` holds it.
+
+**The town's file is where the facts come from.** The project's build starts with the step `townfacts`
+(`talismans-southpark-sdlaf/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
+written from the town file before anything is built from it. The app's first look (`firstLook` in `server.js`) lays
+the town file's facts over the rows before the first answer: when the two files are level nothing changes; when the
+town says more, her ontology follows, as version 1. While the app runs, an edit on any tab is the same facts in both
+(`town.edit` states the town's rows as her facts; an edit on tabs 1-3 is re-made into the town by `town.level()`),
+and Make v1 writes both files. `testing/app/town-ontology.test.mjs` holds that a fact only the town file states is on
+her page.
+
+**Subclass (2026-12-02).** Her ontology's `Things.SubClassOf` names a class's broader class, and the Subclass rule
+(our addition, off in her seed, `Rules.IsAddition`) concludes "x is a D" from "x is a C" when C is a kind of D
+(`app/lib/candidates.mjs` writes its rule applications). Her seed has no class with a broader class, so tab 1 is hers
+screen for screen; a class added on tabs 2-3 or in OWL (`rdfs:subClassOf` between two of the ontology's own classes,
+read by `ontology_owl`) brings it in. The town says it in `ERBFields` (`Individuals.IsAssertedStudent` is a type field
+of the class Student, SubClassOf Person), which reaches the town's OWL and its open-world reading (the case "A kind of
+a kind"), not her page: Student is not one of her classes.
+
+**Drag and drop on tab 4's graph.** Drop one person on another and pick what links them (a link pattern of
+`FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
+Its words are the town's `PageTexts` (`link-*`). `testing/app/town-ontology.test.mjs` drives it in headless Chrome.
+
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
 The app is four tabs, ordered from her page to the model, with the same header on every page
@@ -283,10 +324,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **`FactPatterns` (a table of the SDLAF rulebook) is the contract**: where each kind of fact
   lives and which flag shows each kind of conclusion. The mapping, the page and the tests read
   those rows. Never name an SDLAF table or field in `app/` code; add or change a pattern row.
-- **The ontology rulebook stays the store of facts.** The model's rows (`model` in
-  `server.js`) are re-made from it whenever it changes (`town.level()`); an edit to the
-  model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
-  neither. The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
+- **The town's file is where the facts come from; the two stay level while the app runs.** The model's
+  rows (`model` in `server.js`) are re-made from her ontology's rows whenever they change (`town.level()`);
+  an edit to the model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
+  neither. At start and at build, the town file is laid first (see "The town model is the whole truth"). The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
 - **Make v1 writes both files** (and the concept file); Save writes none (see "The rulebook's
   versions"). `node tools/ontology-to-sdlaf.mjs --check` in the SDLAF folder says whether the two
@@ -398,6 +439,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
   so in the mapping's own order the row just edited jumped to the end (owner, 2026-12-01: "always sort by the id or
   name column"). Tab 2 shows the file's own order, which an edit never changes. `node --test
   testing/app/admin-page.test.mjs` holds all three pages.
+- **A test asks `tempDir(prefix)` (in `testing/her-app/lib.mjs`) for a temporary folder, and never calls
+  `fs.mkdtempSync` itself**: the folder is removed when the test's process ends. Until 2026-12-02 no test removed
+  its folders; 2,486 of them (1.8 GB) filled the disk, Docker Desktop stopped and a test failed with "No space left
+  on device". `node --test testing/app/temp-folders.test.mjs` holds it.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
@@ -405,9 +450,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Loading the database**: the build's last step (`init-db`, `scripts/reset-project-db.py`) drops, creates and
   loads `erb_talismans_southpark_ontology`; `python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db`
   does the same without a build. (Until 2026-11-26 the step failed on most builds; this note said so until 2026-12-01.)
-- **The documentation step calls `rulebook-to-documentation` itself** and writes `rulespeak/documentation.*`: the
-  forwarding `rulebook-to-rulespeak` answers "no files" for all 16 languages of this rulebook (root finding `cr-29-03`).
-  The step keeps the name `rulebooktorulespeak`, which the canonical project shape looks for.
+- **The documentation step writes inside the app's folder** (`app/public/rulespeak/`, served at `/rulespeak/`): the
+  28 MB page is not committed, and a published stage has only what is committed plus what the steps inside the app's
+  folder make at publish. Written to the project root it answered 404 on the published site (2026-12-02). Anything
+  generated, not committed and served by the app goes inside `app/`.
+- **The documentation step calls `rulebook-to-documentation` itself** and writes `documentation.*` there: the
+  forwarding `rulebook-to-rulespeak` answered "no files" for all 16 languages of this rulebook (root finding `cr-29-03`:
+  it ran out of memory; fixed and published as v2026.12.01.2346, which hands back all 16). The step stays as it is: it
+  is the same tool, called directly. It keeps the name `rulebooktorulespeak`, which the canonical project shape looks for.
 - **Start the app in the foreground** (`./start.sh`). A detached server is refused by
   Postgres.app's client check and the Postgres engine reports itself unavailable.
 - **The rulebook editor** runs in its own container with its own database, on ports
@@ -477,12 +527,13 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
-- `ontology/` the ontology as OWL (a build output; never name a step's folder after a conformance substrate, such as
-  `owl`, `python` or `xlsx`: the harness takes the folder's name for the substrate to grade, and on 2026-12-01 a folder
-  named `owl` had the open-source owl substrate graded against this project at 74.8%). `tools/` this project's own scripts: `sync-candidates.mjs`,
-  `set-rounds.py`, `publish-namespace.py`.
+- `ontology/` the ontology as OWL (a build output of `oss-ontology-rulebook-to-owl`, which no conformance substrate
+  grades). It was `owl/` for a few hours on 2026-12-01 and the open-source owl substrate was graded against this
+  project at 74.8%, because the harness then took a step's folder name for the substrate; since 2026-12-02 a step is
+  graded as the tool it names (root CLAUDE.md), so a folder's name decides nothing. `tools/` this project's own
+  scripts: `sync-candidates.mjs`, `set-rounds.py`, `publish-namespace.py`.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
-  `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
+  `postgres-bootstrap/`, `app/public/rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.
 - `bootstrap/` is the earlier chat session's output (a first rulebook read off a
   screenshot, its workbook, docs and OWL). It is history, not input to the build.
