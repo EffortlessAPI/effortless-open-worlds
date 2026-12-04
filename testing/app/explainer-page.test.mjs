@@ -22,8 +22,12 @@ test('Tab 1 is one page: her explainer, with the header, on the engine picked th
     await page.until(`document.body.dataset.engine && document.querySelector('#steps [aria-current="page"]')`, 'the page names the engine computing it');
     assert.equal(await page.run(`location.pathname + location.search`), '/', 'an old link lands on tab 1');
     assert.equal(await page.run(`document.body.dataset.engine`), 'typescript', 'a first visit: TypeScript');
-    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), "1 · Talisman's explainer");
-    assert.equal(await page.run(`document.querySelectorAll('#steps .step').length`), 4, 'four tabs');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), "Talisman's explainer");
+    // Owner, 2026-12-03: her explainer and the town are two sides of one coin, with Flip between them; the concept
+    // form, the ontology form and the OWL and SHACL follow, down the line.
+    assert.equal(await page.run(`document.querySelectorAll('#steps .coin-group .step').length`), 2, 'two faces of the coin');
+    assert.equal(await page.run(`document.querySelector('#steps .coin-group .flip').getAttribute('href')`), '/sdlaf.html', 'Flip turns her explainer over to the town');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .down-the-line .step')].map((t) => t.getAttribute('href'))`), ['/concepts.html', '/admin.html', '/owl.html'], 'then down the line');
     assert.equal(await page.run(`!!document.getElementById('bar').offsetParent && !!document.getElementById('save').offsetParent`), true, 'the engine and Save are on tab 1 too');
     assert.equal(await page.run(`document.querySelectorAll('#hood-line [data-er-dag]').length`), 4, 'the town in four answers (facts, conclusions, consistent, nothing left to conclude), each one you can hover');
     assert.equal(await page.run(`!!document.querySelector('[data-mode], .tools-only, #hood-counts')`), false, 'no second mode of the page');
@@ -48,7 +52,7 @@ test('Tab 1 lists the two added rules apart from her five, and marks what they c
   try {
     await page.until(`document.querySelectorAll('#rules input[data-rule]').length`, 'her rules');
     assert.equal(await page.run(`document.querySelectorAll('#rules input[data-rule]').length`), 5, 'her five rules, and no other, in her list');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#added-rules-list .rule-name')].map((e) => e.textContent)`), ['Subproperty', 'Transitive']);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#added-rules-list .rule-name')].map((e) => e.textContent)`), ['Subproperty', 'Transitive', 'Subclass']);
     assert.equal(await page.run(`!!document.querySelector('#added-rules.effortless-note .effortless-tag') && !document.getElementById('added-rules').hidden`), true, 'tagged as ours');
     assert.equal(await page.run(`[...document.querySelectorAll('#added-rules-list input')].some((i) => i.checked)`), false, 'switched off, like hers');
     assert.equal(await page.run(`document.getElementById('incomplete-note').hidden`), true, 'nothing is left to conclude, so nothing says otherwise');
@@ -90,6 +94,33 @@ test('The header asks HermiT and offers the ontology as OWL', async () => {
     const said = await page.until(`(() => { const t = document.getElementById('conformance').textContent; return t && !t.startsWith('Asking') ? t : ''; })()`, 'HermiT\'s answer');
     // Where HermiT can be asked it agrees (three child-of conclusions on top of the seven stated links); where it cannot, the page says why.
     assert.match(said, /HermiT, a description-logic reasoner, read this ontology as OWL and concludes what this page concludes: the same 10 facts hold\.|HermiT could not be asked: /);
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// Owner, 2026-12-03: "'He and his one fact stand out' - that totally happens on the graph side of the page, but ALL of
+// the facts are still highlighted in the list of facts on the right. Those should also disable/dim the facts that are
+// not highlighted in the graph." Picking someone in the graph dims, in the list of facts, every fact the graph dims.
+test('Tab 1: picking someone in the graph dims the facts about everyone else, in the list too', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env });
+  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  const dimmed = `[...document.querySelectorAll('#facts input[data-fact]')].filter((b) => b.closest('li').classList.contains('dim')).map((b) => b.dataset.fact).sort()`;
+  const pick = (who) => page.run(`document.querySelector('#graph [data-node="${who}"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`);
+  try {
+    await page.until(`document.querySelector('#graph [data-node="Marvin"]') && document.querySelectorAll('#facts input[data-fact]').length`, 'her graph and her list of facts');
+    assert.deepEqual(await page.run(dimmed), [], 'nobody picked: nothing is dimmed');
+    const { facts, edges } = await app.api('GET', '/api/page');
+    const his = new Set(edges.filter((e) => e.subject_node_key === 'Marvin' || e.object_node_key === 'Marvin').map((e) => e.statement_id));
+    const expected = facts.map((f) => f.statement_id).filter((id) => !his.has(id)).sort();
+    assert.ok(expected.length && expected.length < facts.length, 'Marvin has a fact of his own, and the town has others');
+    await pick('Marvin');
+    await page.until(`document.querySelector('#graph [data-node="Marvin"]').classList.contains('sel')`, 'Marvin picked');
+    assert.deepEqual(await page.run(dimmed), expected, 'every fact the graph dims is dimmed in the list');
+    await pick('Marvin');
+    await page.until(`!document.querySelector('#graph [data-node="Marvin"]').classList.contains('sel')`, 'Marvin let go');
+    assert.deepEqual(await page.run(dimmed), [], 'and nothing is dimmed again');
   } finally {
     app.stop();
     await page.close();
