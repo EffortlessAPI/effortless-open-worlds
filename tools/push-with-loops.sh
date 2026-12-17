@@ -15,8 +15,11 @@
 set -e
 REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$REPO"
-B=effortless-loops-talismans-southpark-ontology; F=rulebook-examples/talismans-southpark-ontology/effortless-rulebook/effortless-rulebook.json
+# The project is its own repository (EffortlessAPI/talismans-towns, since 2026-12-17), so the rulebook is at its root. The one layout of a rulebook file is
+# the platform's (effortless-rulebooks' scripts/rulebook_layout.py), reached two folders up, where this repository sits as a sub-repo of that one.
+B=effortless-loops-talismans-southpark-ontology; F=effortless-rulebook/effortless-rulebook.json; LAYOUT="$REPO/../../scripts/rulebook_layout.py"
 stop() { echo "$*" >&2; exit 1; }
+[ -f "$LAYOUT" ] || stop "$LAYOUT is not there: this checkout is not inside effortless-rulebooks, where the rulebook's layout script is"
 [ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || stop "this checkout is on $(git rev-parse --abbrev-ref HEAD), not $B"
 OLD=$(git rev-parse -q --verify "origin/$B" || true)
 git fetch -q origin
@@ -51,7 +54,7 @@ P
   MINE=$(git rev-parse HEAD)
   git merge -q -X ours --no-edit -m "Take the Loops engine's rulebook commits into this line of work: the same stored rows and fields as here, so the rulebook stays as laid out here" origin/$B
   git show "$MINE:$F" > "$F"
-  python3 scripts/rulebook_layout.py --check "$F"
+  python3 "$LAYOUT" --check "$F"
   git diff --quiet -- "$F" || git commit -q -m "The ontology rulebook as laid out here (same rows and fields as the engine's copy)" -- "$F"
 fi
 
@@ -66,7 +69,7 @@ if git diff --quiet origin/main HEAD; then echo "nothing here that main lacks: n
 BODY="$(printf 'Squash and merge this: main takes no merge commits.\n\nThe changes, oldest first:\n\n'; git log --reverse --no-merges --format='- %s' origin/main..HEAD | grep -v -e "(git)$" -e '^- The ontology rulebook as laid out here' -e "^- Take the Loops engine's rulebook" -e '^- Take main into')"
 PR=$(gh pr list --head "$B" --base main --state open --json url -q '.[0].url')
 if [ -z "$PR" ]; then
-  PR=$(gh pr create --base main --head "$B" --title "South Park: the Loops line of work, $(date +%Y-%m-%d)" --body "$BODY")
+  PR=$(gh pr create --base main --head "$B" --title "Towns: the Loops line of work, $(date +%Y-%m-%d)" --body "$BODY")
   echo "OPENED $PR"
 else
   gh pr edit "$PR" --body "$BODY" >/dev/null && echo "UPDATED $PR"

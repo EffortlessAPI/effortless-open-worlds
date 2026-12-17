@@ -3,6 +3,17 @@
 This project follows the Effortless Rulebook (ERB) methodology. Load the
 `effortless-orchestrator` skill first, and read the repo root's `CLAUDE.md`.
 
+## This project is a repository of its own (2026-12-17)
+
+`EffortlessAPI/talismans-towns` (private), moved out of `effortless-rulebooks` with its history (main's, 151 commits). It is
+checked out where it always was, `effortless-rulebooks/rulebook-examples/talismans-southpark-ontology`, as a sub-repo of that
+repository, and it still borrows the platform from there by path (`../../orchestration`, `../../scripts`): a clone of this
+repository alone runs the app (`app/platform/` carries what a published site needs) but cannot build or run every test until
+`TOWNS-PLAN.md` step 7. Commit and push HERE (`git` in this folder is this repository; `tools/push-with-loops.sh` as before);
+`effortless-rulebooks` only records which commit of this repository it points at (`git add rulebook-examples/talismans-southpark-ontology`
+there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
+`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, South Park out of every name.
+
 ## What this project is
 
 Jessica Talisman's interactive South Park Ontology Explainer

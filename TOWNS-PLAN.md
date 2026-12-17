@@ -1,6 +1,6 @@
 # From one South Park project to Effortless Towns
 
-Agreed with the owner on 2026-12-17. Nothing below is done yet. This file is the plan a session starts from; update
+Agreed with the owner on 2026-12-17. **Done so far: steps 1, 2 and the checkout's half of 3** (see "Where it stands" at the end). This file is the plan a session starts from; update
 it as steps land, and delete it when the last one has.
 
 ## What the owner asked for
@@ -90,3 +90,21 @@ Each step is tested and live before the next begins.
 7. **Last**: publish town files (ontologies.effortlessapi.com, effortlessapi.com/talismans-towns/); make the new
    repository build with no big repository around it (what it borrows arrives through published tools, the way
    `rulebook-to-ontology` hands over its runtime: never a copy); rename the live names.
+
+## Where it stands
+
+- **2026-12-17, steps 1 and 2 done.** The Loops pull request (#19 of effortless-rulebooks) was squashed into main; this
+  repository was made from main's history of the folder (151 commits, the tip's content identical to the folder's; every
+  file of every commit scanned for keys and tokens, none found). It is private, takes only squash merges into main and
+  has the ruleset "main is a straight line". The Effortless Loops GitHub app is installed on every repository of the
+  organisation, this one included.
+- **Step 3, the checkout: done.** The folder was made a checkout of this repository in place (every file on disk kept:
+  build output, node_modules, the running apps), and effortless-rulebooks holds it as a sub-repo. The Claude sessions did
+  not have to move: the folder's path is the same. They move when the folder is renamed (step 6).
+- **Step 3, the platform: open.** effortlessapi.com still links the project to effortless-rulebooks
+  (`github_project_links`: repo, base branch, rulebook path, pull request). The platform follows a repository that was
+  RENAMED (`followRename`) and a rulebook that moved inside its repository (`relinkRulebookPath`), not a project folder
+  that became another repository. Until it does, a publish's git step (the branch, the pull request, publish to main)
+  goes to the old repository and fails, in the publish's log; the release itself is built from the folder.
+- **Order changed:** the folder and the project are renamed (step 6's rename) BEFORE effortless-rulebooks' history is
+  rewritten (step 5), so the sub-repo's path is not itself something to scrub.
