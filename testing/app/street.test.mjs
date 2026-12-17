@@ -806,6 +806,26 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
   } finally { await page.close(); app.stop(); }
 });
 
+// The three layers (owner, 2026-12-17): a town may say more than the street can draw. "If there is a court, it should be something that's classified as a
+// building, but it does not show up in the middle of the street view until the UI/UX can support other kinds of buildings", and "the UI does not assume
+// they are a person or a school". A thing stated to be of a class the street has no drawing for (a Courthouse, a Bandstand) is in town and is LISTED as
+// what it is (plan.others); it is no person, lives in no house, is no school and no empty building. Somebody stated to be of such a class who is also a
+// person (a Judge, a Teacher) is a person like any other.
+test('a thing of a class the street does not draw is listed as in town, and is never drawn as a person, a house, a school or an empty building', () => {
+  const view = town({ people: ['Judge', 'Clerk', 'Court', 'Jail'], schools: ['Elementary'], spouses: [['Judge', 'Clerk']], attends: [],
+    said: [['Court', 'isA', 'Courthouse'], ['Jail', 'isA', 'Jail'], ['Jail', 'isA', 'Building'], ['Judge', 'isA', 'Judge'], ['Judge', 'presidesAt', 'Court']] });
+  view.tables.Individuals.rows.find((r) => r.IndividualId === 'Judge').IsPerson = true;          // stated a Person too
+  const p = plan(view);
+  assert.deepEqual(p.others, [{ id: 'Court', label: 'Court', image: null, types: ['Courthouse'] }, { id: 'Jail', label: 'Jail', image: null, types: ['Jail', 'Building'] }], 'the courthouse and the jail are in town, as what they are');
+  assert.deepEqual(p.people.map((x) => x.id).sort(), ['Clerk', 'Judge'], 'a judge is a person; a courthouse is not');
+  assert.deepEqual(homes(p), ['Clerk+Judge'], 'and nobody lives in a house with the courthouse, nor it in one of its own');
+  assert.deepEqual(p.structures.map((x) => x.id), ['Elementary'], 'it is no school and no building of the street');
+  assert.deepEqual([p.empty, p.unknowns], [[], []], 'and neither an empty building nor an unknown person');
+  // Once somebody attends it, it is a place the street knows (a building, or a school when the rule concludes it): the street draws that.
+  const attended = town({ people: ['Kid', 'Court'], attends: [['Kid', 'Court']], said: [['Court', 'isA', 'Courthouse']] });
+  assert.deepEqual([plan(attended).others, plan(attended).structures.map((x) => [x.id, x.kind])], [[], [['Court', 'building']]]);
+});
+
 // What the street can draw (owner, 2026-12-13): "The UI just shows what it is given ... But has no understanding of what gives someone a sibling, or what makes someone
 // a juggler, or a bus rider." Each drawing the street can do is a feature of the town's StreetFeatures catalog (key); which are off is the town's (a field of
 // its world row each; the street's gear writes them): plan(view, { off }) takes the ids. An off feature is not drawn and has no effect on the plan, while the fact is still in the model.

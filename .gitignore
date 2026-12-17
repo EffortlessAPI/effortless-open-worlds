@@ -23,6 +23,8 @@ app/public/town-docs/error.txt
 # What the root of effortless-rulebooks ignored for this folder while the project lived there (until 2026-12-17).
 **/__pycache__/
 **/effortless-typescript/dist/
+# ... but the project's own generated TypeScript is committed: the app imports it, and a published stage has only what is committed.
+!/effortless-typescript/dist/
 **/effortless-typescript/package-lock.json
 **/.build-manifest.json
 **/.applied-manifest.json

@@ -475,6 +475,7 @@ SELECT
   t.range_class,                                                                -- The class of the individual an object property points at, if her ontology says one.
   t.has_one_current_value,                                                      -- Her ontology keeps one current value of the property per individual.
   t.is_symmetric,                                                               -- Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded).
+  t.is_carried,                                                                 -- A kind of fact a town brought with it that the platform does not model (her Properties.IsCarried): the model has no table, no rule and no drawing for it. It arrives switched off with its facts kept, and is listed with what the town carries.
   t.sort_order,                                                                 -- Position among her properties.
   calc_other_properties_value_is_individual(t.other_property_id) AS value_is_individual,-- Its values are individuals of the town (an object property), not values such as a colour.
   calc_other_properties_count_of_stated_facts(t.other_property_id) AS count_of_stated_facts-- Stated facts that use the property.
@@ -495,6 +496,7 @@ SELECT
   calc_property_definitions_grandparent_defined_unit(t.property_definition_id) AS grandparent_defined_unit,-- 1 when this row is isGrandparentOf and it is in the town's ontology.
   calc_property_definitions_ancestor_defined_unit(t.property_definition_id) AS ancestor_defined_unit,-- 1 when this row is isAncestorOf and it is in the town's ontology.
   t.pick_group,                                                                 -- The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.
+  t.is_carried,                                                                 -- A kind of fact a town brought with it that the platform does not model (her Properties.IsCarried): the model has no table, no rule and no drawing for it. It arrives switched off with its facts kept, and is listed with what the town carries.
   t.sort_order                                                                  -- Position among her properties.
 FROM property_definitions t;
 

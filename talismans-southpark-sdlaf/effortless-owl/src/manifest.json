@@ -418,6 +418,7 @@
         "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass",
         "HasOneCurrentValue": "https://example.org/south-park-ontology-in-sdlaf#hasOneCurrentValue",
         "IsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#isSymmetric",
+        "IsCarried": "https://example.org/south-park-ontology-in-sdlaf#isCarried",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder",
         "ValueIsIndividual": "https://example.org/south-park-ontology-in-sdlaf#valueIsIndividual",
         "CountOfStatedFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedFacts"
@@ -435,6 +436,7 @@
         "GrandparentDefinedUnit": "https://example.org/south-park-ontology-in-sdlaf#grandparentDefinedUnit",
         "AncestorDefinedUnit": "https://example.org/south-park-ontology-in-sdlaf#ancestorDefinedUnit",
         "PickGroup": "https://example.org/south-park-ontology-in-sdlaf#pickGroup",
+        "IsCarried": "https://example.org/south-park-ontology-in-sdlaf#isCarried",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     },

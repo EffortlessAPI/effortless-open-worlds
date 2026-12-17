@@ -28,6 +28,9 @@
       "fields": {
         "GraphId": "https://example.org/talismans-south-park-ontology-explainer#graphId",
         "Label": "https://example.org/talismans-south-park-ontology-explainer#label",
+        "TownId": "https://example.org/talismans-south-park-ontology-explainer#townId",
+        "TownDescription": "https://example.org/talismans-south-park-ontology-explainer#townDescription",
+        "TownSource": "https://example.org/talismans-south-park-ontology-explainer#townSource",
         "LiteralQuote": "https://example.org/talismans-south-park-ontology-explainer#literalQuote",
         "LiteralTypeMarker": "https://example.org/talismans-south-park-ontology-explainer#literalTypeMarker",
         "BuiltInSourceText": "https://example.org/talismans-south-park-ontology-explainer#builtInSourceText",
@@ -104,6 +107,7 @@
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
         "Portrait": "https://example.org/talismans-south-park-ontology-explainer#portrait",
         "SubClassOf": "https://example.org/talismans-south-park-ontology-explainer#subClassOf",
+        "IsCarried": "https://example.org/talismans-south-park-ontology-explainer#isCarried",
         "PortraitName": "https://example.org/talismans-south-park-ontology-explainer#portraitName",
         "PortraitPage": "https://example.org/talismans-south-park-ontology-explainer#portraitPage",
         "PortraitImage": "https://example.org/talismans-south-park-ontology-explainer#portraitImage",
@@ -153,6 +157,7 @@
         "IsSymmetric": "https://example.org/talismans-south-park-ontology-explainer#isSymmetric",
         "IsTransitive": "https://example.org/talismans-south-park-ontology-explainer#isTransitive",
         "IsOutOfOntology": "https://example.org/talismans-south-park-ontology-explainer#isOutOfOntology",
+        "IsCarried": "https://example.org/talismans-south-park-ontology-explainer#isCarried",
         "PickGroup": "https://example.org/talismans-south-park-ontology-explainer#pickGroup",
         "DomainClass": "https://example.org/talismans-south-park-ontology-explainer#domainClass",
         "RangeClass": "https://example.org/talismans-south-park-ontology-explainer#rangeClass",
@@ -510,6 +515,20 @@
         "Form": "https://example.org/talismans-south-park-ontology-explainer#form",
         "FileKind": "https://example.org/talismans-south-park-ontology-explainer#fileKind",
         "OpensAlone": "https://example.org/talismans-south-park-ontology-explainer#opensAlone",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
+    "TownTemplates": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#TownTemplates",
+      "keyField": "TownTemplateId",
+      "fields": {
+        "TownTemplateId": "https://example.org/talismans-south-park-ontology-explainer#townTemplateId",
+        "Label": "https://example.org/talismans-south-park-ontology-explainer#label",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "File": "https://example.org/talismans-south-park-ontology-explainer#file",
+        "IsDefault": "https://example.org/talismans-south-park-ontology-explainer#isDefault",
+        "IsRandom": "https://example.org/talismans-south-park-ontology-explainer#isRandom",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
@@ -872,9 +891,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 165,
+    "derivedFields": 166,
     "fromAbsence": 95,
-    "neverFromAbsence": 70,
+    "neverFromAbsence": 71,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

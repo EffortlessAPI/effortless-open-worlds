@@ -2727,6 +2727,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_symmetric FROM other_properties WHERE other_property_id = p_other_property_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_other_properties_is_carried
+-- Helper function: Get IsCarried from OtherProperties by OtherPropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_other_properties_is_carried(p_other_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_carried FROM other_properties WHERE other_property_id = p_other_property_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_other_properties_sort_order
 -- Helper function: Get SortOrder from OtherProperties by OtherPropertyId
 -- Used for join-free cross-table references in aggregations

@@ -67,7 +67,8 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual([home.who.email, home.who.admin], ['wendy@example.org', false]);
     assert.deepEqual(home.towns.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first town', [[1, 'The starter town']]]], 'a starter town with a first house');
     assert.ok(home.towns[0].houses[0].data.people.some((p) => p.label === 'Stan'), 'the house says who is in town');
-    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['file', 'The starter town']], 'the one template every site has');
+    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['town:bremen-musician-town', 'Bremen Musician Town'], ['town:st-petersburg', 'St. Petersburg'], ['town:plainville', 'Plainville'], ['town:ascii-town', 'ASCII Town'], ['town:emoji-town', 'Emoji Town']], 'the towns the platform ships with (the rulebook\'s TownTemplates rows)');
+    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[true, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
     assert.equal(home.towns[0].houses[0].hash, (await wendy.ok('GET', '/api/home')).towns[0].houses[0].hash);
     assert.equal((await wendy.ok('GET', '/api/home')).towns.length, 1, 'asked again, she still has one town');
     // the front runs no town of its own: the site's other routes answer nobody
@@ -205,8 +206,8 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
     assert.equal((await wendy.ask('POST', '/api/copies/site/pull')).body.error.includes('not open any more'), true);
     // she sees the admin's town at its newest among the templates, by its town's name and whose it is, and starts a town from it
     const before = await wendy.ok('GET', '/api/home');
-    assert.deepEqual(before.templates.map((t) => [t.name, t.by ?? null, t.number ?? null]), [['The starter town', null, null], ['My first town', 'Town Admin', 2]]);
-    const offered = before.templates[1];
+    assert.deepEqual(before.templates.filter((t) => !t.builtIn).map((t) => [t.name, t.by ?? null, t.number ?? null]), [['My first town', 'Town Admin', 2]], 'after the built-in towns');
+    const offered = before.templates.find((t) => !t.builtIn);
     assert.equal(offered.hash, newest.hash);
     assert.equal((await wendy.ask('POST', '/api/towns', { from: offered.key, label: '' })).status, 400, 'a town needs a name');
     await wendy.ok('POST', '/api/towns', { from: offered.key, label: 'Kenny\'s town' });
@@ -460,7 +461,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new town from a template
     await page.run(`document.getElementById('add-town').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 1`, 'the templates');
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 5 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
     await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start]').click(); })()`);
     await page.until(`document.querySelectorAll('.town').length === 2`, 'two towns');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('.town-name')].map((h) => h.firstChild.textContent)`), ['Second town', 'My first town'], 'the town saved last is first (owner, 2026-12-15)');

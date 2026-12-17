@@ -14,6 +14,51 @@ repository alone runs the app (`app/platform/` carries what a published site nee
 there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
 `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, South Park out of every name.
 
+## A town is a file, and the platform carries what it does not model (2026-12-17)
+
+Owner, 2026-12-17: the towns are data, never part of the platform ("ZERO references to any trademark IP in the public
+repo"); "the rulebook stores all facts even if it does not model them beyond that"; and the three layers below must be
+"REALLY PEDAGOGICALLY obvious". `towns/README.md` is the contract (the format, what the platform understands, what makes
+a good town); `TOWNS-PLAN.md` is what is still to do.
+
+- **A town is one file**, `towns/<id>.town.json`: who and what is in it, the facts in the order they were said, which
+  rules are on, the settings, the portraits as descriptions (an emoji, typewriter characters, the parts of a face, a
+  building: `app/lib/portraits.mjs` draws them, and the description rides inside the picture so it goes out again). It
+  holds no rule. `app/lib/townfile.mjs` is the ONE mapping: `townRows(file, hub)` lays a file over this build as a whole
+  version's rows (over `layTownInto`, the same function a copy of the site is handed its town by), `townFile(ws)` is a
+  town's rows as its file again, `drawTown` draws a town that begins by chance. Never read or write a town file anywhere
+  else, and never make a town's rows by hand.
+- **The built-in towns are rows**: the rulebook's `TownTemplates` (id, label, what it is, its file, `IsDefault`,
+  `IsRandom`). Bremen Musician Town is the default: it is version 1 of the rulebook files (`node tools/lay-town.mjs`,
+  then build) and what a new person starts with. The others: St. Petersburg (Tom Sawyer, public domain), Plainville
+  (drawn by chance each time), ASCII Town, Emoji Town. Home offers them under "Design a new town" (`GET /api/home`
+  `templates`, `POST /api/towns {from: 'town:<id>'}`), takes any other town file dropped on the page
+  (`POST /api/towns/import`), and gives each house back as a town file (`GET /api/houses/:key/town-file`). The admins'
+  towns are offered after the built-in ones, as before. A new built-in town is its file and a row; never a name typed
+  into code.
+- **The three layers.** (1) The town file says everything true of the town. (2) The rulebook understands some kinds of
+  fact and CARRIES the rest: a class or a kind of fact the platform does not have is a row like any other marked
+  `IsCarried` (`Things`, `Properties`; the town model's `PropertyDefinitions` and `OtherProperties` say it too), its
+  facts are stated like any others, and a carried kind of fact arrives out of the town's ontology (`IsOutOfOntology`:
+  kept, none in effect, one tick away in the Town panel's group "Carried with this town"). No rule, table or drawing has
+  to know a kind for a town to be whole, and it goes out again with the town. (3) The street draws some of what the
+  rulebook understands: a thing stated to be of a class it has no drawing for (a Courthouse, a Bandstand) is
+  `plan.others`, LISTED at the side as what it is ("In town, not drawn") and never drawn as a person, a house or a
+  school; somebody who is of such a class and a person (a Teacher) is a person. Never make the street guess what a
+  thing is, and never drop a fact because nothing models it.
+- **Towns stay small, and a carried kind is free.** Every pair of individuals is a candidate row for every kind of
+  link the platform models, and every triple one for each two-premise rule; each statement counts its rule applications
+  in every round, so the work grows about as the fifth power of the town's size. The first town was 8 individuals (486
+  statements); at 15 with three carried kinds it was 2,400 statements and 7,600 rule applications, and `compile-rulebook`
+  and `rulebook-to-xlsx` timed out (2026-12-17). So a built-in town is **at most 10 individuals, people and places
+  together** (`town-files.test.mjs` holds it), and a carried kind of link has NO candidate rows (`candidates.mjs`): only
+  what is stated of it is a row, so a town carries any number of kinds at the cost of their facts. No rule concludes
+  anything for a carried kind, its `symmetric` included.
+- **Somebody else's town** (South Park and the like) is a file outside this repository: `towns-local/` is git-ignored,
+  and such a file is dropped on home like any other. Nothing of this repository may name it.
+- `node --test testing/app/town-files.test.mjs` holds the files, the round trip, what is carried and the default;
+  `testing/app/street.test.mjs` holds "a thing of a class the street does not draw".
+
 ## What this project is
 
 Jessica Talisman's interactive South Park Ontology Explainer

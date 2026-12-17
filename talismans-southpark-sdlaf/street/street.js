@@ -1020,10 +1020,16 @@
   // their card to say something about them (then they move in).
   function unknownsList() {
     const box = $('unknowns');
-    box.hidden = !plan.unknowns.length;
-    box.innerHTML = plan.unknowns.length ? `<h3 title="Nothing is known about them yet: no link, no school, no address. Say something about one of them and they move into the street.">Unknown</h3>`
-      + plan.unknowns.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="Nothing is known about ${esc(p.label)} yet. Click to say something about them.">${p.image ? `<img src="${esc(p.image)}" alt="">` : '<span class="face">?</span>'}<span>${esc(p.label)}</span></button>`).join('') : '';
+    box.hidden = !plan.unknowns.length && !plan.others.length;
+    const face = (p, blank) => (p.image ? `<img src="${esc(p.image)}" alt="">` : `<span class="face">${blank}</span>`);
+    box.innerHTML = (plan.unknowns.length ? `<h3 title="Nothing is known about them yet: no link, no school, no address. Say something about one of them and they move into the street.">Unknown</h3>`
+      + plan.unknowns.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="Nothing is known about ${esc(p.label)} yet. Click to say something about them.">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '')
+      // What is in town and is of a kind this street has no drawing for (plan.others: a Courthouse, a Bandstand): listed as what it is, never drawn as
+      // something it is not. The town says it, the rulebook carries it, and this street does not draw it yet: the three layers, in one list.
+      + (plan.others.length ? `<h3 class="not-drawn" title="In town, and of a kind this street cannot draw yet. The town says what each one is and the rulebook keeps it; the street shows only what it was built to show, and never draws a thing as something it is not.">In town, not drawn</h3>`
+        + plan.others.map((p) => `<button type="button" class="unknown other" data-other="${esc(p.id)}" title="${esc(p.label)} is a ${esc(p.types.join(' and a '))}. This street has no drawing for that yet, so it is listed here. Click for its card.">${face(p, '·')}<span>${esc(p.label)}<small>${esc(p.types.join(', '))}</small></span></button>`).join('') : '');
     for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => fromList(b, e));
+    for (const b of box.querySelectorAll('[data-other]')) b.addEventListener('click', () => showCard(b.dataset.other, b));
   }
   // Somebody in the list is dragged out of it the way a person on the street is: onto a school or a building they attend it, onto a house with a grown-up
   // who has no spouse they marry them; either is something known, so they move in. A press that does not move opens their card.
@@ -1065,6 +1071,7 @@
       <small>${!plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
       + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
       + plan.empty.map((p) => `<li><b>${esc(p.label)}</b><span class="tag empty">empty building</span><small>Nothing is known about it: it is no person and nobody goes there. Say something about it (a student attends it, a fact is stated) and it becomes more.</small></li>`).join('')
+      + plan.others.map((p) => `<li><b>${esc(p.label)}</b><span class="tag">not drawn</span><small>A ${esc(p.types.join(' and a '))}. The town says so and the rulebook keeps it; this street has no drawing for it yet.</small></li>`).join('')
       || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
   }
 

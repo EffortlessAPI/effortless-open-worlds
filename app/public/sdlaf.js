@@ -190,7 +190,9 @@
   // other: every stated fact the model has no home for, word for word).
   // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
   // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
-  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.PickGroup ?? null })); }).sort((a, b) => a.sort - b.sort);
+  // A kind of fact the town brought that the platform does not model (PropertyDefinitions.IsCarried) is listed in a group of its own, whatever else is said of it.
+  const CARRIED = '~carried';
+  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.IsCarried === true ? CARRIED : r.PickGroup ?? null, carried: r.IsCarried === true })); }).sort((a, b) => a.sort - b.sort);
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   function otherProps() {
     return kind('properties').flatMap((p) => {
@@ -943,7 +945,8 @@
   });
   function relationshipChip(d) {
     const pick = relPick(d.id), needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [], rules = governingOf(d);
-    const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
+    const carriedTag = d.carried ? `<small class="carried" title="${esc(T('town-carried-title', { what: d.label }))}">${esc(T('town-carried-tag'))}</small>` : '';
+    const tag = carriedTag + (missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '');
     const badges = rules.map((r) => `<i class="rule-badge${world()[r.ObjectField] ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
     const held = heldNote(pick);
     const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
@@ -1060,6 +1063,7 @@
     const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField));
     const defs = definitions();
     const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+    if (defs.some((d) => d.carried)) groups.push({ id: CARRIED, label: T('town-group-carried'), about: T('town-group-carried-about'), sort: 2e9 });
     const known = new Set(groups.map((g) => g.id));
     const inGroup = (g, id) => (g.id === '' ? isBlank(id) || !known.has(id) : id === g.id);
     const needOther = [...defs.map((d) => d.group), ...kind('switch').map((p) => p.PickGroup), ...definedPatterns.map((p) => p.PickGroup)].some((x) => isBlank(x) || !known.has(x));

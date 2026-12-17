@@ -173,7 +173,7 @@
     return `<article class="house-card${h.key === fresh ? ' fresh' : ''}" draggable="true" data-house="${esc(h.key)}" data-version="${h.number}" title="${esc(T('home-drag-hint'))}">
       <button type="button" class="house-open" data-open="${esc(h.key)}" title="${esc(T('home-drag-hint'))}" aria-label="${esc(`${T('towns-open')} v${h.number} ${draw.nameOf(h)}`)}">${draw.houseSvg(h)}</button>
       <div class="house-body">
-        <h3 class="house-name"><span class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</span>${esc(h.name || T('towns-unnamed'))}<button type="button" class="house-delete" data-delete-house="${esc(h.key)}" title="${esc(T('home-house-delete'))}" aria-label="${esc(T('home-house-delete'))} v${h.number}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h3>
+        <h3 class="house-name"><span class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</span>${esc(h.name || T('towns-unnamed'))}<a class="house-file" href="/api/houses/${encodeURIComponent(h.key)}/town-file" download title="${esc(T('home-house-file'))}" aria-label="${esc(T('home-house-file'))}" draggable="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10"/></svg></a><button type="button" class="house-delete" data-delete-house=""${esc(h.key)}" title="${esc(T('home-house-delete'))}" aria-label="${esc(T('home-house-delete'))} v${h.number}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h3>
         ${inEngine(h) ? `<p class="engine-mark">${esc(T('home-in-engine'))}</p>` : ''}${parkedIn(h) ? `<p class="engine-mark parked">${esc(T('home-in-engine-unsaved'))}</p>` : ''}
         ${draw.saysLines(h)}
         ${draw.engineSwitch(HOME.engines, picked.get(h.key) ?? h.engine ?? HOME.defaultEngine, `data-of="${esc(h.key)}" data-run`)}
@@ -183,11 +183,44 @@
   // A template: a house nobody lives in yet, with the name the new town will have and the button that makes it.
   function templateCard(t, i) {
     return `<article class="model-card" data-house="${esc(t.key)}"><div class="house-open still">${draw.houseSvg({ ...t, number: 0 }, { model: true })}</div>
-      <h3>${esc(t.name || T('towns-unnamed'))}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
-      <div class="template-says">${draw.saysLines(t)}</div>
-      <input type="text" class="new-town-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(T('home-town-new-name', { name: HOME.who.name, number: HOME.towns.length + 1 }))}" aria-label="${esc(T('home-new-town'))}">
+      <h3>${esc(t.name || T('towns-unnamed'))}${t.isDefault ? `<span class="template-mark" title="${esc(T('home-template-default'))}">★</span>` : ''}${t.isRandom ? `<span class="template-mark" title="${esc(T('home-template-random'))}">⚄</span>` : ''}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
+      ${t.description ? `<p class="says template-about">${esc(t.description)}</p>` : ''}
+      <div class="template-says">${t.data ? draw.saysLines(t) : `<p class="says">${esc(T('home-template-random'))}</p>`}</div>
+      <input type="text" class="new-town-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.name || T('home-town-new-name', { name: HOME.who.name, number: HOME.towns.length + 1 }))}" aria-label="${esc(T('home-new-town'))}">
       <div class="house-actions"><button type="button" class="primary small" data-start="${esc(t.key)}">${esc(T('towns-model-go'))}</button></div></article>`;
   }
+  // A town somebody brought: a town file (.town.json) dropped anywhere on this page, or picked here, becomes a new town (POST /api/towns/import). What
+  // the file says that the platform does not model comes with it (owner, 2026-12-17: the towns are files; the platform ships a few and reads any other).
+  function fileCard() {
+    return `<article class="model-card file-card" id="town-file-card"><div class="file-drop" aria-hidden="true"><span class="file-icon">{ }</span></div>
+      <h3>${esc(T('home-drop-file'))}</h3>
+      <p class="says template-about">${esc(T('home-drop-file-hint'))}</p>
+      <div class="house-actions"><label class="primary small file-pick">${esc(T('home-file-pick'))}<input type="file" id="town-file" accept=".json,application/json" hidden></label></div></article>`;
+  }
+  async function importTown(file) {
+    try {
+      const text = await file.text();
+      const made = await api('POST', '/api/towns/import', { file: text });
+      adding = false;
+      await load();
+      fresh = HOME.towns.find((x) => x.id === made.town)?.houses[0]?.key ?? null;
+      render();
+      document.querySelector(`.town[data-town="${CSS.escape(made.town)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const brought = [...made.carried.classes, ...made.carried.kinds];
+      say(T('home-town-from-file', { label: made.label }) + (brought.length ? ` ${T('home-town-carried', { count: brought.length, names: brought.join(', ') })}` : ''));
+    } catch (err) { console.error(err); say(err.message, true); }
+  }
+  const draggingFile = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+  document.addEventListener('dragover', (e) => { if (draggingFile(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; document.body.classList.add('file-over'); } });
+  document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('file-over'); });
+  document.addEventListener('drop', (e) => {
+    if (!draggingFile(e)) return;
+    e.preventDefault();
+    document.body.classList.remove('file-over');
+    const file = e.dataTransfer.files[0];
+    if (file) importTown(file);
+  });
+  document.addEventListener('change', (e) => { if (e.target.id === 'town-file' && e.target.files[0]) importTown(e.target.files[0]); });
   // The town changed last is first, so the house top left is always the one saved most recently (owner, 2026-12-15).
   const lastSaved = (t) => Math.max(0, ...t.houses.map((h) => (h.savedAt ? Date.parse(h.savedAt) : 0)), t.createdAt ? Date.parse(t.createdAt) : 0);
   function render() {
@@ -200,7 +233,7 @@
     $('models').hidden = !adding;
     $('models').querySelector('h2').textContent = T('home-templates-title');
     $('models').querySelector('.hint').hidden = true;
-    $('model-list').innerHTML = HOME.templates.map(templateCard).join('');
+    $('model-list').innerHTML = HOME.templates.map(templateCard).join('') + fileCard();
     $('mix').hidden = true; $('mix').innerHTML = '';
     drawDrop();
   }
