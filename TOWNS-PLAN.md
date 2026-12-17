@@ -101,10 +101,22 @@ Each step is tested and live before the next begins.
 - **Step 3, the checkout: done.** The folder was made a checkout of this repository in place (every file on disk kept:
   build output, node_modules, the running apps), and effortless-rulebooks holds it as a sub-repo. The Claude sessions did
   not have to move: the folder's path is the same. They move when the folder is renamed (step 6).
-- **Step 3, the platform: open.** effortlessapi.com still links the project to effortless-rulebooks
-  (`github_project_links`: repo, base branch, rulebook path, pull request). The platform follows a repository that was
-  RENAMED (`followRename`) and a rulebook that moved inside its repository (`relinkRulebookPath`), not a project folder
-  that became another repository. Until it does, a publish's git step (the branch, the pull request, publish to main)
-  goes to the old repository and fails, in the publish's log; the release itself is built from the folder.
+- **Step 3, the platform: done, not yet seen at work.** effortlessapi.com linked the project to effortless-rulebooks
+  (`github_project_links`). The platform now follows a Local repo folder to another repository by itself
+  (effortlessapi-www `99df3505`, `local-folder/publish.js` `followFolder`, with a test; deployed): on this machine, the
+  next version saved or the next publish moves the link to this repository, the rulebook's place in it and the base
+  commit, and says so in the laptop API's log. Nobody edits the link by hand. **Still to see:** one publish from Loops,
+  whose log should show the folder's commits going to this repository and, because `publishToMain` is on, its pull
+  request squashed into main. After it, delete the branch `effortless-loops-talismans-southpark-ontology` of
+  effortless-rulebooks, which nothing uses any more. The first publish also writes `deploy/stages/<stage>.cpln.yaml`
+  here (they were at the top of effortless-rulebooks and did not come along).
+- **The videos repository** (effortless-videos): its 22 unpushed commits were pushed. Its two town series are not named
+  for South Park (`26-one-town-five-days`, `27-one-model-ten-forms`); what is, is one video
+  (`27.../10-a-day-in-south-park`), the film scripts' folder `server/southpark/` and the narration of 134 files. They are
+  renamed with the app (step 6), because the films are of the app and are filmed again on the generic town; the videos'
+  169 pinned IDs still resolve in effortless-rulebooks until its history is rewritten (step 5), and are re-pointed then.
+- **Not settled:** the town model's rulebook file has an uncommitted change in this checkout (a Save made in the running
+  app on 2026-12-17: no portraits, a big school of 4). A copy is at
+  `~/development/talismans-towns-unsaved-model-2026-12-17.json`. The owner says whether it is kept.
 - **Order changed:** the folder and the project are renamed (step 6's rename) BEFORE effortless-rulebooks' history is
   rewritten (step 5), so the sub-repo's path is not itself something to scrub.
