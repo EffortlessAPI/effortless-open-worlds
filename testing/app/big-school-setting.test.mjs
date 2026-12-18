@@ -23,8 +23,9 @@ test('the gear shows the big school\'s size only while Big school is on, at the 
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
   const setting = `document.querySelector('#props-pop .town-setting')`;
   const big = `document.querySelector('#props-pop input[data-prop-pick="defined:isA:BigSchool"]')`;
-  // where each tick box is, from the top of the box they are in
-  const places = () => page.run(`(() => { const box = document.getElementById('props-pop').getBoundingClientRect(); return [...document.querySelectorAll('#props-pop .props-chip')].map((c) => { const r = c.getBoundingClientRect(); return [c.textContent.trim(), Math.round(r.left - box.left), Math.round(r.top - box.top)]; }); })()`);
+  // how far down its box each tick box is (a tick box that is ticked is drawn a little wider, so only its line is held)
+  const places = () => page.run(`(() => { const box = document.getElementById('props-pop').getBoundingClientRect(); return [...document.querySelectorAll('#props-pop .props-chip')].map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top - box.top)]); })()`);
+  const below = `(() => { const s = ${setting}.getBoundingClientRect().top; return [...document.querySelectorAll('#props-pop .props-chip, #props-pop h3')].every((c) => c.getBoundingClientRect().bottom <= s + 1); })()`;
   try {
     await page.size(1300, 1000);
     await app.api('POST', '/api/town/reset/empty-town');
@@ -39,7 +40,8 @@ test('the gear shows the big school\'s size only while Big school is on, at the 
     await page.run(`${big}.click()`);
     await page.until(`${big}.checked && ${setting}`, 'Big school ticked: its size is asked');
     assert.equal(await page.run(`${setting} === document.getElementById('props-pop').lastElementChild`), true, 'at the foot of the box');
-    assert.deepEqual(await places(), before, 'and no tick box moved');
+    assert.equal(await page.run(below), true, 'under every tick box');
+    assert.deepEqual(await places(), before, 'and no tick box moved down or up');
     assert.equal(await page.run(`document.querySelectorAll('#props-pop .town-setting .town-num').length`), 5, 'the numbers 1 to 5');
 
     await page.run(`${big}.click()`);

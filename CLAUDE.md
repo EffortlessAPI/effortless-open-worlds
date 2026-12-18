@@ -67,6 +67,12 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   script and the build steps still said the old names, so the build reset one database and the app read another. Still
   under the old name, each a production name that needs the owner's yes: the town model's folder
   (`talismans-southpark-sdlaf`), the Control Plane GVC, the copy's image, the sign-in tenant and the Loops branch.
+- **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `server.js`). Every app
+  started from this folder (the owner's, the Loops preview, each app a test starts) shared `.run/<kind>` until
+  2026-12-17, and each job began by emptying it: a test's export emptied the folder under the owner's app between
+  "exported" and the download ("It SAYS that it has downloaded the excel doc - but there's never actually a file").
+  Never keep anything a person is about to fetch where another running app writes.
+  `testing/app/exports-are-each-apps-own.test.mjs`.
 - `node --test testing/app/town-files.test.mjs` holds the files, the round trip, what is carried and the default;
   `testing/app/street.test.mjs` holds "a thing of a class the street does not draw".
 

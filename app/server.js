@@ -738,7 +738,10 @@ function effortless(args, cwd, timeoutMs = 420000) {
     child.on('close', (code) => { clearTimeout(timer); code === 0 ? resolve(out) : reject(new Error(`effortless ${args.join(' ')} exited ${code}:\n${out.split('\n').slice(-8).join('\n')}`)); });
   });
 }
-const freshDir = (name) => { const dir = path.join(RUN_DIR, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); return dir; };
+// What a job makes (a workbook to download, a file being imported) is in a folder of this running app's own, named for its port. Until 2026-12-17 every
+// app started from this folder shared .run/<kind>, and each job began by emptying it: an app a test started emptied the folder under the owner's app
+// between "exported" and the download, so the page said a workbook was downloaded and there was no file (exports-are-each-apps-own.test.mjs).
+const freshDir = (name) => { const dir = path.join(RUN_DIR, String(PORT), name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); return dir; };
 // The live rows as a rulebook, taken when the job is asked for (not when it gets round to it).
 const liveRulebookText = () => JSON.stringify(rulebookWithRows(ws.hub, ws.data), null, 1);
 

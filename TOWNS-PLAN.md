@@ -148,3 +148,15 @@ take most of the rows above with them.
 **Not done:** the unofficial South Park file exists only on this machine (`towns-local/south-park.town.json`,
 git-ignored; made from the tests' town). Nothing is hosted anywhere. The copy's image (`town-copy`) was not rebuilt or
 published: a member's engine on a published stage runs the old image until the owner says to publish it.
+
+**The next piece of work, before the big repository's pointer moves** (found 2026-12-17): five of the platform's own test
+files in effortless-rulebooks read THIS project's version 1 as their example and name its old cast, so they fail on
+this checkout now that version 1 is Bremen Musician Town: `scripts/tests/test_ontology_form.py` (12 of 36),
+`test_ontology_owl.py` (3 of 23), `test_owl_reasoner.py` (6), `test_live_substrates.py` (4), `test_rulebook_layout.py`
+(1). They hold the platform's mapping, which still works (the corpus round trip in the same files passes): what fails
+is the names and counts of the example. Move them to the default town's people (Otto, Martin, Clara, Donny, Dax,
+BremenElementary; the people they add become ordinary names) and to `talismans-towns-concepts.json`, and take the one
+comparison with her live page's own Turtle model out (it needs her individuals). Until then effortless-rulebooks keeps
+pointing at this repository's commit of before the towns (its tests pass on a fresh clone), and its
+`docs/ns/southpark/` files are changed on this machine only (`tools/publish-namespace.py` wrote the default town's
+export there, which this project's `owl.test.mjs` holds them to).
