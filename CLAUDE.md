@@ -545,6 +545,16 @@ expected Marvin failed). A test of how the app BEHAVES starts from `townHub()` /
 handed its town by. `startApp` uses it by default. `committedHub()` / `committed(path)` are only for a test ABOUT the committed files (the README's counts,
 the files being level, what is published). A field added since the fixture was made keeps the build's own value. Never point a behaviour test at version 1.
 
+## There is one app: the line of stops (2026-12-17)
+
+Owner, 2026-12-17: "remove the legacy view - just show the new view ... we can remove that entire function - and just ALWAYS go to v2." The four
+tabs (her page, the ontology form, the concept form, the town's page, OWL) are no longer an app: asked for on their own, at `/index.html`, `/admin.html`,
+`/concepts.html`, `/sdlaf.html`, `/owl.html`, under `/v1/`, or at the bare address with a query, they redirect to the stop that shows the same thing (`LEGACY_STOP`
+in `server.js`). The same files still answer INSIDE a stop (`?frame=` or `?embed=`), because the stops are built from them, and `versions.html`, `file.html` and
+`editor.html` are not tabs (Save and More still go to them). The tests of the four-tab app (`explainer-page`, `admin-page`, `town-page`, `explainer-opens`, the
+tab 4 card test) were deleted with it. Still to do, step 6 of `TOWNS-PLAN.md`: the framed pages move under `/v2/`, and her page, her script's comparison tests
+(`testing/her-app/compare-*.mjs`) and the header's `#steps` tabs go. What follows describes the pages as they were built.
+
 ## Two sets of pages: /v2/ is the line of stops, where the app opens; /v1/ is the previous app (2026-12-08)
 
 Owner, 2026-12-08: "The line of ten stops is where the app opens"; the four tabs, the coin and Flip stay as the

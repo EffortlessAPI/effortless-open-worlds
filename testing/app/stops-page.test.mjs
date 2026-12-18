@@ -39,17 +39,19 @@ const stopsOf = () => JSON.parse(fs.readFileSync(HUB, 'utf8')).Stops.data;
 const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
 const noError = async (page) => assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
 
-test('the app opens on the line of stops, and her page keeps an address of its own', async () => {
+test('the app opens on the line of stops, and the old four-tab addresses go to it (owner, 2026-12-17: "ALWAYS go to v2")', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
     assert.equal(bare.status, 302);
     assert.equal(bare.headers.get('location'), '/v2/', 'the tests\' one town has no home: its bare address is the town (the site\'s home is a person\'s towns: front.test.mjs)');
-    for (const hers of ['/v1/', '/v1/index.html', '/index.html', '/?step=1', '/?embed=1']) {
-      const res = await fetch(BASE + hers, { redirect: 'manual' });
-      assert.equal(res.status, 200, `${hers} is her page`);
-      assert.match(await res.text(), /id="graph"/, `${hers} is her page`);
+    // The old tabs, her page and the bare address with a query go to the stop that shows the same thing; the same pages INSIDE a stop (?frame=) still answer,
+    // because the stops are built from them, and the pages Save and More still link to (versions, file, editor) are not tabs.
+    for (const [old, now] of [['/v1/', '/v2/towns.html'], ['/v1/index.html', '/v2/?stop=graph'], ['/index.html', '/v2/?stop=graph'], ['/?step=1', '/v2/'], ['/admin.html', '/v2/?stop=ontology'], ['/v1/concepts.html', '/v2/?stop=concepts'], ['/sdlaf.html', '/v2/?stop=postgres'], ['/owl.html', '/v2/?stop=owl']]) {
+      const res = await fetch(BASE + old, { redirect: 'manual' });
+      assert.deepEqual([res.status, res.headers.get('location')], [302, now], `${old} goes to the line of stops`);
     }
+    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/sdlaf.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=sdlaf']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
     const { stops } = await app.api('GET', '/api/stops');
     assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
     assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
@@ -182,56 +184,6 @@ test('a change on one side of a stop is on the other: a rule ticked on the town\
     await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].find((x) => x.checked).click()`));
     await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="InverseIsOn"]').checked`), 'the town\'s graph shows the rule off again');
     await noError(page);
-  } finally { await page.close(); app.stop(); }
-});
-
-test('one Effortless header on both apps: each names itself, More is the same in both and links each to the other, and the previous app says where the new one is', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const { texts } = await app.api('GET', '/api/page');
-  // What stands on the band beside the name: the version with Save (one control) and More. No button of its own for
-  // Start blank or for settings: both are in More.
-  const onBand = `[...document.querySelector('#app-header .hdr-actions').children].map((c) => c.id)`;
-  const cards = `[...document.querySelectorAll('#more-menu .app-card')].map((c) => [c.dataset.app, c.getAttribute('href'), c.getAttribute('aria-current'), c.querySelector('b').textContent, !!c.querySelector('svg')])`;
-  let page = await openPage(`${BASE}/v2/`);
-  try {
-    await page.until(`document.getElementById('brand-app')?.textContent`, 'the header of the line of stops');
-    assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2');
-    assert.deepEqual(await page.run(`[document.querySelector('#brand .brand-name').textContent, document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts.brand, texts['brand-v2'], '/v2/towns.html']);        // the logo is the way home
-    assert.deepEqual(await page.run(onBand), ['undoredo', 'unsaved', 'more-menu']);
-    // The engines in a word or two each; the one that computed the page wears how long it took.
-    await page.until(`!!document.querySelector('#engines [aria-pressed="true"] .ms')`, 'the engine at work says how long it took');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#engines [data-engine]')].map((b) => b.firstChild.textContent.trim())`), ['Postgres', 'TypeScript', 'OWL & SHACL']);
-    assert.match(await page.run(`document.querySelector('#engines [aria-pressed="true"] .ms').textContent`), /^\d+ ms$/);
-    assert.ok(await page.run(`[...document.querySelectorAll('#engines [data-engine]')].every((b) => b.title.length > 30) && document.querySelectorAll('#engines .ms').length === 1`), 'each says its whole name and what it is on hover; only one wears a time');
-    assert.ok(await page.run(`document.getElementById('unsaved').contains(document.getElementById('version')) && document.getElementById('unsaved').contains(document.getElementById('save'))`), 'the version and Save are one control');
-    assert.ok(await page.run(`document.getElementById('more-menu').contains(document.getElementById('blank'))`), 'Start blank is in More');
-    assert.deepEqual(await page.run(cards), [['v2', '/v2/', 'page', texts['brand-v2'], true], ['v1', '/v1/', null, texts['brand-v1'], true]], 'More: the two apps, this one marked, the other a link');
-    assert.equal(await page.run(`document.getElementById('to-v2')`), null);
-    assert.equal((await fetch(`${BASE}/v2/settings.html`)).status, 404, 'there is no settings page beside More');
-    // The other card goes to the previous app, which wears the same header in its own colour.
-    await page.run(`document.querySelector('#more-menu .app-card[data-app="v1"]').click()`);
-    await page.until(`location.pathname === '/v1/' && document.getElementById('brand-app')?.textContent`, 'the previous app, from More');
-    assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v1');
-    assert.deepEqual(await page.run(`[document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts['brand-v1'], '/v1/index.html']);
-    assert.deepEqual(await page.run(onBand), ['undoredo', 'unsaved', 'more-menu']);
-    assert.deepEqual(await page.run(cards), [['v2', '/v2/', null, texts['brand-v2'], true], ['v1', '/v1/', 'page', texts['brand-v1'], true]], 'the same More, the other one marked');
-    assert.notEqual(await page.run(`getComputedStyle(document.querySelector('#app-header .band')).backgroundImage`), 'none', 'the header is a band of its own, not the page\'s plain background');
-    // And on the band itself, in plain sight: the way to the line of stops.
-    assert.equal(await page.run(`document.getElementById('to-v2').getAttribute('href')`), '/v2/');
-    assert.ok(await page.run(`document.getElementById('to-v2').textContent`).then((t) => t.includes(texts['brand-v2'])), 'it names the new app');
-    await page.run(`document.getElementById('to-v2').click()`);
-    await page.until(`location.pathname === '/v2/' && document.querySelector('#steps.line .step')`, 'back on the line of stops');
-    await page.close();
-    page = await openPage(`${BASE}/v1/admin.html`);
-    await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app\'s tabs');
-    assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/v1/index.html', 'its first tab is her page, under /v1/ like the page it is on');
-    assert.equal(await page.run(`document.querySelector('#steps a[data-step="4"]').getAttribute('href')`), '/v1/sdlaf.html', 'and so is every other tab');
-    // The addresses of before still answer, and their tabs stay where they were.
-    await page.close();
-    page = await openPage(`${BASE}/admin.html`);
-    await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app at its old address');
-    assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/index.html');
-    assert.equal((await fetch(`${BASE}/v1/v2/`)).status, 404, 'the new pages are not under /v1/');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -506,36 +458,6 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
 });
 
 // Owner, 2026-12-09: the versions page, opened from the line of stops, wore the previous app's header.
-test('a page that is no stop and no tab (the versions, a file) stays in the app it was opened from, and is the line of stops when opened cold', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const { stops } = await app.api('GET', '/api/stops');
-  const owl = stops.find((s) => s.StopId === 'owl');
-  const here = `[document.getElementById('app-header').dataset.app, document.querySelectorAll('#steps.line .step').length, document.getElementById('back').getAttribute('href'), document.getElementById('back').textContent]`;
-  const page = await openPage(`${BASE}/versions.html`);
-  try {
-    // Opened cold: the line of stops, where the app opens.
-    await page.until(`document.getElementById('back')?.textContent && document.querySelector('#steps .step')`, 'the versions page');
-    assert.deepEqual(await page.run(here), ['v2', stops.length, `/v2/?stop=${stops[0].StopId}`, `Back to ${stops[0].Label}`]);
-    // From a stop, through the header's version: still the line of stops, and Back goes to that stop.
-    await page.run(`location.href = '/v2/?stop=owl'`);
-    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('version').textContent`, 'the OWL stop');
-    await page.run(`document.querySelector('#more-menu a[href^="/versions.html"]').click()`);
-    await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the stop');
-    assert.deepEqual(await page.run(here), ['v2', stops.length, '/v2/?stop=owl', `Back to ${owl.Label}`]);
-    assert.equal(await page.run(`document.getElementById('to-v2')`), null);
-    // From a tab of the previous app: the previous app's header, and Back goes to a tab.
-    await page.run(`location.href = '/admin.html'`);
-    await page.until(`document.querySelector('#steps a[data-step="1"]') && document.getElementById('version').textContent`, 'a tab of the previous app');
-    await page.run(`document.getElementById('version').click()`);
-    await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the tab');
-    assert.deepEqual(await page.run(`[document.getElementById('app-header').dataset.app, document.querySelectorAll('#steps.line .step').length, document.getElementById('back').getAttribute('href')]`), ['v1', 0, '/admin.html']);
-    await noError(page);
-  } finally { await page.close(); app.stop(); }
-});
-
-// 2026-12-10: on the versions page and the rulebook file page the line of stops drew as large white pills with a very
-// large Discuss button: the header draws the line on every page of the app, and its looks were in a stylesheet only the
-// stop page linked.
 test('the line of stops looks the same on a page that is no stop (the versions, a file) as on a stop', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   // How the line is drawn: a stop that is not the one shown, and the chat button's picture.
@@ -598,12 +520,6 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
     assert.equal(await page.run(shown('#about')), false, 'what the table is (its card) is closed until asked for');
     await page.run(left(`d.querySelector('[data-switch="show-about"]').click() || true`));
     assert.equal(await page.run(shown('#about')), true);
-    // The page on its own (the previous app's tab) is as it was: words, and Delete leading the row.
-    const tab = await openPage(`${BASE}/admin.html`);
-    try {
-      await tab.until(`!!document.querySelector('#grid tbody tr')`, 'the ontology form as a tab');
-      assert.ok(await tab.run(`!document.querySelector('.editor-switches') && document.querySelector('#grid tbody tr').firstElementChild.querySelector('[data-delete]').textContent.length > 3`));
-    } finally { await tab.close(); }
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });

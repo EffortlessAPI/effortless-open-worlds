@@ -2126,6 +2126,18 @@ for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/s
 // (A copy has no home of its own: its houses are the front's. Its bare address, and the pages of versions, are the town.)
 if (AS_TOWN || ENGINE_ONLY) app.get(['/', '/v2/towns.html', ...(AS_TOWN ? ['/versions.html', '/v1/versions.html'] : [])], (req, res, next) => (req.path === '/' && Object.keys(req.query).length ? next() : res.redirect('/v2/')));
 app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/towns.html')));
+// There is one app: the line of stops (owner, 2026-12-17: "remove the legacy view - just show the new view ... ALWAYS go to v2"). The pages of the four-tab app
+// answer only INSIDE a stop (a request that says ?frame= or ?embed=: the stops are built from them); asked for on their own, at /index.html, /admin.html, /v1/..., or
+// the bare address with a query, they go to the stop that shows the same thing, or home. (An address in a film or a link of before lands in the right place.)
+const LEGACY_STOP = { 'index.html': 'graph', 'admin.html': 'ontology', 'concepts.html': 'concepts', 'sdlaf.html': 'postgres', 'owl.html': 'owl' };   // the tabs (file, versions and editor are not tabs: the header's More and Save still go to them)
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const page = /^(?:\/v1)?\/([a-z]+\.html)$/.exec(req.path)?.[1], bare = req.path === '/' || req.path === '/v1/' || req.path === '/v1';
+  if (!bare && !LEGACY_STOP[page]) return next();
+  if (req.query.frame !== undefined || req.query.embed !== undefined) return next();
+  if (bare) return res.redirect(Object.keys(req.query).length ? '/v2/' : '/v2/towns.html');
+  return res.redirect(`/v2/?stop=${LEGACY_STOP[page]}`);
+});
 app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
 app.use('/', express.static(path.join(HERE, 'public')));
 
