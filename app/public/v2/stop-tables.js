@@ -49,7 +49,10 @@
   }
   // The property a class is said with (is a): the one the town's own answer names for its class facts.
   const classProperty = () => V.classProperty;
-  const inUse = (name, row) => { const s = sources(name); return !s.length || s.some((x) => row[x.HoldsField] === true || (x.StatedField && row[x.StatedField] === true)); };
+  // A candidate row is a row of a table of links (every pair a fact could be about): it is in use when a fact of it holds or is stated.
+  // The rows of any other table (the individuals above all) are what they are, and are all listed.
+  const candidates = (name) => { const said = schemaRows().find((r) => r.TableName === name); return !!said && !blank(said.SubjectField) && !blank(said.ObjectField); };
+  const inUse = (name, row) => !candidates(name) || sources(name).some((x) => row[x.HoldsField] === true || (x.StatedField && row[x.StatedField] === true));
 
   function cell(t, f, row) {
     const v = row[f.name], says = f.stored && f.name !== t.key ? saying(t.name, f.name, row) : null;

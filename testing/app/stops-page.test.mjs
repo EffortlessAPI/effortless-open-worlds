@@ -638,9 +638,9 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
   const pinned = (cell) => `(() => { const w = d.querySelector('.gridwrap'), c = w.querySelector('${cell}'); return [Math.round(c.getBoundingClientRect().left - w.getBoundingClientRect().left), Math.round(w.scrollLeft), w.scrollWidth > w.clientWidth + 100]; })()`;
   try {
     await page.size(1400, 800);
-    await page.until(left(`d.querySelector('#model-index [data-show-table="Individuals"]')`), 'the list of the model\'s tables');
+    await page.until(left(`d.querySelector('#model-index [data-show-table="Individuals"]')`), 'the list of the town\'s tables');
     await page.run(left(`d.querySelector('#model-index [data-show-table="Individuals"]').click()`));
-    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the Individuals table');
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:Individuals"] tbody tr')`), 'the Individuals table');
     const [at0, , wide] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
     assert.equal(wide, true, 'the table is wider than the window: it scrolls sideways');
     // Scrolled across, the first cell (Donny, Otto...) is still where it was.
@@ -654,12 +654,13 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
     const where = await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`));   // (a table of seven rows has no room to scroll down)
     await new Promise((r) => setTimeout(r, 300));
     await page.run(`location.reload(); true`);
-    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the same table again');
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:Individuals"] tbody tr')`), 'the same table again');
     await page.until(left(`d.querySelector('.gridwrap').scrollLeft > 500`), 'the scroll put back');
     assert.deepEqual(await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`)), where);
     // Another table has a place of its own.
-    await page.run(left(`d.querySelector('#model-index [data-show-table="Parenthoods"]').click()`));
-    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Parenthoods"]')`), 'another table');
+    const other = (await app.api('GET', '/api/tables/view')).tables.find((t) => t.name === 'ERBFactSources').rows.find((r) => r.Term === 'isParentOf').TableName;   // (the table the parent links are in: the tables' own contract says which)
+    await page.run(left(`d.querySelector('#model-index [data-show-table="${other}"]').click()`));
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:${other}"]')`), 'another table');
     assert.equal(await page.run(left(`Math.round(d.querySelector('.gridwrap').scrollLeft)`)), 0, 'which was not scrolled');
     // The ontology form's grid (its key column is hidden inside a stop: the next one is pinned) and the concept form's.
     await page.run(`location.href = '/v2/?stop=ontology'`);
