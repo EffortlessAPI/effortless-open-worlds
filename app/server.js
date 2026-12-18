@@ -20,6 +20,7 @@ import { createEdits } from './lib/edits.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
 import { createTables } from './lib/tables.mjs';
+import { createTablesEngine } from './lib/tables-engine.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createTownOntology } from './lib/town-ontology.mjs';
 import { createDiscuss } from './lib/discuss.mjs';
@@ -1390,6 +1391,11 @@ const FORMS = {
 };
 // The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved (the file page shows this first, and the file as it is
 // saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
+// The town's tables computed by their own engine (lib/tables-engine.mjs): the facts that hold in them, which are
+// conclusions, the checks that fail and the totals; and every table with every computed value.
+const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, workDir: path.join(RUN_DIR, String(PORT), 'tables-engine'), effortless });
+app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req))));
+app.get('/api/tables/rows', route((req) => tablesEngine.rows(engineOf(req))));
 for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model], ['/api/tables/rulebook.json', FORMS.tables]]) {
   app.get(route, async (req, res) => {
     try { res.type('application/json').send(layOut(JSON.parse(await form.rulebook(engineOf(req))))); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }

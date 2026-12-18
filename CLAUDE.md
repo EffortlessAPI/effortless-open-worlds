@@ -146,6 +146,16 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   for it. `node --test testing/tables/tables-form.test.mjs` holds it: the workbook unedited comes back as no change,
   one cell edited as that one change, and a rule, a property and a setting changed in the tables' one row are the
   stored rulebook's afterwards.
+- **The tables compute in the running app by their own engine** (`app/lib/tables-engine.mjs`; `GET /api/tables/facts`
+  and `GET /api/tables/rows`): the TypeScript the catalog's `rulebook-to-typescript` writes for the tables' fields.
+  While the fields are the build's it is `town-tables/engine/`; a kind of fact somebody adds is a new table, so the
+  engine is then written and compiled once into `.run/<port>/tables-engine/<what the fields say>/` and kept for the
+  process (a pure function of the fields: the same fields give the same engine). How an engine is compiled is
+  `app/lib/compile-engine.mjs`, the build step's too. Its answer is kept until a row changes, as the stored
+  rulebook's engines keep theirs. Nothing reads it yet but the test: it is what the Postgres stop and the street
+  will read. `node --test testing/tables/tables-engine.test.mjs` walks a running app through a rule switched, a fact
+  stated and taken away, a symmetric kind of fact added in the concept form and the big-school setting, and after
+  each holds the tables' engine to the stored rulebook's (it calls the catalog once, for the new kind).
 - **The hand-written model is still what the other stops show** (`town-model/`, `app/lib/sdlaf.mjs`,
   `FactPatterns`): the street, the Postgres tables, the rulebook editor, Excel and Docs. Its rows were always re-made
   from the stored rulebook; its schema and formulas are the rules a second time, and they go once the pages read the

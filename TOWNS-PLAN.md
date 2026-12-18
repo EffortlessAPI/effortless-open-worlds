@@ -112,13 +112,12 @@ town as tables is written by the platform") is how to work on it.
 **Not done, in order.**
 
 1. **The app on the generated tables.** Begun: the tables are a fourth form of the running app (`FORMS.tables`), out to
-   Excel and LinkML and back, and the Excel stop is that form's (its workbook is the generated one). Still the
-   hand-written model's: the street, the Postgres tables, the rulebook editor and Docs. Next, in order: Docs (a build
-   step that writes the tables' documentation, and the stop's `EditorPath`); a rulebook editor for the tables (so the
-   header has its link and the Rulebook stop can move); the tables' own engines in the running app (their TypeScript
-   is made for an ontology, so a kind of fact added while the app runs means making it again: the TypeScript engine
-   already reloads a rebuilt SDK), which the Postgres stop and the street need; then the street asks by property and
-   class through `ERBFactSources`.
+   Excel and LinkML and back; the Excel and Docs stops are that form's; and the tables compute in the running app by
+   their own engine (`GET /api/tables/facts`), made again by the app when a kind of fact is added. Still the
+   hand-written model's: the street, the Postgres tables and the rulebook editor. Next, in order: the Postgres stop
+   lists the tables through `/api/tables/rows` (and a Postgres engine for them beside the TypeScript one); a rulebook
+   editor for the tables, so the header has its link and the Rulebook stop can move; then the street asks by property
+   and class through `ERBFactSources`.
 2. **The defined classes in the OWL.** The stored rulebook's OWL does not say them yet (the hand-written model's does,
    and HermiT holds it). `ontology_owl.to_owl` already writes a definition it is handed; `from_owl` has to read one
    back, or the OWL stop's own file would be refused.
