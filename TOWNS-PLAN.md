@@ -68,6 +68,51 @@ files or in its history.
 6. **Last**: publish town files; make this repository build with no big repository around it (what it borrows arrives
    through published tools, never a copy).
 
+## One stored rulebook; the town as tables is generated (owner, 2026-12-17)
+
+Owner, 2026-12-17: "The idea that rules are tracked twice is the opposite of what we are going for"; the mapping between
+the forms is to be platform tooling, for any rulebook, with "NO CHEATING"; and asked which way to build the town as
+tables, chose **generate real formulas** over a read-only view of the statement rulebook's answers.
+
+**What is true today.** A version of a town is the stored rows of ONE rulebook, the ontology form
+(`effortless-rulebook/effortless-rulebook.json`): that is what is saved, hashed and versioned. The town as tables
+(`talismans-southpark-sdlaf/`, shown by the street, the Postgres tables, the rulebook editor, Excel and Docs) is a
+second rulebook whose rows are re-made from the first on every change, and whose schema and formulas were written by
+hand: the rules are in it a second time, `app/lib/sdlaf.mjs` and the fact rows of `FactPatterns` are a project-only copy
+of a mapping the platform owns, Big school and Empty building are defined only there, and a property somebody adds gets
+no rule there.
+
+**Where it is going.** The town as tables is written by the platform from the stored rulebook, formulas included, and
+the hand-written model, `sdlaf.mjs` and the fact rows of `FactPatterns` go.
+
+**Done (platform, `Versioned-Stable-SSoTme-Tools`, commits `10393076` and `4836e0f0`, not yet published to the catalog).**
+`ontology-to-rulebook -p reasoning=true` (`rulebook-to-ontology/workload/python/reasoning.py`) writes any ontology, or
+this project's stored rulebook, as ordinary tables that conclude what its axioms state: inverse, symmetric, subproperty,
+chain, transitive (the rulebook's own `closure` field, to any depth: no rounds), domain, range, subclass; one row of
+`Reasoning` switches each kind of rule; `ERBFactSources` says where each kind of fact holds (what `FactPatterns` said by
+hand); `ERBReasoningGaps` lists what no formula reads. Held to an OWL 2 RL reasoner (owlrl) fact for fact on random
+ontologies with each rule on and off (`tests/test_reasoning.py`). For the default town, written from the stored rulebook
+(239 rows, 107 KB, against 4,278 rows and 5.3 MB): the same 28 links and 15 memberships from the Postgres views, the
+TypeScript engine (6 ms), the Python engine, the stored rulebook's own answers and owlrl; and the tables give back the
+same ontology (166 triples) through `rulebook-to-ontology`.
+
+**Not done, in order.**
+
+1. **The tool, to what the pages need**: which facts are concluded (and by which rule) and the totals; the checks
+   (disjoint, irreflexive, asymmetric) as flags and a count; a name and labels on each row. A recursive chain
+   (`partOf` then `locatedIn` gives `locatedIn`) is refused today, about one random ontology in five.
+2. **Defined classes in the stored rulebook**: a table of the ontology form for "a big school is a school with at least
+   N students who attend it", written and read by the OWL tools, with the number a setting (a row, never a formula's
+   text, so the slider stays instant) and a closed-world definition (Empty building) said to be one.
+3. **Publish** `rulebook-to-ontology` and `ontology-to-rulebook` (the owner's yes: the catalog is production), then the
+   build takes the runtime (`-p runtime=true`).
+4. **The app on the generated tables**: the five stops read them; the rule switches and settings of the stored
+   rulebook's world row ride into `Reasoning`; the street asks by property and class through `ERBFactSources`; a kind of
+   fact added while the app runs changes the tables' schema, so the engines are made again for that ontology (the
+   TypeScript engine already reloads a rebuilt SDK). `two-rulebooks.test.mjs` becomes: the generated tables, the stored
+   rulebook and HermiT say the same.
+5. **Then delete** the hand-written model's rules, `sdlaf.mjs`, the fact rows of `FactPatterns`, and reword the README.
+
 ## Towns stay small
 
 A town is at most 10 individuals. At 15 the build's own tools timed out (the rules' work grows about as the fifth
