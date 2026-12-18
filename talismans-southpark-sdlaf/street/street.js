@@ -36,6 +36,8 @@
   // Children get to school and stand at its front for a couple of seconds (so you can see who they are, and move one to another school), then
   // play, then come back to the front and stand a couple of seconds more before they go home or the bus comes. The two seconds are the clock's:
   // the day goes by 2x, 4x or 10x, so the standing is that much of the day (never more than a tenth of it).
+  const WINDOW_ROW_Y = 219;          // the line behind the wall at the height of the lowest windows
+  const ordinal = (n) => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
   const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
   const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
@@ -341,11 +343,27 @@
       mk('rect', { x: s.x - 6, y: roof, width: s.w + 12, height: 26, fill: '#1c2a3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       const sign = mk('text', { class: 'sign school-name', x: s.cx, y: roof + 18 }, g); sign.textContent = trim(s.label, Math.floor(s.w / 8));      // on the dark bar
       mk('rect', { x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      const rows = s.big ? [top + 20, top + 86] : [top + 22];
+      // Windows are big enough to show a face (owner, 2026-12-17). The lowest row is centred on WINDOW_ROW_Y, the line children walk along behind the wall.
+      // A grade a student of this school has is written under one window of that row, and its students stand at that window all day, not in the yard.
+      const WW = 30, WH = 28, lowY = WINDOW_ROW_Y - WH / 2, rows = s.big ? [top + 17, lowY] : [lowY];
       s.windowRects = [];
-      const clearOf = s.big ? 38 : emptyNeonShows(s) ? 46 : 26;          // the middle of the front is kept clear for a sign
-      for (const wy of rows) for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > clearOf) { mk('rect', { class: 'window', x: wx, y: wy, width: 22, height: 22 }, g); s.windowRects.push({ x: wx, y: wy, width: 22, height: 22 }); }
+      const clearOf = (s.big ? 38 : emptyNeonShows(s) ? 46 : 26) + 4;          // the middle of the front is kept clear for a sign
+      const lower = [];
+      for (const wy of rows) for (let wx = s.x + 14; wx < s.x + s.w - 32; wx += 44) if (Math.abs(wx + WW / 2 - s.cx) > clearOf) {
+        mk('rect', { class: 'window', x: wx, y: wy, width: WW, height: WH }, g); s.windowRects.push({ x: wx, y: wy, width: WW, height: WH });
+        if (wy === lowY) lower.push(wx + WW / 2);
+      }
       s.windowRects.push({ x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36 });          // the front door is a place to be seen too
+      const gradeOf = (m) => (plan.people.find((q) => q.id === m) || {}).grade ?? null;
+      const grades = [...new Set(s.students.map(gradeOf).filter((v) => v !== null))].sort((a, b) => a - b);
+      s.gradeWindows = new Map();
+      if (lower.length) grades.forEach((gr, i) => {
+        const wx = lower[Math.min(i, lower.length - 1)];
+        s.gradeWindows.set(gr, wx);
+        const t = mk('text', { class: 'grade-label', x: wx, y: WINDOW_ROW_Y + WH / 2 + 10, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1c2a3a' }, g); t.textContent = ordinal(gr);
+      });
+      const count = mk('text', { class: 'student-count', x: s.x - 2, y: roof - 6, 'font-size': 12, 'font-weight': 700, fill: '#1c2a3a' }, g);
+      count.textContent = `Students: ${s.students.length}`;
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
       playground(g, s.x + s.w + 10, s.play / 150, { equipment: !s.empty });          // an empty school's yard is bare (owner, 2026-12-13)
@@ -1095,6 +1113,14 @@
     const row = 219 + DY, x0 = s.x + s.w + 10;
     return [{ x: b.x, y: b.y }, { x: s.cx, y: LAWN_Y + DY }, { x: s.cx, y: 232 + DY }, { x: s.cx, y: row }, { x: s.x + s.w - 14, y: row }, { x: s.x + s.w - 14, y: 240 + DY }, { x: s.x + s.w + 8, y: 244 + DY }, { x: x0 + 8, y: 238 + DY }];
   }
+  // Where a student stands at their grade's window (inside the wall, the face in the window), or null: no grade, or no window for it.
+  function windowSpot(s, id) {
+    const gr = (plan.people.find((q) => q.id === id) || {}).grade;
+    const wx = gr == null ? undefined : s.gradeWindows?.get(gr);
+    if (wx === undefined) return null;
+    const mates = s.students.filter((m) => (plan.people.find((q) => q.id === m) || {}).grade === gr), k = mates.indexOf(id);
+    return { x: wx + (k - (mates.length - 1) / 2) * 7, y: WINDOW_ROW_Y + DY, s: 0.5 };
+  }
   function playSpot(id, sec) {
     const s = L.school.get(id);
     return playAt(Math.max(0, s.students.indexOf(id)), sec, s.x + s.w + 10, 252 + DY, s.play / 150);
@@ -1205,6 +1231,8 @@
         const { t1, t2, t3, t4 } = schoolTimes(), path = schoolPath(sch, t);
         goal = phase === 1 ? along(path, (u - t1) / TRANSIT) : phase === 3 ? along([...path].reverse(), (u - t3) / TRANSIT) : playSpot(id, performance.now() / 1000);
         if (phase === 2) goal = playSpot(id, performance.now() / 1000);
+        const win = windowSpot(sch, id);          // a student with a grade goes to their grade's window and stays there, not out to the yard
+        if (win) goal = phase === 2 ? win : phase === 1 ? along([...path.slice(0, 4), win], (u - t1) / TRANSIT) : along([win, ...path.slice(0, 4).reverse(), path[0]], (u - t3) / TRANSIT);
       }
       if (t.mode === 'park') goal = playAt(L.players.get(id).slot, performance.now() / 1000, L.park.x0, 252, L.park.k);
       if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }

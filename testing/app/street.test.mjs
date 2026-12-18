@@ -611,13 +611,42 @@ test('at school the children play in the playground, not in front of it', async 
     for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
     await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
     await page.run(`street.setTime(0.4)`);
-    const where = () => page.run(`(() => { const yard = street.layout().schools[0]; const x0 = yard.x + yard.w + 10; return Object.fromEntries(['Stan', 'Kyle', 'Shelly'].map((id) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(document.querySelector('.person[data-person="' + id + '"]').getAttribute('transform')); return [id, [Number(m[1]) - x0, Number(m[2])]]; })); })()`);
+    // (Stan has a grade level, so he stands at his grade's window: the test after this one holds that)
+    const where = () => page.run(`(() => { const yard = street.layout().schools[0]; const x0 = yard.x + yard.w + 10; return Object.fromEntries(['Kyle', 'Shelly'].map((id) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(document.querySelector('.person[data-person="' + id + '"]').getAttribute('transform')); return [id, [Number(m[1]) - x0, Number(m[2])]]; })); })()`);
     await new Promise((r) => setTimeout(r, 2500));
     const a = await where();
     for (const [id, [x]] of Object.entries(a)) assert.ok(x > -5 && x < 160, `${id} is in the playground: ${x}`);
     await new Promise((r) => setTimeout(r, 900));
     const b = await where();
     assert.notDeepEqual(a, b, 'and they move: they play');
+  } finally { await page.close(); app.stop(); }
+});
+
+// Owner, 2026-12-17: a school says how many students it has, writes each grade its students have under a window, and a student with a grade
+// goes to that window and stays at it through the day instead of going out to the yard; the windows are big enough to show a face.
+test('a school counts its students, writes their grades under its windows, and a student with a grade stands at that window instead of playing in the yard', async () => {
+  const app = await startOneSchool({ engine: 'typescript', port: 43284 });
+  const page = await openPage('http://127.0.0.1:43284/sdlaf-model/street/');
+  try {
+    await page.size(1500, 1900);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
+    const graded = await page.run(`street.plan().people.filter((p) => p.grade !== null).map((p) => p.id + ':' + p.grade).sort()`);
+    assert.ok(graded.length >= 1, `somebody has a grade level: ${graded}`);
+    const read = await page.run(`(() => { const g = document.querySelector('.school'); return { count: g.querySelector('.student-count')?.textContent, labels: [...g.querySelectorAll('.grade-label')].map((t) => t.textContent), windows: [...g.querySelectorAll('rect.window')].map((r) => [Number(r.getAttribute('width')), Number(r.getAttribute('height'))]) }; })()`);
+    assert.equal(read.count, 'Students: 3');
+    const grades = [...new Set(graded.map((x) => Number(x.split(':')[1])))].sort((a, b) => a - b);
+    assert.deepEqual(read.labels, grades.map((n) => `${n}${['th', 'st', 'nd', 'rd'][n % 10] && ![11, 12, 13].includes(n % 100) ? ['th', 'st', 'nd', 'rd'][n % 10] : 'th'}`));
+    assert.ok(read.windows.length && read.windows.every(([w, h]) => w >= 30 && h >= 28), 'the windows are big enough to show a face');
+    // Play time: the graded student is behind the wall at their window, an ungraded one is in the yard.
+    await page.run(`street.setTime(0.4)`);
+    await new Promise((r) => setTimeout(r, 2500));
+    const at = (id) => page.run(`(() => { const s = street.layout().schools[0], p = document.querySelector('.person[data-person="${id}"]'), m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(p.getAttribute('transform')); return { x: Number(m[1]), clipped: p.parentNode.hasAttribute('clip-path'), side: s.x + s.w }; })()`);
+    for (const entry of graded) { const w = await at(entry.split(':')[0]); assert.ok(w.clipped && w.x < w.side, `${entry} stands at their window, not in the yard: ${JSON.stringify(w)}`); }
+    const free = await page.run(`street.plan().people.filter((p) => p.grade === null && street.plan().schools[0].students.includes(p.id)).map((p) => p.id)`);
+    for (const id of free) { const w = await at(id); assert.ok(!w.clipped && w.x > w.side, `${id} has no grade and plays in the yard`); }
   } finally { await page.close(); app.stop(); }
 });
 
@@ -694,7 +723,7 @@ test('at school the children stand at the front, go in through the front door, s
     assert.ok(seen.some((p) => p.clipped && p.y < front.front - 20), 'up inside the school, at window height');
     // Playing: in the playground, to the right of the school, not in front of it.
     const play = await at((T.arrive + T.stand + T.transit + T.bell - T.stand - T.transit) / 2, 1500);
-    assert.ok(!play.clipped && play.x > play.side, `playing in the playground: ${play.x} > ${play.side}`);
+    assert.ok(play.clipped && play.x < play.side, `Stan has a grade level: at his grade's window, not in the yard: ${play.x} < ${play.side}`);
     // And back: behind the wall again, then in front.
     const out = [];
     for (let k = 0; k < 8; k++) out.push(await at(T.bell - T.stand - T.transit + (T.transit * (k + 0.5)) / 8, 350));
