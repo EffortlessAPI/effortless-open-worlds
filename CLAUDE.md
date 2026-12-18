@@ -1089,14 +1089,13 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
   `postgres-bootstrap/`, `app/public/rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.
-- `bootstrap/` is the earlier chat session's output (a first rulebook read off a
-  screenshot, its workbook, docs and OWL). It is history, not input to the build.
-- `conversation.txt` and `original-post.txt` are that session's transcript and the
-  LinkedIn post that pointed at her article.
-- `FINDINGS.md` is the digest of that transcript: what was tested, each result, its limits,
-  and the positions the session reversed. Read it before quoting `conversation.txt`. The
-  transcript states positions it later withdraws, so a passage found by search can say the
-  opposite of where the session ended.
+- `FINDINGS.md` is the digest of the chat session this project started from: what was tested, each
+  result, its limits, and the positions the session reversed. The transcript, the post that pointed at
+  the article, the session's first rulebook (`bootstrap/`) and the screenshots uploaded while asking for
+  changes (`intake/`) were taken out of the repository on 2026-12-17 (owner: "remove them"): they named
+  and showed another town's people. `bootstrap/` is git-ignored and stays on the machine it is on; the
+  screenshots are in `towns-local/intake-before-2026-12-17/` there (git-ignored too). A picture that shows
+  somebody else's characters is never committed, in `intake/` or anywhere.
 - `session-tests/` holds new tests of that session's claims (open-world answers, schema-level
   reasoning with no data, the Pizza ontology), each compared with HermiT. They are not part of
   the build or of the registered corpus. `python3 session-tests/run_all.py` runs them; its
