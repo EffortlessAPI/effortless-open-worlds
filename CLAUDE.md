@@ -112,7 +112,14 @@ on him. This is about this machine only: a published stage is production and nee
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.
-- `node --test testing/app/readme.test.mjs` holds the README to the rulebook: the counts it states (individuals,
+- **The README is the front page, and the detail is in `docs/`** (2026-12-17: a reviewer's first words were that the
+  project is hard to approach; the README was 74 KB, and the idea sat under a paragraph about bus routes). The README
+  says what this is, the one thing to try (one fact changed at stop after stop), the three layers, what it does not
+  show, how to run it from a clone, and links to every page of `docs/`. Anything longer goes in a page there
+  (`tour`, `street`, `towns-and-versions`, `tools-and-engines`, `checks`, `ontologists`, `editing`, `model`,
+  `building`, `origin`) or a new one linked from the front page. This file is working notes and never the way in.
+- `node --test testing/app/readme.test.mjs` holds the README and the pages of `docs/` to the rulebook, the front page
+  under 12,000 characters, and every page of `docs/` linked from it: the counts they state (individuals,
   properties, rules, each table's rows, what a new name adds, the rounds, the local tools) and every file it links to.
   A reviewer found the README saying five rules while the rulebook had seven (2026-12-01): a number in the README
   that the rulebook can answer is checked there, never left to be remembered.
