@@ -2136,6 +2136,12 @@
     if (TOWN) parent.postMessage({ type: 'erb-lit', key }, location.origin);
     applyLight();
   });
+  // Whoever the street picked (a click on them there): picked here too, or let go, without telling the street again.
+  if (GRAPH) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source === window || e.data?.type !== 'erb-select') return;
+    const want = e.data.id && person(e.data.id) ? String(e.data.id) : null;
+    if ((selected || null) !== want) select(want ?? selected, 'street');
+  });
   if (GRAPH) window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.data?.type !== 'erb-lit') return;
     lightKey = String(e.data.key || '');

@@ -44,7 +44,7 @@
   // Whether the note is closed is the town's (Reasoning.StreetNoteIsClosed: part of a version, an unsaved change), never the browser's (owner, 2026-12-14).
   function toggleWords(closed) {
     wordsClosed = closed;
-    layout(); drawStatic(); syncPeople(); notes();        // the note's slot in the row of houses comes and goes with it
+    layout(); drawStatic(); syncPeople(); notes(); syncPicked();        // the note's slot in the row of houses comes and goes with it
     patchWorld({ StreetNoteIsClosed: closed });
   }
   let wordsClosed = true;             // the note starts closed (its ? in the corner opens it), and a town that says nothing about it has it closed (owner, 2026-12-16)
@@ -131,7 +131,7 @@
       if (was !== undefined && was !== s.big) {
         staging.set(s.id, { kind: s.big ? 'up' : 'down', at: now });
         for (const t of stageTimers.get(s.id) || []) clearTimeout(t);
-        const again = () => { if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); } };
+        const again = () => { if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); } };
         stageTimers.set(s.id, (s.big ? [GROW_MS + 20, GROW_MS + FLICKER_MS + 40] : [FLICKER_MS + 40]).map((ms) => setTimeout(again, ms)));
       }
       seenBig.set(s.id, s.big);
@@ -447,7 +447,7 @@
       if (was !== undefined && was !== s.empty) {
         const wait = s.empty && staging.get(s.id)?.kind === 'down' ? FLICKER_MS : 0;
         emptyStage.set(s.id, { on: s.empty, at: now + wait });
-        setTimeout(() => { if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); } }, wait + FLICKER_MS + 40);      // drawn as it is, after
+        setTimeout(() => { if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); } }, wait + FLICKER_MS + 40);      // drawn as it is, after
       }
       seenEmpty.set(s.id, s.empty);
     }
@@ -861,7 +861,7 @@
     const p = people.get(id);
     if (!p) return;
     e.preventDefault();
-    drag = { id, from: plan.attends[id] ?? null, home: L.home.get(id).i, mode: where(id, u).mode, pointer: e.pointerId, pos: toSvg(e) };
+    drag = { id, from: plan.attends[id] ?? null, home: L.home.get(id).i, mode: where(id, u).mode, pointer: e.pointerId, pos: toSvg(e), start: toSvg(e) };
     p.g.classList.add('dragging');
     layers.people.append(p.wrap);
     svg.setPointerCapture(e.pointerId);
@@ -878,6 +878,14 @@
   const endDrag = async (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     const { id, from, home, mode } = drag, p = people.get(id), dropped = e.type === 'pointerup';
+    // A press that did not move them is a click: it picks them (or lets them go), as a click on a person does on the town's graph.
+    if (dropped && Math.hypot(drag.pos.x - drag.start.x, drag.pos.y - drag.start.y) < 5) {
+      for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
+      svg.classList.remove('dragging');
+      try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
+      drag = null; p?.g.classList.remove('dragging');
+      return pick(id);
+    }
     const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null;
     const marry = dropped && !place && canMarry(id, house) ? partnerAt(id, house) : null;
     for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
@@ -902,6 +910,29 @@
     try { await (leaving ? separate(id) : marryTo(id, marry)); } catch (err) { console.error(err); say(err.message); } finally { done(); }
   };
   svg.addEventListener('pointerup', endDrag);
+  // Picking somebody or something, as on the town's graph (owner, 2026-12-18: "click on things in the Street view and have that become the selected node (toggle
+  // the selected node) like it does in the graph view"). A click on a school or any other building picks it; on a person it is the end of a press that did not move
+  // them (endDrag). The graph beside a stop is told (erb-select) and picks the same one, and what the graph picks is picked here.
+  let picked = null;
+  function syncPicked() {
+    for (const [id, p] of people) p.g.classList.toggle('picked', id === picked);
+    for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('picked', !!picked && placeIdOf(el) === picked);
+  }
+  function pick(id, { quiet = false } = {}) {
+    picked = picked === id ? null : id;
+    syncPicked();
+    if (!quiet) parent.postMessage({ type: 'erb-select', id: picked, label: picked ? (plan?.people.find((q) => q.id === picked)?.label ?? plan?.structures?.find((q) => q.id === picked)?.label ?? picked) : null }, location.origin);
+  }
+  svg.addEventListener('click', (e) => {
+    if (e.target.closest('.pencil, .person')) return;
+    const el = e.target.closest('.school, .building');
+    if (el) pick(placeIdOf(el));
+  });
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source === window || e.data?.type !== 'erb-select') return;
+    picked = e.data.id ? String(e.data.id) : null;
+    syncPicked();
+  });
   svg.addEventListener('pointercancel', endDrag);
   // One request to the town: its edits, then the street and the graph beside it look again at once.
   async function postEdits(ops, landed = () => {}) {
@@ -1327,7 +1358,7 @@
     if (key === seen) return;
     seen = key; plan = next;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
-    layout(); drawStatic(); syncPeople(); notes();
+    layout(); drawStatic(); syncPeople(); notes(); syncPicked();
     renderSettings();
     say('');
   }
@@ -1434,6 +1465,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
   document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
   window.townStreet = {
+    picked: () => picked, pick: (id) => pick(id),
     features: () => { const ids = catalog().features.map((f) => f.StreetFeatureId); return { on: ids.filter((id) => !off.has(id)), off: ids.filter((id) => off.has(id)) }; },
     setFeatures: ({ off: next = [] } = {}) => setOff(next),
     openSettings: (open = true) => openSettings(open),
@@ -1471,7 +1503,7 @@
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),
     drop: (id, school) => moveStudent(id, plan.attends[id] ?? null, school),
-    redraw() { layout(); drawStatic(); syncPeople(); notes(); },
+    redraw() { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },
     related: () => (related ? related.lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
   // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), standing in the row of houses as one more house; the stop's page then
@@ -1482,7 +1514,7 @@
       if (!me) throw new Error(`No stop shows ${location.pathname}`);
       stopWords = { title: `${me.Number} ${me.Label}`, text: me.Shows };
       frameElement?.closest('.stop-pane')?.classList.add('own-label');
-      if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); }       // the row has one more place now
+      if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); }       // the row has one more place now
     }).catch((e) => { console.error(e); say(e.message); });
   }
   guard().then(() => requestAnimationFrame(frame));

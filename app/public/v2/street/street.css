@@ -203,3 +203,9 @@ html.in-frame .unknowns { right: 54px; }
 .unknowns .unknown { touch-action: none; }
 .unknown.ghost { position: fixed; z-index: 50; width: auto; display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5); font: 12px Figtree, system-ui, sans-serif; pointer-events: none; }
 .unknown.ghost img, .unknown.ghost .face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; }
+
+/* Picked, as on the town's graph: the one thing a click chose stands out; a second click lets it go. */
+.person.picked .ring { stroke: var(--accent); stroke-width: 4; }
+.person.picked { filter: drop-shadow(0 0 5px var(--accent)); }
+.school.picked > rect:first-of-type, .building.picked > rect:first-of-type { stroke: var(--accent); stroke-width: 5; }
+.school, .building { cursor: pointer; }

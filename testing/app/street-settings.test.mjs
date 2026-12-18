@@ -219,3 +219,41 @@ test('the gear has the big school size, and changing it changes which schools ar
     await page.until(`!document.querySelector('#street-settings [data-size]')`, 'no size while the big school is not drawn');
   } finally { await page.close(); app.stop(); }
 });
+
+// A click on the street picks (owner, 2026-12-18: "click on things in the Street view and have that become the selected node (toggle the selected node) like it does in the
+// graph view"): a person or a building; a second click lets go; the graph beside it picks the same one, and what the graph picks is picked on the street.
+test('a click on the street picks somebody, as on the graph, and a second click lets go', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 6 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=street`, { timeoutMs: 40000 });
+  const street = `document.getElementById('stop-editor').contentWindow`, graph = `document.getElementById('stop-town').contentDocument`;
+  const centre = (selector) => page.run(`(() => { const el = ${street}.document.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-editor').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+  const onGraph = () => page.run(`[...${graph}.querySelectorAll('#graph g.node.sel')].map((g) => g.dataset.node)`);
+  try {
+    await page.size(1600, 900);
+    await page.until(`${street}.street?.plan()?.people.length && ${graph}?.querySelector('#graph [data-node="Dax"]')`, 'the street and the graph');
+    assert.equal(await page.run(`${street}.townStreet.picked()`), null, 'nobody is picked to begin with');
+    // Somebody is clicked on the street: they are picked there and on the graph.
+    const [x, y] = await centre('.person[data-person="Dax"] .ring');
+    await page.click(x, y);
+    await page.until(`${street}.townStreet.picked() === 'Dax'`, 'Dax picked on the street');
+    assert.equal(await page.run(`${street}.document.querySelectorAll('.person.picked').length`), 1, 'one person wears the mark');
+    await page.until(`${graph}.querySelector('#graph g.node.sel')?.dataset.node === 'Dax'`, 'Dax picked on the graph');
+    // A second click lets go, on both.
+    const [x2, y2] = await centre('.person[data-person="Dax"] .ring');
+    await page.click(x2, y2);
+    await page.until(`${street}.townStreet.picked() === null`, 'let go on the street');
+    await page.until(`${graph}.querySelectorAll('#graph g.node.sel').length === 0`, 'let go on the graph');
+    // A building is picked the same way.
+    const school = await page.run(`${street}.document.querySelector('.school[data-school]').dataset.school`);
+    const [bx, by] = await centre('.school[data-school] > rect');
+    await page.click(bx, by);
+    await page.until(`${street}.townStreet.picked() === ${JSON.stringify(school)}`, 'the school picked');
+    await page.until(`${graph}.querySelector('#graph g.node.sel')?.dataset.node === ${JSON.stringify(school)}`, 'the school picked on the graph');
+    assert.equal(await page.run(`${street}.document.querySelectorAll('.school.picked, .building.picked').length`), 1);
+    // And what the graph picks is picked on the street.
+    const node = await page.run(`(() => { const el = ${graph}.querySelector('#graph [data-node="Tessa"]'); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+    await page.click(node[0], node[1]);
+    await page.until(`${street}.townStreet.picked() === 'Tessa'`, 'Tessa picked on the street from the graph');
+    assert.deepEqual(await onGraph(), ['Tessa']);
+  } finally { await page.close(); app.stop(); }
+});
