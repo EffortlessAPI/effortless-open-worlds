@@ -5,8 +5,8 @@ ERBFields rows say what each table and field is in the ontology, and the OWL the
 every triple of her ontology as this project writes it (ontology/effortless-rulebook.ttl). What the town says
 beyond hers is named here, so an addition is a decision, never an accident.
 
-It also holds the open world / closed world case the town shows: attends has the range School, and South Park
-Elementary is never stated to be a school. Once Stan is stated to be a Student (the domain of attends), SHACL over
+It also holds the open world / closed world case the town shows: attends has the range School, and Bremen
+Elementary is never stated to be a school. Once Donny is stated to be a Student (the domain of attends), SHACL over
 the data as stated (closed world) fails; with OWL 2 RL's range rule applied first (open world: the range says what
 the thing is) it conforms.
 
@@ -23,8 +23,8 @@ PROJECT = Path(__file__).resolve().parents[2]
 TOWN = PROJECT / "talismans-southpark-sdlaf" / "ontology"
 HERS = PROJECT / "ontology" / "effortless-rulebook.ttl"
 ERB = "https://effortlessapi.com/ns/erb#"
-SP = Namespace("https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#")
-EX = Namespace("https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#")
+SP = Namespace("https://effortlessapi.github.io/effortless-rulebooks/ns/towns#")
+EX = Namespace("https://effortlessapi.github.io/effortless-rulebooks/ns/towns#")
 # What the town says beyond her ontology, and why.
 ADDED = {
     (SP.hasAge, RDF.type, OWL.FunctionalProperty),   # one cell per individual: one age
@@ -105,44 +105,6 @@ def test_the_town_holds_her_whole_ontology():
     assert structure and all("owl#AllDifferent" in repr(t[0]) for t in structure), "the only structure the town adds is its owl:AllDifferent"
 
 
-def her_page_model():
-    """The Turtle model her page offers for download, read out of her page as it is now, with this rebuild's one swap
-    made in it (the root's own reader, her_turtle_as_rebuilt: the domain of attends, hasGradeLevel and hasRole is
-    Student, a class of this rebuild's own that is a kind of her Person, where hers is Person)."""
-    import importlib.util
-    path = PROJECT.parents[1] / "scripts" / "tests" / "test_ontology_owl.py"
-    spec = importlib.util.spec_from_file_location("test_ontology_owl", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return Graph().parse(data=module.her_turtle_as_rebuilt(), format="turtle")
-
-
-def in_her_vocabulary(g):
-    """The triples of a graph that name only her terms and the standard ones: what -p profile=exact-source writes.
-    The swap's Student is this rebuild's own term, so its triples (the three domains, the class) are not hers to write."""
-    from rdflib import URIRef
-    out = Graph()
-    for t in g:
-        if not any(isinstance(x, URIRef) and str(x).startswith(str(SP)) for x in t):
-            out.add(t)
-    return out
-
-
-def test_the_town_writes_her_model_exactly():
-    """Ontology loop 7: the town's build writes, beside its own ontology, her published model and nothing else
-    (-p profile=exact-source, the explainer vocabulary's Omits... columns): graph-identical to the Turtle her page
-    offers, so the town is the whole truth and her model is one projection of it, exactly. Her model is read with
-    this rebuild's one swap made in it, and only what her vocabulary can say of it is held to the town's copy: the
-    domains are Student, a term of this rebuild's own, so her copy says no domain for those three properties."""
-    from rdflib.compare import isomorphic
-    written = town_graph("talismans-southpark-sdlaf-rulebook.explainer.ttl")
-    hers = in_her_vocabulary(her_page_model())
-    if not isomorphic(written, hers):
-        _, only_town, only_hers = graph_diff(to_isomorphic(written), to_isomorphic(hers))
-        raise AssertionError("the town's copy of her model differs from her page's:\n  only the town's: "
-                             + "\n  ".join(map(str, sorted(only_town))) + "\n  only hers: " + "\n  ".join(map(str, sorted(only_hers))))
-
-
 def test_every_term_says_where_in_the_town_it_came_from():
     town = town_graph()
     for term in (SP.hasAge,):
@@ -152,15 +114,15 @@ def test_every_term_says_where_in_the_town_it_came_from():
 
 
 def test_closed_world_check_fails_and_the_open_world_reading_satisfies_it():
-    """The town's case "A school nobody said was a school" (WorldCases school-by-range): say Stan is a Student. The
+    """The town's case "A school nobody said was a school" (WorldCases school-by-range): say Donny is a Student. The
     domain of attends is Student (this rebuild's swap: her page's is Person), so the shape that checks what is attended
     targets Students, and in the town as it is nobody is STATED to be one: the check then has nobody to look at."""
     from pyshacl import validate
     data, shapes = town_graph(), town_graph("talismans-southpark-sdlaf-rulebook.shapes.ttl")
     assert validate(data, shacl_graph=shapes, inference="none")[0], "as the town stands, nobody is stated to be a Student"
-    data.add((EX.Stan, RDF.type, SP.Student))
+    data.add((EX.Donny, RDF.type, SP.Student))
     conforms, _, text = validate(data, shacl_graph=shapes, inference="none")
-    assert not conforms and "attends" in text, "South Park Elementary is not STATED to be a school"
+    assert not conforms and "attends" in text, "Bremen Elementary is not STATED to be a school"
     assert validate(data, shacl_graph=shapes, inference="owlrl")[0], "OWL 2 RL's range rule makes it one"
 
 

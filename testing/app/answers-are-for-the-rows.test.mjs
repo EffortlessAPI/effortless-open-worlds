@@ -1,6 +1,6 @@
 // A page that asks for the town while a change lands is answered for the rows as they are, never refused.
-// Found 2026-12-13 while a video was filmed with Postgres computing: Shelly was dropped on a school, and the street said in red
-// "The engine computed no row Shelly|attends|SouthParkElementary of Enrollments". The street asks for the town every few seconds;
+// Found 2026-12-13 while a video was filmed with Postgres computing: Tessa was dropped on a school, and the street said in red
+// "The engine computed no row Tessa|attends|BremenElementary of Enrollments". The street asks for the town every few seconds;
 // Postgres takes a second to answer (the rules engine longer); the change landed while one answer was being computed, and the
 // stored rows it was laid over were read after it, so they held a row the answer had never seen. The answers must be for the
 // rows they are laid over: when the rows changed while the engine worked, it is asked again.
@@ -10,8 +10,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 
-const PORT = 43288, KEY = 'Kyle|attends|SouthParkElementary';
-const insert = { op: 'insert', table: 'Enrollments', values: { EnrollmentId: KEY, Reasoning: 'south-park', Student: 'Kyle', School: 'SouthParkElementary' } };
+const PORT = 43288, KEY = 'Dax|attends|BremenElementary';
+const insert = { op: 'insert', table: 'Enrollments', values: { EnrollmentId: KEY, Reasoning: 'town', Student: 'Dax', School: 'BremenElementary' } };
 const remove = { op: 'remove', table: 'Enrollments', key: KEY };
 
 for (const engine of ['postgres', 'owl']) {

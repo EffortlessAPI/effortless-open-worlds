@@ -20,7 +20,7 @@ const COPIES = ['orchestration/ontology_form.py', 'orchestration/ontology_owl.py
 for (const file of COPIES) {
   test(`app/platform/${file} is the platform's ${file}`, () => {
     assert.equal(fs.readFileSync(path.join(project, 'app/platform', file), 'utf8'), fs.readFileSync(path.join(repo, file), 'utf8'),
-      `copy it again: cp ${file} rulebook-examples/talismans-southpark-ontology/app/platform/${file}`);
+      `copy it again: cp ${file} rulebook-examples/talismans-towns/app/platform/${file}`);
   });
 }
 

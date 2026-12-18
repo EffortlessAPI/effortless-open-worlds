@@ -12,12 +12,12 @@ test('a drop onto another individual opens the menu at once, and its links are i
   const page = await openPage('http://127.0.0.1:43283/sdlaf.html?frame=graph');
   try {
     await page.size(1300, 900);
-    await page.until(`document.querySelector('#graph [data-node="Marvin"]') && document.querySelector('#graph [data-node="Kyle"]')`, 'the graph');
-    const ring = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Marvin"] .ring').getBoundingClientRect(); return [r.right - 2, r.y + r.height / 2]; })()`);
-    const to = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Kyle"] .shape').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.until(`document.querySelector('#graph [data-node="Otto"]') && document.querySelector('#graph [data-node="Dax"]')`, 'the graph');
+    const ring = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Otto"] .ring').getBoundingClientRect(); return [r.right - 2, r.y + r.height / 2]; })()`);
+    const to = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Dax"] .shape').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     await page.drag(ring[0], ring[1], to[0], to[1]);
     // Straight away: no further movement of the pointer.
-    const menu = await page.run(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden ? [...m.querySelectorAll('[data-link-as]:not([data-link-instead])')].map((b) => b.textContent.replace(/^Marvin | Kyle$/g, '')) : null; })()`);
+    const menu = await page.run(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden ? [...m.querySelectorAll('[data-link-as]:not([data-link-instead])')].map((b) => b.textContent.replace(/^Otto | Dax$/g, '')) : null; })()`);
     assert.ok(menu && menu.length > 3, `the menu is up when the pointer is let go: ${menu}`);
     const sorted = [...menu].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     assert.deepEqual(menu, sorted, `in the same order every time: ${menu}`);

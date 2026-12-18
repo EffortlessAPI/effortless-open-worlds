@@ -1,6 +1,6 @@
 {
   "$schema": "https://example.com/cmcc-schema/v1",
-  "Name": "Talisman's South Park ontology explainer: the concept form",
+  "Name": "Effortless Towns: the concept form",
   "Description": "This ontology in the concept form: a table of individuals, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say. orchestration/ontology_form.py wrote it; injecting it over the ontology brings the ontology's things, properties, axioms and facts in line with these tables.",
   "__meta__": {
     "Description": "Project-level metadata. Transpiler-ignored name/value rows.",
@@ -46,7 +46,7 @@
       {
         "MetaKey": "title",
         "ValueType": "string",
-        "StringValue": "Talisman's South Park ontology explainer, with a rulebook underneath",
+        "StringValue": "Effortless Towns, with a rulebook underneath",
         "JsonValue": null,
         "Name": "title"
       },
@@ -58,13 +58,6 @@
         "Name": "source_article"
       },
       {
-        "MetaKey": "source_app",
-        "ValueType": "string",
-        "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/",
-        "JsonValue": null,
-        "Name": "source_app"
-      },
-      {
         "MetaKey": "source_author",
         "ValueType": "string",
         "StringValue": "Jessica Talisman, Intentional Arrangement",
@@ -74,21 +67,21 @@
       {
         "MetaKey": "model_namespace",
         "ValueType": "string",
-        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#",
+        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#",
         "JsonValue": null,
         "Name": "model_namespace"
       },
       {
         "MetaKey": "model_iri",
         "ValueType": "string",
-        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark",
+        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns",
         "JsonValue": null,
         "Name": "model_iri"
       },
       {
         "MetaKey": "model_prefix",
         "ValueType": "string",
-        "StringValue": "southpark",
+        "StringValue": "towns",
         "JsonValue": null,
         "Name": "model_prefix"
       },
@@ -102,7 +95,7 @@
       {
         "MetaKey": "image_credit",
         "ValueType": "string",
-        "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.",
+        "StringValue": "Portraits are drawn by the app from each town's own description of its people and places.",
         "JsonValue": null,
         "Name": "image_credit"
       },
@@ -985,7 +978,7 @@
     "data": []
   },
   "Portraits": {
-    "Description": "The page's Fandom portraits, including those for characters a reader may add.",
+    "Description": "The pictures of the town's people and places, including those of people a reader may add.",
     "schema": [
       {
         "name": "PortraitId",
@@ -999,21 +992,21 @@
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The name on the portrait's Fandom page."
+        "Description": "The name the portrait goes by."
       },
       {
         "name": "Page",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The Fandom page credited for the portrait."
+        "Description": "Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it."
       },
       {
         "name": "Image",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The original Fandom image."
+        "Description": "The picture itself: the drawing the app made from the town's description of it, or an image's address."
       },
       {
         "name": "SortOrder",
@@ -1314,7 +1307,7 @@
         "datatype": "string",
         "type": "raw",
         "nullable": true,
-        "Description": "For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'."
+        "Description": "For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'."
       },
       {
         "name": "InputName",
@@ -1899,7 +1892,7 @@
       {
         "ERBTableId": "Portraits",
         "TableName": "Portraits",
-        "Description": "The page's Fandom portraits, including those for characters a reader may add.",
+        "Description": "The pictures of the town's people and places, including those of people a reader may add.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
         "TenantParentTable": null,
@@ -2106,7 +2099,7 @@
         "datatype": "string",
         "type": "raw",
         "nullable": true,
-        "Description": "For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'."
+        "Description": "For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'."
       },
       {
         "name": "InputName",
@@ -3874,7 +3867,7 @@
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": false,
-        "Description": "The name on the portrait's Fandom page.",
+        "Description": "The name the portrait goes by.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -3901,7 +3894,7 @@
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": false,
-        "Description": "The Fandom page credited for the portrait.",
+        "Description": "Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -3928,7 +3921,7 @@
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": false,
-        "Description": "The original Fandom image.",
+        "Description": "The picture itself: the drawing the app made from the town's description of it, or an image's address.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -4495,7 +4488,7 @@
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": false,
-        "Description": "For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'.",
+        "Description": "For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -5170,7 +5163,7 @@
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": false,
-        "Description": "For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'.",
+        "Description": "For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,

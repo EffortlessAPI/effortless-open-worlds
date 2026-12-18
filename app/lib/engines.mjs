@@ -73,7 +73,7 @@ export function liveRoot(repoRoot) {
 // its own) were read before 3.13's own, pyshacl could not be imported, and OWL stopped ("OWL needs the
 // Python packages ...") in an app whose Python had everything.
 let pydepsDir = null;
-const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `southpark-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
+const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `towns-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
 let packages = null, ownPackages = false;
 export const pythonEnv = () => (ownPackages ? { ...process.env } : { ...process.env, PYTHONPATH: [pydeps(), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
@@ -154,7 +154,7 @@ class TypeScriptSdkEngine {
       if (reload) {
         // Node keeps a module for good by its address, so the rebuilt SDK is imported from a copy named for what
         // its sources say (its runtime beside it, which the module also keeps).
-        const copy = path.join(os.tmpdir(), `southpark-sdk-${hash.slice(0, 16)}`);
+        const copy = path.join(os.tmpdir(), `towns-sdk-${hash.slice(0, 16)}`);
         fs.mkdirSync(copy, { recursive: true });
         for (const f of ['erb_sdk.js', 'erb_runtime.js']) fs.copyFileSync(path.join(path.dirname(built), f), path.join(copy, f));
         entry = path.join(copy, 'erb_sdk.js');
@@ -239,7 +239,7 @@ class LiveSubstrateEngine {
     const version = this.ws.version;
     if (this.cache && this.cache.version === version) return this.cache.promise;
     const promise = (async () => {
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-live-'));
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-live-'));
       try {
         const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
         // The runner wants exactly the tables the rulebook declares; the app's own database tables
@@ -489,7 +489,7 @@ export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRow
     // conformance harness's own rule (orchestration/live_substrates.py compare).
     async compare() {
       const started = Date.now();
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-compare-'));
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-compare-'));
       try {
         const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, '--answers'];
         const used = [], skipped = [];

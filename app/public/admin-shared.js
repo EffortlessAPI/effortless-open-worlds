@@ -28,7 +28,7 @@ window.RulebookAdmin = (function () {
   const pin = (i) => (i === 0 ? ' pin' : i === 1 ? ' pin-next' : '');
   // Where each grid was scrolled, and which table was open, kept in this browser (F5, another stop and back). A scroller names
   // itself with data-scroll-key; restoreScroll() puts each one back where it was left, and a scroll saves its place.
-  const MEMORY = 'southpark.grids';
+  const MEMORY = 'towns.grids';
   const memory = () => { try { return JSON.parse(localStorage.getItem(MEMORY) || '{}'); } catch { return {}; } };
   const remember = (key, value) => { const m = memory(); m[key] = value; try { localStorage.setItem(MEMORY, JSON.stringify(m)); } catch { /* a private window: not kept */ } };
   const recall = (key) => memory()[key];
@@ -57,7 +57,7 @@ window.RulebookAdmin = (function () {
   function compactEditor() {
     const tools = document.querySelector('.table-tools'), list = document.getElementById('tables'), about = document.getElementById('about');
     if (FRAME !== 'editor' || !tools || !list) return;
-    const KEPT = 'southpark.editor';
+    const KEPT = 'towns.editor';
     let kept = {};
     try { kept = JSON.parse(localStorage.getItem(KEPT) || '{}'); } catch { /* a private window: not kept */ }
     const box = document.createElement('span'), shows = [];
@@ -298,7 +298,7 @@ window.RulebookAdmin = (function () {
 
   // The unsaved changes as list items: what differs from the rulebook file, a few per table. The rows the reader changed
   // are listed; the candidates the rules read, which the app added or took away to match (a table's derived keys), are one
-  // line at the end: listed, a sibling property read "Statements + Marvin|isSiblingOf|SouthParkElementary" (2026-12-11).
+  // line at the end: listed, a sibling property read "Statements + Otto|isSiblingOf|BremenElementary" (2026-12-11).
   function changeLines(changes, T) {
     const lines = [];
     let derived = 0;
@@ -392,11 +392,11 @@ window.RulebookAdmin = (function () {
   const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
   // What this reader last saw on each tab (the rows' revision and the file's version), for the
   // session: a tab whose rows changed since is marked.
-  const SEEN = 'southpark.seen';
+  const SEEN = 'towns.seen';
   const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN) || '{}'); } catch { return {}; } };
   const writeSeen = (seen) => { try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* a private window: no dots */ } };
-  const PEEK = 'southpark.peek';
-  const AT = 'southpark.at';
+  const PEEK = 'towns.peek';
+  const AT = 'towns.at';
   // The header is one Effortless band on every page of both apps: the mark and the app's name, the engine, the
   // version with Save, and More; under them the app's own way round (the line of stops, or the four tabs). The two
   // apps wear it in two colours (data-app). More is the same in both: its first two cards are the two apps, each a
@@ -1028,8 +1028,8 @@ window.RulebookAdmin = (function () {
 
   // Pull facts from a version (owner, 2026-12-13): a small chooser of the kinds of facts the version has (a property each, with its count) and
   // whether its people join, drawn under a version's row on the versions page and in the town's pop-up alike; the ticks are remembered in this
-  // browser (southpark.pull). Pull is POST /api/versions/<n>/pull, and the server lays those facts over today's rows as unsaved changes.
-  const PULL_KEY = 'southpark.pull';
+  // browser (towns.pull). Pull is POST /api/versions/<n>/pull, and the server lays those facts over today's rows as unsaved changes.
+  const PULL_KEY = 'towns.pull';
   function pullChooser({ mount, version, T, api, onDone }) {
     let kept = { people: false, kinds: null };
     try { kept = { ...kept, ...JSON.parse(localStorage.getItem(PULL_KEY) || '{}') }; } catch { /* nothing kept */ }

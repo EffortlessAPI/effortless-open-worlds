@@ -26,10 +26,10 @@ test('every property is a switch, the three defined classes too, and a class tha
     const ids = t.tables.PropertyDefinitions.rows.map((r) => r.PropertyDefinitionId);
     for (const id of ['isParentOf', 'isFriendOf', 'isGrandparentOf', 'isAncestorOf', 'isA', 'isSiblingOf', 'hasAge']) assert.ok(ids.includes(id), `${id} is a switch`);
     assert.equal(ids.length, (await rowsOf(app, 'Properties')).length, 'one switch per property of her ontology: no special pleading');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolMinSize: 1 } }] });
-    assert.ok((await town(app)).tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'South Park Elementary is big at one student');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { BigSchoolMinSize: 1 } }] });
+    assert.ok((await town(app)).tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'Bremen Elementary is big at one student');
     // The class switches are the PAGES' (owner, 2026-12-13): "if it is a school, with 5 students, and only 2 are needed, then it is a big school", whatever any switch says.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, EmptyBuildingIsOn: false } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { BigSchoolIsOn: false, EmptyBuildingIsOn: false } }] });
     const off = await town(app);
     assert.ok(off.tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'the town still computes it: a school with enough students is a big school');
     assert.equal((await rowsOf(app, 'Graphs'))[0].BigSchoolIsOn, false, 'her ontology holds the switch, so a version does');
@@ -82,8 +82,8 @@ test('Pull facts takes only the kinds ticked (school attendance, and nothing els
     const r = await app.api('POST', '/api/versions/1/pull', { kinds: ['attends'], people: false });
     assert.match(r.message, /Pulled 1 kinds of facts from v1/);
     const t = await town(app);
-    assert.deepEqual(t.tables.Enrollments.rows.map((e) => `${e.Student}>${e.School}`).sort(), ['Stan>SouthParkElementary'], 'attendance came, with the two it names');
-    assert.deepEqual(t.tables.Individuals.rows.map((i) => i.IndividualId).sort(), ['SouthParkElementary', 'Stan'], 'and nobody else');
+    assert.deepEqual(t.tables.Enrollments.rows.map((e) => `${e.Student}>${e.School}`).sort(), ['Donny>BremenElementary'], 'attendance came, with the two it names');
+    assert.deepEqual(t.tables.Individuals.rows.map((i) => i.IndividualId).sort(), ['BremenElementary', 'Donny'], 'and nobody else');
     assert.equal(t.tables.Parenthoods.rows.length, 0, 'no parenthood: its kind was not ticked');
     assert.equal(t.tables.Reasoning.rows[0].InverseIsOn, false, 'the rules are today\'s');
     assert.ok((await app.api('GET', '/api/versions')).unsaved > 0, 'the result is unsaved');
@@ -157,7 +157,7 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     assert.deepEqual(friends, ['isFriendOf', 'isSiblingOf', 'InverseIsOn'].filter((x) => x !== 'InverseIsOn').concat(['SymmetricIsOn']), 'friend, sibling and the Symmetric rule are one story');
     assert.equal(groups.reduce((n, g) => n + g[2], 0), 15 + 8 + 3, 'every pick is in a group: nothing falls into Other');
     // What a relationship needs is read from rows: a friend link needs Symmetric, a child link Inverse
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: false } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { SymmetricIsOn: false } }] });
     await page.until(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs')`, 'friend of says it needs Symmetric');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs').textContent`), /needs Symmetric/);
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] label').title`), /incomplete without Symmetric/);
@@ -171,7 +171,7 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     await page.until(`document.querySelector('#town-pop li[data-light="rel:attends"] .held-note')`, 'a note under the locked pick');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] .held-note').textContent`), /Needed by .*Big school.*Empty building/);
     assert.equal(await page.run(`[...document.querySelectorAll('#town-pop .holds-it')].map((el) => el.dataset.pick).sort().join(' ')`), 'defined:isA:BigSchool defined:isA:BigSchoolStudent defined:isA:EmptyBuilding', 'what holds it lights up: Big school, Empty building, and At a big school, which needs Big school');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }] });
     await page.until(`!document.querySelector('#town-pop input[data-define="attends"]').disabled`, 'attends is free once the classes that read it are off');
     await page.until(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs')`, 'attends says it needs Domain and range');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs').textContent`), /needs Domain and range/);
@@ -223,7 +223,7 @@ test('a template lists only what differs from its default: a relationship an AI 
 // the street has no button of its own; Escape or a click elsewhere closes it.
 test('the header\'s version opens the Town panel from the top right (the street has no button of its own); it goes with Escape and a click elsewhere, and the graph bar has the +, the gear and the ?', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=southpark`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=street`);
   try {
     await page.size(1500, 900);
     await page.until(`document.getElementById('version') && document.getElementById('version').hasAttribute('data-popup') && /v1/.test(document.getElementById('version').textContent)`, 'the header\'s version is the opener');
@@ -293,7 +293,7 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     assert.match(await page.run(`document.querySelector('#town-pop li[data-pick="rule:chain"] label').title`), /Needed by is grandparent of/);
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="DisjointIsOn"]').disabled`), false, 'an optional rule is free');
     // ticking a class switches on what it needs: Big school brings attends and Domain and range; At a big school brings Big school
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }, { op: 'patch', table: 'PropertyDefinitions', key: 'attends', values: { IsDefined: false } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }, { op: 'patch', table: 'PropertyDefinitions', key: 'attends', values: { IsDefined: false } }] });
     await page.until(`!document.querySelector('#town-pop input[data-rule="BigSchoolStudentIsOn"]').checked`, 'the classes are off');
     await page.run(`document.querySelector('#town-pop input[data-rule="BigSchoolStudentIsOn"]').click()`);
     await page.until(`document.querySelector('#town-pop input[data-rule="BigSchoolIsOn"]').checked && document.querySelector('#town-pop input[data-rule="DomainRangeIsOn"]').checked && document.querySelector('#town-pop input[data-define="attends"]').checked`, 'At a big school brought Big school, Domain and range and attends');
@@ -307,7 +307,7 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
   const page = await openPage(`http://127.0.0.1:${PORT + 8}/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
     assert.equal(await page.run(`document.getElementById('props-pop').hidden`), true, 'closed until asked for');
     await app.api('POST', '/api/town/reset/empty-town');
     await page.run(`location.reload()`);
@@ -346,7 +346,7 @@ test('the graph\'s relationships pop-up carries the big-school size, 1 to 5, and
   const page = await openPage(`http://127.0.0.1:${PORT + 30}/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`document.querySelectorAll('#props-pop .town-num').length === 5`, 'the numbers 1 to 5 in the pop-up');
     const size = async () => (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize;

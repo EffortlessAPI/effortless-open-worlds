@@ -1,6 +1,6 @@
 // ERB SDK (GENERATED - DO NOT EDIT)
 // ===================================
-// Generated from: effortless-rulebook/talisman-s-south-park-ontology-explainer-rulebook.json
+// Generated from: effortless-rulebook/effortless-towns-rulebook.json
 //
 // One interface per table, a calc<Table><Field>() function per calculated field,
 // the table registry main.ts runs, and evaluate(rows) for an app that computes
@@ -1748,7 +1748,7 @@ export function loadTownsRows(file) {
 export const calculatedFieldCount = 86;
 /** Every table, in rulebook order. */
 export const erbTables = [
-    { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
+    { name: "__meta__", file: "__meta__", rulebookRows: 13, fields: __meta__FieldTypes,
         columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
         stored: ["meta_key", "value_type", "string_value", "json_value"],
         compute: (row) => compute__meta__(row),
@@ -1993,7 +1993,7 @@ export const erbTables = [
             { field: "object_label", target: "statements", ret: "object_label", key: "first", match: "statement_id" },
         ],
         aggregations: [] },
-    { name: "Vocabularies", file: "vocabularies", rulebookRows: 4, fields: vocabulariesFieldTypes,
+    { name: "Vocabularies", file: "vocabularies", rulebookRows: 3, fields: vocabulariesFieldTypes,
         columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder", name: "Name" },
         stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order"],
         compute: (row) => computeVocabularies(row),
@@ -2002,7 +2002,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 15, fields: vocabularyLinksFieldTypes,
+    { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 10, fields: vocabularyLinksFieldTypes,
         columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder", namespace: "Namespace", thing_label: "ThingLabel", property_label: "PropertyLabel", curie: "Curie", term_label: "TermLabel", name: "Name" },
         stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
         compute: (row) => computeVocabularyLinks(row),

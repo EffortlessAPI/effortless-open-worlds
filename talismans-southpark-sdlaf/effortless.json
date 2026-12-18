@@ -1,7 +1,7 @@
 {
   "SSoTmeProjectId": "f6855aac-a5b9-463c-9f86-6fbbb4dfe256",
   "Name": "talismans-southpark-sdlaf",
-  "Description": "The South Park ontology as Schema, Data, Lookups, Aggregations and side-effect-free Functions: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
+  "Description": "The town ontology as Schema, Data, Lookups, Aggregations and side-effect-free Functions: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
   "ProjectSettings": [
     {
       "Name": "erbDateDiff",
@@ -121,7 +121,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktoontology",
       "RelativePath": "/ontology",
-      "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p runtime=true -p profile=exact-source",
+      "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p runtime=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.07.1546",
       "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-07-1546-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",

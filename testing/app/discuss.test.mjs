@@ -43,33 +43,33 @@ test('the conversation changes the town with the pages\' own operations, says wh
     const names = results.map((r) => r.tool_use_id);
     if (names.includes('t1')) {
       const town = JSON.parse(results[0].content);
-      assert.ok(town.individuals.some((i) => i.id === 'Stan'), 'the model is told who is in the town');
+      assert.ok(town.individuals.some((i) => i.id === 'Donny'), 'the model is told who is in the town');
       assert.ok(town.rules.some((r) => r.id === 'inverse' && typeof r.on === 'boolean') && town.settings.some((s) => s.name === 'BigSchoolMinSize'), 'its rules (each on or off) and its settings');
-      return calls(use('t2', 'add_person', { name: 'Ike' }), use('t3', 'state_fact', { subject: 'Kyle', property: 'isParentOf', object: 'Ike' }),
+      return calls(use('t2', 'add_person', { name: 'Maya' }), use('t3', 'state_fact', { subject: 'Dax', property: 'isParentOf', object: 'Maya' }),
         use('t4', 'switch_rule', { rule: 'inverse', on: true }), use('t5', 'set_setting', { name: 'BigSchoolMinSize', value: 5 }),
         use('t6', 'add_property', { label: 'school mascot', type: 'text', applies_to: 'school' }));
     }
-    if (names.includes('t6')) return calls(use('t7', 'state_fact', { subject: 'SouthParkElementary', property: 'schoolMascot', object: 'Cows' }), use('t8', 'state_fact', { subject: 'Nobody', property: 'nonsense', object: 'x' }));
-    return says('Done: Ike is Kyle\'s child, the inverse rule is on, a school is big above five students, and schools have a mascot.');
+    if (names.includes('t6')) return calls(use('t7', 'state_fact', { subject: 'BremenElementary', property: 'schoolMascot', object: 'Cows' }), use('t8', 'state_fact', { subject: 'Nobody', property: 'nonsense', object: 'x' }));
+    return says('Done: Maya is Dax\'s child, the inverse rule is on, a school is big above five students, and schools have a mascot.');
   });
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     const before = await app.api('GET', '/api/town-admin/changes');
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Kyle has a little brother, Ike. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
-    assert.match(r.reply, /Ike is Kyle's child/);
+    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Dax has a little brother, Maya. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
+    assert.match(r.reply, /Maya is Dax's child/);
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_person', false], ['state_fact', false], ['switch_rule', false], ['set_setting', false], ['add_property', false], ['state_fact', false], ['state_fact', true]],
       'what was done is listed, the one that failed as a failure, and the reading of the town is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 7 && /South Park/.test(model.seen[0].body.system));
+    assert.ok(model.seen[0].body.tools.length === 7 && /Bremen/.test(model.seen[0].body.system));
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
-    assert.ok(facts.includes('Kyle|isParentOf|Ike'), 'the fact is stated');
-    assert.ok(facts.includes('SouthParkElementary|schoolMascot|Cows'), 'and so is a value of the property the conversation added');
+    assert.ok(facts.includes('Dax|isParentOf|Maya'), 'the fact is stated');
+    assert.ok(facts.includes('BremenElementary|schoolMascot|Cows'), 'and so is a value of the property the conversation added');
     assert.ok(page.rules.find((x) => x.rule_id === 'inverse').is_enabled, 'the rule is on');
     const town = await app.api('GET', '/api/sdlaf');
-    assert.ok(town.tables.Individuals.rows.some((i) => i.IndividualId === 'Ike'), 'the town has Ike');
+    assert.ok(town.tables.Individuals.rows.some((i) => i.IndividualId === 'Maya'), 'the town has Maya');
     assert.equal(town.tables.Reasoning.rows[0].BigSchoolMinSize, 5, 'and the setting');
     assert.ok(town.tables.OtherProperties.rows.some((p) => p.OtherPropertyId === 'schoolMascot'), 'and the property');
     const after = await app.api('GET', '/api/town-admin/changes');
@@ -77,7 +77,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
     // Undo goes change by change, like any change.
     await app.api('POST', '/api/edits/undo');
     const undone = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
-    assert.ok(!undone.includes('SouthParkElementary|schoolMascot|Cows'), 'the last change is undone');
+    assert.ok(!undone.includes('BremenElementary|schoolMascot|Cows'), 'the last change is undone');
   } finally { app.stop(); model.stop(); }
 });
 
@@ -87,19 +87,19 @@ test('a link the conversation adds can be symmetric: the symmetric rule conclude
   const model = await fakeModel((req) => {
     const results = lastResults(req);
     if (!results.length) return calls(use('s1', 'add_property', { label: 'is cousin of', type: 'link', applies_to: 'person', symmetric: true }));
-    if (results.some((r) => r.tool_use_id === 's1')) return calls(use('s2', 'state_fact', { subject: 'Stan', property: 'isCousinOf', object: 'Shelly' }), use('s3', 'switch_rule', { rule: 'symmetric', on: true }));
+    if (results.some((r) => r.tool_use_id === 's1')) return calls(use('s2', 'state_fact', { subject: 'Donny', property: 'isCousinOf', object: 'Tessa' }), use('s3', 'switch_rule', { rule: 'symmetric', on: true }));
     return says('Cousins go both ways.');
   });
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Stan and Shelly are cousins, and cousins are symmetric.' }] });
+    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Donny and Tessa are cousins, and cousins are symmetric.' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_property', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(r.actions));
     const page = await app.api('GET', '/api/page');
     const prop = (await app.api('GET', '/api/town-admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isCousinOf');
     assert.ok(prop && prop.IsSymmetric === true, 'the property is symmetric: ' + JSON.stringify(prop));
-    assert.ok(page.facts.some((f) => f.statement_id === 'Stan|isCousinOf|Shelly' && f.is_in_effect), 'the stated link');
-    assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Shelly|isCousinOf|Stan'), 'and the symmetric rule concludes the other direction');
-    assert.ok(page.edges.some((e) => e.statement_id === 'Shelly|isCousinOf|Stan' && e.is_conclusion), 'which the graph draws');
+    assert.ok(page.facts.some((f) => f.statement_id === 'Donny|isCousinOf|Tessa' && f.is_in_effect), 'the stated link');
+    assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Tessa|isCousinOf|Donny'), 'and the symmetric rule concludes the other direction');
+    assert.ok(page.edges.some((e) => e.statement_id === 'Tessa|isCousinOf|Donny' && e.is_conclusion), 'which the graph draws');
   } finally { app.stop(); model.stop(); }
 });
 
@@ -118,7 +118,7 @@ test('without ANTHROPIC_API_KEY there is no conversation, and the error says why
 });
 
 test('the chat button ends the line of stops: its panel opens under it, changes the town, and goes as soon as anything else is clicked', async () => {
-  const model = await fakeModel((req) => (lastResults(req).length ? says('Ike is Kyle\'s child now.') : calls(use('a1', 'state_fact', { subject: 'Kyle', property: 'isParentOf', object: 'Ike' }))));
+  const model = await fakeModel((req) => (lastResults(req).length ? says('Maya is Dax\'s child now.') : calls(use('a1', 'state_fact', { subject: 'Dax', property: 'isParentOf', object: 'Maya' }))));
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=postgres`);
   const chat = (expression) => `(() => { const d = document.querySelector('.chat-pop iframe')?.contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
@@ -129,21 +129,21 @@ test('the chat button ends the line of stops: its panel opens under it, changes 
     await page.size(1400, 800);
     const stops = (await app.api('GET', '/api/stops')).stops;
     assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
-    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'South Park' && s.Number === 1), 'stop 1 is South Park');
+    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Bremen' && s.Number === 1), 'stop 1 is Bremen');
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
     assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,chat-wrap', 'the button is the last thing on the row');
     assert.ok(await page.run(`document.querySelector('.chat-open').getBoundingClientRect().right > document.querySelector('.line-stops').getBoundingClientRect().right`), 'at its right end');
     assert.equal(await open(), false, 'it starts closed');
-    await page.until(right(`d.querySelector('#graph [data-node="Kyle"]')`), 'the town beside it');
-    assert.equal(await page.run(right(`!!d.querySelector('#graph [data-node="Ike"]')`)), false, 'Ike is not in the town yet');
+    await page.until(right(`d.querySelector('#graph [data-node="Dax"]')`), 'the town beside it');
+    assert.equal(await page.run(right(`!!d.querySelector('#graph [data-node="Maya"]')`)), false, 'Maya is not in the town yet');
     // A click on it opens the panel, with the conversation in it.
     await page.click(...await centre('.chat-open'));
     await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel');
     await page.until(chat(`d.getElementById('said') && d.getElementById('send').textContent && d.querySelector('.turn.assistant')`), 'the conversation, with its greeting');
-    await page.run(chat(`(() => { const box = d.getElementById('said'); box.value = 'Kyle has a little brother, Ike'; d.getElementById('ask').requestSubmit(); return true; })()`));
-    await page.until(chat(`d.querySelector('.turn.assistant:last-child p')?.textContent.includes('Ike is Kyle')`), 'the reply');
-    assert.match(await page.run(chat(`d.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Kyle is parent of Ike/, 'what was changed is said under it');
-    await page.until(right(`d.querySelector('#graph [data-node="Ike"]')`), 'Ike in the town\'s graph, without anybody touching it');
+    await page.run(chat(`(() => { const box = d.getElementById('said'); box.value = 'Dax has a little brother, Maya'; d.getElementById('ask').requestSubmit(); return true; })()`));
+    await page.until(chat(`d.querySelector('.turn.assistant:last-child p')?.textContent.includes('Maya is Dax')`), 'the reply');
+    assert.match(await page.run(chat(`d.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Dax is parent of Maya/, 'what was changed is said under it');
+    await page.until(right(`d.querySelector('#graph [data-node="Maya"]')`), 'Maya in the town\'s graph, without anybody touching it');
     assert.equal(await open(), true, 'still open while it is being used');
     // A click in the editor beside it (another frame) puts it away; the button brings it back with the same words.
     await page.click(...await centre('#stop-editor'));
@@ -177,10 +177,10 @@ test('when the line narrows its stops are numbers, and each says its whole name 
     await page.size(1000, 800);
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
     assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
-    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except South Park, which is always its name');
+    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except Bremen, which is always its name');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
     const names = await page.run(`[...document.querySelectorAll('#steps .step')].map((s) => [s.title.split(':')[0], s.getAttribute('aria-label') || s.textContent.trim()])`);
-    assert.deepEqual(names.map((n) => n[0]), ['South Park', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
+    assert.deepEqual(names.map((n) => n[0]), ['Bremen', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
     assert.ok(await page.run(`document.querySelector('.chat-open').title.length > 30 && document.querySelector('.chat-open').getAttribute('aria-label') === 'Discuss'`), 'the button says what it is');
   } finally { await page.close(); app.stop(); }
 });

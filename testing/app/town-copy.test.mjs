@@ -34,9 +34,9 @@ test('a copy answers the site that started it and the browser that site gave a t
     assert.equal((await fetch(`${copyAt(PORT)}/v2/`)).status, 403, 'its pages too');
     assert.equal((await fetch(`${copyAt(PORT)}/api/health`)).status, 200, 'but it says it is up');
     assert.equal((await fetch(`${copyAt(PORT)}/v2/?ticket=not-the-ticket-not-the-ticket-000`, { redirect: 'manual' })).status, 403, 'a wrong ticket is refused');
-    const shown = await fetch(`${copyAt(PORT)}/v2/?stop=southpark&ticket=${TICKET}`, { redirect: 'manual' });
+    const shown = await fetch(`${copyAt(PORT)}/v2/?stop=street&ticket=${TICKET}`, { redirect: 'manual' });
     assert.equal(shown.status, 302, 'the ticket is taken');
-    assert.equal(shown.headers.get('location'), '/v2/?stop=southpark', 'and is not left in the address');
+    assert.equal(shown.headers.get('location'), '/v2/?stop=street', 'and is not left in the address');
     const cookie = shown.headers.get('set-cookie');
     assert.match(cookie, /^town=the-browser-shows-this-ticket-0001; Path=\/; HttpOnly; SameSite=Lax$/, 'kept as a cookie the page cannot read');
     const page = await fetch(`${copyAt(PORT)}/api/sdlaf`, { headers: { cookie: cookie.split(';')[0] } });
@@ -66,34 +66,34 @@ test('RUN_AS=town refuses to start without the three things the front makes for 
 
 test('the front hands a copy its town; what is saved in the copy is the front\'s to pull; handed another town, the copy is that town and nothing else', async () => {
   // this copy starts on the committed version 1 (six individuals), as a container of the build does
-  const dir = tempDir('southpark-copy-'), hub = path.join(dir, path.basename(committedHub())), MODEL = 'talismans-southpark-sdlaf-rulebook.json';
+  const dir = tempDir('towns-copy-'), hub = path.join(dir, path.basename(committedHub())), MODEL = 'talismans-southpark-sdlaf-rulebook.json';
   fs.copyFileSync(committedHub(), hub);
   fs.copyFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL}`), path.join(dir, MODEL));
   const app = await startApp({ engine: 'typescript', port: PORT + 2, env: { ...env, RULEBOOK_PATH: hub } });
   try {
     const before = await peopleOf(PORT + 2);
-    assert.ok(!before.includes('Marvin'), `the build's own town has no Marvin (${before.join(', ')})`);
+    assert.ok(!before.includes('Otto'), `the build's own town has no Otto (${before.join(', ')})`);
     const laid = await asFront(PORT + 2, 'POST', '/api/town', { town: fullTown(), engine: 'postgres' });
     assert.equal(laid.version, 1, 'the town it is handed is its version 1');
     assert.equal(laid.engine, 'postgres', 'on the engine the version was saved with');
     const people = await peopleOf(PORT + 2);
-    assert.ok(people.includes('Marvin') && people.includes('NorthParkHigh'), `the tests' town is in the copy (${people.join(', ')})`);
+    assert.ok(people.includes('Otto') && people.includes('BremenHigh'), `the tests' town is in the copy (${people.join(', ')})`);
     const state = await asFront(PORT + 2, 'GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.unsavedTotal, state.engine], [1, 0, 'postgres'], 'version 1, nothing unsaved');
     assert.equal(state.file.changedOnDisk, false, 'and no file is held: the copy wrote its own concept file');
     assert.deepEqual((await asFront(PORT + 2, 'GET', '/api/town/saved')).saved, [], 'nothing is saved yet');
     // a change and a Save in the copy
-    await asFront(PORT + 2, 'POST', '/api/facts', { subject: 'Butters', property: 'attends', object: 'South Park Elementary' });
-    assert.equal((await asFront(PORT + 2, 'POST', '/api/town-admin/save', { name: 'Butters enrols' })).version, 2);
+    await asFront(PORT + 2, 'POST', '/api/facts', { subject: 'Liam', property: 'attends', object: 'Bremen Elementary' });
+    assert.equal((await asFront(PORT + 2, 'POST', '/api/town-admin/save', { name: 'Liam enrols' })).version, 2);
     const pulled = await asFront(PORT + 2, 'GET', '/api/town/saved');
-    assert.deepEqual(pulled.saved.map((v) => [v.number, v.name, v.baseNumber, v.engine]), [[2, 'Butters enrols', 1, 'postgres']]);
-    assert.ok(pulled.saved[0].rulebook.Things.data.some((r) => r.ThingId === 'Butters'), 'the saved version comes as a rulebook, with its rows');
+    assert.deepEqual(pulled.saved.map((v) => [v.number, v.name, v.baseNumber, v.engine]), [[2, 'Liam enrols', 1, 'postgres']]);
+    assert.ok(pulled.saved[0].rulebook.Things.data.some((r) => r.ThingId === 'Liam'), 'the saved version comes as a rulebook, with its rows');
     assert.ok(Array.isArray(pulled.saved[0].rulebook.Things.schema), 'and its fields');
     assert.deepEqual((await asFront(PORT + 2, 'GET', '/api/town/saved?after=2')).saved, [], 'asked again after it, there is nothing new');
     // what was pulled is a town: handed back to a copy, it is that town (and the copy's own earlier saves are gone)
     await asFront(PORT + 2, 'POST', '/api/town', { town: pulled.saved[0].rulebook });
     const again = await peopleOf(PORT + 2);
-    assert.ok(again.includes('Butters'), `Butters is in the town handed back (${again.join(', ')})`);
+    assert.ok(again.includes('Liam'), `Liam is in the town handed back (${again.join(', ')})`);
     assert.deepEqual((await asFront(PORT + 2, 'GET', '/api/town/saved')).saved, []);
     assert.equal((await asFront(PORT + 2, 'GET', '/api/town-admin/changes')).version, 1);
     await assert.rejects(asFront(PORT + 2, 'POST', '/api/town', {}), /No town was handed over/);
@@ -106,7 +106,7 @@ test('inside the page that shows it: the copy\'s header has no versions to go to
   const front = http.createServer((req, res) => {
     res.setHeader('content-type', 'text/html');
     res.end(`<!doctype html><title>front</title><script>window.told = []; addEventListener('message', (e) => { if (e.origin === '${copyAt(PORT + 3)}') told.push(e.data); });</script>
-      <iframe id="town" style="width:1300px;height:800px" src="${copyAt(PORT + 3)}/v2/?stop=southpark&ticket=${TICKET}"></iframe>`);
+      <iframe id="town" style="width:1300px;height:800px" src="${copyAt(PORT + 3)}/v2/?stop=street&ticket=${TICKET}"></iframe>`);
   });
   await new Promise((r) => front.listen(FRONT_PORT, '127.0.0.1', r));
   const page = await openPage(`${FRONT}/`);
@@ -124,21 +124,21 @@ test('inside the page that shows it: the copy\'s header has no versions to go to
 });
 
 test('a town whose questions name somebody who is not in it is still opened: those questions go, and nothing else', async () => {
-  // (owner, 2026-12-14: "Why can't I open any of the stan town snapshots?" A mix had put the rules of one house, which then carried the competency questions,
-  // over the facts of a house Randy had left; the version saved from it named Randy in six questions and could not be opened again.)
+  // (owner, 2026-12-14: "Why can't I open any of the donny town snapshots?" A mix had put the rules of one house, which then carried the competency questions,
+  // over the facts of a house Martin had left; the version saved from it named Martin in six questions and could not be opened again.)
   const app = await startApp({ engine: 'typescript', port: PORT + 4, env });
   try {
     const town = fullTown();
-    const asks = town.CompetencyQuestions.data.filter((q) => q.Subject === 'Marvin' || q.Object === 'Marvin').map((q) => q.CompetencyQuestionId);
-    assert.ok(asks.length > 0, 'the tests\' town asks something about Marvin');
-    // Marvin is not in this town, nor any fact about him; the questions about him are left behind
-    town.Things.data = town.Things.data.filter((t) => t.ThingId !== 'Marvin');
-    town.Statements.data = town.Statements.data.filter((r) => r.Subject !== 'Marvin' && r.ObjectThing !== 'Marvin');
-    town.VocabularyLinks.data = town.VocabularyLinks.data.filter((l) => l.Thing !== 'Marvin');
+    const asks = town.CompetencyQuestions.data.filter((q) => q.Subject === 'Otto' || q.Object === 'Otto').map((q) => q.CompetencyQuestionId);
+    assert.ok(asks.length > 0, 'the tests\' town asks something about Otto');
+    // Otto is not in this town, nor any fact about him; the questions about him are left behind
+    town.Things.data = town.Things.data.filter((t) => t.ThingId !== 'Otto');
+    town.Statements.data = town.Statements.data.filter((r) => r.Subject !== 'Otto' && r.ObjectThing !== 'Otto');
+    town.VocabularyLinks.data = town.VocabularyLinks.data.filter((l) => l.Thing !== 'Otto');
     const laid = await asFront(PORT + 4, 'POST', '/api/town', { town });
     assert.equal(laid.version, 1, 'the town is opened');
     const people = await peopleOf(PORT + 4);
-    assert.ok(!people.includes('Marvin') && people.includes('Randy'), `Marvin is not in it (${people.join(', ')})`);
+    assert.ok(!people.includes('Otto') && people.includes('Martin'), `Otto is not in it (${people.join(', ')})`);
     const kept = (await asFront(PORT + 4, 'GET', '/api/town-admin/tables/CompetencyQuestions')).rows.map((q) => q.CompetencyQuestionId);
     assert.deepEqual(kept.filter((id) => asks.includes(id)), [], 'the questions about him are gone');
     assert.equal(kept.length, town.CompetencyQuestions.data.length - asks.length, 'and the others are all there');

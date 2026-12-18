@@ -17,24 +17,24 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
     const page = await openPage(`http://127.0.0.1:${port}/sdlaf.html?frame=graph`);
     try {
       await page.size(1300, 900);
-      await page.until(`document.querySelector('#graph [data-node="Stan"]')`, 'the graph');
+      await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
       await app.api('POST', '/api/engine', { id: engine });        // the engine is the app's own (nothing is kept in the browser): every page follows it
       await page.run(`location.reload()`);
       await new Promise((r) => setTimeout(r, 500));
-      await page.until(`document.querySelector('#graph [data-node="Stan"]') && document.querySelector('#graph [data-node="SouthParkElementary"]')`, 'the graph, on its engine');
-      // The seed: Stan attends South Park Elementary, so he is a student (Domain and range); one student is no big school.
-      assert.deepEqual(await page.run(badgesOf('Stan')), ['student'], 'Stan is a student: a cap, and no bus yet');
-      assert.deepEqual(await page.run(badgesOf('SouthParkElementary')), [], 'one student is no big school');
-      assert.deepEqual(await page.run(badgesOf('Randy')), [], 'Randy is no student');
+      await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#graph [data-node="BremenElementary"]')`, 'the graph, on its engine');
+      // The seed: Donny attends Bremen Elementary, so he is a student (Domain and range); one student is no big school.
+      assert.deepEqual(await page.run(badgesOf('Donny')), ['student'], 'Donny is a student: a cap, and no bus yet');
+      assert.deepEqual(await page.run(badgesOf('BremenElementary')), [], 'one student is no big school');
+      assert.deepEqual(await page.run(badgesOf('Martin')), [], 'Martin is no student');
 
       const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
       await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 1 } }] });
-      await page.until(`${badgesOf('SouthParkElementary')}.join() === 'big'`, 'the school wears its BIG sign once one student makes a school big', 20000);
-      assert.deepEqual(await page.run(badgesOf('Stan')), ['bus', 'student'], 'and Stan the bus beside his cap');
+      await page.until(`${badgesOf('BremenElementary')}.join() === 'big'`, 'the school wears its BIG sign once one student makes a school big', 20000);
+      assert.deepEqual(await page.run(badgesOf('Donny')), ['bus', 'student'], 'and Donny the bus beside his cap');
 
       await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 3 } }] });
-      await page.until(`${badgesOf('SouthParkElementary')}.length === 0`, 'the sign goes when the school is small again', 20000);
-      assert.deepEqual(await page.run(badgesOf('Stan')), ['student'], 'and the bus with it');
+      await page.until(`${badgesOf('BremenElementary')}.length === 0`, 'the sign goes when the school is small again', 20000);
+      assert.deepEqual(await page.run(badgesOf('Donny')), ['student'], 'and the bus with it');
     } finally { await page.close(); app.stop(); }
   });
 }
@@ -47,13 +47,13 @@ test('a school nobody attends wears an EMPTY badge beside a stop, until somebody
   const NORTH = 'NorthParkElementary';
   try {
     await page.size(1300, 900);
-    await page.until(`document.querySelector('#graph [data-node="Stan"]')`, 'the graph');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
+    await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
     await page.until(`${badgesOf(NORTH)}.join() === 'empty'`, 'the school nobody attends wears EMPTY', 20000);
     assert.equal(await page.run(`document.querySelector('#graph [data-node="${NORTH}"] .node-badge[data-badge="empty"] text').textContent`), 'EMPTY');
-    assert.deepEqual(await page.run(badgesOf('SouthParkElementary')), [], 'a school Stan attends is not empty');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `Kyle|attends|${NORTH}`, Reasoning: 'south-park', Student: 'Kyle', School: NORTH } }] });
-    await page.until(`${badgesOf(NORTH)}.length === 0`, 'the EMPTY badge goes once Kyle attends it', 20000);
+    assert.deepEqual(await page.run(badgesOf('BremenElementary')), [], 'a school Donny attends is not empty');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `Dax|attends|${NORTH}`, Reasoning: 'town', Student: 'Dax', School: NORTH } }] });
+    await page.until(`${badgesOf(NORTH)}.length === 0`, 'the EMPTY badge goes once Dax attends it', 20000);
   } finally { await page.close(); app.stop(); }
 });
 
@@ -62,7 +62,7 @@ test('tab 4 of the previous app is unchanged: its graph wears no badges', async 
   const page = await openPage('http://127.0.0.1:43305/sdlaf.html');
   try {
     await page.size(1300, 900);
-    await page.until(`document.querySelector('#graph [data-node="Stan"]')`, 'the graph');
+    await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
     assert.equal(await page.run(`document.querySelectorAll('#graph .node-badge').length`), 0);
   } finally { await page.close(); app.stop(); }
 });

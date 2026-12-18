@@ -11,8 +11,8 @@
 # the app serves it at (EDITOR_BASE_PATH, which the app sets).
 set -euo pipefail
 
-PROJECT_NAME="Talisman's South Park Ontology Explainer"
-EXPERIENCE_DESCRIPTION="Jessica Talisman's South Park explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
+PROJECT_NAME="Effortless Towns"
+EXPERIENCE_DESCRIPTION="Jessica Talisman's ontology explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
 START_COMMAND='./start.sh'
 PORT=43210
 PRIMARY_URL="http://localhost:${PORT}/"

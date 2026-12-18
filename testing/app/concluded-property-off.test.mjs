@@ -1,5 +1,5 @@
 // A property taken out of the town's ontology concludes nothing either (owner, 2026-12-15: "This needs to be able to turn off grandpa", with
-// "is ancestor of" unticked on the graph's gear and Marvin still "ancestor of" everybody under it). Until this date a property out of the ontology
+// "is ancestor of" unticked on the graph's gear and Otto still "ancestor of" everybody under it). Until this date a property out of the ontology
 // only kept its STATED facts out of effect: her ontology's Firings and the town's Grandparenthoods and Ancestries went on concluding it, so
 // the two properties nobody states (grandparent, ancestor) could not be switched off at all, and the gear did not even list grandparent.
 // Now a rule application whose conclusion is of a property out of the ontology does not fire (Firings.Applies), and the town's two
@@ -14,7 +14,7 @@ import path from 'node:path';
 import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const copy = () => { const dir = tempDir('southpark-concluded-off-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
+const copy = () => { const dir = tempDir('towns-concluded-off-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
 const env = () => ({ RULEBOOK_PATH: copy() });
 
 const define = (app, id, on) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: id, values: { IsDefined: on } }] });
@@ -59,7 +59,7 @@ test('the graph gear lists grandparent, unticking it takes grandparents off the 
   const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]')]`;
   try {
     await page.size(1300, 1000);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden && document.querySelector('#props-pop input[data-prop="isGrandparentOf"]')`, 'the gear lists grandparent');
     await page.run(`document.querySelector('#props-pop input[data-prop="isGrandparentOf"]').click()`);
@@ -138,6 +138,6 @@ test('the gear\'s box is dragged by its title anywhere in the frame, and opens t
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden`, 'the box open again');
     assert.deepEqual(await page.run(where), moved, 'it opens where it was left');
-    assert.ok(await page.run(`Object.keys(localStorage).some((k) => k.startsWith('southpark.gear.'))`), 'kept in this browser');
+    assert.ok(await page.run(`Object.keys(localStorage).some((k) => k.startsWith('towns.gear.'))`), 'kept in this browser');
   } finally { await page.close(); app.stop(); }
 });

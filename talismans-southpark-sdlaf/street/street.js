@@ -1,4 +1,4 @@
-// South Park Street (see index.html). The facts come from the town model (GET /api/sdlaf); plan.js works out who lives
+// Town Street (see index.html). The facts come from the town model (GET /api/sdlaf); plan.js works out who lives
 // with whom and who goes to which school; this file draws the street and runs the day: nothing is stored, and nothing
 // about the facts is decided here. A change to the town (any tab, the graph beside this page) is picked up within a
 // couple of seconds and the people walk to their new places.
@@ -751,7 +751,7 @@
       if (!p) {
         const wrap = mk('g', { class: 'clipper' }, layers.people);          // in the street's coordinates, so it can show only the windows of a school
         const g = mk('g', { class: 'person', 'data-person': q.id }, wrap);
-        // A body under the head (South Park's: a big head on a small body): a coat, arms and legs that swing when they walk. It is drawn
+        // A body under the head (the town's: a big head on a small body): a coat, arms and legs that swing when they walk. It is drawn
         // first, so the head is over it; the colour of the coat is the person's own, from their name.
         const parts = bodyOf(g, q.id);
         const body = mk('g', { class: 'body' }, g);
@@ -1408,7 +1408,7 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
   document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
-  window.southparkStreet = {
+  window.townStreet = {
     features: () => { const ids = catalog().features.map((f) => f.StreetFeatureId); return { on: ids.filter((id) => !off.has(id)), off: ids.filter((id) => off.has(id)) }; },
     setFeatures: ({ off: next = [] } = {}) => setOff(next),
     openSettings: (open = true) => openSettings(open),

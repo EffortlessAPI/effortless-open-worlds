@@ -41,9 +41,9 @@ def setting_of(rulebook):
 
 def big_school_minimum(ttl):
     """The N of 'a School that at least N Students attend', from the BigSchool statement of the Turtle."""
-    statements = [s for s in ttl.split(" .\n") if s.lstrip().startswith("southpark:BigSchool ") and "owl:equivalentClass" in s]
+    statements = [s for s in ttl.split(" .\n") if s.lstrip().startswith("towns:BigSchool ") and "owl:equivalentClass" in s]
     if len(statements) != 1:
-        raise AssertionError(f"the Turtle has {len(statements)} definitions of southpark:BigSchool, expected 1")
+        raise AssertionError(f"the Turtle has {len(statements)} definitions of towns:BigSchool, expected 1")
     found = MIN.findall(statements[0])
     if len(found) != 1:
         raise AssertionError(f"the BigSchool statement has {len(found)} minimum cardinalities: {statements[0][:400]}")
@@ -54,7 +54,7 @@ def made_with(setting):
     rulebook = json.loads(RULEBOOK.read_text(encoding="utf-8"))
     town = copy.deepcopy(rulebook)
     town["Reasoning"]["data"][0]["BigSchoolMinSize"] = setting
-    files = rulebook_to_ontology.forms(town, STEM, profile="exact-source")
+    files = rulebook_to_ontology.forms(town, STEM)
     return files[f"{STEM}.ttl"]
 
 

@@ -1,7 +1,7 @@
 """
 ERB SDK (GENERATED - DO NOT EDIT)
 =================================
-Generated from: effortless-rulebook/talisman-s-south-park-ontology-explainer-rulebook.json
+Generated from: effortless-rulebook/effortless-towns-rulebook.json
 
 A calc_<table>_<field>() function per calculated field, a
 compute_<table>_fields(record) per table, and the table registry main.py
@@ -340,7 +340,7 @@ def compute_things_fields(record: dict) -> dict:
 
 # =============================================================================
 # PORTRAITS
-# The page's Fandom portraits, including those for characters a reader may add.
+# The pictures of the town's people and places, including those of people a reader may add.
 # =============================================================================
 
 # Level 1
@@ -358,7 +358,7 @@ def compute_portraits_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Portraits.
     
-    The page's Fandom portraits, including those for characters a reader may add.
+    The pictures of the town's people and places, including those of people a reader may add.
     """
     result = dict(record)
 
@@ -2439,7 +2439,7 @@ CALCULATED_FIELD_COUNT = 86
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
-    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 14, 'key': 'meta_key',
+    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 13, 'key': 'meta_key',
      'compute': compute___meta___fields,
      'fields': ['meta_key', 'name', 'value_type', 'string_value', 'json_value'],
      'datatypes': {'name': 'string'},
@@ -2600,14 +2600,14 @@ ERB_TABLES = [
         {'field': 'subject_label', 'target': 'statements', 'return': 'subject_label', 'key': 'first', 'match': 'statement_id'},
         {'field': 'object_label', 'target': 'statements', 'return': 'object_label', 'key': 'first', 'match': 'statement_id'},],
      'aggregations': []},
-    {'name': 'Vocabularies', 'file': 'vocabularies', 'rulebook_rows': 4, 'key': 'vocabulary_id',
+    {'name': 'Vocabularies', 'file': 'vocabularies', 'rulebook_rows': 3, 'key': 'vocabulary_id',
      'compute': compute_vocabularies_fields,
      'fields': ['vocabulary_id', 'label', 'namespace', 'homepage', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 15, 'key': 'vocabulary_link_id',
+    {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 10, 'key': 'vocabulary_link_id',
      'compute': compute_vocabulary_links_fields,
      'fields': ['vocabulary_link_id', 'thing', 'property', 'relation', 'vocabulary', 'local_name', 'sort_order', 'namespace', 'thing_label', 'property_label', 'curie', 'term_label', 'name'],
      'datatypes': {'namespace': 'string', 'thing_label': 'string', 'property_label': 'string', 'curie': 'string', 'term_label': 'string', 'name': 'string'},

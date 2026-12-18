@@ -1,4 +1,4 @@
-# 📘 Talisman's South Park ontology explainer: the concept form — Documentation
+# 📘 Effortless Towns: the concept form — Documentation
 
 _This ontology in the concept form: a table of individuals, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say. orchestration/ontology_form.py wrote it; injecting it over the ontology brings the ontology's things, properties, axioms and facts in line with these tables._
 
@@ -187,10 +187,10 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | Un attribut défini. | _The name on the portrait's Fandom page._ |
-| Page | Un attribut défini. | _The Fandom page credited for the portrait._ |
-| Image | Un attribut défini. | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | Un attribut défini. | _The name the portrait goes by._ |
+| Page | Un attribut défini. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | Un attribut défini. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | Un attribut défini. | _Position in the credits._ |
 | Name | Identique à display name. | _Order 1. The portrait's name._ |
 
@@ -227,7 +227,7 @@ _ƒ signale une colonne calculée._
 | Is Out of Ontology | Vrai lorsque une chaîne vide. | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Pick Group | Un attribut défini. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Value Node Label | Un attribut défini. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Un attribut défini. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Un attribut défini. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Un attribut défini. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Un attribut défini. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Un attribut défini. | _For a property: Position of this property in the current-record summary._ |
@@ -266,7 +266,7 @@ _ƒ signale une colonne calculée._
 | Pick Group | Un attribut défini. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Sort Order | Un attribut défini. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | Un attribut défini. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Un attribut défini. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Un attribut défini. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Un attribut défini. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Un attribut défini. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Un attribut défini. | _For a property: Position of this property in the current-record summary._ |

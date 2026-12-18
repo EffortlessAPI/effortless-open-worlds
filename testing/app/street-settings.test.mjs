@@ -11,7 +11,7 @@ import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43641;
-const kept = (page) => page.run(`Object.keys(localStorage).filter((k) => k.startsWith('southpark.street'))`);
+const kept = (page) => page.run(`Object.keys(localStorage).filter((k) => k.startsWith('towns.street'))`);
 const world = async (app) => { const v = await app.api('GET', '/api/sdlaf'); return v.tables.Reasoning.rows[0]; };
 const unsaved = async (app) => (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
 
@@ -33,9 +33,9 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     assert.match(await page.run(`document.querySelector('#street-settings .ss-count').textContent`), /10 of 10/);
     assert.ok(await page.run(`[...document.querySelectorAll('#street-settings input[data-feature]')].every((i) => i.closest('label').title.length > 30)`), 'each says what it draws, on hover');
 
-    // Shelly juggles (version 1): the street draws a juggler until the feature is switched off
+    // Tessa juggles (version 1): the street draws a juggler until the feature is switched off
     const jugglers = () => page.run(`window.street.plan().people.filter((p) => p.juggler).map((p) => p.id)`);
-    assert.deepEqual(await jugglers(), ['Shelly']);
+    assert.deepEqual(await jugglers(), ['Tessa']);
     const before = await unsaved(app);
     await page.run(`document.querySelector('#street-settings input[data-feature="juggler"]').click()`);
     await page.until(`window.street.plan().people.every((p) => !p.juggler)`, 'no juggler');
@@ -47,29 +47,29 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     assert.equal(await page.run(`document.querySelectorAll('#street-settings .ss-off .ss-on').length`), 1, 'and the panel says so, with one button to turn everything back on');
     assert.match(await page.run(`document.querySelector('#street-settings section .ss-count').textContent`), /2 of 3/);
     assert.equal(await page.run(`document.querySelector('#street-settings input[data-group-box="outAndAbout"]').indeterminate`), true, 'the group is mixed');
-    assert.deepEqual(await page.run(`window.southparkStreet.features().off`), ['juggler']);
+    assert.deepEqual(await page.run(`window.townStreet.features().off`), ['juggler']);
     // it is the town's fact still: the graph and the model have it
-    assert.ok((await app.api('GET', '/api/sdlaf')).tables.OtherFacts.rows.some((r) => r.Property === 'isJuggler' && r.Subject === 'Shelly'), 'the fact is still in the town');
+    assert.ok((await app.api('GET', '/api/sdlaf')).tables.OtherFacts.rows.some((r) => r.Property === 'isJuggler' && r.Subject === 'Tessa'), 'the fact is still in the town');
 
     // a browser that remembers nothing (a private window, another device) sees the same street
     await page.run(`localStorage.clear(); sessionStorage.clear(); location.reload()`);
-    await page.until(`window.street && window.street.plan() && window.southparkStreet && window.southparkStreet.features().off.length`, 'reloaded with nothing remembered');
-    assert.deepEqual(await page.run(`window.southparkStreet.features().off`), ['juggler'], 'the town says what the street draws');
+    await page.until(`window.street && window.street.plan() && window.townStreet && window.townStreet.features().off.length`, 'reloaded with nothing remembered');
+    assert.deepEqual(await page.run(`window.townStreet.features().off`), ['juggler'], 'the town says what the street draws');
 
     // Undo takes it back, Redo puts it back
     await app.api('POST', '/api/edits/undo');
-    await page.until(`window.southparkStreet.features().off.length === 0`, 'undone');
+    await page.until(`window.townStreet.features().off.length === 0`, 'undone');
     await app.api('POST', '/api/edits/redo');
-    await page.until(`window.southparkStreet.features().off.length === 1`, 'redone');
+    await page.until(`window.townStreet.features().off.length === 1`, 'redone');
 
     // it is part of the version a Save makes: version 1 draws a juggler, the saved version does not
     const savedAs = await app.api('POST', '/api/town-admin/save', { name: 'No juggler' });
     assert.equal(await unsaved(app), 0, 'saved');
     await app.api('POST', '/api/versions/1/switch');
-    await page.until(`window.southparkStreet.features().off.length === 0`, 'version 1 draws everything');
-    assert.deepEqual(await jugglers(), ['Shelly']);
+    await page.until(`window.townStreet.features().off.length === 0`, 'version 1 draws everything');
+    assert.deepEqual(await jugglers(), ['Tessa']);
     await app.api('POST', `/api/versions/${savedAs.version ?? savedAs.number ?? 2}/switch`);
-    await page.until(`window.southparkStreet.features().off.length === 1`, 'the saved version does not draw the juggler');
+    await page.until(`window.townStreet.features().off.length === 1`, 'the saved version does not draw the juggler');
 
     // the speed of the day is the town's too: it starts at 2x (owner, 2026-12-16), a press of the clock is 4x, and a browser that remembers nothing still runs at 4x
     await page.until(`window.street.speed() === 2`, 'the day starts at 2x');
@@ -90,16 +90,16 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     assert.equal((await app.api('GET', '/api/town-admin/tables/Graphs')).rows[0].StreetNoteIsClosed, false, 'the note being open is carried to the ontology');
 
     // one press turns everything back on (the street is as it was, the badge goes)
-    await page.run(`window.southparkStreet.openSettings(true); true`);
+    await page.run(`window.townStreet.openSettings(true); true`);
     await page.until(`document.querySelector('#street-settings .ss-on')`, 'the button that turns everything back on');
     await page.run(`document.querySelector('#street-settings .ss-on').click()`);
-    await page.until(`window.southparkStreet.features().off.length === 0 && document.querySelector('#street-gear .gear-count').hidden`, 'everything back on, no badge');
+    await page.until(`window.townStreet.features().off.length === 0 && document.querySelector('#street-gear .gear-count').hidden`, 'everything back on, no badge');
     await until(async () => (await world(app)).StreetJugglerIsOn === true, 'the town says the juggler is drawn again');
-    await page.run(`window.southparkStreet.setFeatures({ off: ['juggler'] })`);
-    await page.until(`window.southparkStreet.features().off.length === 1`, 'one off again');
+    await page.run(`window.townStreet.setFeatures({ off: ['juggler'] })`);
+    await page.until(`window.townStreet.features().off.length === 1`, 'one off again');
     // going to school is a switch of its own (owner, 2026-12-16: "If schools are turned off, the kids shouldn't walk to school"): off, nobody walks or rides to a
     // school all morning and nobody is at one; the schools and who attends them stay in the town
-    await page.run(`window.southparkStreet.openSettings(true); document.querySelector('#street-settings input[data-feature="goToSchool"]').click()`);
+    await page.run(`window.townStreet.openSettings(true); document.querySelector('#street-settings input[data-feature="goToSchool"]').click()`);
     await page.until(`window.street.plan().toSchool === false && Object.keys(window.street.plan().attends).length === 0`, 'nobody goes to school');
     assert.equal((await world(app)).StreetGoToSchoolIsOn, false, 'the town says so');
     const morning = await page.run(`(() => { const out = []; for (let t = 0.02; t < 0.55; t += 0.01) for (const p of window.street.plan().people) { const w = window.street.where(p.id, t); if (w.mode !== 'home') out.push(p.id + '@' + t.toFixed(2) + ':' + w.mode); } return out; })()`);
@@ -111,16 +111,16 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.until(`(() => { for (let t = 0.02; t < 0.55; t += 0.01) for (const p of window.street.plan().people) if (window.street.where(p.id, t).mode !== 'home') return true; return false; })()`, 'and somebody leaves home in the morning again');
 
     // None, All and a group
-    await page.run(`window.southparkStreet.openSettings(true); document.querySelector('#street-settings [data-none]').click()`);
-    await page.until(`window.southparkStreet.features().on.length === 0`, 'none');
+    await page.run(`window.townStreet.openSettings(true); document.querySelector('#street-settings [data-none]').click()`);
+    await page.until(`window.townStreet.features().on.length === 0`, 'none');
     assert.equal(await page.run(`window.street.plan().schools.every((s) => !s.big && !s.bus && !s.empty)`), true, 'the plainest street: no big school, no bus, no sign');
     await page.run(`document.querySelector('#street-settings [data-group-all="schools"]').click()`);
-    await page.until(`window.southparkStreet.features().on.length === 4`, 'the schools group is on again');
+    await page.until(`window.townStreet.features().on.length === 4`, 'the schools group is on again');
     assert.equal(await page.run(`document.querySelector('#street-settings input[data-group-box="schools"]').checked`), true);
     await page.run(`document.querySelector('#street-settings input[data-group-box="schools"]').click()`);         // all on -> all off
-    await page.until(`window.southparkStreet.features().on.length === 0`, 'the box switches the group off');
+    await page.until(`window.townStreet.features().on.length === 0`, 'the box switches the group off');
     await page.run(`document.querySelector('#street-settings [data-all]').click()`);
-    await page.until(`window.southparkStreet.features().off.length === 0`, 'All');
+    await page.until(`window.townStreet.features().off.length === 0`, 'All');
     await until(async () => { const r = await world(app); return r.StreetJugglerIsOn === true && r.StreetSchoolBusIsOn === true; }, 'the town has everything on');
     assert.equal(await page.run(`document.querySelector('#street-settings [data-reset]')`), null, 'there is no Reset: nothing is remembered that could be forgotten');
     assert.deepEqual(await kept(page), [], 'nothing was ever kept in the browser');
@@ -135,20 +135,20 @@ test('?features= sets the street for a film or a test and never touches the town
   const page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/street/?features=none`);
   try {
     await page.size(1300, 900);
-    await page.until(`window.street && window.street.plan() && window.southparkStreet && window.southparkStreet.features().on.length === 0`, 'every feature off by the address');
+    await page.until(`window.street && window.street.plan() && window.townStreet && window.townStreet.features().on.length === 0`, 'every feature off by the address');
     assert.equal(await unsaved(app), 0, 'the address wrote nothing to the town');
     assert.equal(await page.run(`window.street.plan().people.every((p) => !p.juggler && !p.color)`), true);
     await page.run(`document.getElementById('street-gear').click()`);
     await page.until(`!document.getElementById('street-settings').hidden`, 'open');
     assert.equal(await page.run(`[...document.querySelectorAll('#street-settings input')].every((i) => i.disabled)`), true, 'read-only while the address decides');
     await page.run(`document.querySelector('#street-settings [data-saved]').click()`);
-    await page.until(`window.southparkStreet.features().off.length === 0`, 'the town\'s own setting (nothing off) is back');
+    await page.until(`window.townStreet.features().off.length === 0`, 'the town\'s own setting (nothing off) is back');
     assert.equal(await unsaved(app), 0);
     // -a,-b: all but these; unknown ids are ignored
     const second = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/street/?features=-juggler,-address,-noSuchThing`);
     try {
-      await second.until(`window.street && window.street.plan() && window.southparkStreet && window.southparkStreet.features().off.length === 2`, 'all but two');
-      assert.deepEqual(await second.run(`window.southparkStreet.features().off.sort()`), ['address', 'juggler']);
+      await second.until(`window.street && window.street.plan() && window.townStreet && window.townStreet.features().off.length === 2`, 'all but two');
+      assert.deepEqual(await second.run(`window.townStreet.features().off.sort()`), ['address', 'juggler']);
     } finally { await second.close(); }
   } finally { await page.close(); app.stop(); }
 });

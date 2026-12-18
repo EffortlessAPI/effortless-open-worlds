@@ -1,6 +1,6 @@
 // ERB SDK (GENERATED - DO NOT EDIT)
 // ===================================
-// Generated from: effortless-rulebook/talisman-s-south-park-ontology-explainer-the-concept-form-rulebook.json
+// Generated from: effortless-rulebook/effortless-towns-the-concept-form-rulebook.json
 //
 // One interface per table, a calc<Table><Field>() function per calculated field,
 // the table registry main.ts runs, and evaluate(rows) for an app that computes
@@ -751,18 +751,18 @@ export function loadplaysAtRows(file: string): playsAtRow[] {
 
 // =============================================================================
 // PORTRAITS TABLE
-// The page's Fandom portraits, including those for characters a reader may add.
+// The pictures of the town's people and places, including those of people a reader may add.
 // =============================================================================
 
 /** A row in the Portraits table. */
 export interface PortraitsRow {
   /** Key of the portrait: the short name the page files it under. */
   portrait_id: string;
-  /** The name on the portrait's Fandom page. */
+  /** The name the portrait goes by. */
   display_name: string;
-  /** The Fandom page credited for the portrait. */
+  /** Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it. */
   page: string;
-  /** The original Fandom image. */
+  /** The picture itself: the drawing the app made from the town's description of it, or an image's address. */
   image: string;
   /** Position in the credits. */
   sort_order: number;
@@ -842,7 +842,7 @@ export interface ERBTablesRow {
   pick_group: string | null;
   /** For a property: The small label under a value node for this property: 'role value' or 'number value'. */
   value_node_label: string | null;
-  /** For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'. */
+  /** For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'. */
   current_value_wording: string | null;
   /** For a property: How the integer check names this property's value, as in 'for grade level'. */
   input_name: string | null;
@@ -942,7 +942,7 @@ export interface ERBFieldsRow {
   sort_order: number | null;
   /** For a property: The small label under a value node for this property: 'role value' or 'number value'. */
   value_node_label: string | null;
-  /** For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'. */
+  /** For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'. */
   current_value_wording: string | null;
   /** For a property: How the integer check names this property's value, as in 'for grade level'. */
   input_name: string | null;
@@ -1006,7 +1006,7 @@ export const calculatedFieldCount = 2;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 15, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),

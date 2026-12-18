@@ -16,7 +16,7 @@ import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43291;
-const copy = () => { const dir = tempDir('southpark-big-setting-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
+const copy = () => { const dir = tempDir('towns-big-setting-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
 
 test('the gear shows the big school\'s size only while Big school is on, at the foot of the box, so ticking it moves nothing above it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: copy() } });

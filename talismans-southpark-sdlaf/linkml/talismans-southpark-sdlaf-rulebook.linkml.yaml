@@ -1,18 +1,18 @@
-# South Park ontology, in SDLAF
+# Town model
 # Written by rulebook-to-linkml from a rulebook; linkml-to-rulebook reads the rulebook back from it.
 # A table is a class, a field an attribute, a link a range; the erb: annotations carry what LinkML has no
 # word for (a field's formula above all), exactly as the rulebook writes it.
-id: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark
-name: south_park_ontology_in_sdlaf
-title: South Park ontology, in SDLAF
-description: 'Jessica Talisman''s South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.'
+id: https://effortlessapi.github.io/effortless-rulebooks/ns/towns
+name: town_model
+title: Town model
+description: 'Jessica Talisman''s ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.'
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
 prefixes:
   linkml: https://w3id.org/linkml/
-  southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
+  towns: https://effortlessapi.github.io/effortless-rulebooks/ns/towns#
   erb: https://effortlessapi.com/ns/erb#
-default_prefix: southpark
+default_prefix: towns
 default_range: string
 imports:
 - linkml:types
@@ -552,7 +552,7 @@ classes:
           erb:fieldType: calculated
           erb:formula: =CONCAT({{CountOfStatedFacts}}, " stated facts, ", {{CountOfConclusions}}, " conclusions, ", {{CountOfContradictions}}, " contradictions")
   Portraits:
-    description: The picture of each individual, linked from its Fandom page (never downloaded).
+    description: 'The picture of each individual: a drawing made from the town''s description of it.'
     attributes:
       PortraitId:
         description: 'Key of the portrait: the short name the page files it under.'
@@ -566,15 +566,15 @@ classes:
           erb:nullable: false
           erb:formula: ={{DisplayName}}
       DisplayName:
-        description: The name on the portrait's Fandom page.
+        description: The name the portrait goes by.
         range: string
         required: true
       Page:
-        description: The Fandom page credited for the portrait.
+        description: 'Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.'
         range: string
         required: true
       Image:
-        description: The original Fandom image.
+        description: 'The picture itself: the drawing the app made from the town''s description of it, or an image''s address.'
         range: string
         required: true
       SortOrder:
@@ -2165,7 +2165,7 @@ classes:
         description: The fact in words, between subject and object.
         range: string
       InverseWording:
-        description: 'How the fact reads from its object''s side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object''s card does not list it.'
+        description: 'How the fact reads from its object''s side, for a card that lists it there (Bremen Elementary: is attended by Donny). Blank: the object''s card does not list it.'
         range: string
       TableName:
         description: The table of this model that holds it.
@@ -2234,7 +2234,7 @@ classes:
         range: integer
         required: true
   PageTexts:
-    description: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+    description: The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
     attributes:
       PageTextId:
         description: Key of the text.

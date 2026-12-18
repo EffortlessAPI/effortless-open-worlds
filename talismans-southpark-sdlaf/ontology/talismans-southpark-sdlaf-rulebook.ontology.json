@@ -1,6 +1,6 @@
 {
   "$schema": "https://example.com/cmcc-schema/v1",
-  "Name": "South Park ontology, in SDLAF",
+  "Name": "Town model",
   "Description": "This rulebook read as a domain model, in the ontology form (rulebook-to-ontology, domain_ontology.py): what each table and field is comes from its structure and from the rulebook's ERBTables and ERBFields rows.",
   "__meta__": {
     "Description": "Project-level metadata. Transpiler-ignored name/value rows.",
@@ -15,15 +15,14 @@
       {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The rows are her stated facts, cast and rule switches as the ontology rulebook beside this folder states them (tools/ontology-to-sdlaf.mjs writes them, and so does Make v1 in the app): her page's ten built-in facts, and every rule switched off, as her page starts. Subproperty, Transitive and the ancestries they conclude are this rebuild's additions, as in the ontology form (../effortless-rulebook/).", "JsonValue": null},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null},
-      {"MetaKey": "model_title", "ValueType": "string", "StringValue": "Talisman's South Park ontology explainer, with a rulebook underneath", "JsonValue": null},
+      {"MetaKey": "model_title", "ValueType": "string", "StringValue": "Effortless Towns, with a rulebook underneath", "JsonValue": null},
       {"MetaKey": "source_article", "ValueType": "string", "StringValue": "https://jessicatalisman.substack.com/p/what-is-an-ontology", "JsonValue": null},
-      {"MetaKey": "source_app", "ValueType": "string", "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "JsonValue": null},
       {"MetaKey": "source_author", "ValueType": "string", "StringValue": "Jessica Talisman, Intentional Arrangement", "JsonValue": null},
-      {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#", "JsonValue": null},
-      {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark", "JsonValue": null},
-      {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "southpark", "JsonValue": null},
-      {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
-      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and side-effect-free Functions", "JsonValue": null}
+      {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#", "JsonValue": null},
+      {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns", "JsonValue": null},
+      {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "towns", "JsonValue": null},
+      {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Portraits are drawn by the app from each town's own description of its people and places.", "JsonValue": null},
+      {"MetaKey": "title", "ValueType": "string", "StringValue": "A town's ontology, as Schema, Data, Lookups, Aggregations and side-effect-free Functions", "JsonValue": null}
     ]
   },
   "Graphs": {
@@ -58,7 +57,7 @@
       {"name": "Carry", "datatype": "string", "type": "raw", "nullable": true, "Description": "JSON: the concept rulebook's top-level key order and its top-level keys that are not tables."}
     ],
     "data": [
-      {"GraphId": "rulebook", "Label": "South Park ontology, in SDLAF", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 6, "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.", "Carry": null}
+      {"GraphId": "rulebook", "Label": "Town model", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 6, "Description": "Jessica Talisman's ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.", "Carry": null}
     ]
   },
   "Rules": {
@@ -432,7 +431,6 @@
       {"name": "OmitsIndividualDeclarations", "datatype": "boolean", "type": "raw", "Description": "TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none."}
     ],
     "data": [
-      {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1, "OmitsOntologyHeader": true, "OmitsLabels": true, "OmitsIndividualDeclarations": true},
       {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false},
       {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false},
       {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false}
@@ -450,11 +448,6 @@
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
     ],
     "data": [
-      {"VocabularyLinkId": "Person~explainer:Person", "Thing": "Person", "Property": null, "Relation": "is", "Vocabulary": "explainer", "LocalName": "Person", "SortOrder": 1},
-      {"VocabularyLinkId": "School~explainer:School", "Thing": "School", "Property": null, "Relation": "is", "Vocabulary": "explainer", "LocalName": "School", "SortOrder": 2},
-      {"VocabularyLinkId": "hasRole~explainer:hasRole", "Thing": null, "Property": "hasRole", "Relation": "is", "Vocabulary": "explainer", "LocalName": "hasRole", "SortOrder": 5},
-      {"VocabularyLinkId": "hasGradeLevel~explainer:hasGradeLevel", "Thing": null, "Property": "hasGradeLevel", "Relation": "is", "Vocabulary": "explainer", "LocalName": "hasGradeLevel", "SortOrder": 6},
-      {"VocabularyLinkId": "attends~explainer:attends", "Thing": null, "Property": "attends", "Relation": "is", "Vocabulary": "explainer", "LocalName": "attends", "SortOrder": 7},
       {"VocabularyLinkId": "Person~schema:Person", "Thing": "Person", "Property": null, "Relation": "rdfs:subClassOf", "Vocabulary": "schema", "LocalName": "Person", "SortOrder": 8},
       {"VocabularyLinkId": "Person~foaf:Person", "Thing": "Person", "Property": null, "Relation": "rdfs:subClassOf", "Vocabulary": "foaf", "LocalName": "Person", "SortOrder": 9},
       {"VocabularyLinkId": "School~schema:School", "Thing": "School", "Property": null, "Relation": "rdfs:subClassOf", "Vocabulary": "schema", "LocalName": "School", "SortOrder": 10},

@@ -9,19 +9,19 @@ import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43287;
-const SPE = 'SouthParkElementary';
+const SPE = 'BremenElementary';
 
 test('the school office shows what the model computes, and its Enroll is one enrollment of the town', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   let page;
   try {
-    // her seed with every teaching fact in effect and the Domain and range rule on: Stan attends South Park Elementary,
+    // her seed with every teaching fact in effect and the Domain and range rule on: Donny attends Bremen Elementary,
     // so it is concluded a school
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     const school = async () => (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === SPE);
     const before = await school();
-    assert.equal(before.IsSchool, true, 'the model concludes that South Park Elementary is a school');
+    assert.equal(before.IsSchool, true, 'the model concludes that Bremen Elementary is a school');
     page = await openPage(`http://127.0.0.1:${PORT}/sdlaf-model/office/`);
     await page.until(`document.querySelector('[data-school="${SPE}"] .count')`);
     // (the count is read as the number itself: the explainer adds its badge after it, inside the mark)
@@ -30,22 +30,22 @@ test('the school office shows what the model computes, and its Enroll is one enr
       big: !!s.querySelector('[data-big]'), marks: [...s.querySelectorAll('[data-er-dag]')].map((x) => x.dataset.erDag) }; })()`);
     let s = await shown();
     assert.equal(s.count, String(before.StudentCount), "the count is the model's StudentCount, not a count made in the page");
-    assert.deepEqual(s.students, ['Stan']);
+    assert.deepEqual(s.students, ['Donny']);
     assert.equal(s.big, before.IsBigSchool === true);
     assert.ok(s.marks.includes('Individuals.StudentCount') && s.marks.includes('Individuals.IsStudentConcluded'), 'each derived value is marked for the explainer');
     // every table and field the page marks is one the model has
     const tables = (await app.api('GET', '/api/sdlaf')).tables;
     for (const m of s.marks) { const [t, f] = m.split('.'); assert.ok(tables[t] && tables[t].fields.some((x) => x.name === f), `${m} is a field of the model`); }
 
-    // Enroll Kyle with the page's own control
-    await page.run(`(() => { const f = document.querySelector('form[data-enroll="${SPE}"]'); f.elements.who.value = 'Kyle'; f.requestSubmit(); })()`);
-    await page.until(`document.querySelector('[data-school="${SPE}"] [data-student="Kyle"]')`);
+    // Enroll Dax with the page's own control
+    await page.run(`(() => { const f = document.querySelector('form[data-enroll="${SPE}"]'); f.elements.who.value = 'Dax'; f.requestSubmit(); })()`);
+    await page.until(`document.querySelector('[data-school="${SPE}"] [data-student="Dax"]')`);
     const after = await school();
     s = await shown();
     assert.equal(after.StudentCount, before.StudentCount + 1, 'the town has one more enrollment');
     assert.equal(s.count, String(after.StudentCount));
     const facts = (await app.api('GET', '/api/page')).facts;
-    assert.ok(facts.some((f) => f.statement_id === `Kyle|attends|${SPE}` && f.is_in_effect), "and it is a fact on Talisman's explainer too");
+    assert.ok(facts.some((f) => f.statement_id === `Dax|attends|${SPE}` && f.is_in_effect), "and it is a fact on Talisman's explainer too");
   } finally {
     if (page) await page.close();
     app.stop();
@@ -60,11 +60,11 @@ test('the school office marks each student of a big school with the model\'s own
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Kyle', 'Shelly', 'Butters']) await app.api('POST', '/api/facts', { subject: who, property: 'attends', object: 'South Park Elementary' });
+    for (const who of ['Dax', 'Tessa', 'Liam']) await app.api('POST', '/api/facts', { subject: who, property: 'attends', object: 'Bremen Elementary' });
     const rows = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows;
-    assert.equal(rows.find((r) => r.IndividualId === SPE).IsBigSchool, true, 'four students: the model says South Park Elementary is a big school');
+    assert.equal(rows.find((r) => r.IndividualId === SPE).IsBigSchool, true, 'four students: the model says Bremen Elementary is a big school');
     page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/office/`);
-    await page.until(`document.querySelector('[data-school="${SPE}"] [data-student="Butters"]')`);
+    await page.until(`document.querySelector('[data-school="${SPE}"] [data-student="Liam"]')`);
     const badges = await page.run(`[...document.querySelectorAll('[data-student]')].map((x) => ({ id: x.dataset.student, badge: !!x.querySelector('[data-big-student] [data-er-dag="Individuals.AttendsBigSchool"]') }))`);
     assert.equal(badges.length, 4);
     for (const b of badges) assert.equal(b.badge, rows.find((r) => r.IndividualId === b.id).AttendsBigSchool === true, `${b.id}: the badge is the model's AttendsBigSchool`);

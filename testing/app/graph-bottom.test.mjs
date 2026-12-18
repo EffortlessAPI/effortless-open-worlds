@@ -21,7 +21,7 @@ test('beside a stop the key, the rule switches and the settings are one small bl
   try {
     for (const [w, h] of [[1000, 800], [1000, 1000]]) {
       await page.size(w, h);
-      await page.until(`document.querySelector('#graph [data-node="Stan"]') && document.querySelector('#inferences li') && document.querySelector('.rulebox li')`, 'the graph, what follows and the rules');
+      await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#inferences li') && document.querySelector('.rulebox li')`, 'the graph, what follows and the rules');
       await new Promise((r) => setTimeout(r, 600));
       const b = await page.run(boxes);
       assert.ok(!b.scrolls, `${w}x${h}: the page does not scroll: ${JSON.stringify(b)}`);

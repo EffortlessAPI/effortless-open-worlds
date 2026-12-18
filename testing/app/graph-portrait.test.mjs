@@ -17,7 +17,7 @@ test('a tall frame puts the graph on top, the lists under it and the rules at th
   const page = await openPage('http://127.0.0.1:43309/v1/sdlaf.html?frame=graph');
   try {
     await page.size(760, 1180);
-    await page.until(`document.querySelector('#graph [data-node="Stan"]') && document.querySelector('#inferences li')`, 'the graph and what follows');
+    await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#inferences li')`, 'the graph and what follows');
     const tall = await page.run(boxes);
     assert.ok(tall.graph.b <= tall.lists.t + 1, `the graph is above the lists: ${JSON.stringify(tall)}`);
     assert.ok(tall.lists.b <= tall.rules.t + 1, `the rules are under the lists: ${JSON.stringify(tall)}`);

@@ -4,7 +4,7 @@ The town defines a big school by counting (Individuals.IsBigSchool: at least as 
 rulebook-to-ontology writes that definition as OWL 2 DL: a School that at least 3 Students attend
 (owl:minQualifiedCardinality, the three written from the setting). The project's engines compute the count; until this
 test nothing outside the project had checked the definition. Here HermiT (through ROBOT in Docker, the platform's own
-runner: orchestration/owl_reasoner.py) reads the town's OWL file with students added, and is asked whether South Park
+runner: orchestration/owl_reasoner.py) reads the town's OWL file with students added, and is asked whether Bremen
 Elementary is a BigSchool:
 
 - two students, declared distinct: not entailed (and, in the open world, "not big" is not entailed either);
@@ -25,19 +25,19 @@ sys.path.insert(0, str(REPO / "orchestration"))
 import owl_reasoner  # noqa: E402  the platform's HermiT check: the answer key, never an engine
 
 TOWN = PROJECT / "talismans-southpark-sdlaf" / "ontology" / "talismans-southpark-sdlaf-rulebook.ttl"
-SP = "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#"
-SCHOOL = "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary"
+SP = "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#"
+SCHOOL = "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BremenElementary"
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
-STUDENTS = ["explainer:Stan", "southpark:Kyle", "southpark:Shelly"]
-BUTTERS = "southpark:Butters"
+STUDENTS = ["towns:Donny", "towns:Dax", "towns:Tessa"]
+BUTTERS = "towns:Liam"
 
 
 def town_with(students, distinct):
-    """The town's own OWL file, with these students attending South Park Elementary (and stated distinct, or not)."""
+    """The town's own OWL file, with these students attending Bremen Elementary (and stated distinct, or not)."""
     text = TOWN.read_text(encoding="utf-8")
     lines = ["", "# added by test_town_big_school_hermit.py",
-             "southpark:Butters a owl:NamedIndividual .",
-             *[f"{s} explainer:attends explainer:SouthParkElementary ." for s in students]]
+             "towns:Liam a owl:NamedIndividual .",
+             *[f"{s} towns:attends towns:BremenElementary ." for s in students]]
     if distinct:
         lines.append(f"[] a owl:AllDifferent ; owl:distinctMembers ( {' '.join(students)} ) .")
     return text + "\n".join(lines) + "\n"
@@ -63,12 +63,12 @@ class BigSchoolHeldToHermiT(unittest.TestCase):
     def test_three_distinct_students_make_a_big_school_and_each_a_big_school_student(self):
         held = self.ask(STUDENTS, True)
         self.assertIn((SCHOOL, RDF_TYPE, SP + "BigSchool"), held)
-        for s in ("Kyle", "Shelly"):
+        for s in ("Dax", "Tessa"):
             self.assertIn((SP + s, RDF_TYPE, SP + "BigSchoolStudent"), held, s)
 
     def test_three_names_not_declared_distinct_are_not_three_students(self):
-        # Stan and Kyle are distinct in the town's own declaration; Butters is not declared distinct from them unless
-        # the test says so (the town's file names Shelly, never Butters), so he may be one of them
+        # Donny and Dax are distinct in the town's own declaration; Liam is not declared distinct from them unless
+        # the test says so (the town's file names Tessa, never Liam), so he may be one of them
         held = self.ask([*STUDENTS[:2], BUTTERS], False)
         self.assertNotIn((SCHOOL, RDF_TYPE, SP + "BigSchool"), held)
 

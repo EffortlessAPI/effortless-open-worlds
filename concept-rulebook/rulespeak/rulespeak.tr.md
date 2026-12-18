@@ -1,4 +1,4 @@
-# 📘 Talisman's South Park ontology explainer: the concept form — Dokümantasyon
+# 📘 Effortless Towns: the concept form — Dokümantasyon
 
 _This ontology in the concept form: a table of individuals, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say. orchestration/ontology_form.py wrote it; injecting it over the ontology brings the ontology's things, properties, axioms and facts in line with these tables._
 
@@ -187,10 +187,10 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | Tanımlı bir öznitelik. | _The name on the portrait's Fandom page._ |
-| Page | Tanımlı bir öznitelik. | _The Fandom page credited for the portrait._ |
-| Image | Tanımlı bir öznitelik. | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | Tanımlı bir öznitelik. | _The name the portrait goes by._ |
+| Page | Tanımlı bir öznitelik. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | Tanımlı bir öznitelik. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | Tanımlı bir öznitelik. | _Position in the credits._ |
 | Name | “display name” alanı ile aynı değeri taşır. | _Order 1. The portrait's name._ |
 
@@ -227,7 +227,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Is Out of Ontology | Doğru olma koşulu: boş metin. | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Pick Group | Tanımlı bir öznitelik. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Value Node Label | Tanımlı bir öznitelik. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Tanımlı bir öznitelik. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Tanımlı bir öznitelik. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Tanımlı bir öznitelik. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Tanımlı bir öznitelik. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Tanımlı bir öznitelik. | _For a property: Position of this property in the current-record summary._ |
@@ -266,7 +266,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Pick Group | Tanımlı bir öznitelik. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Sort Order | Tanımlı bir öznitelik. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | Tanımlı bir öznitelik. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Tanımlı bir öznitelik. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Tanımlı bir öznitelik. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Tanımlı bir öznitelik. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Tanımlı bir öznitelik. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Tanımlı bir öznitelik. | _For a property: Position of this property in the current-record summary._ |

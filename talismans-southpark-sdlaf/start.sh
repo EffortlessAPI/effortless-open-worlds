@@ -4,7 +4,7 @@
 #              the container keeps running until the next ./start.sh or `docker rm -f`)
 set -euo pipefail
 
-PROJECT_NAME="The South Park ontology, in SDLAF"
+PROJECT_NAME="The town ontology, in SDLAF"
 START_COMMAND='./start.sh'
 # The editor's ports are pinned (the generated script picks random ones otherwise).
 EDITOR_API_PORT=43631

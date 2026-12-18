@@ -1,12 +1,12 @@
-# The South Park ontology, in SDLAF
+# The town ontology, in SDLAF
 
-The same town as the project around this folder (Jessica Talisman's South Park ontology: her
+The same town as the project around this folder (Jessica Talisman's ontology: her
 facts and her five rules, and the two rules the rebuild added), written as an ordinary rulebook:
 Schema, Data, Lookups, Aggregations and side-effect-free Functions (here, a field's formula), and nothing else. There is no subject–property–object store and
 no rule engine. A fact is a row or a column of the table it is about, and each rule is a
 field.
 
-It is the fourth tab of the South Park app (`/sdlaf.html`, "The town as a model"), and it is
+It is what the Postgres and Rulebook stops of the app show, and it is
 kept level with her ontology: a fact stated on her page is a row here, and a row changed
 here is a fact on her page. A test holds the two to the same conclusions through hundreds
 of states.
@@ -19,15 +19,15 @@ are her facts, written by `tools/ontology-to-sdlaf.mjs` and by the app's Save.
 
 | Her fact | Here |
 |---|---|
-| `Stan isA Person` | `Individuals.IsAssertedPerson` (and `IsAssertedStudent`, `IsAssertedSchool` for the other two classes) |
-| `Stan hasAge 10` | `Individuals.Age` |
-| `Stan attends South Park Elementary` | a row of `Enrollments`: `Student`, `School` |
-| `Stan hasGradeLevel 4`, `Stan hasRole Student` | a row of `GradeLevelRecords` / `RoleRecords`; `Individuals.GradeLevel` and `Role` are the one in effect |
-| `Marvin isParentOf Randy` | a row of `Parenthoods` with `IsStatedAsParentOf` |
-| `Randy isChildOf Marvin` | the same row of `Parenthoods`, with `IsStatedAsChildOf` |
-| `Randy isSpouseOf Sharon` | a row of `Marriages` |
-| `Stan isFriendOf Kyle` | a row of `Friendships` |
-| `Kyle isAncestorOf Marvin`, stated outright (the rebuild's property; nobody has to state one) | `IsStated` on the pair's row of `Ancestries`, which has a candidate row for every ordered pair of individuals |
+| `Donny isA Person` | `Individuals.IsAssertedPerson` (and `IsAssertedStudent`, `IsAssertedSchool` for the other two classes) |
+| `Donny hasAge 10` | `Individuals.Age` |
+| `Donny attends Bremen Elementary` | a row of `Enrollments`: `Student`, `School` |
+| `Donny hasGradeLevel 4`, `Donny hasRole Student` | a row of `GradeLevelRecords` / `RoleRecords`; `Individuals.GradeLevel` and `Role` are the one in effect |
+| `Otto isParentOf Martin` | a row of `Parenthoods` with `IsStatedAsParentOf` |
+| `Martin isChildOf Otto` | the same row of `Parenthoods`, with `IsStatedAsChildOf` |
+| `Martin isSpouseOf Clara` | a row of `Marriages` |
+| `Donny isFriendOf Dax` | a row of `Friendships` |
+| `Dax isAncestorOf Otto`, stated outright (the rebuild's property; nobody has to state one) | `IsStated` on the pair's row of `Ancestries`, which has a candidate row for every ordered pair of individuals |
 | anything else she can state (a second age, a property nobody has modelled) | a row of `OtherFacts`, carried word for word |
 | a property added in her ontology that no pattern names (`favoriteColor`, added in the concept form) | a row of `OtherProperties`, as her `Properties` table has it; the page shows it on every card and in Everything known, with its values from `OtherFacts` |
 
@@ -87,8 +87,8 @@ rounds on a line of five parents.
 `isChildOf`, `rulebook-to-postgres` (since v2026.12.04.0140) writes `vw_marriages_inferred`,
 `vw_friendships_inferred` and `vw_parenthoods_inferred` beside the ordinary views: one row per
 (subject, object), each saying where it came from (`inferred_by`: `stated`, `inverse` or
-`symmetric`). Randy's marriage to Sharon is one stored row, and its view answers both
-"Randy isSpouseOf Sharon" (stated) and "Sharon isSpouseOf Randy" (symmetric). These views apply no
+`symmetric`). Martin's marriage to Clara is one stored row, and its view answers both
+"Martin isSpouseOf Clara" (stated) and "Clara isSpouseOf Martin" (symmetric). These views apply no
 rule switch: they are what the declarations mean, for SQL that does not want to know which end was
 stored. The rule fields above stay the answer the page shows.
 
@@ -99,13 +99,13 @@ number of those links its card lists (owner, 2026-12-03: "the count and the UI n
 together"): `ChildCount`, `ParentCount`, `SpouseCount` and `FriendCount` count the is parent of,
 is child of, is spouse of and is friend of facts that hold from this individual's side, stated,
 or concluded by the Inverse or the Symmetric rule while it is on. A friendship stated only by
-the other friend is not one of Stan's friends until the Symmetric rule concludes it. The
+the other friend is not one of Donny's friends until the Symmetric rule concludes it. The
 grandparent and ancestor counts are what the rules conclude.
 
 `Reasoning.Summary` says the whole world in one line. Her page starts with every rule off,
 and so does this file: *10 stated facts, 0 conclusions, 0 contradictions*. With her five rules
 on it is *10 stated facts, 8 conclusions, 0 contradictions*; with all seven, *13 conclusions*
-(three parents and Marvin's two grandchildren are ancestors too).
+(three parents and Otto's two grandchildren are ancestors too).
 
 ## Her facts in, this model's facts out
 
@@ -148,7 +148,7 @@ effortless build    # in this folder: Postgres (loaded into erb_talismans_southp
 ./start.sh          # the generated rulebook editor: http://localhost:43632 (API :43631)
 ```
 
-The model's page is part of the South Park app: `../start.sh`, then
+The model's page is part of the town app: `../start.sh`, then
 http://localhost:43210/sdlaf.html (the fourth tab of the header on every page). It
 draws the town from these rows: the graph, a profile of each individual, each link with the
 state it is in, and every table. From there the model also goes to Excel and comes back
@@ -179,7 +179,7 @@ node --test ../testing/app/two-rulebooks.test.mjs          # this model against 
   stated and taken back from both sides. It also runs the app: a change in any of its views
   shows in the others, Save keeps one version of both, the model reads on Postgres with every
   engine agreeing on every value, and the model goes to Excel and back.
-  `SOUTHPARK_SDLAF=<file>` runs it on a copy of the model that is not committed yet.
+  `TOWNS_SDLAF=<file>` runs it on a copy of the model that is not committed yet.
 - `../testing/app/town-page.test.mjs`: the page in a real browser. A rule ticked and a fact
   stated from a card show on her page; the two added rules stand apart from her five, and
   the ancestors they conclude show on the cards, in the list and on her page.

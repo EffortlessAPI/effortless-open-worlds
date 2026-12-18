@@ -30,7 +30,7 @@ export function townTables(ws) {
 // Rows of a town that name a thing or a property the town does not have are no part of it: a competency question about somebody who is not in town, a
 // link of theirs to another vocabulary. They go, as they do when an individual leaves town (explainer.removeThings). A town can come to hold such rows by
 // a mix (the rules of one version over the facts of another); on 2026-12-14 a version saved from such a mix could not be opened again
-// ("CompetencyQuestions.Object: Things has no row Randy"). The stated facts are not dropped here: a fact with nothing to stand on is refused, by name
+// ("CompetencyQuestions.Object: Things has no row Martin"). The stated facts are not dropped here: a fact with nothing to stand on is refused, by name
 // (syncCandidates' lostStated). Returns what was dropped, as "<table> <key>".
 const CAST = ['Things', 'Properties'], CANDIDATES = ['Statements', 'Firings', 'DisjointChecks'];
 export function dropOrphans(ws, tables) {

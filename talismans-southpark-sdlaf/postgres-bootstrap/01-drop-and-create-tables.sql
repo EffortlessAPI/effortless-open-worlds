@@ -115,20 +115,20 @@ COMMENT ON COLUMN reasoning.transitive_is_on IS 'The Transitive rule, which this
 COMMENT ON COLUMN reasoning.subclass_is_on IS 'The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person).';
 
 -- ----------------------------------------------------------------------------
--- Portraits: The picture of each individual, linked from its Fandom page (never downloaded).
+-- Portraits: The picture of each individual: a drawing made from the town's description of it.
 -- ----------------------------------------------------------------------------
 CREATE TABLE portraits (
   portrait_id                         TEXT                 PRIMARY KEY,         -- Key of the portrait: the short name the page files it under.
-  display_name                        TEXT                ,                     -- The name on the portrait's Fandom page.
-  page                                TEXT                ,                     -- The Fandom page credited for the portrait.
-  image                               TEXT                ,                     -- The original Fandom image.
+  display_name                        TEXT                ,                     -- The name the portrait goes by.
+  page                                TEXT                ,                     -- Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.
+  image                               TEXT                ,                     -- The picture itself: the drawing the app made from the town's description of it, or an image's address.
   sort_order                          INTEGER                                   -- Position in the credits.
 );
-COMMENT ON TABLE portraits IS 'The picture of each individual, linked from its Fandom page (never downloaded).';
+COMMENT ON TABLE portraits IS 'The picture of each individual: a drawing made from the town''s description of it.';
 COMMENT ON COLUMN portraits.portrait_id IS 'Key of the portrait: the short name the page files it under.';
-COMMENT ON COLUMN portraits.display_name IS 'The name on the portrait''s Fandom page.';
-COMMENT ON COLUMN portraits.page IS 'The Fandom page credited for the portrait.';
-COMMENT ON COLUMN portraits.image IS 'The original Fandom image.';
+COMMENT ON COLUMN portraits.display_name IS 'The name the portrait goes by.';
+COMMENT ON COLUMN portraits.page IS 'Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.';
+COMMENT ON COLUMN portraits.image IS 'The picture itself: the drawing the app made from the town''s description of it, or an image''s address.';
 COMMENT ON COLUMN portraits.sort_order IS 'Position in the credits.';
 
 -- ----------------------------------------------------------------------------
@@ -459,7 +459,7 @@ CREATE TABLE fact_patterns (
   property                            TEXT                ,                     -- Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other).
   object_class                        TEXT                ,                     -- For isA: the class.
   wording                             TEXT                ,                     -- The fact in words, between subject and object.
-  inverse_wording                     TEXT                ,                     -- How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it.
+  inverse_wording                     TEXT                ,                     -- How the fact reads from its object's side, for a card that lists it there (Bremen Elementary: is attended by Donny). Blank: the object's card does not list it.
   table_name                          TEXT                ,                     -- The table of this model that holds it.
   subject_field                       TEXT                ,                     -- The field holding the fact's subject. Blank: the row itself is the subject.
   object_field                        TEXT                ,                     -- The field holding the fact's object or value.
@@ -488,7 +488,7 @@ COMMENT ON COLUMN fact_patterns.kind IS 'things, portraits, class, attribute, re
 COMMENT ON COLUMN fact_patterns.property IS 'Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other).';
 COMMENT ON COLUMN fact_patterns.object_class IS 'For isA: the class.';
 COMMENT ON COLUMN fact_patterns.wording IS 'The fact in words, between subject and object.';
-COMMENT ON COLUMN fact_patterns.inverse_wording IS 'How the fact reads from its object''s side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object''s card does not list it.';
+COMMENT ON COLUMN fact_patterns.inverse_wording IS 'How the fact reads from its object''s side, for a card that lists it there (Bremen Elementary: is attended by Donny). Blank: the object''s card does not list it.';
 COMMENT ON COLUMN fact_patterns.table_name IS 'The table of this model that holds it.';
 COMMENT ON COLUMN fact_patterns.subject_field IS 'The field holding the fact''s subject. Blank: the row itself is the subject.';
 COMMENT ON COLUMN fact_patterns.object_field IS 'The field holding the fact''s object or value.';
@@ -512,13 +512,13 @@ COMMENT ON COLUMN fact_patterns.is_addition IS 'For a switch: TRUE for a rule th
 COMMENT ON COLUMN fact_patterns.sort_order IS 'Order of the patterns.';
 
 -- ----------------------------------------------------------------------------
--- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+-- PageTexts: The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 -- ----------------------------------------------------------------------------
 CREATE TABLE page_texts (
   page_text_id                        TEXT                 PRIMARY KEY,         -- Key of the text.
   text                                TEXT                                      -- The words.
 );
-COMMENT ON TABLE page_texts IS 'The wording of this model''s own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.';
+COMMENT ON TABLE page_texts IS 'The wording of this model''s own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.';
 COMMENT ON COLUMN page_texts.page_text_id IS 'Key of the text.';
 COMMENT ON COLUMN page_texts.text IS 'The words.';
 

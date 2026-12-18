@@ -1,6 +1,6 @@
 // ERB SDK (GENERATED - DO NOT EDIT)
 // ===================================
-// Generated from: effortless-rulebook/talisman-s-south-park-ontology-explainer-rulebook.json
+// Generated from: effortless-rulebook/effortless-towns-rulebook.json
 //
 // One interface per table, a calc<Table><Field>() function per calculated field,
 // the table registry main.ts runs, and evaluate(rows) for an app that computes
@@ -493,11 +493,11 @@ export interface ThingsRow {
   sub_class_of: string | null;
   /** For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. */
   is_carried: boolean | null;
-  /** Order 1. The name on the portrait's Fandom page. */
+  /** Order 1. The name the portrait goes by. */
   portrait_name: string | null;
-  /** Order 1. The Fandom page credited for the portrait. */
+  /** Order 1. Where the portrait comes from. */
   portrait_page: string | null;
-  /** Order 1. The original Fandom image. */
+  /** Order 1. The picture itself. */
   portrait_image: string | null;
   /** Order 1. The thing's name. */
   name: string | null;
@@ -590,18 +590,18 @@ export function loadThingsRows(file: string): ThingsRow[] {
 
 // =============================================================================
 // PORTRAITS TABLE
-// The page's Fandom portraits, including those for characters a reader may add.
+// The pictures of the town's people and places, including those of people a reader may add.
 // =============================================================================
 
 /** A row in the Portraits table. */
 export interface PortraitsRow {
   /** Key of the portrait: the short name the page files it under. */
   portrait_id: string;
-  /** The name on the portrait's Fandom page. */
+  /** The name the portrait goes by. */
   display_name: string;
-  /** The Fandom page credited for the portrait. */
+  /** Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it. */
   page: string;
-  /** The original Fandom image. */
+  /** The picture itself: the drawing the app made from the town's description of it, or an image's address. */
   image: string;
   /** Position in the credits. */
   sort_order: number;
@@ -716,7 +716,7 @@ export interface PropertiesRow {
   sort_order: number;
   /** The small label under a value node for this property: 'role value' or 'number value'. */
   value_node_label: string | null;
-  /** How the Add fact form names a replaced value, as in 'Stan now has grade level 5'. */
+  /** How the Add fact form names a replaced value, as in 'Donny now has grade level 5'. */
   current_value_wording: string | null;
   /** How the integer check names this property's value, as in 'for grade level'. */
   input_name: string | null;
@@ -844,7 +844,7 @@ export interface StatementsRow {
   is_listed: boolean;
   /** One of the page's teaching facts; the reader cannot remove it. */
   is_built_in: boolean;
-  /** One of Stan's detail facts that Show Stan's details switches on. */
+  /** One of Donny's detail facts that Show Donny's details switches on. */
   is_detail: boolean;
   /** The fact's checkbox. */
   is_stated: boolean;
@@ -1845,7 +1845,7 @@ export interface ScenariosRow {
   note: string | null;
   /** Position among the buttons. */
   sort_order: number;
-  /** 'stan' for the two imagined changes, 'facts' for the buttons under the fact list. */
+  /** 'subject' for the two imagined changes, 'facts' for the buttons under the fact list. */
   button_group: string;
   /** Drawn as the filled button. */
   is_primary: boolean;
@@ -2125,7 +2125,7 @@ export function loadScenarioDeparturesRows(file: string): ScenarioDeparturesRow[
 export interface NodeLayoutsRow {
   /** Key: layout:node. */
   node_layout_id: string;
-  /** The layout: 'default' or 'stan-details'. */
+  /** The layout: 'default' or 'subject-details'. */
   layout: string;
   /** The node: a thing's key, or literal|value|datatype. */
   node_key: string;
@@ -3732,7 +3732,7 @@ export const calculatedFieldCount = 86;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 13, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -3957,7 +3957,7 @@ export const erbTables: TableSpec[] = [
       { field: "subject_label", target: "statements", ret: "subject_label", key: "first", match: "statement_id" },
       { field: "object_label", target: "statements", ret: "object_label", key: "first", match: "statement_id" },],
     aggregations: [] },
-  { name: "Vocabularies", file: "vocabularies", rulebookRows: 4, fields: vocabulariesFieldTypes,
+  { name: "Vocabularies", file: "vocabularies", rulebookRows: 3, fields: vocabulariesFieldTypes,
     columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder", name: "Name" },
     stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order"],
     compute: (row: any) => computeVocabularies(row as VocabulariesRow),
@@ -3965,7 +3965,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, vocabulariesFieldTypes, "name", () => { tc.name = calcVocabulariesName(tc as VocabulariesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 15, fields: vocabularyLinksFieldTypes,
+  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 10, fields: vocabularyLinksFieldTypes,
     columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder", namespace: "Namespace", thing_label: "ThingLabel", property_label: "PropertyLabel", curie: "Curie", term_label: "TermLabel", name: "Name" },
     stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
     compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),

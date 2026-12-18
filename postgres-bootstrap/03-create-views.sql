@@ -160,9 +160,9 @@ SELECT
   t.portrait,                                                                   -- The portrait drawn for this thing; set when its name matches a portrait alias.
   t.sub_class_of,                                                               -- For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.
   t.is_carried,                                                                 -- For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.
-  calc_things_portrait_name(t.thing_id) AS portrait_name,                       -- Order 1. The name on the portrait's Fandom page.
-  calc_things_portrait_page(t.thing_id) AS portrait_page,                       -- Order 1. The Fandom page credited for the portrait.
-  calc_things_portrait_image(t.thing_id) AS portrait_image,                     -- Order 1. The original Fandom image.
+  calc_things_portrait_name(t.thing_id) AS portrait_name,                       -- Order 1. The name the portrait goes by.
+  calc_things_portrait_page(t.thing_id) AS portrait_page,                       -- Order 1. Where the portrait comes from.
+  calc_things_portrait_image(t.thing_id) AS portrait_image,                     -- Order 1. The picture itself.
   calc_things_name(t.thing_id) AS name,                                         -- Order 1. The thing's name.
   calc_things_node_key(t.thing_id) AS node_key,                                 -- Order 1. The key the graph draws this thing under.
   calc_things_count_of_children(t.thing_id) AS count_of_children,               -- Order 17. People this thing is a parent of, stated or concluded.
@@ -176,16 +176,16 @@ SELECT
 FROM things t;
 
 -- ----------------------------------------------------------------------------
--- vw_portraits: The page's Fandom portraits, including those for characters a reader may add.
+-- vw_portraits: The pictures of the town's people and places, including those of people a reader may add.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_portraits CASCADE;
 CREATE VIEW vw_portraits WITH (security_invoker = ON) AS
 SELECT
   t.portrait_id,                                                                -- Key of the portrait: the short name the page files it under.
-  t.display_name,                                                               -- The name on the portrait's Fandom page.
-  t.page,                                                                       -- The Fandom page credited for the portrait.
-  t.image,                                                                      -- The original Fandom image.
+  t.display_name,                                                               -- The name the portrait goes by.
+  t.page,                                                                       -- Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.
+  t.image,                                                                      -- The picture itself: the drawing the app made from the town's description of it, or an image's address.
   t.sort_order,                                                                 -- Position in the credits.
   calc_portraits_name(t.portrait_id) AS name                                    -- Order 1. The portrait's name.
 FROM portraits t;
@@ -224,7 +224,7 @@ SELECT
   t.range_class,                                                                -- The class the range rule gives this property's object.
   t.sort_order,                                                                 -- Position in the Add fact form's property list.
   t.value_node_label,                                                           -- The small label under a value node for this property: 'role value' or 'number value'.
-  t.current_value_wording,                                                      -- How the Add fact form names a replaced value, as in 'Stan now has grade level 5'.
+  t.current_value_wording,                                                      -- How the Add fact form names a replaced value, as in 'Donny now has grade level 5'.
   t.input_name,                                                                 -- How the integer check names this property's value, as in 'for grade level'.
   t.record_kind,                                                                -- The word the current-record summary uses for this property's values: role, grade or school.
   t.record_order,                                                               -- Position of this property in the current-record summary.
@@ -261,7 +261,7 @@ SELECT
   t.object_value,                                                               -- The literal value, for a datatype property.
   t.is_listed,                                                                  -- Shown in the page's fact list.
   t.is_built_in,                                                                -- One of the page's teaching facts; the reader cannot remove it.
-  t.is_detail,                                                                  -- One of Stan's detail facts that Show Stan's details switches on.
+  t.is_detail,                                                                  -- One of Donny's detail facts that Show Donny's details switches on.
   t.is_stated,                                                                  -- The fact's checkbox.
   t.activation_seq,                                                             -- When the fact was last switched on, as a running number; decides which value is current.
   t.sort_order,                                                                 -- Position in the fact list; candidates follow the listed facts.
@@ -466,7 +466,7 @@ SELECT
   t.label,                                                                      -- The button's text.
   t.note,                                                                       -- The note shown under the buttons after this one is pressed; blank clears it.
   t.sort_order,                                                                 -- Position among the buttons.
-  t.button_group,                                                               -- 'stan' for the two imagined changes, 'facts' for the buttons under the fact list.
+  t.button_group,                                                               -- 'subject' for the two imagined changes, 'facts' for the buttons under the fact list.
   t.is_primary,                                                                 -- Drawn as the filled button.
   t.fact_baseline,                                                              -- What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on).
   t.layout,                                                                     -- The node layout the graph returns to; blank keeps the current positions.
@@ -547,7 +547,7 @@ DROP VIEW IF EXISTS vw_node_layouts CASCADE;
 CREATE VIEW vw_node_layouts WITH (security_invoker = ON) AS
 SELECT
   t.node_layout_id,                                                             -- Key: layout:node.
-  t.layout,                                                                     -- The layout: 'default' or 'stan-details'.
+  t.layout,                                                                     -- The layout: 'default' or 'subject-details'.
   t.node_key,                                                                   -- The node: a thing's key, or literal|value|datatype.
   t.x,                                                                          -- Horizontal position.
   t.y,                                                                          -- Vertical position.

@@ -1,6 +1,6 @@
-# 📘 Talisman's South Park ontology explainer — التوثيق
+# 📘 Effortless Towns — التوثيق
 
-_Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page's own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added._
+_Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page's own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added._
 
 > قواعد عمل تصريحية مستخرجة من دفتر القواعد. كل عبارة واردة أدناه تعبّر عن حقيقة
 > في مجال العمل؛ فهي ليست إجراءً ولا أمرًا. صيغ دفتر القواعد هي المصدر الوحيد للحقيقة،
@@ -120,9 +120,9 @@ _ƒ تدل على عمود محسوب._
 | Portrait | سمة معرّفة. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | سمة معرّفة. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | صحيح إذا تحقق أنّ نص فارغ. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Portrait Name | حقل «display name» من السجل المرتبط عبر حقل «portrait». | _Order 1. The name on the portrait's Fandom page._ |
-| Portrait Page | مأخوذ من السجل المرتبط عبر حقل «portrait». | _Order 1. The Fandom page credited for the portrait._ |
-| Portrait Image | مأخوذ من السجل المرتبط عبر حقل «portrait». | _Order 1. The original Fandom image._ |
+| Portrait Name | حقل «display name» من السجل المرتبط عبر حقل «portrait». | _Order 1. The name the portrait goes by._ |
+| Portrait Page | مأخوذ من السجل المرتبط عبر حقل «portrait». | _Order 1. Where the portrait comes from._ |
+| Portrait Image | مأخوذ من السجل المرتبط عبر حقل «portrait». | _Order 1. The picture itself._ |
 | Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The thing's name._ |
 | Node Key | يطابق حقل «thing ID» في السجل نفسه. | _Order 1. The key the graph draws this thing under._ |
 | Count of Children | مجموع قيم حقل «parent unit» عبر سجلات «statements» المرتبطة بسجل «thing». | _Order 17. People this thing is a parent of, stated or concluded._ |
@@ -149,10 +149,10 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | سمة معرّفة. | _The name on the portrait's Fandom page._ |
-| Page | سمة معرّفة. | _The Fandom page credited for the portrait._ |
-| Image | سمة معرّفة. | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | سمة معرّفة. | _The name the portrait goes by._ |
+| Page | سمة معرّفة. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | سمة معرّفة. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | سمة معرّفة. | _Position in the credits._ |
 | Name | يطابق حقل «display name» في السجل نفسه. | _Order 1. The portrait's name._ |
 
@@ -205,7 +205,7 @@ _ƒ تدل على عمود محسوب._
 | Range Class | سمة معرّفة. | _The class the range rule gives this property's object._ |
 | Sort Order | سمة معرّفة. | _Position in the Add fact form's property list._ |
 | Value Node Label | سمة معرّفة. | _The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | سمة معرّفة. | _How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | سمة معرّفة. | _How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | سمة معرّفة. | _How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | سمة معرّفة. | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | سمة معرّفة. | _Position of this property in the current-record summary._ |
@@ -256,7 +256,7 @@ _ƒ تدل على عمود محسوب._
 | Object Value | سمة معرّفة. | _The literal value, for a datatype property._ |
 | Is Listed | صحيح إذا تحقق أنّ نص فارغ. | _Shown in the page's fact list._ |
 | Is Built in | صحيح إذا تحقق أنّ نص فارغ. | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | صحيح إذا تحقق أنّ نص فارغ. | _One of Stan's detail facts that Show Stan's details switches on._ |
+| Is Detail | صحيح إذا تحقق أنّ نص فارغ. | _One of Donny's detail facts that Show Donny's details switches on._ |
 | Is Stated | صحيح إذا تحقق أنّ نص فارغ. | _The fact's checkbox._ |
 | Activation Seq | سمة معرّفة. | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | سمة معرّفة. | _Position in the fact list; candidates follow the listed facts._ |
@@ -434,9 +434,9 @@ _ƒ تدل على عمود محسوب._
 
 | Label | Namespace | Homepage | Sort Order | Name ƒ |
 |---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model |
 | Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
 | FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
+| RELATIONSHIP | http://purl.org/vocab/relationship/ | http://purl.org/vocab/relationship/ | 4 | RELATIONSHIP |
 
 _ƒ تدل على عمود محسوب._
 
@@ -463,9 +463,9 @@ _ƒ تدل على عمود محسوب._
 
 | Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|---|
-| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | explainer:Person | Person | Person is explainer:Person |
-| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | explainer:School | School | School is explainer:School |
-| is | hasRole | 5 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | — | has role | explainer:hasRole | has role | has role is explainer:hasRole |
+| rdfs:subClassOf | Person | 8 | https://schema.org/ | Person | — | schema:Person | Person | Person rdfs:subClassOf schema:Person |
+| rdfs:subClassOf | Person | 9 | http://xmlns.com/foaf/0.1/ | Person | — | foaf:Person | Person | Person rdfs:subClassOf foaf:Person |
+| rdfs:subClassOf | School | 10 | https://schema.org/ | School | — | schema:School | School | School rdfs:subClassOf schema:School |
 
 _ƒ تدل على عمود محسوب._
 
@@ -501,7 +501,7 @@ _ƒ تدل على عمود محسوب._
 | Label | سمة معرّفة. | _The button's text._ |
 | Note | سمة معرّفة. | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | سمة معرّفة. | _Position among the buttons._ |
-| Button Group | سمة معرّفة. | _'stan' for the two imagined changes, 'facts' for the buttons under the fact list._ |
+| Button Group | سمة معرّفة. | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
 | Is Primary | صحيح إذا تحقق أنّ نص فارغ. | _Drawn as the filled button._ |
 | Fact Baseline | سمة معرّفة. | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | سمة معرّفة. | _The node layout the graph returns to; blank keeps the current positions._ |
@@ -518,8 +518,8 @@ _ƒ تدل على عمود محسوب._
 
 | Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | true | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | true | true |
+| Move Donny to grade 5 | This imagined change updates Donny’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | subject | false | keep | — | true | true | false | — | Move Donny to grade 5 | true | true |
+| Donny leaves school | This imagined change clears Donny’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | subject | false | keep | — | true | true | false | — | Donny leaves school | true | true |
 | Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | true | true |
 
 _ƒ تدل على عمود محسوب._
@@ -543,9 +543,9 @@ _ƒ تدل على عمود محسوب._
 
 | Object Key | Action | Adds to List | Sort Order | Name ƒ |
 |---|---|---|---|---|
-| Person | on | true | 1 | stan-grade-five:Stan\|isA\|Person |
-| 5 | on | true | 2 | stan-grade-five:Stan\|hasGradeLevel\|5 |
-| Person | on | true | 3 | stan-leaves-school:Stan\|isA\|Person |
+| Person | on | true | 1 | subject-grade-five:Donny\|isA\|Person |
+| 5 | on | true | 2 | subject-grade-five:Donny\|hasGradeLevel\|5 |
+| Person | on | true | 3 | subject-leaves-school:Donny\|isA\|Person |
 
 _ƒ تدل على عمود محسوب._
 
@@ -606,7 +606,7 @@ _ƒ تدل على عمود محسوب._
 
 | Thing | Name ƒ |
 |---|---|
-| NorthParkHigh | basic-town:NorthParkHigh |
+| BremenHigh | basic-town:BremenHigh |
 
 _ƒ تدل على عمود محسوب._
 
@@ -615,7 +615,7 @@ _ƒ تدل على عمود محسوب._
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
 | **Node Layout** | Node positions in the graph's 380 by 480 drawing, one set per layout. | — |
-| Layout | سمة معرّفة. | _The layout: 'default' or 'stan-details'._ |
+| Layout | سمة معرّفة. | _The layout: 'default' or 'subject-details'._ |
 | Node Key | سمة معرّفة. | _The node: a thing's key, or literal\|value\|datatype._ |
 | X | سمة معرّفة. | _Horizontal position._ |
 | Y | سمة معرّفة. | _Vertical position._ |
@@ -626,9 +626,9 @@ _ƒ تدل على عمود محسوب._
 
 | Layout | Node Key | X | Y | Name ƒ |
 |---|---|---|---|---|
-| default | Marvin | 70 | 45 | default:Marvin |
-| default | Randy | 195 | 125 | default:Randy |
-| default | Sharon | 318 | 55 | default:Sharon |
+| default | Otto | 70 | 45 | default:Otto |
+| default | Martin | 195 | 125 | default:Martin |
+| default | Clara | 318 | 55 | default:Clara |
 
 _ƒ تدل على عمود محسوب._
 
@@ -666,7 +666,7 @@ _ƒ تدل على عمود محسوب._
 
 | Text | Name ƒ |
 |---|---|
-| South Park Ontology Explainer, on one rulebook | page-title |
+| Effortless Towns: an ontology explainer, on one rulebook | page-title |
 | A rulebook rebuild of the explainer by | byline-prefix |
 | Jessica Talisman | byline-author |
 
@@ -740,7 +740,7 @@ _ƒ تدل على عمود محسوب._
 
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | South Park | South Park | A page made for this town, on the same model: South Park Street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | South Park |
+| 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | Street |
 | 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
 | 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
 
@@ -992,7 +992,7 @@ _ƒ تدل على عمود محسوب._
 
 | Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | The first release | The South Park ontology as one town you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
+| 1 | The first release | One town’s ontology you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
 
 </details>
 
@@ -1069,7 +1069,7 @@ _ƒ تدل على عمود محسوب._
 
 | Section Key | Title | Body | Mode | Sort Order | Client Visible |
 |---|---|---|---|---|---|
-| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| masthead | Effortless Towns | — | — | 1 | true |
 | thesis | One town, four tabs, one set of facts | Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
 
 </details>
@@ -1146,8 +1146,8 @@ _ƒ تدل على عمود محسوب._
 
 | Email Address | Display Name | Is Active | Name ƒ |
 |---|---|---|---|
-| admin@southpark.test | Town Admin | true | Town Admin |
-| stan@southpark.test | Stan | true | Stan |
+| admin@towns.test | Town Admin | true | Town Admin |
+| donny@towns.test | Donny | true | Donny |
 | ej@effortlessapi.com | EJ | true | EJ |
 
 _ƒ تدل على عمود محسوب._

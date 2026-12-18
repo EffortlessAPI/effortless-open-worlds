@@ -22,7 +22,7 @@ import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 const PORT = 43266, BASE = `http://127.0.0.1:${PORT}`, ENGINE = 'typescript';
 function copyOfHub() {
-  const file = path.join(tempDir('southpark-lap-'), path.basename(townHub()));
+  const file = path.join(tempDir('towns-lap-'), path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
   return file;
 }
@@ -118,51 +118,51 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     let first = null;
     await stop('Start blank', async () => { first = await state(); await api('POST', '/api/scenarios/blank/run'); }, { stated, concluded });
 
-    stated.push('Marvin isParentOf Randy');
-    await stop('2 Graph', () => api('POST', '/api/facts', { subject: 'Marvin', property: 'isParentOf', object: 'Randy' }), { stated, concluded });
+    stated.push('Otto isParentOf Martin');
+    await stop('2 Graph', () => api('POST', '/api/facts', { subject: 'Otto', property: 'isParentOf', object: 'Martin' }), { stated, concluded });
 
     // The Turtle, with one fact typed in. (The lap's own change here is the inverse axiom; it is in the file whether
     // its rule is on or off, so today a rule cannot be switched on from the text: see the todo below.)
-    stated.push('Randy isParentOf Stan');
+    stated.push('Martin isParentOf Donny');
     await stop('3 OWL and SHACL', async () => {
       const text = await (await fetch(`${BASE}/api/owl/ontology.ttl?view=1`, { headers: asked })).text();
-      const stan = /(\S+:Stan) a owl:NamedIndividual/.exec(text)?.[1];
-      assert.ok(stan, 'the Turtle names Stan');
-      const back = await fetch(`${BASE}/api/owl/import`, { method: 'POST', headers: { ...asked, 'content-type': 'text/turtle' }, body: `${text}\nsouthpark:Randy southpark:isParentOf ${stan} .\n` });
+      const donny = /(\S+:Donny) a owl:NamedIndividual/.exec(text)?.[1];
+      assert.ok(donny, 'the Turtle names Donny');
+      const back = await fetch(`${BASE}/api/owl/import`, { method: 'POST', headers: { ...asked, 'content-type': 'text/turtle' }, body: `${text}\ntowns:Martin towns:isParentOf ${donny} .\n` });
       assert.equal(back.status, 200, (await back.json()).error);
     }, { stated, concluded });
 
-    stated.push('Randy isParentOf Shelly');
+    stated.push('Martin isParentOf Tessa');
     await stop('4 LinkML', async () => {
       assert.ok((await job('concept-linkml-export')).ok);
       const data = JSON.parse(await download('concept-linkml-export', 'data'));
-      data.isParentOf.push({ isParentOfId: 'Randy|isParentOf|Shelly', Subject: 'Randy', Object: 'Shelly' });
+      data.isParentOf.push({ isParentOfId: 'Martin|isParentOf|Tessa', Subject: 'Martin', Object: 'Tessa' });
       const back = await job('concept-linkml-import?name=data.json', Buffer.from(JSON.stringify(data)));
       assert.ok(back.ok, back.error);
     }, { stated, concluded });
 
     // The ontology's own tables: the Inverse and the Property chain rules, switched on in the Rules table.
-    concluded.push('Randy|isChildOf|Marvin', 'Stan|isChildOf|Randy', 'Shelly|isChildOf|Randy', 'Marvin|isGrandparentOf|Stan', 'Marvin|isGrandparentOf|Shelly');
+    concluded.push('Martin|isChildOf|Otto', 'Donny|isChildOf|Martin', 'Tessa|isChildOf|Martin', 'Otto|isGrandparentOf|Donny', 'Otto|isGrandparentOf|Tessa');
     await stop('5 Ontology editor', async () => {
       for (const id of ['inverse', 'chain']) await api('PATCH', `/api/town-admin/tables/Rules/rows/${id}`, { IsEnabled: true });
     }, { stated, concluded });
 
     // The concept form: a row in the table of the property attends; and the Domain and range rule.
-    stated.push('Stan attends South Park Elementary');     // her page words a fact with its object's label
-    concluded.push('Stan|isA|Student', 'SouthParkElementary|isA|School');
+    stated.push('Donny attends Bremen Elementary');     // her page words a fact with its object's label
+    concluded.push('Donny|isA|Student', 'BremenElementary|isA|School');
     await stop('6 Concept editor', async () => {
-      await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'attends', values: { attendsId: 'Stan|attends|SouthParkElementary', Subject: 'Stan', Object: 'SouthParkElementary' } }]);
+      await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'attends', values: { attendsId: 'Donny|attends|BremenElementary', Subject: 'Donny', Object: 'BremenElementary' } }]);
       await rule('Domain and range', true);
     }, { stated, concluded });
 
     // The town's own tables, as the Postgres stop and the graph beside every stop write them: one marriage.
-    stated.push('Sharon isSpouseOf Randy');
+    stated.push('Clara isSpouseOf Martin');
     await stop('7 Postgres database', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages',
-      values: { MarriageId: 'Sharon|isSpouseOf|Randy', Reasoning: 'south-park', PartnerA: 'Sharon', PartnerB: 'Randy' } }] }), { stated, concluded });
+      values: { MarriageId: 'Clara|isSpouseOf|Martin', Reasoning: 'town', PartnerA: 'Clara', PartnerB: 'Martin' } }] }), { stated, concluded });
 
     // The town's rule switches, as the pop-up over the graph sets them: Symmetric.
-    concluded.push('Randy|isSpouseOf|Sharon');
-    await stop('1 South Park', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: true } }] }), { stated, concluded });
+    concluded.push('Martin|isSpouseOf|Clara');
+    await stop('1 Bremen', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { SymmetricIsOn: true } }] }), { stated, concluded });
 
     await t.test('10 Docs: the rules in plain language are there to read', async () => {
       const { stops } = await api('GET', '/api/stops');

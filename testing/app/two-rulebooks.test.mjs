@@ -10,9 +10,9 @@
 //
 // Run: node --test testing/app/two-rulebooks.test.mjs   (both projects built)
 // Nothing here writes a rulebook file or a database.
-// The rulebooks are the ones the repo commits. SOUTHPARK_HUB and SOUTHPARK_SDLAF name other copies (the files
+// The rulebooks are the ones the repo commits. TOWNS_HUB and TOWNS_SDLAF name other copies (the files
 // being worked on, before they are committed):
-//   SOUTHPARK_SDLAF=talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json node --test testing/app/two-rulebooks.test.mjs
+//   TOWNS_SDLAF=talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json node --test testing/app/two-rulebooks.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -28,21 +28,21 @@ import { PROJECT, herOpening, startApp, tempDir, townHub, townModel } from '../h
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : townHub();
-const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF) : townModel();
+const HUB = process.env.TOWNS_HUB ? path.resolve(process.env.TOWNS_HUB) : townHub();
+const SDLAF = process.env.TOWNS_SDLAF ? path.resolve(process.env.TOWNS_SDLAF) : townModel();
 // A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
-// by itself; a model named by SOUTHPARK_SDLAF is put there first, so the app runs on that one.
+// by itself; a model named by TOWNS_SDLAF is put there first, so the app runs on that one.
 function appFolder(name) {
   const dir = tempDir(name);
   const hubFile = path.join(dir, path.basename(HUB)), modelFile = path.join(dir, path.basename(SDLAF));
   fs.copyFileSync(HUB, hubFile);
-  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(SDLAF, modelFile);
+  if (process.env.TOWNS_SDLAF) fs.copyFileSync(SDLAF, modelFile);
   return { dir, hubFile, modelFile };
 }
 
 // Both rulebooks as temporary copies, each with its own generated TypeScript as the engine.
 function world() {
-  const dir = tempDir('southpark-two-');
+  const dir = tempDir('towns-two-');
   const copy = (file) => { const to = path.join(dir, path.basename(file)); fs.copyFileSync(file, to); return to; };
   const hub = new Workspace(copy(HUB)), sdlaf = new Workspace(copy(SDLAF));
   const explainer = createExplainer({ ws: hub });
@@ -101,7 +101,7 @@ function chooser(seed) {
   const pick = (list) => list[Math.floor(next() * list.length)];
   return { next, pick, chance: (p) => next() < p };
 }
-const NAMES = ['Marvin', 'Randy', 'Sharon', 'Stan', 'Shelly', 'Kyle', 'South Park Elementary', 'Kenny', 'Butters', 'Wendy'];
+const NAMES = ['Otto', 'Martin', 'Clara', 'Donny', 'Tessa', 'Dax', 'Bremen Elementary', 'Milo', 'Liam', 'Wendy'];
 const VALUES = { hasAge: ['8', '9', '10', '41'], hasGradeLevel: ['3', '4', '5'], hasRole: ['Student', 'Teacher', 'Geologist'] };
 
 test('her original facts are the model\'s rows, and stating the model back changes nothing', async () => {
@@ -112,8 +112,8 @@ test('her original facts are the model\'s rows, and stating the model back chang
   assert.deepEqual((await state(w.hub, w.sdlaf, { explainer: w.explainer, engine: w.hers, syncCandidates })).wrote, 0);
   // Each of her ten facts has a home of its own in the model: nothing is carried word for word.
   assert.deepEqual(w.sdlaf.rows('OtherFacts'), []);
-  assert.deepEqual(w.sdlaf.rows('Parenthoods').map((r) => r.ParenthoodId), ['Marvin|isParentOf|Randy', 'Randy|isParentOf|Stan', 'Randy|isParentOf|Shelly']);
-  assert.equal(w.sdlaf.get('Individuals', 'Stan').Age, 10);
+  assert.deepEqual(w.sdlaf.rows('Parenthoods').map((r) => r.ParenthoodId), ['Otto|isParentOf|Martin', 'Martin|isParentOf|Donny', 'Martin|isParentOf|Tessa']);
+  assert.equal(w.sdlaf.get('Individuals', 'Donny').Age, 10);
 });
 
 test('every rule, on its own and all together, concludes the same in both', async () => {
@@ -122,9 +122,9 @@ test('every rule, on its own and all together, concludes the same in both', asyn
   const rules = w.hub.rows('Rules').map((r) => r.RuleId);
   // Her five, and the two this rebuild added: a parent is an ancestor (three parents), and an ancestor of an ancestor
   // is an ancestor (alone it has nothing to start from).
-  // Domain and range concludes Stan a Student (this rebuild's swap: her page concludes Person, which Stan is stated to
-  // be, owner 2026-12-04) and South Park Elementary a School. Subclass alone concludes nothing: nobody is a Student
-  // until the Domain and range rule says so, and Stan, the one Student then, is stated a Person.
+  // Domain and range concludes Donny a Student (this rebuild's swap: her page concludes Person, which Donny is stated to
+  // be, owner 2026-12-04) and Bremen Elementary a School. Subclass alone concludes nothing: nobody is a Student
+  // until the Domain and range rule says so, and Donny, the one Student then, is stated a Person.
   const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 2, disjoint: 0, subproperty: 3, transitive: 0, subclass: 0 };
   assert.deepEqual(rules.slice().sort(), Object.keys(expected).sort(), 'the rules her ontology has');
   for (const rule of rules) {
@@ -135,16 +135,16 @@ test('every rule, on its own and all together, concludes the same in both', asyn
   for (const r of rules) w.explainer.switchRule(r, !w.hub.need('Rules', r).IsAddition);
   assert.deepEqual((await agree(w, 'with her five rules on')).counts, [10, 9, 0]);
   for (const r of rules) w.explainer.switchRule(r, true);
-  // Three parents and Marvin's two grandchildren are ancestors too.
+  // Three parents and Otto's two grandchildren are ancestors too.
   assert.deepEqual((await agree(w, 'with every rule on')).counts, [10, 14, 0]);
-  // A Student nobody said was a Person: Shelly attends the school, so the Domain and range rule makes her a Student,
+  // A Student nobody said was a Person: Tessa attends the school, so the Domain and range rule makes her a Student,
   // and the Subclass rule a Person. Both rulebooks say so.
-  await w.explainer.addFact(w.hers, { subject: 'Shelly', property: 'attends', object: 'South Park Elementary' });
-  const shelly = await agree(w, 'after Shelly attends the school, with every rule on');
-  assert.ok(shelly.conclusions.includes('Shelly|isA|Student') && shelly.conclusions.includes('Shelly|isA|Person'), 'Shelly is a Student, and so a Person');
+  await w.explainer.addFact(w.hers, { subject: 'Tessa', property: 'attends', object: 'Bremen Elementary' });
+  const tessa = await agree(w, 'after Tessa attends the school, with every rule on');
+  assert.ok(tessa.conclusions.includes('Tessa|isA|Student') && tessa.conclusions.includes('Tessa|isA|Person'), 'Tessa is a Student, and so a Person');
   w.explainer.switchRule('subclass', false);
   const noSubclass = await agree(w, 'with the Subclass rule off');
-  assert.ok(noSubclass.conclusions.includes('Shelly|isA|Student') && !noSubclass.conclusions.includes('Shelly|isA|Person'), 'a Student, and Person is not known');
+  assert.ok(noSubclass.conclusions.includes('Tessa|isA|Student') && !noSubclass.conclusions.includes('Tessa|isA|Person'), 'a Student, and Person is not known');
 });
 
 // The two rules this rebuild added. A closure cannot be the Transitive RULE in the model (its workbook cannot close
@@ -157,11 +157,11 @@ test('every rule, on its own and all together, concludes the same in both', asyn
 test('a line of three parents: Subproperty, Transitive and Inverse in every combination, and ancestors stated outright', async () => {
   const w = world();
   await w.explainer.runScenario(w.hers, 'reset-original');
-  // Marvin > Randy > Stan is hers. Stan > Kenny makes it a line of three parents; that link is stated from the
+  // Otto > Martin > Donny is hers. Donny > Milo makes it a line of three parents; that link is stated from the
   // child's end, so it is a parent link only while the Inverse rule is on.
-  await w.explainer.addFact(w.hers, { subject: 'Kenny', property: 'isChildOf', object: 'Stan' });
-  const parents = [['Marvin', 'Randy'], ['Randy', 'Stan'], ['Randy', 'Shelly']];
-  const fromChild = [['Stan', 'Kenny']];
+  await w.explainer.addFact(w.hers, { subject: 'Milo', property: 'isChildOf', object: 'Donny' });
+  const parents = [['Otto', 'Martin'], ['Martin', 'Donny'], ['Martin', 'Tessa']];
+  const fromChild = [['Donny', 'Milo']];
   // What follows, worked out here: the parent links that hold, and with the Transitive rule everything they lead to.
   const mustBe = ({ inverse, subproperty, transitive }, stated = []) => {
     const base = [...stated, ...(subproperty ? [...parents, ...(inverse ? fromChild : [])] : [])];
@@ -182,10 +182,10 @@ test('a line of three parents: Subproperty, Transitive and Inverse in every comb
     const now = await agree(w, `with inverse ${inverse}, subproperty ${subproperty}, transitive ${transitive}`);
     assert.deepEqual(ancestors(now), mustBe({ inverse, subproperty, transitive }), `the ancestors with inverse ${inverse}, subproperty ${subproperty}, transitive ${transitive}`);
   }
-  // Everything on: six pairs along the line of four, and Shelly under Randy and Marvin.
+  // Everything on: six pairs along the line of four, and Tessa under Martin and Otto.
   const all = ancestors(await agree(w, 'with the three rules on'));
   assert.equal(all.length, 8);
-  assert.ok(all.includes('Marvin|isAncestorOf|Kenny'), 'the far end of the line, three parents away');
+  assert.ok(all.includes('Otto|isAncestorOf|Milo'), 'the far end of the line, three parents away');
   const P = patterns(w.sdlaf);
   for (const pending of P.of('pending')) {
     const [row] = await w.model.read(pending.TableName, [pending.ObjectField]);
@@ -199,18 +199,18 @@ test('a line of three parents: Subproperty, Transitive and Inverse in every comb
   // An ancestor stated outright, from the model's side: it is her fact, and the Transitive rule reads it.
   const home = P.of('link').find((x) => x.Property === 'isAncestorOf');
   const flag = (a, b, on) => ({ op: 'patch', table: home.TableName, key: `${a}|isAncestorOf|${b}`, values: { [home.FlagField]: on } });
-  await w.both.edit(w.hers, [flag('Kyle', 'Randy', true)]);
-  let now = await agree(w, 'after the model stated that Kyle is an ancestor of Randy');
-  assert.ok(now.inEffect.includes('Kyle|isAncestorOf|Randy'), 'her ontology states it');
-  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Randy').IsStated, true);
-  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Randy']]));
-  assert.ok(ancestors(now).includes('Kyle|isAncestorOf|Kenny'), 'and Kyle is an ancestor of the line below Randy, to its end');
+  await w.both.edit(w.hers, [flag('Dax', 'Martin', true)]);
+  let now = await agree(w, 'after the model stated that Dax is an ancestor of Martin');
+  assert.ok(now.inEffect.includes('Dax|isAncestorOf|Martin'), 'her ontology states it');
+  assert.equal(w.hub.need('Statements', 'Dax|isAncestorOf|Martin').IsStated, true);
+  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Dax', 'Martin']]));
+  assert.ok(ancestors(now).includes('Dax|isAncestorOf|Milo'), 'and Dax is an ancestor of the line below Martin, to its end');
   // And one from her side (the ontology form can state it; her own form does not offer the property).
   const next = await w.explainer.nextNumbers(w.hers);
-  w.explainer.stateFact(next, 'Sharon', w.hub.need('Properties', 'isAncestorOf'), 'Shelly', null);
-  now = await agree(w, 'after her ontology stated that Sharon is an ancestor of Shelly');
-  assert.equal(w.both.level().get(home.TableName, 'Sharon|isAncestorOf|Shelly')[home.FlagField], true, 'the model has it as a stated ancestry');
-  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Randy'], ['Sharon', 'Shelly']]));
+  w.explainer.stateFact(next, 'Clara', w.hub.need('Properties', 'isAncestorOf'), 'Tessa', null);
+  now = await agree(w, 'after her ontology stated that Clara is an ancestor of Tessa');
+  assert.equal(w.both.level().get(home.TableName, 'Clara|isAncestorOf|Tessa')[home.FlagField], true, 'the model has it as a stated ancestry');
+  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Dax', 'Martin'], ['Clara', 'Tessa']]));
   assert.deepEqual(w.sdlaf.rows('OtherFacts'), [], 'nothing is carried word for word: a stated ancestor has a home');
   assert.equal((await state(w.hub, w.sdlaf, { explainer: w.explainer, engine: w.hers, syncCandidates })).wrote, 0, 'stating the model back changes nothing');
   // With only the Transitive rule, the stated ancestors are all it has: nothing follows from two that do not meet.
@@ -219,9 +219,9 @@ test('a line of three parents: Subproperty, Transitive and Inverse in every comb
   assert.deepEqual(ancestors(now), []);
   // Taken back from the model's side, it is taken back in her ontology.
   w.explainer.switchRule('subproperty', true);
-  await w.both.edit(w.hers, [flag('Kyle', 'Randy', false), flag('Sharon', 'Shelly', false)]);
+  await w.both.edit(w.hers, [flag('Dax', 'Martin', false), flag('Clara', 'Tessa', false)]);
   now = await agree(w, 'after both were taken back');
-  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Randy').IsStated, false);
+  assert.equal(w.hub.need('Statements', 'Dax|isAncestorOf|Martin').IsStated, false);
   assert.equal(ancestors(now).length, 8);
 });
 
@@ -252,7 +252,7 @@ test('her own clicks, in any order: the model follows every one', async () => {
       if (a === b) continue;
       w.explainer.stateFact(await w.explainer.nextNumbers(w.hers), a, w.hub.need('Properties', 'isAncestorOf'), b, null); did = `state ${a} isAncestorOf ${b}`;
     } else {
-      const id = c.pick(['stan-grade-five', 'stan-leaves-school', 'all']);
+      const id = c.pick(['subject-grade-five', 'subject-leaves-school', 'all']);
       await w.explainer.runScenario(w.hers, id); did = `scenario ${id}`;
     }
     const now = await agree(w, `after step ${step} (${did})`, { mayBeIncomplete: true });
@@ -291,14 +291,14 @@ test('a modeller\'s edits, in any order: her ontology follows every one', async 
       const there = w.sdlaf.rows(p.TableName).find((r) => r[p.SubjectField] === a && r[p.ObjectField] === b);
       if (there && p.FlagField) await edit([{ op: 'patch', table: p.TableName, key: there[t.key], values: { [p.FlagField]: !there[p.FlagField] } }]);
       else if (there) await edit([{ op: 'remove', table: p.TableName, key: there[t.key] }]);
-      else await edit([{ op: 'insert', table: p.TableName, values: { [t.key]: `new-${step}`, Reasoning: 'south-park', ...values, ...(p.FlagField ? { [p.FlagField]: true } : {}) } }]);
+      else await edit([{ op: 'insert', table: p.TableName, values: { [t.key]: `new-${step}`, Reasoning: 'town', ...values, ...(p.FlagField ? { [p.FlagField]: true } : {}) } }]);
       did = `${p.Property} ${a} ${b}`;
     } else if (roll < 0.7) {
       const p = c.pick(P.of('record')), id = c.pick(people());
       const t = w.sdlaf.tables[p.TableName];
       const value = p.Property === 'hasRole' ? c.pick(VALUES.hasRole) : Number(c.pick(VALUES.hasGradeLevel));
       const seq = Math.max(0, ...P.of('record').flatMap((x) => w.sdlaf.rows(x.TableName).map((r) => r[x.SeqField]))) + 1;
-      await edit([{ op: 'insert', table: p.TableName, values: { [t.key]: `new-${step}`, Reasoning: 'south-park', [p.SubjectField]: id, [p.ObjectField]: value, [p.SeqField]: seq, [p.FlagField]: true } }]);
+      await edit([{ op: 'insert', table: p.TableName, values: { [t.key]: `new-${step}`, Reasoning: 'town', [p.SubjectField]: id, [p.ObjectField]: value, [p.SeqField]: seq, [p.FlagField]: true } }]);
       did = `${id} ${p.Property} ${value}`;
       assert.ok((await hersNow(w)).inEffect.includes(`${id}|${p.Property}|${value}`), `${did} is in effect in her ontology`);
     } else if (roll < 0.8) {
@@ -310,10 +310,10 @@ test('a modeller\'s edits, in any order: her ontology follows every one', async 
     } else if (roll < 0.95) {
       const field = c.pick(P.of('switch')).ObjectField;
       const on = !w.sdlaf.rows('Reasoning')[0][field];
-      await edit([{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { [field]: on } }]); did = `${field} = ${on}`;
+      await edit([{ op: 'patch', table: 'Reasoning', key: 'town', values: { [field]: on } }]); did = `${field} = ${on}`;
     } else {
       const id = `Resident${step}`;
-      await edit([{ op: 'insert', table: 'Individuals', values: { IndividualId: id, Label: `Resident ${step}`, SortOrder: 100 + step, Reasoning: 'south-park', IsAssertedPerson: true, IsAssertedSchool: false } }]);
+      await edit([{ op: 'insert', table: 'Individuals', values: { IndividualId: id, Label: `Resident ${step}`, SortOrder: 100 + step, Reasoning: 'town', IsAssertedPerson: true, IsAssertedSchool: false } }]);
       did = `new individual ${id}`;
     }
     await agree(w, `after step ${step} (${did})`, { mayBeIncomplete: true });
@@ -323,27 +323,27 @@ test('a modeller\'s edits, in any order: her ontology follows every one', async 
 test('what the model has no place for is carried word for word, and still counted', async () => {
   const w = world();
   await w.explainer.runScenario(w.hers, 'reset-original');
-  await w.explainer.addFact(w.hers, { subject: 'Stan', property: 'hasAge', object: '11' });   // a second age: both are in effect in her ontology
+  await w.explainer.addFact(w.hers, { subject: 'Donny', property: 'hasAge', object: '11' });   // a second age: both are in effect in her ontology
   await agree(w, 'with two ages');
-  assert.equal(w.sdlaf.get('Individuals', 'Stan').Age, 11, 'the column holds the latest');
-  assert.deepEqual(w.sdlaf.rows('OtherFacts').map((r) => r.OtherFactId), ['Stan|hasAge|10']);
+  assert.equal(w.sdlaf.get('Individuals', 'Donny').Age, 11, 'the column holds the latest');
+  assert.deepEqual(w.sdlaf.rows('OtherFacts').map((r) => r.OtherFactId), ['Donny|hasAge|10']);
   // A property nobody has modelled: her ontology takes it, the model carries it.
   w.hub.insert('Properties', { PropertyId: 'enjoys', Label: 'enjoys', PropertyKind: 'datatype', Datatype: 'xsd:string', IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false, SortOrder: 11, InputName: 'pastime' });
-  await w.explainer.addFact(w.hers, { subject: 'Kyle', property: 'enjoys', object: 'baseball' });
+  await w.explainer.addFact(w.hers, { subject: 'Dax', property: 'enjoys', object: 'baseball' });
   await agree(w, 'with a property the model does not know');
-  assert.ok(w.sdlaf.get('OtherFacts', 'Kyle|enjoys|baseball'));
+  assert.ok(w.sdlaf.get('OtherFacts', 'Dax|enjoys|baseball'));
   // Changing the column says the age is that one: the earlier ages stay stated only while the model carries them.
-  await w.both.edit(w.hers, [{ op: 'patch', table: 'Individuals', key: 'Stan', values: { Age: 12 } }, { op: 'remove', table: 'OtherFacts', key: 'Stan|hasAge|10' }]);
+  await w.both.edit(w.hers, [{ op: 'patch', table: 'Individuals', key: 'Donny', values: { Age: 12 } }, { op: 'remove', table: 'OtherFacts', key: 'Donny|hasAge|10' }]);
   const now = await agree(w, 'after the model set one age');
-  assert.deepEqual(now.inEffect.filter((id) => id.startsWith('Stan|hasAge|')), ['Stan|hasAge|12']);
+  assert.deepEqual(now.inEffect.filter((id) => id.startsWith('Donny|hasAge|')), ['Donny|hasAge|12']);
 });
 
 test('the model refuses what her ontology cannot say', async () => {
   const w = world();
   w.both.level();
-  await assert.rejects(() => w.both.edit(w.hers, [{ op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'x', Reasoning: 'south-park', Subject: 'Stan', Property: 'ownsDog', ObjectText: 'Sparky', StatedSeq: 99 } }]),
+  await assert.rejects(() => w.both.edit(w.hers, [{ op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'x', Reasoning: 'town', Subject: 'Donny', Property: 'ownsDog', ObjectText: 'Sparky', StatedSeq: 99 } }]),
     /The ontology has no property ownsDog/);
-  await assert.rejects(() => w.both.edit(w.hers, [{ op: 'patch', table: 'Individuals', key: 'Stan', values: { IsPerson: true } }]), /IsPerson is computed/);
+  await assert.rejects(() => w.both.edit(w.hers, [{ op: 'patch', table: 'Individuals', key: 'Donny', values: { IsPerson: true } }]), /IsPerson is computed/);
 });
 
 test('the SDLAF rulebook file holds her facts as the ontology rulebook file states them', () => {
@@ -356,7 +356,7 @@ test('the SDLAF rulebook file holds her facts as the ontology rulebook file stat
 // The running app: three views of one town
 // ---------------------------------------------------------------------------
 test('a change made in any view of the app shows in the others, Save keeps it as one version, and Make v1 writes both rulebooks', async () => {
-  const { hubFile, modelFile } = appFolder('southpark-views-');
+  const { hubFile, modelFile } = appFolder('towns-views-');
   // The model's own database is never opened here: every request names the TypeScript engine.
   const app = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   const world = (town) => town.tables.Reasoning.rows[0];
@@ -371,47 +371,47 @@ test('a change made in any view of the app shows in the others, Save keeps it as
 
     // Her page: a rule is ticked and a fact is added, with a name the rulebook has never seen.
     await app.api('POST', '/api/rules/inverse/switch', { on: true });
-    await app.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
+    await app.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
     town = await app.api('GET', '/api/sdlaf');
     assert.equal(world(town).InverseIsOn, true);
-    assert.ok(keys(town, 'Individuals').includes('Kenny'));
-    assert.ok(keys(town, 'Friendships').includes('Kenny|isFriendOf|Stan'));
-    assert.deepEqual(town.conclusions, ['Randy|isChildOf|Marvin', 'Shelly|isChildOf|Randy', 'Stan|isChildOf|Randy']);
+    assert.ok(keys(town, 'Individuals').includes('Milo'));
+    assert.ok(keys(town, 'Friendships').includes('Milo|isFriendOf|Donny'));
+    assert.deepEqual(town.conclusions, ['Martin|isChildOf|Otto', 'Tessa|isChildOf|Martin', 'Donny|isChildOf|Martin']);
     assert.equal(world(town).Summary, '11 stated facts, 3 conclusions, 0 contradictions');
 
-    // The town: Kenny gets an age and a parent, and the chain rule is switched on.
+    // The town: Milo gets an age and a parent, and the chain rule is switched on.
     const edited = await app.api('POST', '/api/sdlaf/edit', { edits: [
-      { op: 'patch', table: 'Individuals', key: 'Kenny', values: { Age: 9 } },
-      { op: 'insert', table: 'Parenthoods', values: { ParenthoodId: 'new', Reasoning: 'south-park', Parent: 'Shelly', Child: 'Kenny', IsStatedAsParentOf: true, IsStatedAsChildOf: false } },
-      { op: 'patch', table: 'Reasoning', key: 'south-park', values: { ChainIsOn: true } },
+      { op: 'patch', table: 'Individuals', key: 'Milo', values: { Age: 9 } },
+      { op: 'insert', table: 'Parenthoods', values: { ParenthoodId: 'new', Reasoning: 'town', Parent: 'Tessa', Child: 'Milo', IsStatedAsParentOf: true, IsStatedAsChildOf: false } },
+      { op: 'patch', table: 'Reasoning', key: 'town', values: { ChainIsOn: true } },
     ] });
-    assert.ok(keys(edited.view, 'Parenthoods').includes('Shelly|isParentOf|Kenny'), 'the new row takes the key her ontology gives the fact');
-    assert.equal(edited.view.tables.Individuals.rows.find((r) => r.IndividualId === 'Randy').GrandchildCount, 1);
+    assert.ok(keys(edited.view, 'Parenthoods').includes('Tessa|isParentOf|Milo'), 'the new row takes the key her ontology gives the fact');
+    assert.equal(edited.view.tables.Individuals.rows.find((r) => r.IndividualId === 'Martin').GrandchildCount, 1);
 
     // Her page again: the same facts, her way.
     const page = await app.api('GET', '/api/page');
     const listed = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
-    for (const id of ['Kenny|hasAge|9', 'Shelly|isParentOf|Kenny', 'Kenny|isFriendOf|Stan']) assert.ok(listed.includes(id), `${id} is in her fact list`);
+    for (const id of ['Milo|hasAge|9', 'Tessa|isParentOf|Milo', 'Milo|isFriendOf|Donny']) assert.ok(listed.includes(id), `${id} is in her fact list`);
     assert.ok(page.rules.find((r) => r.rule_id === 'chain').is_enabled);
-    assert.ok(page.edges.some((e) => e.statement_id === 'Randy|isGrandparentOf|Kenny' && e.is_conclusion), 'her graph draws the grandparent the chain rule concludes');
+    assert.ok(page.edges.some((e) => e.statement_id === 'Martin|isGrandparentOf|Milo' && e.is_conclusion), 'her graph draws the grandparent the chain rule concludes');
     assert.equal(page.graph.count_of_conclusions, edited.view.tables.Reasoning.rows[0].CountOfConclusions);
     // And the ontology's own tables.
     const statements = await app.api('GET', '/api/town-admin/tables/Statements');
-    assert.equal(statements.rows.find((r) => r.StatementId === 'Kenny|hasAge|9').IsStated, true);
+    assert.equal(statements.rows.find((r) => r.StatementId === 'Milo|hasAge|9').IsStated, true);
 
     // The two rules this rebuild added, switched on in the town: her page has them ticked (apart from her five), and
     // draws the ancestors they conclude.
-    const added = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SubpropertyIsOn: true, TransitiveIsOn: true } }] });
-    assert.ok(added.view.conclusions.includes('Marvin|isAncestorOf|Kenny'), 'Marvin > Randy > Shelly > Kenny: the town concludes the ancestor three parents away');
+    const added = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { SubpropertyIsOn: true, TransitiveIsOn: true } }] });
+    assert.ok(added.view.conclusions.includes('Otto|isAncestorOf|Milo'), 'Otto > Martin > Tessa > Milo: the town concludes the ancestor three parents away');
     const withAncestors = await app.api('GET', '/api/page');
     assert.deepEqual(withAncestors.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true], ['subclass', false]]);
-    assert.ok(withAncestors.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Kenny' && e.is_conclusion), 'and so does her graph');
+    assert.ok(withAncestors.edges.some((e) => e.statement_id === 'Otto|isAncestorOf|Milo' && e.is_conclusion), 'and so does her graph');
     assert.equal(withAncestors.graph.count_of_conclusions, added.view.tables.Reasoning.rows[0].CountOfConclusions);
 
     // An edit her ontology cannot take changes nothing anywhere.
-    await assert.rejects(() => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Individuals', key: 'Kenny', values: { Age: 10 } },
-      { op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'x', Reasoning: 'south-park', Subject: 'Kenny', Property: 'ownsDog', ObjectText: 'Sparky', StatedSeq: 99 } }] }), /no property ownsDog/);
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'Kenny').Age, 9);
+    await assert.rejects(() => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Individuals', key: 'Milo', values: { Age: 10 } },
+      { op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'x', Reasoning: 'town', Subject: 'Milo', Property: 'ownsDog', ObjectText: 'Sparky', StatedSeq: 99 } }] }), /no property ownsDog/);
+    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'Milo').Age, 9);
 
     // Save: one town, one version of both (in the app's database); Make v1 writes it into the two files, and they say the same.
     const before = (await app.api('GET', '/api/town-admin/changes'));
@@ -426,7 +426,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
       const run = spawnSync(process.execPath, [path.join(SDLAF_DIR, 'tools', tool), '--ontology', hubFile, '--sdlaf', modelFile, '--check'], { encoding: 'utf8' });
       assert.equal(run.status, 0, `${tool} --check: ${run.stdout}${run.stderr}`);
     }
-    assert.ok(JSON.parse(fs.readFileSync(modelFile, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Kenny' && r.Age === 9));
+    assert.ok(JSON.parse(fs.readFileSync(modelFile, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Milo' && r.Age === 9));
   } finally {
     app.stop();
   }
@@ -449,29 +449,29 @@ function ensureModelTestDatabase() {
 // in her ontology: a closure's edges would have to be the parenthoods that hold, which is computed.)
 test('the model on Postgres: the app reads it, and its engines agree on every value, the two added rules and a line of three parents included', async () => {
   ensureModelTestDatabase();
-  const { hubFile } = appFolder('southpark-model-pg-');
+  const { hubFile } = appFolder('towns-model-pg-');
   const app = await startApp({ port: 43299, engine: 'postgres', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: MODEL_TEST_DATABASE_URL } });
-  const parenthood = (parent, child, fromParent = true) => ({ op: 'insert', table: 'Parenthoods', values: { ParenthoodId: `new-${parent}-${child}`, Reasoning: 'south-park', Parent: parent, Child: child, IsStatedAsParentOf: fromParent, IsStatedAsChildOf: !fromParent } });
+  const parenthood = (parent, child, fromParent = true) => ({ op: 'insert', table: 'Parenthoods', values: { ParenthoodId: `new-${parent}-${child}`, Reasoning: 'town', Parent: parent, Child: child, IsStatedAsParentOf: fromParent, IsStatedAsChildOf: !fromParent } });
   try {
     await herOpening(app.api);   // her ten facts and every rule off: what the counts below are of (the tests' town opens with every rule on)
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true, SymmetricIsOn: true, ChainIsOn: true, DomainRangeIsOn: true, DisjointIsOn: true } },
-      { op: 'insert', table: 'Marriages', values: { MarriageId: 'new', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { InverseIsOn: true, SymmetricIsOn: true, ChainIsOn: true, DomainRangeIsOn: true, DisjointIsOn: true } },
+      { op: 'insert', table: 'Marriages', values: { MarriageId: 'new', Reasoning: 'town', PartnerA: 'Donny', PartnerB: 'Martin' } }] });
     let town = await app.api('GET', '/api/sdlaf');
     assert.equal(town.engine, 'postgres');
     assert.equal(town.tables.Reasoning.rows[0].Summary, '11 stated facts, 10 conclusions, 1 contradictions');
-    assert.deepEqual(town.contradictions, ['Randy|isParentOf|Stan~isSpouseOf']);
-    let marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
-    assert.deepEqual([marvin.DescendantCount, marvin.GrandchildCount, marvin.Age], [0, 2, null], 'no descendants until the two added rules are on, and a blank age stays blank');
+    assert.deepEqual(town.contradictions, ['Martin|isParentOf|Donny~isSpouseOf']);
+    let otto = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Otto');
+    assert.deepEqual([otto.DescendantCount, otto.GrandchildCount, otto.Age], [0, 2, null], 'no descendants until the two added rules are on, and a blank age stays blank');
 
-    // The two added rules, and one more parent: Marvin > Randy > Stan > Kyle, the last link stated from the child's end
+    // The two added rules, and one more parent: Otto > Martin > Donny > Dax, the last link stated from the child's end
     // (as far as her ontology's three rounds reach with it).
-    const edited = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SubpropertyIsOn: true, TransitiveIsOn: true } },
-      parenthood('Stan', 'Kyle', false)] });
+    const edited = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { SubpropertyIsOn: true, TransitiveIsOn: true } },
+      parenthood('Donny', 'Dax', false)] });
     town = edited.view;
-    marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
-    assert.equal(marvin.DescendantCount, 4, 'everybody down the line, and Shelly');
-    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Kyle').AncestorCount, 3);
-    assert.ok(town.conclusions.includes('Marvin|isAncestorOf|Kyle'));
+    otto = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Otto');
+    assert.equal(otto.DescendantCount, 4, 'everybody down the line, and Tessa');
+    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Dax').AncestorCount, 3);
+    assert.ok(town.conclusions.includes('Otto|isAncestorOf|Dax'));
     assert.equal(town.tables.Reasoning.rows[0].IsComplete, true);
     // Her ontology, on its own engine, concludes the same number.
     assert.equal((await app.api('GET', '/api/page')).graph.count_of_conclusions, town.tables.Reasoning.rows[0].CountOfConclusions);
@@ -521,20 +521,20 @@ async function job(base, kind, body) {
 }
 
 test('the model goes to Excel and comes back: a cell changed there is a fact changed on her page', async () => {
-  const { dir, hubFile } = appFolder('southpark-model-xlsx-');
+  const { dir, hubFile } = appFolder('towns-model-xlsx-');
   const port = 43299, base = `http://127.0.0.1:${port}`;
   const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, XLSX_IMPORT_TIMEOUT_MS: '90000', SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   try {
     const statedBefore = (await app.api('GET', '/api/page')).graph.count_of_stated_facts;
     // A fact whose words are nowhere else in the workbook, so that typing over it changes one cell.
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'hasRole', object: 'Goalkeeper' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'hasRole', object: 'Goalkeeper' });
     const exported = await job(base, 'model-export');
     assert.equal(exported.ok, true, exported.error);
     const download = await fetch(`${base}/api/town-admin/jobs/model-export/download`);
     assert.equal(download.status, 200, 'the finished export downloads');
     const original = path.join(dir, 'model.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await download.arrayBuffer()));
-    // Kyle's role, typed over in the workbook's RoleRecords sheet.
+    // Dax's role, typed over in the workbook's RoleRecords sheet.
     const typed = spawnSync('python3', ['-c', EDIT_ONE_TEXT, original, edited, 'Goalkeeper', 'Striker'], { encoding: 'utf8' });
     assert.equal(typed.status, 0, typed.stderr);
     const bytes = (file) => { const b = fs.readFileSync(file); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
@@ -545,14 +545,14 @@ test('the model goes to Excel and comes back: a cell changed there is a fact cha
     assert.deepEqual(imported.result.schemaDiffers, []);
     assert.ok(imported.result.wrote > 0);
     const town = await app.api('GET', '/api/sdlaf');
-    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Kyle').Role, 'Striker');
-    assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Striker', 'Stan|hasRole|Student'], 'her page states the role the workbook gave');
+    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Dax').Role, 'Striker');
+    assert.deepEqual(await rolesOnHerPage(), ['Dax|hasRole|Striker', 'Donny|hasRole|Student'], 'her page states the role the workbook gave');
     assert.equal((await app.api('GET', '/api/page')).graph.count_of_stated_facts, statedBefore + 1, 'one fact more than the town had: the role, whichever it now is');
 
     // The workbook as it was exported puts the first role back; read a second time it changes nothing.
     const back = await job(base, 'model-import', bytes(original));
     assert.equal(back.ok, true, back.error);
-    assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Goalkeeper', 'Stan|hasRole|Student']);
+    assert.deepEqual(await rolesOnHerPage(), ['Dax|hasRole|Goalkeeper', 'Donny|hasRole|Student']);
     const same = await job(base, 'model-import', bytes(original));
     assert.equal(same.ok, true, same.error);
     assert.equal(same.result.wrote, 0);
@@ -563,7 +563,7 @@ test('the model goes to Excel and comes back: a cell changed there is a fact cha
     const refused = await job(base, 'model-import', bytes(broken));
     assert.equal(refused.ok, false);
     assert.match(refused.error, /FactPatterns isParentOf names Parenthoods\.NoSuchField/);
-    assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Goalkeeper', 'Stan|hasRole|Student'], 'nothing changed');
+    assert.deepEqual(await rolesOnHerPage(), ['Dax|hasRole|Goalkeeper', 'Donny|hasRole|Student'], 'nothing changed');
   } finally {
     app.stop();
   }

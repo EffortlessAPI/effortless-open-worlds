@@ -11,7 +11,7 @@ import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 const PORT = 43271;
 const env = () => {
-  const dir = tempDir('southpark-setting-'), file = path.join(dir, path.basename(townHub()));
+  const dir = tempDir('towns-setting-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
   return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
 };

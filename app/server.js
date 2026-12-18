@@ -1,4 +1,4 @@
-// The South Park explainer's server.
+// The town explainer's server.
 //
 // One workspace holds the rulebook's stored rows as they are right now. Every
 // click and every admin edit writes there. Whichever engine a request names
@@ -299,7 +299,7 @@ app.use(express.json({ limit: '5mb' }));
 // made a person first, a member. What the front answers is listed (FRONT_API): the rest of the site's routes change a town, and the front has none.
 const MEMBER = 'member';                 // the AppRoles row a person who joins is given
 // Whose towns run in the site itself, with no engine of their own: an admin's, on every stage (owner, 2026-12-15: on Dev too "ej and admin ... run it
-// locally - but make stan a user that opens up the external engine like it does on production").
+// locally - but make donny a user that opens up the external engine like it does on production").
 const siteAsks = (req) => !!FRONT && !!req.signIn?.claims && (!LAUNCH.start || (req.signIn.claims.roles || []).includes(signIn.config.adminRole));
 let signIn = null, people = null;
 if (FRONT) {
@@ -560,7 +560,7 @@ app.post('/api/town-admin/tables/:table/bulk', adminWrite((req, table) => {
 // A fact's own parts (its subject, property and object) are its key: every candidate fact has a row of its own. Changing them
 // on a row of Statements (the ontology editor's selects) is a new fact: it is stated the way Add fact states one, and the old
 // row, as it was, is taken back if it was stated. Until 2026-12-11 the row was patched in place and came to say a fact its key
-// did not (Stan|attends|SouthParkElementary naming South Park High).
+// did not (Donny|attends|BremenElementary naming Bremen High).
 const FACT_PARTS = ['Subject', 'Property', 'ObjectThing', 'ObjectValue'];
 app.patch('/api/town-admin/tables/:table/rows/:key', adminWrite(async (req, table, next) => {
   const was = table === 'Statements' ? ws.get(table, req.params.key) : null;
@@ -1162,7 +1162,7 @@ async function townView(req) {
   const engine = modelEngineOf(req);
   // The answers are laid over the rows they were computed from. Postgres takes a second to answer and the rules engine longer, and
   // the pages ask every few seconds, so a change can land while the engine works: the stored rows read afterwards then held a row the
-  // answer had never seen ("The engine computed no row Shelly|attends|SouthParkElementary of Enrollments", in red on the street,
+  // answer had never seen ("The engine computed no row Tessa|attends|BremenElementary of Enrollments", in red on the street,
   // 2026-12-13). When the rows changed while the engine worked, it is asked again for the rows as they are now.
   let s, raw, ms;
   for (let asked = 1; ; asked++) {
@@ -1495,7 +1495,7 @@ async function layRows(sources, engine, said) {
   return ws.changes().total;
 }
 // What the versions page says is unsaved: the rows the reader changed, not the candidate rows the rules read, which a take adds or takes away
-// with a person or a school (a take of version 1 over a town with Ike said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
+// with a person or a school (a take of version 1 over a town with Maya said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
 const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
 // What a version changed since another: who came and went, which rules were switched, how many more facts. Both sides are what the engine said of each.
 function changedSince(v, was) {
@@ -1634,7 +1634,7 @@ const whoIs = (req) => {
 const fullRows = (rows) => Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? first.rows[name]]));
 const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the default town, by construction: tools/lay-town.mjs)
 // The towns this build ships with (the rulebook's TownTemplates rows, each a town file of towns/: towns/README.md), and any town file a person drops at
-// home (owner, 2026-12-17: towns are data, never part of the platform; South Park and its like are files somebody brings). A town file is laid over this
+// home (owner, 2026-12-17: towns are data, never part of the platform; a show's town and its like are files somebody brings). A town file is laid over this
 // build's rulebook file as a whole version's rows (lib/townfile.mjs): a new town's first house.
 const TOWNS_DIR = path.join(PROJECT, 'towns'), TOWN_KEY = 'town:';
 const builtIns = () => builtInTowns(ws, TOWNS_DIR);
@@ -2144,6 +2144,6 @@ app.use('/', express.static(path.join(HERE, 'public')));
 // The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from
 // outside the container, so it is started with HOST=0.0.0.0.
 app.listen(PORT, process.env.HOST || '127.0.0.1', () => {
-  console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`);
+  console.log(`Effortless Towns on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`);
   if (AS_TOWN) bootChecks().catch((e) => console.error(`getting ready: ${e.message}`));
 });

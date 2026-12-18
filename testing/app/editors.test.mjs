@@ -29,7 +29,7 @@ import { PROJECT, startApp, tempDir, townConcepts, townHub, townModel } from '..
 const SDLAF_FILE = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
-  const dir = tempDir('southpark-editors-');
+  const dir = tempDir('towns-editors-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -50,7 +50,7 @@ const asAnEditorSaves = (file, document) => {
 
 // ------------------------------------------------------------------ an editor is always a link
 test('a rulebook editor is started from the app, and one that does not start says why', async () => {
-  const dir = tempDir('southpark-launcher-');
+  const dir = tempDir('towns-launcher-');
   const ports = { ontology: 43290, concept: 43291 };
   // The stand-in for ./start.sh: it notes how it was called; --concept-editor answers on the
   // concept editor's port after a moment and then stays (the real one follows the container's
@@ -130,7 +130,7 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
 // jobs find it: cliEnv), but the editor's launcher was given the app's bare environment: in a preview that starts the app with a
 // trimmed PATH it said "the rulebook editor without Docker needs 'effortless', which is not on this machine's PATH" (2026-12-10).
 test('a rulebook editor is launched where the app\'s own effortless command is on the PATH, as the jobs\' are', async () => {
-  const dir = tempDir('southpark-launcher-path-');
+  const dir = tempDir('towns-launcher-path-');
   fs.mkdirSync(path.join(dir, 'bin'));
   fs.symlinkSync(process.execPath, path.join(dir, 'bin', 'node'));          // a PATH of its own: node, and nothing that carries effortless
   const launcher = path.join(dir, 'start.sh');
@@ -151,7 +151,7 @@ test('a rulebook editor is launched where the app\'s own effortless command is o
 // (1) ... Required command 'docker' was not found.", and saying the editor is not available there
 // is no answer: the editor is the point of the demo).
 test('on a machine with no docker, a rulebook editor runs here, under /editor/<form>/ of the app', async () => {
-  const dir = tempDir('southpark-no-docker-');
+  const dir = tempDir('towns-no-docker-');
   const ports = { '--editor': 43255, '--concept-editor': 43256, '--sdlaf-editor': 43257 };
   // The stand-in for ./start.sh: it notes how it was called and the path it was told, and serves
   // that path on the form's UI port as an editor does: its boot status, and anything else echoed.
@@ -243,9 +243,9 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
 
     // 1. Saved from the editor: a new person and a fact about them. Taken in at the next look, as version 2.
     let document = read(conceptFile);
-    document.Things.data.push({ ThingId: 'Butters', Label: 'Butters', SortOrder: 30, Portrait: null });
-    document.Person.data.push({ PersonId: 'Butters', Thing: 'Butters', IsAsserted: true, hasGradeLevel: 4, hasRole: null });
-    document.isFriendOf.data.push({ isFriendOfId: 'made in the editor', Subject: 'Butters', Object: 'Stan' });
+    document.Things.data.push({ ThingId: 'Liam', Label: 'Liam', SortOrder: 30, Portrait: null });
+    document.Person.data.push({ PersonId: 'Liam', Thing: 'Liam', IsAsserted: true, hasGradeLevel: 4, hasRole: null });
+    document.isFriendOf.data.push({ isFriendOfId: 'made in the editor', Subject: 'Liam', Object: 'Donny' });
     asAnEditorSaves(conceptFile, document);
     const asSaved = fs.readFileSync(conceptFile, 'utf8');
     state = await api('GET', '/api/town-admin/changes');
@@ -255,9 +255,9 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     assert.match(state.news.message, /^Rulebook v2: .*concepts\.json was saved from outside this app .* and has been taken into the ontology\.$/);
     assert.equal(fs.readFileSync(hub, 'utf8'), hubText, 'the rulebook file is not written');
     assert.equal(fs.readFileSync(conceptFile, 'utf8'), asSaved, 'nor the concept file: it is as the editor left it');
-    assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Butters|isFriendOf|Stan' && s.IsStated === true), 'the rows hold it');
+    assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Liam|isFriendOf|Donny' && s.IsStated === true), 'the rows hold it');
     const page = await api('GET', '/api/page');
-    assert.ok(facts(page).includes('Butters is friend of Stan') && page.version === 2, 'the explainer page shows it');
+    assert.ok(facts(page).includes('Liam is friend of Donny') && page.version === 2, 'the explainer page shows it');
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2]);
 
     // 2. Saved again saying the same (the editor rewrites the whole file): nothing happens.
@@ -269,7 +269,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     // 3. With unsaved changes here it waits, and says so once.
     await api('POST', '/api/rules/disjoint/switch', { on: false });
     document = read(conceptFile);
-    document.isFriendOf.data.push({ isFriendOfId: 'x', Subject: 'Butters', Object: 'Kyle' });
+    document.isFriendOf.data.push({ isFriendOfId: 'x', Subject: 'Liam', Object: 'Dax' });
     asAnEditorSaves(conceptFile, document);
     state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.file.changedOnDisk, state.news.form, state.news.bad], [2, true, 'concept', true]);
@@ -286,10 +286,10 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     assert.deepEqual([state.version, state.changes.total, state.file.changedOnDisk], [3, 0, true]);
     assert.equal(state.file.why, 'It was saved from rulebook v2 and the rulebook is now v3, so loading it would undo what was saved since.');
     assert.match(state.news.message, /saved from rulebook v/);
-    assert.ok(read(conceptFile).isFriendOf.data.some((f) => f.Object === 'Kyle'), 'the file is as the editor left it');
+    assert.ok(read(conceptFile).isFriendOf.data.some((f) => f.Object === 'Dax'), 'the file is as the editor left it');
     //    Loaded by hand it is unsaved changes, for the reader to look at and save.
     const loaded = await api('POST', '/api/concepts/load-file');
-    assert.ok([...loaded.changes.tables.Statements.added, ...loaded.changes.tables.Statements.changed.map((c) => c.key)].includes('Butters|isFriendOf|Kyle'));
+    assert.ok([...loaded.changes.tables.Statements.added, ...loaded.changes.tables.Statements.changed.map((c) => c.key)].includes('Liam|isFriendOf|Dax'));
     assert.deepEqual([loaded.file.changedOnDisk, loaded.file.why], [false, null]);
     await api('POST', '/api/town-admin/discard');
     //    Overwriting it from the rows is putting it back to version 1: refused at version 3, done at version 1.
@@ -315,7 +315,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     app.stop();
     await sleep(300);
     document = read(conceptFile);
-    document.isFriendOf.data.push({ isFriendOfId: 'y', Subject: 'Kyle', Object: 'Shelly' });
+    document.isFriendOf.data.push({ isFriendOfId: 'y', Subject: 'Dax', Object: 'Tessa' });
     asAnEditorSaves(conceptFile, document);
     const edited = fs.readFileSync(conceptFile, 'utf8');
     app = await startApp({ engine: 'typescript', port: 43288, env });
@@ -355,23 +355,23 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
 
     // 1. Saved from the editor with a label changed and a new thing.
     let document = read(hub);
-    document.Things.data.find((t) => t.ThingId === 'Marvin').Label = 'Grandpa Marvin';
-    document.Things.data.push({ ...document.Things.data.find((t) => t.ThingId === 'Stan'), ThingId: 'Butters', Label: 'Butters', SortOrder: 30, Portrait: null });
+    document.Things.data.find((t) => t.ThingId === 'Otto').Label = 'Grandpa Otto';
+    document.Things.data.push({ ...document.Things.data.find((t) => t.ThingId === 'Donny'), ThingId: 'Liam', Label: 'Liam', SortOrder: 30, Portrait: null });
     asAnEditorSaves(hub, document);
     const asSaved = fs.readFileSync(hub, 'utf8');
     let state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.hubChangedOnDisk, state.news.form, state.news.bad], [1, 0, false, 'ontology', false]);
     assert.match(state.news.message, /rulebook\.json was saved from outside this app .* is version 1 now/);
     const page = await api('GET', '/api/page');
-    assert.ok(page.things.some((t) => t.label === 'Grandpa Marvin') && page.version === 1, 'the explainer page shows it');
+    assert.ok(page.things.some((t) => t.label === 'Grandpa Otto') && page.version === 1, 'the explainer page shows it');
     //    The candidate facts the new thing implies were made, and are part of version 1.
-    assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Butters|isFriendOf|Stan'), 'the new thing has its candidate facts');
+    assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Liam|isFriendOf|Donny'), 'the new thing has its candidate facts');
     //    Nothing is left to save (found 2026-11-28, when every page's header began counting the model's
     //    rows), and no file was written: not the rulebook file, not the concept file, not the model's.
     assert.deepEqual([state.model.changes, state.unsavedTotal], [0, 0], 'nothing is left to save');
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved);
     assert.deepEqual(others(), untouched);
-    assert.ok((await api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => r.IndividualId === 'Butters'), 'the model follows, in its rows');
+    assert.ok((await api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => r.IndividualId === 'Liam'), 'the model follows, in its rows');
 
     // 2. Saved again saying the same: no new version, nothing said.
     const news = state.news.id;
@@ -383,7 +383,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     await api('POST', '/api/rules/disjoint/switch', { on: false });
     assert.equal((await api('POST', '/api/town-admin/save', { name: 'A test' })).version, 2);
     document = read(hub);
-    document.Things.data.find((t) => t.ThingId === 'Marvin').Label = 'Marvin';
+    document.Things.data.find((t) => t.ThingId === 'Otto').Label = 'Otto';
     document.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '40';   // whatever number it carries
     asAnEditorSaves(hub, document);
     state = await api('GET', '/api/town-admin/changes');
@@ -391,7 +391,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2], 'version 2 is still there');
     //    The concept file was the concept form of the file before: an editor's Save of it now waits.
     document = read(conceptFile);
-    document.isFriendOf.data.push({ isFriendOfId: 'z', Subject: 'Stan', Object: 'Wendy' });
+    document.isFriendOf.data.push({ isFriendOfId: 'z', Subject: 'Donny', Object: 'Wendy' });
     asAnEditorSaves(conceptFile, document);
     state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.file.changedOnDisk, state.changes.total], [1, true, 0]);
@@ -401,14 +401,14 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     // 4. Over unsaved changes here it waits; Discard changes takes it.
     await api('POST', '/api/rules/subproperty/switch', { on: false });
     document = read(hub);
-    document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
+    document.Things.data.find((t) => t.ThingId === 'Martin').Label = 'Martin M.';
     asAnEditorSaves(hub, document);
     state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.hubChangedOnDisk, state.news.bad], [1, true, true]);
     assert.match(state.news.message, /The rulebook file changed on disk/);
     assert.ok(state.changes.total > 0);
     await api('POST', '/api/town-admin/discard');
-    assert.ok((await api('GET', '/api/page')).things.some((t) => t.label === 'Randy M.'));
+    assert.ok((await api('GET', '/api/page')).things.some((t) => t.label === 'Martin M.'));
 
     // 5. A file caught while it is being written does not parse: nothing is said, it is looked at
     //    again. One that has lain like that is refused: nothing changes, it is said once, and the
@@ -433,10 +433,10 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     // 6. Both files saved from outside at once: neither is taken, and the pages say so.
     const before = state.version;
     document = read(hub);
-    document.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.';
+    document.Things.data.find((t) => t.ThingId === 'Clara').Label = 'Clara M.';
     asAnEditorSaves(hub, document);
     const concepts = read(conceptFile);
-    concepts.Things.data.find((t) => t.ThingId === 'Stan').Label = 'Stanley';
+    concepts.Things.data.find((t) => t.ThingId === 'Donny').Label = 'Stanley';
     asAnEditorSaves(conceptFile, concepts);
     state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.hubChangedOnDisk, state.file.changedOnDisk, state.news.bad], [before, true, true, true]);
@@ -513,7 +513,7 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     // 1. Unsaved here (the chain rule off: every rule is on in version 1) and the editor saves a label: a conflict, and both choices are offered.
     await api('POST', '/api/rules/chain/switch', { on: false });
     let document = read(hub);
-    document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
+    document.Things.data.find((t) => t.ThingId === 'Martin').Label = 'Martin M.';
     asAnEditorSaves(hub, document);
     let asSaved = fs.readFileSync(hub, 'utf8');
     state = await api('GET', '/api/town-admin/changes');
@@ -531,16 +531,16 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     assert.match(r.message, /v2.*version 1 now/);
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved, 'the file is not written');
     let page = await api('GET', '/api/page');
-    assert.deepEqual([rule(page, 'chain'), label(page, 'Randy')], [false, 'Randy'], 'the rows are this app\'s');
+    assert.deepEqual([rule(page, 'chain'), label(page, 'Martin')], [false, 'Martin'], 'the rows are this app\'s');
     await api('POST', '/api/versions/1/switch');
     page = await api('GET', '/api/page');
-    assert.deepEqual([rule(page, 'chain'), label(page, 'Randy')], [true, 'Randy M.'], 'version 1 is what the editor saved');
+    assert.deepEqual([rule(page, 'chain'), label(page, 'Martin')], [true, 'Martin M.'], 'version 1 is what the editor saved');
     await api('POST', '/api/versions/2/switch');
 
     // 2. Again, and this time keep the file's version: the unsaved change is dropped, the file is taken as version 1.
     await api('POST', '/api/rules/disjoint/switch', { on: false });
     document = read(hub);
-    document.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.';
+    document.Things.data.find((t) => t.ThingId === 'Clara').Label = 'Clara M.';
     asAnEditorSaves(hub, document);
     asSaved = fs.readFileSync(hub, 'utf8');
     state = await api('GET', '/api/town-admin/changes');
@@ -549,7 +549,7 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total, state.version], [false, null, 0, 1]);
     page = await api('GET', '/api/page');
-    assert.deepEqual([rule(page, 'disjoint'), rule(page, 'chain'), label(page, 'Sharon')], [true, true, 'Sharon M.'], 'the editor\'s file is the rows, the change made here is dropped');
+    assert.deepEqual([rule(page, 'disjoint'), rule(page, 'chain'), label(page, 'Clara')], [true, true, 'Clara M.'], 'the editor\'s file is the rows, the change made here is dropped');
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved, 'and the file is not written');
     assert.match(r.message, /Kept the file's version/);
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2], 'version 2 is still there');
@@ -570,7 +570,7 @@ test('the model rulebook saved from its editor is taken in as the next version, 
     const rule = (page, id) => page.rules.find((r) => r.rule_id === id).is_enabled;
     const savedWith = (values) => {
       const document = read(modelFile);
-      Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'south-park'), values);
+      Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'town'), values);
       asAnEditorSaves(modelFile, document);
     };
     let state = await api('GET', '/api/town-admin/changes');
@@ -583,7 +583,7 @@ test('the model rulebook saved from its editor is taken in as the next version, 
     assert.deepEqual([state.version, state.changes.total, state.model.changedOnDisk, state.news.bad], [2, 0, false, false]);
     assert.match(state.news.message, /^Rulebook v2: .*sdlaf-rulebook\.json was saved from outside this app .* rows were taken into the ontology\.$/);
     assert.equal(rule(await api('GET', '/api/page'), 'chain'), false, 'the explainer shows it');
-    assert.equal((await api('GET', '/api/sdlaf')).tables.Reasoning.rows.find((r) => r.ReasoningId === 'south-park').ChainIsOn, false);
+    assert.equal((await api('GET', '/api/sdlaf')).tables.Reasoning.rows.find((r) => r.ReasoningId === 'town').ChainIsOn, false);
 
     // 2. Saved again, saying the same: nothing.
     const news = state.news.id;
@@ -622,7 +622,7 @@ test('the model\'s rulebook editor is made level with the town when it is opened
   const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
   const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' }); };
   const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
-  const married = () => inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'");
+  const married = () => inEditor("select count(*) from marriages where partner_a = 'Donny' and partner_b = 'Martin'");
   const copy = copyOfHub();
   load();
   const editor = await standIn(43299);
@@ -630,7 +630,7 @@ test('the model\'s rulebook editor is made level with the town when it is opened
   try {
     assert.equal(married(), '0');
     // A change on tab 4 and the looks a page makes every few seconds: the editor's database is left alone.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages', values: { MarriageId: 'new-pair', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages', values: { MarriageId: 'new-pair', Reasoning: 'town', PartnerA: 'Donny', PartnerB: 'Martin' } }] });
     for (let i = 0; i < 3; i++) { await app.api('GET', '/api/town-admin/changes'); await app.api('GET', '/api/frame?form=sdlaf'); await sleep(300); }
     assert.equal(married(), '0', 'a change is not carried to the editor, and neither is a look');
     assert.equal((await app.api('GET', '/api/town-admin/changes')).editor.state, 'not running', 'nothing has followed');
@@ -705,7 +705,7 @@ test('the model rulebook saved from the editor that follows the town is taken in
     const editorSaves = async (rows, values) => {
       const document = read(modelFile);
       for (const [table, data] of Object.entries(rows)) if (document[table]) document[table].data = structuredClone(data);
-      Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'south-park'), values);
+      Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'town'), values);
       asAnEditorSaves(modelFile, document);
     };
     await api('POST', '/api/rules/domain/switch', { on: false });

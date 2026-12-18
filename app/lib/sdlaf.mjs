@@ -331,8 +331,8 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   }
   // An individual who leaves takes with them the rows that name them elsewhere (a competency question about them, a link of
   // theirs to another vocabulary), as the ontology editor's delete of the row and the ontology form's own mapping do. Until
-  // 2026-12-11 this refused ("Marvin cannot be removed: CompetencyQuestions cq-04 names it"), so Leave town on a card could not
-  // take Marvin out of the story while the ontology editor's bin could. Undo brings the rows back with them.
+  // 2026-12-11 this refused ("Otto cannot be removed: CompetencyQuestions cq-04 names it"), so Leave town on a card could not
+  // take Otto out of the story while the ontology editor's bin could. Undo brings the rows back with them.
   const leaving = new Set(hub.rows('Things').filter((t) => t.Kind === 'individual' && !wanted.has(t.ThingId)).map((t) => t.ThingId));
   if (leaving.size) { wrote += explainer.removeThings([...leaving]); castChanged = true; }
   if (castChanged) { const c = syncCandidates(hub, next.candidate); next.candidate = c.nextSortOrder; wrote += c.added + c.removed; }

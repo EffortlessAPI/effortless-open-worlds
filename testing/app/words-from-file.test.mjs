@@ -12,7 +12,7 @@ import { startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 const MODEL = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 
 test('a word the rulebook file has and the running app lacks reaches the page without a restart; the words the app has stay', async () => {
-  const dir = tempDir('southpark-words-');
+  const dir = tempDir('towns-words-');
   const hub = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), hub);
   const town = path.join(dir, 'town.json');

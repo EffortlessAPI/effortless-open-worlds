@@ -115,7 +115,7 @@ SELECT
 FROM reasoning t;
 
 -- ----------------------------------------------------------------------------
--- vw_portraits: The picture of each individual, linked from its Fandom page (never downloaded).
+-- vw_portraits: The picture of each individual: a drawing made from the town's description of it.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_portraits CASCADE;
@@ -123,9 +123,9 @@ CREATE VIEW vw_portraits WITH (security_invoker = ON) AS
 SELECT
   t.portrait_id,                                                                -- Key of the portrait: the short name the page files it under.
   calc_portraits_name(t.portrait_id) AS name,                                   -- Order 1. The portrait's name.
-  t.display_name,                                                               -- The name on the portrait's Fandom page.
-  t.page,                                                                       -- The Fandom page credited for the portrait.
-  t.image,                                                                      -- The original Fandom image.
+  t.display_name,                                                               -- The name the portrait goes by.
+  t.page,                                                                       -- Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.
+  t.image,                                                                      -- The picture itself: the drawing the app made from the town's description of it, or an image's address.
   t.sort_order                                                                  -- Position in the credits.
 FROM portraits t;
 
@@ -573,7 +573,7 @@ SELECT
   t.property,                                                                   -- Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other).
   t.object_class,                                                               -- For isA: the class.
   t.wording,                                                                    -- The fact in words, between subject and object.
-  t.inverse_wording,                                                            -- How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it.
+  t.inverse_wording,                                                            -- How the fact reads from its object's side, for a card that lists it there (Bremen Elementary: is attended by Donny). Blank: the object's card does not list it.
   t.table_name,                                                                 -- The table of this model that holds it.
   t.subject_field,                                                              -- The field holding the fact's subject. Blank: the row itself is the subject.
   t.object_field,                                                               -- The field holding the fact's object or value.
@@ -598,7 +598,7 @@ SELECT
 FROM fact_patterns t;
 
 -- ----------------------------------------------------------------------------
--- vw_page_texts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+-- vw_page_texts: The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_page_texts CASCADE;

@@ -138,20 +138,20 @@ COMMENT ON COLUMN things.sub_class_of IS 'For a class: the ThingId of the broade
 COMMENT ON COLUMN things.is_carried IS 'For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform''s own classes and for individuals.';
 
 -- ----------------------------------------------------------------------------
--- Portraits: The page's Fandom portraits, including those for characters a reader may add.
+-- Portraits: The pictures of the town's people and places, including those of people a reader may add.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS portraits (
   portrait_id                         TEXT                 PRIMARY KEY          -- Key of the portrait: the short name the page files it under.
 );
-ALTER TABLE portraits ADD COLUMN IF NOT EXISTS display_name TEXT;                                   -- The name on the portrait's Fandom page.
-ALTER TABLE portraits ADD COLUMN IF NOT EXISTS page TEXT;                                           -- The Fandom page credited for the portrait.
-ALTER TABLE portraits ADD COLUMN IF NOT EXISTS image TEXT;                                          -- The original Fandom image.
+ALTER TABLE portraits ADD COLUMN IF NOT EXISTS display_name TEXT;                                   -- The name the portrait goes by.
+ALTER TABLE portraits ADD COLUMN IF NOT EXISTS page TEXT;                                           -- Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.
+ALTER TABLE portraits ADD COLUMN IF NOT EXISTS image TEXT;                                          -- The picture itself: the drawing the app made from the town's description of it, or an image's address.
 ALTER TABLE portraits ADD COLUMN IF NOT EXISTS sort_order INTEGER;                                  -- Position in the credits.
-COMMENT ON TABLE portraits IS 'The page''s Fandom portraits, including those for characters a reader may add.';
+COMMENT ON TABLE portraits IS 'The pictures of the town''s people and places, including those of people a reader may add.';
 COMMENT ON COLUMN portraits.portrait_id IS 'Key of the portrait: the short name the page files it under.';
-COMMENT ON COLUMN portraits.display_name IS 'The name on the portrait''s Fandom page.';
-COMMENT ON COLUMN portraits.page IS 'The Fandom page credited for the portrait.';
-COMMENT ON COLUMN portraits.image IS 'The original Fandom image.';
+COMMENT ON COLUMN portraits.display_name IS 'The name the portrait goes by.';
+COMMENT ON COLUMN portraits.page IS 'Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.';
+COMMENT ON COLUMN portraits.image IS 'The picture itself: the drawing the app made from the town''s description of it, or an image''s address.';
 COMMENT ON COLUMN portraits.sort_order IS 'Position in the credits.';
 
 -- ----------------------------------------------------------------------------
@@ -185,7 +185,7 @@ ALTER TABLE properties ADD COLUMN IF NOT EXISTS domain_class TEXT;              
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS range_class TEXT;                                   -- The class the range rule gives this property's object.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS sort_order INTEGER;                                 -- Position in the Add fact form's property list.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS value_node_label TEXT;                              -- The small label under a value node for this property: 'role value' or 'number value'.
-ALTER TABLE properties ADD COLUMN IF NOT EXISTS current_value_wording TEXT;                         -- How the Add fact form names a replaced value, as in 'Stan now has grade level 5'.
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS current_value_wording TEXT;                         -- How the Add fact form names a replaced value, as in 'Donny now has grade level 5'.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS input_name TEXT;                                    -- How the integer check names this property's value, as in 'for grade level'.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS record_kind TEXT;                                   -- The word the current-record summary uses for this property's values: role, grade or school.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS record_order INTEGER;                               -- Position of this property in the current-record summary.
@@ -205,7 +205,7 @@ COMMENT ON COLUMN properties.domain_class IS 'The class the domain rule gives th
 COMMENT ON COLUMN properties.range_class IS 'The class the range rule gives this property''s object.';
 COMMENT ON COLUMN properties.sort_order IS 'Position in the Add fact form''s property list.';
 COMMENT ON COLUMN properties.value_node_label IS 'The small label under a value node for this property: ''role value'' or ''number value''.';
-COMMENT ON COLUMN properties.current_value_wording IS 'How the Add fact form names a replaced value, as in ''Stan now has grade level 5''.';
+COMMENT ON COLUMN properties.current_value_wording IS 'How the Add fact form names a replaced value, as in ''Donny now has grade level 5''.';
 COMMENT ON COLUMN properties.input_name IS 'How the integer check names this property''s value, as in ''for grade level''.';
 COMMENT ON COLUMN properties.record_kind IS 'The word the current-record summary uses for this property''s values: role, grade or school.';
 COMMENT ON COLUMN properties.record_order IS 'Position of this property in the current-record summary.';
@@ -240,7 +240,7 @@ ALTER TABLE statements ADD COLUMN IF NOT EXISTS object_thing TEXT;              
 ALTER TABLE statements ADD COLUMN IF NOT EXISTS object_value TEXT;                                  -- The literal value, for a datatype property.
 ALTER TABLE statements ADD COLUMN IF NOT EXISTS is_listed BOOLEAN;                                  -- Shown in the page's fact list.
 ALTER TABLE statements ADD COLUMN IF NOT EXISTS is_built_in BOOLEAN;                                -- One of the page's teaching facts; the reader cannot remove it.
-ALTER TABLE statements ADD COLUMN IF NOT EXISTS is_detail BOOLEAN;                                  -- One of Stan's detail facts that Show Stan's details switches on.
+ALTER TABLE statements ADD COLUMN IF NOT EXISTS is_detail BOOLEAN;                                  -- One of Donny's detail facts that Show Donny's details switches on.
 ALTER TABLE statements ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;                                  -- The fact's checkbox.
 ALTER TABLE statements ADD COLUMN IF NOT EXISTS activation_seq INTEGER;                             -- When the fact was last switched on, as a running number; decides which value is current.
 ALTER TABLE statements ADD COLUMN IF NOT EXISTS sort_order INTEGER;                                 -- Position in the fact list; candidates follow the listed facts.
@@ -253,7 +253,7 @@ COMMENT ON COLUMN statements.object_thing IS 'The related thing, for an object o
 COMMENT ON COLUMN statements.object_value IS 'The literal value, for a datatype property.';
 COMMENT ON COLUMN statements.is_listed IS 'Shown in the page''s fact list.';
 COMMENT ON COLUMN statements.is_built_in IS 'One of the page''s teaching facts; the reader cannot remove it.';
-COMMENT ON COLUMN statements.is_detail IS 'One of Stan''s detail facts that Show Stan''s details switches on.';
+COMMENT ON COLUMN statements.is_detail IS 'One of Donny''s detail facts that Show Donny''s details switches on.';
 COMMENT ON COLUMN statements.is_stated IS 'The fact''s checkbox.';
 COMMENT ON COLUMN statements.activation_seq IS 'When the fact was last switched on, as a running number; decides which value is current.';
 COMMENT ON COLUMN statements.sort_order IS 'Position in the fact list; candidates follow the listed facts.';
@@ -367,7 +367,7 @@ ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS graph TEXT;                      
 ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS label TEXT;                                          -- The button's text.
 ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS note TEXT;                                           -- The note shown under the buttons after this one is pressed; blank clears it.
 ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS sort_order INTEGER;                                  -- Position among the buttons.
-ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS button_group TEXT;                                   -- 'stan' for the two imagined changes, 'facts' for the buttons under the fact list.
+ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS button_group TEXT;                                   -- 'subject' for the two imagined changes, 'facts' for the buttons under the fact list.
 ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS is_primary BOOLEAN;                                  -- Drawn as the filled button.
 ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS fact_baseline TEXT;                                  -- What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on).
 ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS layout TEXT;                                         -- The node layout the graph returns to; blank keeps the current positions.
@@ -381,7 +381,7 @@ COMMENT ON COLUMN scenarios.graph IS 'The graph.';
 COMMENT ON COLUMN scenarios.label IS 'The button''s text.';
 COMMENT ON COLUMN scenarios.note IS 'The note shown under the buttons after this one is pressed; blank clears it.';
 COMMENT ON COLUMN scenarios.sort_order IS 'Position among the buttons.';
-COMMENT ON COLUMN scenarios.button_group IS '''stan'' for the two imagined changes, ''facts'' for the buttons under the fact list.';
+COMMENT ON COLUMN scenarios.button_group IS '''subject'' for the two imagined changes, ''facts'' for the buttons under the fact list.';
 COMMENT ON COLUMN scenarios.is_primary IS 'Drawn as the filled button.';
 COMMENT ON COLUMN scenarios.fact_baseline IS 'What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on).';
 COMMENT ON COLUMN scenarios.layout IS 'The node layout the graph returns to; blank keeps the current positions.';
@@ -464,13 +464,13 @@ COMMENT ON COLUMN scenario_departures.thing IS 'The individual who leaves the to
 CREATE TABLE IF NOT EXISTS node_layouts (
   node_layout_id                      TEXT                 PRIMARY KEY          -- Key: layout:node.
 );
-ALTER TABLE node_layouts ADD COLUMN IF NOT EXISTS layout TEXT;                                      -- The layout: 'default' or 'stan-details'.
+ALTER TABLE node_layouts ADD COLUMN IF NOT EXISTS layout TEXT;                                      -- The layout: 'default' or 'subject-details'.
 ALTER TABLE node_layouts ADD COLUMN IF NOT EXISTS node_key TEXT;                                    -- The node: a thing's key, or literal|value|datatype.
 ALTER TABLE node_layouts ADD COLUMN IF NOT EXISTS x INTEGER;                                        -- Horizontal position.
 ALTER TABLE node_layouts ADD COLUMN IF NOT EXISTS y INTEGER;                                        -- Vertical position.
 COMMENT ON TABLE node_layouts IS 'Node positions in the graph''s 380 by 480 drawing, one set per layout.';
 COMMENT ON COLUMN node_layouts.node_layout_id IS 'Key: layout:node.';
-COMMENT ON COLUMN node_layouts.layout IS 'The layout: ''default'' or ''stan-details''.';
+COMMENT ON COLUMN node_layouts.layout IS 'The layout: ''default'' or ''subject-details''.';
 COMMENT ON COLUMN node_layouts.node_key IS 'The node: a thing''s key, or literal|value|datatype.';
 COMMENT ON COLUMN node_layouts.x IS 'Horizontal position.';
 COMMENT ON COLUMN node_layouts.y IS 'Vertical position.';

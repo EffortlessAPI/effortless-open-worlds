@@ -19,16 +19,16 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
     await graph.run(`location.reload()`);
     await new Promise((r) => setTimeout(r, 1200));
     await graph.until(`document.getElementById('join-open') && !document.getElementById('join-open').hidden`, 'the plus');
-    for (const who of ['Randy', 'Stan']) {
+    for (const who of ['Martin', 'Donny']) {
       await graph.run(`document.getElementById('join-open').click()`);
       await graph.until(`document.querySelector('[data-plus-join="${who}"]')`, `${who} in the plus`);
       await graph.run(`document.querySelector('[data-plus-join="${who}"]').click()`);
       await graph.until(`document.querySelector('#graph [data-node="${who}"]')`, `${who} on the graph`);
     }
     // 3. the ring's top is the ring, not the caption over it
-    const hit = await graph.run(`(() => { const r = document.querySelector('#graph [data-node="Randy"] .ring').getBoundingClientRect();
+    const hit = await graph.run(`(() => { const r = document.querySelector('#graph [data-node="Martin"] .ring').getBoundingClientRect();
       const el = document.elementFromPoint(r.left + r.width / 2, r.top + 2); return !!(el && el.closest('.ring')); })()`);
-    assert.equal(hit, true, 'the top of Randy\'s ring takes the pointer');
+    assert.equal(hit, true, 'the top of Martin\'s ring takes the pointer');
     // 1. the card: nothing about age while has age is off
     const age = (await app.api('GET', '/api/sdlaf')).tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === 'hasAge');
     assert.equal(age.IsDefined, false, 'the empty town has has-age switched off');

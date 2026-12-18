@@ -1,6 +1,6 @@
 // ERB SDK (GENERATED - DO NOT EDIT)
 // ===================================
-// Generated from: effortless-rulebook/south-park-ontology-in-sdlaf-rulebook.json
+// Generated from: effortless-rulebook/town-model-rulebook.json
 //
 // One interface per table, a calc<Table><Field>() function per calculated field,
 // the table registry main.ts runs, and evaluate(rows) for an app that computes
@@ -452,7 +452,7 @@ export function loadReasoningRows(file: string): ReasoningRow[] {
 
 // =============================================================================
 // PORTRAITS TABLE
-// The picture of each individual, linked from its Fandom page (never downloaded).
+// The picture of each individual: a drawing made from the town's description of it.
 // =============================================================================
 
 /** A row in the Portraits table. */
@@ -461,11 +461,11 @@ export interface PortraitsRow {
   portrait_id: string;
   /** Order 1. The portrait's name. */
   name: string | null;
-  /** The name on the portrait's Fandom page. */
+  /** The name the portrait goes by. */
   display_name: string;
-  /** The Fandom page credited for the portrait. */
+  /** Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it. */
   page: string;
-  /** The original Fandom image. */
+  /** The picture itself: the drawing the app made from the town's description of it, or an image's address. */
   image: string;
   /** Position in the credits. */
   sort_order: number;
@@ -2491,7 +2491,7 @@ export interface FactPatternsRow {
   object_class: string | null;
   /** The fact in words, between subject and object. */
   wording: string | null;
-  /** How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it. */
+  /** How the fact reads from its object's side, for a card that lists it there (Bremen Elementary: is attended by Donny). Blank: the object's card does not list it. */
   inverse_wording: string | null;
   /** The table of this model that holds it. */
   table_name: string;
@@ -2590,7 +2590,7 @@ export function loadFactPatternsRows(file: string): FactPatternsRow[] {
 
 // =============================================================================
 // PAGETEXTS TABLE
-// The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+// The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 // =============================================================================
 
 /** A row in the PageTexts table. */
@@ -2941,7 +2941,7 @@ export const calculatedFieldCount = 102;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 12, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 11, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -3333,14 +3333,14 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Vocabularies", file: "vocabularies", rulebookRows: 4, fields: vocabulariesFieldTypes,
+  { name: "Vocabularies", file: "vocabularies", rulebookRows: 3, fields: vocabulariesFieldTypes,
     columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder", omits_ontology_header: "OmitsOntologyHeader", omits_labels: "OmitsLabels", omits_individual_declarations: "OmitsIndividualDeclarations" },
     stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order", "omits_ontology_header", "omits_labels", "omits_individual_declarations"],
     compute: (row: any) => computeVocabularies(row as VocabulariesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 15, fields: vocabularyLinksFieldTypes,
+  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 10, fields: vocabularyLinksFieldTypes,
     columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder" },
     stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
     compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),

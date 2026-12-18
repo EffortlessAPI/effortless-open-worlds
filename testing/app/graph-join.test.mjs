@@ -19,12 +19,12 @@ test('an arrow dropped on the empty canvas pops up the people list, as the plus 
   const page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]')`, 'the graph');
     const view = await app.api('GET', '/api/sdlaf');
     const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
     const unworn = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).sort((a, b) => a.SortOrder - b.SortOrder).map((r) => r.PortraitId);
     const first = unworn[0], name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
-    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Randy"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
+    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Martin"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
     const [tx, ty] = await page.run(`(() => { const r = document.getElementById('graph').getBoundingClientRect(); return [r.right - 30, r.top + 30]; })()`);
     assert.equal(await page.run(`document.elementFromPoint(${tx}, ${ty}).closest('[data-node]')`), null, 'the place it is dropped on is empty canvas');
     await page.drag(rx, ry, tx, ty);
@@ -35,7 +35,7 @@ test('an arrow dropped on the empty canvas pops up the people list, as the plus 
     const [px, py] = await page.run(`(() => { const r = document.querySelector('#join-pop [data-plus-join="${first}"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
     await page.click(px, py);
     await page.until(`document.querySelector('#graph [data-node="${first}"]')`, `${name} joins`);
-    await page.until(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden && m.textContent.includes('${name}') && m.textContent.includes('Randy'); })()`, 'and the menu of what links Randy and them comes next');
+    await page.until(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden && m.textContent.includes('${name}') && m.textContent.includes('Martin'); })()`, 'and the menu of what links Martin and them comes next');
     assert.equal(await page.run(`document.getElementById('join-pop').hidden`), true, 'the list goes: it was for this one person');
   } finally { await page.close(); app.stop(); }
 });
@@ -46,7 +46,7 @@ test('the plus on the graph bar lists the portraits nobody wears, and one click 
   const page = await openPage(`http://127.0.0.1:${PORT + 4}/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('join-open')`, 'the graph and its plus');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');
     const view = await app.api('GET', '/api/sdlaf');
     const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
     const unworn = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).sort((a, b) => a.SortOrder - b.SortOrder).map((r) => r.PortraitId);
@@ -72,10 +72,10 @@ test('an edge drawn with the right button leaves the browser\'s own menu out of 
   const page = await openPage(`http://127.0.0.1:${PORT + 2}/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]')`, 'the graph');
     await page.run(`window.__contextmenu = []; document.addEventListener('contextmenu', (e) => window.__contextmenu.push(e.defaultPrevented)); true`);
-    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Randy"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
-    const [tx, ty] = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Marvin"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Martin"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
+    const [tx, ty] = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Otto"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
     await page.drag(rx, ry, tx, ty, { button: 'right' });
     assert.equal(await page.run(visible('#link-menu')), true, 'the menu of the link is there when the button is let go');
     const asked = await page.run('window.__contextmenu');
@@ -90,20 +90,20 @@ test('a name typed as the object of a fact that is a portrait nobody wears is th
   const page = await openPage(`http://127.0.0.1:${PORT + 3}/sdlaf.html?backend=typescript`);
   try {
     await page.size(1300, 1100);
-    await page.until(`document.querySelector('.person[data-id="Randy"] form[data-add]')`, 'Randy\'s card');
+    await page.until(`document.querySelector('.person[data-id="Martin"] form[data-add]')`, 'Martin\'s card');
     const view = await app.api('GET', '/api/sdlaf');
     const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
     const waiting = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).map((r) => r.PortraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'));
-    assert.ok(waiting.includes('Cartman'), 'the seed has a portrait nobody wears: Cartman');
+    assert.ok(waiting.includes('Greg'), 'the seed has a portrait nobody wears: Greg');
     const offered = await page.run(`[...document.querySelectorAll('#names option')].map((o) => o.value)`);
     for (const w of waiting) assert.ok(offered.includes(w), `${w} is offered as an object`);
-    await page.run(`(() => { const f = document.querySelector('.person[data-id="Randy"] form[data-add]'); f.querySelector('select').value = 'isFriendOf'; f.querySelector('input[type="text"]').value = 'cartman'; f.requestSubmit(); return true; })()`);
-    await page.until(`document.querySelector('#graph [data-node="Cartman"]') || document.querySelector('.person[data-id="Cartman"]')`, 'Cartman is in town');
+    await page.run(`(() => { const f = document.querySelector('.person[data-id="Martin"] form[data-add]'); f.querySelector('select').value = 'isFriendOf'; f.querySelector('input[type="text"]').value = 'greg'; f.requestSubmit(); return true; })()`);
+    await page.until(`document.querySelector('#graph [data-node="Greg"]') || document.querySelector('.person[data-id="Greg"]')`, 'Greg is in town');
     const after = await app.api('GET', '/api/sdlaf');
-    const cartman = after.tables.Individuals.rows.find((r) => r.Label === 'Cartman');
-    assert.ok(cartman, 'Cartman is an individual of the town');
-    assert.equal(cartman.Portrait, 'Cartman', 'wearing his portrait');
-    assert.ok(after.tables.Friendships.rows.some((r) => [r.FriendA, r.FriendB].includes(cartman.IndividualId) && [r.FriendA, r.FriendB].includes('Randy')), 'and Randy is his friend');
+    const greg = after.tables.Individuals.rows.find((r) => r.Label === 'Greg');
+    assert.ok(greg, 'Greg is an individual of the town');
+    assert.equal(greg.Portrait, 'Greg', 'wearing his portrait');
+    assert.ok(after.tables.Friendships.rows.some((r) => [r.FriendA, r.FriendB].includes(greg.IndividualId) && [r.FriendA, r.FriendB].includes('Martin')), 'and Martin is his friend');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -115,7 +115,7 @@ test('the plus\'s list ends with Everyone leaves town, which asks first and only
   const people = async () => (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length;
   try {
     await page.size(1300, 1000);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('join-open')`, 'the graph and its plus');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');
     const before = await people();
     assert.ok(before > 0);
     await page.run(`document.getElementById('join-open').click()`);

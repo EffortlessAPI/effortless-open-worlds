@@ -117,7 +117,7 @@
   // each stop on its own (a stop that was never set opens as its row says: the Graph stop on its left side alone,
   // since the graph beside it would be a second picture of the same town). Drag the bar (or the arrow keys on it);
   // double-click puts it back.
-  const SPLIT = `southpark.stops.split.${stop.StopId}`;
+  const SPLIT = `towns.stops.split.${stop.StopId}`;
   let split = { left: null, max: stop.OpensAlone || '' };
   try { split = { ...split, ...JSON.parse(localStorage.getItem(SPLIT) || '{}') }; } catch { /* a private window: not kept */ }
   const page = document.querySelector('.stop-page'), bar = $('splitter');

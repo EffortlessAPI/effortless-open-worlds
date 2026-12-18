@@ -12,13 +12,13 @@ test('a stated fact hovered lights its link and both its people; the rest steps 
   const page = await openPage('http://127.0.0.1:43281/sdlaf.html?frame=graph');
   try {
     await page.size(1300, 900);
-    await page.until(`document.querySelectorAll('#stated li[data-light]').length > 0 && document.querySelector('#graph [data-node="Stan"]')`, 'the graph and the stated facts');
-    const li = await page.run(`(() => { const l = [...document.querySelectorAll('#stated li[data-light]')].find((x) => x.dataset.light === 'fact:Randy|isParentOf|Stan'); return l ? l.dataset.light : null; })()`);
-    assert.equal(li, 'fact:Randy|isParentOf|Stan', 'Randy is parent of Stan is stated');
-    await page.run(`document.querySelector('#stated li[data-light="fact:Randy|isParentOf|Stan"]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
+    await page.until(`document.querySelectorAll('#stated li[data-light]').length > 0 && document.querySelector('#graph [data-node="Donny"]')`, 'the graph and the stated facts');
+    const li = await page.run(`(() => { const l = [...document.querySelectorAll('#stated li[data-light]')].find((x) => x.dataset.light === 'fact:Martin|isParentOf|Donny'); return l ? l.dataset.light : null; })()`);
+    assert.equal(li, 'fact:Martin|isParentOf|Donny', 'Martin is parent of Donny is stated');
+    await page.run(`document.querySelector('#stated li[data-light="fact:Martin|isParentOf|Donny"]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
     const lit = await page.run(`({ lighting: document.getElementById('graph').classList.contains('lighting'), edges: [...document.querySelectorAll('#graph .edge.lit')].map((e) => e.getAttribute('data-edge')), nodes: [...document.querySelectorAll('#graph .node.lit')].map((n) => n.getAttribute('data-node')).sort() })`);
-    assert.deepEqual(lit.edges, ['Randy|isParentOf|Stan'], 'the link is lit');
-    assert.deepEqual(lit.nodes, ['Randy', 'Stan'], 'and the two people');
+    assert.deepEqual(lit.edges, ['Martin|isParentOf|Donny'], 'the link is lit');
+    assert.deepEqual(lit.nodes, ['Martin', 'Donny'], 'and the two people');
     assert.ok(lit.lighting, 'the rest steps back');
   } finally { await page.close(); app.stop(); }
 });

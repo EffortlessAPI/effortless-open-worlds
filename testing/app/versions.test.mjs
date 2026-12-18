@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, readOurs, tempDir, townConcepts, townHub, townModel } from '../her-app/lib.mjs';
+import { startApp, loadDatabase, tempDir, townConcepts, townHub, townModel } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
 const MODEL_NAME = 'talismans-southpark-sdlaf-rulebook.json';
@@ -33,7 +33,7 @@ const PORT = 43299;
 // tests' town beside two of the committed version 1, which is another town. hubText and modelText: the ontology's and the town's
 // file as a test writes them. env: more settings (DATABASE_URL to start again on the database of an app before).
 async function app({ dir, hubText, modelText, env = {} } = {}) {
-  dir ??= tempDir('southpark-versions-');
+  dir ??= tempDir('towns-versions-');
   const hub = path.join(dir, HUB_NAME);
   if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(townHub(), 'utf8'));
   if (modelText && !fs.existsSync(path.join(dir, MODEL_NAME))) fs.writeFileSync(path.join(dir, MODEL_NAME), modelText);
@@ -57,14 +57,14 @@ test('Save writes none of the three rulebook files: the version is a row of the 
   const a = await app();
   try {
     const before = look(a.files);
-    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    const saved = await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
+    await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
+    const saved = await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
     assert.equal(saved.version, 2);
     assert.deepEqual(look(a.files), before, 'the rulebook file, the model file and the concept file are as they were, text and time');
-    assert.deepEqual(kept(a), ['2|Kenny moves in|f'], 'version 2 is a row of the database');
+    assert.deepEqual(kept(a), ['2|Milo moves in|f'], 'version 2 is a row of the database');
     assert.equal(a.sql('SELECT hash FROM vw_rulebook_versions'), (await a.api('GET', '/api/versions')).hash, 'with the hash of what it says');
     assert.equal(a.sql('SELECT base_number FROM vw_rulebook_versions'), '1', 'saved from version 1');
-    assert.ok(JSON.parse(a.sql('SELECT rows_json FROM vw_rulebook_versions')).Statements.some((s) => s.Subject === 'Kenny'), 'and its stored rows');
+    assert.ok(JSON.parse(a.sql('SELECT rows_json FROM vw_rulebook_versions')).Statements.some((s) => s.Subject === 'Milo'), 'and its stored rows');
     assert.equal(fs.existsSync(path.join(a.dir, '.rulebook-versions')), false, 'nothing is kept on disk');
     const state = await a.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.unsavedTotal, state.hubChangedOnDisk, state.conflict], [2, 0, false, null], 'and nothing is left to save');
@@ -83,19 +83,19 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     const original = { hash: v.hash, facts: await listed(a), town: await town(a) };
     assert.equal(original.town, TOWN);
 
-    // Version 2: Kenny moves in, named.
-    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
+    // Version 2: Milo moves in, named.
+    await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
+    await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
     // Version 3: the Inverse rule off, from the model's page (a version is always named).
-    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: false } }] });
+    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { InverseIsOn: false } }] });
     await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
-    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, V1_NAME], [2, 'Kenny moves in'], [3, 'A test']]);
+    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, V1_NAME], [2, 'Milo moves in'], [3, 'A test']]);
     assert.equal(v.current, 3);
     assert.equal(new Set(v.versions.map((x) => x.hash)).size, 3, 'three different towns, three hashes');
-    assert.deepEqual(kept(a), ['2|Kenny moves in|f', '3|A test|f']);
+    assert.deepEqual(kept(a), ['2|Milo moves in|f', '3|A test|f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
-    // Kenny's friendship is one fact more, and one conclusion more (Stan is his friend too); the three child links are no longer concluded.
+    // Milo's friendship is one fact more, and one conclusion more (Donny is his friend too); the three child links are no longer concluded.
     assert.equal(third.town, '23 stated facts, 13 conclusions, 0 contradictions');
 
     // Switching is refused over unsaved changes, and changes nothing.
@@ -130,7 +130,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
 
     // Reset: only version 1 is left, in the database too, and the town is the file's.
     await a.api('POST', '/api/versions/3/switch');
-    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: nothing else works until it is saved or discarded
+    await a.api('POST', '/api/facts', { subject: 'Liam', property: 'isFriendOf', object: 'Dax' });   // unsaved: nothing else works until it is saved or discarded
     await assert.rejects(a.api('POST', '/api/versions/reset'), /not saved yet/);
     await a.api('POST', '/api/town-admin/discard');
     v = await a.api('POST', '/api/versions/reset');
@@ -138,7 +138,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     assert.deepEqual(kept(a), []);
     assert.deepEqual(await listed(a), original.facts);
     assert.equal(await town(a), original.town);
-    assert.ok(!(await a.api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => ['Kenny', 'Butters'].includes(r.IndividualId)), 'the model has only her cast');
+    assert.ok(!(await a.api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => ['Milo', 'Liam'].includes(r.IndividualId)), 'the model has only her cast');
 
     // And the next Save is version 2 again.
     await a.api('POST', '/api/rules/symmetric/switch', { on: false });
@@ -158,23 +158,23 @@ test('an app started again on its database keeps the versions; a database loaded
   const { dir } = a;
   let databaseUrl = a.databaseUrl;
   try {
-    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
-    const kenny = await listed(a);
+    await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
+    await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
+    const milo = await listed(a);
     a.stop();
 
     a = await app({ dir, env: { DATABASE_URL: databaseUrl } });
     let v = await a.api('GET', '/api/versions');
-    assert.deepEqual([v.current, v.versions.map((x) => [x.number, x.name])], [1, [[1, V1_NAME], [2, 'Kenny moves in']]], 'the app opens on the file, version 1, and version 2 is still there');
+    assert.deepEqual([v.current, v.versions.map((x) => [x.number, x.name])], [1, [[1, V1_NAME], [2, 'Milo moves in']]], 'the app opens on the file, version 1, and version 2 is still there');
     await a.api('POST', '/api/versions/2/switch');
-    assert.deepEqual(await listed(a), kenny);
+    assert.deepEqual(await listed(a), milo);
     a.stop();
 
     databaseUrl = loadDatabase(new URL(databaseUrl).pathname.slice(1));   // as a build's database step does
     a = await app({ dir, env: { DATABASE_URL: databaseUrl } });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'only version 1');
-    assert.ok(!(await listed(a)).some((id) => id.startsWith('Kenny')), 'and the town is the file\'s');
+    assert.ok(!(await listed(a)).some((id) => id.startsWith('Milo')), 'and the town is the file\'s');
   } finally {
     a.stop();
   }
@@ -186,9 +186,9 @@ test('an app started again on its database keeps the versions; a database loaded
 test('Make v1 writes the three files as version 1, sets the earlier versions aside, and reset goes back to it', async () => {
   const a = await app();
   try {
-    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
-    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: false } }] });
+    await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
+    await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
+    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { InverseIsOn: false } }] });
     await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     let v = await a.api('GET', '/api/versions');
     assert.equal(v.current, 3);
@@ -200,22 +200,22 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'version 3 is version 1, and the only one');
     assert.equal(v.hash, stableHash, 'what the rules say did not change');
     assert.deepEqual(await listed(a), stable);
-    assert.deepEqual(kept(a), ['2|Kenny moves in|t', '3|A test|t'], 'the earlier versions are set aside, not deleted');
+    assert.deepEqual(kept(a), ['2|Milo moves in|t', '3|A test|t'], 'the earlier versions are set aside, not deleted');
 
     // The three files say it, each as version 1.
     const [hub, model, concepts] = a.files;
     assert.deepEqual([versionIn(hub), versionIn(model), versionIn(concepts)], ['1', '1', '1']);
-    assert.ok(JSON.parse(fs.readFileSync(hub, 'utf8')).Statements.data.some((s) => s.Subject === 'Kenny'), 'the rulebook file holds Kenny');
+    assert.ok(JSON.parse(fs.readFileSync(hub, 'utf8')).Statements.data.some((s) => s.Subject === 'Milo'), 'the rulebook file holds Milo');
     assert.equal(JSON.parse(fs.readFileSync(hub, 'utf8')).Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'and the Inverse rule off');
     assert.equal(JSON.parse(fs.readFileSync(model, 'utf8')).Reasoning.data[0].InverseIsOn, false, 'in the model file too');
-    assert.ok(JSON.parse(fs.readFileSync(model, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Kenny'), 'the model file too');
-    assert.ok(JSON.parse(fs.readFileSync(concepts, 'utf8')).Things.data.some((r) => r.ThingId === 'Kenny'), 'and the concept file');
+    assert.ok(JSON.parse(fs.readFileSync(model, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Milo'), 'the model file too');
+    assert.ok(JSON.parse(fs.readFileSync(concepts, 'utf8')).Things.data.some((r) => r.ThingId === 'Milo'), 'and the concept file');
     const state = await a.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.unsavedTotal, state.hubChangedOnDisk, state.conflict, state.file.changedOnDisk, state.model.changedOnDisk], [0, false, null, false, false], 'the app wrote them: no conflict, nothing to take in');
 
     // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
     const files = look(a.files);
-    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Stan' });
+    await a.api('POST', '/api/facts', { subject: 'Liam', property: 'isFriendOf', object: 'Donny' });
     await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [2, [1, 2]]);
@@ -229,28 +229,20 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
   }
 });
 
-// Until 2026-12-13 version 1 WAS her page as it opens, and this test said so. Version 1 is now whatever town was last made the starting point (the
-// tests' own: her ten facts and twelve of the town's, every rule on), so her page as it opens is what her own Reset button gives: her ten facts
-// switched on, in her order and wording, the town's own still listed and switched off, and every rule off.
-test('her page as it opens is her Reset button away from version 1: Marvin is Randy\'s parent, and every rule is off', async () => {
+// The Reset button of the Graph stop (the scenario reset-original) leaves the town's built-in facts switched on, the town's other facts still listed and
+// switched off, and every rule off. Until 2026-12-17 this was held against her live page's own script, which names another town's people.
+test('the Reset button is one press from version 1: the built-in facts are on, the rest are listed and off, and every rule is off', async () => {
   const a = await app();
   try {
-    const { script } = await downloadHerPage();
-    const hers = readHer(herPage(script)), ours = ourApp(a.api);
-    await ours.reset();
     const v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'the app opens on version 1');
-    const opened = readOurs(ours);
-    assert.deepEqual(opened.facts.slice(0, hers.facts.length), hers.facts, 'version 1 lists her facts first, as her page does, each switched on');
-    await ours.button('reset-original');
-    const mine = readOurs(ours);
-    assert.deepEqual(mine.facts.filter((f) => f.startsWith('[x]')), hers.facts, 'the facts switched on are hers, in her order and her words');
-    const others = mine.facts.filter((f) => !f.startsWith('[x]'));
-    assert.ok(others.length > 0 && others.every((f) => f.startsWith('[ ]') && f.endsWith('(removable)')), `the town's own facts are still listed, switched off: ${others.join('; ')}`);
-    // By name: tab 1 lists the property chain second, as the film does, where her page lists it third (owner,
-    // 2026-12-03; Rules.SortOrder). compare-app-with-her-app.mjs compares the switches the same way.
-    assert.deepEqual(mine.rules.slice().sort(), hers.rules.slice().sort());
-    assert.ok(mine.facts.includes('[x] Marvin is parent of Randy') && mine.rules.every((r) => r.startsWith('[ ]')));
+    const { page } = await a.api('POST', '/api/scenarios/reset-original/run');
+    const words = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;
+    const on = page.facts.filter((f) => f.is_in_effect), off = page.facts.filter((f) => !f.is_in_effect);
+    assert.ok(on.map(words).includes('Otto is parent of Martin'), `Otto is Martin's parent: ${on.map(words).join('; ')}`);
+    assert.ok(on.every((f) => f.is_built_in), 'the facts switched on are the built-in ones');
+    assert.ok(off.length > 0 && off.every((f) => !f.is_built_in), `the town's own facts are still listed, switched off: ${off.map(words).join('; ')}`);
+    assert.ok([...page.rules, ...(page.addedRules || [])].every((r) => !r.is_enabled), 'every rule is off');
   } finally {
     a.stop();
   }
@@ -265,7 +257,7 @@ test('a version is its hash: going back to what a version says is that version a
   const a = await app();
   const save = async (name) => { await a.api('POST', '/api/town-admin/save', { name: name || 'A test' }); return a.api('GET', '/api/versions'); };
   const at = (v) => [v.current, v.hash];
-  const marvin = encodeURIComponent('Marvin|isParentOf|Randy');
+  const otto = encodeURIComponent('Otto|isParentOf|Martin');
   try {
     const v1 = await a.api('GET', '/api/versions');
     assert.equal(v1.current, 1);
@@ -281,13 +273,13 @@ test('a version is its hash: going back to what a version says is that version a
     assert.deepEqual(at(await save()), at(v1), 'reset is version 1 again');
 
     // A different change: version 3. A fact switched off this time.
-    await a.api('POST', `/api/facts/${marvin}/switch`, { on: false });
+    await a.api('POST', `/api/facts/${otto}/switch`, { on: false });
     const v3 = await save();
     assert.equal(v3.current, 3);
     assert.ok(![v1.hash, v2.hash].includes(v3.hash));
 
     // Undo it: version 1 again (switching a fact back on leaves no trace in the rows).
-    await a.api('POST', `/api/facts/${marvin}/switch`, { on: true });
+    await a.api('POST', `/api/facts/${otto}/switch`, { on: true });
     assert.deepEqual(at(await save()), at(v1), 'undoing the change is version 1 again');
 
     // Re-make the second change: version 2 again, its hash and the name it was saved under.
@@ -298,7 +290,7 @@ test('a version is its hash: going back to what a version says is that version a
     assert.equal(v.name, 'Inverse off');
 
     // Both kinds of change, then the town's reset: version 1.
-    await a.api('POST', `/api/facts/${marvin}/switch`, { on: false });
+    await a.api('POST', `/api/facts/${otto}/switch`, { on: false });
     v = await save();
     assert.equal(v.current, 4);
     await a.api('POST', '/api/town/reset/full-town');

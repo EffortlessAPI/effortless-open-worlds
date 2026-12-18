@@ -1,7 +1,7 @@
 """
 ERB SDK (GENERATED - DO NOT EDIT)
 =================================
-Generated from: effortless-rulebook/south-park-ontology-in-sdlaf-rulebook.json
+Generated from: effortless-rulebook/town-model-rulebook.json
 
 A calc_<table>_<field>() function per calculated field, a
 compute_<table>_fields(record) per table, and the table registry main.py
@@ -204,7 +204,7 @@ def compute_reasoning_fields(record: dict) -> dict:
 
 # =============================================================================
 # PORTRAITS
-# The picture of each individual, linked from its Fandom page (never downloaded).
+# The picture of each individual: a drawing made from the town's description of it.
 # =============================================================================
 
 # Level 1
@@ -222,7 +222,7 @@ def compute_portraits_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Portraits.
     
-    The picture of each individual, linked from its Fandom page (never downloaded).
+    The picture of each individual: a drawing made from the town's description of it.
     """
     result = dict(record)
 
@@ -1934,7 +1934,7 @@ def compute_fact_patterns_fields(record: dict) -> dict:
 
 # =============================================================================
 # PAGETEXTS
-# The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+# The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 # =============================================================================
 
 # Level 1
@@ -1952,7 +1952,7 @@ def compute_page_texts_fields(record: dict) -> dict:
     """
     Compute all calculated fields for PageTexts.
     
-    The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+    The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
     """
     result = dict(record)
 
@@ -2134,7 +2134,7 @@ CALCULATED_FIELD_COUNT = 102
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
-    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 12, 'key': 'meta_key',
+    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 11, 'key': 'meta_key',
      'compute': compute___meta___fields,
      'fields': ['meta_key', 'name', 'value_type', 'string_value', 'json_value'],
      'datatypes': {'name': 'string'},
@@ -2424,14 +2424,14 @@ ERB_TABLES = [
      'calculated': set(),
      'lookups': [],
      'aggregations': []},
-    {'name': 'Vocabularies', 'file': 'vocabularies', 'rulebook_rows': 4, 'key': 'vocabulary_id',
+    {'name': 'Vocabularies', 'file': 'vocabularies', 'rulebook_rows': 3, 'key': 'vocabulary_id',
      'compute': compute_vocabularies_fields,
      'fields': ['vocabulary_id', 'label', 'namespace', 'homepage', 'sort_order', 'omits_ontology_header', 'omits_labels', 'omits_individual_declarations'],
      'datatypes': {},
      'calculated': set(),
      'lookups': [],
      'aggregations': []},
-    {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 15, 'key': 'vocabulary_link_id',
+    {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 10, 'key': 'vocabulary_link_id',
      'compute': compute_vocabulary_links_fields,
      'fields': ['vocabulary_link_id', 'thing', 'property', 'relation', 'vocabulary', 'local_name', 'sort_order'],
      'datatypes': {},

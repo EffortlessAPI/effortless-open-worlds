@@ -3,7 +3,7 @@
 // and the cases that show the two apart, in a real browser.
 //
 // Run: node --test testing/app/town-ontology.test.mjs   (needs the town model built: talismans-southpark-sdlaf/ontology/runtime)
-// The app runs on temporary copies, as in town-page.test.mjs; SOUTHPARK_SDLAF names another copy of the model's rulebook.
+// The app runs on temporary copies, as in town-page.test.mjs; TOWNS_SDLAF names another copy of the model's rulebook.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,10 +14,10 @@ import { openPage } from './browser.mjs';
 const PORT = 43281;
 const HUB = townHub();
 function copyOfHub() {
-  const dir = tempDir('southpark-town-ontology-');
+  const dir = tempDir('towns-town-ontology-');
   const file = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, file);
-  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(path.resolve(process.env.SOUTHPARK_SDLAF), path.join(dir, path.basename(process.env.SOUTHPARK_SDLAF)));
+  if (process.env.TOWNS_SDLAF) fs.copyFileSync(path.resolve(process.env.TOWNS_SDLAF), path.join(dir, path.basename(process.env.TOWNS_SDLAF)));
   return file;
 }
 const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' });
@@ -36,20 +36,20 @@ test('the town as an ontology: her property kinds come from the town, and the tw
     // The domain of attends is Student (this rebuild's swap: her page's is Person, owner 2026-12-04), and the shape that
     // checks what is attended targets the domain: in the town as it is nobody is STATED to be a Student, so it checks nobody.
     assert.deepEqual(O.reading.closed, [], 'closed world: nobody is stated to be a Student, so the range check has nobody to look at');
-    assert.ok(O.reading.concluded.some((c) => /:Stan$/.test(c.subject) && c.property === 'rdf:type' && /:Student$/.test(c.object)), 'open world: the domain of attends makes Stan a Student');
+    assert.ok(O.reading.concluded.some((c) => /:Donny$/.test(c.subject) && c.property === 'rdf:type' && /:Student$/.test(c.object)), 'open world: the domain of attends makes Donny a Student');
 
     const ask = (c) => app.api('POST', '/api/sdlaf/ontology/case', { case: c });
-    // The case "A school nobody said was a school" says Stan is a Student first.
+    // The case "A school nobody said was a school" says Donny is a Student first.
     const range = await ask('school-by-range');
-    assert.deepEqual(range.reading.closed.map((v) => v.path), ['explainer:attends'], 'closed world: South Park Elementary is not STATED to be a school');
+    assert.deepEqual(range.reading.closed.map((v) => v.path), ['towns:attends'], 'closed world: Bremen Elementary is not STATED to be a school');
     assert.deepEqual(range.reading.closed_after_reasoning, [], 'open world: the range of attends makes it one');
-    assert.match(`${range.reading.closed[0].value}: ${range.reading.closed[0].message}`, /SouthParkElementary: what attends links to must be a School$/, 'the check names the value and says what it expected, in words');
+    assert.match(`${range.reading.closed[0].value}: ${range.reading.closed[0].message}`, /BremenElementary: what attends links to must be a School$/, 'the check names the value and says what it expected, in words');
     const grades = await ask('two-grades');
     assert.deepEqual(grades.closed.added, [], 'a new grade replaces the old one (CurrentBy): one current grade, so the check passes');
     assert.ok(grades.reading.consistent, 'and OWL is not told it is functional, so nothing is inconsistent');
     const kind = await ask('a-student-is-a-person');
-    assert.ok(kind.concluded.added.some((c) => /Butters$/.test(c.subject) && c.property === 'rdf:type' && /:Student$/.test(c.object)), 'whoever has a role is a Student: the domain of hasRole');
-    assert.ok(kind.concluded.added.some((c) => /Butters$/.test(c.subject) && c.property === 'rdf:type' && /:Person$/.test(c.object)), 'a Student is a kind of Person: somebody new who is a Student is concluded to be a Person');
+    assert.ok(kind.concluded.added.some((c) => /Liam$/.test(c.subject) && c.property === 'rdf:type' && /:Student$/.test(c.object)), 'whoever has a role is a Student: the domain of hasRole');
+    assert.ok(kind.concluded.added.some((c) => /Liam$/.test(c.subject) && c.property === 'rdf:type' && /:Person$/.test(c.object)), 'a Student is a kind of Person: somebody new who is a Student is concluded to be a Person');
     const more = await ask('adding-never-retracts');
     assert.ok(more.concluded.added.length > 0 && more.concluded.gone.length === 0, 'adding a fact only adds conclusions');
     const contradiction = await ask('disjoint-contradiction');
@@ -57,13 +57,13 @@ test('the town as an ontology: her property kinds come from the town, and the tw
     const after = await app.api('GET', '/api/sdlaf/ontology');
     assert.equal(after.reading.concluded_count, O.reading.concluded_count, 'a case is asked of a copy: the town itself is unchanged');
 
-    // A grade that was replaced is not a fact (2026-12-02): after Move Stan to grade five, the town keeps both grade
+    // A grade that was replaced is not a fact (2026-12-02): after Move Donny to grade five, the town keeps both grade
     // records, the four switched on but no longer current. Read through StatedField alone, the town stated both, and the
-    // closed world reported that Stan has two current grades, which the town itself does not say.
+    // closed world reported that Donny has two current grades, which the town itself does not say.
     await app.api('POST', '/api/scenarios/all/run', {});
-    await app.api('POST', '/api/scenarios/stan-grade-five/run', {});
+    await app.api('POST', '/api/scenarios/subject-grade-five/run', {});
     const moved = await app.api('GET', '/api/sdlaf/ontology');
-    assert.deepEqual(moved.reading.closed.filter((v) => v.path === 'explainer:hasGradeLevel'), [], 'one current grade: no violation');
+    assert.deepEqual(moved.reading.closed.filter((v) => v.path === 'towns:hasGradeLevel'), [], 'one current grade: no violation');
     const ttl = await (await fetch(`http://127.0.0.1:${PORT}/api/sdlaf/ontology.ttl`)).text();
     assert.ok(/hasGradeLevel 5\b|hasGradeLevel "5"/.test(ttl) && !/hasGradeLevel 4\b|hasGradeLevel "4"/.test(ttl), 'the town states grade five, not the four it replaced');
   } finally {
@@ -81,7 +81,7 @@ test('the town as an ontology, at the end of the line (tab 5): the properties, a
     assert.equal(await page.run(`document.querySelectorAll('#owl-page .fx').length`), 0, 'no chip carries the explainer\'s .fx class');
     assert.match(await page.run(`getComputedStyle(document.querySelector('#ontology-terms .chip.functional')).fontFamily`), /^(?!.*mono)/i, 'the functional chip is in the page\'s own type');
     await page.run(`document.querySelector('[data-ask-case="school-by-range"]').click()`);
-    await page.until(`/attends/.test(document.querySelector('[data-case-id="school-by-range"] .case-answer').textContent)`, 'the case finds what Stan attends unchecked as stated');
+    await page.until(`/attends/.test(document.querySelector('[data-case-id="school-by-range"] .case-answer').textContent)`, 'the case finds what Donny attends unchecked as stated');
     // Owner, 2026-12-03: "remove the ERBTables from the owl presentation - and instead, frame it as just
     // 'Parenthoods' - because for a person that's what it is." Where a property lives in the model, in its own words.
     const fromOf = (property) => page.run(`[...document.querySelectorAll('#ontology-terms li')].find((li) => li.querySelector('b').textContent === '${property}')?.querySelector('.hint')?.textContent`);
@@ -110,18 +110,18 @@ test('the town as an ontology, at the end of the line (tab 5): the properties, a
 // The town model is the whole truth (owner, 2026-12-02): a fact the town's file states and her ontology's file does
 // not is a fact of her page when the app starts, stated by the town.
 test('the town is the model: a fact only the town file states is on her page', async () => {
-  const dir = tempDir('southpark-town-first-');
+  const dir = tempDir('towns-town-first-');
   const hub = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, hub);
-  const source = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF)
+  const source = process.env.TOWNS_SDLAF ? path.resolve(process.env.TOWNS_SDLAF)
     : path.join(PROJECT, 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
   const town = JSON.parse(fs.readFileSync(source, 'utf8'));
-  town.Friendships.data.push({ FriendshipId: 'Kyle|isFriendOf|Shelly', Reasoning: 'south-park', FriendA: 'Kyle', FriendB: 'Shelly' });
+  town.Friendships.data.push({ FriendshipId: 'Dax|isFriendOf|Tessa', Reasoning: 'town', FriendA: 'Dax', FriendB: 'Tessa' });
   fs.writeFileSync(path.join(dir, path.basename(source)), JSON.stringify(town, null, 1));
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   try {
     const page = await app.api('GET', '/api/page');
-    assert.ok(page.facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect), 'her page states what the town states');
+    assert.ok(page.facts.some((f) => f.statement_id === 'Dax|isFriendOf|Tessa' && f.is_in_effect), 'her page states what the town states');
     const changes = await app.api('GET', '/api/town-admin/changes');
     assert.equal(changes.unsavedTotal, 0, 'and it is version 1, not an unsaved change');
   } finally {
@@ -138,23 +138,23 @@ test('the town graph: drag a person onto another to link them, click the link to
   const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
   try {
     await page.until(`document.querySelectorAll('#graph [data-node]').length === 8`, 'the graph has its eight individuals');
-    const kyle = centre('Kyle'), shelly = centre('Shelly');
-    await page.run(fire('pointerdown', kyle, '#graph [data-node="Kyle"] circle.shape'));
-    await page.run(fire('pointermove', `(() => { const [x, y] = ${kyle}; return [x + 30, y + 30]; })()`, '#graph'));
-    await page.run(fire('pointermove', shelly, '#graph'));
-    await page.run(fire('pointerup', shelly, '#graph'));
-    await page.until(`!document.getElementById('link-menu')?.hidden && /What is Kyle to Shelly/.test(document.getElementById('link-menu').textContent)`, 'the menu asks what Kyle is to Shelly');
+    const dax = centre('Dax'), tessa = centre('Tessa');
+    await page.run(fire('pointerdown', dax, '#graph [data-node="Dax"] circle.shape'));
+    await page.run(fire('pointermove', `(() => { const [x, y] = ${dax}; return [x + 30, y + 30]; })()`, '#graph'));
+    await page.run(fire('pointermove', tessa, '#graph'));
+    await page.run(fire('pointerup', tessa, '#graph'));
+    await page.until(`!document.getElementById('link-menu')?.hidden && /What is Dax to Tessa/.test(document.getElementById('link-menu').textContent)`, 'the menu asks what Dax is to Tessa');
     await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is friend of/.test(b.textContent)).click()`);
-    await page.until(`!!document.querySelector('#graph [data-edge="Kyle|isFriendOf|Shelly"][data-state="stated"]')`, 'a stated link from Kyle to Shelly');
-    assert.ok((await app.api('GET', '/api/page')).facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect), 'her page states it');
+    await page.until(`!!document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"][data-state="stated"]')`, 'a stated link from Dax to Tessa');
+    assert.ok((await app.api('GET', '/api/page')).facts.some((f) => f.statement_id === 'Dax|isFriendOf|Tessa' && f.is_in_effect), 'her page states it');
 
-    await page.run(`document.querySelector('#graph [data-edge="Kyle|isFriendOf|Shelly"] path.hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+    await page.run(`document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"] path.hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
     await page.until(`!document.getElementById('link-menu').hidden && /change it to/.test(document.getElementById('link-menu').textContent)`, 'the menu offers what it can become');
     await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is spouse of/.test(b.textContent)).click()`);
-    await page.until(`!!document.querySelector('#graph [data-edge="Kyle|isSpouseOf|Shelly"][data-state="stated"]') && !document.querySelector('#graph [data-edge="Kyle|isFriendOf|Shelly"][data-state="stated"]')`, 'the friendship is now a marriage');
+    await page.until(`!!document.querySelector('#graph [data-edge="Dax|isSpouseOf|Tessa"][data-state="stated"]') && !document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"][data-state="stated"]')`, 'the friendship is now a marriage');
     const facts = (await app.api('GET', '/api/page')).facts;
-    assert.ok(facts.some((f) => f.statement_id === 'Kyle|isSpouseOf|Shelly' && f.is_in_effect));
-    assert.ok(!facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect));
+    assert.ok(facts.some((f) => f.statement_id === 'Dax|isSpouseOf|Tessa' && f.is_in_effect));
+    assert.ok(!facts.some((f) => f.statement_id === 'Dax|isFriendOf|Tessa' && f.is_in_effect));
   } finally {
     app.stop();
     await page.close();

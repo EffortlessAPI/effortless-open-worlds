@@ -1,6 +1,6 @@
-# 📘 South Park ontology, in SDLAF — Documentazione
+# 📘 Town model — Documentazione
 
-_Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths._
+_Jessica Talisman's ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths._
 
 > Regole di business dichiarative generate dal libro delle regole. Ogni enunciato
 > esprime una verità del dominio di business — non è una procedura né un imperativo.
@@ -85,7 +85,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 
 | Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Count of Defined Grandparent ƒ | Grandparent is Defined ƒ | Count of Defined Ancestor ƒ | Ancestor is Defined ƒ | Is Complete ƒ | Summary ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | true | true | true | true | true | true | true | true | 5 | 1 | 4 | 0 | 1 | 3 | 4 | 1 | 4 | 1 | 16 | 0 | 34 | 4 | 0 | 1 | 3 | 1 | 1 | 4 | 4 | 1 | 4 | 1 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | 1 | true | 1 | true | true | 34 stated facts, 24 conclusions, 0 contradictions |
+| Bremen Musician Town | Bremen Musician Town | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | true | true | true | true | true | true | true | true | 5 | 1 | 4 | 0 | 1 | 3 | 4 | 1 | 4 | 1 | 16 | 0 | 34 | 4 | 0 | 1 | 3 | 1 | 1 | 4 | 4 | 1 | 4 | 1 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | 1 | true | 1 | true | true | 34 stated facts, 24 conclusions, 0 contradictions |
 
 _ƒ indica una colonna calcolata._
 
@@ -93,11 +93,11 @@ _ƒ indica una colonna calcolata._
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
-| **Portrait** | The picture of each individual, linked from its Fandom page (never downloaded). | — |
+| **Portrait** | The picture of each individual: a drawing made from the town's description of it. | — |
 | Name | Uguale a display name. | _Order 1. The portrait's name._ |
-| Display Name | Un attributo definito. | _The name on the portrait's Fandom page._ |
-| Page | Un attributo definito. | _The Fandom page credited for the portrait._ |
-| Image | Un attributo definito. | _The original Fandom image._ |
+| Display Name | Un attributo definito. | _The name the portrait goes by._ |
+| Page | Un attributo definito. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | Un attributo definito. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | Un attributo definito. | _Position in the credits._ |
 
 <details open>
@@ -667,7 +667,7 @@ _ƒ indica una colonna calcolata._
 | Property | Un attributo definito. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | Un attributo definito. | _For isA: the class._ |
 | Wording | Un attributo definito. | _The fact in words, between subject and object._ |
-| Inverse Wording | Un attributo definito. | _How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it._ |
+| Inverse Wording | Un attributo definito. | _How the fact reads from its object's side, for a card that lists it there (Bremen Elementary: is attended by Donny). Blank: the object's card does not list it._ |
 | Table Name | Un attributo definito. | _The table of this model that holds it._ |
 | Subject Field | Un attributo definito. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | Un attributo definito. | _The field holding the fact's object or value._ |
@@ -705,7 +705,7 @@ _ƒ indica una colonna calcolata._
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
-| **Page Text** | The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook. | — |
+| **Page Text** | The wording of this model's own pages in the town app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook. | — |
 | Name | Uguale a page text ID. | _The text's key._ |
 | Text | Un attributo definito. | _The words._ |
 
@@ -714,7 +714,7 @@ _ƒ indica una colonna calcolata._
 
 | Name ƒ | Text |
 |---|---|
-| title | South Park, from the other side of the coin |
+| title | The town, from the other side of the coin |
 | lede | The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. |
 | engine-label | Computed by |
 
@@ -807,9 +807,9 @@ _ƒ indica una colonna calcolata._
 
 | Label | Namespace | Homepage | Sort Order | Omits Ontology Header | Omits Labels | Omits Individual Declarations |
 |---|---|---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | true | true | true |
 | Schema.org | https://schema.org/ | https://schema.org/ | 2 | false | false | false |
 | FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | false | false | false |
+| RELATIONSHIP | http://purl.org/vocab/relationship/ | http://purl.org/vocab/relationship/ | 4 | false | false | false |
 
 </details>
 
@@ -828,9 +828,9 @@ _ƒ indica una colonna calcolata._
 
 | Thing | Property | Relation | Local Name | Sort Order |
 |---|---|---|---|---|
-| Person | — | is | Person | 1 |
-| School | — | is | School | 2 |
-| — | hasRole | is | hasRole | 5 |
+| Person | — | rdfs:subClassOf | Person | 8 |
+| Person | — | rdfs:subClassOf | Person | 9 |
+| School | — | rdfs:subClassOf | School | 10 |
 
 </details>
 
@@ -850,9 +850,9 @@ _ƒ indica una colonna calcolata._
 
 | Title | Question | Edits | Open World Says | Closed World Says | Lesson | Sort Order |
 |---|---|---|---|---|---|---|
-| A school nobody said was a school | Say Stan is a Student. Is South Park Elementary, which he attends, a school? | [{"op": "patch", "table": "Individuals", "key": "Stan", "values": {"IsAssertedStudent": true}}] | Yes. attends has the range School, so whatever Stan attends is a school. | Not as stated: the shapes check that what a Student attends is a School, and nothing states it of South Park Elementary. (In the town as it is, nobody is stated to be a Student, so that check has nobody to look at: Student is concluded, from attends.) | The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes. | 1 |
-| Absence is not a no | Is Kyle an only child? | — | Not known. Nothing states or concludes a sibling of Kyle, and nothing follows from a fact being absent. | Yes, of the rows in hand: Kyle has no parent row, so a count of his siblings is 0. | A count over the rows in hand answers for the data, not for the world. The ontology never turns "not stated" into "false". | 2 |
-| A new grade replaces the old one | What if Stan is put in grade 6? | [{"op": "insert", "table": "GradeLevelRecords", "values": {"GradeLevelRecordId": "Stan\|hasGradeLevel\|case-6", "Individual": "Stan", "GradeLevel": 6, "StatedSeq": 999, "IsOn": true, "Reasoning": "south-park"}}] | Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (the model says so). That choice is made when the town is written out; the reasoner itself only adds. | One current grade per person, so the check passes. | Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom. | 3 |
+| A school nobody said was a school | Say Donny is a Student. Is Bremen Elementary, which he attends, a school? | [{"op": "patch", "table": "Individuals", "key": "Donny", "values": {"IsAssertedStudent": true}}] | Yes. attends has the range School, so whatever Donny attends is a school. | Not as stated: the shapes check that what a Student attends is a School, and nothing states it of Bremen Elementary. (In the town as it is, nobody is stated to be a Student, so that check has nobody to look at: Student is concluded, from attends.) | The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes. | 1 |
+| Absence is not a no | Is Dax an only child? | — | Not known. Nothing states or concludes a sibling of Dax, and nothing follows from a fact being absent. | Yes, of the rows in hand: Dax has no parent row, so a count of his siblings is 0. | A count over the rows in hand answers for the data, not for the world. The ontology never turns "not stated" into "false". | 2 |
+| A new grade replaces the old one | What if Donny is put in grade 6? | [{"op": "insert", "table": "GradeLevelRecords", "values": {"GradeLevelRecordId": "Donny\|hasGradeLevel\|case-6", "Individual": "Donny", "GradeLevel": 6, "StatedSeq": 999, "IsOn": true, "Reasoning": "town"}}] | Donny has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (the model says so). That choice is made when the town is written out; the reasoner itself only adds. | One current grade per person, so the check passes. | Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom. | 3 |
 
 </details>
 

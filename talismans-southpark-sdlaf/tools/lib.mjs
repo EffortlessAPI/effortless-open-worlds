@@ -1,5 +1,5 @@
 // What the two tools share: the two rulebook files, and the project's own code that reads,
-// computes and writes them (the South Park app's workspace, engines and mapping; nothing is
+// computes and writes them (the town app's workspace, engines and mapping; nothing is
 // re-implemented here).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -17,7 +17,7 @@
   let F = null;                                  // its facts, read off the rows through the patterns (readFacts)
   let G = null;                                  // the graph as last drawn: where everybody stands
   const TABS = ['people', 'relationships', 'model'];
-  let tab = localStorage.getItem('southpark.town-tab') || 'people';
+  let tab = localStorage.getItem('towns.town-tab') || 'people';
   if (!TABS.includes(tab)) tab = 'people';
   // Inside a stop of the line of stops (/v2/) this page is one of two things, and tab 4 of the previous app is
   // neither, so nothing below changes how that tab behaves:
@@ -547,8 +547,8 @@
   function groupLit() {
     const { who, facts } = picked();
     // A line is lit when it is a fact picked, or names an individual picked: as the subject or the object of a fact (its id is subject|property|object,
-    // so "South Park Elementary is a School" names the school as well as "Stan attends South Park Elementary" does), or a line the town defines
-    // for it (who:<id>: "South Park Elementary is a Big school").
+    // so "Bremen Elementary is a School" names the school as well as "Donny attends Bremen Elementary" does), or a line the town defines
+    // for it (who:<id>: "Bremen Elementary is a Big school").
     const isPicked = (li) => {
       const k = li.dataset.light || '';
       if (k.startsWith('who:')) return who.has(k.slice(4));
@@ -682,7 +682,7 @@
       const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o), f.s, !isBlank(f.p.ObjectClass) ? null : f.o);
       return { sort: `${nameOf(f.s)} ${f.p.Wording} ${!isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o)}`, html: `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>` };
     });
-    // And every other stated fact, not only the links (owner, 2026-12-13: Stan stated a Student was counted and not listed): a class stated of
+    // And every other stated fact, not only the links (owner, 2026-12-13: Donny stated a Student was counted and not listed): a class stated of
     // somebody, a value of theirs (an age; a grade level or a role in effect), and a value of a property the model has no column for (the latest one).
     const said = (sid, wording, value, property) => stated.push({ sort: `${nameOf(sid)} ${wording} ${value}`, html: `<li data-light="fact:${esc(factId(sid, property, value))}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, String(value), sid, null)}</li>` });
     for (const r of things().rows) {
@@ -745,7 +745,7 @@
   function join(portraitId, from = null, at = null) {
     const p = portraitTable(), row = p.rows.find((r) => String(r[p.key]) === portraitId);
     if (!row) throw new Error(`There is no portrait ${portraitId}`);
-    const label = portraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), edits = [];       // as the cast's own are (Randy, South Park Elementary)
+    const label = portraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), edits = [];       // as the cast's own are (Martin, Bremen Elementary)
     const id = named(label, edits);
     const made = edits.find((e) => e.op === 'insert' && e.table === things().name);
     if (!made) throw new Error(`${label} is in the town already`);
@@ -758,7 +758,7 @@
   // from a template), the avatars (click one to add that person), the picks (defined classes, her rules and ours, the relationships and
   // values a fact can be stated with), and what the street draws. Every pick is a row of a rulebook, read here, never a list in code; every
   // chip's hover is its definition, built from the rows that define it (ERBTables axioms, ERBFields OWL definition, the formula).
-  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('southpark.town.open') || '["rules","avatars","versions"]'));
+  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('towns.town.open') || '["rules","avatars","versions"]'));
   const panelWords = (key, values) => T(key, values);
   const pickText = (key, values) => (V.texts && V.texts[key] != null ? T(key, values) : null);
   // The ERBTables row of a town table, and the ERBFields row of a field: the OWL meaning of a relationship and of a defined class.
@@ -1097,7 +1097,7 @@
     const name = document.getElementById('town-save-name');
     if (name) { name.value = typed; const ready = () => { document.getElementById('town-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('town-save').disabled) document.getElementById('town-save').click(); }); }
     if (openPull) openPullChooser(Number(openPull));
-    for (const d of pop.querySelectorAll('details.town-sec')) d.addEventListener('toggle', () => { if (d.open) townOpen.add(d.dataset.sec); else townOpen.delete(d.dataset.sec); localStorage.setItem('southpark.town.open', JSON.stringify([...townOpen])); });
+    for (const d of pop.querySelectorAll('details.town-sec')) d.addEventListener('toggle', () => { if (d.open) townOpen.add(d.dataset.sec); else townOpen.delete(d.dataset.sec); localStorage.setItem('towns.town.open', JSON.stringify([...townOpen])); });
   }
   function openPullChooser(n) {
     const row = document.querySelector(`#town-pop [data-version="${n}"]`), v = versionsView?.versions.find((x) => x.number === n);
@@ -1192,7 +1192,7 @@
   }
   // The gear's box is dragged by its title anywhere in the frame, and opens where it was left (owner, 2026-12-15: "remember it in local storage on that device",
   // "based on my screen size"). Where a box sits is the person's layout of the screen, never the town's: kept in this browser, one place per window size.
-  const gearKey = () => `southpark.gear.${innerWidth}x${innerHeight}`;
+  const gearKey = () => `towns.gear.${innerWidth}x${innerHeight}`;
   let gearDragged = false;
   function placeGear(list, open) {
     let at = null;
@@ -1436,7 +1436,7 @@
     $('cards').innerHTML = `<datalist id="names">${nameOptions()}</datalist>` + things().rows.map(card).join('');
   }
 
-  // The portraits nobody wears yet are people who could be named: a name that is theirs (as the cast writes it, Cartman, or the portrait's own name)
+  // The portraits nobody wears yet are people who could be named: a name that is theirs (as the cast writes it, Greg, or the portrait's own name)
   // is that individual, wearing the portrait (owner, 2026-12-13: "the dropdown when setting an object should assume that it is an individual if it
   // matches one of the named portraits in the rulebook"), and the suggestions under every field that takes an object offer them.
   const portraitLabel = (row) => String(row[portraitTable().key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2');
@@ -1780,7 +1780,7 @@
     const b = e.target.closest('button');
     if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's
     const d = b.dataset, personCard = b.closest('.person');
-    if (d.tab) { tab = d.tab; localStorage.setItem('southpark.town-tab', tab); return render(); }
+    if (d.tab) { tab = d.tab; localStorage.setItem('towns.town-tab', tab); return render(); }
     if (d.showTable) { shownTable = d.showTable; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
     if (d.select) return select(d.select, 'card');
     if (personCard && d.flag && d.on !== undefined && !d.recordSwitch) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [d.flag]: d.on === '1' } }]);
@@ -1947,7 +1947,7 @@
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others;
     else menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
-      // Moving: the same kind of link, taken from where it points now (Kenny attends North Park, instead of South Park).
+      // Moving: the same kind of link, taken from where it points now (Milo attends Bremen High, instead of Bremen Elementary).
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
       (fact ? `<button type="button" class="danger" data-link-remove="1">${esc(T('link-remove'))}</button>` : '') +
@@ -2001,7 +2001,7 @@
   }
   // Beside a stop: the bar down the edge of What follows is dragged to give it more or less room; kept in this browser.
   if (GRAPH) {
-    const KEPT = 'southpark.follows', grid = document.querySelector('.town-grid'), main = document.querySelector('.town-main');
+    const KEPT = 'towns.follows', grid = document.querySelector('.town-grid'), main = document.querySelector('.town-main');
     const put = (px) => { if (px) grid.style.setProperty('--follows', `${Math.round(Math.max(160, Math.min(grid.getBoundingClientRect().width - 260, px)))}px`); };
     try { put(Number(localStorage.getItem(KEPT)) || 0); } catch { /* a private window: not kept */ }
     const bar = document.createElement('div');
