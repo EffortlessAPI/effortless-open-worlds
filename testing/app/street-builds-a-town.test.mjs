@@ -115,6 +115,8 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
 
     // the gear: under what the street draws, what the town keeps. None, then only parents; a child link brings the Inverse rule with it
     await page.click(...await centre(page, '#street-gear'));
+    await page.until(`document.querySelector('#street-settings [data-picks-mode]')`, 'the relationships');
+    await page.run(`document.querySelector('#street-settings [data-picks-mode="advanced"]').click()`);          // the rules are listed in the advanced view (the simple one shows the links alone)
     await page.until(`document.querySelectorAll('#street-settings input[data-pick]').length > 10`, 'the town\'s picks in the gear');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#street-settings .pk-name')].map((b) => b.textContent)`), first.picks.groups.map((g) => g.Label));
     await page.run(`document.querySelector('#street-settings [data-picks-none]').click()`);

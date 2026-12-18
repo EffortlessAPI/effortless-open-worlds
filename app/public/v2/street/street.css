@@ -284,16 +284,27 @@ html:not(.in-frame) .street-join-pop { right: 10px; }
 .join-foot button.linkish { border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; font-weight: 400; }
 .join-foot button.linkish:hover { color: #a8201a; }
 .street-settings .ss-picks { margin: 10px 0 0; padding-top: 8px; border-top: 2px solid #1c2a3a; }
-.street-settings .pk-group { margin: 6px 0 0; padding-top: 5px; border-top: 1px solid #e3e9ee; }
-.street-settings .pk-name { display: block; margin-bottom: 2px; }
-.street-settings .pk-band { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 3px 0; }
-.street-settings .pk-band-name { flex: none; width: 58px; color: #62707d; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; }
-.street-settings .pk { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 5px; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; font-size: 12px; cursor: pointer; }
-.street-settings .pk input { width: 13px; height: 13px; }
+.street-settings .pk-group { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #e3e9ee; }
+.street-settings .pk-name { display: block; margin: 0 0 6px; font-size: 13px; }
+/* Pills in rows that all start at the same left edge. A link is a round teal pill; a rule is 80% of its size, light blue, on a blue rail; a class the town works out is the same
+   size, dashed lavender, on a violet rail. The colour and the rail say what each is, so no row needs a label. */
+.street-settings .pk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.street-settings .pk-row-rules, .street-settings .pk-row-classes { gap: 5px; padding: 4px 0 4px 8px; border-left: 3px solid #9cc4ea; }
+.street-settings .pk-row-classes { border-left-color: #c4b3ee; }
+.street-settings .pk { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 7px; box-sizing: border-box; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; font-size: 12.5px; line-height: 1; cursor: pointer; white-space: nowrap; }
+.street-settings .pk input { width: 13px; height: 13px; margin: 0; }
 .street-settings .pk i { font-style: normal; font-weight: 700; }
 .street-settings .pk.on { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
-.street-settings .pk-rule { border-radius: 6px; }
-.street-settings .pk-class { border-style: dashed; }
+.street-settings .pk-rule, .street-settings .pk-class { height: 21px; padding: 0 8px 0 6px; gap: 4px; font-size: 10px; border-radius: 6px; }
+.street-settings .pk-rule input, .street-settings .pk-class input { width: 10.5px; height: 10.5px; }
+.street-settings .pk-rule { border-color: #b6d4f2; background: #eaf3fc; color: #1d4f82; }
+.street-settings .pk-rule.on { border-color: #6aa6de; background: #d6e8fa; color: #123f6e; }
+.street-settings .pk-class { border-style: dashed; border-color: #c4b3ee; background: #f5f1fd; color: #4b32a3; }
+.street-settings .pk-class.on { border-color: #8f74dc; background: #e7defa; color: #3a2688; }
+/* Simple or advanced: a small two-part switch in the head of the relationships. */
+.street-settings .ss-mode { display: flex; margin: 2px 0 4px; border: 1px solid #c9d3dc; border-radius: 999px; overflow: hidden; }
+.street-settings .ss-mode button { flex: 1; padding: 4px 11px; border: 0; background: #fff; color: #33475b; font: 700 11.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-mode button[aria-pressed="true"] { background: #1c2a3a; color: #fff; }
 .street-settings .pk.held { cursor: not-allowed; opacity: 0.75; }
 .link-menu { position: absolute; z-index: 30; display: flex; flex-direction: column; gap: 4px; width: max-content; max-width: min(300px, calc(100% - 12px)); padding: 9px 10px; border-radius: 12px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 10px 26px rgb(0 0 0 / 0.32); font: 12.5px/1.3 Figtree, system-ui, sans-serif; }
 .link-menu[hidden] { display: none; }

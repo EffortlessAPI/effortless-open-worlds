@@ -259,3 +259,34 @@ test('a click on the street picks somebody, as on the graph, and a second click 
     assert.deepEqual(await onGraph(), ['Tessa']);
   } finally { await page.close(); app.stop(); }
 });
+
+// The relationships in the street's gear have no band labels and two views (owner, 2026-12-18: "Get rid of the WORDS LINK and rules ... the rules a light blue color, and 20% smaller
+// than the link buttons ... Maybe there's a simple/advanced - and the simple is the basic settings (that don't list the rules visually)"): simple lists the links alone,
+// advanced adds the rules (light blue, 80% of a link's size) and the classes the town works out, in rows that start at one left edge, with nothing written beside them.
+test('the gear lists links alone in simple and adds the small blue rules in advanced, with no labels', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 7 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 7}/v2/street/`);
+  try {
+    await page.size(1300, 1500);
+    await page.until(`window.street && window.street.plan()`, 'the street');
+    await page.run(`document.getElementById('street-gear').click()`);
+    await page.until(`document.querySelector('#street-settings .pk-group')`, 'the relationships');
+    assert.equal(await page.run(`document.querySelector('[data-picks-mode][aria-pressed="true"]').dataset.picksMode`), 'simple', 'simple to begin with');
+    assert.equal(await page.run(`document.querySelectorAll('#street-settings .pk-rule, #street-settings .pk-class').length`), 0, 'no rule and no class is listed');
+    assert.ok(await page.run(`document.querySelectorAll('#street-settings .pk-link, #street-settings .pk-fact, #street-settings .pk:not(.pk-rule):not(.pk-class)').length > 5`), 'the links are');
+    await page.run(`document.querySelector('[data-picks-mode="advanced"]').click()`);
+    await page.until(`document.querySelectorAll('#street-settings .pk-rule').length >= 8`, 'the rules');
+    assert.ok(await page.run(`document.querySelectorAll('#street-settings .pk-class').length > 0`), 'and the classes the town works out');
+    const sizes = await page.run(`(() => { const h = (el) => el.getBoundingClientRect().height, link = document.querySelector('#street-settings .pk:not(.pk-rule):not(.pk-class)'), rule = document.querySelector('#street-settings .pk-rule'); return { link: h(link), rule: h(rule), font: [parseFloat(getComputedStyle(link).fontSize), parseFloat(getComputedStyle(rule).fontSize)], bg: getComputedStyle(rule).backgroundColor }; })()`);
+    assert.ok(sizes.rule / sizes.link <= 0.85 && sizes.font[1] / sizes.font[0] <= 0.85, `a rule is about 20% smaller than a link: ${JSON.stringify(sizes)}`);
+    const [r, g, b] = sizes.bg.match(/\d+/g).map(Number);
+    assert.ok(b > r + 15 && b >= g, `and light blue: ${sizes.bg}`);
+    assert.equal(await page.run(`document.querySelectorAll('#street-settings .pk-band-name').length`), 0, 'nothing is written beside a row');
+    assert.ok(!/\b(LINKS|RULES|WORKS OUT)\b/i.test(await page.run(`document.querySelector('#street-settings .ss-picks').innerText`)), 'neither the word Links nor Rules');
+    // the choice is the person's, kept in the browser
+    await page.run(`location.reload()`);
+    await page.until(`window.street && window.street.plan()`, 'the street again');
+    await page.run(`document.getElementById('street-gear').click()`);
+    await page.until(`document.querySelector('[data-picks-mode][aria-pressed="true"]')?.dataset.picksMode === 'advanced'`, 'advanced is remembered');
+  } finally { await page.close(); app.stop(); }
+});

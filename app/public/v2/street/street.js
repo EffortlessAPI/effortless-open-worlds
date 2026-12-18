@@ -1551,13 +1551,19 @@
     return [about, needs.length && p.kind !== 'rule' ? words('town-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
   };
   let lastPicks = null;
+  const wordsOr = (key, fallback) => lastView?.texts?.[key] ?? fallback;
+  // Simple or advanced is the person's own way of looking at the box, so it stays in this browser (it is not the town's).
+  const pickMode = () => { try { return localStorage.getItem('towns.street.picks') === 'advanced' ? 'advanced' : 'simple'; } catch { return 'simple'; } };
   const picksHtml = () => {
     if (!lastView?.properties || !lastView.rules || !lastView.definitions) return '';
     const P = lastPicks = Tools.picks(lastView), kept = P.all.filter((p) => p.kind !== 'rule');
     const chip = (p) => { const held = p.on && p.heldBy.length > 0; return `<label class="pk pk-${p.kind}${p.on ? ' on' : ''}${held ? ' held' : ''}" title="${esc(pickAbout(p))}"><input type="checkbox" data-pick="${esc(p.id)}" ${p.on ? 'checked' : ''} ${held ? 'disabled' : ''}>${p.kind === 'rule' ? `<i>${esc(p.glyph)}</i>` : p.kind === 'class' ? '<i>≡</i>' : ''}${esc(p.label)}</label>`; };
-    const band = (key, items) => (items.length ? `<div class="pk-band"><span class="pk-band-name">${esc(words(key))}</span>${items.map(chip).join('')}</div>` : '');
-    return `<div class="ss-picks"><div class="ss-head"><b>${esc(words('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="ss-count">${kept.filter((p) => p.on).length} of ${kept.length}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-picks-all title="${esc(words('props-all-title'))}">${esc(words('town-group-all'))}</button><button type="button" class="linkish" data-picks-none title="${esc(words('props-none-title'))}">${esc(words('town-group-none'))}</button></span></div>` +
-      P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('town-group-carried-about') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'town-group-carried' : 'town-group-other'))}</b>${band('pick-band-links', g.facts)}${band('pick-band-rules', g.rules)}${band('pick-band-classes', g.classes)}</div>`).join('') + '</div>';
+    // No labels: a link is a round teal pill, a rule a small light-blue one (80% of its size) on a blue rail, a class the town works out a small dashed lavender one on a violet
+    // rail. A person who only wants the basic settings sees the links alone (the rules still apply; they are just not listed).
+    const advanced = pickMode() === 'advanced';
+    const band = (kind, items) => (items.length ? `<div class="pk-row pk-row-${kind}">${items.map(chip).join('')}</div>` : '');
+    return `<div class="ss-picks"><div class="ss-head"><b>${esc(words('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="ss-count">${kept.filter((p) => p.on).length} of ${kept.length}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-picks-all title="${esc(words('props-all-title'))}">${esc(words('town-group-all'))}</button><button type="button" class="linkish" data-picks-none title="${esc(words('props-none-title'))}">${esc(words('town-group-none'))}</button></span></div><span class="ss-mode" role="group" aria-label="${esc(wordsOr('street-picks-mode', 'How much to show'))}"><button type="button" data-picks-mode="simple" aria-pressed="${!advanced}">${esc(wordsOr('street-picks-simple', 'Simple'))}</button><button type="button" data-picks-mode="advanced" aria-pressed="${advanced}">${esc(wordsOr('street-picks-advanced', 'Advanced'))}</button></span>` +
+      P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('town-group-carried-about') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'town-group-carried' : 'town-group-other'))}</b>${band('links', g.facts)}${advanced ? band('rules', g.rules) + band('classes', g.classes) : ''}</div>`).join('') + '</div>';
   };
   const togglePicks = (ids, on) => {
     const { ops } = Tools.pickOps(lastView, ids, on);
@@ -1585,6 +1591,7 @@
   $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
   $('street-settings').addEventListener('click', (e) => {
     const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
+    const mode = t.closest('[data-picks-mode]'); if (mode) { try { localStorage.setItem('towns.street.picks', mode.dataset.picksMode); } catch { /* not kept */ } return renderSettings(); }
     const pk = t.closest('input[data-pick]'); if (pk) return pk.disabled ? undefined : togglePicks([pk.dataset.pick], pk.checked);
     if (t.closest('[data-picks-all], [data-picks-none]')) return togglePicks(lastPicks.all.filter((p) => p.kind !== 'rule').map((p) => p.id), !!t.closest('[data-picks-all]'));
     if (t.closest('[data-saved]')) { fromAddress = false; off = townOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
