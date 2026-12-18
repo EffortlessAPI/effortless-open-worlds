@@ -1,11 +1,11 @@
 # Findings from the session this project started from
 
-[`conversation.txt`](conversation.txt) is the transcript of the chat session that led to this
-project. It is a raw record: positions are stated, challenged and reversed in order, so a
-passage read alone can say the opposite of where the session ended. This file is the digest.
-Read it first, and go to the transcript for the detail.
+This is the digest of the chat session that led to this project. The transcript itself was a raw
+record: positions are stated, challenged and reversed in order, so a passage read alone can say
+the opposite of where the session ended. It was taken out of the repository on 2026-12-17, with
+the post that pointed at the article; this file is what is kept.
 
-- Line numbers refer to `conversation.txt`, which is unchanged.
+- Line numbers refer to that transcript.
 - The transcript starts partway through the session. The earliest tests (the approvals test,
   the "unknown agent" test, the list of eight gaps) are referred to but not shown.
 - The session's own scripts were never added to the repo, so its results are as the session
@@ -127,7 +127,7 @@ eight conclusions matches hers instead of asserting it, and credit her material.
 
 | Result | In this repo? |
 |---|---|
-| The South Park model, its engines and its agreement with her page | Yes. The tests are listed under "Does it behave like her page?" in the README. The session's own first rulebook is in [`bootstrap/`](bootstrap/). |
+| The South Park model, its engines and its agreement with her page | Yes. The tests are listed under "Does it behave like her page?" in the README. The session's own first rulebook is no longer in the repository. |
 | The schema-level tests against HermiT (194 questions) | The session's four scripts (200–211) are not in the repo. New tests of the same claims are: [`session-tests/schema-el/`](session-tests/schema-el/) and [`session-tests/schema-alc/`](session-tests/schema-alc/). |
 | The Pizza comparison | The session's rulebook, workbook and scripts (319–335) are not in the repo. A new model of the same published file is: [`session-tests/pizza/`](session-tests/pizza/). |
 | The open-world tests before the transcript starts | The session's are not recorded. A new test of the same claims is: [`session-tests/open-world/`](session-tests/open-world/). |

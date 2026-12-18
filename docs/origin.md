@@ -104,8 +104,7 @@ ontology stack answers: open-world conclusions, schema-level reasoning against H
 no data, the Pizza tutorial ontology, and then a first South Park rulebook.
 [`FINDINGS.md`](../FINDINGS.md) is the digest: each claim, its test, the result, the limits
 recorded with it, and which results can be checked from this repo. The transcript itself is
-[`conversation.txt`](../conversation.txt); it reverses several of its own early positions, so
-read the digest first.
+not in the repository.
 
 The session's scripts were not kept, so [`session-tests/`](../session-tests/README.md) tests the
 same claims again (2026-12-01): 65 of 65 open-world answers, 169 of 169 and 25 of 25
