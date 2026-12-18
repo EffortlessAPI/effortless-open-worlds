@@ -203,16 +203,17 @@ test('the gear has the big school size, and changing it changes which schools ar
     await page.until(`document.querySelector('#street-settings [data-size]')`, 'the size');
     const size = Number(await page.run(`document.querySelector('#street-settings [data-size]').textContent`));
     assert.equal(size, (await townNow(app)).world.BigSchoolMinSize, 'it says the town\'s setting');
-    const students = () => page.run(`window.street.plan().schools.map((s) => s.students)`);
-    const big = () => page.run(`window.street.plan().schools.map((s) => s.big)`);
-    const [n] = await students();
-    // one more than the school has: no longer big; back down to the number it has: big again
-    for (let i = size; i < n + 1; i++) await page.run(`document.querySelector('#street-settings [data-size-step="1"]').click()`);
-    await page.until(`window.street.plan().schools[0].big === false`, 'not big at one more than it has');
-    assert.equal((await townNow(app)).world.BigSchoolMinSize, n + 1, 'the town\'s setting moved');
+    const settled = async (want) => { const until = Date.now() + 10000; while ((await townNow(app)).world.BigSchoolMinSize !== want && Date.now() < until) await new Promise((r) => setTimeout(r, 200)); return (await townNow(app)).world.BigSchoolMinSize; };
+    const agree = async (min, why) => { const got = await page.run(`window.street.plan().schools.map((s) => [s.students, s.big])`); assert.deepEqual(got.map(([n, b]) => b), got.map(([n]) => n >= min), why); };
+    await agree(size, 'at the town\'s size, a school is big when it has that many students');
+    await page.run(`document.querySelector('#street-settings [data-size-step="1"]').click()`);
+    assert.equal(await settled(size + 1), size + 1, 'one more: the town\'s setting moved');
+    await page.until(`document.querySelector('#street-settings [data-size]').textContent === '${size + 1}'`, 'and the box says so');
+    await agree(size + 1, 'and which schools are big follows it');
+    assert.ok((await unsaved(app)) > 0, 'an unsaved change, like any other');
     await page.run(`document.querySelector('#street-settings [data-size-step="-1"]').click()`);
-    await page.until(`window.street.plan().schools[0].big === true`, 'big at the number it has');
-    assert.equal((await unsaved(app)) > 0, true, 'an unsaved change, like any other');
+    assert.equal(await settled(size), size, 'one fewer: back');
+    await agree(size, 'and so are the big schools');
     // the big school off: no size to choose
     await page.run(`document.querySelector('#street-settings input[data-feature="bigSchool"]').click()`);
     await page.until(`!document.querySelector('#street-settings [data-size]')`, 'no size while the big school is not drawn');

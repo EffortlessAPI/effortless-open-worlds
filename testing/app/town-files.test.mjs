@@ -153,7 +153,7 @@ test('a portrait is a description, drawn as a picture that still holds the descr
 // ASCII Town is named for keyboard symbols and drawn in colour (owner, 2026-12-18: "make ascii town all ascii characters ... use the characters (like caret) that will
 // make good names - but all keyboard symbols": not the symbol, "the NAME of the symbol ... Like Caret - not like ^"; and "the avatars can also use many colors ...
 // make them colorfully identifiable"): every person and place is named for a symbol on a keyboard, in plain ASCII, and every portrait has an ink of its own.
-const SYMBOLS = ['Ampersand', 'Asterisk', 'Backtick', 'Bang', 'Caret', 'Colon', 'Comma', 'Dash', 'Dollar', 'Dot', 'Equals', 'Hash', 'Hyphen', 'Percent', 'Pipe', 'Plus', 'Quote', 'Semicolon', 'Slash', 'Tilde', 'Underscore'];
+const SYMBOLS = ['Ampersand', 'Asterisk', 'Backtick', 'Bang', 'Bracket', 'Caret', 'Colon', 'Comma', 'Dash', 'Dollar', 'Dot', 'Equals', 'Hash', 'Hyphen', 'Percent', 'Pipe', 'Plus', 'Quote', 'Semicolon', 'Slash', 'Tilde', 'Underscore'];
 test('ASCII Town is named for keyboard symbols and draws each in a colour of their own', () => {
   const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'ascii-town.town.json'), 'utf8'));
   const everybody = [...file.individuals, ...file.portraits];
