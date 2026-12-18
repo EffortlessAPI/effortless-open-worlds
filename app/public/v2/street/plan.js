@@ -120,17 +120,19 @@
       return true;
     };
     const why = new Map(people.map((p) => [p.id, []]));
+    // The same reasons, short and each about the person who has it (a chip in the popup of the house number): `why` is the sentences, `reasons` is what each person is.
+    const reasons = new Map(people.map((p) => [p.id, []]));
     const atAddress = new Map();
     for (const p of people) { const a = addressOf.get(p.id); if (a) { const k = addressKey(a); if (!atAddress.has(k)) atAddress.set(k, []); atAddress.get(k).push(p.id); } }
     for (const [k, members] of atAddress) { groupAddress.set(find(members[0]), k); for (const m of members.slice(1)) join(m, members[0]); }
     for (const p of people) {
       const id = p.id;
       for (const s of spouses.get(id)) {
-        if (join(id, s)) why.get(id).push(`spouse of ${label(s)}: they live together`);
-        else why.get(id).push(`spouse of ${label(s)}, but they say different addresses: each lives at the one they say`);
+        if (join(id, s)) { why.get(id).push(`spouse of ${label(s)}: they live together`); reasons.get(id).push(`spouse of ${label(s)}`); }
+        else { why.get(id).push(`spouse of ${label(s)}, but they say different addresses: each lives at the one they say`); reasons.get(id).push(`spouse of ${label(s)}, at another address`); }
       }
     }
-    for (const p of people) { const a = addressOf.get(p.id); if (a) why.get(p.id).push(`lives at ${a}`); }
+    for (const p of people) { const a = addressOf.get(p.id); if (a) { why.get(p.id).push(`lives at ${a}`); reasons.get(p.id).push(`says ${a}`); } }
     const isParent = new Set([...parentsOf.values()].flat());
     const sharedWith = new Map();                       // child -> the people whose houses they may live in, the first being the default
     for (const p of people) {
@@ -139,12 +141,14 @@
       if (!parents.length) continue;
       if (addressOf.has(id)) {
         why.get(id).push(`child of ${parents.map(label).join(' and ')}, but says they live at ${addressOf.get(id)}${school}`);
-        for (const home of parents) why.get(home).push(`${label(id)}, a child, says they live at ${addressOf.get(id)}`);   // so a parent is never told they have nobody in town
+        reasons.get(id).push(`child of ${parents.map(label).join(' and ')}`, ...(attends.has(id) ? [`goes to ${label(attends.get(id))}`] : []));
+        for (const home of parents) { why.get(home).push(`${label(id)}, a child, says they live at ${addressOf.get(id)}`); reasons.get(home).push(`parent of ${label(id)}`); }   // so a parent is never told they have nobody in town
         continue;
       }
       if (isParent.has(id)) {
         why.get(id).push(`child of ${parents.map(label).join(' and ')}, but a parent too: lives with their own family${school}`);
-        for (const home of parents) why.get(home).push(`${label(id)} has a family of their own: a grandparent lives alone`);
+        reasons.get(id).push(`child of ${parents.map(label).join(' and ')}`, 'a parent too: has a family of their own', ...(attends.has(id) ? [`goes to ${label(attends.get(id))}`] : []));
+        for (const home of parents) { why.get(home).push(`${label(id)} has a family of their own: a grandparent lives alone`); reasons.get(home).push(`parent of ${label(id)}`); }
         continue;
       }
       // Every house the child may live in: each parent's (a parent's spouse is in it too, whatever else is true).
@@ -154,9 +158,12 @@
       join(id, houses[0]);
       why.get(id).push(`child of ${label(houses[0])}${school}: lives at home`);
       why.get(houses[0]).push(`${label(id)}, a child${school ? ' who goes to ' + label(attends.get(id)) : ''}, lives here`);
+      reasons.get(id).push(`child of ${label(houses[0])}`, ...(attends.has(id) ? [`goes to ${label(attends.get(id))}`] : []), 'lives at home');
+      reasons.get(houses[0]).push(`parent of ${label(id)}`);
       if (houses.length > 1) {
         sharedWith.set(id, houses);
         why.get(id).push(`their parents live in two houses: ${label(id)} is at ${houses.map(label).join(' or ')}'s house, by chance`);
+        reasons.get(id).push(`parents in two houses: here by chance`);
         for (const h of houses.slice(1)) why.get(h).push(`${label(id)} may be here: their parents live in two houses`);
       }
     }
@@ -179,7 +186,7 @@
     households.forEach((h, i) => h.members.forEach((m) => homeOf.set(m, i)));
 
     // Why somebody lives alone is said in the street's own words: nobody here is their parent, child or spouse.
-    for (const h of households) if (h.members.length === 1 && !why.get(h.members[0]).length) why.get(h.members[0]).push('no parent, child or spouse in town: a house of their own');
+    for (const h of households) if (h.members.length === 1 && !why.get(h.members[0]).length) { why.get(h.members[0]).push('no parent, child or spouse in town: a house of their own'); reasons.get(h.members[0]).push('a house of their own'); }
 
     // The houses a child may be at, as indexes of `households` (the default one first), for each child whose parents live in two houses.
     const shared = {};
@@ -214,7 +221,7 @@
       people: people.map((p) => ({ id: p.id, label: p.label, image: p.image ?? null, bigSchool: atBig.has(p.id) && busOf.get(attends.get(p.id)) === true, student: isStudent.has(p.id) && draws('studentCap'),
         color: colorOf.get(p.id) ?? null, grade: gradeOf(p.id), juggler: jugglers.has(p.id), address: addressOf.get(p.id) ?? null })),
       households, schools,
-      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
+      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), reasons: Object.fromEntries(reasons), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };
 });

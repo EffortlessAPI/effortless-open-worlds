@@ -211,12 +211,21 @@ html.in-frame .unknowns { right: 54px; }
 .school, .building { cursor: pointer; }
 
 /* The popup that says why an indicator is there: a card with an arrow to the thing, like the account popup but on hover. */
-.why-pop { position: absolute; z-index: 20; width: 250px; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 8px 22px rgb(0 0 0 / 0.28); font: 500 12.5px/1.4 Figtree, system-ui, sans-serif; }
+.why-pop { position: absolute; z-index: 20; width: 280px; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 8px 22px rgb(0 0 0 / 0.28); font: 500 12.5px/1.4 Figtree, system-ui, sans-serif; }
 .why-pop[hidden] { display: none; }
 .why-pop::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 1.5px solid #1c2a3a; border-bottom: 1.5px solid #1c2a3a; transform: translateX(-50%) rotate(45deg); }
 .why-pop.below::after { bottom: auto; top: -8px; transform: translateX(-50%) rotate(225deg); }
 .why-head { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
-.why-text { margin: 0; white-space: pre-line; }
+.why-lead { margin: 0; }
+.why-facts, .why-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.why-facts:empty { display: none; }
+.why-facts i, .why-chips i { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #eef3f8; border: 1px solid #cdd8e3; color: #33475b; }
+.why-rows:empty { display: none; }
+.why-rows { margin-top: 8px; display: grid; gap: 7px; }
+.why-who { display: flex; align-items: flex-start; gap: 8px; }
+.why-who b { font-size: 12.5px; }
+.why-who .why-chips { margin-top: 3px; }
+.why-av { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; display: grid; place-items: center; color: #fff; font: 800 13px/1 Figtree, system-ui, sans-serif; border: 1.5px solid #1c2a3a; background: #eef3f8; }
 .why-extra:empty { display: none; }
 .why-size { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .why-size button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid #1c2a3a; background: #fff; font: 800 14px/1 Figtree, system-ui, sans-serif; cursor: pointer; }

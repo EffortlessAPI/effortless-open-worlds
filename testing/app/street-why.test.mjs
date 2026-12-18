@@ -17,28 +17,29 @@ test('the address plate, the juggler\'s hat and balls, the student\'s cap, the B
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.querySelector('.address-indicator')`, 'the street');
-    const texts = (sel) => page.run(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((t) => t.dataset.whyText)`);
+    const texts = (sel) => page.run(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((t) => JSON.parse(t.dataset.why))`);
     // the household: on the plate, saying why each of them lives there; and not on the house as a whole
     const plates = await texts('.address-indicator');
-    assert.ok(plates.length > 0 && plates.every((t) => /live[s]? here/.test(t) && t.includes('\n')), `each plate describes its household: ${plates}`);
+    assert.ok(plates.length > 0 && plates.every((t) => /live[s]? here/.test(t.lead) && t.rows.length > 0 && t.rows.every((r) => r.chips.length > 0)), `each plate lists its household, each with their reasons: ${JSON.stringify(plates)}`);
     assert.equal(await page.run(`document.querySelectorAll('.house > title').length`), 0, 'the house itself has no hover');
     // the juggler: the hat and the balls, each its own
     const jug = [...await texts('.person .clown'), ...await texts('.person .balls')];
-    assert.ok(jug.length >= 2 && jug.every((t) => /juggles: is juggler is true/.test(t)), `the hat and the balls say why: ${jug}`);
+    assert.ok(jug.length >= 2 && jug.every((t) => t.facts.includes('is juggler: true') && /juggle/.test(t.lead)), `the hat and the balls say why: ${JSON.stringify(jug)}`);
     // a juggler wears the balls at the bottom left of the picture, a bus badge's other side
     const side = await page.run(`(() => { const b = document.querySelector('.person .juggle-badge'); if (!b) return null; const r = b.getBoundingClientRect(), ring = b.closest('.person').querySelector('.ring').getBoundingClientRect(); return { left: r.x + r.width / 2 < ring.x + ring.width / 2, below: r.y + r.height / 2 > ring.y + ring.height / 2 }; })()`);
     assert.deepEqual(side, { left: true, below: true }, 'the juggler wears the balls at the bottom left');
     // a student's cap
     const caps = await texts('.person .student-badge');
-    assert.ok(caps.length > 0 && caps.every((t) => /is a Student: the town says so/.test(t)), `the cap says why: ${caps}`);
+    assert.ok(caps.length > 0 && caps.every((t) => /The town says so/.test(t.lead) && t.facts.includes('is a Student')), `the cap says why: ${JSON.stringify(caps)}`);
     assert.equal(await page.run(`document.querySelectorAll('.why-target title, .address-indicator title, .neon title, .fight title').length`), 0, 'none of them is a tooltip');
     // pointed at, the plate opens a popup of its own with an arrow to it, above or below it, and it goes when the pointer leaves
     const at = (sel, n = 0) => page.run(`(() => { const r = document.querySelectorAll(${JSON.stringify(sel)})[${n}].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     const [px, py] = await at('.address-indicator');
     await page.hover(px, py);
     await page.until(`!document.getElementById('why-pop').hidden`, 'the popup');
-    assert.equal(await page.run(`document.querySelector('#why-pop .why-head').textContent`), 'Why they live here');
-    assert.match(await page.run(`document.querySelector('#why-pop .why-text').textContent`), /live[s]? here/);
+    assert.match(await page.run(`document.querySelector('#why-pop .why-head').textContent`), /\d+ .+/, 'headed by the address');
+    assert.match(await page.run(`document.querySelector('#why-pop .why-lead').textContent`), /live[s]? here/);
+    assert.ok(await page.run(`document.querySelectorAll('#why-pop .why-who').length > 0 && document.querySelectorAll('#why-pop .why-who .why-chips i').length > 0 && document.querySelectorAll('#why-pop .why-av').length > 0`), 'a row for each person: a picture, a name, and their reasons as chips');
     const geo = await page.run(`(() => { const p = document.getElementById('why-pop').getBoundingClientRect(), a = document.querySelector('.address-indicator').getBoundingClientRect(); return { above: p.bottom <= a.top + 1, below: p.top >= a.bottom - 1, arrow: parseFloat(getComputedStyle(document.getElementById('why-pop')).getPropertyValue('--arrow-x')), width: p.width, ax: a.x + a.width / 2 - p.x }; })()`);
     assert.ok(geo.above || geo.below, 'the popup is beside the plate, not over it');
     assert.ok(Math.abs(geo.arrow - geo.ax) < 16 || geo.arrow === 14 || geo.arrow === geo.width - 14, `its arrow points at the plate (${geo.arrow} vs ${geo.ax})`);
@@ -47,7 +48,8 @@ test('the address plate, the juggler\'s hat and balls, the student\'s cap, the B
     await page.hover(nearby[0], nearby[1]);
     await new Promise((r) => setTimeout(r, 400));
     assert.equal(await page.run(`document.getElementById('why-pop').hidden`), false, 'still open 25 px from it');
-    await page.hover(5, 400);
+    const far = await page.run(`(() => { const p = document.getElementById('why-pop').getBoundingClientRect(), a = document.querySelector('.address-indicator').getBoundingClientRect(); const dist = (x, y, r) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); return [[5, 5], [1290, 5], [5, 890], [1290, 890]].sort((u, v) => Math.min(dist(v[0], v[1], p), dist(v[0], v[1], a)) - Math.min(dist(u[0], u[1], p), dist(u[0], u[1], a)))[0]; })()`);
+    await page.hover(far[0], far[1]);
     await page.until(`document.getElementById('why-pop').hidden`, 'the popup goes');
     // the BIG sign, once the town says a school is big (one student is enough): its popup has the size, and changing it there makes the school small and big again
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
@@ -55,7 +57,7 @@ test('the address plate, the juggler\'s hat and balls, the student\'s cap, the B
     const [nx, ny] = await at('.neon');
     await page.hover(nx, ny);
     await page.until(`!document.getElementById('why-pop').hidden && document.querySelector('#why-pop .why-head').textContent === 'Bremen Elementary: BIG school'`, 'the BIG popup');
-    assert.match(await page.run(`document.querySelector('#why-pop .why-text').textContent`), /This school is big because it has \d+ students?, and the town says a school with at least 1 is big/);
+    assert.match(await page.run(`document.querySelector('#why-pop .why-lead').textContent`), /This school is big because it has \d+ students?, and the town says a school with at least 1 is big/);
     const size = () => page.run(`document.querySelector('#why-pop .why-size b').textContent`);
     assert.equal(await size(), '1');
     const press = async (step) => { const [x, y] = await at(`#why-pop [data-why-step="${step}"]`); await page.click(x, y); };

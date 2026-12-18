@@ -316,9 +316,10 @@
   }
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
   // An indicator says WHY it is there in a popup of its own (owner, 2026-12-18: "not hints or tooltips ... a bespoke popup (like the user popup, but on hover) with an arrow
-  // pointing to the thing itself, and an explanation"). The element carries what to say (data-why-head, data-why-text); the school's size sign and count carry the school
+  // pointing to the thing itself, and an explanation"). The element carries what to say (data-why: a head, a lead sentence, chips and the people it is about); the school's size sign and count carry the school
   // (data-why-school), whose popup is drawn live from the plan and has the size stepper in it. See the popup near the end of this file.
-  const why = (el, head, text) => { el.classList.add('why-target'); el.dataset.whyHead = head; el.dataset.whyText = text; return el; };
+  // `lead` is one short sentence; `facts` are small chips (what is true that makes it so); `rows` are the people it is about, each with their own chips.
+  const why = (el, head, lead, { facts = [], rows = [] } = {}) => { el.classList.add('why-target'); el.dataset.why = JSON.stringify({ head, lead, facts, rows }); return el; };
   const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
   // The pencil of a school or any other building, as a person's has: pointed at (or pressed) it opens that individual's card right beside it, the town page's own.
@@ -472,7 +473,7 @@
     mk('rect', { class: 'plate', x: s.cx - 38, y: top, width: 76, height: 28, rx: 4 }, n);
     mk('rect', { class: 'tube', x: s.cx - 35, y: top + 3, width: 70, height: 22, rx: 3 }, n);
     const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'EMPTY';
-    why(n, 'EMPTY', `${s.label} is empty: no student attends it (nobody is stated to attend it). Drop somebody here and they will.`);
+    why(n, `${s.label}: EMPTY`, 'Nobody attends it, so the building is empty. Drop somebody here and they will.', { facts: ['0 students'] });
   }
 
   // Trees and shrubs fill the yard behind the second row and beside the buildings, in the same places every time for the same street, never in
@@ -647,15 +648,11 @@
         mk('rect', { class: 'address-plate', x: h.cx - plateW / 2, y: h.top - 25, width: plateW, height: 17, rx: 4 }, plate);
         const t = mk('text', { class: 'address', x: h.cx, y: h.top - 12.5 }, plate); t.textContent = text;
         // Why these people live here (hover the plate, not the house): each one's reason, as the plan decided it from the town's facts.
-        why(plate, 'Why they live here', householdWhy(h));
+        why(plate, h.address, h.members.length === 1 ? 'One person lives here:' : `${h.members.length} people live here:`, { rows: h.members.map((m) => ({ id: m, chips: plan.reasons?.[m] ?? [] })) });
       }
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
     // The household in words (hover the address plate, not the house): why these people live at this address, each one's reason as the plan decided it from the town's facts.
-    function householdWhy(h) {
-      const label = (id) => plan.people.find((q) => q.id === id)?.label ?? id;
-      return `${h.address}: ${h.members.map(label).join(', ')} ${h.members.length === 1 ? 'lives' : 'live'} here.\n` + h.members.map((m) => `${label(m)}: ${(plan.why[m] || []).join('; ') || 'lives here'}`).join('\n');
-    }
     // The park: a playground of the street's own to the right of the houses, with a sign (the friends who go to a school play here after it).
     { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').textContent = 'The park: the friends who go to a school play here after it'; }
     { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = 'Park'; }
@@ -783,10 +780,10 @@
         mk('polygon', { points: '-4.6,-34 4.6,-34 3,-40 -3,-40', fill: '#ffd84a' }, clown);
         mk('ellipse', { cx: 0, cy: -13, rx: 13, ry: 3.4, fill: '#4b32c3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
         mk('circle', { cx: 0, cy: -47, r: 4.6, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
-        why(clown, 'Juggling', `${q.label} juggles: is juggler is true of them, so in the afternoon they juggle beside the park in a clown hat, and ignore their friends.`);
+        why(clown, 'Juggling', 'In the afternoon they juggle beside the park in a clown hat, and ignore their friends.', { facts: ['is juggler: true'], rows: [{ id: q.id }] });
         const balls = mk('g', { class: 'balls', display: 'none' }, g);
         for (const fill of ['#e53935', '#3b8ee8', '#46b36b']) mk('circle', { r: 4.2, fill, stroke: '#1c2a3a', 'stroke-width': 1.2 }, balls);
-        why(balls, 'Juggling', `${q.label} juggles: is juggler is true of them, so in the afternoon they juggle beside the park in a clown hat, and ignore their friends.`);
+        why(balls, 'Juggling', 'In the afternoon they juggle beside the park in a clown hat, and ignore their friends.', { facts: ['is juggler: true'], rows: [{ id: q.id }] });
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
@@ -824,7 +821,7 @@
         for (const wx of [-5.5, -1.3, 2.9]) mk('rect', { x: wx, y: -3.4, width: 3.2, height: 3.2, rx: 0.6, fill: '#ff6a00' }, b);
         for (const wx of [-4.2, 4.2]) mk('circle', { cx: wx, cy: 4.6, r: 1.9, fill: '#fff', stroke: '#ff6a00', 'stroke-width': 0.8 }, b);
       } else if (!q.bigSchool && badge) badge.remove();
-      { const t = p.g.querySelector('.badge'); if (t) { const sc = plan.schools.find((x) => x.big && x.students.includes(q.id)); why(t, 'The school bus', `${q.label} goes to ${sc ? sc.label : 'a big school'}, which is big: ${sc ? `${sc.students.length} students` : 'it has enough students'}${sc?.minSize != null ? ` and a school with at least ${sc.minSize} is big` : ''}. The school bus takes them there and back.`); } }
+      { const t = p.g.querySelector('.badge'); if (t) { const sc = plan.schools.find((x) => x.big && x.students.includes(q.id)); why(t, 'The school bus', `${sc ? sc.label : 'Their school'} is big, so the bus takes them there and back.`, { facts: [...(sc ? [`attends ${sc.label}`, `${sc.students.length} students`] : []), ...(sc?.minSize != null ? [`big from ${sc.minSize}`] : [])], rows: [{ id: q.id }] }); } }
       // A juggler wears three balls on a badge at the bottom left of their picture, beside where the bus is worn (owner, 2026-12-18).
       const jug = p.g.querySelector('.juggle-badge');
       if (q.juggler && !jug) {
@@ -834,7 +831,7 @@
         mk('circle', { cx: 5, cy: 3.4, r: 3.9, fill: '#3b8ee8', stroke: '#1c2a3a', 'stroke-width': 0.9 }, b);
         mk('circle', { cx: 0, cy: -4.4, r: 3.9, fill: '#46b36b', stroke: '#1c2a3a', 'stroke-width': 0.9 }, b);
       } else if (!q.juggler && jug) jug.remove();
-      { const t = p.g.querySelector('.juggle-badge'); if (t) why(t, 'Juggling', `${q.label} juggles: is juggler is true of them, so in the afternoon they juggle beside the park in a clown hat, and ignore their friends.`); }
+      { const t = p.g.querySelector('.juggle-badge'); if (t) why(t, 'Juggling', 'In the afternoon they juggle beside the park in a clown hat, and ignore their friends.', { facts: ['is juggler: true'], rows: [{ id: q.id }] }); }
       // A student (stated, or concluded by the town: Domain and range) wears a little graduation cap on a badge: their credentials, as the bus is
       // the big school's. Blue with a white rim, on the other side of the picture from the bus, so both can be worn.
       const cap = p.g.querySelector('.student-badge');
@@ -846,7 +843,7 @@
         mk('path', { d: 'M0 -3 L10.5 -0.5 V5', fill: 'none', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b);          // the tassel's cord
         mk('circle', { cx: 10.5, cy: 5.6, r: 1.5, fill: '#ffc400' }, b);
       } else if (!q.student && cap) cap.remove();
-      { const t = p.g.querySelector('.student-badge'); if (t) why(t, 'Student', `${q.label} is a Student: the town says so, stated or concluded because they attend a school, have a grade level or have a role.`); }
+      { const t = p.g.querySelector('.student-badge'); if (t) why(t, 'Student', 'The town says so: stated, or concluded because they attend a school, have a grade level or have a role.', { facts: [...(plan.attends[q.id] ? [`attends ${plan.schools.find((x) => x.id === plan.attends[q.id])?.label ?? plan.attends[q.id]}`] : []), ...(q.grade != null ? [`grade ${q.grade}`] : []), 'is a Student'], rows: [{ id: q.id }] }); }
     }
   }
   // Dragging, in two ways. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out
@@ -936,19 +933,27 @@
   // indicator or in it, so what it holds can be used: a school's carries the size that makes a school big, and changing that makes the school big or small there and then.
   const pop = $('why-pop');
   let whyKey = null, whyEl = null, whyTimer = null;
-  const keyOf = (el) => (el.dataset.whySchool ? `school:${el.dataset.whySchool}` : `el:${el.dataset.whyHead}:${el.dataset.whyText}`);
+  const keyOf = (el) => (el.dataset.whySchool ? `school:${el.dataset.whySchool}` : `el:${el.dataset.why}`);
   function whyContent() {
     if (whyKey?.startsWith('school:')) {
       const sc = plan?.schools?.find((x) => x.id === whyKey.slice(7));
       if (!sc) return null;
       const n = sc.students.length, big = !!sc.big, w = world();
-      const text = `This school is ${big ? 'big' : 'small'} because it has ${n} student${n === 1 ? '' : 's'}` + (sc.minSize != null ? (big ? `, and the town says a school with at least ${sc.minSize} is big.` : `, and the town says a school needs at least ${sc.minSize} to be big.`) : '.') + (big ? ' A bus takes its children there and back.' : '');
+      const lead = `This school is ${big ? 'big' : 'small'} because it has ${n} student${n === 1 ? '' : 's'}` + (sc.minSize != null ? (big ? `, and the town says a school with at least ${sc.minSize} is big.` : `, and the town says a school needs at least ${sc.minSize} to be big.`) : '.');
       const size = sc.minSize != null && w && w.row.BigSchoolMinSize !== undefined
         ? `<div class="why-size"><span>${esc(words('street-bigsize-before'))}</span><button type="button" data-why-step="-1" aria-label="${esc(words('street-bigsize-fewer'))}"${Number(w.row.BigSchoolMinSize) <= 1 ? ' disabled' : ''}>-</button><b>${Number(w.row.BigSchoolMinSize)}</b><button type="button" data-why-step="1" aria-label="${esc(words('street-bigsize-more'))}"${Number(w.row.BigSchoolMinSize) >= 9 ? ' disabled' : ''}>+</button><span>${esc(words('street-bigsize-after'))}</span></div>` : '';
-      return { head: `${sc.label}: ${big ? 'BIG school' : 'small school'}`, text, extra: size };
+      return { head: `${sc.label}: ${big ? 'BIG school' : 'small school'}`, lead: lead + (big ? ' A bus takes its children there and back.' : ''), facts: [`${n} student${n === 1 ? '' : 's'}`, ...(sc.minSize != null ? [`big from ${sc.minSize}`] : []), big ? 'big school' : 'small school'], rows: [], extra: size };
     }
-    return whyEl ? { head: whyEl.dataset.whyHead, text: whyEl.dataset.whyText, extra: '' } : null;
+    if (!whyEl?.dataset.why) return null;
+    return { ...JSON.parse(whyEl.dataset.why), extra: '' };
   }
+  // A person in a popup: their picture (or their first letter on their colour), their name and what is true of them.
+  const whoHtml = (r, head) => {
+    const chips = (r.chips || []).filter((c) => c !== `says ${head}`);          // the address is the popup's own head
+    const q = plan?.people.find((x) => x.id === r.id); if (!q) return '';
+    const av = q.image ? `<img class="why-av" src="${esc(q.image)}" alt="">` : `<span class="why-av" style="background:${esc(q.color || '#8aa0b4')}">${esc(String(q.label).slice(0, 1))}</span>`;
+    return `<div class="why-who">${av}<div><b>${esc(q.label)}</b>${chips.length ? `<div class="why-chips">${chips.map((c) => `<i>${esc(c)}</i>`).join('')}</div>` : ''}</div></div>`;
+  };
   function whyPlace() {
     if (pop.hidden || !whyEl) return;
     const scene = pop.parentElement.getBoundingClientRect(), a = whyEl.getBoundingClientRect();
@@ -968,7 +973,9 @@
     } else if (!whyEl?.isConnected) return whyHide(true);
     const c = whyContent(); if (!c) return whyHide(true);
     pop.querySelector('.why-head').textContent = c.head;
-    pop.querySelector('.why-text').textContent = c.text;
+    pop.querySelector('.why-lead').textContent = c.lead;
+    pop.querySelector('.why-facts').innerHTML = (c.facts || []).map((f) => `<i>${esc(f)}</i>`).join('');
+    pop.querySelector('.why-rows').innerHTML = (c.rows || []).map((r) => whoHtml(r, c.head)).join('');
     pop.querySelector('.why-extra').innerHTML = c.extra;
     whyPlace();
   }
@@ -1400,7 +1407,7 @@
         c = mk('g', { class: 'fight', 'data-fight': key }, layers.fx);
         for (const [x, y, r] of [[-7, 2, 7], [6, 3, 8], [0, -5, 7.5], [-1, 7, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.2 }, c);
         for (const [x, y, k] of [[-14, -8, 1], [14, -6, 0.8], [3, -16, 0.9]]) mk('polygon', { class: 'star', points: '0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4', transform: `translate(${x} ${y}) scale(${k})`, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, c);
-        { const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id; why(c, 'Fighting', `${name(a)} and ${name(b)} are fighting: they are siblings (is sibling of), they live in the same house, and it is night.`); }
+        { const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id; why(c, 'Fighting', `${name(a)} and ${name(b)} fight at night.`, { facts: ['is sibling of', 'the same house', 'night'], rows: [{ id: a }, { id: b }] }); }
         fightClouds.set(key, c);
       }
       const k = 0.6 + 0.08 * Math.sin(now / 70);
