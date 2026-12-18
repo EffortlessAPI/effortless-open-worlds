@@ -101,7 +101,7 @@ function same(tables, hub, where) {
   assert.equal(tables.conclusions - defined, hub.conclusions, `${where}: the conclusions counted (${defined} of the tables' are members of defined classes)`);
 }
 
-const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'engine', 'dist', 'erb_sdk.js')).href);
+const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'effortless-typescript', 'dist', 'erb_sdk.js')).href);
 
 // The classes the stored rulebook DEFINES (its ClassDefinitions rows) against the model that was written by hand
 // (town-model/), which computes the same three with formulas of its own. Each is named here once, with

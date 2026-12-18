@@ -674,36 +674,53 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
   } finally { await page.close(); app.stop(); }
 });
 
-test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
+test('the Postgres stop: the town\'s tables as a database tool shows them, one table at a time, without the candidate rows nothing uses; a fact is a box of its row', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   const page = await openPage(`${BASE}/v2/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
+  const listed = (name, count) => left(`d.querySelector('#model table.rows').dataset.table === '${name}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${count}`);
+  // The tables are the platform's, written from the stored rulebook: which table holds which kind of fact is their own contract's to say.
+  const view = () => app.api('GET', '/api/tables/view');
+  const source = async (term) => (await view()).tables.find((t) => t.name === 'ERBFactSources').rows.find((r) => r.Term === term && r.StatedField === 'IsStated');
+  const rowsOf = async (name) => (await view()).tables.find((t) => t.name === name).rows;
   try {
     await page.until(left(`d.querySelectorAll('#model-index [data-show-table]').length > 5 && !!d.querySelector('#model table.rows')`), 'the list of tables, and one table in view');
-    assert.equal(await page.run(left(`getComputedStyle(d.getElementById('tabs')).display`)), 'none', 'the whole model is the content: no tabs');
     assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows').length`)), 1, 'one table at a time');
     assert.ok(await page.run(left(`d.querySelector('[data-only-used]').checked`)), 'only the rows in use, to begin with');
+    assert.match(await page.run(left(`d.querySelector('#model .table-count').textContent`)), /computed by TypeScript/, 'and the page says which engine computed what it lists');
+    assert.ok(await page.run(left(`d.querySelectorAll('#model th.computed').length > 0 && d.querySelectorAll('#model td.computed [data-er-dag]').length > 0`)), 'a rule is a column: computed, and marked as the field it is');
     // A table of candidate rows: only the ones a fact uses are listed, and the page says how many are left out.
-    await show('Grandparenthoods');
-    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods'`), 'the grandparenthoods');
-    const all = (await app.api('GET', '/api/sdlaf')).tables.Grandparenthoods.rows.length;
-    assert.ok(all > 0);
-    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), 0, 'no rule is on, so no candidate grandparenthood is in use');
+    const grand = await source('isGrandparentOf');
+    await show(grand.TableName);
+    const all = (await rowsOf(grand.TableName)).length;
+    assert.ok(all > 0, 'the town has pairs a chain could make grandparent and grandchild');
+    await page.until(listed(grand.TableName, 0), 'the Property chain rule is off, so no candidate grandparent link is in use');
     assert.match(await page.run(left(`d.querySelector('#model .table-count').textContent`)), new RegExp(`${all} candidate rows`));
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
-    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${all}`), 'with the filter off, every candidate row');
+    await page.until(listed(grand.TableName, all), 'with the filter off, every candidate row');
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
-    // A row edited on the left is on the graph at once: the chain rule, switched on in the Reasoning table.
+    // A rule switched on the graph beside it is the tables' at once: the chain rule concludes the grandparent links.
     await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="ChainIsOn"]').click() || true`));
-    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'the two grandparenthoods the chain rule concludes are now in use, and listed');
-    // A stored table: a row typed in on the left is a link on the graph.
-    await show('Friendships');
-    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Friendships' && !!d.querySelector('#model tr.new [data-new-cell="FriendA"]')`), 'the friendships, with a row to fill in');
-    await page.run(left(`(() => { const tr = d.querySelector('#model tr.new'); tr.querySelector('[data-new-cell="FriendshipId"]').value = 'Dax|isFriendOf|Tessa'; tr.querySelector('[data-new-cell="FriendA"]').value = 'Dax'; tr.querySelector('[data-new-cell="FriendB"]').value = 'Tessa'; tr.querySelector('[data-insert]').click(); return true; })()`));
-    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'the graph beside it draws the new friendship');
+    const held = async () => (await rowsOf(grand.TableName)).filter((r) => r[grand.HoldsField] === true).length;
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${grand.TableName}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length > 0`), 'the grandparent links the chain rule concludes are now in use, and listed');
+    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), await held());
+    // A fact is a row: two of the town's people picked in the friend table's new row are friends on the graph.
+    const friend = await source('isFriendOf'), town = await app.api('GET', '/api/town');
+    const people = town.individuals.filter((i) => town.isA.some((m) => m.individual === i.id && m.class === 'Person')).map((i) => i.id);
+    const [a, b] = people.flatMap((x) => people.map((y) => [x, y])).find(([x, y]) => x !== y && !town.links.some((l) => l.property === 'isFriendOf' && ((l.subject === x && l.object === y) || (l.subject === y && l.object === x))));
+    await show(friend.TableName);
+    const before = (await rowsOf(friend.TableName)).filter((r) => r[friend.HoldsField] === true).length;
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${friend.TableName}' && !!d.querySelector('#model tr.new [data-new="subject"]')`), 'the friend links, with a row to fill in');
+    await page.run(left(`(() => { const tr = d.querySelector('#model tr.new'); tr.querySelector('[data-new="subject"]').value = '${a}'; tr.querySelector('[data-new="object"]').value = '${b}'; tr.querySelector('[data-add-row]').click(); return true; })()`));
+    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="${a}|isFriendOf|${b}"]')`), 'the graph beside it draws the new friendship');
     assert.equal(await page.run(left(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown');
-    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'and the table lists it');
+    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length > ${before}`), 'and the table lists it, with what the Symmetric rule concludes from it');
+    // ... and its box, unticked, takes the fact back.
+    const friends = (await view()).tables.find((t) => t.name === friend.TableName);
+    const key = friends.rows.find((r) => r[friend.SubjectField] === a && r[friend.ObjectField] === b)[friends.key];
+    await page.run(left(`d.querySelector('#model table.rows tbody tr[data-key="${key}"] [data-says="${friend.StatedField}"]').click() || true`));
+    await page.until(inFrame('stop-town', `!d.querySelector('#graph .edge[data-edge="${a}|isFriendOf|${b}"]')`), 'unticked, the friendship is gone from the graph');
   } finally { await page.close(); app.stop(); }
 });

@@ -340,9 +340,9 @@ export function calcIndividualsIsEmptyBuilding(tc: IndividualsRow): boolean | nu
 
 /** Computes the IsPersonByDomain calculated field.
  *  TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
- *  Formula: =AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> "", {{HasFavoriteColor}} <> "", {{IsJuggler}} <> "")) */
+ *  Formula: =AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> "", {{HasFavoriteColor}} <> "", CONCAT({{IsJuggler}}, "") <> "")) */
 export function calcIndividualsIsPersonByDomain(tc: IndividualsRow): boolean | null {
-  return toBoolPtr(erbAnd(erbBool3(vBool(tc.domain_range_is_on)), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.is_sibling_of_as_subject_count), ">", vI(0))), erbBool3(erbIsNotBlank(vStr(tc.has_address))), erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), erbBool3(erbIsNotBlank(vBool(tc.is_juggler)))))));
+  return toBoolPtr(erbAnd(erbBool3(vBool(tc.domain_range_is_on)), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.is_sibling_of_as_subject_count), ">", vI(0))), erbBool3(erbIsNotBlank(vStr(tc.has_address))), erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS(""))))))));
 }
 
 /** Computes the IsPersonBySubclass calculated field.
@@ -410,9 +410,9 @@ export function calcIndividualsConclusionCount(tc: IndividualsRow): number | nul
 
 /** Computes the StatedCount calculated field.
  *  How many facts this row states.
- *  Formula: =IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> "", 1, 0) + IF({{HasAge}} <> "", 1, 0) + IF({{HasFavoriteColor}} <> "", 1, 0) + IF({{HasGradeLevel}} <> "", 1, 0) + IF({{HasRole}} <> "", 1, 0) + IF({{IsJuggler}} <> "", 1, 0) */
+ *  Formula: =IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> "", 1, 0) + IF({{HasAge}} <> "", 1, 0) + IF({{HasFavoriteColor}} <> "", 1, 0) + IF({{HasGradeLevel}} <> "", 1, 0) + IF({{HasRole}} <> "", 1, 0) + IF(CONCAT({{IsJuggler}}, "") <> "", 1, 0) */
 export function calcIndividualsStatedCount(tc: IndividualsRow): number | null {
-  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbIf(erbIsTrue(vBool(tc.is_stated_bandstand)), () => vI(1), () => vI(0)), erbIf(erbIsTrue(vBool(tc.is_stated_person)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_school)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_student)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_teacher)), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_address))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_age))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_grade_level))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_role))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vBool(tc.is_juggler))), () => vI(1), () => vI(0)))));
+  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbIf(erbIsTrue(vBool(tc.is_stated_bandstand)), () => vI(1), () => vI(0)), erbIf(erbIsTrue(vBool(tc.is_stated_person)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_school)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_student)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_teacher)), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_address))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_age))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_grade_level))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_role))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS("")))), () => vI(1), () => vI(0)))));
 }
 
 /** Computes every calculated field of the row in dependency order. */
@@ -1990,6 +1990,7 @@ export function loadTeachesLinksRows(file: string): TeachesLinksRow[] {
 
 /** A row in the ERBTables table. */
 export interface ERBTablesRow {
+  erb_table_id: string | null;
   table_name: string | null;
   ontology_role: string | null;
   ontology_label: string | null;
@@ -2015,6 +2016,7 @@ export interface ERBTablesRow {
 }
 
 const eRBTablesFieldTypes: Record<string, FieldType> = {
+  erb_table_id: "*string",
   table_name: "*string",
   ontology_role: "*string",
   ontology_label: "*string",
@@ -2962,8 +2964,8 @@ export const erbTables: TableSpec[] = [
       { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
     aggregations: [] },
   { name: "ERBTables", file: "erb_tables", rulebookRows: 13, fields: eRBTablesFieldTypes,
-    columns: { table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", rdfs_label: "RdfsLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", inverse_label: "InverseLabel", inverse_rdfs_label: "InverseRdfsLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_functional: "IsFunctional", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass" },
-    stored: ["table_name", "ontology_role", "ontology_label", "rdfs_label", "subject_field", "object_field", "value_field", "stated_field", "inverse_label", "inverse_rdfs_label", "inverse_stated_field", "is_symmetric", "is_transitive", "is_functional", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class"],
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", rdfs_label: "RdfsLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", inverse_label: "InverseLabel", inverse_rdfs_label: "InverseRdfsLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_functional: "IsFunctional", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass" },
+    stored: ["erb_table_id", "table_name", "ontology_role", "ontology_label", "rdfs_label", "subject_field", "object_field", "value_field", "stated_field", "inverse_label", "inverse_rdfs_label", "inverse_stated_field", "is_symmetric", "is_transitive", "is_functional", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],

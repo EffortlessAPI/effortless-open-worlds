@@ -740,6 +740,7 @@ SELECT
   t.description,                                                                -- What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch.
   t.street_feature_group,                                                       -- The group of the street's settings it is listed under.
   t.switch_field,                                                               -- The field of the Graphs row that switches the drawing on and off.
+  t.requires_property,                                                          -- The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.
   t.sort_order,                                                                 -- Position in the street's settings.
   calc_street_features_name(t.street_feature_id) AS name                        -- Order 1. The drawing, as the page words it.
 FROM street_features t;

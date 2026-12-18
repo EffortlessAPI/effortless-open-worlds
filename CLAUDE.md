@@ -123,7 +123,8 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   Every fact of a property is one row of the property's own table with one field that says it holds; the transitive
   rule is the rulebook's `closure` field (no rounds, any depth); the one row of `Reasoning` has a switch for each rule
   and each property and the totals, set from the stored rulebook's `Rules.IsEnabled` and `Properties.IsOutOfOntology`.
-  `town-tables/engine/` is its TypeScript engine and `town-tables/workbook/` the same formulas as a workbook.
+  `town-tables/` is laid out like any project the engines run: `effortless-typescript/` (with its compiled `dist/`),
+  `postgres-bootstrap/`, `effortless-owl/`, and `workbook/`, the same formulas as a workbook.
 - **`ERBFactSources` and `ERBCheckSources` are the contract** (tables of the generated rulebook): which table and
   field hold each kind of fact, which field says it was stated or is a conclusion, where each contradiction is
   reported. Whatever reads the generated tables reads those rows and names no table. It is what the hand-written
@@ -146,16 +147,46 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   for it. `node --test testing/tables/tables-form.test.mjs` holds it: the workbook unedited comes back as no change,
   one cell edited as that one change, and a rule, a property and a setting changed in the tables' one row are the
   stored rulebook's afterwards.
-- **The tables compute in the running app by their own engine** (`app/lib/tables-engine.mjs`; `GET /api/tables/facts`
-  and `GET /api/tables/rows`): the TypeScript the catalog's `rulebook-to-typescript` writes for the tables' fields.
-  While the fields are the build's it is `town-tables/engine/`; a kind of fact somebody adds is a new table, so the
-  engine is then written and compiled once into `.run/<port>/tables-engine/<what the fields say>/` and kept for the
-  process (a pure function of the fields: the same fields give the same engine). How an engine is compiled is
-  `app/lib/compile-engine.mjs`, the build step's too. Its answer is kept until a row changes, as the stored
-  rulebook's engines keep theirs. Nothing reads it yet but the test: it is what the Postgres stop and the street
-  will read. `node --test testing/tables/tables-engine.test.mjs` walks a running app through a rule switched, a fact
-  stated and taken away, a symmetric kind of fact added in the concept form and the big-school setting, and after
-  each holds the tables' engine to the stored rulebook's (it calls the catalog once, for the new kind).
+- **The tables are computed in the running app by every engine of the platform** (`app/lib/tables-engine.mjs`): they
+  are a rulebook, so they are run as the stored rulebook is, by `lib/engines.mjs` over a folder of what the catalog
+  generates from them (TypeScript, the Postgres views, the OWL and SHACL rules). While the tables' fields are the
+  build's the folder is `town-tables/`; a kind of fact somebody adds is a new table, so any other set of fields gets
+  `.run/tables-engine/<a name for what the fields say>/`, shared by every app started from this project, where each
+  engine's part is made by the catalog the first time that engine is asked (it needs the `effortless` command and
+  the network) and moved into place whole. Postgres has a database of the app's own, `<the app's database>_tables`,
+  copied from one loaded once for the fields (`erb_town_tables_<name>`); the app makes it, no build step does. The
+  engine is the request's (`X-ERB-Backend`), as for the stored rulebook. `GET /api/tables/facts`, `/rows` and `/view`
+  answer from it; `POST /api/tables/conformance` compares the engines cell for cell by the harness's own rule.
+  `node --test testing/tables/tables-engines.test.mjs` holds the three engines to each other after every kind of
+  change; `testing/tables/tables-engine.test.mjs` holds the tables to the stored rulebook's own engine.
+- **Two things the three engines taught the tool, both fixed in `rulebook-to-ontology` (v2026.12.18.1236)**: the
+  tables' `ERBTables` was keyed by `TableName`, so Postgres made up a key nothing could fill when rows were laid in
+  (it is keyed by `ERBTableId` now, as every table it writes is keyed by an `...Id`); and "this value column says
+  something" was `{{X}} <> ""`, which the OWL rules read as nothing said for a yes/no value (`is juggler: true`), so
+  the rules counted one stated fact fewer than Postgres and TypeScript and would have missed a class concluded from
+  it. A yes/no value is tested as `CONCAT({{X}}, "") <> ""`. Never test a boolean field's blank any other way in a
+  formula that has to agree on all three: `{{X}} = TRUE()` or `= FALSE()` reads a blank as FALSE everywhere.
+- **The generated reset script loads the database its ENVIRONMENT names before the one it is handed**
+  (`DATABASE_URL="${DATABASE_URL:-$1}"`). The app's environment names the app's own database, so a script run from
+  the app is given its target both ways (`database` in `tables-engine.mjs`): handed only the argument, it loaded the
+  tables' SQL into the app's own database.
+- **The Postgres stop is the town's tables** (`app/public/v2/stop-tables.html`, `GET /api/tables/view`): one table at
+  a time, every value computed by the engine picked in the header, the candidate rows nothing uses left out until
+  asked for. A stored cell that says a fact (the contract's `StatedField`, or a column the Schema rows say is a
+  property) is ticked or typed there, and a new row is two people picked for a link or a name for a newcomer; each
+  is sent as the fact it is (`/api/town/edit`). The page names no table.
+- **The stored rulebook is the town; the model's file is never laid over it** (2026-12-18). Until this date the app's
+  first look laid `town-model/`'s rulebook file over the rows ("the town model is the whole truth"). That file is
+  also where the model's rulebook editor saves a town in progress; on the owner's machine it no longer fitted the
+  stored rulebook's properties, the laying was refused and tried again on EVERY request (a copy of all rows, a
+  failure and two restores each time), and every row's version moved with every poll: every request was slow, a
+  built-in town opened as the default one, and the street said "The town changed six times while its tables were
+  being computed". `testing/app/stored-rulebook-is-the-town.test.mjs`. A look at how things stand must never move
+  `ws.version`: anything that asks about "the rows as they are" depends on it.
+- **The rulebook file is hashed only when it was written again** (`hashOnDisk` in `lib/hub.mjs`: by what the file
+  system says of the file). Every look asked several times whether the 5 MB file had been saved from outside, each
+  a read and a SHA-256; three frames of one stop page polling queued the server's one thread to over a second a poll.
+  `testing/app/poll-reads-file-once.test.mjs`.
 - **A page that shows the town asks `GET /api/town`, and changes it with `POST /api/town/edit`** (`townNow` in
   `app/server.js`). The answer is what holds in the town's tables, read through their own contract by the server
   (`facts` in `app/lib/tables-engine.mjs`: `links`, `isA`, `values`, each with whether it was stated or concluded and

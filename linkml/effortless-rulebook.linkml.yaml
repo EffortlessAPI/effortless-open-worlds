@@ -2334,6 +2334,9 @@ classes:
         description: The field of the Graphs row that switches the drawing on and off.
         range: string
         required: true
+      RequiresProperty:
+        description: 'The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town''s ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.'
+        range: string
       SortOrder:
         description: Position in the street's settings.
         range: integer

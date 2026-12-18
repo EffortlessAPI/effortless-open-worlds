@@ -43,7 +43,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Count | Số lượng attends links liên quan đến individual đó, chỉ tính các bản ghi thỏa điều kiện “attends holds”. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Đúng khi tất cả các điều kiện sau đều đúng: cờ “school” được bật và empty building count là 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Số lượng is sibling of links liên quan đến individual đó, chỉ tính các bản ghi là “sibling of holds”. | _How many isSiblingOf facts hold with this individual as their subject._ |
-| Is Person by Domain | Đúng khi tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0, has address có giá trị, has favorite color có giá trị hoặc is juggler có giá trị. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Person by Domain | Đúng khi tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Subclass is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
 | Is Person by Subclass | Đúng khi tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật. | _TRUE when this individual is a Person: stated, or concluded._ |
@@ -54,7 +54,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “student” được bật và cờ “stated student” không được bật. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “teacher” được bật và cờ “stated teacher” không được bật. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “bandstand concluded” được bật, cờ “big school” được bật, cờ “big school student” được bật, cờ “empty building” được bật, cờ “person concluded” được bật, cờ “school concluded” được bật, cờ “student concluded” được bật và cờ “teacher concluded” được bật. | _How many conclusions are counted on this row._ |
-| Stated Count | Được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật, cờ “stated person” được bật, cờ “stated school” được bật, cờ “stated student” được bật, cờ “stated teacher” được bật, has address có giá trị, has age có giá trị, has favorite color có giá trị, has grade level có giá trị, has role có giá trị và is juggler có giá trị. | _How many facts this row states._ |
+| Stated Count | Được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has age có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị. | _How many facts this row states._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
@@ -721,7 +721,7 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-15 Empty Building Count** | Trường “empty building count” của mỗi individual là số lượng attends links liên quan đến individual đó, chỉ tính các bản ghi thỏa điều kiện “attends holds”. |
 | **DR-16 Is Empty Building** | Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và empty building count là 0. |
 | **DR-17 Is Sibling of As Subject Count** | Trường “is sibling of as subject count” của mỗi individual là số lượng is sibling of links liên quan đến individual đó, chỉ tính các bản ghi là “sibling of holds”. |
-| **DR-18 Is Person by Domain** | Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0, has address có giá trị, has favorite color có giá trị hoặc is juggler có giá trị. |
+| **DR-18 Is Person by Domain** | Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị. |
 | **DR-19 Subclass is on** | Trường “subclass is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
 | **DR-20 Is Person by Subclass** | Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. |
 | **DR-21 Is Person** | Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật. |
@@ -732,7 +732,7 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-26 Is Student Concluded** | Mỗi individual được coi là “student concluded” nếu tất cả các điều kiện sau đều đúng: cờ “student” được bật và cờ “stated student” không được bật. |
 | **DR-27 Is Teacher Concluded** | Mỗi individual được coi là “teacher concluded” nếu tất cả các điều kiện sau đều đúng: cờ “teacher” được bật và cờ “stated teacher” không được bật. |
 | **DR-28 Conclusion Count** | Trường “conclusion count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “bandstand concluded” được bật, cờ “big school” được bật, cờ “big school student” được bật, cờ “empty building” được bật, cờ “person concluded” được bật, cờ “school concluded” được bật, cờ “student concluded” được bật và cờ “teacher concluded” được bật. |
-| **DR-29 Stated Count** | Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật, cờ “stated person” được bật, cờ “stated school” được bật, cờ “stated student” được bật, cờ “stated teacher” được bật, has address có giá trị, has age có giá trị, has favorite color có giá trị, has grade level có giá trị, has role có giá trị và is juggler có giá trị. |
+| **DR-29 Stated Count** | Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has age có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị. |
 | **DR-30 Name** | Trường “name” của mỗi is parent of links được tính bằng subject label, tiếp theo là “ is parent of ”, tiếp theo là object label. |
 | **DR-31 Is Child of is in** | Trường “is child of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “child of is in”. |
 | **DR-32 Is Parent of is in** | Trường “is parent of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “parent of is in”. |
@@ -944,7 +944,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Individuals.EmptyBuildingCount** | tổng hợp | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | công thức | `If(And(IsSchool, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | tổng hợp | `Count(IsSiblingOfLinks via Subject)` |
-| **Individuals.IsPersonByDomain** | công thức | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", IsJuggler <> ""))` |
+| **Individuals.IsPersonByDomain** | công thức | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.SubclassIsOn** | tra cứu | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
 | **Individuals.IsPersonBySubclass** | công thức | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | công thức | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
@@ -955,7 +955,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Individuals.IsStudentConcluded** | công thức | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | công thức | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | công thức | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | công thức | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(IsJuggler <> "", 1, 0)` |
+| **Individuals.StatedCount** | công thức | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | công thức | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | tra cứu | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | tra cứu | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

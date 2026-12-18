@@ -2737,6 +2737,8 @@ export interface StreetFeaturesRow {
   street_feature_group: string | null;
   /** The field of the Graphs row that switches the drawing on and off. */
   switch_field: string;
+  /** The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered. */
+  requires_property: string | null;
   /** Position in the street's settings. */
   sort_order: number;
   /** Order 1. The drawing, as the page words it. */
@@ -2750,6 +2752,7 @@ const streetFeaturesFieldTypes: Record<string, FieldType> = {
   description: "string",
   street_feature_group: "*string",
   switch_field: "string",
+  requires_property: "*string",
   sort_order: "int",
   name: "*string",
 };
@@ -4420,7 +4423,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTexts", file: "town_texts", rulebookRows: 347, fields: townTextsFieldTypes,
+  { name: "TownTexts", file: "town_texts", rulebookRows: 352, fields: townTextsFieldTypes,
     columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
     stored: ["town_text_id", "text"],
     compute: (row: any) => computeTownTexts(row as TownTextsRow),
@@ -4461,8 +4464,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "StreetFeatures", file: "street_features", rulebookRows: 10, fields: streetFeaturesFieldTypes,
-    columns: { street_feature_id: "StreetFeatureId", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", sort_order: "SortOrder", name: "Name" },
-    stored: ["street_feature_id", "label", "description", "street_feature_group", "switch_field", "sort_order"],
+    columns: { street_feature_id: "StreetFeatureId", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", requires_property: "RequiresProperty", sort_order: "SortOrder", name: "Name" },
+    stored: ["street_feature_id", "label", "description", "street_feature_group", "switch_field", "requires_property", "sort_order"],
     compute: (row: any) => computeStreetFeatures(row as StreetFeaturesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],

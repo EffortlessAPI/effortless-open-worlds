@@ -42,7 +42,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Count | Individualの「attends links」のうち、「Holds」を満たすものの件数。 | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | 次のすべてが成り立つ: フラグ「school」が設定されているおよびempty building count が 0 であるとき真。 | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Individualの「is sibling of links」のうち、「Sibling of Holds」であるものの件数。 | _How many isSiblingOf facts hold with this individual as their subject._ |
-| Is Person by Domain | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is sibling of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler に値があるとき真。 | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Person by Domain | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is sibling of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値があるとき真。 | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Subclass is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
 | Is Person by Subclass | 次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよびフラグ「student」が設定されているとき真。 | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | 次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されているとき真。 | _TRUE when this individual is a Person: stated, or concluded._ |
@@ -53,7 +53,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | 次のすべてが成り立つ: フラグ「student」が設定されているおよびフラグ「stated student」が設定されていないとき真。 | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | 次のすべてが成り立つ: フラグ「teacher」が設定されているおよびフラグ「stated teacher」が設定されていないとき真。 | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「empty building」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算。 | _How many conclusions are counted on this row._ |
-| Stated Count | 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has age に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler に値がある として計算。 | _How many facts this row states._ |
+| Stated Count | 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has age に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算。 | _How many facts this row states._ |
 
 <details open>
 <summary>サンプルデータ</summary>
@@ -719,7 +719,7 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-15 Empty Building Count** | individualの「empty building count」は individualの「attends links」のうち、「Holds」を満たすものの件数 です。 |
 | **DR-16 Is Empty Building** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびempty building count が 0 である場合、individualは「Empty Building」と見なされます。 |
 | **DR-17 Is Sibling of As Subject Count** | individualの「is sibling of as subject count」は individualの「is sibling of links」のうち、「Sibling of Holds」であるものの件数 です。 |
-| **DR-18 Is Person by Domain** | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is sibling of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler に値がある場合、individualは「Person by Domain」と見なされます。 |
+| **DR-18 Is Person by Domain** | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is sibling of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。 |
 | **DR-19 Subclass is on** | individualの「subclass is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
 | **DR-20 Is Person by Subclass** | 次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよびフラグ「student」が設定されている場合、individualは「Person by Subclass」と見なされます。 |
 | **DR-21 Is Person** | 次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されている場合、individualは「Person」と見なされます。 |
@@ -730,7 +730,7 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-26 Is Student Concluded** | 次のすべてが成り立つ: フラグ「student」が設定されているおよびフラグ「stated student」が設定されていない場合、individualは「Student Concluded」と見なされます。 |
 | **DR-27 Is Teacher Concluded** | 次のすべてが成り立つ: フラグ「teacher」が設定されているおよびフラグ「stated teacher」が設定されていない場合、individualは「Teacher Concluded」と見なされます。 |
 | **DR-28 Conclusion Count** | individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「empty building」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。 |
-| **DR-29 Stated Count** | individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has age に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler に値がある として計算されます。 |
+| **DR-29 Stated Count** | individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has age に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。 |
 | **DR-30 Name** | is parent of linksの「name」は subject label、続いて 「 is parent of 」、続いて object label として計算されます。 |
 | **DR-31 Is Child of is in** | is parent of linksの「is child of is in」は、リンクされた「reasoning」が「Child of is in」であるとき真になります。 |
 | **DR-32 Is Parent of is in** | is parent of linksの「is parent of is in」は、リンクされた「reasoning」が「Parent of is in」であるとき真になります。 |
@@ -942,7 +942,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Individuals.EmptyBuildingCount** | 集計 | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | 数式 | `If(And(IsSchool, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | 集計 | `Count(IsSiblingOfLinks via Subject)` |
-| **Individuals.IsPersonByDomain** | 数式 | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", IsJuggler <> ""))` |
+| **Individuals.IsPersonByDomain** | 数式 | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.SubclassIsOn** | 参照 | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
 | **Individuals.IsPersonBySubclass** | 数式 | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | 数式 | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
@@ -953,7 +953,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Individuals.IsStudentConcluded** | 数式 | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | 数式 | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | 数式 | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | 数式 | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(IsJuggler <> "", 1, 0)` |
+| **Individuals.StatedCount** | 数式 | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | 数式 | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | 参照 | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | 参照 | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

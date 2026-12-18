@@ -43,7 +43,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Count | The number of the individual's attends links that attend a holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | True when all of the following hold: the school flag is set and the empty building count is 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | The number of the individual's is sibling of links that are sibling of holdses. | _How many isSiblingOf facts hold with this individual as their subject._ |
-| Is Person by Domain | True when all of the following hold: the domain range is on flag is set and at least one of the following holds: the is sibling of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler has a value. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Person by Domain | True when all of the following hold: the domain range is on flag is set and at least one of the following holds: the is sibling of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Subclass is on | True when the linked reasoning is on. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
 | Is Person by Subclass | True when all of the following hold: the subclass is on flag is set and the student flag is set. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | True when at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set. | _TRUE when this individual is a Person: stated, or concluded._ |
@@ -54,7 +54,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | True when all of the following hold: the student flag is set and the stated student flag is not set. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | True when all of the following hold: the teacher flag is set and the stated teacher flag is not set. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set. | _How many conclusions are counted on this row._ |
-| Stated Count | Computed as the count of the following that hold: the stated bandstand flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has age has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler has a value. | _How many facts this row states._ |
+| Stated Count | Computed as the count of the following that hold: the stated bandstand flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has age has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value. | _How many facts this row states._ |
 
 <details open>
 <summary>Example data</summary>
@@ -721,7 +721,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-15 Empty Building Count** | An individual's empty building count is the number of the individual's attends links that attend a holds. |
 | **DR-16 Is Empty Building** | An individual is considered empty-building if all of the following hold: the school flag is set and the empty building count is 0. |
 | **DR-17 Is Sibling of As Subject Count** | An individual's is sibling of as subject count is the number of the individual's is sibling of links that are sibling of holdses. |
-| **DR-18 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is sibling of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler has a value. |
+| **DR-18 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is sibling of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value. |
 | **DR-19 Subclass is on** | An individual's subclass is on when the linked reasoning is on. |
 | **DR-20 Is Person by Subclass** | An individual is considered a person by subclass if all of the following hold: the subclass is on flag is set and the student flag is set. |
 | **DR-21 Is Person** | An individual is considered a person if at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set. |
@@ -732,7 +732,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-26 Is Student Concluded** | An individual is considered student-concluded if all of the following hold: the student flag is set and the stated student flag is not set. |
 | **DR-27 Is Teacher Concluded** | An individual is considered teacher-concluded if all of the following hold: the teacher flag is set and the stated teacher flag is not set. |
 | **DR-28 Conclusion Count** | An individual's conclusion count is computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set. |
-| **DR-29 Stated Count** | An individual's stated count is computed as the count of the following that hold: the stated bandstand flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has age has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler has a value. |
+| **DR-29 Stated Count** | An individual's stated count is computed as the count of the following that hold: the stated bandstand flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has age has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value. |
 | **DR-30 Name** | An is parent of links's name is computed as the subject label, followed by “ is parent of ”, followed by the object label. |
 | **DR-31 Is Child of is in** | An is parent of links's is child of is in is true when the is parent of links's reasoning is a child of is in. |
 | **DR-32 Is Parent of is in** | An is parent of links's is parent of is in when the linked reasoning is a parent of is in. |
@@ -944,7 +944,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Individuals.EmptyBuildingCount** | rollup | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | formula | `If(And(IsSchool, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | rollup | `Count(IsSiblingOfLinks via Subject)` |
-| **Individuals.IsPersonByDomain** | formula | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", IsJuggler <> ""))` |
+| **Individuals.IsPersonByDomain** | formula | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.SubclassIsOn** | lookup | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
 | **Individuals.IsPersonBySubclass** | formula | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | formula | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
@@ -955,7 +955,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Individuals.IsStudentConcluded** | formula | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | formula | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | formula | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | formula | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(IsJuggler <> "", 1, 0)` |
+| **Individuals.StatedCount** | formula | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | formula | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | lookup | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | lookup | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

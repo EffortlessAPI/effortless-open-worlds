@@ -601,6 +601,7 @@
         "Description": "https://example.org/effortless-towns#description",
         "StreetFeatureGroup": "https://example.org/effortless-towns#streetFeatureGroup",
         "SwitchField": "https://example.org/effortless-towns#switchField",
+        "RequiresProperty": "https://example.org/effortless-towns#requiresProperty",
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
         "Name": "https://example.org/effortless-towns#name"
       }

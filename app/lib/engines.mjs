@@ -157,6 +157,9 @@ class TypeScriptSdkEngine {
         const copy = path.join(os.tmpdir(), `towns-sdk-${hash.slice(0, 16)}`);
         fs.mkdirSync(copy, { recursive: true });
         for (const f of ['erb_sdk.js', 'erb_runtime.js']) fs.copyFileSync(path.join(path.dirname(built), f), path.join(copy, f));
+        // ... and the package.json that says what kind of modules they are: without it Node reads them as CommonJS and refuses
+        // their imports ("Cannot use import statement outside a module", to every request after a build, until 2026-12-18).
+        fs.copyFileSync(path.join(this.folder, 'package.json'), path.join(copy, 'package.json'));
         entry = path.join(copy, 'erb_sdk.js');
       }
       const sdk = await import(pathToFileURL(entry).href);
@@ -216,8 +219,8 @@ class TypeScriptSdkEngine {
 // OWL: the generated rules run on the live rows by the platform's runner
 // ---------------------------------------------------------------------------
 class LiveSubstrateEngine {
-  constructor({ ws, substrate, projectDir, repoRoot, requires }) {
-    Object.assign(this, { ws, substrate, projectDir, repoRoot, requires });
+  constructor({ ws, substrate, projectDir, repoRoot, requires, rulebookFile = null }) {
+    Object.assign(this, { ws, substrate, projectDir, repoRoot, requires, rulebookFile });
     this.cache = null;       // { version, promise }
     this.lastMs = null;
   }
@@ -227,10 +230,11 @@ class LiveSubstrateEngine {
     return missing.length ? { ok: false, reason: `${missing.join(', ')} is missing; run effortless build in the project` } : { ok: true };
   }
 
-  // The tables the project's rulebook file declares: the runner reads that same file.
+  // The tables the project's rulebook file declares: the runner reads that same file (the one the platform's convention
+  // names, or rulebookFile: a folder whose rulebook a build step writes under a name of its own, which the runner is told).
   declaredTables() {
     const dir = path.join(this.projectDir, 'effortless-rulebook');
-    const file = [`${path.basename(this.projectDir)}-rulebook.json`, 'effortless-rulebook.json'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
+    const file = this.rulebookFile || [`${path.basename(this.projectDir)}-rulebook.json`, 'effortless-rulebook.json'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
     return new Set(Object.keys(doc).filter((k) => doc[k] && typeof doc[k] === 'object' && Array.isArray(doc[k].schema)));
   }
@@ -254,7 +258,7 @@ class LiveSubstrateEngine {
         fs.writeFileSync(rowsFile, JSON.stringify(rows));
         await ensurePythonPackages();
         await runPython([path.join(liveRoot(this.repoRoot), 'orchestration/live_substrates.py'), 'evaluate',
-          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile]);
+          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])]);
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
         this.lastMs = result.elapsedMs;
         return result.tables;
@@ -457,12 +461,15 @@ export const mirrorOf = (options) => new PostgresEngine(options);
 // databaseUrl its database. Which engines there are is the Engines table of the app's
 // rulebook (engineRows); a second rulebook of the same app (the SDLAF model) is run by the
 // same engines over its own rows, folder and database.
-export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRows = () => ws.rows('Engines') }) {
+// rulebookFile: the rulebook the substrates were generated from, when it is not where the platform's convention puts it
+// (the town's tables, which a build step writes from the stored rulebook).
+// settingsDir: the project whose effortless.json holds the build parameters the substrates were generated under, when the folder has none of its own.
+export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRows = () => ws.rows('Engines'), rulebookFile = null, settingsDir = null }) {
   const slug = path.basename(projectDir);
   const implementations = {
     postgres: () => new PostgresEngine({ ws, databaseUrl, slug }),
     typescript: () => new TypeScriptSdkEngine({ ws, projectDir }),
-    owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, repoRoot, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
+    owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, repoRoot, rulebookFile, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
   };
   const made = {};
   const rowsOf = () => [...engineRows()].sort((a, b) => a.SortOrder - b.SortOrder);
@@ -484,6 +491,8 @@ export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRow
       }));
     },
     forgetSchema() { if (made.postgres) made.postgres.forget(); },
+    // The database is let go of (its connections closed): for a set of engines that is done with.
+    async close() { if (made.postgres) await made.postgres.pool.end(); },
 
     // Every available engine's answers for the live rows, compared by the
     // conformance harness's own rule (orchestration/live_substrates.py compare).
@@ -491,7 +500,7 @@ export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRow
       const started = Date.now();
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-compare-'));
       try {
-        const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, '--answers'];
+        const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, ...(rulebookFile ? ['--rulebook', rulebookFile] : []), ...(settingsDir ? ['--settings', settingsDir] : []), '--answers'];
         const used = [], skipped = [];
         for (const row of rowsOf()) {
           const engine = get(row.EngineId);

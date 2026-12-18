@@ -43,7 +43,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Count | “individual” kaydıyla ilişkili, “attends holds” koşulunu sağlayan “attends links” kayıtlarının sayısı. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Doğru olma koşulu: “school” bayrağı etkin ve “empty building count” alanı 0 değerine eşit. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | “individual” kaydıyla ilişkili, “sibling of holds” olan “is sibling of links” kayıtlarının sayısı. | _How many isSiblingOf facts hold with this individual as their subject._ |
-| Is Person by Domain | Doğru olma koşulu: “domain range is on” bayrağı etkin ve (“is sibling of as subject count” alanı 0 değerinden büyük, “has address” alanı boş değil, “has favorite color” alanı boş değil veya “is juggler” alanı boş değil). | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Person by Domain | Doğru olma koşulu: “domain range is on” bayrağı etkin ve (“is sibling of as subject count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil). | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Subclass is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
 | Is Person by Subclass | Doğru olma koşulu: “subclass is on” bayrağı etkin ve “student” bayrağı etkin. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Doğru olma koşulu: “stated person” bayrağı etkin, “person by domain” bayrağı etkin veya “person by subclass” bayrağı etkin. | _TRUE when this individual is a Person: stated, or concluded._ |
@@ -54,7 +54,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | Doğru olma koşulu: “student” bayrağı etkin ve “stated student” bayrağı etkin değil. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Doğru olma koşulu: “teacher” bayrağı etkin ve “stated teacher” bayrağı etkin değil. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Hesaplanan değer: (“bandstand concluded” bayrağı etkin, “big school” bayrağı etkin, “big school student” bayrağı etkin, “empty building” bayrağı etkin, “person concluded” bayrağı etkin, “school concluded” bayrağı etkin, “student concluded” bayrağı etkin ve “teacher concluded” bayrağı etkin) koşullarından sağlananların sayısı. | _How many conclusions are counted on this row._ |
-| Stated Count | Hesaplanan değer: (“stated bandstand” bayrağı etkin, “stated person” bayrağı etkin, “stated school” bayrağı etkin, “stated student” bayrağı etkin, “stated teacher” bayrağı etkin, “has address” alanı boş değil, “has age” alanı boş değil, “has favorite color” alanı boş değil, “has grade level” alanı boş değil, “has role” alanı boş değil ve “is juggler” alanı boş değil) koşullarından sağlananların sayısı. | _How many facts this row states._ |
+| Stated Count | Hesaplanan değer: (“stated bandstand” bayrağı etkin; “stated person” bayrağı etkin; “stated school” bayrağı etkin; “stated student” bayrağı etkin; “stated teacher” bayrağı etkin; “has address” alanı boş değil; “has age” alanı boş değil; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil ve “is juggler” alanı, ardından boş metin boş değil) koşullarından sağlananların sayısı. | _How many facts this row states._ |
 
 <details open>
 <summary>Örnek veri</summary>
@@ -721,7 +721,7 @@ bir işarettir, kusur değildir._
 | **DR-15 Empty Building Count** | “individual” kaydının “empty building count” alanı, “individual” kaydıyla ilişkili, “attends holds” koşulunu sağlayan “attends links” kayıtlarının sayısı olarak belirlenir. |
 | **DR-16 Is Empty Building** | “individual” kaydı, “school” bayrağı etkin ve “empty building count” alanı 0 değerine eşit ise “empty building” sayılır. |
 | **DR-17 Is Sibling of As Subject Count** | “individual” kaydının “is sibling of as subject count” alanı, “individual” kaydıyla ilişkili, “sibling of holds” olan “is sibling of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-18 Is Person by Domain** | “individual” kaydı, “domain range is on” bayrağı etkin ve (“is sibling of as subject count” alanı 0 değerinden büyük, “has address” alanı boş değil, “has favorite color” alanı boş değil veya “is juggler” alanı boş değil) ise “person by domain” sayılır. |
+| **DR-18 Is Person by Domain** | “individual” kaydı, “domain range is on” bayrağı etkin ve (“is sibling of as subject count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır. |
 | **DR-19 Subclass is on** | “individual” kaydının “subclass is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
 | **DR-20 Is Person by Subclass** | “individual” kaydı, “subclass is on” bayrağı etkin ve “student” bayrağı etkin ise “person by subclass” sayılır. |
 | **DR-21 Is Person** | “individual” kaydı, “stated person” bayrağı etkin, “person by domain” bayrağı etkin veya “person by subclass” bayrağı etkin ise “person” sayılır. |
@@ -732,7 +732,7 @@ bir işarettir, kusur değildir._
 | **DR-26 Is Student Concluded** | “individual” kaydı, “student” bayrağı etkin ve “stated student” bayrağı etkin değil ise “student concluded” sayılır. |
 | **DR-27 Is Teacher Concluded** | “individual” kaydı, “teacher” bayrağı etkin ve “stated teacher” bayrağı etkin değil ise “teacher concluded” sayılır. |
 | **DR-28 Conclusion Count** | “individual” kaydının “conclusion count” alanı, (“bandstand concluded” bayrağı etkin, “big school” bayrağı etkin, “big school student” bayrağı etkin, “empty building” bayrağı etkin, “person concluded” bayrağı etkin, “school concluded” bayrağı etkin, “student concluded” bayrağı etkin ve “teacher concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
-| **DR-29 Stated Count** | “individual” kaydının “stated count” alanı, (“stated bandstand” bayrağı etkin, “stated person” bayrağı etkin, “stated school” bayrağı etkin, “stated student” bayrağı etkin, “stated teacher” bayrağı etkin, “has address” alanı boş değil, “has age” alanı boş değil, “has favorite color” alanı boş değil, “has grade level” alanı boş değil, “has role” alanı boş değil ve “is juggler” alanı boş değil) koşullarından sağlananların sayısı olarak hesaplanır. |
+| **DR-29 Stated Count** | “individual” kaydının “stated count” alanı, (“stated bandstand” bayrağı etkin; “stated person” bayrağı etkin; “stated school” bayrağı etkin; “stated student” bayrağı etkin; “stated teacher” bayrağı etkin; “has address” alanı boş değil; “has age” alanı boş değil; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil ve “is juggler” alanı, ardından boş metin boş değil) koşullarından sağlananların sayısı olarak hesaplanır. |
 | **DR-30 Name** | “is parent of links” kaydının “name” alanı, “subject label” alanı, ardından “ is parent of ”, ardından “object label” alanı olarak hesaplanır. |
 | **DR-31 Is Child of is in** | “is parent of links” kaydının “is child of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “child of is in” ise doğrudur. |
 | **DR-32 Is Parent of is in** | “is parent of links” kaydının “is parent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “parent of is in” ise doğrudur. |
@@ -944,7 +944,7 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Individuals.EmptyBuildingCount** | özet | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | formül | `If(And(IsSchool, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | özet | `Count(IsSiblingOfLinks via Subject)` |
-| **Individuals.IsPersonByDomain** | formül | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", IsJuggler <> ""))` |
+| **Individuals.IsPersonByDomain** | formül | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.SubclassIsOn** | arama | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
 | **Individuals.IsPersonBySubclass** | formül | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | formül | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
@@ -955,7 +955,7 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Individuals.IsStudentConcluded** | formül | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | formül | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | formül | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | formül | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(IsJuggler <> "", 1, 0)` |
+| **Individuals.StatedCount** | formül | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | formül | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | arama | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | arama | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

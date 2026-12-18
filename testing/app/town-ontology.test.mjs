@@ -107,27 +107,8 @@ test('the town as an ontology, at the end of the line (tab 5): the properties, a
   }
 });
 
-// The town model is the whole truth (owner, 2026-12-02): a fact the town's file states and her ontology's file does
-// not is a fact of her page when the app starts, stated by the town.
-test('the town is the model: a fact only the town file states is on her page', async () => {
-  const dir = tempDir('towns-town-first-');
-  const hub = path.join(dir, path.basename(HUB));
-  fs.copyFileSync(HUB, hub);
-  const source = process.env.TOWNS_SDLAF ? path.resolve(process.env.TOWNS_SDLAF)
-    : path.join(PROJECT, 'town-model', 'effortless-rulebook', 'town-model-rulebook.json');
-  const town = JSON.parse(fs.readFileSync(source, 'utf8'));
-  town.Friendships.data.push({ FriendshipId: 'Dax|isFriendOf|Rory', Reasoning: 'town', FriendA: 'Dax', FriendB: 'Rory' });
-  fs.writeFileSync(path.join(dir, path.basename(source)), JSON.stringify(town, null, 1));
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
-  try {
-    const page = await app.api('GET', '/api/page');
-    assert.ok(page.facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect), 'her page states what the town states');
-    const changes = await app.api('GET', '/api/town-admin/changes');
-    assert.equal(changes.unsavedTotal, 0, 'and it is version 1, not an unsaved change');
-  } finally {
-    app.stop();
-  }
-});
+// (Until 2026-12-18 a test here held that a fact only the town model's file states is on her page when the app starts. The stored rulebook is
+// the town now, and the model's file is never laid over it: testing/app/stored-rulebook-is-the-town.test.mjs.)
 
 // Drag and drop on the town's graph (owner, 2026-12-02): drop one person on another and pick what links them; click
 // a stated link to change it or take it away. Each is an edit of the town's rows, stated as her facts.

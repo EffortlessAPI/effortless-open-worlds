@@ -1358,6 +1358,7 @@ const streetFeaturesFieldTypes = {
     description: "string",
     street_feature_group: "*string",
     switch_field: "string",
+    requires_property: "*string",
     sort_order: "int",
     name: "*string",
 };
@@ -2285,7 +2286,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "TownTexts", file: "town_texts", rulebookRows: 347, fields: townTextsFieldTypes,
+    { name: "TownTexts", file: "town_texts", rulebookRows: 352, fields: townTextsFieldTypes,
         columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
         stored: ["town_text_id", "text"],
         compute: (row) => computeTownTexts(row),
@@ -2331,8 +2332,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "StreetFeatures", file: "street_features", rulebookRows: 10, fields: streetFeaturesFieldTypes,
-        columns: { street_feature_id: "StreetFeatureId", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", sort_order: "SortOrder", name: "Name" },
-        stored: ["street_feature_id", "label", "description", "street_feature_group", "switch_field", "sort_order"],
+        columns: { street_feature_id: "StreetFeatureId", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", requires_property: "RequiresProperty", sort_order: "SortOrder", name: "Name" },
+        stored: ["street_feature_id", "label", "description", "street_feature_group", "switch_field", "requires_property", "sort_order"],
         compute: (row) => computeStreetFeatures(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc); }) },

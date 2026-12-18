@@ -39164,10 +39164,10 @@ effortless-towns:Stops-postgres a effortless-towns:Stops ;
     effortless-towns:number 7 ;
     effortless-towns:label "Postgres database" ;
     effortless-towns:chipLabel "Postgres" ;
-    effortless-towns:shows "The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column." ;
-    effortless-towns:adds "A row: a person, or a link between two people." ;
-    effortless-towns:editorPath "/v1/sdlaf.html?frame=tables" ;
-    effortless-towns:form "sdlaf" .
+    effortless-towns:shows "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them." ;
+    effortless-towns:adds "A fact: tick the box of its row, or type a value in its cell." ;
+    effortless-towns:editorPath "/v2/stop-tables.html?frame=tables" ;
+    effortless-towns:form "tables" .
 
 effortless-towns:Stops-rulebook a effortless-towns:Stops ;
     erb:key "rulebook" ;
@@ -39235,6 +39235,7 @@ effortless-towns:friendsPlay a effortless-towns:StreetFeatures ;
     effortless-towns:description "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of." ;
     effortless-towns:streetFeatureGroup effortless-towns:outAndAbout ;
     effortless-towns:switchField "StreetFriendsPlayIsOn" ;
+    effortless-towns:requiresProperty "isFriendOf" ;
     effortless-towns:sortOrder 1 .
 
 effortless-towns:juggler a effortless-towns:StreetFeatures ;
@@ -39244,6 +39245,7 @@ effortless-towns:juggler a effortless-towns:StreetFeatures ;
     effortless-towns:description "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends." ;
     effortless-towns:streetFeatureGroup effortless-towns:outAndAbout ;
     effortless-towns:switchField "StreetJugglerIsOn" ;
+    effortless-towns:requiresProperty "isJuggler" ;
     effortless-towns:sortOrder 2 .
 
 effortless-towns:siblingFights a effortless-towns:StreetFeatures ;
@@ -39253,6 +39255,7 @@ effortless-towns:siblingFights a effortless-towns:StreetFeatures ;
     effortless-towns:description "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of." ;
     effortless-towns:streetFeatureGroup effortless-towns:outAndAbout ;
     effortless-towns:switchField "StreetSiblingFightsIsOn" ;
+    effortless-towns:requiresProperty "isSiblingOf" ;
     effortless-towns:sortOrder 3 .
 
 effortless-towns:favoriteColor a effortless-towns:StreetFeatures ;
@@ -39262,6 +39265,7 @@ effortless-towns:favoriteColor a effortless-towns:StreetFeatures ;
     effortless-towns:description "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color." ;
     effortless-towns:streetFeatureGroup effortless-towns:whoTheyAre ;
     effortless-towns:switchField "StreetFavoriteColorIsOn" ;
+    effortless-towns:requiresProperty "hasFavoriteColor" ;
     effortless-towns:sortOrder 4 .
 
 effortless-towns:address a effortless-towns:StreetFeatures ;
@@ -39271,6 +39275,7 @@ effortless-towns:address a effortless-towns:StreetFeatures ;
     effortless-towns:description "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address." ;
     effortless-towns:streetFeatureGroup effortless-towns:whoTheyAre ;
     effortless-towns:switchField "StreetAddressIsOn" ;
+    effortless-towns:requiresProperty "hasAddress" ;
     effortless-towns:sortOrder 5 .
 
 effortless-towns:studentCap a effortless-towns:StreetFeatures ;
@@ -39289,6 +39294,7 @@ effortless-towns:goToSchool a effortless-towns:StreetFeatures ;
     effortless-towns:description "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school." ;
     effortless-towns:streetFeatureGroup effortless-towns:schools ;
     effortless-towns:switchField "StreetGoToSchoolIsOn" ;
+    effortless-towns:requiresProperty "attends" ;
     effortless-towns:sortOrder 7 .
 
 effortless-towns:bigSchool a effortless-towns:StreetFeatures ;
@@ -39298,6 +39304,7 @@ effortless-towns:bigSchool a effortless-towns:StreetFeatures ;
     effortless-towns:description "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school." ;
     effortless-towns:streetFeatureGroup effortless-towns:schools ;
     effortless-towns:switchField "StreetBigSchoolIsOn" ;
+    effortless-towns:requiresProperty "attends" ;
     effortless-towns:sortOrder 8 .
 
 effortless-towns:schoolBus a effortless-towns:StreetFeatures ;
@@ -39307,6 +39314,7 @@ effortless-towns:schoolBus a effortless-towns:StreetFeatures ;
     effortless-towns:description "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school." ;
     effortless-towns:streetFeatureGroup effortless-towns:schools ;
     effortless-towns:switchField "StreetSchoolBusIsOn" ;
+    effortless-towns:requiresProperty "attends" ;
     effortless-towns:sortOrder 9 .
 
 effortless-towns:emptySchool a effortless-towns:StreetFeatures ;
@@ -39316,6 +39324,7 @@ effortless-towns:emptySchool a effortless-towns:StreetFeatures ;
     effortless-towns:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
     effortless-towns:streetFeatureGroup effortless-towns:schools ;
     effortless-towns:switchField "StreetEmptySchoolIsOn" ;
+    effortless-towns:requiresProperty "attends" ;
     effortless-towns:sortOrder 10 .
 
 # === Individuals: Things ===
@@ -39488,7 +39497,7 @@ effortless-towns:ascii-town a effortless-towns:TownTemplates ;
     erb:key "ascii-town" ;
     effortless-towns:townTemplateId "ascii-town" ;
     effortless-towns:label "ASCII Town" ;
-    effortless-towns:description "A small town whose every face and building is a few lines of typewriter characters." ;
+    effortless-towns:description "A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters." ;
     effortless-towns:file "ascii-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
@@ -40671,6 +40680,11 @@ effortless-towns:tables-other a effortless-towns:TownTexts ;
     effortless-towns:townTextId "tables-other" ;
     effortless-towns:text "Behind the page" .
 
+effortless-towns:tables-computed-by a effortless-towns:TownTexts ;
+    erb:key "tables-computed-by" ;
+    effortless-towns:townTextId "tables-computed-by" ;
+    effortless-towns:text "computed by {engine}" .
+
 effortless-towns:link-from a effortless-towns:TownTexts ;
     erb:key "link-from" ;
     effortless-towns:townTextId "link-from" ;
@@ -41125,6 +41139,26 @@ effortless-towns:street-settings-footer a effortless-towns:TownTexts ;
     erb:key "street-settings-footer" ;
     effortless-towns:townTextId "street-settings-footer" ;
     effortless-towns:text "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back." .
+
+effortless-towns:street-bigsize-before a effortless-towns:TownTexts ;
+    erb:key "street-bigsize-before" ;
+    effortless-towns:townTextId "street-bigsize-before" ;
+    effortless-towns:text "A big school has at least" .
+
+effortless-towns:street-bigsize-after a effortless-towns:TownTexts ;
+    erb:key "street-bigsize-after" ;
+    effortless-towns:townTextId "street-bigsize-after" ;
+    effortless-towns:text "students" .
+
+effortless-towns:street-bigsize-fewer a effortless-towns:TownTexts ;
+    erb:key "street-bigsize-fewer" ;
+    effortless-towns:townTextId "street-bigsize-fewer" ;
+    effortless-towns:text "One student fewer makes a school big" .
+
+effortless-towns:street-bigsize-more a effortless-towns:TownTexts ;
+    erb:key "street-bigsize-more" ;
+    effortless-towns:townTextId "street-bigsize-more" ;
+    effortless-towns:text "One student more makes a school big" .
 
 effortless-towns:street-settings-from-address a effortless-towns:TownTexts ;
     erb:key "street-settings-from-address" ;

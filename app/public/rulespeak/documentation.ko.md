@@ -879,17 +879,18 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Description | 정의된 속성입니다. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
 | Street Feature Group | 정의된 속성입니다. | _The group of the street's settings it is listed under._ |
 | Switch Field | 정의된 속성입니다. | _The field of the Graphs row that switches the drawing on and off._ |
+| Requires Property | 정의된 속성입니다. | _The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered._ |
 | Sort Order | 정의된 속성입니다. | _Position in the street's settings._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The drawing, as the page words it._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Description | Switch Field | Sort Order | Name ƒ |
-|---|---|---|---|---|
-| Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of. | StreetFriendsPlayIsOn | 1 | Friends play at the park |
-| A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 | A juggler juggles |
-| Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 | Siblings fight at night |
+| Label | Description | Switch Field | Requires Property | Sort Order | Name ƒ |
+|---|---|---|---|---|---|
+| Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of. | StreetFriendsPlayIsOn | isFriendOf | 1 | Friends play at the park |
+| A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | isJuggler | 2 | A juggler juggles |
+| Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | isSiblingOf | 3 | Siblings fight at night |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 

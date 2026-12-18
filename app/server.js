@@ -307,7 +307,11 @@ const siteAsks = (req) => !!FRONT && !!req.signIn?.claims && (!LAUNCH.start || (
 let signIn = null, people = null;
 if (FRONT) {
   const { magicLinks } = await import(new URL('../server/magic-links/server/index.js', import.meta.url));
-  signIn = magicLinks({ pool: new pg.Pool({ connectionString: DATABASE_URL, max: 4, connectionTimeoutMillis: 8000 }) });
+  // (A connection the database ends while it lies idle, as a build's database step ends every one, is reported by the next query
+  // that needs it. With nobody listening for it, it ended the app: testing/app/survives-a-build.test.mjs.)
+  const signInPool = new pg.Pool({ connectionString: DATABASE_URL, max: 4, connectionTimeoutMillis: 8000 });
+  signInPool.on('error', (e) => console.error(`the sign-in's connection to the database was ended (${e.message}); the next request opens another`));
+  signIn = magicLinks({ pool: signInPool });
   people = createPeople({ databaseUrl: DATABASE_URL, run: signIn.asSystem, adminRole: signIn.config.adminRole });
   const anAddress = (x) => typeof x === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim());
   app.post('/api/auth/request-code', async (req, res, next) => {
@@ -972,15 +976,11 @@ function firstLook() {
     const usable = (await engines.list()).find((e) => e.ok);
     if (!usable) { looked = null; return; }
     const engine = engines.get(usable.id);
-    // The town model is the whole truth (owner, 2026-12-02): its file's facts are the facts. Laid over the rows the
-    // ontology rulebook file gave, they change nothing when the two files are level (the build keeps them so:
-    // the step townfacts); otherwise her ontology's rows follow the town, and that is version 1.
-    const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
-    if (wrote) {
-      ws.settle(1);
-      model.settle(1);
-      console.log(`The town model's file (${modelFileName}) says ${wrote} row(s) the ontology rulebook file does not: her ontology follows the town.`);
-    }
+    // The stored rulebook is the town (owner, 2026-12-18): the town model's file is never laid over it. Until this date it
+    // was, here and at the start of every build ("the town model is the whole truth", 2026-12-02); the model's rulebook
+    // editor saves a town in progress into that file, and a file that the stored rulebook's properties no longer matched
+    // was refused, tried again on every request, and moved every row's version each time
+    // (testing/app/stored-rulebook-is-the-town.test.mjs).
     const hash = hashOfFile(CONCEPT_FILE);
     conceptFileSeen = null;
     // A copy was handed its town over the build's files, so the build's concept file says another town: the copy writes its own, and holds nothing.
@@ -1434,7 +1434,8 @@ async function townNow(req) {
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
     classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true })),
-    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, gaps: facts.gaps,
+    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, gaps: facts.gaps, schema: facts.schema,
+    portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions')), properties: inOrder(ws.rows('Properties')), rules: inOrder(ws.rows('Rules')),
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
@@ -1451,6 +1452,7 @@ app.get('/api/town', route(async (req) => { await takeFiles(engineOf(req)); retu
 //   { op: 'state' | 'unstate', subject, property, object }      a link between two individuals
 //   { op: 'state' | 'unstate', subject, property, value }       a value
 //   { op: 'rule', rule, on }    { op: 'property', property, on }    { op: 'set', values: { <a field of the world row>: value } }
+//   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
 // What a page may set on the world row is what rows say it may: a street feature's switch, a defined class's switch and the
 // setting it reads, and the street's own settings (__meta__ street-settings).
 const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
@@ -1490,11 +1492,18 @@ app.post('/api/town/edit', route((req) => write(async () => {
       if (thing.Kind !== 'individual') throw new Error(`${label} is a ${thing.Kind} of the rulebook; an individual cannot take its name`);
       if (created) next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
       if (op.portrait != null) ws.patch('Things', thing.ThingId, { Portrait: ws.need('Portraits', String(op.portrait)).PortraitId });
+    } else if (op.op === 'rename') {
+      const label = String(op.label ?? '').trim();
+      if (!label) throw new Error('A name cannot be blank');
+      ws.patch('Things', individual(op.id), { Label: label });
+    } else if (op.op === 'portrait') {
+      // The picture somebody wears: one of the rulebook's portraits, or none.
+      ws.patch('Things', individual(op.id), { Portrait: op.portrait == null || op.portrait === '' ? null : ws.need('Portraits', String(op.portrait)).PortraitId });
     } else if (op.op === 'leave') {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join or leave`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, rename, portrait or leave`);
   }
   town.level();
   return { view: await townNow(req) };

@@ -109,19 +109,39 @@ town as tables is written by the platform") is how to work on it.
   eight off) and count the same; owlrl concludes the same and the tables give back the same ontology; the defined
   classes are the hand-written model's at every setting; and all of it on each of the five built-in towns.
 
+**Done, 2026-12-18 (second day).**
+
+- **The stored rulebook is the town.** The build no longer begins by writing the town model's file into it (the step
+  `townfacts` is gone), and the running app no longer lays that file over its rows at its first look. What the pages
+  are shown with moved out of the hand-written model into the stored rulebook: the street's catalog, the panel's
+  groups and connections, the words of the pages that show the town, and what a rule, a defined class and a property
+  are shown with (`StreetFeatures`, `StreetFeatureGroups`, `PickGroups`, `PickLinks`, `TownTexts`; columns of `Rules`,
+  `ClassDefinitions`, `Things`, `Properties`).
+- **`GET /api/town` and `POST /api/town/edit`**: a page asks what holds, by property and by class, and says a change
+  as the fact it is. **The street** is on it (`app/public/v2/street/`), and names no table.
+- **The town's tables run on all three engines** in the running app (TypeScript, Postgres, the OWL and SHACL rules),
+  by the same code that runs the stored rulebook, and are compared cell for cell (1,404 cells of the tests' town,
+  none differing). `town-tables/` is laid out like a project the engines run. Two defects of the tool came out of it
+  and are fixed and published (`rulebook-to-ontology` v2026.12.18.1236).
+- **The Postgres stop lists the town's tables** (`app/public/v2/stop-tables.html`), computed by the engine picked.
+
 **Not done, in order.**
 
-1. **The app on the generated tables.** Begun: the tables are a fourth form of the running app (`FORMS.tables`), out to
-   Excel and LinkML and back; the Excel and Docs stops are that form's; and the tables compute in the running app by
-   their own engine (`GET /api/tables/facts`), made again by the app when a kind of fact is added. Still the
-   hand-written model's: the street, the Postgres tables and the rulebook editor. Next, in order: the Postgres stop
-   lists the tables through `/api/tables/rows` (and a Postgres engine for them beside the TypeScript one); a rulebook
-   editor for the tables, so the header has its link and the Rulebook stop can move; then the street asks by property
-   and class through `ERBFactSources`.
+1. **The rest of the app on the generated tables.** Still the hand-written model's: the graph beside every stop, the
+   town's panel and the cards (`app/public/sdlaf.js`, which reads `/api/sdlaf` and `FactPatterns`), the Rulebook
+   editor stop (the model's editor), the SHACL on the OWL stop (`/api/sdlaf/shapes.ttl`), the Discuss tools that
+   describe the town, and about thirty tests that set a town up through `/api/sdlaf/edit`. Next, in order: the
+   graph, panel and cards read `/api/town` (what they need beyond it: the tables' Schema rows for the panel's
+   sentences, per-kind counts of conclusions, and an explainer built from the tables for the marks on derived
+   values); a rulebook editor for the tables; then the tests.
+   Known limits of what is done: on a published stage the tables have no Postgres (the app cannot make a database
+   there); a kind of fact added while the app runs costs one call to the catalog per engine; each change to the town
+   costs one run of the platform's Python (about 0.2 s) to write the tables again.
 2. **The defined classes in the OWL.** The stored rulebook's OWL does not say them yet (the hand-written model's does,
    and HermiT holds it). `ontology_owl.to_owl` already writes a definition it is handed; `from_owl` has to read one
    back, or the OWL stop's own file would be refused.
-3. **Then delete** the hand-written model's rules, `app/lib/sdlaf.mjs`, the fact rows of `FactPatterns`, and
+3. **Then delete** `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`, the model's plumbing in
+   `app/server.js` (its workspace, engines, file taking, editor, `FORMS.model`), `laytown.mjs`'s second file, and
    `two-rulebooks.test.mjs`; reword the README and `docs/`.
 4. **The stored rulebook's own rule machinery** (candidate rows, rule applications in rounds: nine tenths of the
    file) is then a second computation of what the tables compute. Whether it stays as the explainer's own engine or

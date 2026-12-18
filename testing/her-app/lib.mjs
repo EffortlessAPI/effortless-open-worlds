@@ -52,6 +52,8 @@ process.on('exit', () => {
 const made = (name, keep) => { if (!keep) testDatabases.add(name); return name; };
 export function freshDatabase(name, { keep = false } = {}) {
   made(name, keep);
+  // (and the database of the town's tables the app makes beside its own when its tables are asked of Postgres: lib/tables-engine.mjs)
+  made(`${name}_tables`, keep);
   ensureTestDatabase();
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', ['-T', TEST_DB, name]);
