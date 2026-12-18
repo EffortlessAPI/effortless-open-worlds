@@ -581,7 +581,7 @@ test('the model rulebook saved from its editor is taken in as the next version, 
     savedWith({ ChainIsOn: false });
     state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.model.changedOnDisk, state.news.bad], [2, 0, false, false]);
-    assert.match(state.news.message, /^Rulebook v2: .*sdlaf-rulebook\.json was saved from outside this app .* rows were taken into the ontology\.$/);
+    assert.match(state.news.message, /^Rulebook v2: .*town-model-rulebook\.json was saved from outside this app .* rows were taken into the ontology\.$/);
     assert.equal(rule(await api('GET', '/api/page'), 'chain'), false, 'the explainer shows it');
     assert.equal((await api('GET', '/api/sdlaf')).tables.Reasoning.rows.find((r) => r.ReasoningId === 'town').ChainIsOn, false);
 
