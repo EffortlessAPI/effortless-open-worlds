@@ -360,7 +360,7 @@
       if (lower.length) grades.forEach((gr, i) => {
         const wx = lower[Math.min(i, lower.length - 1)];
         s.gradeWindows.set(gr, wx);
-        const t = mk('text', { class: 'grade-label', x: wx, y: WINDOW_ROW_Y + WH / 2 + 10, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: s.big ? '#ffffff' : '#1c2a3a' }, g); t.textContent = ordinal(gr);          // white on the big school's brick
+        const t = mk('text', { class: 'grade-label', x: wx, y: s.big ? lowY - 3 : WINDOW_ROW_Y + WH / 2 + 10, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: s.big ? '#ffffff' : '#1c2a3a' }, g); t.textContent = ordinal(gr);          // white on the big school's brick
       });
       const count = mk('text', { class: 'student-count', x: s.x - 2, y: roof - 6, 'font-size': 12, 'font-weight': 700, fill: '#1c2a3a' }, g);
       count.textContent = `Students: ${s.students.length}`;
@@ -433,7 +433,7 @@
     mk('rect', { class: 'plate', x: s.cx - 25, y: top, width: 50, height: 28, rx: 4 }, n);
     mk('rect', { class: 'tube', x: s.cx - 22, y: top + 3, width: 44, height: 22, rx: 3 }, n);
     const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'BIG';
-    mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
+    mk('title', {}, n).textContent = `${s.label} is a big school: it has ${s.students.length} student${s.students.length === 1 ? '' : 's'}` + (s.minSize != null ? `, and the town says a school with at least ${s.minSize} is big` : '') + '. A bus takes its children there and back.';
   }
   // EMPTY is a neon sign too (owner, 2026-12-11: "Just like we get the BIG sign, we need an EMPTY sign"), across the front of a school
   // nobody attends: the town's Empty building (Individuals.IsEmptyBuilding, the plan's `empty`). It flickers on when the school becomes
@@ -467,7 +467,7 @@
     mk('rect', { class: 'plate', x: s.cx - 38, y: top, width: 76, height: 28, rx: 4 }, n);
     mk('rect', { class: 'tube', x: s.cx - 35, y: top + 3, width: 70, height: 22, rx: 3 }, n);
     const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'EMPTY';
-    mk('title', {}, n).textContent = `${s.label}: an empty building, nobody attends it. Drop somebody here and they will.`;
+    mk('title', {}, n).textContent = `${s.label} is empty: no student attends it (nobody is stated to attend it). Drop somebody here and they will.`;
   }
 
   // Trees and shrubs fill the yard behind the second row and beside the buildings, in the same places every time for the same street, never in
@@ -638,11 +638,18 @@
       // A house somebody gave an address is marked with it, on a plate on the roof; a house with none has no plate.
       if (h.address) {
         const text = trim(h.address, Math.max(8, Math.floor((h.w - 40) / 6))), plateW = Math.min(h.w - 24, text.length * 6.4 + 14);
-        mk('rect', { class: 'address-plate', x: h.cx - plateW / 2, y: h.top - 25, width: plateW, height: 17, rx: 4 }, g);
-        const t = mk('text', { class: 'address', x: h.cx, y: h.top - 12.5 }, g); t.textContent = text;
-        mk('title', {}, g).textContent = `${h.address}: ${h.members.map((m) => plan.people.find((q) => q.id === m)?.label ?? m).join(', ')} live here`;
+        const plate = mk('g', { class: 'address-indicator' }, g);
+        mk('rect', { class: 'address-plate', x: h.cx - plateW / 2, y: h.top - 25, width: plateW, height: 17, rx: 4 }, plate);
+        const t = mk('text', { class: 'address', x: h.cx, y: h.top - 12.5 }, plate); t.textContent = text;
+        // Why these people live here (hover the plate, not the house): each one's reason, as the plan decided it from the town's facts.
+        mk('title', {}, plate).textContent = householdWhy(h);
       }
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
+    }
+    // The household in words (hover the address plate, not the house): why these people live at this address, each one's reason as the plan decided it from the town's facts.
+    function householdWhy(h) {
+      const label = (id) => plan.people.find((q) => q.id === id)?.label ?? id;
+      return `${h.address}: ${h.members.map(label).join(', ')} ${h.members.length === 1 ? 'lives' : 'live'} here.\n` + h.members.map((m) => `${label(m)}: ${(plan.why[m] || []).join('; ') || 'lives here'}`).join('\n');
     }
     // The park: a playground of the street's own to the right of the houses, with a sign (the friends who go to a school play here after it).
     { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').textContent = 'The park: the friends who go to a school play here after it'; }
@@ -771,8 +778,10 @@
         mk('polygon', { points: '-4.6,-34 4.6,-34 3,-40 -3,-40', fill: '#ffd84a' }, clown);
         mk('ellipse', { cx: 0, cy: -13, rx: 13, ry: 3.4, fill: '#4b32c3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
         mk('circle', { cx: 0, cy: -47, r: 4.6, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
+        mk('title', {}, clown).textContent = `${q.label} juggles: is juggler is true of them, so in the afternoon they juggle beside the park in a clown hat, and ignore their friends.`;
         const balls = mk('g', { class: 'balls', display: 'none' }, g);
         for (const fill of ['#e53935', '#3b8ee8', '#46b36b']) mk('circle', { r: 4.2, fill, stroke: '#1c2a3a', 'stroke-width': 1.2 }, balls);
+        mk('title', {}, balls).textContent = `${q.label} juggles: is juggler is true of them, so in the afternoon they juggle beside the park in a clown hat, and ignore their friends.`;
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
@@ -798,7 +807,7 @@
       p.g.classList.toggle('has-color', !!color);
       color ? p.g.style.setProperty('--fav', color) : p.g.style.removeProperty('--fav');
       const colorSaid = q.color ? (color ? `favorite color ${q.color}` : `says their favorite color is ${q.color}, which is not a color the street knows`) : '';
-      p.g.querySelector('title').textContent = `${q.label}: ${[...(plan.why[q.id] || []), colorSaid].filter(Boolean).join('; ')}`;
+      p.g.querySelector(':scope > title').textContent = `${q.label}: ${[...(plan.why[q.id] || []), colorSaid].filter(Boolean).join('; ')}`;
       // A child at a big school wears a little bus on their picture: the bus takes them there and back.
       const badge = p.g.querySelector('.badge');
       if (q.bigSchool && !badge) {
@@ -809,8 +818,9 @@
         mk('rect', { x: -7.5, y: -5, width: 15, height: 9, rx: 2.2, fill: '#fff' }, b);
         for (const wx of [-5.5, -1.3, 2.9]) mk('rect', { x: wx, y: -3.4, width: 3.2, height: 3.2, rx: 0.6, fill: '#ff6a00' }, b);
         for (const wx of [-4.2, 4.2]) mk('circle', { cx: wx, cy: 4.6, r: 1.9, fill: '#fff', stroke: '#ff6a00', 'stroke-width': 0.8 }, b);
-        mk('title', {}, b).textContent = 'Goes to a big school: the school bus takes them there and back';
+        mk('title', {}, b);
       } else if (!q.bigSchool && badge) badge.remove();
+      { const t = p.g.querySelector('.badge title'); if (t) { const sc = plan.schools.find((x) => x.big && x.students.includes(q.id)); t.textContent = `${q.label} goes to ${sc ? sc.label : 'a big school'}, which is big: ${sc ? `${sc.students.length} students` : 'it has enough students'}${sc?.minSize != null ? ` and a school with at least ${sc.minSize} is big` : ''}. The school bus takes them there and back.`; } }
       // A student (stated, or concluded by the town: Domain and range) wears a little graduation cap on a badge: their credentials, as the bus is
       // the big school's. Blue with a white rim, on the other side of the picture from the bus, so both can be worn.
       const cap = p.g.querySelector('.student-badge');
@@ -821,8 +831,9 @@
         mk('path', { d: 'M-13 -3 L0 -9 L13 -3 L0 3 Z', fill: '#1b2a5c', stroke: '#fff', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, b);                              // the board
         mk('path', { d: 'M0 -3 L10.5 -0.5 V5', fill: 'none', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b);          // the tassel's cord
         mk('circle', { cx: 10.5, cy: 5.6, r: 1.5, fill: '#ffc400' }, b);
-        mk('title', {}, b).textContent = 'A student';
+        mk('title', {}, b);
       } else if (!q.student && cap) cap.remove();
+      { const t = p.g.querySelector('.student-badge title'); if (t) t.textContent = `${q.label} is a Student: the town says so, stated or concluded because they attend a school, have a grade level or have a role.`; }
     }
   }
   // Dragging, in two ways. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out
@@ -1283,7 +1294,7 @@
         c = mk('g', { class: 'fight', 'data-fight': key }, layers.fx);
         for (const [x, y, r] of [[-7, 2, 7], [6, 3, 8], [0, -5, 7.5], [-1, 7, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.2 }, c);
         for (const [x, y, k] of [[-14, -8, 1], [14, -6, 0.8], [3, -16, 0.9]]) mk('polygon', { class: 'star', points: '0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4', transform: `translate(${x} ${y}) scale(${k})`, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, c);
-        mk('title', {}, c).textContent = `${a} and ${b} are fighting: they are siblings, and it is night`;
+        { const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id; mk('title', {}, c).textContent = `${name(a)} and ${name(b)} are fighting: they are siblings (is sibling of), they live in the same house, and it is night.`; }
         fightClouds.set(key, c);
       }
       const k = 0.6 + 0.08 * Math.sin(now / 70);

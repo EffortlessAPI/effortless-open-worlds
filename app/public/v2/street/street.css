@@ -130,7 +130,8 @@ html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .wall-clock svg { display: block; margin: 2px; transition: transform .12s; }
 .school .pencil, .building .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
 .school:hover .pencil, .building:hover .pencil, .school .pencil:hover, .building .pencil:hover { opacity: 1; }
-.fight { pointer-events: none; }
+.fight { pointer-events: all; cursor: help; }
+.address-indicator, .neon, .empty-neon, .person .clown, .person .balls, .person .badge, .person .student-badge { pointer-events: all; cursor: help; }
 
 /* The rules, as chips under the street (the same switches as under the town's graph). */
 .rules-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
