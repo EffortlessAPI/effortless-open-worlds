@@ -486,8 +486,8 @@ async function bootChecks() {
     }],
   ]);
   await step('moving-in', [[explainer.text('boot-part-street'), async () => {
-    if (!fs.existsSync(path.join(SDLAF_DIR, 'street', 'street.js'))) throw new Error('the street\'s pages are not in this copy');
-    await townView({ get: () => undefined, query: {} });
+    if (!fs.existsSync(path.join(HERE, 'public', 'v2', 'street', 'street.js'))) throw new Error('the street\'s pages are not in this copy');
+    await townNow({ get: () => undefined, query: {} });
   }]]);
   BOOT.done = true;
 }
@@ -1393,9 +1393,99 @@ const FORMS = {
 // saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
 // The town's tables computed by their own engine (lib/tables-engine.mjs): the facts that hold in them, which are
 // conclusions, the checks that fail and the totals; and every table with every computed value.
-const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, workDir: path.join(RUN_DIR, String(PORT), 'tables-engine'), effortless });
+const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, workDir: path.join(RUN_DIR, 'tables-engine'), effortless });
 app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req))));
 app.get('/api/tables/rows', route((req) => tablesEngine.rows(engineOf(req))));
+
+// ------------------------------------------------------------------ the town, as a page asks about it
+// What a page that shows the town reads (the street; the graph beside a stop). Everything that follows from the facts is
+// the answer of the town's tables, which the platform writes from the stored rulebook's rows, read through the tables' own
+// contract (lib/tables-engine.mjs): which links hold, who is of which class, which values are said, which are stated and
+// which a rule concluded, which checks fail. A page asks by property and by class and names no table. Beside it, what is
+// stored and is no conclusion: who is in town with their picture, the one world row (the settings, and what the pages
+// show), the classes, properties and rules there are, the catalogs of the pages, and the pages' words.
+const metaList = (key) => { const row = ws.get('__meta__', key); if (!row?.JsonValue) throw new Error(`The rulebook's __meta__ has no list ${key}`); return JSON.parse(row.JsonValue); };
+const worldRow = () => { const rows = ws.rows('Graphs'); if (rows.length !== 1) throw new Error(`The rulebook's Graphs table holds ${rows.length} rows; it describes exactly one town`); return rows[0]; };
+async function townNow(req) {
+  const engine = engineOf(req);
+  // The answer is laid over the rows it was computed from: a change that lands while it is computed is asked for again.
+  let facts, things;
+  for (let asked = 1; ; asked++) {
+    const at = ws.version;
+    facts = await tablesEngine.facts(engine);
+    things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried']);
+    if (ws.version === at && facts.rowsAt === at) break;
+    if (asked >= 6) throw new Error('The town changed six times while it was being computed: ask again in a moment');
+  }
+  const inOrder = (rows) => [...rows].sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
+  return {
+    individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
+    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true })),
+    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, gaps: facts.gaps,
+    world: { ...worldRow() },
+    definitions: inOrder(ws.rows('ClassDefinitions')), properties: inOrder(ws.rows('Properties')), rules: inOrder(ws.rows('Rules')),
+    street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
+    picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
+    texts: Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text])),
+    engine: req.get('X-ERB-Backend') || req.query.backend || runningEngine(), ms: facts.ms,
+    unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
+  };
+}
+app.get('/api/town', route(async (req) => { await takeFiles(engineOf(req)); return townNow(req); }));
+// A change to the town, said as what it is: a fact stated or taken back, a rule or a kind of fact switched, a value of the one
+// world row set. Each is the stored rulebook's own operation (the ones her page's Add fact form and rule switches use), all of
+// a request in one write, so it is undone and saved like any other change.
+//   { op: 'state' | 'unstate', subject, property, object }      a link between two individuals
+//   { op: 'state' | 'unstate', subject, property, value }       a value
+//   { op: 'rule', rule, on }    { op: 'property', property, on }    { op: 'set', values: { <a field of the world row>: value } }
+// What a page may set on the world row is what rows say it may: a street feature's switch, a defined class's switch and the
+// setting it reads, and the street's own settings (__meta__ street-settings).
+const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
+  ...metaList('street-settings')].filter(Boolean));
+app.post('/api/town/edit', route((req) => write(async () => {
+  const engine = engineOf(req), ops = req.body?.ops;
+  if (!Array.isArray(ops) || !ops.length) throw new Error('Send the changes as a list of { op, ... }');
+  const next = await explainer.nextNumbers(engine);
+  const individual = (id) => { const t = ws.need('Things', String(id)); if (t.Kind !== 'individual') throw new Error(`${id} is a ${t.Kind}, not somebody or something in town`); return t.ThingId; };
+  const factOf = (op) => {
+    const prop = ws.need('Properties', String(op.property)), literal = prop.PropertyKind === 'datatype';
+    if (literal ? op.value == null : op.object == null) throw new Error(`${prop.Label} is said of ${literal ? 'a value' : 'somebody or something in town'}: send ${literal ? 'value' : 'object'}`);
+    const value = literal ? String(op.value).trim() : null;
+    if (literal && value === '') throw new Error(`${prop.Label} needs a value`);
+    if (literal && prop.Datatype === 'xsd:integer' && !/^-?\d+$/.test(value)) throw new Error(`${prop.Label} is a whole number, and "${value}" is not one`);
+    return { prop, subject: individual(op.subject), object: literal ? null : ws.need('Things', String(op.object)).ThingId, value };      // (the object of is a is a class)
+  };
+  for (const op of ops) {
+    if (op.op === 'state') { const f = factOf(op); explainer.stateFact(next, f.subject, f.prop, f.object, f.value); }
+    else if (op.op === 'unstate') {
+      const f = factOf(op), id = `${f.subject}|${f.prop.PropertyId}|${f.object ?? f.value}`;
+      if (ws.get('Statements', id)?.IsStated) ws.patch('Statements', id, { IsStated: false });
+    } else if (op.op === 'rule') explainer.switchRule(ws.need('Rules', String(op.rule)).RuleId, op.on === true);
+    else if (op.op === 'property') ws.patch('Properties', ws.need('Properties', String(op.property)).PropertyId, { IsOutOfOntology: op.on !== true });
+    else if (op.op === 'set') {
+      const may = settable(), world = worldRow(), fields = ws.table('Graphs');
+      for (const [name, value] of Object.entries(op.values || {})) {
+        if (!may.has(name) || !fields.byName[name]) throw new Error(`${name} is not a setting of the town a page may change`);
+      }
+      ws.patch('Graphs', world[fields.key], op.values);
+    } else if (op.op === 'join') {
+      // Somebody or something new in town, by the name a reader gives (the stored rulebook's own way: thingNamed, as her Add fact form
+      // makes one), with a portrait when one is named; a name that is in town already is that individual.
+      const label = String(op.label ?? '').trim();
+      if (!label) throw new Error('Somebody new in town needs a name');
+      const { thing, created } = explainer.thingNamed(label);
+      if (thing.Kind !== 'individual') throw new Error(`${label} is a ${thing.Kind} of the rulebook; an individual cannot take its name`);
+      if (created) next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+      if (op.portrait != null) ws.patch('Things', thing.ThingId, { Portrait: ws.need('Portraits', String(op.portrait)).PortraitId });
+    } else if (op.op === 'leave') {
+      // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
+      explainer.removeThings([individual(op.id)]);
+      next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join or leave`);
+  }
+  town.level();
+  return { view: await townNow(req) };
+})));
 for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model], ['/api/tables/rulebook.json', FORMS.tables]]) {
   app.get(route, async (req, res) => {
     try { res.type('application/json').send(layOut(JSON.parse(await form.rulebook(engineOf(req))))); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
@@ -2164,7 +2254,9 @@ const WITNESS_SOURCES = new Set(['erb_runtime.ts', 'erb_sdk.ts']);
 app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, next) => (WITNESS_SOURCES.has(req.path.slice(1)) ? next() : res.status(404).end()),
   express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
 // (office: the school office page, a page of the model's own made by Claude from one sentence; it reads /api/sdlaf and holds no rules)
-for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
+// (the street was a page of the model's folder until 2026-12-18: an address of before goes to where it is now, a page of the app)
+app.use('/sdlaf-model/street', (req, res) => res.redirect(`/v2/street${req.url}`));
+for (const folder of ['rulespeak', 'explainer', 'office']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
 // Two sets of pages (owner, 2026-12-08: "the new app should be at a different route. Like /v1/ old pages, /v2/ new
 // pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
 // the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with

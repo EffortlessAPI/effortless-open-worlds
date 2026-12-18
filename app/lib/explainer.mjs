@@ -275,5 +275,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, stateFact, nextNumbers, text };
 }

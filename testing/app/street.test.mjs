@@ -1,41 +1,57 @@
-// Town Street, the town stop (town-model/street/, served at /sdlaf-model/street/): who lives with
-// whom and who goes to which school on foot or by bus is worked out in the page from the town model's rows. Held here:
-// the rules of the street on rows made for the purpose (plan.js, in Node), and the day in a real browser on the real
-// model: who is where at which time, who walks and who rides, and the street rearranging itself when the town changes.
+// Town Street, the town stop (app/public/v2/street/, served at /v2/street/): who lives with whom and who goes to which
+// school on foot or by bus is worked out in the page from what the town answers (GET /api/town: the facts that hold in
+// the town's tables, which the platform writes from the stored rulebook). Held here: the rules of the street on answers
+// made for the purpose (plan.js, in Node), and the day in a real browser on the real town: who is where at which time,
+// who walks and who rides, and the street rearranging itself when the town changes.
 //
-// Run: node --test testing/app/street.test.mjs   (needs the town model built: its generated TypeScript)
+// Run: node --test testing/app/street.test.mjs   (needs the project built: the tables' generated TypeScript)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'town-model/street/plan.js'));
+// plan.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
+const { plan } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+// A change to the town, said as what it is (POST /api/town/edit): a fact stated or taken back, somebody joining or leaving, a setting.
+const change = (app, ...ops) => app.api('POST', '/api/town/edit', { ops });
+const fact = (op, subject, property, object) => ({ op, subject, property, object });
+const says = (subject, property, value) => ({ op: 'state', subject, property, value });
+const townNow = (app) => app.api('GET', '/api/town');
 const SPE = 'BremenElementary';
 // The street's day is told with one school, Bremen Elementary, the seed also has Bremen High, an empty school, which these tests take out of the town first
 // (the street's own rules for an empty school are held in 'a school nobody attends' below, on rows made for the purpose).
 async function startOneSchool(options) {
   const app = await startApp(options);
-  const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
   // ... and with a school that is big from three students: these days are told with that setting (the seed's own is 2).
   // ... and with physical addresses and juggling out of the town's ontology (version 1 says both; the facts are kept, none in effect): the houses
   // and the afternoons are the street's own. A test that is about one of them puts it back.
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'BremenHigh' }, { op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 3 } },
-    ...['hasAddress', 'isJuggler'].map((id) => ({ op: 'patch', table: 'PropertyDefinitions', key: id, values: { IsDefined: false } }))] });
+  await change(app, { op: 'leave', id: 'BremenHigh' }, { op: 'set', values: { BigSchoolMinSize: 3 } }, ...['hasAddress', 'isJuggler'].map((property) => ({ op: 'property', property, on: false })));
   return app;
 }
 
-// A town as the model answers it, with only the columns the street reads.
+// A town as it answers (GET /api/town), with only what the street asks about: who is in it, the links that hold, who is of which class, and
+// what each says. said: [who, property, what], a class when the property is isA, a link when what is somebody in town, a value otherwise.
+// Everybody but the schools and whoever is `bare` has something known about them (a value the street does not read).
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [], said = [], friends = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolMinSize: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
-  return { tables: { Individuals: { rows: ind },
-    Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
-    Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
-    Friendships: { rows: friends.map(([a, b, mirrored = false]) => ({ FriendA: a, FriendB: b, MirrorIsConcluded: mirrored ? true : null })) },
-    Enrollments: { rows: attends.map(([student, school]) => ({ Student: student, School: school })) },
-    // what somebody says about themselves, as [who, property, text]: a favorite color, a physical address
-    OtherFacts: { rows: said.map(([who, property, text], i) => ({ Subject: who, Property: property, ObjectText: text, StatedSeq: i + 1 })) } } };
+  const ids = [...people, ...schools];
+  const link = (property, subject, object) => ({ property, subject, object, stated: true });
+  const isA = (cls, individual) => ({ class: cls, individual });
+  return {
+    individuals: ids.map((id) => ({ id, label: id, image: null })),
+    links: [...parents.map(([parent, child]) => link('isParentOf', parent, child)), ...spouses.map(([a, b]) => link('isSpouseOf', a, b)),
+      ...friends.flatMap(([a, b, mirrored = false]) => (mirrored ? [link('isFriendOf', a, b), { ...link('isFriendOf', b, a), stated: false }] : [link('isFriendOf', a, b)])),
+      ...attends.map(([student, school]) => link('attends', student, school)),
+      ...said.filter(([, property, what]) => property !== 'isA' && ids.includes(what)).map(([who, property, what]) => link(property, who, what))],
+    isA: [...schools.map((id) => isA('School', id)), ...big.map((id) => isA('BigSchool', id)), ...[...new Set(attends.map(([student]) => student))].map((id) => isA('Student', id)),
+      ...attends.filter(([, school]) => big.includes(school)).map(([student]) => isA('BigSchoolStudent', student)),
+      ...said.filter(([, property]) => property === 'isA').map(([who, , cls]) => isA(cls, who))],
+    values: [...people.filter((id) => !bare.includes(id)).map((id) => ({ property: 'isKnown', individual: id, value: true })),
+      ...said.filter(([, property, what]) => property !== 'isA' && !ids.includes(what)).map(([who, property, what]) => ({ property, individual: who, value: what }))],
+    definitions: [{ ClassDefinitionId: 'BigSchool', SwitchField: 'BigSchoolIsOn', MinCountFrom: 'Graphs.BigSchoolMinSize' }, { ClassDefinitionId: 'BigSchoolStudent', SwitchField: 'BigSchoolStudentIsOn' }, { ClassDefinitionId: 'EmptyBuilding', SwitchField: 'EmptyBuildingIsOn' }],
+    world: { BigSchoolMinSize: 3 },
+  };
 }
 const homes = (p) => p.households.map((h) => [...h.members].sort().join('+')).sort();
 
@@ -94,7 +110,7 @@ test('the rules of the street: spouses live together, every child lives with the
   assert.deepEqual(plan(s).unknown.map((x) => x.id), ['Place']);
   // A parent whose link does not hold (a rule that is off) is not a parent.
   const t = town({ people: ['A', 'B'], schools: ['S'], parents: [['A', 'B']], attends: [['B', 'S']] });
-  t.tables.Parenthoods.rows[0].ParentOfHolds = null;
+  t.links = t.links.filter((l) => l.property !== 'isParentOf');
   assert.deepEqual(homes(plan(t)), ['A', 'B']);
 });
 
@@ -103,15 +119,14 @@ test('the rules of the street: spouses live together, every child lives with the
 // something is said (a link, a school, an address, a color, an age). Without a face it is still the empty building (above).
 test('somebody nothing is known about is in the list of unknowns, not in a house; anything said about them moves them in', () => {
   const v = town({ people: ['Martin', 'Donny', 'Liam', 'Wendy'], parents: [['Martin', 'Donny']], bare: ['Liam', 'Wendy'], said: [['Wendy', 'hasFavoriteColor', 'red']] });
-  for (const r of v.tables.Individuals.rows) if (r.IndividualId === 'Liam' || r.IndividualId === 'Wendy') r.PortraitImage = `https://example.org/${r.IndividualId}.png`;
+  for (const r of v.individuals) if (r.id === 'Liam' || r.id === 'Wendy') r.image = `https://example.org/${r.id}.png`;
   const p = plan(v);
   assert.deepEqual(p.unknowns.map((x) => [x.id, x.label, x.image]), [['Liam', 'Liam', 'https://example.org/Liam.png']], 'Liam: a face and nothing else');
   assert.deepEqual(homes(p), ['Donny+Martin', 'Wendy'], 'nobody nothing is known about has a house; a favorite color is something known');
   assert.ok(!p.people.some((x) => x.id === 'Liam') && !p.structures.some((x) => x.id === 'Liam') && !p.empty.some((x) => x.id === 'Liam'), 'and is neither a person on the street nor a building');
   // A link is something known: Liam, a friend of Donny's, moves in.
   const f = town({ people: ['Martin', 'Donny', 'Liam'], parents: [['Martin', 'Donny']], bare: ['Liam'], friends: [['Liam', 'Donny', true]] });
-  f.tables.Individuals.rows.find((r) => r.IndividualId === 'Liam').PortraitImage = 'x.png';
-  f.tables.Individuals.rows.find((r) => r.IndividualId === 'Liam').FriendCount = 1;
+  f.individuals.find((r) => r.id === 'Liam').image = 'x.png';
   assert.deepEqual(plan(f).unknowns, []);
   assert.deepEqual(homes(plan(f)), ['Donny+Martin', 'Liam']);
 });
@@ -176,12 +191,12 @@ test('siblings (is sibling of, said from either end: a parent in common is not e
 
 test('every afternoon the friends play at the park and the juggler juggles beside it, siblings fight at night, a school has a pencil, and the rules are switched under the street', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43264 });
-  const page = await openPage('http://127.0.0.1:43264/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43264/v2/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     // Donny and Dax are friends and neither goes to a school here: both still go to the park. Tessa is a juggler, and Martin's friend.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isJuggler', values: { IsDefined: true } }, { op: 'insert', table: 'Friendships', values: { FriendshipId: 'Tessa|isFriendOf|Martin', Reasoning: 'town', FriendA: 'Tessa', FriendB: 'Martin' } }] });
+    await change(app, { op: 'property', property: 'isJuggler', on: true }, fact('state', 'Tessa', 'isFriendOf', 'Martin'));
     await page.until(`window.street && street.layout().players.size >= 3`, 'the ones who go to the park');
     const players = await page.run(`[...street.layout().players].map(([id, g]) => [id, g.juggle]).sort()`);
     assert.deepEqual(players, [['Dax', false], ['Donny', false], ['Tessa', true]], 'Donny and Dax are friends; Tessa juggles, and Martin (her friend) does not go: she ignores her friends, and he has no friend left to play with');
@@ -218,12 +233,12 @@ test('every afternoon the friends play at the park and the juggler juggles besid
 
 test('after school the friends who go to a school walk to the park, to the right of the houses, play there and walk home; the others go home', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43265 });
-  const page = await openPage('http://127.0.0.1:43265/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43265/v2/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     // Donny and Dax are friends; both go to Bremen Elementary (Dax is enrolled here), Tessa goes too and has no friend.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: 'Dax|attends|BremenElementary', Reasoning: 'town', Student: 'Dax', School: SPE } }, { op: 'insert', table: 'Enrollments', values: { EnrollmentId: 'Tessa|attends|BremenElementary', Reasoning: 'town', Student: 'Tessa', School: SPE } }] });
+    await change(app, fact('state', 'Dax', 'attends', SPE), fact('state', 'Tessa', 'attends', SPE));
     await page.until(`window.street && street.plan()?.attends.Dax && street.layout().players.size`, 'the friends who go to a school are players');
     assert.deepEqual([...(await page.run(`[...street.layout().players.keys()].sort()`))], ['Dax', 'Donny'], 'Donny and Dax are friends and at school; Tessa has no friend');
     const park = await page.run(`street.layout().park`);
@@ -248,7 +263,7 @@ test('after school the friends who go to a school walk to the park, to the right
 
 test('the day on the street, on the real model: on foot to a small school, by bus to a big one, back home in the afternoon; the street follows the town', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43267 });
-  const page = await openPage('http://127.0.0.1:43267/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43267/v2/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     // her seed with every teaching fact in effect and the Domain and range rule on: Donny attends Bremen Elementary, so it is a school
@@ -264,15 +279,15 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground:not(.park)').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
     const small = await page.run(yard);
     // A thing with nothing about it is an empty building, drawn and listed; a school is listed with how many students it has.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'Annex', Label: 'Annex', Reasoning: 'town', SortOrder: 20 } }] });
+    await change(app, { op: 'join', label: 'Annex' });
     await page.until(`document.querySelector('.building[data-building="Annex"]')`, 'the new thing, as a building');
     assert.match(await page.run(`document.getElementById('schools').textContent`), /Annex\s*empty building/);
     assert.match(await page.run(`document.getElementById('schools').textContent`), /Bremen Elementary\s*on foot\s*1 student: Donny/);
     assert.ok(!(await page.run(`document.getElementById('lives').textContent`)).includes('Annex'), 'and it is no household');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'Annex' }] });
+    await change(app, { op: 'leave', id: 'Annex' });
     await page.until(`!document.querySelector('.building[data-building="Annex"]')`, 'and gone again');
     // Somebody with a face and nothing known about them is in the list of unknowns at the right side, in no house; a click opens their card.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'Liam', Label: 'Liam', Portrait: 'Liam', Reasoning: 'town', SortOrder: 21 } }] });
+    await change(app, { op: 'join', label: 'Liam', portrait: 'Liam' });
     await page.until(`document.querySelector('#unknowns:not([hidden]) [data-unknown="Liam"] img')`, 'Liam in the list of unknowns');
     assert.ok(await page.run(`(() => { const u = document.getElementById('unknowns').getBoundingClientRect(), s = document.getElementById('street').getBoundingClientRect(); return u.right > s.left + s.width * 0.75; })()`), 'at the right side of the street');
     assert.ok(!(await page.run(`document.getElementById('lives').textContent`)).includes('Liam') && !(await page.run(`street.plan().people.some((p) => p.id === 'Liam')`)), 'and in no house');
@@ -280,7 +295,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     await page.click(bx, by);
     await page.until(`!document.getElementById('card-pop')?.hidden`, 'his card, to say something about him');
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'Liam' }] });
+    await change(app, { op: 'leave', id: 'Liam' });
     await page.until(`document.getElementById('unknowns').hidden`, 'no unknowns, no list');
     await page.run(`street.setTime(0.05)`);
     const p = await page.run(`street.plan()`);
@@ -304,7 +319,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal(await speedOf(), '2,2', 'and then 2x again');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no other speed to choose');
     // The hands are the time of the day, and the pace is the town's (Reasoning.StreetSpeed): another visit runs at the speed the town says.
-    const townSpeed = async (n) => { for (let i = 0; i < 80; i++) { if ((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].StreetSpeed === n) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(`the town never said the day goes by at ${n}x`); };
+    const townSpeed = async (n) => { for (let i = 0; i < 80; i++) { if ((await townNow(app)).world.StreetSpeed === n) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(`the town never said the day goes by at ${n}x`); };
     await townSpeed(2);
     await page.run(`street.setTime(0.3)`);                                      // 8:30
     await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
@@ -336,7 +351,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal((await at('Dax', dax)).mode, 'park', 'and in the park in the afternoon');
 
     // Three more students make it a big school (the model says so: at least 3): a bus takes all of them.
-    for (const who of ['Dax', 'Tessa', 'Martin']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa', 'Martin']) await change(app, fact('state', who, 'attends', SPE));
     await page.until(`street.plan().schools[0]?.big === true`, 'the street follows the town: a big school');
     // BIG is a neon sign in the middle of the building, and it flickers on as the school becomes big.
     // In order: the building has grown (it is growing now, with no sign yet), and only then does the neon sign flicker on.
@@ -382,7 +397,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const ride = await page.run(`(() => { for (const t of [0.2, 0.25, 0.65]) for (const id of ['Donny', 'Dax', 'Tessa', 'Martin']) { const w = street.where(id, t); if (w.mode === 'ride') return w; } return null; })()`);
     assert.ok(ride && ride.y > 300, 'a rider is on the street');
     // Two students leaving take the school below three again (the model's own line): the sign flickers out.
-    await app.api('POST', '/api/sdlaf/edit', { edits: ['Martin', 'Dax'].map((who) => ({ op: 'remove', table: 'Enrollments', key: `${who}|attends|${SPE}` })) });
+    await change(app, ...['Martin', 'Dax'].map((who) => fact('unstate', who, 'attends', SPE)));
     await page.until(`street.plan().schools[0]?.big === false && document.querySelector('.school .neon.flicker-off[data-neon="off"]')`, 'the neon sign flickers out');
     // The page says why somebody lives where they do, in the model's own words.
     assert.match((await page.run(`street.plan().why.Dax.join(' ')`)), /no parent/);
@@ -391,17 +406,17 @@ test('the day on the street, on the real model: on foot to a small school, by bu
 
 test('children at school are dragged from one school to another: the town changes at once and what is big is worked out again; a child at a big school wears a bus', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43268 });
-  const page = await openPage('http://127.0.0.1:43268/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43268/v2/street/');
   const NORTH = 'NorthsideElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
-  const attends = async () => (await app.api('GET', '/api/sdlaf')).tables.Enrollments.rows.map((r) => `${r.Student}>${r.School}`).sort();
+  const attends = async () => (await townNow(app)).links.filter((l) => l.property === 'attends' && l.stated).map((l) => `${l.subject}>${l.object}`).sort();
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Dax', 'Tessa']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa']) await change(app, fact('state', who, 'attends', SPE));
     // A second school, stated as one.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'Northside Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
+    await change(app, { op: 'join', label: 'Northside Elementary' }, fact('state', NORTH, 'isA', 'School'));
     await page.until(`window.street && street.plan()?.schools.length === 2`, 'two schools');
     await page.run(`street.setTime(0.31)`);
     await page.until(`street.plan().schools.find((s) => s.id === '${SPE}').big === true`, 'Bremen Elementary is big with three students');
@@ -473,14 +488,14 @@ test('children at school are dragged from one school to another: the town change
 
 test('a school nobody attends is the empty building, shuttered on the street, and whoever is dropped on it attends it', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43273 });
-  const page = await openPage('http://127.0.0.1:43273/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43273/v2/street/');
   const NORTH = 'NorthsideElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'Northside Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
+    await change(app, { op: 'join', label: 'Northside Elementary' }, fact('state', NORTH, 'isA', 'School'));
     await page.until(`document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'the empty building is drawn shuttered');
     // Like the BIG sign of a big school, an empty building carries an EMPTY neon sign on its front (owner, 2026-12-11), lit, in the
     // middle of the building; the first drawing shows it as it is, with no flicker.
@@ -502,14 +517,14 @@ test('a school nobody attends is the empty building, shuttered on the street, an
     assert.equal(await page.run(`getComputedStyle(document.querySelector('${sign}')).animationDuration`), '1.5s', 'a flicker of 1500 ms, not a blink');
     await page.until(`!document.querySelector('${sign}')`, 'and then it is gone', 6000);
     // And it flickers on again when the school is empty again.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Enrollments', key: `Otto|attends|${NORTH}` }] });
+    await change(app, fact('unstate', 'Otto', 'attends', NORTH));
     await page.until(`document.querySelector('${sign}.flicker-on[data-empty-neon="on"]')`, 'the EMPTY sign flickers on when nobody attends it again');
   } finally { await page.close(); app.stop(); }
 });
 
 test('nobody walks a child to school: a parent stays at home all day, and a school\'s name is in blue under it while a house has no name', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43269 });
-  const page = await openPage('http://127.0.0.1:43269/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43269/v2/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
@@ -531,10 +546,10 @@ test('nobody walks a child to school: a parent stays at home all day, and a scho
 
 test('a spouse dragged out of the house is no longer married, and with nothing else known about her waits in the list of unknowns; dragged from it onto her husband\'s house, they are spouses again', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43298 });
-  const page = await openPage('http://127.0.0.1:43298/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43298/v2/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const homes = () => page.run(`street.plan().households.map((h) => [...h.members].sort().join('+')).sort()`);
-  const married = async () => (await app.api('GET', '/api/sdlaf')).tables.Marriages.rows.map((r) => [r.PartnerA, r.PartnerB].sort().join('+'));
+  const married = async () => (await townNow(app)).links.filter((l) => l.property === 'isSpouseOf' && l.stated).map((l) => [l.subject, l.object].sort().join('+'));
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -584,7 +599,7 @@ test('an avatar has the town\'s pencil and opens the same card on the graph besi
     await street.until(inStreet(`w.street.plan().schools.length === 1`), 'a street with a school');
     // What it takes to be a big school is the town's own setting (in the Town panel, not here): the street follows it.
     assert.equal(await street.run(inStreet(`w.street.plan().schools[0].big`)), false, 'one student is not a big school');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId, values: { BigSchoolMinSize: 1 } }] });
+    await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });
     await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
     // The pencil on an avatar: pointed at, that person's card opens right there beside them, in the street itself, and not on the graph.
     await street.until(inGraph(`!!d.querySelector('#graph [data-node="Dax"]')`), 'the graph');
@@ -603,12 +618,12 @@ test('an avatar has the town\'s pencil and opens the same card on the graph besi
 
 test('at school the children play in the playground, not in front of it', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43277 });
-  const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43277/v2/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Dax', 'Tessa']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa']) await change(app, fact('state', who, 'attends', SPE));
     await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
     await page.run(`street.setTime(0.4)`);
     // (Donny has a grade level, so he stands at his grade's window: the test after this one holds that)
@@ -626,12 +641,12 @@ test('at school the children play in the playground, not in front of it', async 
 // goes to that window and stays at it through the day instead of going out to the yard; the windows are big enough to show a face.
 test('a school counts its students, writes their grades under its windows, and a student with a grade stands at that window instead of playing in the yard', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43284 });
-  const page = await openPage('http://127.0.0.1:43284/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43284/v2/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Dax', 'Tessa']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa']) await change(app, fact('state', who, 'attends', SPE));
     await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
     const graded = await page.run(`street.plan().people.filter((p) => p.grade !== null).map((p) => p.id + ':' + p.grade).sort()`);
     assert.ok(graded.length >= 1, `somebody has a grade level: ${graded}`);
@@ -658,12 +673,12 @@ test('a school counts its students, writes their grades under its windows, and a
 // attribute's translate; the browser throws the whole transform away).
 test('a child who is at home when the day is moved to school time is still drawn: nobody has a size that is not a number', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43277 });
-  const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43277/v2/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Dax', 'Tessa']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa']) await change(app, fact('state', who, 'attends', SPE));
     await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
     const sizes = () => page.run(`Object.fromEntries([...document.querySelectorAll('[data-person]')].map((g) => [g.dataset.person, (/scale\\(([^)]*)\\)/.exec(g.getAttribute('transform') || '') || [])[1]]))`);
     // the day is moved the way the clock's hand would be: nobody is put back where they were
@@ -681,11 +696,11 @@ test('a child who is at home when the day is moved to school time is still drawn
 
 test('the bus turns: down the right side nose on and tail on, round the end of the street, and backs into its place side on', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43279 });
-  const page = await openPage('http://127.0.0.1:43279/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43279/v2/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Dax', 'Tessa']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa']) await change(app, fact('state', who, 'attends', SPE));
     await page.until(`window.street && street.plan()?.schools[0]?.big === true`, 'a big school');
     const trace = await page.run(`(() => { const b = street.layout().buses.values().next().value; const out = []; for (let t = 0.10; t <= 0.285; t += 0.002) out.push(street.busAt(b, t)); return out; })()`);
     const dirs = new Set(trace.map((p) => `${Math.round(p.hx)},${Math.round(p.hy)}`));
@@ -707,7 +722,7 @@ test('the bus turns: down the right side nose on and tail on, round the end of t
 
 test('at school the children stand at the front, go in through the front door, show at the windows behind the wall, play in the playground, and come back the same way', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43280 });
-  const page = await openPage('http://127.0.0.1:43280/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43280/v2/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -737,7 +752,7 @@ test('at school the children stand at the front, go in through the front door, s
 
 test('the ground goes dark at night, and small trees and shrubs fill the yard, never the alley, a building or the playground', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43284 });
-  const page = await openPage('http://127.0.0.1:43284/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43284/v2/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
@@ -755,12 +770,12 @@ test('the ground goes dark at night, and small trees and shrubs fill the yard, n
 
 test('the children ride in the bus, not behind it: at its windows, clipped to them, carried with it all the way round', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43286 });
-  const page = await openPage('http://127.0.0.1:43286/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43286/v2/street/');
   try {
     await page.size(900, 1100);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
-    for (const who of ['Dax', 'Tessa']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'town', Student: who, School: SPE } }] });
+    for (const who of ['Dax', 'Tessa']) await change(app, fact('state', who, 'attends', SPE));
     await page.until(`window.street && street.plan()?.schools[0]?.big === true`, 'a big school');
     // The times the three are on the bus, and how far each is from it (at the same instant, in the street's own coordinates).
     const trace = [];
@@ -790,20 +805,19 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
 // whoever says it lives in; with nobody saying either the street is what it always was.
 test('a favorite color colours the outside of a picture, and a house is added for an address somebody says', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43266 });
-  const page = await openPage('http://127.0.0.1:43266/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43266/v2/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     // Version 1 says colours and addresses for the cast: they are taken back first, so the street starts as it is with nobody saying either.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'hasAddress', values: { IsDefined: true } }] });
-    const others = (await app.api('GET', '/api/sdlaf')).tables.OtherFacts.rows.filter((r) => ['hasFavoriteColor', 'hasAddress'].includes(r.Property));
-    await app.api('POST', '/api/sdlaf/edit', { edits: others.map((r) => ({ op: 'remove', table: 'OtherFacts', key: r.OtherFactId })) });
+    await change(app, { op: 'property', property: 'hasAddress', on: true });
+    const others = (await townNow(app)).values.filter((v) => ['hasFavoriteColor', 'hasAddress'].includes(v.property));
+    await change(app, ...others.map((v) => ({ op: 'unstate', subject: v.individual, property: v.property, value: v.value })));
     await page.until(`window.street && street.plan()?.households.length >= 3 && document.querySelectorAll('.address-plate').length >= 3 && !document.querySelector('.person.has-color') && [...document.querySelectorAll('text.address')].every((t) => /^10[123] Main St$/.test(t.textContent))`, 'the street, with nobody saying a color or an address');
     assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 0, 'nobody says a color: no picture is coloured');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('text.address')].map((t) => t.textContent)`), ['101 Main St', '102 Main St', '103 Main St'], 'nobody says an address: every house is numbered, from 101, in the cast\'s order');
     const before = homes(await page.run('street.plan()'));
-    const said = (who, property, text, seq) => ({ op: 'insert', table: 'OtherFacts', values: { OtherFactId: `${who}|${property}|${text}`, Reasoning: 'town', Subject: who, Property: property, ObjectText: text, StatedSeq: seq } });
     // Donny's favorite color is teal; Dax and Otto both say 101 Main St (the same house, and nobody else's) and Donny says nothing of an address.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [said('Donny', 'hasFavoriteColor', 'teal', 1), said('Dax', 'hasAddress', '101 Main St', 2), said('Otto', 'hasAddress', '101 Main St', 3)] });
+    await change(app, says('Donny', 'hasFavoriteColor', 'teal'), says('Dax', 'hasAddress', '101 Main St'), says('Otto', 'hasAddress', '101 Main St'));
     await page.until(`[...document.querySelectorAll('text.address')].some((t) => t.textContent === '101 Main St') && document.querySelector('.person.has-color')`, 'the house with an address, and the color');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.person[data-person="Donny"] .fav')).stroke`), 'rgb(0, 128, 128)', 'the outside of Donny\'s picture is teal');
     assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 1, 'and nobody else\'s');
@@ -815,7 +829,7 @@ test('a favorite color colours the outside of a picture, and a house is added fo
     assert.equal(p.households.find((h) => h.members.includes('Martin')).address, '102 Main St', 'and the family\'s house is numbered after the stated one');
     assert.match(await page.run(`document.getElementById('lives').textContent`), /Otto & Dax\s*101 Main St/, 'the list of who lives where says it');
     // A color the browser does not know is said, and not drawn.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [said('Tessa', 'hasFavoriteColor', 'not-a-color', 4)] });
+    await change(app, says('Tessa', 'hasFavoriteColor', 'not-a-color'));
     await page.until(`document.querySelector('.person[data-person="Tessa"] title')?.textContent.includes('not a color')`, 'a color it does not know is said');
     assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 1, 'and not drawn');
   } finally { await page.close(); app.stop(); }
@@ -825,14 +839,14 @@ test('a favorite color colours the outside of a picture, and a house is added fo
 // and the fence only; once somebody attends it, the swings, the slide and the seesaw are back.
 test('an empty school\'s playground has no equipment; somebody attending it brings the equipment back', async () => {
   const app = await startApp({ engine: 'typescript', port: 43278 });
-  const page = await openPage('http://127.0.0.1:43278/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43278/v2/street/');
   const kit = (id) => page.run(`document.querySelectorAll('.school[data-school="${id}"] .playground polyline, .school[data-school="${id}"] .playground polygon').length`);
   try {
     await page.until(`document.querySelector('.school[data-school="BremenHigh"] .playground') && document.querySelector('.school[data-school="BremenElementary"] .playground')`, 'both schools, each with its yard');
     assert.equal(await kit('BremenHigh'), 0, 'Bremen High is empty: no swings, slide or seesaw');
     assert.ok(await kit('BremenElementary') > 0, 'Bremen Elementary has its equipment');
     assert.equal(await page.run(`document.querySelectorAll('.school[data-school="BremenHigh"] .playground line').length > 0`), true, 'the fence is still there');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: 'Dax|attends|BremenHigh', Reasoning: 'town', Student: 'Dax', School: 'BremenHigh' } }] });
+    await change(app, fact('state', 'Dax', 'attends', 'BremenHigh'));
     await page.until(`document.querySelectorAll('.school[data-school="BremenHigh"] .playground polyline').length > 0`, 'Dax attends it: the equipment is back');
   } finally { await page.close(); app.stop(); }
 });
@@ -845,7 +859,7 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
 test('a thing of a class the street does not draw is listed as in town, and is never drawn as a person, a house, a school or an empty building', () => {
   const view = town({ people: ['Judge', 'Clerk', 'Court', 'Jail'], schools: ['Elementary'], spouses: [['Judge', 'Clerk']], attends: [],
     said: [['Court', 'isA', 'Courthouse'], ['Jail', 'isA', 'Jail'], ['Jail', 'isA', 'Building'], ['Judge', 'isA', 'Judge'], ['Judge', 'presidesAt', 'Court']] });
-  view.tables.Individuals.rows.find((r) => r.IndividualId === 'Judge').IsPerson = true;          // stated a Person too
+  view.isA.push({ class: 'Person', individual: 'Judge' });          // stated a Person too
   const p = plan(view);
   assert.deepEqual(p.others, [{ id: 'Court', label: 'Court', image: null, types: ['Courthouse'] }, { id: 'Jail', label: 'Jail', image: null, types: ['Jail', 'Building'] }], 'the courthouse and the jail are in town, as what they are');
   assert.deepEqual(p.people.map((x) => x.id).sort(), ['Clerk', 'Judge'], 'a judge is a person; a courthouse is not');
@@ -865,7 +879,7 @@ function featureTown() {
   const view = town({ people: ['Martin', 'Donny', 'Tessa', 'Dax', 'Hannah'], schools: ['Elementary', 'Northside'], parents: [['Martin', 'Donny'], ['Martin', 'Tessa']],
     attends: [['Donny', 'Elementary'], ['Tessa', 'Elementary'], ['Dax', 'Elementary']], big: ['Elementary'], friends: [['Donny', 'Dax'], ['Dax', 'Donny']],
     said: [['Tessa', 'isJuggler', 'true'], ['Donny', 'isSiblingOf', 'Tessa'], ['Donny', 'hasFavoriteColor', 'teal'], ['Hannah', 'hasAddress', '1 A St']] });
-  view.tables.Individuals.rows.find((r) => r.IndividualId === 'Northside').IsEmptyBuilding = true;
+  view.isA.push({ class: 'EmptyBuilding', individual: 'Northside' });
   return view;
 }
 test('a street feature that is switched off is not drawn and has no effect on the plan; with nothing off, everything is drawn', () => {
@@ -917,7 +931,7 @@ test('a street feature that is switched off is not drawn and has no effect on th
 // something." A drop on bare ground (where it changes nothing in the town) sets somebody aside there; the street forgets it when they go on to something else.
 test('somebody dragged onto bare ground stays where they were put, and the street forgets it when they go', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43279 });
-  const page = await openPage('http://127.0.0.1:43279/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43279/v2/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   try {
     await page.size(1500, 1900);
@@ -928,7 +942,8 @@ test('somebody dragged onto bare ground stays where they were put, and the stree
     await new Promise((r) => setTimeout(r, 900));
     const [kx, ky] = await centre('.person[data-person="Dax"] .ring');
     const spot = await page.run(`(() => { const r = document.getElementById('street').getBoundingClientRect(); return [r.x + r.width * 0.55, r.y + r.height * 0.5]; })()`);
-    const was = (await app.api('GET', '/api/sdlaf')).tables;
+    const stated = async () => JSON.stringify((await townNow(app)).links.filter((l) => l.stated && ['attends', 'isSpouseOf'].includes(l.property)).map((l) => [l.subject, l.property, l.object]));
+    const was = await stated();
     await page.drag(kx, ky, spot[0], spot[1]);
     await page.until(`street.asides().some((a) => a.id === 'Dax')`, 'Dax is set aside');
     const [px, py] = await centre('.person[data-person="Dax"]');
@@ -936,8 +951,7 @@ test('somebody dragged onto bare ground stays where they were put, and the stree
     await new Promise((r) => setTimeout(r, 600));
     const [qx, qy] = await centre('.person[data-person="Dax"]');
     assert.ok(Math.abs(qx - px) < 3 && Math.abs(qy - py) < 3, 'and does not drift back');
-    const now = (await app.api('GET', '/api/sdlaf')).tables;
-    assert.equal(JSON.stringify(now.Enrollments.rows) + JSON.stringify(now.Marriages.rows), JSON.stringify(was.Enrollments.rows) + JSON.stringify(was.Marriages.rows), 'the town is as it was: nothing was changed by moving him');
+    assert.equal(await stated(), was, 'the town is as it was: nothing was changed by moving him');
     // the street forgets it when he goes on to something else
     await page.run(`street.setTime(0.6)`);
     await page.until(`street.asides().length === 0 || document.querySelector('.person[data-person="Dax"]')?.dataset.mode !== 'home'`, 'he has gone on to something else');

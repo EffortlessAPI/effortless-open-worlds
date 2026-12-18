@@ -6,10 +6,12 @@
 // Run: node --test testing/app/town-panel.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
-const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'town-model/street/plan.js'));
+// (the street's plan is a page's script that also answers Node: read as the page reads it, and handed the town's own answer, GET /api/town)
+const { plan } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+const street = (app) => app.api('GET', '/api/town');
 import { openPage } from './browser.mjs';
 
 const PORT = 43611;
@@ -34,9 +36,10 @@ test('every property is a switch, the three defined classes too, and a class tha
     assert.ok(off.tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'the town still computes it: a school with enough students is a big school');
     assert.equal((await rowsOf(app, 'Graphs'))[0].BigSchoolIsOn, false, 'her ontology holds the switch, so a version does');
     // ... and the pages show it only while it is on: the street draws no big school (no bus), none empty
-    assert.ok(plan(off).schools.every((x) => !x.big && !x.bus && !x.empty), 'with the switches off the street shows neither a big school nor an empty one');
+    assert.ok((await street(app)).isA.some((m) => m.class === 'BigSchool'), 'and so do the town\'s tables, which the street asks');
+    assert.ok(plan(await street(app)).schools.every((x) => !x.big && !x.bus && !x.empty), 'with the switches off the street shows neither a big school nor an empty one');
     const on = await app.api('POST', '/api/edits/undo');
-    assert.ok(plan(await town(app)).schools.some((x) => x.big), 'Undo brings it back on the street');
+    assert.ok(plan(await street(app)).schools.some((x) => x.big), 'Undo brings it back on the street');
   } finally { app.stop(); }
 });
 

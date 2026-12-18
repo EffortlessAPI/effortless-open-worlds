@@ -1,4 +1,4 @@
-// Town Street (see index.html). The facts come from the town model (GET /api/sdlaf); plan.js works out who lives
+// Town Street (see index.html). The facts come from the town's own answer (GET /api/town); plan.js works out who lives
 // with whom and who goes to which school; this file draws the street and runs the day: nothing is stored, and nothing
 // about the facts is decided here. A change to the town (any tab, the graph beside this page) is picked up within a
 // couple of seconds and the people walk to their new places.
@@ -894,35 +894,33 @@
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
   // One request to the town: its edits, then the street and the graph beside it look again at once.
-  async function postEdits(edits, landed = () => {}) {
-    const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
+  async function postEdits(ops, landed = () => {}) {
+    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ ops }) });
     const body = await res.json();
     landed();
-    if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
+    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
     await refresh();
     if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the town's graph beside this page draws again at once
   }
   // The marriages of somebody who is at home with a spouse are taken away: they live in a house of their own from then on.
+  // A link is a fact of the town: taking it away is the fact stated from either end taken back, and making one is the fact stated.
+  const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
   async function separate(id) {
     const here = new Set(spousesHere(id));
-    const edits = lastView.tables.Marriages.rows.filter((r) => (r.PartnerA === id && here.has(r.PartnerB)) || (r.PartnerB === id && here.has(r.PartnerA))).map((r) => ({ op: 'remove', table: 'Marriages', key: r.MarriageId }));
-    if (edits.length) await postEdits(edits);
+    const ops = statedLinks('isSpouseOf').filter((l) => (l.subject === id && here.has(l.object)) || (l.object === id && here.has(l.subject))).map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
+    if (ops.length) await postEdits(ops);
   }
   async function marryTo(id, partner) {
-    const reasoning = lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
-    await postEdits([{ op: 'insert', table: 'Marriages', values: { MarriageId: `${partner}|isSpouseOf|${id}`, Reasoning: reasoning, PartnerA: partner, PartnerB: id } }]);
+    await postEdits([{ op: 'state', subject: partner, property: 'isSpouseOf', object: id }]);
   }
   async function moveStudent(id, from, to) {
-    // They attend the place they were dropped on, and no other: every other row of theirs goes (a place that is no school yet counts too,
-    // which `from` does not know), and one is added unless they attend it already. Nothing to change is no request.
-    const rows = lastView.tables.Enrollments.rows;
-    const mine = rows.filter((r) => r.Student === id);
-    const edits = mine.filter((r) => r.School !== to).map((r) => ({ op: 'remove', table: 'Enrollments', key: r.EnrollmentId }));
-    // The world a new row belongs to is the town's one (every row of the town says it).
-    const reasoning = mine[0]?.Reasoning ?? lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
-    if (!mine.some((r) => r.School === to)) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: reasoning, Student: id, School: to } });
-    if (!edits.length) return;
-    await postEdits(edits);
+    // They attend the place they were dropped on, and no other: every other place of theirs goes (a place that is no school yet counts too,
+    // which `from` does not know), and this one is stated unless they attend it already. Nothing to change is no request.
+    const mine = statedLinks('attends').filter((l) => l.subject === id);
+    const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: 'attends', object: l.object }));
+    if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: 'attends', object: to });
+    if (!ops.length) return;
+    await postEdits(ops);
   }
   // One individual's card, beside the avatar it is of: the town page in a frame (?frame=card), kept loaded and asked for the next by a message. It goes
   // with its Close, Escape or a press anywhere else, and a change made in it is the street's to look at (and the stop's graph's).
@@ -1311,7 +1309,7 @@
       const pace = w.row.StreetSpeed;
       if (pace !== townPace) { townPace = pace; level = pace == null ? SPEEDS.indexOf(DEFAULT_PACE) : Math.max(0, SPEEDS.indexOf(pace)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
     }
-    const sig = JSON.stringify(view.tables);
+    const sig = JSON.stringify([view.individuals, view.links, view.isA, view.values, view.world]);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
     const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
     if (key === seen) return;
@@ -1323,9 +1321,9 @@
   }
   async function refresh() {
     const asked = epoch;
-    const res = await fetch('/api/sdlaf', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
+    const res = await fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
     const view = await res.json();
-    if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
+    if (!res.ok) throw new Error(view.error || `/api/town answered ${res.status}`);
     apply(view, asked !== epoch);
   }
   // ---------------------------------------------------------------------------------------------- the street's settings (the gear)
@@ -1333,7 +1331,7 @@
   // one world row (the feature's SwitchField; owner, 2026-12-14: a town is a complete snapshot, "there don't need to be ANY browser based settings"): a change is an
   // edit of the town like any other, so it is an unsaved change, part of the version a Save makes, and undone by Undo. A feature is off only when its field says false.
   // `?features=all|none|a,b|-a,-b` (on this page or the stop's) is for a film or a test: it writes nothing, and the panel is read-only while it is in force.
-  const world = () => { const t = lastView?.tables?.Reasoning; return t && t.rows.length === 1 ? { table: t.name, key: t.rows[0][t.key], row: t.rows[0] } : null; };
+  const world = () => (lastView?.world ? { row: lastView.world } : null);
   // While a change made here is on its way to the town, an answer asked for before it landed is older than the street: `writing` counts the street's own writes
   // in flight, and apply() leaves the settings as they are until the last of them has come back (its own refresh then brings the town's answer).
   // And an answer asked for before a write began or landed, arriving after it, is older too: `epoch` moves at both, and refresh() hands apply() such an answer as
@@ -1343,12 +1341,12 @@
     const w = world(); if (!w) return Promise.resolve();
     let flying = true; const land = () => { if (flying) { flying = false; writing -= 1; epoch += 1; } };
     writing += 1; epoch += 1;
-    return postEdits([{ op: 'patch', table: w.table, key: w.key, values }], land).catch((e) => { console.error(e); say(e.message); }).finally(land);
+    return postEdits([{ op: 'set', values }], land).catch((e) => { console.error(e); say(e.message); }).finally(land);
   };
   const townOff = () => { const w = world(); return new Set(w ? catalog().features.filter((f) => w.row[f.SwitchField] === false).map((f) => f.StreetFeatureId) : []); };
   const asked = (() => { for (const w of [window, window.top]) { try { const q = new URLSearchParams(w.location.search).get('features'); if (q !== null) return q; } catch { /* another origin */ } } return null; })();
   let fromAddress = asked !== null;
-  const catalog = () => { const t = lastView?.tables; if (!t || !t.StreetFeatures) return { groups: [], features: [] }; return { groups: [...(t.StreetFeatureGroups?.rows || [])].sort((a, b) => a.SortOrder - b.SortOrder), features: [...t.StreetFeatures.rows].sort((a, b) => a.SortOrder - b.SortOrder) }; };
+  const catalog = () => ({ groups: lastView?.street?.groups || [], features: lastView?.street?.features || [] });
   const overrideOff = (q) => {
     const ids = catalog().features.map((f) => f.StreetFeatureId), words = q.split(',').map((x) => x.trim()).filter(Boolean);
     if (q === 'all' || q === '') return new Set();
@@ -1366,7 +1364,7 @@
     if (w && Object.keys(values).length) patchWorld(values);
   };
   let settingsOpen = false;
-  const words = (key, values) => { const t = (lastView?.tables.PageTexts?.rows || []).find((r) => r.PageTextId === key); if (!t) throw new Error(`The town has no page text ${key}`); return values ? t.Text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t.Text; };
+  const words = (key, values) => { const t = lastView?.texts?.[key]; if (t == null) throw new Error(`The town has no page text ${key}`); return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t; };
   function renderSettings() {
     const gear = $('street-gear'), panel = $('street-settings'), { groups, features } = catalog();
     if (!features.length) { gear.hidden = true; panel.hidden = true; return; }

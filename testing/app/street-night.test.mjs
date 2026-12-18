@@ -11,7 +11,7 @@ import { openPage } from './browser.mjs';
 
 test('the night goes by one and a half times as fast as the day', async () => {
   const app = await startApp({ engine: 'typescript', port: 43287 });
-  const page = await openPage('http://127.0.0.1:43287/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43287/v2/street/');
   try {
     await page.until(`window.street && street.plan()`, 'the street');
     assert.equal(await page.run(`typeof street.advance`), 'function', 'the street says how far its clock goes in a step');

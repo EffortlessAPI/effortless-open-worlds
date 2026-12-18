@@ -156,10 +156,33 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   will read. `node --test testing/tables/tables-engine.test.mjs` walks a running app through a rule switched, a fact
   stated and taken away, a symmetric kind of fact added in the concept form and the big-school setting, and after
   each holds the tables' engine to the stored rulebook's (it calls the catalog once, for the new kind).
-- **The hand-written model is still what the other stops show** (`town-model/`, `app/lib/sdlaf.mjs`,
-  `FactPatterns`): the street, the Postgres tables, the rulebook editor, Excel and Docs. Its rows were always re-made
-  from the stored rulebook; its schema and formulas are the rules a second time, and they go once the pages read the
-  generated tables. Until then never add a rule to it that the stored rulebook does not say as a row: add the row, and
+- **A page that shows the town asks `GET /api/town`, and changes it with `POST /api/town/edit`** (`townNow` in
+  `app/server.js`). The answer is what holds in the town's tables, read through their own contract by the server
+  (`facts` in `app/lib/tables-engine.mjs`: `links`, `isA`, `values`, each with whether it was stated or concluded and
+  by which kinds of rule, `checks`, `totals`), beside what is stored and is no conclusion: who is in town with their
+  picture, the one world row, the classes, properties, rules and defined classes there are, the pages' catalogs and
+  words. A page asks by property and by class and names no table. A change is said as what it is, `{ op: 'state' |
+  'unstate', subject, property, object | value }`, `{ op: 'rule' | 'property', ..., on }`, `{ op: 'set', values }`,
+  `{ op: 'join', label, portrait }`, `{ op: 'leave', id }`: each is the stored rulebook's own operation (the ones her
+  Add fact form and rule switches use), all of a request in one write. What a page may `set` on the world row is
+  what rows name: a street feature's switch, a defined class's switch and the setting it reads, and the `__meta__`
+  list `street-settings`.
+- **The street is the first page on it** (`app/public/v2/street/`, served at `/v2/street/`; it was a page of the
+  hand-written model's folder until this date). `plan.js` asks which links hold and who is of which class; it may name
+  a property or a class (it is a page made for this town), never a table.
+- **What the pages are shown with is rows of the stored rulebook**, moved out of the hand-written model on this
+  date: the street's catalog (`StreetFeatures`, `StreetFeatureGroups`), the panel's groups and connections
+  (`PickGroups`, `PickLinks`: a pick is `rule:<RuleId>`, `class:<ClassDefinitionId>`, a property's id or
+  `setting:<field>`), the words of the pages that show the town (`TownTexts`), and the columns `Rules.Glyph`,
+  `PickGroup`, `AxiomColumn`, `IsRequired`; `ClassDefinitions.SwitchField`, `Badge`, `PickGroup`; `Things.Badge`;
+  `Properties.InverseWording`, `Lineage`.
+- **The build no longer writes the town model's file into the stored rulebook** (the step `townfacts` is gone): the
+  stored rulebook is where a town's facts are, and the model's file, which the owner's editor saves his town in
+  progress into, is never laid over it by a build.
+- **The hand-written model is still what the graph beside a stop, the town's panel, the cards, the Postgres tables
+  and the rulebook editor show** (`town-model/`, `app/lib/sdlaf.mjs`, `FactPatterns`). Its rows were always re-made
+  from the stored rulebook; its schema and formulas are the rules a second time, and they go once those pages ask
+  `/api/town` too. Until then never add a rule to it that the stored rulebook does not say as a row: add the row, and
   let the test below hold the two together.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
@@ -735,10 +758,10 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
-- **The street (stop 1; the Bespoke App, then Schooling, then named for the first town from 2026-12-10 to 2026-12-17; StopId `street`) is the town's street** (2026-12-10; `town-model/street/`, served at
-  `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
-  with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
-  (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
+- **The street (stop 1; the Bespoke App, then Schooling, then named for the first town from 2026-12-10 to 2026-12-17; StopId `street`) is the town's street** (2026-12-10; `app/public/v2/street/`, served at
+  `/v2/street/` since 2026-12-18: a page made for this town, so it may name a property or a class, and no table). It does something
+  with the town other than edit it, and everything it does is client-side orchestration of facts the town already says
+  (`GET /api/town`: see "One stored rulebook"; what follows names the hand-written model's fields where it was written before that date): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
   (owner, 2026-12-10); everybody else has a house of their own) and `street.js` runs the day (who walks, who rides the
   school bus when `IsBigSchool` says the school is big, back home in the afternoon). It states no fact and holds no rule of the
   ontology: a place somebody attends that is not known to be a school yet is no house and no school, and is said so. A change

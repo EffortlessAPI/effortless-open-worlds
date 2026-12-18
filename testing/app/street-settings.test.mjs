@@ -1,7 +1,7 @@
 // The street's gear: settings for each of the kinds of things the street can draw, grouped, with All and None. The catalog is rows of the town (StreetFeatures,
 // grouped by StreetFeatureGroups), and which are off is the TOWN's (owner, 2026-12-14, the SaaS town: a snapshot is a complete town, the street's settings
 // included, and "there don't need to be ANY browser based settings. They should be able to connect in a private browser"): each feature's switch is a field of the
-// one world row (StreetFeatures.SwitchField names it; Reasoning in the town, Graphs in the ontology), so switching one is an unsaved change, is in the version a
+// one world row (StreetFeatures.SwitchField names it: a field of the stored rulebook's Graphs row), so switching one is an unsaved change, is in the version a
 // Save makes, comes back with a Switch and is undone by Undo. So are the speed of the day and the note. Until this date they were one localStorage key.
 //
 // Run: node --test testing/app/street-settings.test.mjs
@@ -12,12 +12,14 @@ import { openPage } from './browser.mjs';
 
 const PORT = 43641;
 const kept = (page) => page.run(`Object.keys(localStorage).filter((k) => k.startsWith('towns.street'))`);
-const world = async (app) => { const v = await app.api('GET', '/api/sdlaf'); return v.tables.Reasoning.rows[0]; };
+const townNow = (app) => app.api('GET', '/api/town');
+const world = async (app) => (await townNow(app)).world;
+const set = (app, values) => app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values }] });
 const unsaved = async (app) => (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
 
 test('the gear opens grouped settings; a feature switched off is not drawn and is the town\'s: an unsaved change, in a version, undone by Undo, and nothing in the browser', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf-model/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`document.getElementById('street-gear') && !document.getElementById('street-gear').hidden && window.street && window.street.plan()`, 'the street, with its gear');
@@ -48,8 +50,8 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     assert.match(await page.run(`document.querySelector('#street-settings section .ss-count').textContent`), /2 of 3/);
     assert.equal(await page.run(`document.querySelector('#street-settings input[data-group-box="outAndAbout"]').indeterminate`), true, 'the group is mixed');
     assert.deepEqual(await page.run(`window.townStreet.features().off`), ['juggler']);
-    // it is the town's fact still: the graph and the model have it
-    assert.ok((await app.api('GET', '/api/sdlaf')).tables.OtherFacts.rows.some((r) => r.Property === 'isJuggler' && r.Subject === 'Tessa'), 'the fact is still in the town');
+    // it is the town's fact still: the town says it, and so does the graph
+    assert.ok((await townNow(app)).values.some((v) => v.property === 'isJuggler' && v.individual === 'Tessa'), 'the fact is still in the town');
 
     // a browser that remembers nothing (a private window, another device) sees the same street
     await page.run(`localStorage.clear(); sessionStorage.clear(); location.reload()`);
@@ -80,14 +82,13 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.run(`localStorage.clear(); location.reload()`);
     await page.until(`window.street && window.street.plan() && window.street.speed() === 4`, 'reloaded at 4x');
     // and a town that says no speed at all runs at 2x
-    const w0 = await world(app);
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: w0.ReasoningId, values: { StreetSpeed: null } }] });
+    await set(app, { StreetSpeed: null });
     await page.until(`window.street.speed() === 2`, 'no speed said: 2x');
     // and the note: it starts closed (owner, 2026-12-16: "hidden right out of the gate (until someone presses the ? button)"); open in the town, open for everybody
     const w = await world(app);
     assert.equal(w.StreetNoteIsClosed, true, 'version 1 has the note closed');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: w.ReasoningId, values: { StreetNoteIsClosed: false } }] });
-    assert.equal((await app.api('GET', '/api/town-admin/tables/Graphs')).rows[0].StreetNoteIsClosed, false, 'the note being open is carried to the ontology');
+    await set(app, { StreetNoteIsClosed: false });
+    assert.equal((await app.api('GET', '/api/town-admin/tables/Graphs')).rows[0].StreetNoteIsClosed, false, 'the note being open is a field of the stored rulebook\'s one world row');
 
     // one press turns everything back on (the street is as it was, the badge goes)
     await page.run(`window.townStreet.openSettings(true); true`);
@@ -105,7 +106,7 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     const morning = await page.run(`(() => { const out = []; for (let t = 0.02; t < 0.55; t += 0.01) for (const p of window.street.plan().people) { const w = window.street.where(p.id, t); if (w.mode !== 'home') out.push(p.id + '@' + t.toFixed(2) + ':' + w.mode); } return out; })()`);
     assert.deepEqual(morning, [], 'everybody is at home until the school bell would ring');
     assert.equal(await page.run(`document.querySelectorAll('.bus').length`), 0, 'and no bus runs');
-    assert.ok((await app.api('GET', '/api/sdlaf')).tables.Enrollments.rows.length > 0, 'who attends which school is still in the town');
+    assert.ok((await townNow(app)).links.some((l) => l.property === 'attends'), 'who attends which school is still in the town');
     await page.run(`document.querySelector('#street-settings input[data-feature="goToSchool"]').click()`);
     await page.until(`window.street.plan().toSchool === true && Object.keys(window.street.plan().attends).length > 0`, 'back to school');
     await page.until(`(() => { for (let t = 0.02; t < 0.55; t += 0.01) for (const p of window.street.plan().people) if (window.street.where(p.id, t).mode !== 'home') return true; return false; })()`, 'and somebody leaves home in the morning again');
@@ -132,7 +133,7 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
 
 test('?features= sets the street for a film or a test and never touches the town; an id the street does not have is ignored', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/street/?features=none`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?features=none`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && window.townStreet && window.townStreet.features().on.length === 0`, 'every feature off by the address');
@@ -145,7 +146,7 @@ test('?features= sets the street for a film or a test and never touches the town
     await page.until(`window.townStreet.features().off.length === 0`, 'the town\'s own setting (nothing off) is back');
     assert.equal(await unsaved(app), 0);
     // -a,-b: all but these; unknown ids are ignored
-    const second = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/street/?features=-juggler,-address,-noSuchThing`);
+    const second = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?features=-juggler,-address,-noSuchThing`);
     try {
       await second.until(`window.street && window.street.plan() && window.townStreet && window.townStreet.features().off.length === 2`, 'all but two');
       assert.deepEqual(await second.run(`window.townStreet.features().off.sort()`), ['address', 'juggler']);
