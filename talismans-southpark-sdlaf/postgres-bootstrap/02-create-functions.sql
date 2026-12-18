@@ -800,6 +800,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT street_student_cap_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_reasoning_street_go_to_school_is_on
+-- Helper function: Get StreetGoToSchoolIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_go_to_school_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_go_to_school_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_street_big_school_is_on
 -- Helper function: Get StreetBigSchoolIsOn from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
@@ -2716,6 +2725,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_other_properties_is_symmetric(p_other_property_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT is_symmetric FROM other_properties WHERE other_property_id = p_other_property_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_other_properties_is_carried
+-- Helper function: Get IsCarried from OtherProperties by OtherPropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_other_properties_is_carried(p_other_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_carried FROM other_properties WHERE other_property_id = p_other_property_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_other_properties_sort_order

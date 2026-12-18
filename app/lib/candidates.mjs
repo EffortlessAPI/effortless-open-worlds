@@ -54,7 +54,11 @@ export function expectedCandidates(ws) {
     const id = statementId(s, p, o ?? value);
     if (!statements.has(id)) statements.set(id, { StatementId: id, Graph: graph, Subject: s, Property: p, ObjectThing: o ?? null, ObjectValue: o == null ? value : null });
   };
-  for (const p of properties.filter((x) => x.PropertyKind === 'object')) {
+  // A kind of link a town brought that the platform does not model (Properties.IsCarried) has no candidates: no rule reads it, so nothing could ever
+  // switch one on but a person stating it, and stating a fact that has no row makes the row (explainer.stateFact). Only what is stated of it is a row
+  // (kept below, as every stored fact is). A town may carry any number of such kinds at the cost of its facts alone; every candidate of a modelled
+  // kind is a row each rule reads, and a town of 15 individuals with three carried kinds was 2,400 statements the build's tools timed out on (2026-12-17).
+  for (const p of properties.filter((x) => x.PropertyKind === 'object' && x.IsCarried !== true)) {
     for (const s of individuals) for (const o of individuals) if (s !== o) add(s, p.PropertyId, o);
   }
   for (const s of individuals) for (const c of classes) add(s, isA, c);

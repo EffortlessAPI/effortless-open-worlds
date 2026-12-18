@@ -1,4 +1,9 @@
-// The README says what the rulebook says.
+// The README and the pages under docs/ say what the rulebook says.
+//
+// The README is the front page: what this is, the one thing to try, and where to read more. Everything else is a page
+// of docs/ that the front page links to (2026-12-17: a reviewer's first words were that the project is hard to
+// approach; the README was 74 KB and the idea was under a paragraph about bus routes). So the front page is held
+// short here, and every page of docs/ must be linked from it.
 //
 // A reviewer read this project on 2026-12-01 and found the README saying "five kinds of rule" and "no transitive
 // closure" while the rulebook had seven rules and a transitive property: awkward for a project whose point is one
@@ -9,6 +14,7 @@
 // Run: node --test testing/app/readme.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,7 +23,11 @@ import { Workspace } from '../../app/lib/workspace.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
-const readme = fs.readFileSync(committed('README.md'), 'utf8');
+// The committed pages: the front page and every page of docs/. What a sentence says is looked for in all of them.
+const PAGES = ['README.md', ...execFileSync('git', ['ls-tree', '--name-only', 'HEAD', 'docs/'], { cwd: PROJECT, encoding: 'utf8' }).split('\n').filter((name) => name.endsWith('.md'))];
+const page = Object.fromEntries(PAGES.map((name) => [name, fs.readFileSync(committed(name), 'utf8')]));
+const readme = PAGES.map((name) => page[name]).join('\n');
+const FRONT_PAGE_LIMIT = 12000;
 const book = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
 const rows = (table) => book[table].data;
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
@@ -26,7 +36,7 @@ const number = (word) => (/^\d+$/.test(word) ? Number(word) : WORDS.indexOf(word
 // One sentence of the README, found by a pattern; the test fails by name when the sentence is gone.
 const said = (pattern, what) => {
   const found = readme.match(pattern);
-  assert.ok(found, `the README no longer says ${what} (looked for ${pattern})`);
+  assert.ok(found, `neither the README nor a page of docs/ says ${what} any more (looked for ${pattern})`);
   return found;
 };
 
@@ -60,7 +70,8 @@ test('every kind of axiom and every outside vocabulary the rulebook has is in th
 });
 
 test('how the model works: each table\'s rows', () => {
-  const section = readme.slice(readme.indexOf('## How the model works'), readme.indexOf('## Differences from her page'));
+  const section = page['docs/model.md'];
+  assert.ok(section, 'docs/model.md is the page that lists the tables');
   const lines = [...section.matchAll(/^\| ((?:`\w+`(?:, )?)+) \| ([^|]+) \|/gm)];
   assert.ok(lines.length >= 10, 'the table of tables is there');
   for (const [, names, counts] of lines) {
@@ -114,18 +125,27 @@ test('the local tools the README counts are the folders there are', () => {
   assert.equal(Number(count), fs.readdirSync(path.join(REPO, 'effortless-tools'), { withFileTypes: true }).filter((d) => d.isDirectory()).length);
 });
 
-test('every file and every heading the README links to is there', () => {
-  // Generated and not committed (see Building notes): a clone has them after a build.
+test('the front page is short, and every page of docs/ is linked from it', () => {
+  assert.ok(page['README.md'].length <= FRONT_PAGE_LIMIT, `the README is ${page['README.md'].length} characters; the front page stays under ${FRONT_PAGE_LIMIT}: put the detail in a page of docs/ and link to it`);
+  for (const name of PAGES.slice(1)) assert.ok(page['README.md'].includes(`](${name})`), `the README does not link to ${name}`);
+});
+
+test('every file and every heading the pages link to is there', () => {
+  // Generated and not committed (see Building and running): a clone has them after a build.
   const built = new Set(['orchestration-report.html']);
   const slug = (heading) => heading.trim().toLowerCase().replace(/[`*]/g, '').replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-');
-  const anchors = new Set([...readme.matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1])));
+  const anchors = Object.fromEntries(PAGES.map((name) => [name, new Set([...page[name].matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1])))]));
   const missing = [];
-  for (const [, target] of readme.matchAll(/\]\(([^)\s]+)\)/g)) {
-    if (/^(https?:|mailto:)/.test(target)) continue;
-    if (target.startsWith('#')) { if (!anchors.has(target.slice(1))) missing.push(`${target} (no such heading)`); continue; }
-    const file = target.split('#')[0];
-    if (built.has(file)) continue;
-    if (!fs.existsSync(path.resolve(PROJECT, file))) missing.push(file);
+  for (const name of PAGES) {
+    for (const [, target] of page[name].matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^(https?:|mailto:)/.test(target)) continue;
+      const [file, anchor] = target.split('#');
+      // A link is read from the page's own folder.
+      const linked = file ? path.posix.normalize(path.posix.join(path.posix.dirname(name), file)) : name;
+      if (anchor && anchors[linked] && !anchors[linked].has(anchor)) missing.push(`${name}: ${target} (no such heading)`);
+      if (!file || built.has(linked)) continue;
+      if (!fs.existsSync(path.resolve(PROJECT, linked))) missing.push(`${name}: ${target}`);
+    }
   }
   assert.deepEqual([...new Set(missing)], []);
 });
@@ -133,5 +153,5 @@ test('every file and every heading the README links to is there', () => {
 test('nothing the README says was left to be filled in', () => {
   // A name in capitals with underscores, outside code: a note to self that was never filled in (code spans name real settings).
   const prose = readme.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
-  assert.deepEqual(prose.match(/\b[A-Z]{3,}_[A-Z_]{3,}\b/g) || [], [], 'a placeholder is still in the README');
+  assert.deepEqual(prose.match(/\b[A-Z]{3,}_[A-Z_]{3,}\b/g) || [], [], 'a placeholder is still in the README or a page of docs/');
 });

@@ -1,50 +1,28 @@
 #!/usr/bin/env node
-// A town laid over this build's two rulebook files, as their version 1, from the command line.
+// Makes a town the rulebook files' version 1: the town the build is made from, and the one a site with no towns of its
+// own opens on. With no argument it is the built-in town the rulebook marks as the default (TownTemplates.IsDefault).
 //
-// This is a command line over the app's one function for it (app/lib/laytown.mjs, layTown) and nothing more: which
-// tables are a town, how its rows are laid over this build's fields, the candidate rows and the town model's rows are
-// all decided there. A copy of the site that is handed the town it is to run (town-copy/entrypoint.sh, SAAS-PLAN.md)
-// runs this BEFORE the app starts, because the files are what the app, its engines and its editors read.
+//   node tools/lay-town.mjs                         the default town
+//   node tools/lay-town.mjs emoji-town              a built-in town, by its id
+//   node tools/lay-town.mjs path/to/a.town.json     any town file
 //
-//   node tools/lay-town.mjs <town.json>                 write this project's two rulebook files
-//   --hub <file> / --sdlaf <file>                       other copies of the two rulebooks
-//
-// <town.json> is a rulebook (each table { "data": [rows] }), whole or only its town tables: a saved version as
-// GET /api/rulebook.json gives it, or testing/fixtures/full-town.json. Exit 1, with the reason, when it cannot be laid;
-// nothing is written then.
+// It writes the ontology's rulebook file and the town model's beside it (lib/laytown.mjs), stored rows only. Build
+// afterwards (tools/build.sh, and `effortless build` in the town model's folder): the generated files hold the old town.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Workspace } from '../app/lib/workspace.mjs';
 import { layTown } from '../app/lib/laytown.mjs';
+import { builtInTowns, townRows } from '../app/lib/townfile.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'Usage: node tools/lay-town.mjs <town.json> [--hub <file>] [--sdlaf <file>]';
-
-try {
-  const files = {
-    hub: path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json'),
-    sdlaf: path.join(PROJECT, 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json'),
-  };
-  let townPath = null;
-  const argv = process.argv.slice(2);
-  for (let i = 0; i < argv.length; i++) {
-    if ((argv[i] === '--hub' || argv[i] === '--sdlaf') && argv[i + 1]) files[argv[i].slice(2)] = path.resolve(argv[++i]);
-    else if (!argv[i].startsWith('--') && townPath === null) townPath = path.resolve(argv[i]);
-    else throw new Error(`Unknown argument ${argv[i]}. ${USAGE}`);
-  }
-  if (townPath === null) throw new Error(`No town named. ${USAGE}`);
-  for (const [what, file] of [['town', townPath], ['ontology rulebook (--hub)', files.hub], ['town model rulebook (--sdlaf)', files.sdlaf]]) {
-    if (!fs.existsSync(file)) throw new Error(`The ${what} file ${file} does not exist`);
-  }
-  let town;
-  try { town = JSON.parse(fs.readFileSync(townPath, 'utf8')); } catch (e) { throw new Error(`${townPath} is not JSON: ${e.message}`); }
-  const laid = layTown({ hubPath: files.hub, sdlafPath: files.sdlaf, town });
-  console.log(`Laid the town ${townPath}`);
-  console.log(`  over ${files.hub}`);
-  console.log(`  and  ${files.sdlaf}`);
-  console.log(`  tables: ${laid.tables.join(', ')}`);
-  console.log(`  ${laid.individuals} things, ${laid.statements} statements (candidates: ${JSON.stringify(laid.candidates)})`);
-} catch (e) {
-  console.error(`ERROR: ${e.message}`);
-  process.exit(1);
-}
+const HUB = path.join(PROJECT, 'effortless-rulebook/effortless-rulebook.json');
+const MODEL = path.join(PROJECT, 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
+const asked = process.argv[2];
+const towns = builtInTowns(new Workspace(HUB), path.join(PROJECT, 'towns'));
+const builtIn = asked ? towns.find((t) => t.id === asked) : towns.find((t) => t.isDefault);
+const file = builtIn ? builtIn.path : asked;
+if (!file || !fs.existsSync(file)) { console.error(`lay-town.mjs: there is no town ${asked ?? '(the rulebook marks no default town)'}; the built-in towns are ${towns.map((t) => t.id).join(', ')}`); process.exit(1); }
+const rows = townRows(fs.readFileSync(file, 'utf8'), HUB);
+const laid = layTown({ hubPath: HUB, sdlafPath: MODEL, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+console.log(`${path.relative(PROJECT, file)} is version 1 of the rulebook files now: ${laid.individuals} individuals, ${laid.statements} statements. Build to make the generated files follow.`);

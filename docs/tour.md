@@ -1,0 +1,80 @@
+# The tour: ten stops and Discuss
+
+[Back to the front page](../README.md)
+
+The app opens on a line of ten stops. Each stop is one form the same town is shown in. Every stop is the same
+page: the stop's own editor on the left, and the town's graph on the right, so each editor shows itself to be one
+more view of exactly that graph. A change made on either side is on the other within seconds.
+
+![The Concept editor on the left, the same graph on the right](../assets/the-concept-editor.png)
+
+## The stops
+
+The stops are rows of the rulebook's `Stops` table. A new stop, or another order, is a row and not code.
+
+| | Stop | What it shows | What you can change there |
+|---|---|---|---|
+| 1 | **The street** | The town's day, worked out in the page from the town's facts: who lives where, who goes to school, on foot or by bus. See [The street](street.md). | Drag anybody onto a school or another building and they attend it. Everything else, on the graph beside it. |
+| 2 | **Graph** | The cast, the links between them and what follows from the rules. | A fact, by the form or by dragging one person onto another. A rule, by its switch. |
+| 3 | **OWL and SHACL** | The Turtle an ontologist opens, and the SHACL checks beside it. | An axiom or a fact, typed into the text and applied. The SHACL is only read. |
+| 4 | **LinkML** | The same model as a LinkML schema and its data. | An individual or a fact, in the data. The schema is only read. |
+| 5 | **Ontology** | The OWL as tables: things, properties, statements, axioms and rules. | A property, an axiom or a statement. |
+| 6 | **Concepts** | A table per class and per property, as a domain expert would lay it out. | A class, a property or a row. |
+| 7 | **Postgres** | The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column. | A row: a person, or a link between two people. |
+| 8 | **Rulebook** | The general-purpose editor every Effortless rulebook gets: a tool that knows nothing about the town edits it. | A row, a field or a formula. Its own Save brings the change back. |
+| 9 | **Excel** | The workbook: a sheet per table, and every rule a live formula. | A row or a cell, in Excel. The file goes out and comes back with the buttons under the stop. |
+| 10 | **Docs** | The rules in plain language, in 16 languages. | Nothing: this stop is only read. |
+
+In the app today the first stop still carries the name of the project's first town. It is renamed with the rest
+([TOWNS-PLAN.md](../TOWNS-PLAN.md)).
+
+## One change, carried down the line
+
+Bremen Musician Town starts with Donny in grade 3.
+
+1. On the street, open Donny's card in the graph (the pencil on his picture) and make it grade 4.
+2. Go to OWL and SHACL. The Turtle says 4. Type 5 and press **Apply the text**.
+3. Go to LinkML. The data says 5. Make it 6 and apply.
+4. Go to Concepts. In the Student table, the `hasGradeLevel` column says 6. Make it 7.
+5. Go to Postgres, then Rulebook, then Excel, and do the same. (The Rulebook stop starts the generated editor the
+   first time it is opened, which takes a few minutes.)
+
+The count on the header's Save shows the changes as unsaved until you name and save them as the next version.
+**Undo** takes them back one at a time.
+
+[`testing/app/lap.test.mjs`](../testing/app/lap.test.mjs) is this walk as a test. It starts from a blank town,
+makes one change at each stop the way that stop makes it, and after every change sends the ontology's OWL, the
+concept form's LinkML data and the town's workbook out and straight back in, with no error and nothing changed.
+
+## Something the model has never heard of
+
+A person's card has **+ property**: a new property for people or for schools, as text, a number or a link. Add
+"has graduated" and set it for Donny.
+
+- The street has no drawing for it, so the street does not change.
+- Every card now shows it, and so does the graph's list of what is stated.
+- It is a property in the Ontology editor and a column in the Concept editor, and it is written to the Turtle, the
+  LinkML and the workbook like any other property: as rows, since nothing about it is code.
+- It is saved with the version and exported with the town.
+
+## Discuss
+
+The **Discuss** button at the right end of the line opens a conversation. Say in words what should change (a
+person, a fact, a rule switched on, a setting, a new kind of fact) and a language model changes the town with the
+same operations the pages use, while the graph beside it shows the change. What the conversation did is undone and
+saved like any other change.
+
+It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. Without it, sending a message says so.
+
+## The header
+
+One header is on every page.
+
+- **The version and Save.** Version 1 is the rulebook file. Every Save is the next version. See
+  [Towns and versions](towns-and-versions.md).
+- **Undo and Redo**, change by change, back to the last saved version.
+- **More.** Which engine computes the town, Compare (every computed value on all three engines, any difference
+  listed), Ask HermiT, the stop's file out and in, the explainer, the documentation, the versions.
+
+Hover a dotted value anywhere for the rule behind it and the values it came from, down to the facts somebody
+stated. [The tools and the engines](tools-and-engines.md) says more.

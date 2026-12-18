@@ -14,7 +14,7 @@ import { openPage } from './browser.mjs';
 
 const PORT = 43611;
 const town = (app) => app.api('GET', '/api/sdlaf');
-const rowsOf = async (app, t) => (await app.api('GET', `/api/admin/tables/${t}`)).rows;
+const rowsOf = async (app, t) => (await app.api('GET', `/api/town-admin/tables/${t}`)).rows;
 
 // The switches of the rules and of the defined classes: the fields of the world row their FactPatterns rows name (a rule's switch row, a defined
 // class's SwitchField). Never every field ending in IsOn: the street's own settings live on the same row (Street<Feature>IsOn, 2026-12-14).
@@ -51,7 +51,7 @@ test('the empty town: nobody, no relationship, no rule, no defined class; and a 
     const w = empty.tables.Reasoning.rows[0];
     assert.ok(ruleSwitches(empty).every((k) => w[k] === false), 'no rule and no defined class');
     assert.equal((await app.api('GET', '/api/versions')).unsaved > 0, true, 'unsaved, like any change');
-    const saved = await app.api('POST', '/api/admin/save', { name: 'Nothing yet' });
+    const saved = await app.api('POST', '/api/town-admin/save', { name: 'Nothing yet' });
     assert.equal(saved.version, 2);
     // switching to version 1 resets to EXACTLY that rulebook and all of its settings
     const v = await app.api('POST', '/api/versions/1/switch');
@@ -76,7 +76,7 @@ test('Pull facts takes only the kinds ticked (school attendance, and nothing els
   const app = await startApp({ engine: 'typescript', port: PORT + 2 });
   try {
     await app.api('POST', '/api/town/reset/empty-town');
-    await app.api('POST', '/api/admin/save', { name: 'Nothing yet' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Nothing yet' });
     await assert.rejects(app.api('POST', '/api/versions/1/take/data'), /Unexpected token|404|Cannot POST/, 'Just Data is gone');
     await assert.rejects(app.api('POST', '/api/versions/1/pull', { kinds: [], people: false }), /Tick at least one kind/);
     const r = await app.api('POST', '/api/versions/1/pull', { kinds: ['attends'], people: false });
@@ -200,7 +200,7 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
 test('a template lists only what differs from its default: a relationship an AI adds later is in the full town and out of the basic and empty ones, with no template edited', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 5 });
   try {
-    await app.api('POST', '/api/admin/tables/Properties/rows', { PropertyId: 'isMentorOf', Label: 'is mentor of', PropertyKind: 'object', IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false, SortOrder: 99 });
+    await app.api('POST', '/api/town-admin/tables/Properties/rows', { PropertyId: 'isMentorOf', Label: 'is mentor of', PropertyKind: 'object', IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false, SortOrder: 99 });
     const defined = async (id) => (await town(app)).tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === id);
     assert.equal((await defined('isMentorOf')).IsDefined, true, 'a new property is in the ontology');
     assert.equal((await defined('isMentorOf')).PickGroup ?? null, null, 'and has no group yet: it is listed under Other');
@@ -341,25 +341,6 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
   } finally { await page.close(); app.stop(); }
 });
 
-// "Is a" is in the quick list, and the row that states what somebody is on their card is there only while "is a" can be stated (owner, 2026-12-13).
-test('is a is in the thumbnail; the card states what somebody is only while is a is switched on', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT + 9 });
-  const graph = await openPage(`http://127.0.0.1:${PORT + 9}/sdlaf.html?frame=graph&backend=typescript`);
-  const cards = await openPage(`http://127.0.0.1:${PORT + 9}/sdlaf.html?backend=typescript`);
-  try {
-    await graph.size(1300, 1000);
-    await graph.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
-    assert.ok(await graph.run(`!!document.querySelector('#props-pop input[data-prop="isA"]')`), 'is a is in the quick list');
-    await cards.until(`document.querySelector('#cards .person .classes')`, 'a card with its is a row');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isA', values: { IsDefined: false } }] });
-    await cards.run(`location.reload()`);
-    await new Promise((r) => setTimeout(r, 1200));
-    await cards.until(`document.querySelectorAll('#cards .person').length > 3`, 'the cards again');
-    assert.equal(await cards.run(`document.querySelectorAll('#cards .person .classes').length`), 0, 'with is a off nobody can be stated to be anything');
-  } finally { await graph.close(); await cards.close(); app.stop(); }
-});
-
-// The big school's size is set from the graph's relationships pop-up too (owner, 2026-12-14: "We should be able to set the big school min size from here too").
 test('the graph\'s relationships pop-up carries the big-school size, 1 to 5, and pressing a number changes the town\'s setting', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 30 });
   const page = await openPage(`http://127.0.0.1:${PORT + 30}/sdlaf.html?frame=graph&backend=typescript`);

@@ -16,7 +16,7 @@
   // Each form's rulebook, as the rows here make it and as its file is saved, where the app serves them.
   const FORMS = {
     ontology: { file: '/rulebook/effortless-rulebook.json', live: '/api/rulebook.json' },
-    concept: { file: '/concept-rulebook/talismans-southpark-ontology-concepts.json', live: '/api/concepts/rulebook.json' },
+    concept: { file: '/concept-rulebook/talismans-towns-concepts.json', live: '/api/concepts/rulebook.json' },
     sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json', live: '/api/model/rulebook.json' },
   };
   // The header every page wears: the four tabs, Save, the engine, and More for this file's form.

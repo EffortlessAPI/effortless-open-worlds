@@ -621,6 +621,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT sub_class_of FROM things WHERE thing_id = p_thing_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_things_is_carried
+-- Helper function: Get IsCarried from Things by ThingId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_things_is_carried(p_thing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_carried FROM things WHERE thing_id = p_thing_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_properties_name
 -- Field: Properties.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -719,6 +728,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_properties_is_out_of_ontology(p_property_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT is_out_of_ontology FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_properties_is_carried
+-- Helper function: Get IsCarried from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_is_carried(p_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_carried FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_properties_pick_group
@@ -968,6 +986,24 @@ RETURNS TEXT AS $$
   SELECT (SELECT label FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_town_description
+-- Helper function: Get TownDescription from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_town_description(p_graph_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT town_description FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_town_source
+-- Helper function: Get TownSource from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_town_source(p_graph_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT town_source FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_graphs_literal_quote
 -- Helper function: Get LiteralQuote from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations
@@ -1110,6 +1146,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_graphs_street_student_cap_is_on(p_graph_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT street_student_cap_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_go_to_school_is_on
+-- Helper function: Get StreetGoToSchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_go_to_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_go_to_school_is_on FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_graphs_street_big_school_is_on
@@ -2473,6 +2518,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM stops WHERE stop_id = p_stop_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_town_templates_name
+-- Field: TownTemplates.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_town_templates_name(p_town_template_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM town_templates WHERE town_template_id = p_town_template_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- get_engines_label
 -- Helper function: Get Label from Engines by EngineId
 -- Used for join-free cross-table references in aggregations
@@ -3464,6 +3519,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_tools;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON stops;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_templates;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_versions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_edits;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;

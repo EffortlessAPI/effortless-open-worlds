@@ -45,7 +45,9 @@ test('the download is the platform tool\'s own writing of the rows, in her IRIs 
     // A term her own Turtle model defines keeps her IRI; a term this rebuild coined is in this ontology's namespace.
     assert.match(text, /@prefix explainer: <https:\/\/southpark-ontology-explainer\.jessica-tali-7056\.chatgpt\.site\/model#> \./);
     assert.match(text, /@prefix southpark: <https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/southpark#> \./);
-    assert.match(text, /explainer:Stan a owl:NamedIndividual, explainer:Person ;/);
+    // (the committed town is the default built-in one: its teacher is a Person, her class, and a Teacher, a class the town carried, in this ontology's namespace)
+    assert.match(text, /southpark:MsCarter a owl:NamedIndividual, explainer:Person, southpark:Teacher ;/);
+    assert.match(text, /southpark:Teacher a owl:Class ;/);
     assert.match(text, /southpark:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( southpark:isParentOf southpark:isParentOf \) \./);
     assert.match(text, /southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
     assert.match(text, /rdfs:subPropertyOf southpark:isAncestorOf, schema:children ;/);
@@ -94,9 +96,9 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
     const page = await app.api('GET', '/api/page');
     assert.ok(page.things.some((t) => t.label === 'Kenny'), 'Kenny is in the town');
     assert.ok(page.facts.some((f) => f.subject_label === 'Kenny' && f.property_label === 'is friend of' && f.object_text === 'Kyle' && f.is_in_effect), 'and his fact is stated');
-    const friend = (await app.api('GET', '/api/admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf');
+    const friend = (await app.api('GET', '/api/town-admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf');
     assert.equal(friend.IsTransitive, true);
-    assert.ok((await app.api('GET', '/api/admin/changes')).unsavedTotal > 0, 'unsaved, like an Excel import');
+    assert.ok((await app.api('GET', '/api/town-admin/changes')).unsavedTotal > 0, 'unsaved, like an Excel import');
     // The rules read the new axiom at once: Kenny, Kyle and Stan are friends all round (symmetric, then transitive).
     await app.api('POST', '/api/rules/symmetric/switch', { on: true });
     const after = (await app.api('POST', '/api/rules/transitive/switch', { on: true })).page;
@@ -104,7 +106,7 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
     assert.equal(after.graph.is_complete, true);
     // And the file written now, imported, is again no change.
     assert.equal((await importTurtle((await turtleOf(app)).text)).rows, 0, 'a reader\'s unsaved changes are not the file\'s');
-    await app.api('POST', '/api/admin/discard');
+    await app.api('POST', '/api/town-admin/discard');
     assert.ok(!(await app.api('GET', '/api/page')).things.some((t) => t.label === 'Kenny'), 'Discard puts the town back');
   } finally { app.stop(); }
 });
@@ -120,7 +122,7 @@ test('a file that says what this ontology cannot hold is refused whole, in words
     assert.match(refused.error, /sameAs/);
     assert.match(refused.error, /nothing was imported/);
     assert.deepEqual(await app.api('GET', '/api/rows'), before);
-    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0);
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0);
     const notTurtle = await importTurtle('this is not turtle');
     assert.equal(notTurtle.ok, false);
   } finally { app.stop(); }
