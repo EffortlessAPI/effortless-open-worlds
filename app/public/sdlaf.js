@@ -234,6 +234,9 @@
   // A derived value the explainer opens: hover it for its rule and the values it came from, down to what was stated.
   // The spec is the rulebook's own Table.Field and the row's key, as FactPatterns and the table's fields name them.
   const dag = (tableName, field, key, inner) => `<span data-er-dag="${esc(tableName)}.${esc(field)}" data-er-row="${esc(key)}">${inner}</span>`;
+  // The explainer's visible mark (owner, 2026-12-18: "All of the concluded facts need an explainer icon"): a small i after a concluded fact, with the same marker as the
+  // fact, so pointing at it opens the rule and the facts behind it.
+  const whyIcon = (tableName, field, key) => dag(tableName, field, key, `<span class="why-icon" role="img" aria-label="${esc(worded('explain-icon', 'Why this holds'))}" title="${esc(worded('explain-icon', 'Why this holds'))}">i</span>`);
   // One of the town's own counts (a field of the one world row).
   const townCount = (fieldName, inner) => dag(worldTable().name, fieldName, worldKey(), inner);
 
@@ -662,7 +665,7 @@
     // The lists are in alphabetical order, by the sentence each says, so a fact is where you look for it.
     const alpha = (a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true });
     const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
-    const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
+    const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span>${whyIcon(c.p.TableName, c.p.FlagField, c.key)}<span class="by">${esc(ruleNames(c.rules))}</span></li>`);
     const concluded = V.conclusions.map((id) => {
       const [s, p, o] = id.split('|');
       // The flag that says "concluded" on the row that holds the fact: a link's row, or the individual's own for a class.
@@ -675,7 +678,7 @@
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
       // Why: the rules that concluded it, each as the rulebook describes it (hover, after a pause).
       const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
-      return { sort: `${nameOf(s)} ${pattern ? pattern.Wording : p} ${pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o)}`, html: `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>` };
+      return { sort: `${nameOf(s)} ${pattern ? pattern.Wording : p} ${pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o)}`, html: `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${key === null ? '' : whyIcon((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key)}${by(rules)}</li>` };
     }).sort(alpha).map((x) => x.html);
     // The facts that are on, above what follows from them: each stated fact in effect, as a sentence (hover: it is stated).
     const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
@@ -712,7 +715,7 @@
       const id = String(r[things().key]);
       // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
       const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
-      return { sort: `${r.Label} ${c.Wording} ${className(c)}`, html: `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c), id))}</li>` };
+      return { sort: `${r.Label} ${c.Wording} ${className(c)}`, html: `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c), id))}${whyIcon(c.TableName, c.FlagField, id)}</li>` };
     })).sort(alpha).map((x) => x.html);
     $('defined-title').hidden = $('defined').hidden = !defined.length;
     $('defined').innerHTML = defined.join('');
