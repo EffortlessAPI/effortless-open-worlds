@@ -1300,6 +1300,8 @@
   let signature = '';
   function apply(view, mine = false) {
     lastView = view;
+    const nameBox = $('town-name'), named = String(view?.world?.Label ?? '').trim();   // the town's name, top left: the world row's Label
+    if (nameBox) { nameBox.hidden = !named; if (nameBox.textContent !== named) nameBox.textContent = named; }
     // The street's own settings are the town's: which features are off, whether the note is closed, how fast the day goes. `mine` is a change made here a moment
     // ago, drawn before the town has answered.
     const w = world();
@@ -1366,7 +1368,10 @@
   let settingsOpen = false;
   const words = (key, values) => { const t = lastView?.texts?.[key]; if (t == null) throw new Error(`The town has no page text ${key}`); return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t; };
   function renderSettings() {
-    const gear = $('street-gear'), panel = $('street-settings'), { groups, features } = catalog();
+    // A switch is offered only while what the drawing reads is in the town's ontology in the version that is open (the feature's RequiresProperty; blank:
+    // always): no juggling switch while is juggler is not one of the town's properties (owner, 2026-12-18).
+    const inTown = (id) => (lastView?.properties || []).some((p) => p.PropertyId === id && !p.IsOutOfOntology);
+    const gear = $('street-gear'), panel = $('street-settings'), groups = catalog().groups, features = catalog().features.filter((f) => !f.RequiresProperty || inTown(f.RequiresProperty));
     if (!features.length) { gear.hidden = true; panel.hidden = true; return; }
     if (fromAddress && !renderSettings.applied) { renderSettings.applied = true; off = overrideOff(asked); apply(lastView); }
     gear.hidden = false;

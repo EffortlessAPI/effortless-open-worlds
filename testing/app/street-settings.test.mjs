@@ -153,3 +153,40 @@ test('?features= sets the street for a film or a test and never touches the town
     } finally { await second.close(); }
   } finally { await page.close(); app.stop(); }
 });
+
+// Only what the open version can feed is offered (owner, 2026-12-18: "the UI only show options for features that are enabled in the current version. Like - it
+// shouldn't show juggling if juggling isn't one of the options."). Each StreetFeatures row names the property its drawing reads (RequiresProperty); while that
+// property is out of the town's ontology the gear has no switch for it, and the count says how many there are to choose from.
+test('the gear offers a feature only while the property it reads is in the town\'s ontology', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 3 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`document.getElementById('street-gear') && !document.getElementById('street-gear').hidden && window.street && window.street.plan()`, 'the street, with its gear');
+    await page.run(`document.getElementById('street-gear').click()`);
+    const offered = () => page.run(`[...document.querySelectorAll('#street-settings input[data-feature]')].map((i) => i.dataset.feature)`);
+    await page.until(`document.querySelectorAll('#street-settings input[data-feature]').length === 10`, 'ten features, the town having every property');
+    assert.ok((await offered()).includes('juggler'));
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isJuggler', on: false }] });
+    await page.until(`!document.querySelector('#street-settings input[data-feature="juggler"]')`, 'no juggling switch while is juggler is not one of the town\'s properties');
+    assert.equal((await offered()).length, 9, 'the other nine are still offered');
+    assert.match(await page.run(`document.querySelector('#street-settings .ss-count').textContent`), /9 of 9/, 'and the count is of what is offered');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isJuggler', on: true }] });
+    await page.until(`!!document.querySelector('#street-settings input[data-feature="juggler"]')`, 'the switch is back with the property');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The town's name is in the top left corner of the street (owner, 2026-12-18): the one world row's Label.
+test('the street says the town\'s name in its top left corner', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 4 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && window.street.plan() && document.getElementById('town-name') && !document.getElementById('town-name').hidden`, 'the town\'s name');
+    const label = (await app.api('GET', '/api/town')).world.Label;
+    assert.ok(label);
+    assert.equal(await page.run(`document.getElementById('town-name').textContent`), label);
+    const [name, scene] = await page.run(`(() => { const a = document.getElementById('town-name').getBoundingClientRect(), b = document.querySelector('.scene').getBoundingClientRect(); return [[a.left, a.top, a.right], [b.left, b.top, b.right]]; })()`);
+    assert.ok(name[0] - scene[0] < 40 && name[1] - scene[1] < 30 && name[2] < scene[0] + (scene[2] - scene[0]) / 2, `in the top left corner (${name} in ${scene})`);
+  } finally { await page.close(); app.stop(); }
+});
