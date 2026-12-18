@@ -24,7 +24,7 @@ REPO = PROJECT.parents[1]
 sys.path.insert(0, str(REPO / "orchestration"))
 import owl_reasoner  # noqa: E402  the platform's HermiT check: the answer key, never an engine
 
-TOWN = PROJECT / "talismans-southpark-sdlaf" / "ontology" / "talismans-southpark-sdlaf-rulebook.ttl"
+TOWN = PROJECT / "town-model" / "ontology" / "town-model-rulebook.ttl"
 SP = "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#"
 SCHOOL = "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BremenElementary"
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"

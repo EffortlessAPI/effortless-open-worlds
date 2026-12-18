@@ -14,7 +14,7 @@ more are added.
     python3 tools/set-rounds.py           say how many rounds the rulebook and the town have
     python3 tools/set-rounds.py 8         write the fields for eight rounds (and remove a ninth if there is one)
 
-The town (talismans-southpark-sdlaf/) applies its Transitive rule in rounds too (Ancestries.CountOfPathsInRound<n>
+The town (town-model/) applies its Transitive rule in rounds too (Ancestries.CountOfPathsInRound<n>
 and HoldsAfterRound<n>, AncestryPaths.Upper/LowerHoldsAfterRound<n-1> and FiresInRound<n>Unit), and the two always
 have the same number: this tool writes both. With the same number the town reaches at least as far as the ontology
 (its parent links need no round of their own), so whenever the ontology's Graphs.IsComplete is true the two say
@@ -39,8 +39,8 @@ import os  # noqa: E402
 RULEBOOK = Path(os.environ.get("RULEBOOK_PATH") or PROJECT / "effortless-rulebook" / "effortless-rulebook.json")
 BUILD = Path(os.environ.get("EFFORTLESS_JSON") or PROJECT / "effortless.json")
 # The town's two files; SDLAF_RULEBOOK_PATH and SDLAF_EFFORTLESS_JSON name copies.
-TOWN = Path(os.environ.get("SDLAF_RULEBOOK_PATH") or PROJECT / "talismans-southpark-sdlaf" / "effortless-rulebook" / "talismans-southpark-sdlaf-rulebook.json")
-TOWN_BUILD = Path(os.environ.get("SDLAF_EFFORTLESS_JSON") or PROJECT / "talismans-southpark-sdlaf" / "effortless.json")
+TOWN = Path(os.environ.get("SDLAF_RULEBOOK_PATH") or PROJECT / "town-model" / "effortless-rulebook" / "town-model-rulebook.json")
+TOWN_BUILD = Path(os.environ.get("SDLAF_EFFORTLESS_JSON") or PROJECT / "town-model" / "effortless.json")
 MOST = 8
 ORDINAL = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth"}
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
@@ -281,7 +281,7 @@ def main(argv):
     set_memo_fields(BUILD, "Statements.CountOfFiringsInRound", n)
     set_memo_fields(TOWN_BUILD, "Ancestries.CountOfPathsInRound", n)
     print(f"{RULEBOOK.name}: {have} rounds before, {n} now. {TOWN.name}: {town_has} before, {n} now. "
-          "Run effortless build in talismans-southpark-sdlaf/, then here.")
+          "Run effortless build in town-model/, then here.")
     return 0
 
 

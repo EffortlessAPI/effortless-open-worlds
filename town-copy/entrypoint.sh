@@ -22,7 +22,7 @@ BOOT_STATUS_PID=""
 fail() { printf '[town-copy] ERROR: %s\n' "$*" >&2; step foundations failed "$*"; exit 1; }
 
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SDLAF="$PROJECT/talismans-southpark-sdlaf"
+SDLAF="$PROJECT/town-model"
 STATE=/var/lib/southpark
 PGDATA="$STATE/pgdata"
 PG_SOCKETS="$STATE/run"
@@ -31,7 +31,7 @@ PG_PORT=5432
 PG_START_LIMIT=30          # seconds Postgres is given to accept connections
 DB_LOAD_LIMIT=300          # seconds one database's SQL is given to load
 ONTOLOGY_DB=erb_talismans_towns
-SDLAF_DB=erb_talismans_southpark_sdlaf
+SDLAF_DB=erb_town_model
 url_of() { printf 'postgresql://postgres@127.0.0.1:%s/%s' "$PG_PORT" "$1"; }
 
 # ---------------------------------------------------------------------------------------------- what must be here
@@ -42,8 +42,8 @@ export PATH="$PG_BIN:$PATH"
 for command_name in node python3 psql initdb pg_ctl pg_isready timeout; do
   command -v "$command_name" >/dev/null 2>&1 || fail "the command '$command_name' was not found in the image."
 done
-for file in app/server.js tools/lay-town.mjs postgres-bootstrap/reset-rulebook-db.sh talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh \
-            effortless-typescript/dist/erb_sdk.js talismans-southpark-sdlaf/effortless-typescript/dist/erb_sdk.js; do
+for file in app/server.js tools/lay-town.mjs postgres-bootstrap/reset-rulebook-db.sh town-model/postgres-bootstrap/reset-rulebook-db.sh \
+            effortless-typescript/dist/erb_sdk.js town-model/effortless-typescript/dist/erb_sdk.js; do
   [[ -f "$PROJECT/$file" ]] || fail "$PROJECT/$file is missing from the image."
 done
 [[ -d "$STATE" && -w "$STATE" ]] || fail "$STATE is not a folder this user ($(id -un)) can write: the image makes it for the user node."

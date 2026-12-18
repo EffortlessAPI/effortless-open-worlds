@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
-const MODEL = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+const MODEL = 'town-model/effortless-rulebook/town-model-rulebook.json';
 
 test('a word the rulebook file has and the running app lacks reaches the page without a restart; the words the app has stay', async () => {
   const dir = tempDir('towns-words-');

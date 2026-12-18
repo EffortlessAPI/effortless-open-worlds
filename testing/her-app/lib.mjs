@@ -58,17 +58,17 @@ export function freshDatabase(name, { keep = false } = {}) {
   return `postgresql://postgres@localhost:5432/${name}`;
 }
 // The town model computes for itself, and its Postgres engine mirrors the live rows into a database of the model's own. The project's is
-// erb_talismans_southpark_sdlaf, which the owner's running app keeps level with its rows, and it is what the server takes when it is told nothing.
+// erb_town_model, which the owner's running app keeps level with its rows, and it is what the server takes when it is told nothing.
 // So a test app is never left to that default (startApp). An app whose requests go to Postgres gets freshModelDatabase(port): a copy of the model's
 // build, as freshDatabase is of the ontology's. Any other app gets SDLAF_NEVER, a database that is not there, so reading the model on Postgres
 // fails by name until the test names a database. (Until 2026-12-14 answers-are-for-the-rows, empty-building and graph-badges read the model on
 // Postgres with no database named, and so mirrored their towns into the project's own.)
-export const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
-const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-const MODEL_BUILD_DB = 'erb_talismans_southpark_sdlaf_test_build';
+export const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_town_model_never';
+const SDLAF_DIR = path.join(PROJECT, 'town-model');
+const MODEL_BUILD_DB = 'erb_town_model_test_build';
 export function freshModelDatabase(port) {
   if (!Number.isInteger(port)) throw new Error(`A test's model database is named for its app's port, and ${port} is no port`);
-  const name = made(`erb_talismans_southpark_sdlaf_test_${port}`, false);
+  const name = made(`erb_town_model_test_${port}`, false);
   ensureBuildDatabase(MODEL_BUILD_DB, SDLAF_DIR);
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', ['-T', MODEL_BUILD_DB, name]);
@@ -194,7 +194,7 @@ const HUB_RULEBOOK = 'effortless-rulebook/effortless-rulebook.json';
 // The committed rulebook file itself: version 1 as it is today. Only for a test that is ABOUT the committed files (the README's counts, the files being
 // level, what is published). A test of how the app behaves starts from townHub().
 export const committedHub = () => committed(HUB_RULEBOOK);
-const SDLAF_RULEBOOK = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+const SDLAF_RULEBOOK = 'town-model/effortless-rulebook/town-model-rulebook.json';
 // The town the tests start from (owner, 2026-12-14, after making a six-person town the new version 1: thirty tests that expected Otto failed). Version 1
 // is whatever town was last made the starting point, and it will change again; what a test checks is how the app behaves on a town it knows. So the tests
 // have a town of their own, testing/fixtures/full-town.json (her eight individuals and two schools' worth of facts, every rule on: version 1 as it was

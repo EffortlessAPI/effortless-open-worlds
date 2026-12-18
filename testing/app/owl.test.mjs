@@ -202,7 +202,7 @@ test('the two OWL downloads say which is which: the ontology (it comes back) and
     return row.Text;
   };
   const ontology = words('effortless-rulebook/effortless-rulebook.json', 'owl-download');
-  const town = words('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json', 'ontology-download-owl');
+  const town = words('town-model/effortless-rulebook/town-model-rulebook.json', 'ontology-download-owl');
   assert.notEqual(ontology, town);
   assert.match(ontology, /ontology/i, `the header's download names the ontology: "${ontology}"`);
   assert.match(town, /town/i, `the OWL and SHACL page's download names the town: "${town}"`);

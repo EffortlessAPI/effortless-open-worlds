@@ -1,4 +1,4 @@
-// Town Street, the town stop (talismans-southpark-sdlaf/street/, served at /sdlaf-model/street/): who lives with
+// Town Street, the town stop (town-model/street/, served at /sdlaf-model/street/): who lives with
 // whom and who goes to which school on foot or by bus is worked out in the page from the town model's rows. Held here:
 // the rules of the street on rows made for the purpose (plan.js, in Node), and the day in a real browser on the real
 // model: who is where at which time, who walks and who rides, and the street rearranging itself when the town changes.
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'talismans-southpark-sdlaf/street/plan.js'));
+const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'town-model/street/plan.js'));
 const SPE = 'BremenElementary';
 // The street's day is told with one school, Bremen Elementary, the seed also has Bremen High, an empty school, which these tests take out of the town first
 // (the street's own rules for an empty school are held in 'a school nobody attends' below, on rows made for the purpose).

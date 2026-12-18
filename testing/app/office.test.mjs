@@ -1,4 +1,4 @@
-// The school office (talismans-southpark-sdlaf/office/, served at /sdlaf-model/office/): a page of the model's own,
+// The school office (town-model/office/, served at /sdlaf-model/office/): a page of the model's own,
 // made from one sentence ("each school, its students by grade, and a way to enroll someone"). It holds no rules, so
 // what it shows is held here to what the engine computes, in a real browser, before and after its Enroll.
 //

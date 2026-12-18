@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
-const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'talismans-southpark-sdlaf/street/plan.js'));
+const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'town-model/street/plan.js'));
 import { openPage } from './browser.mjs';
 
 const PORT = 43611;

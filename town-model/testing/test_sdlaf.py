@@ -12,7 +12,7 @@ this rebuild added (Subproperty, Transitive) conclude five ancestors more, and a
 same way, a line of five parents included.
 
 Run after `effortless build` in this folder. The tests load a database of their own
-(erb_talismans_southpark_sdlaf_test) from the build, the way the build loads the project's.
+(erb_town_model_test) from the build, the way the build loads the project's.
 They never touch the project's own database, which a running town app keeps level with
 its live rows: the app can stay up.
 
@@ -31,13 +31,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[2]
-RULEBOOK = HERE / "effortless-rulebook" / "talismans-southpark-sdlaf-rulebook.json"
+RULEBOOK = HERE / "effortless-rulebook" / "town-model-rulebook.json"
 sys.path.insert(0, str(REPO / "orchestration"))
 sys.path.insert(0, str(REPO / "scripts"))
 import erb_project  # noqa: E402  the platform's one way to load a project's database
 import live_substrates as live  # noqa: E402  the platform's one way to run a substrate on rows and compare
 from shared import to_snake_case  # noqa: E402  the harness's own naming rule
-TEST_DB = "erb_talismans_southpark_sdlaf_test"   # the same one ../testing/app/two-rulebooks.test.mjs loads
+TEST_DB = "erb_town_model_test"   # the same one ../testing/app/two-rulebooks.test.mjs loads
 DB = os.environ.get("DATABASE_URL") or f"postgresql://postgres@localhost:5432/{TEST_DB}"
 
 
@@ -356,7 +356,7 @@ class EveryEngineAgrees(unittest.TestCase):
 
 class TheFile(unittest.TestCase):
     def test_these_tests_never_load_the_projects_own_database(self):
-        # Found 2026-11-28: these tests loaded erb_talismans_southpark_sdlaf again from the file, while the
+        # Found 2026-11-28: these tests loaded erb_town_model again from the file, while the
         # town app was running and keeping that database level with its live rows. The app's model
         # page then failed ("The engine computed no row ...") until it was restarted.
         self.assertNotEqual(DB.rsplit("/", 1)[-1], erb_project.db_name(HERE.name))

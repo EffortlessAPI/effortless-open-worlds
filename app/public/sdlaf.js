@@ -1707,7 +1707,7 @@
   let explainerReady = false;
   async function explain() {
     const X = window.EffortlessExplainer;
-    if (!X) throw new Error("The model's explainer did not load (/sdlaf-model/explainer/rulebook-explainer-dag/): build the project talismans-southpark-sdlaf");
+    if (!X) throw new Error("The model's explainer did not load (/sdlaf-model/explainer/rulebook-explainer-dag/): build the project town-model");
     if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right' }); explainerReady = true; } else X.enhanceCells(document);
     X.setRows(await api('GET', '/api/sdlaf/rows'));
   }

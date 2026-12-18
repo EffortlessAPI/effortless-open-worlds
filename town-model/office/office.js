@@ -46,7 +46,7 @@
     const schools = table('Individuals').rows.filter((p) => p.IsSchool === true);
     document.getElementById('schools').innerHTML = schools.map(school).join('') || '<p class="none">The town has no school yet: a place becomes one when someone attends it.</p>';
     const X = window.EffortlessExplainer;
-    if (!X) throw new Error("The model's explainer did not load: build the project talismans-southpark-sdlaf");
+    if (!X) throw new Error("The model's explainer did not load: build the project town-model");
     if (!explaining) { X.init({ mode: 'modal', corner: 'bottom-right' }); explaining = true; } else X.enhanceCells(document);
     X.setRows(await api('GET', '/api/sdlaf/rows'));
   }

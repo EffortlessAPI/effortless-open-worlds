@@ -13,7 +13,7 @@ const PORT = 43271;
 const env = () => {
   const dir = tempDir('towns-setting-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
-  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
+  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' };
 };
 
 test('changing the big-school setting is an unsaved change, shows in the header count, and Save names a new version', async () => {

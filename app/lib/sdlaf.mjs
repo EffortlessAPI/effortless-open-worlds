@@ -1,7 +1,7 @@
 // The two rulebooks of this project, kept level.
 //
 // The ontology rulebook (the hub) holds her world as things, properties and statements.
-// The SDLAF rulebook (talismans-southpark-sdlaf/) holds the same world as an ordinary
+// The SDLAF rulebook (town-model/) holds the same world as an ordinary
 // model: people, parenthoods, marriages, enrollments, with her rules as formulas. What
 // goes back and forth is the FACT PATTERN: which individuals there are, which facts are
 // stated, and which rules are switched on. Where each kind of fact lives in the SDLAF

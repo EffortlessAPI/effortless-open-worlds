@@ -13,7 +13,7 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(PROJECT, p), 'utf8'));
 
 test('the town lists the rules in the order the ontology does, with Domain and range third', () => {
   const rules = read('effortless-rulebook/effortless-rulebook.json').Rules.data.sort((a, b) => a.SortOrder - b.SortOrder).map((r) => r.RuleId);
-  const town = read('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json').FactPatterns.data
+  const town = read('town-model/effortless-rulebook/town-model-rulebook.json').FactPatterns.data
     .filter((p) => p.Kind === 'switch').sort((a, b) => a.SortOrder - b.SortOrder).map((p) => p.Property);
   assert.deepEqual(rules.slice(0, 5), ['inverse', 'symmetric', 'domain', 'chain', 'disjoint']);
   assert.deepEqual(town, rules);

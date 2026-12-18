@@ -1,7 +1,7 @@
 // The two rulebooks say the same thing.
 //
 // The ontology rulebook holds her world as statements and a rule engine made of formulas;
-// the SDLAF rulebook (talismans-southpark-sdlaf/) holds it as people, parenthoods,
+// the SDLAF rulebook (town-model/) holds it as people, parenthoods,
 // marriages and enrollments, with each rule a field. app/lib/sdlaf.mjs moves the fact
 // pattern between them. These tests walk both through hundreds of states (her own clicks on
 // one side, a modeller's edits on the other) and hold them to each other after every step:
@@ -12,7 +12,7 @@
 // Nothing here writes a rulebook file or a database.
 // The rulebooks are the ones the repo commits. TOWNS_HUB and TOWNS_SDLAF name other copies (the files
 // being worked on, before they are committed):
-//   TOWNS_SDLAF=talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json node --test testing/app/two-rulebooks.test.mjs
+//   TOWNS_SDLAF=town-model/effortless-rulebook/town-model-rulebook.json node --test testing/app/two-rulebooks.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import { PROJECT, herOpening, startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
-const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
+const SDLAF_DIR = path.join(PROJECT, 'town-model');
 const HUB = process.env.TOWNS_HUB ? path.resolve(process.env.TOWNS_HUB) : townHub();
 const SDLAF = process.env.TOWNS_SDLAF ? path.resolve(process.env.TOWNS_SDLAF) : townModel();
 // A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
@@ -349,7 +349,7 @@ test('the model refuses what her ontology cannot say', async () => {
 test('the SDLAF rulebook file holds her facts as the ontology rulebook file states them', () => {
   const hub = new Workspace(HUB), sdlaf = new Workspace(SDLAF);
   const rows = project(hub, sdlaf);
-  for (const name of Object.keys(sdlaf.tables)) assert.deepEqual(sdlaf.rows(name), rows[name], `${name}: run node talismans-southpark-sdlaf/tools/ontology-to-sdlaf.mjs`);
+  for (const name of Object.keys(sdlaf.tables)) assert.deepEqual(sdlaf.rows(name), rows[name], `${name}: run node town-model/tools/ontology-to-sdlaf.mjs`);
 });
 
 // ---------------------------------------------------------------------------
@@ -358,7 +358,7 @@ test('the SDLAF rulebook file holds her facts as the ontology rulebook file stat
 test('a change made in any view of the app shows in the others, Save keeps it as one version, and Make v1 writes both rulebooks', async () => {
   const { hubFile, modelFile } = appFolder('towns-views-');
   // The model's own database is never opened here: every request names the TypeScript engine.
-  const app = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const app = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   const world = (town) => town.tables.Reasoning.rows[0];
   const keys = (town, table) => town.tables[table].rows.map((r) => r[town.tables[table].key]);
   try {
@@ -434,7 +434,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
 
 // The model's own database for these tests, loaded the way its build loads the project's
 // (never the project's own: a running app keeps that one level with its live rows).
-const MODEL_TEST_DB = 'erb_talismans_southpark_sdlaf_test';
+const MODEL_TEST_DB = 'erb_town_model_test';
 const MODEL_TEST_DATABASE_URL = `postgresql://postgres@localhost:5432/${MODEL_TEST_DB}`;
 function ensureModelTestDatabase() {
   const exists = execFileSync('psql', ['-X', '-At', '-d', 'postgres', '-c', `select 1 from pg_database where datname = '${MODEL_TEST_DB}'`], { encoding: 'utf8' }).trim() === '1';
@@ -523,7 +523,7 @@ async function job(base, kind, body) {
 test('the model goes to Excel and comes back: a cell changed there is a fact changed on her page', async () => {
   const { dir, hubFile } = appFolder('towns-model-xlsx-');
   const port = 43299, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, XLSX_IMPORT_TIMEOUT_MS: '90000', SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, XLSX_IMPORT_TIMEOUT_MS: '90000', SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   try {
     const statedBefore = (await app.api('GET', '/api/page')).graph.count_of_stated_facts;
     // A fact whose words are nowhere else in the workbook, so that typing over it changes one cell.

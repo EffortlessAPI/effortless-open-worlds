@@ -23,7 +23,7 @@ import path from 'node:path';
 import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const SLUG = 'talismans-towns', MODEL = 'talismans-southpark-sdlaf';
+const SLUG = 'talismans-towns', MODEL = 'town-model';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
   fs.copyFileSync(townHub(), file);
@@ -135,7 +135,7 @@ test('the concept form as LinkML: a class per class of the ontology, and a role 
 
 test('the town\'s model as LinkML: its lookups and aggregations are carried, and a role changed in the data is a fact changed on her page', async () => {
   const port = 43276, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-model-'), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-model-'), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   try {
     // A fact whose words are nowhere else in the data, so that changing it is one value.
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'hasRole', object: 'Goalkeeper' });

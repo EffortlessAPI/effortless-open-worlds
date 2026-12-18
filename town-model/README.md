@@ -11,7 +11,7 @@ kept level with her ontology: a fact stated on her page is a row here, and a row
 here is a fact on her page. A test holds the two to the same conclusions through hundreds
 of states.
 
-`effortless-rulebook/talismans-southpark-sdlaf-rulebook.json` is the rulebook. Its schema
+`effortless-rulebook/town-model-rulebook.json` is the rulebook. Its schema
 (tables, fields, formulas) is written by hand and is HEAD: edit it directly. Its fact rows
 are her facts, written by `tools/ontology-to-sdlaf.mjs` and by the app's Save.
 
@@ -143,7 +143,7 @@ which are drawn from `FactPatterns`, this page names this model's tables and fie
 ## Run it
 
 ```bash
-effortless build    # in this folder: Postgres (loaded into erb_talismans_southpark_sdlaf),
+effortless build    # in this folder: Postgres (loaded into erb_town_model),
                     # TypeScript, Python, OWL, Excel, the editor, the docs and the explainer
 ./start.sh          # the generated rulebook editor: http://localhost:43632 (API :43631)
 ```

@@ -1,8 +1,8 @@
 // The town model as an ontology, read in the open world and in the closed world.
 //
-// The town model (talismans-southpark-sdlaf) is the whole truth. Its build runs the catalog tool
+// The town model (town-model) is the whole truth. Its build runs the catalog tool
 // rulebook-to-ontology, which writes the town as OWL 2 RL and SHACL from what its ERBTables and ERBFields rows
-// say, and hands back its own Python (talismans-southpark-sdlaf/ontology/runtime/). This module runs that same
+// say, and hands back its own Python (town-model/ontology/runtime/). This module runs that same
 // runtime over the town's LIVE rows, so an edit on the page is in the ontology at once, and asks it for the two
 // readings (reading.py): what OWL 2 RL concludes, and what SHACL finds over the rows in hand, before and after.
 //
@@ -19,7 +19,7 @@ const LIMIT_MS = 120000;
 export function createTownOntology({ runtimeDir, document }) {
   const script = (name) => {
     const file = path.join(runtimeDir, name);
-    if (!fs.existsSync(file)) throw new Error(`${file} is missing: build the town model (effortless build in talismans-southpark-sdlaf) to get rulebook-to-ontology's runtime`);
+    if (!fs.existsSync(file)) throw new Error(`${file} is missing: build the town model (effortless build in town-model) to get rulebook-to-ontology's runtime`);
     return file;
   };
   const python = (args) => new Promise((resolve, reject) => {

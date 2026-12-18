@@ -16,7 +16,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const env = () => {
   const dir = tempDir('towns-save-flow-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
-  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
+  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' };
 };
 const key = (page, k, mods = {}) => page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true, ${Object.entries(mods).map(([m, v]) => `${m}: ${v}`).join(', ')} })) || true`);
 const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;

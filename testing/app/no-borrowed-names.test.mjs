@@ -21,8 +21,6 @@ import { PROJECT } from '../her-app/lib.mjs';
 const STILL_LIVE = [
   'effortless-loops-talismans-southpark-ontology',   // the branch Effortless Loops works on
   'talismans-southpark-ontology',                    // the Control Plane GVC, the effortlessapi.com project, the project's folder inside the engine's image
-  'talismans-southpark-sdlaf',                       // the town model's folder and its rulebook file (CLAUDE.md: a name the owner renames)
-  'erb_talismans_southpark_sdlaf',                   // the town model's database, named for that folder
   'talismans-southpark',                             // the sign-in tenant on magiclink.effortlessapi.com
   'southpark-town-copies',                           // the service account that starts a person's engine
   'southpark-town-copy',                             // the engine's image
@@ -31,13 +29,13 @@ const HELD_ELSEWHERE = [
   ['migrations/', 'what was run on the live stage\'s database: a record, changed only with that database'],
   ['town-copy/', 'the engine\'s image: its own folders and names, published with the owner\'s yes'],
   ['app/platform/', 'the platform\'s own files, copied here: changed in the platform'],
-  ['talismans-southpark-sdlaf/ontology/runtime/', 'the catalog tool\'s runtime, written by the build'],
+  ['town-model/ontology/runtime/', 'the catalog tool\'s runtime, written by the build'],
   ['server/magic-links/', 'the sign-in seed: never edited here'],
   // Written by a catalog tool from words of the tool's own (found 2026-12-17): fixed in the tool, then taken off this list.
   ['effortless-rulebook/docker/container-entrypoint.sh', 'the editor tool\'s own comment'],
   ['concept-rulebook/docker/container-entrypoint.sh', 'the editor tool\'s own comment'],
-  ['talismans-southpark-sdlaf/effortless-rulebook/docker/container-entrypoint.sh', 'the editor tool\'s own comment'],
-  ['talismans-southpark-sdlaf/ontology/talismans-southpark-sdlaf-rulebook.ontology.json', 'rulebook-to-ontology\'s own copy of the ontology form, with its old descriptions'],
+  ['town-model/effortless-rulebook/docker/container-entrypoint.sh', 'the editor tool\'s own comment'],
+  ['town-model/ontology/town-model-rulebook.ontology.json', 'rulebook-to-ontology\'s own copy of the ontology form, with its old descriptions'],
 ];
 const NAMES = /south[ _-]?park|fandom|wikia\.|broflovski|cartman|mccormick|stotch/i;
 const NOT_TEXT = /\.(png|jpe?g|gif|ico|xlsx|woff2?|mp4|zip|pdf)$/i;

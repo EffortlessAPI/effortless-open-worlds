@@ -1,4 +1,4 @@
-"""The town model (talismans-southpark-sdlaf) is the whole truth, and her ontology is one projection of it.
+"""The town model (town-model) is the whole truth, and her ontology is one projection of it.
 
 The town model's build runs rulebook-to-ontology (step rulebooktoontology, folder ontology/). Its ERBTables and
 ERBFields rows say what each table and field is in the ontology, and the OWL the tool writes from them must hold
@@ -20,7 +20,7 @@ from rdflib.namespace import DCTERMS, PROV
 from rdflib.compare import graph_diff, to_isomorphic
 
 PROJECT = Path(__file__).resolve().parents[2]
-TOWN = PROJECT / "talismans-southpark-sdlaf" / "ontology"
+TOWN = PROJECT / "town-model" / "ontology"
 HERS = PROJECT / "ontology" / "effortless-rulebook.ttl"
 ERB = "https://effortlessapi.com/ns/erb#"
 SP = Namespace("https://effortlessapi.github.io/effortless-rulebooks/ns/towns#")
@@ -56,9 +56,9 @@ def loop_3(t):
     return str(s).startswith(DERIVED) and (p in (RDFS.range, RDFS.label) or (p, o) == (RDF.type, OWL.DatatypeProperty))
 
 
-def town_graph(name="talismans-southpark-sdlaf-rulebook.ttl"):
+def town_graph(name="town-model-rulebook.ttl"):
     path = TOWN / name
-    assert path.is_file(), f"{path} is missing: build the town model (effortless build in talismans-southpark-sdlaf)"
+    assert path.is_file(), f"{path} is missing: build the town model (effortless build in town-model)"
     return Graph().parse(path, format="turtle")
 
 
@@ -118,7 +118,7 @@ def test_closed_world_check_fails_and_the_open_world_reading_satisfies_it():
     domain of attends is Student (this rebuild's swap: her page's is Person), so the shape that checks what is attended
     targets Students, and in the town as it is nobody is STATED to be one: the check then has nobody to look at."""
     from pyshacl import validate
-    data, shapes = town_graph(), town_graph("talismans-southpark-sdlaf-rulebook.shapes.ttl")
+    data, shapes = town_graph(), town_graph("town-model-rulebook.shapes.ttl")
     assert validate(data, shacl_graph=shapes, inference="none")[0], "as the town stands, nobody is stated to be a Student"
     data.add((EX.Donny, RDF.type, SP.Student))
     conforms, _, text = validate(data, shacl_graph=shapes, inference="none")

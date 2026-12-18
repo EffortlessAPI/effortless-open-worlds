@@ -17,7 +17,7 @@ import { builtInTowns, townRows } from '../app/lib/townfile.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HUB = path.join(PROJECT, 'effortless-rulebook/effortless-rulebook.json');
-const MODEL = path.join(PROJECT, 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
+const MODEL = path.join(PROJECT, 'town-model/effortless-rulebook/town-model-rulebook.json');
 const asked = process.argv[2];
 const towns = builtInTowns(new Workspace(HUB), path.join(PROJECT, 'towns'));
 const builtIn = asked ? towns.find((t) => t.id === asked) : towns.find((t) => t.isDefault);

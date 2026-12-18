@@ -1,7 +1,7 @@
 # Rulebook to PostgreSQL Script Generation Report
 
 **Schema:** `public`
-**Database:** `erb_talismans_southpark_sdlaf`
+**Database:** `erb_town_model`
 **Timestamp:** 2026-11-28 03:38:52 UTC
 
 ## Parsing Rulebook

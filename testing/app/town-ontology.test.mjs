@@ -2,7 +2,7 @@
 // build) over the LIVE rows, in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand),
 // and the cases that show the two apart, in a real browser.
 //
-// Run: node --test testing/app/town-ontology.test.mjs   (needs the town model built: talismans-southpark-sdlaf/ontology/runtime)
+// Run: node --test testing/app/town-ontology.test.mjs   (needs the town model built: town-model/ontology/runtime)
 // The app runs on temporary copies, as in town-page.test.mjs; TOWNS_SDLAF names another copy of the model's rulebook.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ function copyOfHub() {
   if (process.env.TOWNS_SDLAF) fs.copyFileSync(path.resolve(process.env.TOWNS_SDLAF), path.join(dir, path.basename(process.env.TOWNS_SDLAF)));
   return file;
 }
-const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' });
+const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' });
 
 test('the town as an ontology: her property kinds come from the town, and the two worlds read it differently', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
@@ -114,11 +114,11 @@ test('the town is the model: a fact only the town file states is on her page', a
   const hub = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, hub);
   const source = process.env.TOWNS_SDLAF ? path.resolve(process.env.TOWNS_SDLAF)
-    : path.join(PROJECT, 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
+    : path.join(PROJECT, 'town-model', 'effortless-rulebook', 'town-model-rulebook.json');
   const town = JSON.parse(fs.readFileSync(source, 'utf8'));
   town.Friendships.data.push({ FriendshipId: 'Dax|isFriendOf|Rory', Reasoning: 'town', FriendA: 'Dax', FriendB: 'Rory' });
   fs.writeFileSync(path.join(dir, path.basename(source)), JSON.stringify(town, null, 1));
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   try {
     const page = await app.api('GET', '/api/page');
     assert.ok(page.facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect), 'her page states what the town states');

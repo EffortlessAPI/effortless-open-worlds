@@ -1,6 +1,6 @@
 {
   "SSoTmeProjectId": "f6855aac-a5b9-463c-9f86-6fbbb4dfe256",
-  "Name": "talismans-southpark-sdlaf",
+  "Name": "town-model",
   "Description": "The town ontology as Schema, Data, Lookups, Aggregations and side-effect-free Functions: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
   "ProjectSettings": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "Name": "project-name",
-      "Value": "talismans-southpark-sdlaf"
+      "Value": "town-model"
     }
   ],
   "ProjectTranspilers": [
@@ -33,7 +33,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktopostgres",
       "RelativePath": "/postgres-bootstrap",
-      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_talismans_southpark_sdlaf -p memo_fields=Ancestries.CountOfPathsInRound1,Ancestries.CountOfPathsInRound2,Ancestries.CountOfPathsInRound3,Ancestries.HoldingParenthoodCount,Ancestries.CountOfPendingPaths",
+      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/town-model-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_town_model -p memo_fields=Ancestries.CountOfPathsInRound1,Ancestries.CountOfPathsInRound2,Ancestries.CountOfPathsInRound3,Ancestries.HoldingParenthoodCount,Ancestries.CountOfPendingPaths",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.15.0515",
       "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-15-0515-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -45,13 +45,13 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "-exec ../../../../scripts/reset-project-db.py",
       "IsDisabled": false,
-      "Description": "Recreate erb_talismans_southpark_sdlaf and load the generated SQL into it."
+      "Description": "Recreate erb_town_model and load the generated SQL into it."
     },
     {
       "IsSSoTTranspiler": false,
       "Name": "rulebooktotypescript",
       "RelativePath": "/effortless-typescript",
-      "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
+      "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/town-model-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2251",
       "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -61,7 +61,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktopython",
       "RelativePath": "/effortless-python",
-      "CommandLine": "rulebook-to-python -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
+      "CommandLine": "rulebook-to-python -i ../effortless-rulebook/town-model-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2326",
       "LastUrl": "https://effortless-rulebook-to-python-v2026-12-03-2326-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -71,7 +71,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktoowl",
       "RelativePath": "/effortless-owl",
-      "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
+      "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/town-model-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2305",
       "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-03-2305-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -81,7 +81,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktoxlsx",
       "RelativePath": "/effortless-xlsx",
-      "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
+      "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/town-model-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2331",
       "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-03-2331-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -91,7 +91,7 @@
       "IsSSoTTranspiler": false,
       "Name": "effortlessrulebookeditor",
       "RelativePath": "/effortless-rulebook",
-      "CommandLine": "effortless-rulebook-editor -i talismans-southpark-sdlaf-rulebook.json -p rulebookPath=talismans-southpark-sdlaf-rulebook.json -p dockerfilePath=docker/Dockerfile",
+      "CommandLine": "effortless-rulebook-editor -i town-model-rulebook.json -p rulebookPath=town-model-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.11.1716",
       "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -101,7 +101,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktorulespeak",
       "RelativePath": "/rulespeak",
-      "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
+      "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/town-model-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.1414",
       "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-04-1414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -111,7 +111,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktoexplainerdag",
       "RelativePath": "/explainer",
-      "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
+      "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/town-model-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.1408",
       "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-04-1408-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -121,21 +121,21 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktoontology",
       "RelativePath": "/ontology",
-      "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p runtime=true",
+      "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/town-model-rulebook.json -p runtime=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.07.1546",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-07-1546-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.18.0139",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-18-0139-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town model as an ontology: its concept and ontology forms, OWL 2 RL in Turtle, SHACL shapes, and the tool's own runtime (runtime/) the app reads the town with."
     },
     {
       "IsSSoTTranspiler": false,
       "Name": "rulebooktolinkml",
       "RelativePath": "/linkml",
-      "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p data=none",
+      "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/town-model-rulebook.json -p data=none",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.06.2304",
       "LastUrl": "https://effortless-rulebook-to-linkml-v2026-12-06-2304-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The town model as a LinkML schema (linkml/talismans-southpark-sdlaf-rulebook.linkml.yaml): a class per table, every lookup, aggregation and formula carried as it is written (erb:formula). The schema alone."
+      "Description": "The town model as a LinkML schema (linkml/town-model-rulebook.linkml.yaml): a class per table, every lookup, aggregation and formula carried as it is written (erb:formula). The schema alone."
     }
   ],
   "ShowHidden": false,

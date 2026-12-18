@@ -45,7 +45,7 @@ const download = async (kind, file) => {
 
 test('the lap: one change at each stop, and after each the town goes out as OWL, LinkML and Excel and comes back the same', { timeout: 30 * 60 * 1000 }, async (t) => {
   const app = await startApp({ engine: ENGINE, port: PORT, env: { RULEBOOK_PATH: copyOfHub(), XLSX_IMPORT_TIMEOUT_MS: '120000',
-    SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+    SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   const api = app.api;
   // The app is stopped when every step has run, and each stop is handed what is expected AS OF that stop (stop() copies the two lists). Node 24's
   // t.test() does not wait for its subtest (the runner queues the subtests and runs them in order after this function returns), so with the app

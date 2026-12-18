@@ -17,7 +17,7 @@ const inFrame = (expression) => `(() => { const d = document.getElementById('sto
 test('the street\'s note about the stop is at the far right, after the houses and the park, with its x', async () => {
   const dir = tempDir('towns-note-'), hub = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), hub);
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   const page = await openPage(`${BASE}/v2/?stop=street`);
   try {
     await page.size(1500, 900);

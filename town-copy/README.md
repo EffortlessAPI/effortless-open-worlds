@@ -56,7 +56,7 @@ node tools/lay-town.mjs <town.json> [--hub <file>] [--sdlaf <file>]
 
 1. Makes a fresh Postgres cluster in `/var/lib/southpark/pgdata` and starts it on `127.0.0.1:5432` inside the
    container, trusting only that address. Not synced to disk (`fsync = off`): the data is thrown away anyway.
-2. Makes `erb_talismans_southpark_ontology` and `erb_talismans_southpark_sdlaf` and loads each with
+2. Makes `erb_talismans_southpark_ontology` and `erb_town_model` and loads each with
    `bash postgres-bootstrap/reset-rulebook-db.sh <url>` in its project folder, as the project's build does
    (`scripts/erb_project.py`, `reset_db`).
 3. If `TOWN_FILE` is set, lays that town over the two rulebook files (`node tools/lay-town.mjs`).

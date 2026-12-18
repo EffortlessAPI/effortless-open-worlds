@@ -178,7 +178,7 @@ things were added, each marked as an addition wherever it shows, and each switch
   axioms) is rows of `ERBTables` and `ERBFields`. The mapping is
   [`orchestration/ontology_form.py`](../../../orchestration/ontology_form.py). It works for any rulebook, both ways, and
   `python3 ../../scripts/tests/test_ontology_form.py` round-trips the whole corpus.
-- **The town model (the Postgres and Rulebook stops, [`talismans-southpark-sdlaf/`](../talismans-southpark-sdlaf/README.md))** makes each relationship a
+- **The town model (the Postgres and Rulebook stops, [`town-model/`](../town-model/README.md))** makes each relationship a
   thing of its own, the way an n-ary relation is modelled. A `Parenthoods` row has a parent and a child, so "is parent
   of" and "is child of" are one row read from either end, not two statements and an inverse rule. Marriages,
   friendships and enrollments work the same way, a grandparenthood is two parenthoods that meet, and an ancestry is a pair of people that holds when it is stated,

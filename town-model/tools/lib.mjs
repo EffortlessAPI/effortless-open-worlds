@@ -14,7 +14,7 @@ export const PROJECT = path.resolve(SDLAF_DIR, '..');
 export const REPO = path.resolve(PROJECT, '../..');
 export const FILES = {
   ontology: path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json'),
-  sdlaf: path.join(SDLAF_DIR, 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json'),
+  sdlaf: path.join(SDLAF_DIR, 'effortless-rulebook', 'town-model-rulebook.json'),
 };
 
 // --ontology <file> and --sdlaf <file> name other copies of the two rulebooks; --check writes nothing.

@@ -54,8 +54,8 @@ RUN cd effortless-typescript \
     && npm run build \
     && test -f dist/erb_sdk.js && test -f dist/erb_runtime.js \
     && rm -rf node_modules /home/node/.npm
-COPY --chown=node:node talismans-southpark-sdlaf/effortless-typescript/package.json talismans-southpark-sdlaf/effortless-typescript/package-lock.json talismans-southpark-sdlaf/effortless-typescript/tsconfig.json talismans-southpark-sdlaf/effortless-typescript/erb_sdk.ts talismans-southpark-sdlaf/effortless-typescript/erb_runtime.ts talismans-southpark-sdlaf/effortless-typescript/main.ts talismans-southpark-sdlaf/effortless-typescript/
-RUN cd talismans-southpark-sdlaf/effortless-typescript \
+COPY --chown=node:node town-model/effortless-typescript/package.json town-model/effortless-typescript/package-lock.json town-model/effortless-typescript/tsconfig.json town-model/effortless-typescript/erb_sdk.ts town-model/effortless-typescript/erb_runtime.ts town-model/effortless-typescript/main.ts town-model/effortless-typescript/
+RUN cd town-model/effortless-typescript \
     && npm ci --include=dev --no-audit --no-fund \
     && npm run build \
     && test -f dist/erb_sdk.js && test -f dist/erb_runtime.js \
@@ -75,18 +75,18 @@ COPY --chown=node:node . .
 RUN set -e; \
     for f in app/server.js app/lib/laytown.mjs tools/lay-town.mjs town-copy/entrypoint.sh \
              effortless-rulebook/effortless-rulebook.json \
-             talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json \
-             postgres-bootstrap/reset-rulebook-db.sh talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh \
+             town-model/effortless-rulebook/town-model-rulebook.json \
+             postgres-bootstrap/reset-rulebook-db.sh town-model/postgres-bootstrap/reset-rulebook-db.sh \
              app/platform/orchestration/live_substrates.py app/platform/orchestration/ontology_form.py \
-             effortless-owl/src/ontology.owl talismans-southpark-sdlaf/effortless-owl/src/ontology.owl \
-             talismans-southpark-sdlaf/ontology/runtime/rulebook_to_ontology.py \
+             effortless-owl/src/ontology.owl town-model/effortless-owl/src/ontology.owl \
+             town-model/ontology/runtime/rulebook_to_ontology.py \
              explainer/rulebook-explainer-dag/explainer-dag.js; do \
       test -f "$f" || { echo "ERROR: $f is not in the image: build the project (effortless build) before building this image" >&2; exit 1; }; \
     done; \
     test ! -e ../../orchestration || { echo "ERROR: /srv/site/orchestration exists: the app would take it for the repository" >&2; exit 1; }; \
     test ! -e ../../scripts || { echo "ERROR: /srv/site/scripts exists: the app would take it for the repository" >&2; exit 1; }; \
     if find . -name '.env*' -not -path './app/node_modules/*' | grep -q .; then echo "ERROR: a .env file is in the image" >&2; exit 1; fi; \
-    for d in effortless-typescript talismans-southpark-sdlaf/effortless-typescript; do \
+    for d in effortless-typescript town-model/effortless-typescript; do \
       node -e "import(process.argv[1]).then((m) => { if (typeof m.evaluate !== 'function') { console.error('ERROR: ' + process.argv[1] + ' has no evaluate()'); process.exit(1); } })" "$PWD/$d/dist/erb_sdk.js"; \
     done; \
     app/node_modules/.bin/effortless -version | grep -q . || { echo "ERROR: the effortless CLI (app/node_modules/.bin/effortless) does not run in this image: Excel, LinkML and the rulebook editors need it" >&2; exit 1; }; \

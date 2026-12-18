@@ -18,7 +18,7 @@ Three things to know:
   `DATABASE_URL` in place of the one it is given as an argument. With that variable set in your shell, the script
   loads that database and not the one you named.
 - **The first database is named for the folder**, `erb_<folder>` with hyphens as underscores. The town model's is
-  `erb_talismans_southpark_sdlaf` whatever the folder is called.
+  `erb_town_model` whatever the folder is called.
 - **`./start.sh` takes port 43210** and stops whatever was listening there.
 
 **Tests that run from a clone** use databases of their own (`erb_<folder>_test`, made on first use) and temporary
@@ -48,7 +48,7 @@ out as a sub-repo and everything below works. On its own:
   [`rulebook-files.test.mjs`](../testing/app/rulebook-files.test.mjs),
   [`readme.test.mjs`](../testing/app/readme.test.mjs),
   [`testing/ontology/test_town_big_school_hermit.py`](../testing/ontology/test_town_big_school_hermit.py), the town
-  model's [`test_sdlaf.py`](../talismans-southpark-sdlaf/testing/test_sdlaf.py) and the scripts under
+  model's [`test_sdlaf.py`](../town-model/testing/test_sdlaf.py) and the scripts under
   [`session-tests/`](../session-tests/README.md).
 - Links on these pages that begin `../../../` point into the larger repository.
 

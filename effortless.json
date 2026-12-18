@@ -32,7 +32,7 @@
     {
       "IsSSoTTranspiler": false,
       "Name": "townfacts",
-      "RelativePath": "/talismans-southpark-sdlaf/tools",
+      "RelativePath": "/town-model/tools",
       "CommandLine": "-exec ./sdlaf-to-ontology.mjs",
       "IsDisabled": false,
       "Description": "The town model is the whole truth: its facts, cast and rule switches are written into her ontology rulebook before anything is built from it."
@@ -167,7 +167,7 @@
       "IsSSoTTranspiler": false,
       "Name": "townrulebooktodocumentation",
       "RelativePath": "/app/public/town-docs",
-      "CommandLine": "rulebook-to-documentation -i ../../../talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p languages=all -p rulespeak=true",
+      "CommandLine": "rulebook-to-documentation -i ../../../town-model/effortless-rulebook/town-model-rulebook.json -p languages=all -p rulespeak=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.1411",
       "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-04-1411-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",

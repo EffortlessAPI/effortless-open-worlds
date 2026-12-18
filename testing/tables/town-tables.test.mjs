@@ -15,7 +15,7 @@
 // - an OWL 2 RL reasoner that knows nothing of rulebooks (owlrl) concludes the same, and the tables written back as
 //   OWL are the ontology the stored rulebook is;
 // - the classes the stored rulebook DEFINES (its ClassDefinitions rows: a big school, somebody at one, an empty
-//   building) are, in the tables, what the hand-written model (talismans-southpark-sdlaf/) says with formulas of its
+//   building) are, in the tables, what the hand-written model (town-model/) says with formulas of its
 //   own, at every setting of "a big school has at least N students";
 // - the same on every built-in town (towns/*.town.json), each laid over this build: for those the tables' TypeScript is
 //   made by the catalog's rulebook-to-typescript, so that test needs the `effortless` command and the network.
@@ -104,11 +104,11 @@ function same(tables, hub, where) {
 const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'engine', 'dist', 'erb_sdk.js')).href);
 
 // The classes the stored rulebook DEFINES (its ClassDefinitions rows) against the model that was written by hand
-// (talismans-southpark-sdlaf/), which computes the same three with formulas of its own. Each is named here once, with
+// (town-model/), which computes the same three with formulas of its own. Each is named here once, with
 // the hand-written model's field for it: the last place that field is the answer key, until that model goes.
 const DEFINED = { BigSchool: 'IsBigSchool', BigSchoolStudent: 'AttendsBigSchool', EmptyBuilding: 'IsEmptyBuilding' };
-const MODEL_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-const modelWs = new Workspace(committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json'));
+const MODEL_DIR = path.join(PROJECT, 'town-model');
+const modelWs = new Workspace(committed('town-model/effortless-rulebook/town-model-rulebook.json'));
 const modelEngine = createEngines({ ws: modelWs, projectDir: MODEL_DIR, repoRoot: path.resolve(PROJECT, '../..'), databaseUrl: null, engineRows: () => ws.rows('Engines') }).get('typescript');
 // What the hand-written model says of a whole version's rows: its own projection of them, computed by its own engine.
 async function handWritten(rows) {

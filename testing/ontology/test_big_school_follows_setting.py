@@ -7,7 +7,7 @@ that setting each time the file is made. Part 4 of the series "One Town, One Ont
 written from the setting each time the file is made, so the two do not drift apart"); until this test nothing changed
 the setting and read the number back.
 
-Here the town's rulebook is handed to the build's own code (talismans-southpark-sdlaf/ontology/runtime, which the
+Here the town's rulebook is handed to the build's own code (town-model/ontology/runtime, which the
 build step rulebooktoontology writes) with the setting at 3, 5 and 1, and the Turtle it makes must say 3, 5 and 1. The
 committed Turtle must say what the committed setting gives.
 
@@ -21,13 +21,13 @@ import unittest
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1].parent
-TOWN = PROJECT / "talismans-southpark-sdlaf"
-RULEBOOK = TOWN / "effortless-rulebook" / "talismans-southpark-sdlaf-rulebook.json"
-COMMITTED_TTL = TOWN / "ontology" / "talismans-southpark-sdlaf-rulebook.ttl"
+TOWN = PROJECT / "town-model"
+RULEBOOK = TOWN / "effortless-rulebook" / "town-model-rulebook.json"
+COMMITTED_TTL = TOWN / "ontology" / "town-model-rulebook.ttl"
 sys.path.insert(0, str(TOWN / "ontology" / "runtime"))
 import rulebook_to_ontology  # noqa: E402  the build's own code (written by the rulebooktoontology step), never a copy
 
-STEM = "talismans-southpark-sdlaf-rulebook"
+STEM = "town-model-rulebook"
 # the BigSchool definition (its owl:equivalentClass) is one statement of the Turtle, with one qualified cardinality in it
 MIN = re.compile(r'owl:minQualifiedCardinality\s+"(\d+)"\^\^xsd:nonNegativeInteger')
 

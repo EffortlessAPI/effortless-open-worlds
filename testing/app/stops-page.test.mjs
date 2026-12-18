@@ -32,7 +32,7 @@ function launcher() {
   fs.writeFileSync(file, `#!/usr/bin/env bash\nexec node -e "require('http').createServer((q, s) => s.end('the rulebook editor, standing in')).listen(${EDITOR_PORT})"\n`);
   return file;
 }
-const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never',
+const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never',
   START_SCRIPT: launcher(), SDLAF_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
 const stopsOf = () => JSON.parse(fs.readFileSync(HUB, 'utf8')).Stops.data;
 // Something in one of the stop's two frames: an expression over `d`, the frame's document.

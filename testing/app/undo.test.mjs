@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { startApp } from '../her-app/lib.mjs';
 
 const PORT = 43251;
-const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
+const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_town_model_never';
 const rowsOf = async (app, table) => (await app.api('GET', `/api/town-admin/tables/${table}`)).rows;
 const facts = async (app) => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id).sort();
 const sql = (app, query) => execFileSync('psql', ['-d', app.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', query], { encoding: 'utf8' }).trim();

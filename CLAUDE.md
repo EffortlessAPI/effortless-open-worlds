@@ -12,7 +12,7 @@ show's name, its people and links to pictures of them were in rows, tests, page 
 - **`node --test testing/app/no-borrowed-names.test.mjs` reads every tracked file** and fails on the show's name, its
   people's surnames and the picture sites. Its two lists are the whole exception: `STILL_LIVE` (names of things outside this
   repository that still carry the old name: the Loops branch, the Control Plane GVC and the sign-in tenant, the engine's image
-  and its service account, the town model's folder and database) and `HELD_ELSEWHERE` (folders this repository does not
+  and its service account) and `HELD_ELSEWHERE` (folders this repository does not
   write: `migrations/`, `town-copy/`, `app/platform/`, the tool's runtime, the sign-in seed). Each live name is renamed where
   it lives, with the owner's yes, and then taken off the list; never add a line to make a new mention pass.
 - **A picture is never checked by that test.** A screenshot that shows somebody else's characters is never committed, in
@@ -94,9 +94,10 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
 - **The project's names follow its folder** (`talismans-towns` since 2026-12-17): the app's database is
   `erb_<folder>` (`erb_talismans_towns`; `app/server.js`, `start.sh`, `tools/build.sh`, `effortless.json`) and the
   concept file is `<folder>-concepts.json`. Until this date the folder had been renamed while `start.sh`, the build
-  script and the build steps still said the old names, so the build reset one database and the app read another. Still
-  under the old name, each a production name that needs the owner's yes: the town model's folder
-  (`talismans-southpark-sdlaf`), the Control Plane GVC, the copy's image, the sign-in tenant and the Loops branch.
+  script and the build steps still said the old names, so the build reset one database and the app read another. The town model's
+  folder is `town-model/` and its database `erb_town_model` since 2026-12-18 (owner: "keep going"; it was the last name inside the
+  repository). Still under the old name, each a production name that needs the owner's yes: the Control Plane GVC, the copy's
+  image, the sign-in tenant and the Loops branch.
 - **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `server.js`). Every app
   started from this folder (the owner's, the Loops preview, each app a test starts) shared `.run/<kind>` until
   2026-12-17, and each job began by emptying it: a test's export emptied the folder under the owner's app between
@@ -133,7 +134,7 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
   formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). A new defined class is
   a row there, never a formula typed anywhere.
-- **The hand-written model is still what the stops show** (`talismans-southpark-sdlaf/`, `app/lib/sdlaf.mjs`,
+- **The hand-written model is still what the stops show** (`town-model/`, `app/lib/sdlaf.mjs`,
   `FactPatterns`): the street, the Postgres tables, the rulebook editor, Excel and Docs. Its rows were always re-made
   from the stored rulebook; its schema and formulas are the rules a second time, and they go once the pages read the
   generated tables. Until then never add a rule to it that the stored rulebook does not say as a row: add the row, and
@@ -389,7 +390,7 @@ this date the Excel export and import were written out three times, once per for
 - **A formula is carried, never translated**: LinkML has no lookup across classes and no aggregation, so each
   derived field is an attribute with `erb:formula` and `erb:fieldType`. Do not ask the tool for `equals_expression`:
   a formula translated in part would be a fourth engine that nothing grades.
-- `linkml/` (and `talismans-southpark-sdlaf/linkml/`) is the build step `rulebooktolinkml`: the schema alone
+- `linkml/` (and `town-model/linkml/`) is the build step `rulebooktolinkml`: the schema alone
   (`-p data=none`), a build output.
 - `node --test testing/app/linkml.test.mjs` holds the three forms and the header's controls.
 
@@ -454,12 +455,12 @@ them there. See "Two forms of one rulebook" in the README.
 > The model is being replaced by tables the platform writes from the stored rulebook: see "One stored rulebook; the
 > town as tables is written by the platform" above.
 
-Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`talismans-southpark-sdlaf/`) says what
+Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`town-model/`) says what
 each of its tables and fields is in the ontology, in its own `ERBTables` and `ERBFields` rows (Parenthoods is the
 property isParentOf with the inverse isChildOf, a subproperty of isAncestorOf and disjoint with isSpouseOf; Marriages
 and Friendships are symmetric; Grandparenthoods is the chain; Ancestries is transitive; the grade and role records
 state their rows switched on). Its build step `rulebooktoontology` runs the catalog tool `rulebook-to-ontology`,
-which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
+which writes `town-model/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
 `testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
 (`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
 functional, one cell). `testing/ontology/test_town_big_school_hermit.py` holds the big school's OWL definition to HermiT
@@ -473,7 +474,7 @@ the town: each makes its `Edits` on a copy and asks both readings. Its words are
 `node --test testing/app/town-ontology.test.mjs` holds it.
 
 **The town's file is where the facts come from.** The project's build starts with the step `townfacts`
-(`talismans-southpark-sdlaf/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
+(`town-model/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
 written from the town file before anything is built from it. The app's first look (`firstLook` in `server.js`) lays
 the town file's facts over the rows before the first answer: when the two files are level nothing changes; when the
 town says more, her ontology follows, as version 1. While the app runs, an edit on any tab is the same facts in both
@@ -712,7 +713,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
-- **The street (stop 1; the Bespoke App, then Schooling, then named for the first town from 2026-12-10 to 2026-12-17; StopId `street`) is the town's street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
+- **The street (stop 1; the Bespoke App, then Schooling, then named for the first town from 2026-12-10 to 2026-12-17; StopId `street`) is the town's street** (2026-12-10; `town-model/street/`, served at
   `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
   with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
   (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
@@ -850,7 +851,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   change the town gains its step there; what a stop cannot do yet is a `todo` in that file with the reason, never a
   gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
 
-## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
+## Four tabs, four sides of one town, and the SDLAF model: `town-model/` (2026-11-29)
 
 The app is four tabs, ordered from her page to the model, with the same header on every page
 (`header` in `admin-shared.js`; see "One header on every page" below). Owner, 2026-11-29: "We are
@@ -870,16 +871,16 @@ and a tab that has not shown it yet carries a dot until it is visited (`towns.se
 `sessionStorage`). Her graph can stay open beside tabs 2-4 (Graph in the header: `/?embed=1` in a
 frame, drawn again whenever the rows or the engine change; `admin-page.test.mjs` holds both).
 
-`talismans-southpark-sdlaf/` is a project of its own inside this one (its own
+`town-model/` is a project of its own inside this one (its own
 `effortless.json`, generated substrates, editor on 43631-43633 and database
-`erb_talismans_southpark_sdlaf`): the same world as an ordinary rulebook, with no statement
+`erb_town_model`): the same world as an ordinary rulebook, with no statement
 store and no rule engine. Its README maps each fact and rule to its field.
 
 - **Only the fact pattern goes back and forth**: which individuals there are, which facts are
   stated, which rules are on. `app/lib/sdlaf.mjs` is the one mapping: `project` (her stated
   facts as the model's rows), `state` (the model's rows stated as her facts, through
   `explainer.stateFact`, the Add fact form's own path) and `outcome` (the model's computed
-  flags, named as her facts). The two tools in `talismans-southpark-sdlaf/tools/` are that
+  flags, named as her facts). The two tools in `town-model/tools/` are that
   module on the two files.
 - **`FactPatterns` (a table of the SDLAF rulebook) is the contract**: where each kind of fact
   lives and which flag shows each kind of conclusion. The mapping, the page and the tests read
@@ -900,9 +901,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   are level; a test fails when the committed files are not.
 - **The model computes for itself.** The same three engines run it, from its own generated
   code and database (`modelEngines`); the page reads computed values only from them. Its
-  Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so nothing else
-  may load that database while the app runs: `talismans-southpark-sdlaf/testing/test_sdlaf.py`
-  and the app tests use `erb_talismans_southpark_sdlaf_test`, and a second copy of the app is
+  Postgres engine mirrors the live rows into `erb_town_model`, so nothing else
+  may load that database while the app runs: `town-model/testing/test_sdlaf.py`
+  and the app tests use `erb_town_model_test`, and a second copy of the app is
   given `SDLAF_DATABASE_URL`. (The model's own build does reload it; the engine then mirrors
   the live rows again on its next read.)
 - **`node --test testing/app/two-rulebooks.test.mjs` is what "the two say the same" means**:
@@ -1132,7 +1133,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   publishes to Production from the Loops editor). Commit only your own files, by name; never `git add -A`, a stash or a checkout of the folder. Loops rebuilds
   the generated files inside `app/` within seconds of a change to the rulebook, so they change under you.
 - **The town model's rulebook file changes under you while the owner uses the app**: the model's rulebook editor (the
-  Rulebook stop) saves `talismans-southpark-sdlaf/effortless-rulebook/...-rulebook.json` with the town he is working
+  Rulebook stop) saves `town-model/effortless-rulebook/...-rulebook.json` with the town he is working
   on, computed values baked in. That is his work in progress, never the project's version 1. Commit that file only when
   you changed it yourself, and look at its diff first: on 2026-12-17 a commit made from the list of changed files took
   his town in, and the file had to be put back.
@@ -1145,7 +1146,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 
 ## Folders
 
-- `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
+- `town-model/` the SDLAF model, a project of its own (see above).
   Its `office/` is the school office page (2026-12-06), served at `/sdlaf-model/office/`: a page of the model's own, made
   from one sentence, that reads `/api/sdlaf`, holds no rules and names this model's tables (the one page that may: the
   app's tabs are drawn from `FactPatterns`). `node --test testing/app/office.test.mjs` holds it to the engine.

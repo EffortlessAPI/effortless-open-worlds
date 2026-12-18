@@ -26,7 +26,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { PROJECT, startApp, tempDir, townConcepts, townHub, townModel } from '../her-app/lib.mjs';
 
-const SDLAF_FILE = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+const SDLAF_FILE = 'town-model/effortless-rulebook/town-model-rulebook.json';
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('towns-editors-');
@@ -345,7 +345,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
 test('a rulebook saved from its editor is taken in as version 1, and no file is written for it', async () => {
   const hub = copyOfHub(), conceptFile = conceptFileOf(hub);
   fs.copyFileSync(await townConcepts(), conceptFile);
-  const modelFile = path.join(path.dirname(hub), 'talismans-southpark-sdlaf-rulebook.json');
+  const modelFile = path.join(path.dirname(hub), 'town-model-rulebook.json');
   const app = await startApp({ engine: 'typescript', port: 43289, env: { RULEBOOK_PATH: hub } });
   try {
     const { api } = app;
@@ -617,10 +617,10 @@ const standIn = async (port, onRequest = () => {}) => {
   return server;
 };
 test('the model\'s rulebook editor is made level with the town when it is opened, not after every change; a rebuilt editor is put right at the next opening', async () => {
-  const name = 'erb_talismans_southpark_sdlaf_editor_test';
+  const name = 'erb_town_model_editor_test';
   const url = `postgresql://postgres@localhost:5432/${name}`;
   const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
-  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' }); };
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'town-model/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' }); };
   const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
   const married = () => inEditor("select count(*) from marriages where partner_a = 'Donny' and partner_b = 'Martin'");
   const copy = copyOfHub();
@@ -663,10 +663,10 @@ test('the model\'s rulebook editor is made level with the town when it is opened
 // An editor built before the town's schema changed cannot hold the town's rows (found 2026-12-10, when a column was added to the
 // model: its editor's database lacked it and the app said "reload it" at every look). The editor is asked to rebuild, once.
 test('a model rulebook editor whose database is from an older build is asked to rebuild, once, and is level again after it', async () => {
-  const name = 'erb_talismans_southpark_sdlaf_editor_old_test';
+  const name = 'erb_town_model_editor_old_test';
   const url = `postgresql://postgres@localhost:5432/${name}`;
   const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
-  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'talismans-southpark-sdlaf'), stdio: 'ignore' }); };
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'town-model/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'town-model'), stdio: 'ignore' }); };
   load();
   execFileSync('psql', ['-X', '-q', url, '-c', 'ALTER TABLE reasoning DROP COLUMN big_school_min_size CASCADE; CREATE VIEW vw_reasoning AS SELECT * FROM reasoning'], { stdio: 'ignore' });   // a database from before the column: its view has no column for it
   const asked = [];
@@ -689,11 +689,11 @@ test('a model rulebook editor whose database is from an older build is asked to 
 // opened (2026-12-11; until then it waited whenever anything was unsaved, and the stop Rulebook editor could change the town
 // only at version 1: lap.test.mjs carried it as a todo, and the walkthrough film made version 1 off camera first).
 test('the model rulebook saved from the editor that follows the town is taken in over the unsaved changes it was opened on', async () => {
-  const name = 'erb_talismans_southpark_sdlaf_editor_take_test';
+  const name = 'erb_town_model_editor_take_test';
   const url = `postgresql://postgres@localhost:5432/${name}`;
   const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
   psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`);
-  execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' });
+  execFileSync('bash', [path.join(PROJECT, 'town-model/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' });
   const hub = copyOfHub(), modelFile = path.join(path.dirname(hub), path.basename(SDLAF_FILE));
   fs.copyFileSync(townModel(), modelFile);
   const editor = await standIn(43294);

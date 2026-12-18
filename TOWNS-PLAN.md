@@ -34,11 +34,10 @@ files or in its history.
   (`testing/app/no-borrowed-names.test.mjs`): rows, page words, ids, the tests' town and every test, the namespace
   (`.../ns/towns#`), the links to pictures, the first session's transcript and output, the screenshots.
 
-**Still carrying the old name, each a live thing renamed where it lives**
+**Still carrying the old name, each a live thing renamed where it lives** (the town model's folder was one: it is `town-model/` since 2026-12-18, and its database `erb_town_model`)
 
 | Name | What it is | To rename it |
 |---|---|---|
-| `talismans-southpark-sdlaf`, `erb_talismans_southpark_sdlaf` | The town model's folder, its rulebook file and its database | A rename in this repository (the folder, `effortless.json` steps, `start.sh`, the tests, the engine's image). The owner's yes, because the Loops preview and a publish read the folder |
 | `effortless-loops-talismans-southpark-ontology` | The branch Effortless Loops works on | In the platform (the project's slug) |
 | `talismans-southpark-ontology` | The Control Plane GVC, the effortlessapi.com project, the project's folder inside the engine's image | Control Plane and the platform; then `effortless-app.json` and `town-copy/` |
 | `southpark-town-copy`, `southpark-town-copies` | The engine's image and the service account that starts engines | Publish a renamed image (`town-copy/publish-image.sh`), a new service account and Secret |
@@ -76,7 +75,7 @@ tables, chose **generate real formulas** over a read-only view of the statement 
 
 **What is true today.** A version of a town is the stored rows of ONE rulebook, the ontology form
 (`effortless-rulebook/effortless-rulebook.json`): that is what is saved, hashed and versioned. The town as tables
-(`talismans-southpark-sdlaf/`, shown by the street, the Postgres tables, the rulebook editor, Excel and Docs) is a
+(`town-model/`, shown by the street, the Postgres tables, the rulebook editor, Excel and Docs) is a
 second rulebook whose rows are re-made from the first on every change, and whose schema and formulas were written by
 hand: the rules are in it a second time, `app/lib/sdlaf.mjs` and the fact rows of `FactPatterns` are a project-only copy
 of a mapping the platform owns, Big school and Empty building are defined only there, and a property somebody adds gets

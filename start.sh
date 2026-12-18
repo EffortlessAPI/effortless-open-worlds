@@ -4,7 +4,7 @@
 #                       on this machine (town-copy/). Build the copy's image first: docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
-# ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (talismans-southpark-sdlaf/), in a third
+# ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (town-model/), in a third
 # (The app runs these itself when a form's "Rulebook editor" link is opened: app/server.js.)
 # An editor runs in Docker where there is docker, and without it where there is not (a published
 # site): edit-rulebook.sh --host, the same editor as this user, on the ports below, under the path
@@ -65,7 +65,7 @@ fi
 
 if [[ "${1:-}" == "--sdlaf-editor" ]]; then
   # The SDLAF model is a project of its own inside this one; its start.sh pins its editor's ports (43631-43633).
-  exec bash "$PROJECT_ROOT/talismans-southpark-sdlaf/start.sh"
+  exec bash "$PROJECT_ROOT/town-model/start.sh"
 fi
 
 if [[ "${1:-}" == "--concept-editor" ]]; then

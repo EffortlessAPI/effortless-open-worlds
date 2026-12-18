@@ -18,9 +18,9 @@ import { execFileSync } from 'node:child_process';
 import { startApp, loadDatabase, tempDir, townConcepts, townHub, townModel } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
-const MODEL_NAME = 'talismans-southpark-sdlaf-rulebook.json';
+const MODEL_NAME = 'town-model-rulebook.json';
 const CONCEPT_NAME = 'talismans-towns-concepts.json';
-const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
+const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_town_model_never';
 // Version 1 is the file, and its name is the file's own (a row of its __meta__): whatever the build's file is named, never a name kept here.
 const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'version-name')?.StringValue ?? null;
 // The tests' own town (testing/fixtures/full-town.json): 22 stated facts, every rule on. So a change to a rule is the rule switched OFF, and

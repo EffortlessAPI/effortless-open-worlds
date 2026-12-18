@@ -66,9 +66,9 @@ test('RUN_AS=town refuses to start without the three things the front makes for 
 
 test('the front hands a copy its town; what is saved in the copy is the front\'s to pull; handed another town, the copy is that town and nothing else', async () => {
   // this copy starts on the committed version 1 (six individuals), as a container of the build does
-  const dir = tempDir('towns-copy-'), hub = path.join(dir, path.basename(committedHub())), MODEL = 'talismans-southpark-sdlaf-rulebook.json';
+  const dir = tempDir('towns-copy-'), hub = path.join(dir, path.basename(committedHub())), MODEL = 'town-model-rulebook.json';
   fs.copyFileSync(committedHub(), hub);
-  fs.copyFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL}`), path.join(dir, MODEL));
+  fs.copyFileSync(committed(`town-model/effortless-rulebook/${MODEL}`), path.join(dir, MODEL));
   const app = await startApp({ engine: 'typescript', port: PORT + 2, env: { ...env, RULEBOOK_PATH: hub } });
   try {
     const before = await peopleOf(PORT + 2);

@@ -55,7 +55,7 @@ const CONCEPT_EDITOR_UI_PORT = Number(process.env.CONCEPT_EDITOR_UI_PORT || 4362
 // The SDLAF model: the same town as an ordinary rulebook, a project of its own inside this one
 // (its own generated substrates and its own database). Its file sits beside the hub when
 // RULEBOOK_PATH points the app at a copy, so a test never saves into the project's file.
-const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
+const SDLAF_DIR = path.join(PROJECT, 'town-model');
 const SDLAF_SLUG = path.basename(SDLAF_DIR);
 const SDLAF_SOURCE = path.join(SDLAF_DIR, 'effortless-rulebook', `${SDLAF_SLUG}-rulebook.json`);
 const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), path.basename(SDLAF_SOURCE)) : SDLAF_SOURCE);
