@@ -210,6 +210,8 @@
       FlagField: null, PropertyField: o.PropertyField, SeqField: o.SeqField, IsAddition: false };
   });
   const linkKinds = () => [...kind('link').filter((p) => isDefined(p.Property)), ...otherLinks()];
+  // The kinds of link the town can have but does not yet (the property is out of its ontology in this version).
+  const absentKinds = () => kind('link').filter((p) => !isDefined(p.Property) && definitions().some((d) => d.id === p.Property));
   const patternById = (id) => [...V.patterns, ...otherLinks()].find((p) => p.FactPatternId === id);
   const otherFacts = (subject) => kind('other').flatMap((p) => {
     const t = table(p.TableName);
@@ -1952,14 +1954,16 @@
     const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><input type="text" data-link-to list="link-names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}">` +
       `<datalist id="link-names">${nameOptions([s, o])}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
+    // Add property (owner, 2026-12-18): the links the town does not have yet, to choose one that is then switched on and used for this very link.
+    const addBtn = fact || !absentKinds().length ? '' : `<button type="button" class="menu-add" data-link-add="1">+ ${esc(worded('link-add-property', 'Add property'))}</button>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
       `<button type="button" class="icon" data-link-cancel="1" title="${esc(T('link-cancel'))}" aria-label="${esc(T('link-cancel'))}">${icon('M4 4l8 8M12 4l-8 8')}</button></p>` +
-      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
+      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + addBtn +
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others;
     else menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
-      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
+      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + addBtn +
       // Moving: the same kind of link, taken from where it points now (Milo attends Bremen High, instead of Bremen Elementary).
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
@@ -1983,8 +1987,24 @@
     menu.onclick = (ev) => {
       const b = ev.target.closest('button');
       if (!b) return;
+      // Add property: the same menu, now listing what the town does not have yet; Back is the first list again.
+      if (b.dataset.linkAdd) {
+        menu.innerHTML = `<p class="menu-title"><span>${esc(worded('link-add-title', 'Add a property to the town, and use it for this link'))}</span></p>` +
+          absentKinds().sort((x, y) => x.Wording.localeCompare(y.Wording, undefined, { sensitivity: 'base' })).map((p) => `<button type="button" data-link-enable="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
+          `<button type="button" data-link-back="1">${esc(worded('link-back', 'Back'))}</button>`;
+        return null;
+      }
+      if (b.dataset.linkBack) return linkMenu(s, o, e, fact);
       menu.hidden = true;
       if (b.dataset.linkCancel) return null;
+      // A property chosen from the ones the town does not have: switched on (with the rules it needs), and used to complete the link, in one change.
+      if (b.dataset.linkEnable) {
+        const p = absentKinds().find((x) => x.FactPatternId === b.dataset.linkEnable);
+        if (!p) return null;
+        const edits = pickEdits([relPick(p.Property)], true).edits;
+        try { stateLink(p, s, o, edits); } catch (err) { return say(err.message, true); }
+        return edit(edits);
+      }
       const edits = [];
       const unstate = (f) => edits.push(isBlank(f.p.FlagField) ? { op: 'remove', table: f.p.TableName, key: f.key }
         : { op: 'patch', table: f.p.TableName, key: f.key, values: { [f.p.FlagField]: false } });
