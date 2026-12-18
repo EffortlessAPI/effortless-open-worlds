@@ -192,6 +192,8 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   }
 
   return {
+    // The tables as they are now, as rulebook text (written once for the rows as they stand, and shared with what computes them).
+    written: async (engine) => (await tablesNow(engine)).text,
     // The facts that hold in the tables, the checks that fail and the totals, read through the tables' own contract.
     // Each fact says where it is held (at: the table, the row's key and the fields that say it holds and that it is a conclusion), so
     // a page can mark it for the explainer. A value is what an individual says of itself in a property whose values are not individuals:

@@ -91,7 +91,7 @@ function rememberFile(hub) {
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 // (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
-const explainer = createExplainer({ ws, definedSwitches: () => patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => p.SwitchField) });
+const explainer = createExplainer({ ws, definedSwitches: () => ws.rows('ClassDefinitions').filter((d) => d.SwitchField).map((d) => d.SwitchField) });       // (the switch of each class the town works out: its own row names it)
 const concepts = createConcepts({ ws, repoRoot: REPO });
 const owl = createOwl({ ws, concepts });
 const tables = createTables({ concepts, owl });
@@ -1207,6 +1207,9 @@ app.post('/api/sdlaf/edit', route((req) => write(async () => {
   const result = await town.edit(engineOf(req), req.body.edits);
   return { ...result, view: await townView(req) };
 })));
+// The town's settings: each number a class the town works out reads (ClassDefinitions.MinCountFrom names the field of the world row), with what
+// the class means, which says what the number is for.
+const townSettings = () => ws.rows('ClassDefinitions').filter((d) => d.MinCountFrom).map((d) => ({ field: String(d.MinCountFrom).split('.').pop(), says: `${d.Label}: ${d.Meaning ?? ''}`.trim() }));
 // The conversation (the Discuss stop): a language model that changes the town with the operations below, which are the ones the
 // pages use. Each is one write, so each is one change that can be undone and saved.
 const discuss = createDiscuss({
@@ -1214,17 +1217,18 @@ const discuss = createDiscuss({
     const engine = engineOf(req);
     const sentence = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;
     return {
+      // The town as it is now: who is in it and what each is, what is stated, what the rules conclude and what clashes (as the town's tables
+      // answer them: townNow, what every page asks), the rules, the kinds of fact, and the settings a class reads.
       async describe() {
-        const page = await explainer.page(engine), view = await townView(req), s = town.level(), P = patterns(s);
-        const things = view.tables[P.things.TableName];
-        const classes = [...P.of('class'), ...P.of('conclusion'), ...P.of('defined')].filter((p) => p.ObjectClass && p.TableName === things.name);
+        const page = await explainer.page(engine), t = await townNow(req);
         return JSON.stringify({
-          individuals: things.rows.map((r) => ({ id: r[things.key], name: r.Label, classes: [...new Set(classes.filter((p) => r[p.FlagField] === true).map((p) => p.ObjectClass))] })),
+          individuals: t.individuals.map((i) => ({ id: i.id, name: i.label, classes: [...new Set(t.isA.filter((m) => m.individual === i.id).map((m) => m.class))] })),
           stated_facts: page.facts.filter((f) => f.is_in_effect).map((f) => ({ id: f.statement_id, sentence: sentence(f) })),
           rules: [...page.rules, ...page.addedRules].map((r) => ({ id: r.rule_id, name: r.label, on: r.is_enabled, says: r.explanation })),
-          concluded: view.conclusions, contradictions: view.contradictions,
+          concluded: [...t.links.filter((l) => l.concluded && !l.stated).map((l) => `${l.subject}|${l.property}|${l.object}`), ...t.isA.filter((m) => m.concluded && !m.stated).map((m) => `${m.individual}|isA|${m.class}`)],
+          contradictions: t.checks.map((c) => `${c.kind}: ${c.subject} ${c.terms}${c.object == null ? '' : ` ${c.object}`}`),
           properties: ws.rows('Properties').map((p) => ({ id: p.PropertyId, label: p.Label, holds: p.PropertyKind === 'datatype' ? 'a value' : 'a link to another individual' })),
-          settings: P.of('setting').map((p) => ({ name: p.Property, says: p.Wording, value: s.rows(p.TableName)[0][p.ObjectField] })),
+          settings: townSettings().map((x) => ({ name: x.field, says: x.says, value: t.world[x.field] })),
         });
       },
       stateFact: ({ subject, property, object }) => write(async () => {
@@ -1253,11 +1257,10 @@ const discuss = createDiscuss({
         return `Added the property ${id} ("${label}"): state facts with it using the id ${id}`;
       }),
       setSetting: ({ name, value }) => write(async () => {
-        const s = town.level(), p = patterns(s).of('setting').find((x) => x.Property === name);
-        if (!p) throw new Error(`There is no setting ${name}`);
-        const t = s.tables[p.TableName];
-        await town.edit(engine, [{ op: 'patch', table: t.name, key: s.rows(t.name)[0][t.key], values: { [p.ObjectField]: Number(value) } }]);
-        return `${p.Wording} ${value}`;
+        const setting = townSettings().find((x) => x.field === name);
+        if (!setting) throw new Error(`There is no setting ${name}`);
+        await changeTown(req, [{ op: 'set', values: { [name]: Number(value) } }]);
+        return `${name} is ${value}: ${setting.says}`;
       }),
     };
   },
@@ -1400,6 +1403,10 @@ const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, repoR
 const engineIdOf = (req) => req.get('X-ERB-Backend') || req.query.backend || runningEngine();
 const townTexts = () => Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text]));
 app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req), engineIdOf(req))));
+// The town's closed-world checks as SHACL, written by the platform from the tables as they are now (the OWL stop shows them beside the ontology's Turtle).
+app.get('/api/tables/shapes.ttl', async (req, res) => {
+  try { res.type('text/turtle').attachment('town.shapes.ttl').send(await tables.shapes(await tablesEngine.written(engineOf(req)))); } catch (e) { console.error(e.message); res.status(500).type('text/plain').send(e.message); }
+});
 app.get('/api/tables/rows', route((req) => tablesEngine.rows(engineOf(req), engineIdOf(req))));
 // The tables as a page lists them (the Postgres stop): each with its fields and every value, and the property a class is said with.
 app.get('/api/tables/view', route(async (req) => {
@@ -1457,8 +1464,8 @@ app.get('/api/town', route(async (req) => { await takeFiles(engineOf(req)); retu
 // setting it reads, and the street's own settings (__meta__ street-settings).
 const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
   ...metaList('street-settings')].filter(Boolean));
-app.post('/api/town/edit', route((req) => write(async () => {
-  const engine = engineOf(req), ops = req.body?.ops;
+async function changeTown(req, ops) {
+  const engine = engineOf(req);
   if (!Array.isArray(ops) || !ops.length) throw new Error('Send the changes as a list of { op, ... }');
   const next = await explainer.nextNumbers(engine);
   const spaced = (id) => String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');       // a portrait's id as a name (BremenHigh: Bremen High)
@@ -1533,8 +1540,8 @@ app.post('/api/town/edit', route((req) => write(async () => {
     } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, rename, portrait, picture or leave`);
   }
   town.level();
-  return { view: await townNow(req) };
-})));
+}
+app.post('/api/town/edit', route((req) => write(async () => { await changeTown(req, req.body?.ops); return { view: await townNow(req) }; })));
 for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model], ['/api/tables/rulebook.json', FORMS.tables]]) {
   app.get(route, async (req, res) => {
     try { res.type('application/json').send(layOut(JSON.parse(await form.rulebook(engineOf(req))))); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
@@ -1732,7 +1739,7 @@ async function computeSays(rows) {
   const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
   if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
   const world = tables.Graphs[0], rules = [...tables.Rules].sort((a, b) => a.SortOrder - b.SortOrder), properties = [...tables.Properties].sort((a, b) => a.SortOrder - b.SortOrder);
-  const switches = patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => ({ id: p.ObjectClass, field: p.SwitchField, on: world[p.SwitchField] === true }));
+  const switches = (rows.ClassDefinitions ?? ws.rows('ClassDefinitions')).filter((d) => d.SwitchField).map((d) => ({ id: d.ClassDefinitionId, field: d.SwitchField, on: world[d.SwitchField] === true }));
   const stated = tables.Statements.filter((r) => r.IsStated);
   const people = tables.Things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
   const counts = new Map();

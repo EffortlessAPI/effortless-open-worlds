@@ -31,6 +31,16 @@ export function createTables({ concepts, owl }) {
       return fs.readFileSync(out, 'utf8');
     }),
 
+    // The closed-world checks of the tables (SHACL), as the platform writes them from what the tables' own Schema rows say: which table is a
+    // relationship, which cell holds one value, which class a link's two ends are of. Handed the tables as rulebook text.
+    shapes: (text) => concepts.inTemp(async (dir) => {
+      await ensurePythonPackages();
+      await concepts.platform(`${RUNTIME}/rulebook_to_ontology.py`, [concepts.put(dir, 'town.json', JSON.parse(text)), dir], { packages: true });
+      const shapes = path.join(dir, 'town.shapes.ttl');
+      if (!fs.existsSync(shapes)) throw new Error('rulebook-to-ontology wrote no SHACL shapes for the town\'s tables');
+      return fs.readFileSync(shapes, 'utf8');
+    }),
+
     // A tables rulebook that came back from a file format (a workbook somebody edited, LinkML data): the ontology
     // it states is laid over the live rows, and what its one Reasoning row says is returned for the caller to apply
     // (said: { rules: { rule: on? }, properties: { property: part of the ontology? }, settings: { setting: value } }).

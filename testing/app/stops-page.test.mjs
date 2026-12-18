@@ -225,6 +225,10 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
     // The SHACL: shown, and no way to change it.
     await page.run(inFrame('stop-editor', `d.querySelector('[data-tab="shacl"]').click()`));
     await page.until(inFrame('stop-editor', `d.getElementById('shacl-text').textContent.includes('sh:NodeShape')`), 'the SHACL checks');
+    // (they are the town's tables' own, written by the platform from the rows as they are: a link of the town is in them)
+    const shapes = await (await fetch(`${BASE}/api/tables/shapes.ttl`)).text();
+    assert.match(shapes, /sh:NodeShape/);
+    assert.match(shapes, /attends/, 'the shapes are about this town: who attends is in them');
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('tab-shacl').querySelectorAll('textarea, button, input').length`)), 0, 'nothing on the SHACL tab can be edited');
   } finally { await page.close(); app.stop(); }
 });
