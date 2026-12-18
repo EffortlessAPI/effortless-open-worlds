@@ -74,16 +74,20 @@ _ƒ تدل على عمود محسوب._
 | Is Enabled | صحيح إذا تحقق أنّ نص فارغ. | _The rule's checkbox._ |
 | Sort Order | سمة معرّفة. | _Position in the rule list._ |
 | Is Addition | صحيح إذا تحقق أنّ نص فارغ. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Glyph | سمة معرّفة. | _The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)._ |
+| Pick Group | سمة معرّفة. | _The group of the town's panel the rule is ticked in (PickGroups)._ |
+| Axiom Column | سمة معرّفة. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
+| Is Required | صحيح إذا تحقق أنّ نص فارغ. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The rule's name._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
-|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
-| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | true | 4 | false | Property chain |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Glyph | Pick Group | Axiom Column | Is Required | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | ⇄ | family | InverseLabel | true | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | ↔ | friends | IsSymmetric | true | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | true | 4 | false | ∘ | family | ChainOf | false | Property chain |
 
 _ƒ تدل على عمود محسوب._
 
@@ -120,6 +124,7 @@ _ƒ تدل على عمود محسوب._
 | Portrait | سمة معرّفة. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | سمة معرّفة. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | صحيح إذا تحقق أنّ نص فارغ. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Badge | سمة معرّفة. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | حقل «display name» من السجل المرتبط عبر حقل «portrait». | _Order 1. The name the portrait goes by._ |
 | Portrait Page | مأخوذ من السجل المرتبط عبر حقل «portrait». | _Order 1. Where the portrait comes from._ |
 | Portrait Image | مأخوذ من السجل المرتبط عبر حقل «portrait». | _Order 1. The picture itself._ |
@@ -137,11 +142,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Is Carried | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto | individual | 1 | — | false | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 1 | 2 | 0 | 6 | 1 | true | person |
-| Martin | individual | 2 | — | false | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 1 | 0 | 6 | 4 | true | person |
-| Clara | individual | 3 | — | false | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Is Carried | Badge | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto | individual | 1 | — | false | — | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 1 | 2 | 0 | 6 | 1 | true | person |
+| Martin | individual | 2 | — | false | — | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 1 | 0 | 6 | 4 | true | person |
+| Clara | individual | 3 | — | false | — | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ تدل على عمود محسوب._
 
@@ -201,6 +206,8 @@ _ƒ تدل على عمود محسوب._
 | Is Out of Ontology | صحيح إذا تحقق أنّ نص فارغ. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Is Carried | صحيح إذا تحقق أنّ نص فارغ. | _A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | سمة معرّفة. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | سمة معرّفة. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | سمة معرّفة. | _For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Domain Class | سمة معرّفة. | _The class the domain rule gives this property's subject._ |
 | Range Class | سمة معرّفة. | _The class the range rule gives this property's object._ |
 | Sort Order | سمة معرّفة. | _Position in the Add fact form's property list._ |
@@ -214,11 +221,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | false | family | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ تدل على عمود محسوب._
 
@@ -261,17 +268,63 @@ _ƒ تدل على عمود محسوب._
 | On Class | سمة معرّفة. | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | سمة معرّفة. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
 | Is Closed World | صحيح إذا تحقق أنّ نص فارغ. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Switch Field | سمة معرّفة. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
+| Badge | سمة معرّفة. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
+| Pick Group | سمة معرّفة. | _The group of the town's panel this class is listed under (PickGroups); blank is listed under Other._ |
 | Sort Order | سمة معرّفة. | _The order the definitions are listed in._ |
 | Name | يطابق حقل «class definition ID» في السجل نفسه. | _Order 1. The definition's key._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | 1 | BigSchool |
-| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | 2 | BigSchoolStudent |
-| Empty building | A school nobody attends, as far as the town's facts say. | School | true | — | — | — | — | — | 0 | true | 3 | EmptyBuilding |
+| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Switch Field | Badge | Pick Group | Sort Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | BigSchoolIsOn | big | school | 1 | BigSchool |
+| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | 2 | BigSchoolStudent |
+| Empty building | A school nobody attends, as far as the town's facts say. | School | true | — | — | — | — | — | 0 | true | EmptyBuildingIsOn | empty | school | 3 | EmptyBuilding |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Pick Group** | The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup). | — |
+| Label | سمة معرّفة. | _How the panel words the group._ |
+| Description | سمة معرّفة. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | سمة معرّفة. | _Position of the group in the panel._ |
+| Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The group, as the panel words it._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Label | Description | Sort Order | Name ƒ |
+|---|---|---|---|
+| Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 | Family |
+| Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 | Friends and siblings |
+| School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 | School |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Pick Link** | How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs. | — |
+| From Pick | سمة معرّفة. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
+| Relation | سمة معرّفة. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
+| To Pick | سمة معرّفة. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
+| Is Required | صحيح إذا تحقق أنّ نص فارغ. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Name | يطابق حقل «pick link ID» في السجل نفسه. | _Order 1. The connection's key._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| From Pick | Relation | To Pick | Is Required | Name ƒ |
+|---|---|---|---|---|
+| rule:domain | produces | Student | false | rule:domain\|produces\|Student |
+| rule:domain | produces | School | false | rule:domain\|produces\|School |
+| class:EmptyBuilding | counts | attends | true | class:EmptyBuilding\|counts\|attends |
 
 _ƒ تدل على عمود محسوب._
 
@@ -707,6 +760,25 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
+| **Town Text** | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys. | — |
+| Text | سمة معرّفة. | _The string._ |
+| Name | يطابق حقل «town text ID» في السجل نفسه. | _Order 1. The string's key._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Text | Name ƒ |
+|---|---|
+| The town, from the other side of the coin | title |
+| The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. | lede |
+| Computed by | engine-label |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | سمة معرّفة. | _The engine's name in the switcher._ |
 | Substrate | سمة معرّفة. | _The conformance harness's name for this substrate._ |
@@ -771,9 +843,53 @@ _ƒ تدل على عمود محسوب._
 
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | Street |
+| 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /v2/street/ | tables | — | — | Street |
 | 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
 | 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Street Feature Group** | The groups the street's settings list its drawings under. | — |
+| Label | سمة معرّفة. | _The group's heading in the street's settings._ |
+| Description | سمة معرّفة. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | سمة معرّفة. | _Order of the groups in the street's settings._ |
+| Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The group's name._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Label | Description | Sort Order | Name ƒ |
+|---|---|---|---|
+| Out and about | What people do on the street: play, juggle, fight. | 1 | Out and about |
+| Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 | Who they are |
+| Schools | Whether children go to school, and how schools are drawn: big, with a bus, or empty. | 3 | Schools |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Street Feature** | What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws. | — |
+| Label | سمة معرّفة. | _How the page words the drawing._ |
+| Description | سمة معرّفة. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | سمة معرّفة. | _The group of the street's settings it is listed under._ |
+| Switch Field | سمة معرّفة. | _The field of the Graphs row that switches the drawing on and off._ |
+| Sort Order | سمة معرّفة. | _Position in the street's settings._ |
+| Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The drawing, as the page words it._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Label | Description | Switch Field | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of. | StreetFriendsPlayIsOn | 1 | Friends play at the park |
+| A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 | A juggler juggles |
+| Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 | Siblings fight at night |
 
 _ƒ تدل على عمود محسوب._
 
@@ -1262,6 +1378,7 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**scenario rule setting**» يشير إلى سجل «**rule**» واحد فقط
 - كل سجل «**scenario pick**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**scenario departure**» يشير إلى سجل «**scenario**» واحد فقط
+- كل سجل «**street feature**» يجوز أن يشير إلى سجل «**street feature group**» واحد
 - كل سجل «**rulebook version**» يجوز أن يشير إلى سجل «**engine**» واحد
 - كل سجل «**rulebook version**» يجوز أن يشير إلى سجل «**town**» واحد
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
@@ -1308,6 +1425,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «property axiom» إلى سجل «property» واحد فقط.
 - **يجب أن** يشير كل سجل «property axiom» إلى سجل «property» واحد فقط عبر حقل «first».
 - في كل سجل «class definition»، **يجب أن** تُحدّد قيمة حقل «label».
+- في كل سجل «pick group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order».
+- في كل سجل «pick link»، **يجب أن** تُحدّد قيمة حقل «from pick»، وحقل «relation»، وحقل «to pick»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «required».
 - **يجب أن** يشير كل سجل «statement» إلى سجل «graph» واحد فقط.
 - **يجب أن** يشير كل سجل «statement» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «statement» إلى سجل «property» واحد فقط.
@@ -1343,9 +1462,12 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - في كل سجل «node layout»، **يجب أن** تُحدّد قيمة حقل «layout»، وحقل «node key»، وحقل «x»، وحقل «y».
 - في كل سجل «layout slot»، **يجب أن** تُحدّد قيمة حقل «sort order»، وحقل «x»، وحقل «y».
 - في كل سجل «page text»، **يجب أن** تُحدّد قيمة حقل «text».
+- في كل سجل «town text»، **يجب أن** تُحدّد قيمة حقل «text».
 - في كل سجل «engine»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «substrate»، وحقل «description»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default».
 - في كل سجل «rulebook tool»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «adds»، وحقل «sort order»، وحقل «form».
 - في كل سجل «stop»، **يجب أن** تُحدّد قيمة حقل «number»، وحقل «label»، وحقل «chip label»، وحقل «shows»، وحقل «adds»، وحقل «editor path»، وحقل «form».
+- في كل سجل «street feature group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order».
+- في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «switch field»، وحقل «sort order».
 - في كل سجل «town template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random».
 - في كل سجل «app user»، **يجب أن** تُحدّد قيمة حقل «email address»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «active».
 - في كل سجل «ERB customization»، **يجب أن** تُحدّد قيمة حقل «name».
@@ -1399,135 +1521,140 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-36 Name** | حقل «name» في سجل «property» يطابق حقل «label» في السجل نفسه. |
 | **DR-37 Name** | حقل «name» في سجل «property axiom» يطابق حقل «property axiom ID» في السجل نفسه. |
 | **DR-38 Name** | حقل «name» في سجل «class definition» يطابق حقل «class definition ID» في السجل نفسه. |
-| **DR-39 Subject Label** | حقل «subject label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «subject». |
-| **DR-40 Property Label** | حقل «property label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-41 Object Label** | حقل «object label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «object thing». |
-| **DR-42 Property Datatype** | حقل «property datatype» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-43 Property Has One Current Value** | حقل «property has one current value» في سجل «statement» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» حائزًا على «one current value». |
-| **DR-44 Property is Out of Ontology** | حقل «property is out of ontology» في سجل «statement» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» مصنّفًا على أنه «out of ontology». |
-| **DR-45 Property Domain Class** | حقل «property domain class» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-46 Property Range Class** | حقل «property range class» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-47 Literal Quote** | حقل «literal quote» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
-| **DR-48 Literal Type Marker** | حقل «literal type marker» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
-| **DR-49 Built in Source Text** | حقل «built in source text» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
-| **DR-50 User Source Text** | حقل «user source text» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
-| **DR-51 Next Fact Sort Order** | حقل «next fact sort order» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
-| **DR-52 Is Literal** | يُصنّف سجل «statement» على أنه «literal» إذا تحقق أنّ حقل «object thing» فارغ. |
-| **DR-53 Object Text** | حقل «object text» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «object value»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object label»، في سائر الحالات. |
-| **DR-54 Name** | حقل «name» في سجل «statement» يُحسب على النحو الآتي: حقل «subject label»، ثم مسافة، ثم حقل «property label»، ثم مسافة، ثم حقل «object text». |
-| **DR-55 Words** | حقل «words» في سجل «statement» يُحسب على النحو الآتي: حقل «subject label»، ثم مسافة، ثم حقل «property label»، ثم مسافة، ثم حقل «literal quote»، ثم حقل «object value»، ثم حقل «literal quote»، ثم حقل «literal type marker»، ثم حقل «property datatype» إذا تحقق أنّ حقل «object thing» فارغ، وفي سائر الحالات حقل «object label». ⚠︎ آلي <!-- rulespeak:reword --> |
-| **DR-56 Source** | حقل «source» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «built in source text»، إذا تحقق أنّ علامة «built in» مفعّلة؛<br>2. حقل «user source text»، في سائر الحالات. |
-| **DR-57 Subject Property Key** | حقل «subject property key» في سجل «statement» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «property». |
-| **DR-58 Latest Sibling Activation Seq** | حقل «latest sibling activation seq» في سجل «statement» هو أكبر قيم حقل «activation seq» عبر سجلات «statements» المرتبطة بسجل «statement». |
-| **DR-59 Is in Effect When Stated** | يُصنّف سجل «statement» على أنه «in effect when stated» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «activation seq» أكبر من 0؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». |
-| **DR-60 Is in Effect** | يُصنّف سجل «statement» على أنه «in effect» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة؛ وعلامة «property is out of ontology» غير مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». |
-| **DR-61 Listed Unit** | حقل «listed unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «listed» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-62 In Effect Unit** | حقل «in effect unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-63 Listed Off Unit** | حقل «listed off unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «listed» مفعّلة وعلامة «in effect» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-64 Is Next to Add** | يُصنّف سجل «statement» على أنه «next to add» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «listed off unit» يساوي 1 وحقل «sort order» يساوي حقل «next fact sort order». |
-| **DR-65 Count of Firings in Round1** | حقل «count of firings in round1» في سجل «statement» هو مجموع قيم حقل «fired in round1 unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-66 Holds After Round1** | يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round1» أكبر من 0. |
-| **DR-67 Count of Firings in Round2** | حقل «count of firings in round2» في سجل «statement» هو مجموع قيم حقل «fired in round2 unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-68 Holds After Round2** | يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round2» أكبر من 0. |
-| **DR-69 Count of Firings in Round3** | حقل «count of firings in round3» في سجل «statement» هو مجموع قيم حقل «fired in round3 unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-70 Holds** | يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round3» أكبر من 0. |
-| **DR-71 Is Conclusion** | يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «in effect» غير مفعّلة. |
-| **DR-72 Holds Unit** | حقل «holds unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-73 Conclusion Unit** | حقل «conclusion unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «conclusion» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-74 Concluded Round** | حقل «concluded round» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 0، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 1، إذا تحقق أنّ علامة «holds after round1» مفعّلة؛<br>3. 2، إذا تحقق أنّ علامة «holds after round2» مفعّلة؛<br>4. 3، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>5. 0، في سائر الحالات. |
-| **DR-75 Ancestor Unit** | حقل «ancestor unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isAncestorOf»؛<br>2. 0، في سائر الحالات. |
-| **DR-76 Parent Unit** | حقل «parent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isParentOf»؛<br>2. 0، في سائر الحالات. |
-| **DR-77 Grandparent Unit** | حقل «grandparent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isGrandparentOf»؛<br>2. 0، في سائر الحالات. |
-| **DR-78 Place Unit** | حقل «place unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «attends»؛<br>2. 0، في سائر الحالات. |
-| **DR-79 First Round One Order Key** | حقل «first round one order key» في سجل «statement» هو أصغر قيم حقل «round one order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «round one single fired unit». |
-| **DR-80 Snap Position** | حقل «snap position» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «sort order»، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 100000 زائد حقل «first round one order key»، إذا تحقق أنّ حقل «first round one order key» أكبر من 0؛<br>3. حقل «concluded round» مضروبًا في 1000000 زائد حقل «sort order»، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>4. 0، في سائر الحالات. |
-| **DR-81 First Fired Order Key** | حقل «first fired order key» في سجل «statement» هو أصغر قيم حقل «order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «fired unit». |
-| **DR-82 Subject Node Key** | حقل «subject node key» في سجل «statement» يطابق حقل «subject» في السجل نفسه. |
-| **DR-83 Object Node Key** | حقل «object node key» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «literal|»، ثم حقل «object value»، ثم «|»، ثم حقل «property datatype»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing»، في سائر الحالات. |
-| **DR-84 Object Thing Node Kind** | حقل «object thing node kind» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «object thing». |
-| **DR-85 Object Node Kind** | حقل «object node kind» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «value»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing node kind»، في سائر الحالات. |
-| **DR-86 Object Value Node Label** | حقل «object value node label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-87 Count of Violations As First** | حقل «count of violations as first» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
-| **DR-88 Count of Violations As Second** | حقل «count of violations as second» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
-| **DR-89 Is in Contradiction** | يُصنّف سجل «statement» على أنه «in contradiction» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «count of violations as first» أكبر من 0 أو حقل «count of violations as second» أكبر من 0. |
-| **DR-90 Count of Pending Firings** | حقل «count of pending firings» في سجل «statement» هو مجموع قيم حقل «pending unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-91 Pending Unit** | حقل «pending unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ حقل «count of pending firings» أكبر من 0؛<br>2. 0، في سائر الحالات. |
-| **DR-92 Rule Enabled** | حقل «rule enabled» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
-| **DR-93 Kind Wording** | حقل «kind wording» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
-| **DR-94 Kind Sort Order** | حقل «kind sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
-| **DR-95 Target Subject Label** | حقل «target subject label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-96 Target Property Label** | حقل «target property label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-97 Target Object Text** | حقل «target object text» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-98 Target is Conclusion** | حقل «target is conclusion» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» مصنّفًا على أنه «conclusion». |
-| **DR-99 Target Subject Node Key** | حقل «target subject node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-100 Target Object Node Key** | حقل «target object node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-101 Target First Fired Order Key** | حقل «target first fired order key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-102 First Words** | حقل «first words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-103 Second Words** | حقل «second words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
-| **DR-104 First is in Effect** | حقل «first is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» مصنّفًا على أنه «in effect». |
-| **DR-105 First Property** | حقل «first property» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-106 First Property Domain Class** | حقل «first property domain class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-107 First Property Range Class** | حقل «first property range class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-108 First Sort Order** | حقل «first sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-109 Second is in Effect** | حقل «second is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» مصنّفًا على أنه «in effect». |
-| **DR-110 First Holds After Round1** | حقل «first holds after round1» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds after round1». |
-| **DR-111 Second Holds After Round1** | حقل «second holds after round1» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds after round1». |
-| **DR-112 First Holds After Round2** | حقل «first holds after round2» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds after round2». |
-| **DR-113 Second Holds After Round2** | حقل «second holds after round2» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds after round2». |
-| **DR-114 First Holds** | حقل «first holds» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds». |
-| **DR-115 Second Holds** | حقل «second holds» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds». |
-| **DR-116 Target Holds** | حقل «target holds» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» موسومًا بعلامة «holds». |
-| **DR-117 Target Property** | حقل «target property» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-118 Target Property is Out of Ontology** | حقل «target property is out of ontology» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» مصنّفًا على أنه «out of ontology». |
-| **DR-119 Applies** | يُعدّ سجل «firing» محققًا لشرط «applies» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة وعلامة «target property is out of ontology» غير مفعّلة. |
-| **DR-120 First Snap Position** | حقل «first snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-121 Second Snap Position** | حقل «second snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
-| **DR-122 Fired in Round1 Unit** | حقل «fired in round1 unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first is in effect» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second is in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-123 Fired in Round2 Unit** | حقل «fired in round2 unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first holds after round1» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second holds after round1» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-124 Fired in Round3 Unit** | حقل «fired in round3 unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first holds after round2» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second holds after round2» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-125 Round One Single Fired Unit** | حقل «round one single fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «fired in round1 unit» يساوي 1 وحقل «second» فارغ؛<br>2. 0، في سائر الحالات. |
-| **DR-126 Round One Order Key** | حقل «round one order key» في سجل «firing» يُحسب على النحو الآتي: حقل «first sort order» مضروبًا في 10 زائد حقل «kind sort order». |
-| **DR-127 Pending Unit** | حقل «pending unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first holds» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second holds» مفعّلة؛ وعلامة «target holds» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-128 Fired Unit** | حقل «fired unit» في سجل «firing» يطابق حقل «fired in round3 unit» في السجل نفسه. |
-| **DR-129 Round** | حقل «round» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ حقل «fired in round1 unit» يساوي 1؛<br>2. 2، إذا تحقق أنّ حقل «fired in round2 unit» يساوي 1؛<br>3. 3، إذا تحقق أنّ حقل «fired in round3 unit» يساوي 1؛<br>4. 0، في سائر الحالات. |
-| **DR-130 Order Key** | حقل «order key» في سجل «firing» يُحسب على النحو الآتي: حقل «round» مضروبًا في 1000000000000000 زائد حقل «first snap position» مضروبًا في 100000000 زائد حقل «kind sort order» مضروبًا في 10000000 زائد 0 إذا تحقق أنّ حقل «second» فارغ، وفي سائر الحالات حقل «second snap position». |
-| **DR-131 Is Chosen** | يُصنّف سجل «firing» على أنه «chosen» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «fired unit» يساوي 1، وعلامة «target is conclusion» مفعّلة، وحقل «order key» يساوي حقل «target first fired order key». |
-| **DR-132 Card Text** | حقل «card text» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Worked out by the »، ثم حقل «kind wording»، ثم « from “»، ثم حقل «first words»، ثم «”»، ثم « and “»، ثم حقل «second words»، ثم «”» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «kind» يساوي «chain» أو حقل «kind» يساوي «transitive»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has domain »، ثم حقل «first property domain class»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «domain»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has range »، ثم حقل «first property range class»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «range»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « is a subproperty of »، ثم حقل «target property»، ثم «”»، ثم نقطة، إذا تحقق أنّ علامة «chosen» مفعّلة؛<br>2. نص فارغ، في سائر الحالات. ⚠︎ آلي <!-- rulespeak:reword --> |
-| **DR-133 Name** | حقل «name» في سجل «firing» يطابق حقل «firing ID» في السجل نفسه. |
-| **DR-134 Rule Enabled** | حقل «rule enabled» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
-| **DR-135 First Holds** | حقل «first holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds». |
-| **DR-136 Second Holds** | حقل «second holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds». |
-| **DR-137 Subject Label** | حقل «subject label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-138 Object Label** | حقل «object label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-139 Violation Unit** | حقل «violation unit» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وعلامة «first holds» مفعّلة، وعلامة «second holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-140 Alarm Text** | حقل «alarm text» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Contradiction found. »، ثم حقل «subject label»، ثم « is recorded as both parent and spouse of »، ثم حقل «object label»، ثم «. Check those facts and the selected disjoint rule.»، إذا تحقق أنّ حقل «violation unit» يساوي 1؛<br>2. نص فارغ، في سائر الحالات. |
-| **DR-141 Name** | حقل «name» في سجل «disjoint check» يطابق حقل «disjoint check ID» في السجل نفسه. |
-| **DR-142 Name** | حقل «name» في سجل «vocabulary» يطابق حقل «label» في السجل نفسه. |
-| **DR-143 Namespace** | حقل «namespace» في سجل «vocabulary link» مأخوذ من السجل المرتبط به عبر حقل «vocabulary». |
-| **DR-144 Thing Label** | حقل «thing label» في سجل «vocabulary link» مأخوذ من السجل المرتبط به عبر حقل «thing». |
-| **DR-145 Property Label** | حقل «property label» في سجل «vocabulary link» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-146 Curie** | حقل «curie» في سجل «vocabulary link» يُحسب على النحو الآتي: حقل «vocabulary»، ثم «:»، ثم حقل «local name». |
-| **DR-147 Term Label** | حقل «term label» في سجل «vocabulary link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «property label»، إذا تحقق أنّ حقل «thing» فارغ؛<br>2. حقل «thing label»، في سائر الحالات. |
-| **DR-148 Name** | حقل «name» في سجل «vocabulary link» يُحسب على النحو الآتي: حقل «term label»، ثم مسافة، ثم حقل «relation»، ثم مسافة، ثم حقل «curie». |
-| **DR-149 Name** | حقل «name» في سجل «scenario» يطابق حقل «label» في السجل نفسه. |
-| **DR-150 Graph Has Facts to Add** | حقل «graph has facts to add» في سجل «scenario» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «graph» حائزًا على «facts to add». |
-| **DR-151 Is Available** | يُصنّف سجل «scenario» على أنه «available» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «fact baseline» لا يساوي «next» أو علامة «graph has facts to add» مفعّلة. |
-| **DR-152 Name** | حقل «name» في سجل «scenario fact change» يطابق حقل «scenario fact change ID» في السجل نفسه. |
-| **DR-153 Name** | حقل «name» في سجل «scenario rule setting» يطابق حقل «scenario rule setting ID» في السجل نفسه. |
-| **DR-154 Name** | حقل «name» في سجل «scenario pick» يطابق حقل «scenario pick ID» في السجل نفسه. |
-| **DR-155 Name** | حقل «name» في سجل «scenario departure» يطابق حقل «scenario departure ID» في السجل نفسه. |
-| **DR-156 Name** | حقل «name» في سجل «node layout» يطابق حقل «node layout ID» في السجل نفسه. |
-| **DR-157 Name** | حقل «name» في سجل «layout slot» يطابق حقل «layout slot ID» في السجل نفسه. |
-| **DR-158 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
-| **DR-159 Name** | حقل «name» في سجل «engine» يطابق حقل «label» في السجل نفسه. |
-| **DR-160 Name** | حقل «name» في سجل «rulebook tool» يطابق حقل «label» في السجل نفسه. |
-| **DR-161 Name** | حقل «name» في سجل «stop» يطابق حقل «label» في السجل نفسه. |
-| **DR-162 Name** | حقل «name» في سجل «town template» يطابق حقل «label» في السجل نفسه. |
-| **DR-163 Name** | حقل «name» في سجل «rulebook version» يُحسب على النحو الآتي: «v»، ثم حقل «number». |
-| **DR-164 Name** | حقل «name» في سجل «rulebook edit» يُحسب على النحو الآتي: حقل «table name»، ثم مسافة، ثم حقل «row key». |
-| **DR-165 Name** | حقل «name» في سجل «app user» يطابق حقل «display name» في السجل نفسه. |
-| **DR-166 Name** | حقل «name» في سجل «app role» يطابق حقل «title» في السجل نفسه. |
-| **DR-167 Name** | حقل «name» في سجل «town» يطابق حقل «label» في السجل نفسه. |
+| **DR-39 Name** | حقل «name» في سجل «pick group» يطابق حقل «label» في السجل نفسه. |
+| **DR-40 Name** | حقل «name» في سجل «pick link» يطابق حقل «pick link ID» في السجل نفسه. |
+| **DR-41 Subject Label** | حقل «subject label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «subject». |
+| **DR-42 Property Label** | حقل «property label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-43 Object Label** | حقل «object label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «object thing». |
+| **DR-44 Property Datatype** | حقل «property datatype» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-45 Property Has One Current Value** | حقل «property has one current value» في سجل «statement» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» حائزًا على «one current value». |
+| **DR-46 Property is Out of Ontology** | حقل «property is out of ontology» في سجل «statement» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» مصنّفًا على أنه «out of ontology». |
+| **DR-47 Property Domain Class** | حقل «property domain class» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-48 Property Range Class** | حقل «property range class» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-49 Literal Quote** | حقل «literal quote» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
+| **DR-50 Literal Type Marker** | حقل «literal type marker» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
+| **DR-51 Built in Source Text** | حقل «built in source text» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
+| **DR-52 User Source Text** | حقل «user source text» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
+| **DR-53 Next Fact Sort Order** | حقل «next fact sort order» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «graph». |
+| **DR-54 Is Literal** | يُصنّف سجل «statement» على أنه «literal» إذا تحقق أنّ حقل «object thing» فارغ. |
+| **DR-55 Object Text** | حقل «object text» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «object value»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object label»، في سائر الحالات. |
+| **DR-56 Name** | حقل «name» في سجل «statement» يُحسب على النحو الآتي: حقل «subject label»، ثم مسافة، ثم حقل «property label»، ثم مسافة، ثم حقل «object text». |
+| **DR-57 Words** | حقل «words» في سجل «statement» يُحسب على النحو الآتي: حقل «subject label»، ثم مسافة، ثم حقل «property label»، ثم مسافة، ثم حقل «literal quote»، ثم حقل «object value»، ثم حقل «literal quote»، ثم حقل «literal type marker»، ثم حقل «property datatype» إذا تحقق أنّ حقل «object thing» فارغ، وفي سائر الحالات حقل «object label». ⚠︎ آلي <!-- rulespeak:reword --> |
+| **DR-58 Source** | حقل «source» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «built in source text»، إذا تحقق أنّ علامة «built in» مفعّلة؛<br>2. حقل «user source text»، في سائر الحالات. |
+| **DR-59 Subject Property Key** | حقل «subject property key» في سجل «statement» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «property». |
+| **DR-60 Latest Sibling Activation Seq** | حقل «latest sibling activation seq» في سجل «statement» هو أكبر قيم حقل «activation seq» عبر سجلات «statements» المرتبطة بسجل «statement». |
+| **DR-61 Is in Effect When Stated** | يُصنّف سجل «statement» على أنه «in effect when stated» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «activation seq» أكبر من 0؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». |
+| **DR-62 Is in Effect** | يُصنّف سجل «statement» على أنه «in effect» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة؛ وعلامة «property is out of ontology» غير مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». |
+| **DR-63 Listed Unit** | حقل «listed unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «listed» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-64 In Effect Unit** | حقل «in effect unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-65 Listed Off Unit** | حقل «listed off unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «listed» مفعّلة وعلامة «in effect» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-66 Is Next to Add** | يُصنّف سجل «statement» على أنه «next to add» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «listed off unit» يساوي 1 وحقل «sort order» يساوي حقل «next fact sort order». |
+| **DR-67 Count of Firings in Round1** | حقل «count of firings in round1» في سجل «statement» هو مجموع قيم حقل «fired in round1 unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-68 Holds After Round1** | يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round1» أكبر من 0. |
+| **DR-69 Count of Firings in Round2** | حقل «count of firings in round2» في سجل «statement» هو مجموع قيم حقل «fired in round2 unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-70 Holds After Round2** | يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round2» أكبر من 0. |
+| **DR-71 Count of Firings in Round3** | حقل «count of firings in round3» في سجل «statement» هو مجموع قيم حقل «fired in round3 unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-72 Holds** | يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round3» أكبر من 0. |
+| **DR-73 Is Conclusion** | يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «in effect» غير مفعّلة. |
+| **DR-74 Holds Unit** | حقل «holds unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-75 Conclusion Unit** | حقل «conclusion unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «conclusion» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-76 Concluded Round** | حقل «concluded round» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 0، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 1، إذا تحقق أنّ علامة «holds after round1» مفعّلة؛<br>3. 2، إذا تحقق أنّ علامة «holds after round2» مفعّلة؛<br>4. 3، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>5. 0، في سائر الحالات. |
+| **DR-77 Ancestor Unit** | حقل «ancestor unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isAncestorOf»؛<br>2. 0، في سائر الحالات. |
+| **DR-78 Parent Unit** | حقل «parent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isParentOf»؛<br>2. 0، في سائر الحالات. |
+| **DR-79 Grandparent Unit** | حقل «grandparent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isGrandparentOf»؛<br>2. 0، في سائر الحالات. |
+| **DR-80 Place Unit** | حقل «place unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «attends»؛<br>2. 0، في سائر الحالات. |
+| **DR-81 First Round One Order Key** | حقل «first round one order key» في سجل «statement» هو أصغر قيم حقل «round one order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «round one single fired unit». |
+| **DR-82 Snap Position** | حقل «snap position» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «sort order»، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 100000 زائد حقل «first round one order key»، إذا تحقق أنّ حقل «first round one order key» أكبر من 0؛<br>3. حقل «concluded round» مضروبًا في 1000000 زائد حقل «sort order»، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>4. 0، في سائر الحالات. |
+| **DR-83 First Fired Order Key** | حقل «first fired order key» في سجل «statement» هو أصغر قيم حقل «order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «fired unit». |
+| **DR-84 Subject Node Key** | حقل «subject node key» في سجل «statement» يطابق حقل «subject» في السجل نفسه. |
+| **DR-85 Object Node Key** | حقل «object node key» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «literal|»، ثم حقل «object value»، ثم «|»، ثم حقل «property datatype»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing»، في سائر الحالات. |
+| **DR-86 Object Thing Node Kind** | حقل «object thing node kind» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «object thing». |
+| **DR-87 Object Node Kind** | حقل «object node kind» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «value»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing node kind»، في سائر الحالات. |
+| **DR-88 Object Value Node Label** | حقل «object value node label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-89 Count of Violations As First** | حقل «count of violations as first» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
+| **DR-90 Count of Violations As Second** | حقل «count of violations as second» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
+| **DR-91 Is in Contradiction** | يُصنّف سجل «statement» على أنه «in contradiction» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «count of violations as first» أكبر من 0 أو حقل «count of violations as second» أكبر من 0. |
+| **DR-92 Count of Pending Firings** | حقل «count of pending firings» في سجل «statement» هو مجموع قيم حقل «pending unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-93 Pending Unit** | حقل «pending unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ حقل «count of pending firings» أكبر من 0؛<br>2. 0، في سائر الحالات. |
+| **DR-94 Rule Enabled** | حقل «rule enabled» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
+| **DR-95 Kind Wording** | حقل «kind wording» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
+| **DR-96 Kind Sort Order** | حقل «kind sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
+| **DR-97 Target Subject Label** | حقل «target subject label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-98 Target Property Label** | حقل «target property label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-99 Target Object Text** | حقل «target object text» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-100 Target is Conclusion** | حقل «target is conclusion» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» مصنّفًا على أنه «conclusion». |
+| **DR-101 Target Subject Node Key** | حقل «target subject node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-102 Target Object Node Key** | حقل «target object node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-103 Target First Fired Order Key** | حقل «target first fired order key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-104 First Words** | حقل «first words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-105 Second Words** | حقل «second words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
+| **DR-106 First is in Effect** | حقل «first is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» مصنّفًا على أنه «in effect». |
+| **DR-107 First Property** | حقل «first property» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-108 First Property Domain Class** | حقل «first property domain class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-109 First Property Range Class** | حقل «first property range class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-110 First Sort Order** | حقل «first sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-111 Second is in Effect** | حقل «second is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» مصنّفًا على أنه «in effect». |
+| **DR-112 First Holds After Round1** | حقل «first holds after round1» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds after round1». |
+| **DR-113 Second Holds After Round1** | حقل «second holds after round1» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds after round1». |
+| **DR-114 First Holds After Round2** | حقل «first holds after round2» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds after round2». |
+| **DR-115 Second Holds After Round2** | حقل «second holds after round2» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds after round2». |
+| **DR-116 First Holds** | حقل «first holds» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds». |
+| **DR-117 Second Holds** | حقل «second holds» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds». |
+| **DR-118 Target Holds** | حقل «target holds» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» موسومًا بعلامة «holds». |
+| **DR-119 Target Property** | حقل «target property» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-120 Target Property is Out of Ontology** | حقل «target property is out of ontology» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» مصنّفًا على أنه «out of ontology». |
+| **DR-121 Applies** | يُعدّ سجل «firing» محققًا لشرط «applies» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة وعلامة «target property is out of ontology» غير مفعّلة. |
+| **DR-122 First Snap Position** | حقل «first snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-123 Second Snap Position** | حقل «second snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
+| **DR-124 Fired in Round1 Unit** | حقل «fired in round1 unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first is in effect» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second is in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-125 Fired in Round2 Unit** | حقل «fired in round2 unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first holds after round1» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second holds after round1» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-126 Fired in Round3 Unit** | حقل «fired in round3 unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first holds after round2» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second holds after round2» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-127 Round One Single Fired Unit** | حقل «round one single fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «fired in round1 unit» يساوي 1 وحقل «second» فارغ؛<br>2. 0، في سائر الحالات. |
+| **DR-128 Round One Order Key** | حقل «round one order key» في سجل «firing» يُحسب على النحو الآتي: حقل «first sort order» مضروبًا في 10 زائد حقل «kind sort order». |
+| **DR-129 Pending Unit** | حقل «pending unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «applies» مفعّلة؛ وعلامة «first holds» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «second» فارغ أو علامة «second holds» مفعّلة؛ وعلامة «target holds» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-130 Fired Unit** | حقل «fired unit» في سجل «firing» يطابق حقل «fired in round3 unit» في السجل نفسه. |
+| **DR-131 Round** | حقل «round» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ حقل «fired in round1 unit» يساوي 1؛<br>2. 2، إذا تحقق أنّ حقل «fired in round2 unit» يساوي 1؛<br>3. 3، إذا تحقق أنّ حقل «fired in round3 unit» يساوي 1؛<br>4. 0، في سائر الحالات. |
+| **DR-132 Order Key** | حقل «order key» في سجل «firing» يُحسب على النحو الآتي: حقل «round» مضروبًا في 1000000000000000 زائد حقل «first snap position» مضروبًا في 100000000 زائد حقل «kind sort order» مضروبًا في 10000000 زائد 0 إذا تحقق أنّ حقل «second» فارغ، وفي سائر الحالات حقل «second snap position». |
+| **DR-133 Is Chosen** | يُصنّف سجل «firing» على أنه «chosen» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «fired unit» يساوي 1، وعلامة «target is conclusion» مفعّلة، وحقل «order key» يساوي حقل «target first fired order key». |
+| **DR-134 Card Text** | حقل «card text» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Worked out by the »، ثم حقل «kind wording»، ثم « from “»، ثم حقل «first words»، ثم «”»، ثم « and “»، ثم حقل «second words»، ثم «”» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «kind» يساوي «chain» أو حقل «kind» يساوي «transitive»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has domain »، ثم حقل «first property domain class»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «domain»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has range »، ثم حقل «first property range class»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «range»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « is a subproperty of »، ثم حقل «target property»، ثم «”»، ثم نقطة، إذا تحقق أنّ علامة «chosen» مفعّلة؛<br>2. نص فارغ، في سائر الحالات. ⚠︎ آلي <!-- rulespeak:reword --> |
+| **DR-135 Name** | حقل «name» في سجل «firing» يطابق حقل «firing ID» في السجل نفسه. |
+| **DR-136 Rule Enabled** | حقل «rule enabled» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
+| **DR-137 First Holds** | حقل «first holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds». |
+| **DR-138 Second Holds** | حقل «second holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds». |
+| **DR-139 Subject Label** | حقل «subject label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-140 Object Label** | حقل «object label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-141 Violation Unit** | حقل «violation unit» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وعلامة «first holds» مفعّلة، وعلامة «second holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-142 Alarm Text** | حقل «alarm text» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Contradiction found. »، ثم حقل «subject label»، ثم « is recorded as both parent and spouse of »، ثم حقل «object label»، ثم «. Check those facts and the selected disjoint rule.»، إذا تحقق أنّ حقل «violation unit» يساوي 1؛<br>2. نص فارغ، في سائر الحالات. |
+| **DR-143 Name** | حقل «name» في سجل «disjoint check» يطابق حقل «disjoint check ID» في السجل نفسه. |
+| **DR-144 Name** | حقل «name» في سجل «vocabulary» يطابق حقل «label» في السجل نفسه. |
+| **DR-145 Namespace** | حقل «namespace» في سجل «vocabulary link» مأخوذ من السجل المرتبط به عبر حقل «vocabulary». |
+| **DR-146 Thing Label** | حقل «thing label» في سجل «vocabulary link» مأخوذ من السجل المرتبط به عبر حقل «thing». |
+| **DR-147 Property Label** | حقل «property label» في سجل «vocabulary link» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-148 Curie** | حقل «curie» في سجل «vocabulary link» يُحسب على النحو الآتي: حقل «vocabulary»، ثم «:»، ثم حقل «local name». |
+| **DR-149 Term Label** | حقل «term label» في سجل «vocabulary link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «property label»، إذا تحقق أنّ حقل «thing» فارغ؛<br>2. حقل «thing label»، في سائر الحالات. |
+| **DR-150 Name** | حقل «name» في سجل «vocabulary link» يُحسب على النحو الآتي: حقل «term label»، ثم مسافة، ثم حقل «relation»، ثم مسافة، ثم حقل «curie». |
+| **DR-151 Name** | حقل «name» في سجل «scenario» يطابق حقل «label» في السجل نفسه. |
+| **DR-152 Graph Has Facts to Add** | حقل «graph has facts to add» في سجل «scenario» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «graph» حائزًا على «facts to add». |
+| **DR-153 Is Available** | يُصنّف سجل «scenario» على أنه «available» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «fact baseline» لا يساوي «next» أو علامة «graph has facts to add» مفعّلة. |
+| **DR-154 Name** | حقل «name» في سجل «scenario fact change» يطابق حقل «scenario fact change ID» في السجل نفسه. |
+| **DR-155 Name** | حقل «name» في سجل «scenario rule setting» يطابق حقل «scenario rule setting ID» في السجل نفسه. |
+| **DR-156 Name** | حقل «name» في سجل «scenario pick» يطابق حقل «scenario pick ID» في السجل نفسه. |
+| **DR-157 Name** | حقل «name» في سجل «scenario departure» يطابق حقل «scenario departure ID» في السجل نفسه. |
+| **DR-158 Name** | حقل «name» في سجل «node layout» يطابق حقل «node layout ID» في السجل نفسه. |
+| **DR-159 Name** | حقل «name» في سجل «layout slot» يطابق حقل «layout slot ID» في السجل نفسه. |
+| **DR-160 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
+| **DR-161 Name** | حقل «name» في سجل «town text» يطابق حقل «town text ID» في السجل نفسه. |
+| **DR-162 Name** | حقل «name» في سجل «engine» يطابق حقل «label» في السجل نفسه. |
+| **DR-163 Name** | حقل «name» في سجل «rulebook tool» يطابق حقل «label» في السجل نفسه. |
+| **DR-164 Name** | حقل «name» في سجل «stop» يطابق حقل «label» في السجل نفسه. |
+| **DR-165 Name** | حقل «name» في سجل «street feature group» يطابق حقل «label» في السجل نفسه. |
+| **DR-166 Name** | حقل «name» في سجل «street feature» يطابق حقل «label» في السجل نفسه. |
+| **DR-167 Name** | حقل «name» في سجل «town template» يطابق حقل «label» في السجل نفسه. |
+| **DR-168 Name** | حقل «name» في سجل «rulebook version» يُحسب على النحو الآتي: «v»، ثم حقل «number». |
+| **DR-169 Name** | حقل «name» في سجل «rulebook edit» يُحسب على النحو الآتي: حقل «table name»، ثم مسافة، ثم حقل «row key». |
+| **DR-170 Name** | حقل «name» في سجل «app user» يطابق حقل «display name» في السجل نفسه. |
+| **DR-171 Name** | حقل «name» في سجل «app role» يطابق حقل «title» في السجل نفسه. |
+| **DR-172 Name** | حقل «name» في سجل «town» يطابق حقل «label» في السجل نفسه. |
 
 ## 5 التتبّع إلى المخطط
 
@@ -1574,6 +1701,8 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Properties.Name** | صيغة | `Label` |
 | **PropertyAxioms.Name** | صيغة | `PropertyAxiomId` |
 | **ClassDefinitions.Name** | صيغة | `ClassDefinitionId` |
+| **PickGroups.Name** | صيغة | `Label` |
+| **PickLinks.Name** | صيغة | `PickLinkId` |
 | **Statements.SubjectLabel** | بحث | `Lookup(Things.Label via Subject)` |
 | **Statements.PropertyLabel** | بحث | `Lookup(Properties.Label via Property)` |
 | **Statements.ObjectLabel** | بحث | `Lookup(Things.Label via ObjectThing)` |
@@ -1694,9 +1823,12 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **NodeLayouts.Name** | صيغة | `NodeLayoutId` |
 | **LayoutSlots.Name** | صيغة | `LayoutSlotId` |
 | **PageTexts.Name** | صيغة | `PageTextId` |
+| **TownTexts.Name** | صيغة | `TownTextId` |
 | **Engines.Name** | صيغة | `Label` |
 | **RulebookTools.Name** | صيغة | `Label` |
 | **Stops.Name** | صيغة | `Label` |
+| **StreetFeatureGroups.Name** | صيغة | `Label` |
+| **StreetFeatures.Name** | صيغة | `Label` |
 | **TownTemplates.Name** | صيغة | `Label` |
 | **RulebookVersions.Name** | صيغة | `Concat("v", Number)` |
 | **RulebookEdits.Name** | صيغة | `Concat(TableName, " ", RowKey)` |

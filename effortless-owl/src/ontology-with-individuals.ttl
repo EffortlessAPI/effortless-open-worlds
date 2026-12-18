@@ -186,6 +186,16 @@ effortless-towns:PageTexts a owl:Class ;
     rdfs:label "PageTexts" ;
     rdfs:comment "The page's wording, one row per string. {name}-style placeholders are filled by the page." .
 
+# === Class: PickGroups ===
+effortless-towns:PickGroups a owl:Class ;
+    rdfs:label "PickGroups" ;
+    rdfs:comment "The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup)." .
+
+# === Class: PickLinks ===
+effortless-towns:PickLinks a owl:Class ;
+    rdfs:label "PickLinks" ;
+    rdfs:comment "How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs." .
+
 # === Class: PortraitAliases ===
 effortless-towns:PortraitAliases a owl:Class ;
     rdfs:label "PortraitAliases" ;
@@ -261,6 +271,16 @@ effortless-towns:Stops a owl:Class ;
     rdfs:label "Stops" ;
     rdfs:comment "The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right." .
 
+# === Class: StreetFeatureGroups ===
+effortless-towns:StreetFeatureGroups a owl:Class ;
+    rdfs:label "StreetFeatureGroups" ;
+    rdfs:comment "The groups the street's settings list its drawings under." .
+
+# === Class: StreetFeatures ===
+effortless-towns:StreetFeatures a owl:Class ;
+    rdfs:label "StreetFeatures" ;
+    rdfs:comment "What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws." .
+
 # === Class: Things ===
 effortless-towns:Things a owl:Class ;
     rdfs:label "Things" ;
@@ -270,6 +290,11 @@ effortless-towns:Things a owl:Class ;
 effortless-towns:TownTemplates a owl:Class ;
     rdfs:label "TownTemplates" ;
     rdfs:comment "The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page." .
+
+# === Class: TownTexts ===
+effortless-towns:TownTexts a owl:Class ;
+    rdfs:label "TownTexts" ;
+    rdfs:comment "The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys." .
 
 # === Class: Towns ===
 effortless-towns:Towns a owl:Class ;
@@ -379,6 +404,16 @@ effortless-towns:applies a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "Applies" ;
     rdfs:comment "Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off)." .
+
+effortless-towns:axiomColumn a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Rules ;
+    rdfs:range xsd:string ;
+    rdfs:label "AxiomColumn" ;
+    rdfs:comment "Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches." .
+
+effortless-towns:badge a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "Badge" .
 
 effortless-towns:baseNumber a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:RulebookVersions ;
@@ -1089,6 +1124,18 @@ effortless-towns:form a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Form" .
 
+effortless-towns:fromPick a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "FromPick" ;
+    rdfs:comment "A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name." .
+
+effortless-towns:glyph a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Rules ;
+    rdfs:range xsd:string ;
+    rdfs:label "Glyph" ;
+    rdfs:comment "The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)." .
+
 effortless-towns:grandparentUnit a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Statements ;
     rdfs:range xsd:integer ;
@@ -1210,6 +1257,12 @@ effortless-towns:intersectionOf a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "IntersectionOf" ;
     rdfs:comment "The classes a member must be of, comma-separated; with the restriction below, if the row has one." .
+
+effortless-towns:inverseWording a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Properties ;
+    rdfs:range xsd:string ;
+    rdfs:label "InverseWording" ;
+    rdfs:comment "How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side." .
 
 effortless-towns:isAccepted a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBAcceptanceCriteria ;
@@ -1406,10 +1459,8 @@ effortless-towns:isRandom a owl:DatatypeProperty ;
     rdfs:comment "The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance." .
 
 effortless-towns:isRequired a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:ERBUserStories ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsRequired" ;
-    rdfs:comment "True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional." .
+    rdfs:label "IsRequired" .
 
 effortless-towns:isStated a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Statements ;
@@ -1512,6 +1563,12 @@ effortless-towns:lineGroup a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "LineGroup" ;
     rdfs:comment "The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind." .
+
+effortless-towns:lineage a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Properties ;
+    rdfs:range xsd:string ;
+    rdfs:label "Lineage" ;
+    rdfs:comment "For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations." .
 
 effortless-towns:linkText a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:RulebookTools ;
@@ -1798,16 +1855,26 @@ effortless-towns:pick a owl:DatatypeProperty ;
     rdfs:comment "The key of the pick, by its kind." .
 
 effortless-towns:pickGroup a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:Properties ;
     rdfs:range xsd:string ;
-    rdfs:label "PickGroup" ;
-    rdfs:comment "The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)." .
+    rdfs:label "PickGroup" .
+
+effortless-towns:pickGroupId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickGroups ;
+    rdfs:range xsd:string ;
+    rdfs:label "PickGroupId" ;
+    rdfs:comment "The key of a group of picks." .
 
 effortless-towns:pickKind a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ScenarioPicks ;
     rdfs:range xsd:string ;
     rdfs:label "PickKind" ;
     rdfs:comment "relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)." .
+
+effortless-towns:pickLinkId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "PickLinkId" ;
+    rdfs:comment "The key: FromPick|Relation|ToPick." .
 
 effortless-towns:picksDefault a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Scenarios ;
@@ -1970,10 +2037,8 @@ effortless-towns:recurrence a owl:DatatypeProperty ;
     rdfs:comment "one-time, monthly or yearly." .
 
 effortless-towns:relation a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:VocabularyLinks ;
     rdfs:range xsd:string ;
-    rdfs:label "Relation" ;
-    rdfs:comment "'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty." .
+    rdfs:label "Relation" .
 
 effortless-towns:reqId a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBUserStories ;
@@ -2294,6 +2359,24 @@ effortless-towns:streetFavoriteColorIsOn a owl:DatatypeProperty ;
     rdfs:label "StreetFavoriteColorIsOn" ;
     rdfs:comment "Whether the street draws \"A favorite color rings a picture\" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says." .
 
+effortless-towns:streetFeatureGroup a owl:ObjectProperty ;
+    rdfs:domain effortless-towns:StreetFeatures ;
+    rdfs:range effortless-towns:StreetFeatureGroups ;
+    rdfs:label "StreetFeatureGroup" ;
+    rdfs:comment "The group of the street's settings it is listed under." .
+
+effortless-towns:streetFeatureGroupId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:StreetFeatureGroups ;
+    rdfs:range xsd:string ;
+    rdfs:label "StreetFeatureGroupId" ;
+    rdfs:comment "The key of a group of street features (outAndAbout...)." .
+
+effortless-towns:streetFeatureId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:StreetFeatures ;
+    rdfs:range xsd:string ;
+    rdfs:label "StreetFeatureId" ;
+    rdfs:comment "The key of one thing the street can draw." .
+
 effortless-towns:streetFriendsPlayIsOn a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Graphs ;
     rdfs:range xsd:boolean ;
@@ -2373,6 +2456,10 @@ effortless-towns:substrate a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Substrate" ;
     rdfs:comment "The conformance harness's name for this substrate." .
+
+effortless-towns:switchField a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "SwitchField" .
 
 effortless-towns:tableName a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -2469,10 +2556,8 @@ effortless-towns:termLabel a owl:DatatypeProperty ;
     rdfs:comment "Order 2. The name of the thing or property the link is about." .
 
 effortless-towns:text a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:PageTexts ;
     rdfs:range xsd:string ;
-    rdfs:label "Text" ;
-    rdfs:comment "The string." .
+    rdfs:label "Text" .
 
 effortless-towns:thing a owl:ObjectProperty ;
     rdfs:domain effortless-towns:VocabularyLinks ;
@@ -2502,6 +2587,12 @@ effortless-towns:title a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Title" .
 
+effortless-towns:toPick a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "ToPick" ;
+    rdfs:comment "The other end, named the same way; a setting is setting:<the field of the Graphs row>." .
+
 effortless-towns:town a owl:ObjectProperty ;
     rdfs:domain effortless-towns:RulebookVersions ;
     rdfs:range effortless-towns:Towns ;
@@ -2529,6 +2620,12 @@ effortless-towns:townTemplateId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "TownTemplateId" ;
     rdfs:comment "Key of the town: the id its town file states, and the file's name without .town.json." .
+
+effortless-towns:townTextId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:TownTexts ;
+    rdfs:range xsd:string ;
+    rdfs:label "TownTextId" ;
+    rdfs:comment "Key of the string." .
 
 effortless-towns:unitsAccepted a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBStatusSnapshots ;
@@ -2794,6 +2891,16 @@ effortless-towns:NodeLayouts
 effortless-towns:PageTexts
     owl:hasKey ( erb:key ) .
 
+effortless-towns:PickGroups
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:family effortless-towns:friends effortless-towns:school effortless-towns:person ) .
+
+effortless-towns:PickLinks
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:rule-domain-produces-Student effortless-towns:rule-domain-produces-School effortless-towns:class-EmptyBuilding-counts-attends effortless-towns:class-EmptyBuilding-needs-rule-domain effortless-towns:class-BigSchool-counts-attends effortless-towns:class-BigSchool-needs-rule-domain effortless-towns:class-BigSchool-reads-setting-BigSchoolMinSize effortless-towns:class-BigSchoolStudent-reads-class-BigSchool effortless-towns:class-BigSchoolStudent-needs-class-BigSchool effortless-towns:isGrandparentOf-needs-rule-chain effortless-towns:isGrandparentOf-reads-isParentOf effortless-towns:isAncestorOf-needs-rule-subproperty effortless-towns:isAncestorOf-needs-rule-transitive ) .
+
 effortless-towns:PortraitAliases
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:someValuesFrom effortless-towns:Portraits ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2897,6 +3004,17 @@ effortless-towns:Stops
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
 
+effortless-towns:StreetFeatureGroups
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:outAndAbout effortless-towns:whoTheyAre effortless-towns:schools ) .
+
+effortless-towns:StreetFeatures
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:streetFeatureGroup ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:friendsPlay effortless-towns:juggler effortless-towns:siblingFights effortless-towns:favoriteColor effortless-towns:address effortless-towns:studentCap effortless-towns:goToSchool effortless-towns:bigSchool effortless-towns:schoolBus effortless-towns:emptySchool ) .
+
 effortless-towns:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
@@ -2907,6 +3025,11 @@ effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town ) .
+
+effortless-towns:TownTexts
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:TownTexts-title effortless-towns:lede effortless-towns:TownTexts-engine-label effortless-towns:engine-ms effortless-towns:compare effortless-towns:compare-running effortless-towns:compare-agree effortless-towns:compare-differ effortless-towns:save-clean effortless-towns:save-dirty effortless-towns:saved-model effortless-towns:TownTexts-version-label effortless-towns:world-title effortless-towns:rules-title effortless-towns:TownTexts-rules-hint effortless-towns:inferences-title effortless-towns:inferences-hint effortless-towns:defined-title effortless-towns:stated-title effortless-towns:none-concluded effortless-towns:contradiction effortless-towns:concluded-tag effortless-towns:class-stated effortless-towns:class-concluded effortless-towns:class-off effortless-towns:record-current effortless-towns:record-replaced effortless-towns:record-off effortless-towns:tools-title effortless-towns:tool-editor effortless-towns:tool-docs effortless-towns:tool-explainer effortless-towns:tool-file effortless-towns:tab-people effortless-towns:tab-relationships effortless-towns:tab-model effortless-towns:new-person-label effortless-towns:new-person-button effortless-towns:already-here effortless-towns:name-label effortless-towns:add-fact-what effortless-towns:add-fact-placeholder effortless-towns:add-fact-button effortless-towns:same-person effortless-towns:not-a-number effortless-towns:details-button effortless-towns:details-title effortless-towns:details-hint effortless-towns:detail-raw effortless-towns:detail-relationship effortless-towns:detail-lookup effortless-towns:detail-aggregation effortless-towns:detail-calculated effortless-towns:TownTexts-remove effortless-towns:remove-person effortless-towns:close effortless-towns:add-row effortless-towns:relationships-hint effortless-towns:model-hint effortless-towns:kind-raw effortless-towns:kind-relationship effortless-towns:kind-lookup effortless-towns:kind-aggregation effortless-towns:kind-calculated effortless-towns:kind-closure effortless-towns:value-yes effortless-towns:value-no effortless-towns:export-button effortless-towns:export-running effortless-towns:export-done effortless-towns:import-button effortless-towns:import-running effortless-towns:imported-model effortless-towns:import-stale effortless-towns:import-schema effortless-towns:imported-linkml effortless-towns:import-stale-linkml effortless-towns:aria-views effortless-towns:aria-tabs effortless-towns:aria-town effortless-towns:aria-graph effortless-towns:TownTexts-key-stated effortless-towns:key-concluded effortless-towns:key-contradiction effortless-towns:TownTexts-key-help effortless-towns:stated-tag effortless-towns:concluded-by effortless-towns:rule-effects effortless-towns:show-in-graph effortless-towns:numbers-title effortless-towns:add-fact-title effortless-towns:add-fact-who effortless-towns:add-fact-whom effortless-towns:add-property-title effortless-towns:add-property-name effortless-towns:add-property-text effortless-towns:add-property-number effortless-towns:add-property-person effortless-towns:add-property-button effortless-towns:add-property-done effortless-towns:graph-clear effortless-towns:graph-clear-title effortless-towns:graph-cleared effortless-towns:leave-all effortless-towns:leave-all-title effortless-towns:leave-all-done effortless-towns:leave-all-confirm effortless-towns:leave-all-yes effortless-towns:leave-all-cancel effortless-towns:join-open effortless-towns:join-link-title effortless-towns:join-none effortless-towns:join-title effortless-towns:join-add effortless-towns:join-done effortless-towns:portrait-title effortless-towns:portrait-none effortless-towns:portrait-address effortless-towns:portrait-button effortless-towns:portrait-bad-address effortless-towns:add-fact-value effortless-towns:group-Parenthoods effortless-towns:group-Grandparenthoods effortless-towns:group-Marriages effortless-towns:group-Friendships effortless-towns:group-Enrollments effortless-towns:group-GradeLevelRecords effortless-towns:group-RoleRecords effortless-towns:group-Individuals effortless-towns:stat-ChildCount effortless-towns:stat-ParentCount effortless-towns:stat-GrandchildCount effortless-towns:stat-GrandparentCount effortless-towns:stat-DescendantCount effortless-towns:stat-AncestorCount effortless-towns:stat-SpouseCount effortless-towns:stat-FriendCount effortless-towns:stat-SchoolCount effortless-towns:stat-StudentCount effortless-towns:stat-ChildCount-one effortless-towns:stat-ParentCount-one effortless-towns:stat-GrandchildCount-one effortless-towns:stat-GrandparentCount-one effortless-towns:stat-DescendantCount-one effortless-towns:stat-AncestorCount-one effortless-towns:stat-SpouseCount-one effortless-towns:stat-FriendCount-one effortless-towns:stat-SchoolCount-one effortless-towns:stat-StudentCount-one effortless-towns:count-CountOfPeople effortless-towns:count-CountOfSchools effortless-towns:record-tag-current effortless-towns:record-tag-replaced effortless-towns:record-tag-off effortless-towns:record-on effortless-towns:pairs-none effortless-towns:pair-from effortless-towns:no-rows effortless-towns:model-index effortless-towns:TownTexts-credits-summary effortless-towns:credits-note effortless-towns:reset-button effortless-towns:reset-confirm effortless-towns:detail-other effortless-towns:detail-other-rule effortless-towns:rules-added-title effortless-towns:TownTexts-incomplete-note effortless-towns:group-Ancestries effortless-towns:grid-candidates effortless-towns:ontology-hint effortless-towns:ontology-download-owl effortless-towns:ontology-download-shacl effortless-towns:ontology-terms-title effortless-towns:ontology-terms-hint effortless-towns:ontology-worlds-title effortless-towns:ontology-worlds-hint effortless-towns:cases-title effortless-towns:cases-hint effortless-towns:onto-links effortless-towns:onto-holds effortless-towns:onto-functional effortless-towns:onto-one-current effortless-towns:onto-symmetric effortless-towns:onto-transitive effortless-towns:onto-inverse effortless-towns:onto-subproperty effortless-towns:onto-chain effortless-towns:onto-disjoint effortless-towns:onto-domain effortless-towns:onto-range effortless-towns:onto-from effortless-towns:onto-edit-hint effortless-towns:world-open effortless-towns:world-closed effortless-towns:world-closed-after effortless-towns:world-consistent effortless-towns:world-inconsistent effortless-towns:world-concluded effortless-towns:world-no-violations effortless-towns:case-ask effortless-towns:case-asking effortless-towns:case-nothing effortless-towns:case-edits effortless-towns:case-as-is effortless-towns:case-added effortless-towns:case-gone effortless-towns:case-violations-now effortless-towns:link-menu-title effortless-towns:link-change-title effortless-towns:link-remove effortless-towns:link-cancel effortless-towns:owl-title effortless-towns:owl-lede effortless-towns:owl-files-title effortless-towns:onto-irreflexive effortless-towns:onto-asymmetric effortless-towns:class-name-BigSchool effortless-towns:class-name-BigSchoolStudent effortless-towns:class-name-EmptyBuilding effortless-towns:class-defined effortless-towns:defined-tag effortless-towns:setting-BigSchoolMinSize effortless-towns:settings-title effortless-towns:link-instead effortless-towns:bench-title effortless-towns:key-help-graph effortless-towns:node-edit effortless-towns:link-retarget effortless-towns:tables-rows effortless-towns:tables-hidden effortless-towns:tables-filter effortless-towns:tables-own effortless-towns:tables-other effortless-towns:link-from effortless-towns:follows-resize effortless-towns:pop-help effortless-towns:town-open effortless-towns:TownTexts-town-open-title effortless-towns:town-resets-title effortless-towns:town-properties-title effortless-towns:leave-town effortless-towns:leave-town-title effortless-towns:leave-town-done effortless-towns:town-features-note effortless-towns:town-setting-title effortless-towns:town-setting-hint effortless-towns:town-versions-title effortless-towns:town-versions-summary effortless-towns:town-unsaved-row effortless-towns:town-save-hint effortless-towns:town-go-version effortless-towns:town-go-template effortless-towns:town-locked-row effortless-towns:town-current effortless-towns:town-says effortless-towns:town-pull effortless-towns:town-pull-title effortless-towns:town-pull-hint effortless-towns:town-pull-people effortless-towns:town-pull-kind effortless-towns:town-pull-go effortless-towns:town-pull-done effortless-towns:town-pull-none effortless-towns:town-avatars-title effortless-towns:town-avatars-summary effortless-towns:town-avatar-add effortless-towns:town-avatar-in effortless-towns:town-all-leave effortless-towns:town-rules-title effortless-towns:town-rules-summary effortless-towns:town-relationships-title effortless-towns:town-defined-title effortless-towns:town-defined-town-only effortless-towns:town-defined-town-only-hint effortless-towns:town-reads effortless-towns:town-touched-by effortless-towns:town-off-means effortless-towns:town-now effortless-towns:town-street-summary effortless-towns:town-all-versions effortless-towns:TownTexts-town-reset-done effortless-towns:pick-kind-relationship effortless-towns:pick-kind-values effortless-towns:pick-kind-rule effortless-towns:pick-kind-defined effortless-towns:pick-kind-setting effortless-towns:pick-kind-property effortless-towns:axiom-IsSymmetric effortless-towns:axiom-IsTransitive effortless-towns:axiom-IsIrreflexive effortless-towns:axiom-IsAsymmetric effortless-towns:axiom-InverseLabel effortless-towns:axiom-SubPropertyOf effortless-towns:axiom-DisjointWith effortless-towns:axiom-ChainOf effortless-towns:axiom-DomainClass effortless-towns:axiom-RangeClass effortless-towns:town-avatar-add-cap effortless-towns:town-group-other effortless-towns:town-group-carried effortless-towns:town-group-carried-about effortless-towns:town-carried-tag effortless-towns:town-carried-title effortless-towns:town-group-all effortless-towns:town-group-none effortless-towns:town-group-count effortless-towns:town-group-all-title effortless-towns:town-group-none-title effortless-towns:props-all-title effortless-towns:props-none-title effortless-towns:town-needs effortless-towns:town-needs-title effortless-towns:town-also-on effortless-towns:town-also-off effortless-towns:town-in-templates effortless-towns:town-in-no-template effortless-towns:town-needs-hover effortless-towns:street-settings-title effortless-towns:street-settings-open effortless-towns:street-settings-open-partial effortless-towns:street-settings-group-hint effortless-towns:street-settings-all effortless-towns:street-settings-none effortless-towns:street-settings-footer effortless-towns:street-settings-from-address effortless-towns:street-settings-other effortless-towns:pick-band-links effortless-towns:pick-band-rules effortless-towns:pick-band-classes effortless-towns:pick-locked effortless-towns:pick-ghost effortless-towns:pick-rule-acts effortless-towns:pick-class-reads effortless-towns:pick-class-setting effortless-towns:pick-sentence-inverse effortless-towns:pick-sentence-symmetric effortless-towns:pick-sentence-subproperty effortless-towns:pick-sentence-chain effortless-towns:pick-sentence-disjoint effortless-towns:pick-sentence-transitive effortless-towns:pick-sentence-domain effortless-towns:pick-sentence-subclass effortless-towns:town-button effortless-towns:town-button-open effortless-towns:street-settings-off-count effortless-towns:street-settings-turn-on effortless-towns:street-settings-off-badge ) .
 
 effortless-towns:Towns
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:appUser ; owl:someValuesFrom effortless-towns:AppUsers ] ;
@@ -2983,6 +3106,9 @@ effortless-towns:BigSchool a owl:NamedIndividual , effortless-towns:ClassDefinit
     effortless-towns:onInverse true ;
     effortless-towns:minCountFrom "Graphs.BigSchoolMinSize" ;
     effortless-towns:onClass "Student" ;
+    effortless-towns:switchField "BigSchoolIsOn" ;
+    effortless-towns:badge "big" ;
+    effortless-towns:pickGroup "school" ;
     effortless-towns:sortOrder 1 .
 
 effortless-towns:BigSchoolStudent a owl:NamedIndividual , effortless-towns:ClassDefinitions ;
@@ -2992,6 +3118,9 @@ effortless-towns:BigSchoolStudent a owl:NamedIndividual , effortless-towns:Class
     effortless-towns:meaning "Somebody who attends a big school." ;
     effortless-towns:onProperty effortless-towns:attends ;
     effortless-towns:someValuesFrom "BigSchool" ;
+    effortless-towns:switchField "BigSchoolStudentIsOn" ;
+    effortless-towns:badge "bus" ;
+    effortless-towns:pickGroup "school" ;
     effortless-towns:sortOrder 2 .
 
 effortless-towns:EmptyBuilding a owl:NamedIndividual , effortless-towns:ClassDefinitions ;
@@ -3004,6 +3133,9 @@ effortless-towns:EmptyBuilding a owl:NamedIndividual , effortless-towns:ClassDef
     effortless-towns:onInverse true ;
     effortless-towns:maxCount 0 ;
     effortless-towns:isClosedWorld true ;
+    effortless-towns:switchField "EmptyBuildingIsOn" ;
+    effortless-towns:badge "empty" ;
+    effortless-towns:pickGroup "school" ;
     effortless-towns:sortOrder 3 .
 
 # === Individuals: CompetencyQuestions ===
@@ -25781,7 +25913,7 @@ effortless-towns:byline-suffix a owl:NamedIndividual , effortless-towns:PageText
     effortless-towns:pageTextId "byline-suffix" ;
     effortless-towns:text "· Intentional Arrangement" .
 
-effortless-towns:title a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-title a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "title" ;
     effortless-towns:pageTextId "title" ;
     effortless-towns:text "A town’s facts form a knowledge graph" .
@@ -25801,7 +25933,7 @@ effortless-towns:link-article-url a owl:NamedIndividual , effortless-towns:PageT
     effortless-towns:pageTextId "link-article-url" ;
     effortless-towns:text "https://jessicatalisman.substack.com/p/what-is-an-ontology" .
 
-effortless-towns:key-stated a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-key-stated a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "key-stated" ;
     effortless-towns:pageTextId "key-stated" ;
     effortless-towns:text "a fact we stated" .
@@ -25821,7 +25953,7 @@ effortless-towns:key-individual a owl:NamedIndividual , effortless-towns:PageTex
     effortless-towns:pageTextId "key-individual" ;
     effortless-towns:text "an individual or value" .
 
-effortless-towns:key-help a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-key-help a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "key-help" ;
     effortless-towns:pageTextId "key-help" ;
     effortless-towns:text "Drag a circle to move it. Tap a circle or a line to read its facts and sources." .
@@ -25856,7 +25988,7 @@ effortless-towns:rules-heading a owl:NamedIndividual , effortless-towns:PageText
     effortless-towns:pageTextId "rules-heading" ;
     effortless-towns:text "Rules add facts to the graph" .
 
-effortless-towns:rules-hint a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-rules-hint a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "rules-hint" ;
     effortless-towns:pageTextId "rules-hint" ;
     effortless-towns:text "An inference is a new conclusion from facts and a rule. Reasoning means following rules step by step to reach or check conclusions. Here the rulebook does that work: each rule is a switch, and every conclusion is a formula." .
@@ -25911,7 +26043,7 @@ effortless-towns:form-replaced a owl:NamedIndividual , effortless-towns:PageText
     effortless-towns:pageTextId "form-replaced" ;
     effortless-towns:text "{subject} now has {kind} {value} in this page’s current record. The person’s identifier stays the same." .
 
-effortless-towns:remove a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-remove a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "remove" ;
     effortless-towns:pageTextId "remove" ;
     effortless-towns:text "Remove" .
@@ -26001,7 +26133,7 @@ effortless-towns:mode-tools a owl:NamedIndividual , effortless-towns:PageTexts ;
     effortless-towns:pageTextId "mode-tools" ;
     effortless-towns:text "With the rulebook tools" .
 
-effortless-towns:engine-label a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-engine-label a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "engine-label" ;
     effortless-towns:pageTextId "engine-label" ;
     effortless-towns:text "Computed by" .
@@ -26276,7 +26408,7 @@ effortless-towns:workbook-url a owl:NamedIndividual , effortless-towns:PageTexts
     effortless-towns:pageTextId "workbook-url" ;
     effortless-towns:text "/effortless-xlsx/effortless-towns.xlsx" .
 
-effortless-towns:credits-summary a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-credits-summary a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "credits-summary" ;
     effortless-towns:pageTextId "credits-summary" ;
     effortless-towns:text "Where the pictures come from" .
@@ -26621,7 +26753,7 @@ effortless-towns:kind-upload a owl:NamedIndividual , effortless-towns:PageTexts 
     effortless-towns:pageTextId "kind-upload" ;
     effortless-towns:text "reads a file you pick" .
 
-effortless-towns:version-label a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-version-label a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "version-label" ;
     effortless-towns:pageTextId "version-label" ;
     effortless-towns:text "Rulebook v{number}" .
@@ -27486,7 +27618,7 @@ effortless-towns:hood-incomplete a owl:NamedIndividual , effortless-towns:PageTe
     effortless-towns:pageTextId "hood-incomplete" ;
     effortless-towns:text "{count} more to conclude" .
 
-effortless-towns:incomplete-note a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-incomplete-note a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "incomplete-note" ;
     effortless-towns:pageTextId "incomplete-note" ;
     effortless-towns:text "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished." .
@@ -27886,7 +28018,7 @@ effortless-towns:bar-save-list-derived a owl:NamedIndividual , effortless-towns:
     effortless-towns:pageTextId "bar-save-list-derived" ;
     effortless-towns:text "and {count} rows the rules read, added or taken away to match" .
 
-effortless-towns:town-reset-done a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-town-reset-done a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "town-reset-done" ;
     effortless-towns:pageTextId "town-reset-done" ;
     effortless-towns:text "The town is {town} again: unsaved, so Undo takes it back." .
@@ -28291,7 +28423,7 @@ effortless-towns:settings-engine-hint a owl:NamedIndividual , effortless-towns:P
     effortless-towns:pageTextId "settings-engine-hint" ;
     effortless-towns:text "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other." .
 
-effortless-towns:town-open-title a owl:NamedIndividual , effortless-towns:PageTexts ;
+effortless-towns:PageTexts-town-open-title a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "town-open-title" ;
     effortless-towns:pageTextId "town-open-title" ;
     effortless-towns:text "Your town design" .
@@ -29126,6 +29258,142 @@ effortless-towns:home-house-deleted a owl:NamedIndividual , effortless-towns:Pag
     effortless-towns:pageTextId "home-house-deleted" ;
     effortless-towns:text "House v{number} of {label} is deleted." .
 
+# === Individuals: PickGroups ===
+
+effortless-towns:family a owl:NamedIndividual , effortless-towns:PickGroups ;
+    erb:key "family" ;
+    effortless-towns:pickGroupId "family" ;
+    effortless-towns:label "Family" ;
+    effortless-towns:description "Who is whose: parents, children, spouses, and what follows down the generations." ;
+    effortless-towns:sortOrder 1 .
+
+effortless-towns:friends a owl:NamedIndividual , effortless-towns:PickGroups ;
+    erb:key "friends" ;
+    effortless-towns:pickGroupId "friends" ;
+    effortless-towns:label "Friends and siblings" ;
+    effortless-towns:description "Links that hold both ways: who plays with whom, who fights whom." ;
+    effortless-towns:sortOrder 2 .
+
+effortless-towns:school a owl:NamedIndividual , effortless-towns:PickGroups ;
+    erb:key "school" ;
+    effortless-towns:pickGroupId "school" ;
+    effortless-towns:label "School" ;
+    effortless-towns:description "Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out." ;
+    effortless-towns:sortOrder 3 .
+
+effortless-towns:person a owl:NamedIndividual , effortless-towns:PickGroups ;
+    erb:key "person" ;
+    effortless-towns:pickGroupId "person" ;
+    effortless-towns:label "About a person" ;
+    effortless-towns:description "What a person says about themselves: an age, a color, an address, whether they juggle." ;
+    effortless-towns:sortOrder 4 .
+
+# === Individuals: PickLinks ===
+
+effortless-towns:rule-domain-produces-Student a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "rule:domain|produces|Student" ;
+    effortless-towns:pickLinkId "rule:domain|produces|Student" ;
+    effortless-towns:fromPick "rule:domain" ;
+    effortless-towns:relation "produces" ;
+    effortless-towns:toPick "Student" ;
+    effortless-towns:isRequired false .
+
+effortless-towns:rule-domain-produces-School a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "rule:domain|produces|School" ;
+    effortless-towns:pickLinkId "rule:domain|produces|School" ;
+    effortless-towns:fromPick "rule:domain" ;
+    effortless-towns:relation "produces" ;
+    effortless-towns:toPick "School" ;
+    effortless-towns:isRequired false .
+
+effortless-towns:class-EmptyBuilding-counts-attends a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:EmptyBuilding|counts|attends" ;
+    effortless-towns:pickLinkId "class:EmptyBuilding|counts|attends" ;
+    effortless-towns:fromPick "class:EmptyBuilding" ;
+    effortless-towns:relation "counts" ;
+    effortless-towns:toPick "attends" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:class-EmptyBuilding-needs-rule-domain a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:EmptyBuilding|needs|rule:domain" ;
+    effortless-towns:pickLinkId "class:EmptyBuilding|needs|rule:domain" ;
+    effortless-towns:fromPick "class:EmptyBuilding" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "rule:domain" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:class-BigSchool-counts-attends a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:BigSchool|counts|attends" ;
+    effortless-towns:pickLinkId "class:BigSchool|counts|attends" ;
+    effortless-towns:fromPick "class:BigSchool" ;
+    effortless-towns:relation "counts" ;
+    effortless-towns:toPick "attends" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:class-BigSchool-needs-rule-domain a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:BigSchool|needs|rule:domain" ;
+    effortless-towns:pickLinkId "class:BigSchool|needs|rule:domain" ;
+    effortless-towns:fromPick "class:BigSchool" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "rule:domain" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:class-BigSchool-reads-setting-BigSchoolMinSize a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:BigSchool|reads|setting:BigSchoolMinSize" ;
+    effortless-towns:pickLinkId "class:BigSchool|reads|setting:BigSchoolMinSize" ;
+    effortless-towns:fromPick "class:BigSchool" ;
+    effortless-towns:relation "reads" ;
+    effortless-towns:toPick "setting:BigSchoolMinSize" ;
+    effortless-towns:isRequired false .
+
+effortless-towns:class-BigSchoolStudent-reads-class-BigSchool a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:BigSchoolStudent|reads|class:BigSchool" ;
+    effortless-towns:pickLinkId "class:BigSchoolStudent|reads|class:BigSchool" ;
+    effortless-towns:fromPick "class:BigSchoolStudent" ;
+    effortless-towns:relation "reads" ;
+    effortless-towns:toPick "class:BigSchool" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:class-BigSchoolStudent-needs-class-BigSchool a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:BigSchoolStudent|needs|class:BigSchool" ;
+    effortless-towns:pickLinkId "class:BigSchoolStudent|needs|class:BigSchool" ;
+    effortless-towns:fromPick "class:BigSchoolStudent" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "class:BigSchool" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:isGrandparentOf-needs-rule-chain a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "isGrandparentOf|needs|rule:chain" ;
+    effortless-towns:pickLinkId "isGrandparentOf|needs|rule:chain" ;
+    effortless-towns:fromPick "isGrandparentOf" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "rule:chain" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:isGrandparentOf-reads-isParentOf a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "isGrandparentOf|reads|isParentOf" ;
+    effortless-towns:pickLinkId "isGrandparentOf|reads|isParentOf" ;
+    effortless-towns:fromPick "isGrandparentOf" ;
+    effortless-towns:relation "reads" ;
+    effortless-towns:toPick "isParentOf" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:isAncestorOf-needs-rule-subproperty a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "isAncestorOf|needs|rule:subproperty" ;
+    effortless-towns:pickLinkId "isAncestorOf|needs|rule:subproperty" ;
+    effortless-towns:fromPick "isAncestorOf" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "rule:subproperty" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:isAncestorOf-needs-rule-transitive a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "isAncestorOf|needs|rule:transitive" ;
+    effortless-towns:pickLinkId "isAncestorOf|needs|rule:transitive" ;
+    effortless-towns:fromPick "isAncestorOf" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "rule:transitive" ;
+    effortless-towns:isRequired true .
+
 # === Individuals: PortraitAliases ===
 
 effortless-towns:otto a owl:NamedIndividual , effortless-towns:PortraitAliases ;
@@ -29473,6 +29741,7 @@ effortless-towns:isParentOf a owl:NamedIndividual , effortless-towns:Properties 
     effortless-towns:isOutOfOntology false ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "family" ;
+    effortless-towns:lineage "above" ;
     effortless-towns:sortOrder 1 .
 
 effortless-towns:isChildOf a owl:NamedIndividual , effortless-towns:Properties ;
@@ -29487,6 +29756,7 @@ effortless-towns:isChildOf a owl:NamedIndividual , effortless-towns:Properties ;
     effortless-towns:isOutOfOntology false ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "family" ;
+    effortless-towns:lineage "below" ;
     effortless-towns:sortOrder 2 .
 
 effortless-towns:isSpouseOf a owl:NamedIndividual , effortless-towns:Properties ;
@@ -29529,6 +29799,7 @@ effortless-towns:attends a owl:NamedIndividual , effortless-towns:Properties ;
     effortless-towns:isOutOfOntology false ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "school" ;
+    effortless-towns:inverseWording "is attended by" ;
     effortless-towns:domainClass effortless-towns:Student ;
     effortless-towns:rangeClass effortless-towns:School ;
     effortless-towns:sortOrder 5 ;
@@ -29605,6 +29876,7 @@ effortless-towns:isGrandparentOf a owl:NamedIndividual , effortless-towns:Proper
     effortless-towns:isOutOfOntology false ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "family" ;
+    effortless-towns:inverseWording "is grandchild of" ;
     effortless-towns:sortOrder 9 .
 
 effortless-towns:isA a owl:NamedIndividual , effortless-towns:Properties ;
@@ -29633,6 +29905,7 @@ effortless-towns:isAncestorOf a owl:NamedIndividual , effortless-towns:Propertie
     effortless-towns:isOutOfOntology false ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "family" ;
+    effortless-towns:inverseWording "is descendant of" ;
     effortless-towns:sortOrder 11 .
 
 effortless-towns:hasFavoriteColor a owl:NamedIndividual , effortless-towns:Properties ;
@@ -30068,7 +30341,11 @@ effortless-towns:Rules-inverse a owl:NamedIndividual , effortless-towns:Rules ;
     effortless-towns:explanation "A parent link also gives a child link between the same two people." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 1 ;
-    effortless-towns:isAddition false .
+    effortless-towns:isAddition false ;
+    effortless-towns:glyph "⇄" ;
+    effortless-towns:pickGroup "family" ;
+    effortless-towns:axiomColumn "InverseLabel" ;
+    effortless-towns:isRequired true .
 
 effortless-towns:Rules-symmetric a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "symmetric" ;
@@ -30077,7 +30354,11 @@ effortless-towns:Rules-symmetric a owl:NamedIndividual , effortless-towns:Rules 
     effortless-towns:explanation "A friend link or a spouse link is true for both people." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 2 ;
-    effortless-towns:isAddition false .
+    effortless-towns:isAddition false ;
+    effortless-towns:glyph "↔" ;
+    effortless-towns:pickGroup "friends" ;
+    effortless-towns:axiomColumn "IsSymmetric" ;
+    effortless-towns:isRequired true .
 
 effortless-towns:Rules-chain a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "chain" ;
@@ -30086,7 +30367,11 @@ effortless-towns:Rules-chain a owl:NamedIndividual , effortless-towns:Rules ;
     effortless-towns:explanation "A parent of a parent is a grandparent." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 4 ;
-    effortless-towns:isAddition false .
+    effortless-towns:isAddition false ;
+    effortless-towns:glyph "∘" ;
+    effortless-towns:pickGroup "family" ;
+    effortless-towns:axiomColumn "ChainOf" ;
+    effortless-towns:isRequired false .
 
 effortless-towns:Rules-domain a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "domain" ;
@@ -30095,7 +30380,11 @@ effortless-towns:Rules-domain a owl:NamedIndividual , effortless-towns:Rules ;
     effortless-towns:explanation "An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 3 ;
-    effortless-towns:isAddition false .
+    effortless-towns:isAddition false ;
+    effortless-towns:glyph "⇥" ;
+    effortless-towns:pickGroup "school" ;
+    effortless-towns:axiomColumn "DomainClass, RangeClass" ;
+    effortless-towns:isRequired true .
 
 effortless-towns:Rules-disjoint a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "disjoint" ;
@@ -30104,7 +30393,11 @@ effortless-towns:Rules-disjoint a owl:NamedIndividual , effortless-towns:Rules ;
     effortless-towns:explanation "In this example, no person is both the parent and the spouse of the same person." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 5 ;
-    effortless-towns:isAddition false .
+    effortless-towns:isAddition false ;
+    effortless-towns:glyph "⊥" ;
+    effortless-towns:pickGroup "family" ;
+    effortless-towns:axiomColumn "DisjointWith" ;
+    effortless-towns:isRequired false .
 
 effortless-towns:Rules-subproperty a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "subproperty" ;
@@ -30113,7 +30406,11 @@ effortless-towns:Rules-subproperty a owl:NamedIndividual , effortless-towns:Rule
     effortless-towns:explanation "A parent is also an ancestor." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 6 ;
-    effortless-towns:isAddition true .
+    effortless-towns:isAddition true ;
+    effortless-towns:glyph "⊂" ;
+    effortless-towns:pickGroup "family" ;
+    effortless-towns:axiomColumn "SubPropertyOf" ;
+    effortless-towns:isRequired false .
 
 effortless-towns:Rules-transitive a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "transitive" ;
@@ -30122,7 +30419,11 @@ effortless-towns:Rules-transitive a owl:NamedIndividual , effortless-towns:Rules
     effortless-towns:explanation "An ancestor of an ancestor is an ancestor." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 7 ;
-    effortless-towns:isAddition true .
+    effortless-towns:isAddition true ;
+    effortless-towns:glyph "⁺" ;
+    effortless-towns:pickGroup "family" ;
+    effortless-towns:axiomColumn "IsTransitive" ;
+    effortless-towns:isRequired false .
 
 effortless-towns:Rules-subclass a owl:NamedIndividual , effortless-towns:Rules ;
     erb:key "subclass" ;
@@ -30131,7 +30432,11 @@ effortless-towns:Rules-subclass a owl:NamedIndividual , effortless-towns:Rules ;
     effortless-towns:explanation "A member of a class is a member of the class it is a kind of." ;
     effortless-towns:isEnabled true ;
     effortless-towns:sortOrder 8 ;
-    effortless-towns:isAddition true .
+    effortless-towns:isAddition true ;
+    effortless-towns:glyph "⊑" ;
+    effortless-towns:pickGroup "school" ;
+    effortless-towns:axiomColumn "SubClassOf" ;
+    effortless-towns:isRequired false .
 
 # === Individuals: ScenarioDepartures ===
 
@@ -41834,8 +42139,8 @@ effortless-towns:street a owl:NamedIndividual , effortless-towns:Stops ;
     effortless-towns:chipLabel "Street" ;
     effortless-towns:shows "A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts." ;
     effortless-towns:adds "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself." ;
-    effortless-towns:editorPath "/sdlaf-model/street/" ;
-    effortless-towns:form "sdlaf" .
+    effortless-towns:editorPath "/v2/street/" ;
+    effortless-towns:form "tables" .
 
 effortless-towns:graph a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "graph" ;
@@ -41939,6 +42244,121 @@ effortless-towns:Stops-docs a owl:NamedIndividual , effortless-towns:Stops ;
     effortless-towns:adds "Nothing: this stop is only read." ;
     effortless-towns:editorPath "/town-docs/documentation.html" ;
     effortless-towns:form "tables" .
+
+# === Individuals: StreetFeatureGroups ===
+
+effortless-towns:outAndAbout a owl:NamedIndividual , effortless-towns:StreetFeatureGroups ;
+    erb:key "outAndAbout" ;
+    effortless-towns:streetFeatureGroupId "outAndAbout" ;
+    effortless-towns:label "Out and about" ;
+    effortless-towns:description "What people do on the street: play, juggle, fight." ;
+    effortless-towns:sortOrder 1 .
+
+effortless-towns:whoTheyAre a owl:NamedIndividual , effortless-towns:StreetFeatureGroups ;
+    erb:key "whoTheyAre" ;
+    effortless-towns:streetFeatureGroupId "whoTheyAre" ;
+    effortless-towns:label "Who they are" ;
+    effortless-towns:description "What a person's picture and house say about them: a color, an address, a cap." ;
+    effortless-towns:sortOrder 2 .
+
+effortless-towns:schools a owl:NamedIndividual , effortless-towns:StreetFeatureGroups ;
+    erb:key "schools" ;
+    effortless-towns:streetFeatureGroupId "schools" ;
+    effortless-towns:label "Schools" ;
+    effortless-towns:description "Whether children go to school, and how schools are drawn: big, with a bus, or empty." ;
+    effortless-towns:sortOrder 3 .
+
+# === Individuals: StreetFeatures ===
+
+effortless-towns:friendsPlay a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "friendsPlay" ;
+    effortless-towns:streetFeatureId "friendsPlay" ;
+    effortless-towns:label "Friends play at the park" ;
+    effortless-towns:description "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of." ;
+    effortless-towns:streetFeatureGroup effortless-towns:outAndAbout ;
+    effortless-towns:switchField "StreetFriendsPlayIsOn" ;
+    effortless-towns:sortOrder 1 .
+
+effortless-towns:juggler a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "juggler" ;
+    effortless-towns:streetFeatureId "juggler" ;
+    effortless-towns:label "A juggler juggles" ;
+    effortless-towns:description "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends." ;
+    effortless-towns:streetFeatureGroup effortless-towns:outAndAbout ;
+    effortless-towns:switchField "StreetJugglerIsOn" ;
+    effortless-towns:sortOrder 2 .
+
+effortless-towns:siblingFights a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "siblingFights" ;
+    effortless-towns:streetFeatureId "siblingFights" ;
+    effortless-towns:label "Siblings fight at night" ;
+    effortless-towns:description "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of." ;
+    effortless-towns:streetFeatureGroup effortless-towns:outAndAbout ;
+    effortless-towns:switchField "StreetSiblingFightsIsOn" ;
+    effortless-towns:sortOrder 3 .
+
+effortless-towns:favoriteColor a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "favoriteColor" ;
+    effortless-towns:streetFeatureId "favoriteColor" ;
+    effortless-towns:label "A favorite color rings a picture" ;
+    effortless-towns:description "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color." ;
+    effortless-towns:streetFeatureGroup effortless-towns:whoTheyAre ;
+    effortless-towns:switchField "StreetFavoriteColorIsOn" ;
+    effortless-towns:sortOrder 4 .
+
+effortless-towns:address a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "address" ;
+    effortless-towns:streetFeatureId "address" ;
+    effortless-towns:label "A physical address is a house plate" ;
+    effortless-towns:description "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address." ;
+    effortless-towns:streetFeatureGroup effortless-towns:whoTheyAre ;
+    effortless-towns:switchField "StreetAddressIsOn" ;
+    effortless-towns:sortOrder 5 .
+
+effortless-towns:studentCap a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "studentCap" ;
+    effortless-towns:streetFeatureId "studentCap" ;
+    effortless-towns:label "A student wears a graduation cap" ;
+    effortless-towns:description "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student." ;
+    effortless-towns:streetFeatureGroup effortless-towns:whoTheyAre ;
+    effortless-towns:switchField "StreetStudentCapIsOn" ;
+    effortless-towns:sortOrder 6 .
+
+effortless-towns:goToSchool a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "goToSchool" ;
+    effortless-towns:streetFeatureId "goToSchool" ;
+    effortless-towns:label "Children go to school" ;
+    effortless-towns:description "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school." ;
+    effortless-towns:streetFeatureGroup effortless-towns:schools ;
+    effortless-towns:switchField "StreetGoToSchoolIsOn" ;
+    effortless-towns:sortOrder 7 .
+
+effortless-towns:bigSchool a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "bigSchool" ;
+    effortless-towns:streetFeatureId "bigSchool" ;
+    effortless-towns:label "A big school is drawn big, with the BIG sign" ;
+    effortless-towns:description "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school." ;
+    effortless-towns:streetFeatureGroup effortless-towns:schools ;
+    effortless-towns:switchField "StreetBigSchoolIsOn" ;
+    effortless-towns:sortOrder 8 .
+
+effortless-towns:schoolBus a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "schoolBus" ;
+    effortless-towns:streetFeatureId "schoolBus" ;
+    effortless-towns:label "The big school's bus" ;
+    effortless-towns:description "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school." ;
+    effortless-towns:streetFeatureGroup effortless-towns:schools ;
+    effortless-towns:switchField "StreetSchoolBusIsOn" ;
+    effortless-towns:sortOrder 9 .
+
+effortless-towns:emptySchool a owl:NamedIndividual , effortless-towns:StreetFeatures ;
+    erb:key "emptySchool" ;
+    effortless-towns:streetFeatureId "emptySchool" ;
+    effortless-towns:label "The EMPTY sign" ;
+    effortless-towns:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
+    effortless-towns:streetFeatureGroup effortless-towns:schools ;
+    effortless-towns:switchField "StreetEmptySchoolIsOn" ;
+    effortless-towns:sortOrder 10 .
 
 # === Individuals: Things ===
 
@@ -42055,7 +42475,8 @@ effortless-towns:Student a owl:NamedIndividual , effortless-towns:Things ;
     effortless-towns:kind_Things "class" ;
     effortless-towns:sortOrder 10 ;
     effortless-towns:subClassOf "Person" ;
-    effortless-towns:isCarried false .
+    effortless-towns:isCarried false ;
+    effortless-towns:badge "student" .
 
 effortless-towns:Teacher a owl:NamedIndividual , effortless-towns:Things ;
     erb:key "Teacher" ;
@@ -42124,6 +42545,1743 @@ effortless-towns:emoji-town a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
     effortless-towns:sortOrder 5 .
+
+# === Individuals: TownTexts ===
+
+effortless-towns:TownTexts-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "title" ;
+    effortless-towns:townTextId "title" ;
+    effortless-towns:text "The town, from the other side of the coin" .
+
+effortless-towns:lede a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "lede" ;
+    effortless-towns:townTextId "lede" ;
+    effortless-towns:text "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it." .
+
+effortless-towns:TownTexts-engine-label a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "engine-label" ;
+    effortless-towns:townTextId "engine-label" ;
+    effortless-towns:text "Computed by" .
+
+effortless-towns:engine-ms a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "engine-ms" ;
+    effortless-towns:townTextId "engine-ms" ;
+    effortless-towns:text "{ms} ms" .
+
+effortless-towns:compare a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "compare" ;
+    effortless-towns:townTextId "compare" ;
+    effortless-towns:text "Compare the engines" .
+
+effortless-towns:compare-running a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "compare-running" ;
+    effortless-towns:townTextId "compare-running" ;
+    effortless-towns:text "Comparing every engine's answers on these rows…" .
+
+effortless-towns:compare-agree a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "compare-agree" ;
+    effortless-towns:townTextId "compare-agree" ;
+    effortless-towns:text "{engines} engines agree on all {cells} computed values." .
+
+effortless-towns:compare-differ a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "compare-differ" ;
+    effortless-towns:townTextId "compare-differ" ;
+    effortless-towns:text "{count} of {cells} computed values differ between the engines." .
+
+effortless-towns:save-clean a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "save-clean" ;
+    effortless-towns:townTextId "save-clean" ;
+    effortless-towns:text "Saved" .
+
+effortless-towns:save-dirty a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "save-dirty" ;
+    effortless-towns:townTextId "save-dirty" ;
+    effortless-towns:text "Save {count} changes" .
+
+effortless-towns:saved-model a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "saved-model" ;
+    effortless-towns:townTextId "saved-model" ;
+    effortless-towns:text "{rows} rows of the model were saved to {file}." .
+
+effortless-towns:TownTexts-version-label a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "version-label" ;
+    effortless-towns:townTextId "version-label" ;
+    effortless-towns:text "Version {number} · {hash}" .
+
+effortless-towns:world-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-title" ;
+    effortless-towns:townTextId "world-title" ;
+    effortless-towns:text "The town" .
+
+effortless-towns:rules-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "rules-title" ;
+    effortless-towns:townTextId "rules-title" ;
+    effortless-towns:text "Talisman's five rules" .
+
+effortless-towns:TownTexts-rules-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "rules-hint" ;
+    effortless-towns:townTextId "rules-hint" ;
+    effortless-towns:text "Switch one on and see what it concludes." .
+
+effortless-towns:inferences-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "inferences-title" ;
+    effortless-towns:townTextId "inferences-title" ;
+    effortless-towns:text "What follows" .
+
+effortless-towns:inferences-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "inferences-hint" ;
+    effortless-towns:townTextId "inferences-hint" ;
+    effortless-towns:text "Facts nobody stated, concluded by the rules that are on." .
+
+effortless-towns:defined-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "defined-title" ;
+    effortless-towns:townTextId "defined-title" ;
+    effortless-towns:text "What is defined" .
+
+effortless-towns:stated-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stated-title" ;
+    effortless-towns:townTextId "stated-title" ;
+    effortless-towns:text "What is stated" .
+
+effortless-towns:none-concluded a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "none-concluded" ;
+    effortless-towns:townTextId "none-concluded" ;
+    effortless-towns:text "Nothing is concluded yet. Switch a rule on." .
+
+effortless-towns:contradiction a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "contradiction" ;
+    effortless-towns:townTextId "contradiction" ;
+    effortless-towns:text "Contradiction: {sentence}." .
+
+effortless-towns:concluded-tag a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "concluded-tag" ;
+    effortless-towns:townTextId "concluded-tag" ;
+    effortless-towns:text "concluded" .
+
+effortless-towns:class-stated a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-stated" ;
+    effortless-towns:townTextId "class-stated" ;
+    effortless-towns:text "Stated. Click to take the statement back." .
+
+effortless-towns:class-concluded a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-concluded" ;
+    effortless-towns:townTextId "class-concluded" ;
+    effortless-towns:text "Concluded by the Domain and range rule, not stated. Click to state it." .
+
+effortless-towns:class-off a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-off" ;
+    effortless-towns:townTextId "class-off" ;
+    effortless-towns:text "Not known. Click to state it." .
+
+effortless-towns:record-current a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-current" ;
+    effortless-towns:townTextId "record-current" ;
+    effortless-towns:text "In effect: the latest one stated. Click the value to switch it off." .
+
+effortless-towns:record-replaced a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-replaced" ;
+    effortless-towns:townTextId "record-replaced" ;
+    effortless-towns:text "Replaced by a later one. Click the value to switch it off." .
+
+effortless-towns:record-off a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-off" ;
+    effortless-towns:townTextId "record-off" ;
+    effortless-towns:text "Switched off. Click the value to switch it on." .
+
+effortless-towns:tools-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tools-title" ;
+    effortless-towns:townTextId "tools-title" ;
+    effortless-towns:text "The model's own rulebook" .
+
+effortless-towns:tool-editor a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tool-editor" ;
+    effortless-towns:townTextId "tool-editor" ;
+    effortless-towns:text "Rulebook editor" .
+
+effortless-towns:tool-docs a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tool-docs" ;
+    effortless-towns:townTextId "tool-docs" ;
+    effortless-towns:text "Documentation" .
+
+effortless-towns:tool-explainer a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tool-explainer" ;
+    effortless-towns:townTextId "tool-explainer" ;
+    effortless-towns:text "Explainer: any value, down to the facts it came from" .
+
+effortless-towns:tool-file a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tool-file" ;
+    effortless-towns:townTextId "tool-file" ;
+    effortless-towns:text "The rulebook file" .
+
+effortless-towns:tab-people a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tab-people" ;
+    effortless-towns:townTextId "tab-people" ;
+    effortless-towns:text "People and places" .
+
+effortless-towns:tab-relationships a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tab-relationships" ;
+    effortless-towns:townTextId "tab-relationships" ;
+    effortless-towns:text "Relationships" .
+
+effortless-towns:tab-model a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tab-model" ;
+    effortless-towns:townTextId "tab-model" ;
+    effortless-towns:text "The whole model" .
+
+effortless-towns:new-person-label a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "new-person-label" ;
+    effortless-towns:townTextId "new-person-label" ;
+    effortless-towns:text "Someone new in town:" .
+
+effortless-towns:new-person-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "new-person-button" ;
+    effortless-towns:townTextId "new-person-button" ;
+    effortless-towns:text "Add" .
+
+effortless-towns:already-here a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "already-here" ;
+    effortless-towns:townTextId "already-here" ;
+    effortless-towns:text "{name} is already in town." .
+
+effortless-towns:name-label a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "name-label" ;
+    effortless-towns:townTextId "name-label" ;
+    effortless-towns:text "Name" .
+
+effortless-towns:add-fact-what a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-what" ;
+    effortless-towns:townTextId "add-fact-what" ;
+    effortless-towns:text "What to state" .
+
+effortless-towns:add-fact-placeholder a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-placeholder" ;
+    effortless-towns:townTextId "add-fact-placeholder" ;
+    effortless-towns:text "who, or what value" .
+
+effortless-towns:add-fact-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-button" ;
+    effortless-towns:townTextId "add-fact-button" ;
+    effortless-towns:text "State it" .
+
+effortless-towns:same-person a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "same-person" ;
+    effortless-towns:townTextId "same-person" ;
+    effortless-towns:text "A link needs two different individuals." .
+
+effortless-towns:not-a-number a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "not-a-number" ;
+    effortless-towns:townTextId "not-a-number" ;
+    effortless-towns:text "{value} is not a number, and {field} is one." .
+
+effortless-towns:details-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "details-button" ;
+    effortless-towns:townTextId "details-button" ;
+    effortless-towns:text "Everything known" .
+
+effortless-towns:details-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "details-title" ;
+    effortless-towns:townTextId "details-title" ;
+    effortless-towns:text "Everything the model knows about {name}" .
+
+effortless-towns:details-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "details-hint" ;
+    effortless-towns:townTextId "details-hint" ;
+    effortless-towns:text "Grouped by how it is known. Only what has a value is listed." .
+
+effortless-towns:detail-raw a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-raw" ;
+    effortless-towns:townTextId "detail-raw" ;
+    effortless-towns:text "Stated" .
+
+effortless-towns:detail-relationship a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-relationship" ;
+    effortless-towns:townTextId "detail-relationship" ;
+    effortless-towns:text "Linked" .
+
+effortless-towns:detail-lookup a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-lookup" ;
+    effortless-towns:townTextId "detail-lookup" ;
+    effortless-towns:text "Looked up" .
+
+effortless-towns:detail-aggregation a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-aggregation" ;
+    effortless-towns:townTextId "detail-aggregation" ;
+    effortless-towns:text "Rolled up" .
+
+effortless-towns:detail-calculated a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-calculated" ;
+    effortless-towns:townTextId "detail-calculated" ;
+    effortless-towns:text "Worked out" .
+
+effortless-towns:TownTexts-remove a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "remove" ;
+    effortless-towns:townTextId "remove" ;
+    effortless-towns:text "Remove" .
+
+effortless-towns:remove-person a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "remove-person" ;
+    effortless-towns:townTextId "remove-person" ;
+    effortless-towns:text "Leave town" .
+
+effortless-towns:close a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "close" ;
+    effortless-towns:townTextId "close" ;
+    effortless-towns:text "Close" .
+
+effortless-towns:add-row a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-row" ;
+    effortless-towns:townTextId "add-row" ;
+    effortless-towns:text "Add" .
+
+effortless-towns:relationships-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "relationships-hint" ;
+    effortless-towns:townTextId "relationships-hint" ;
+    effortless-towns:text "Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once." .
+
+effortless-towns:model-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "model-hint" ;
+    effortless-towns:townTextId "model-hint" ;
+    effortless-towns:text "Every table of the model. A stored cell can be edited here; a computed one shows its formula when you point at it." .
+
+effortless-towns:kind-raw a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kind-raw" ;
+    effortless-towns:townTextId "kind-raw" ;
+    effortless-towns:text "stored" .
+
+effortless-towns:kind-relationship a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kind-relationship" ;
+    effortless-towns:townTextId "kind-relationship" ;
+    effortless-towns:text "link" .
+
+effortless-towns:kind-lookup a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kind-lookup" ;
+    effortless-towns:townTextId "kind-lookup" ;
+    effortless-towns:text "lookup" .
+
+effortless-towns:kind-aggregation a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kind-aggregation" ;
+    effortless-towns:townTextId "kind-aggregation" ;
+    effortless-towns:text "rollup" .
+
+effortless-towns:kind-calculated a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kind-calculated" ;
+    effortless-towns:townTextId "kind-calculated" ;
+    effortless-towns:text "formula" .
+
+effortless-towns:kind-closure a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kind-closure" ;
+    effortless-towns:townTextId "kind-closure" ;
+    effortless-towns:text "closure" .
+
+effortless-towns:value-yes a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "value-yes" ;
+    effortless-towns:townTextId "value-yes" ;
+    effortless-towns:text "yes" .
+
+effortless-towns:value-no a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "value-no" ;
+    effortless-towns:townTextId "value-no" ;
+    effortless-towns:text "no" .
+
+effortless-towns:export-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "export-button" ;
+    effortless-towns:townTextId "export-button" ;
+    effortless-towns:text "Export to Excel" .
+
+effortless-towns:export-running a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "export-running" ;
+    effortless-towns:townTextId "export-running" ;
+    effortless-towns:text "Exporting ({seconds} s)…" .
+
+effortless-towns:export-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "export-done" ;
+    effortless-towns:townTextId "export-done" ;
+    effortless-towns:text "The workbook is in your downloads: every table of the model, formulas included." .
+
+effortless-towns:import-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "import-button" ;
+    effortless-towns:townTextId "import-button" ;
+    effortless-towns:text "Import from Excel" .
+
+effortless-towns:import-running a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "import-running" ;
+    effortless-towns:townTextId "import-running" ;
+    effortless-towns:text "Importing ({seconds} s)…" .
+
+effortless-towns:imported-model a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "imported-model" ;
+    effortless-towns:townTextId "imported-model" ;
+    effortless-towns:text "The workbook was read. Rows of Talisman's ontology changed to match it: {rows}." .
+
+effortless-towns:import-stale a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "import-stale" ;
+    effortless-towns:townTextId "import-stale" ;
+    effortless-towns:text "The facts changed while the workbook was being read, so it was not loaded. Import it again." .
+
+effortless-towns:import-schema a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "import-schema" ;
+    effortless-towns:townTextId "import-schema" ;
+    effortless-towns:text "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook." .
+
+effortless-towns:imported-linkml a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "imported-linkml" ;
+    effortless-towns:townTextId "imported-linkml" ;
+    effortless-towns:text "The LinkML data was read. Rows of Talisman's ontology changed to match it: {rows}." .
+
+effortless-towns:import-stale-linkml a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "import-stale-linkml" ;
+    effortless-towns:townTextId "import-stale-linkml" ;
+    effortless-towns:text "The facts changed while the LinkML data was being read, so it was not loaded. Import it again." .
+
+effortless-towns:aria-views a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "aria-views" ;
+    effortless-towns:townTextId "aria-views" ;
+    effortless-towns:text "Views of the town" .
+
+effortless-towns:aria-tabs a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "aria-tabs" ;
+    effortless-towns:townTextId "aria-tabs" ;
+    effortless-towns:text "What to show" .
+
+effortless-towns:aria-town a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "aria-town" ;
+    effortless-towns:townTextId "aria-town" ;
+    effortless-towns:text "The town, its graph and its rules" .
+
+effortless-towns:aria-graph a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "aria-graph" ;
+    effortless-towns:townTextId "aria-graph" ;
+    effortless-towns:text "The town as a graph. {summary}." .
+
+effortless-towns:TownTexts-key-stated a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "key-stated" ;
+    effortless-towns:townTextId "key-stated" ;
+    effortless-towns:text "stated by someone" .
+
+effortless-towns:key-concluded a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "key-concluded" ;
+    effortless-towns:townTextId "key-concluded" ;
+    effortless-towns:text "concluded by a rule" .
+
+effortless-towns:key-contradiction a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "key-contradiction" ;
+    effortless-towns:townTextId "key-contradiction" ;
+    effortless-towns:text "a contradiction" .
+
+effortless-towns:TownTexts-key-help a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "key-help" ;
+    effortless-towns:townTextId "key-help" ;
+    effortless-towns:text "Tap someone to find their profile. Drag to move them. Drag one person onto another to link them; click a link to change or remove it." .
+
+effortless-towns:stated-tag a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stated-tag" ;
+    effortless-towns:townTextId "stated-tag" ;
+    effortless-towns:text "stated" .
+
+effortless-towns:concluded-by a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "concluded-by" ;
+    effortless-towns:townTextId "concluded-by" ;
+    effortless-towns:text "Concluded by the {rule} rule." .
+
+effortless-towns:rule-effects a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "rule-effects" ;
+    effortless-towns:townTextId "rule-effects" ;
+    effortless-towns:text "What the {rule} rule concludes right now" .
+
+effortless-towns:show-in-graph a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "show-in-graph" ;
+    effortless-towns:townTextId "show-in-graph" ;
+    effortless-towns:text "Show {name} in the graph" .
+
+effortless-towns:numbers-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "numbers-title" ;
+    effortless-towns:townTextId "numbers-title" ;
+    effortless-towns:text "The town in numbers" .
+
+effortless-towns:add-fact-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-title" ;
+    effortless-towns:townTextId "add-fact-title" ;
+    effortless-towns:text "State a fact" .
+
+effortless-towns:add-fact-who a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-who" ;
+    effortless-towns:townTextId "add-fact-who" ;
+    effortless-towns:text "Who" .
+
+effortless-towns:add-fact-whom a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-whom" ;
+    effortless-towns:townTextId "add-fact-whom" ;
+    effortless-towns:text "Whom" .
+
+effortless-towns:add-property-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-title" ;
+    effortless-towns:townTextId "add-property-title" ;
+    effortless-towns:text "Add a property" .
+
+effortless-towns:add-property-name a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-name" ;
+    effortless-towns:townTextId "add-property-name" ;
+    effortless-towns:text "name it, like favorite color" .
+
+effortless-towns:add-property-text a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-text" ;
+    effortless-towns:townTextId "add-property-text" ;
+    effortless-towns:text "text" .
+
+effortless-towns:add-property-number a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-number" ;
+    effortless-towns:townTextId "add-property-number" ;
+    effortless-towns:text "number" .
+
+effortless-towns:add-property-person a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-person" ;
+    effortless-towns:townTextId "add-property-person" ;
+    effortless-towns:text "another person or place" .
+
+effortless-towns:add-property-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-button" ;
+    effortless-towns:townTextId "add-property-button" ;
+    effortless-towns:text "Add property" .
+
+effortless-towns:add-property-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-property-done" ;
+    effortless-towns:townTextId "add-property-done" ;
+    effortless-towns:text "{name} is a property of the town now: every card can state it" .
+
+effortless-towns:graph-clear a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "graph-clear" ;
+    effortless-towns:townTextId "graph-clear" ;
+    effortless-towns:text "Clear graph" .
+
+effortless-towns:graph-clear-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "graph-clear-title" ;
+    effortless-towns:townTextId "graph-clear-title" ;
+    effortless-towns:text "Switch every stated fact off. Everybody stays in town." .
+
+effortless-towns:graph-cleared a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "graph-cleared" ;
+    effortless-towns:townTextId "graph-cleared" ;
+    effortless-towns:text "Every fact is off" .
+
+effortless-towns:leave-all a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-all" ;
+    effortless-towns:townTextId "leave-all" ;
+    effortless-towns:text "Everyone leaves town" .
+
+effortless-towns:leave-all-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-all-title" ;
+    effortless-towns:townTextId "leave-all-title" ;
+    effortless-towns:text "Take everybody out of the town. Undo brings them back." .
+
+effortless-towns:leave-all-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-all-done" ;
+    effortless-towns:townTextId "leave-all-done" ;
+    effortless-towns:text "Everyone has left town" .
+
+effortless-towns:leave-all-confirm a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-all-confirm" ;
+    effortless-towns:townTextId "leave-all-confirm" ;
+    effortless-towns:text "Take all {count} out of town? Undo brings them back." .
+
+effortless-towns:leave-all-yes a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-all-yes" ;
+    effortless-towns:townTextId "leave-all-yes" ;
+    effortless-towns:text "Yes, everyone leaves" .
+
+effortless-towns:leave-all-cancel a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-all-cancel" ;
+    effortless-towns:townTextId "leave-all-cancel" ;
+    effortless-towns:text "Cancel" .
+
+effortless-towns:join-open a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "join-open" ;
+    effortless-towns:townTextId "join-open" ;
+    effortless-towns:text "Move to town" .
+
+effortless-towns:join-link-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "join-link-title" ;
+    effortless-towns:townTextId "join-link-title" ;
+    effortless-towns:text "Who joins the town, linked from {name}?" .
+
+effortless-towns:join-none a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "join-none" ;
+    effortless-towns:townTextId "join-none" ;
+    effortless-towns:text "Everybody who could join is in town already" .
+
+effortless-towns:join-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "join-title" ;
+    effortless-towns:townTextId "join-title" ;
+    effortless-towns:text "Could join the town: click a portrait to add them" .
+
+effortless-towns:join-add a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "join-add" ;
+    effortless-towns:townTextId "join-add" ;
+    effortless-towns:text "Add {name} to the town" .
+
+effortless-towns:join-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "join-done" ;
+    effortless-towns:townTextId "join-done" ;
+    effortless-towns:text "{name} has joined the town" .
+
+effortless-towns:portrait-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "portrait-title" ;
+    effortless-towns:townTextId "portrait-title" ;
+    effortless-towns:text "Change the portrait" .
+
+effortless-towns:portrait-none a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "portrait-none" ;
+    effortless-towns:townTextId "portrait-none" ;
+    effortless-towns:text "No portrait" .
+
+effortless-towns:portrait-address a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "portrait-address" ;
+    effortless-towns:townTextId "portrait-address" ;
+    effortless-towns:text "or the address of an image" .
+
+effortless-towns:portrait-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "portrait-button" ;
+    effortless-towns:townTextId "portrait-button" ;
+    effortless-towns:text "Use this image" .
+
+effortless-towns:portrait-bad-address a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "portrait-bad-address" ;
+    effortless-towns:townTextId "portrait-bad-address" ;
+    effortless-towns:text "That is no image address: it starts with http:// or https://" .
+
+effortless-towns:add-fact-value a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "add-fact-value" ;
+    effortless-towns:townTextId "add-fact-value" ;
+    effortless-towns:text "What value" .
+
+effortless-towns:group-Parenthoods a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Parenthoods" ;
+    effortless-towns:townTextId "group-Parenthoods" ;
+    effortless-towns:text "Family" .
+
+effortless-towns:group-Grandparenthoods a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Grandparenthoods" ;
+    effortless-towns:townTextId "group-Grandparenthoods" ;
+    effortless-towns:text "Family" .
+
+effortless-towns:group-Marriages a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Marriages" ;
+    effortless-towns:townTextId "group-Marriages" ;
+    effortless-towns:text "Family" .
+
+effortless-towns:group-Friendships a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Friendships" ;
+    effortless-towns:townTextId "group-Friendships" ;
+    effortless-towns:text "Friends" .
+
+effortless-towns:group-Enrollments a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Enrollments" ;
+    effortless-towns:townTextId "group-Enrollments" ;
+    effortless-towns:text "School" .
+
+effortless-towns:group-GradeLevelRecords a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-GradeLevelRecords" ;
+    effortless-towns:townTextId "group-GradeLevelRecords" ;
+    effortless-towns:text "School" .
+
+effortless-towns:group-RoleRecords a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-RoleRecords" ;
+    effortless-towns:townTextId "group-RoleRecords" ;
+    effortless-towns:text "School" .
+
+effortless-towns:group-Individuals a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Individuals" ;
+    effortless-towns:townTextId "group-Individuals" ;
+    effortless-towns:text "About" .
+
+effortless-towns:stat-ChildCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-ChildCount" ;
+    effortless-towns:townTextId "stat-ChildCount" ;
+    effortless-towns:text "Children" .
+
+effortless-towns:stat-ParentCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-ParentCount" ;
+    effortless-towns:townTextId "stat-ParentCount" ;
+    effortless-towns:text "Parents" .
+
+effortless-towns:stat-GrandchildCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-GrandchildCount" ;
+    effortless-towns:townTextId "stat-GrandchildCount" ;
+    effortless-towns:text "Grandchildren" .
+
+effortless-towns:stat-GrandparentCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-GrandparentCount" ;
+    effortless-towns:townTextId "stat-GrandparentCount" ;
+    effortless-towns:text "Grandparents" .
+
+effortless-towns:stat-DescendantCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-DescendantCount" ;
+    effortless-towns:townTextId "stat-DescendantCount" ;
+    effortless-towns:text "Descendants" .
+
+effortless-towns:stat-AncestorCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-AncestorCount" ;
+    effortless-towns:townTextId "stat-AncestorCount" ;
+    effortless-towns:text "Ancestors" .
+
+effortless-towns:stat-SpouseCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-SpouseCount" ;
+    effortless-towns:townTextId "stat-SpouseCount" ;
+    effortless-towns:text "Spouses" .
+
+effortless-towns:stat-FriendCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-FriendCount" ;
+    effortless-towns:townTextId "stat-FriendCount" ;
+    effortless-towns:text "Friends" .
+
+effortless-towns:stat-SchoolCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-SchoolCount" ;
+    effortless-towns:townTextId "stat-SchoolCount" ;
+    effortless-towns:text "Schools" .
+
+effortless-towns:stat-StudentCount a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-StudentCount" ;
+    effortless-towns:townTextId "stat-StudentCount" ;
+    effortless-towns:text "Students" .
+
+effortless-towns:stat-ChildCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-ChildCount-one" ;
+    effortless-towns:townTextId "stat-ChildCount-one" ;
+    effortless-towns:text "Child" .
+
+effortless-towns:stat-ParentCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-ParentCount-one" ;
+    effortless-towns:townTextId "stat-ParentCount-one" ;
+    effortless-towns:text "Parent" .
+
+effortless-towns:stat-GrandchildCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-GrandchildCount-one" ;
+    effortless-towns:townTextId "stat-GrandchildCount-one" ;
+    effortless-towns:text "Grandchild" .
+
+effortless-towns:stat-GrandparentCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-GrandparentCount-one" ;
+    effortless-towns:townTextId "stat-GrandparentCount-one" ;
+    effortless-towns:text "Grandparent" .
+
+effortless-towns:stat-DescendantCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-DescendantCount-one" ;
+    effortless-towns:townTextId "stat-DescendantCount-one" ;
+    effortless-towns:text "Descendant" .
+
+effortless-towns:stat-AncestorCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-AncestorCount-one" ;
+    effortless-towns:townTextId "stat-AncestorCount-one" ;
+    effortless-towns:text "Ancestor" .
+
+effortless-towns:stat-SpouseCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-SpouseCount-one" ;
+    effortless-towns:townTextId "stat-SpouseCount-one" ;
+    effortless-towns:text "Spouse" .
+
+effortless-towns:stat-FriendCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-FriendCount-one" ;
+    effortless-towns:townTextId "stat-FriendCount-one" ;
+    effortless-towns:text "Friend" .
+
+effortless-towns:stat-SchoolCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-SchoolCount-one" ;
+    effortless-towns:townTextId "stat-SchoolCount-one" ;
+    effortless-towns:text "School" .
+
+effortless-towns:stat-StudentCount-one a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "stat-StudentCount-one" ;
+    effortless-towns:townTextId "stat-StudentCount-one" ;
+    effortless-towns:text "Student" .
+
+effortless-towns:count-CountOfPeople a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "count-CountOfPeople" ;
+    effortless-towns:townTextId "count-CountOfPeople" ;
+    effortless-towns:text "in the class Person" .
+
+effortless-towns:count-CountOfSchools a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "count-CountOfSchools" ;
+    effortless-towns:townTextId "count-CountOfSchools" ;
+    effortless-towns:text "in the class School" .
+
+effortless-towns:record-tag-current a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-tag-current" ;
+    effortless-towns:townTextId "record-tag-current" ;
+    effortless-towns:text "in effect" .
+
+effortless-towns:record-tag-replaced a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-tag-replaced" ;
+    effortless-towns:townTextId "record-tag-replaced" ;
+    effortless-towns:text "replaced" .
+
+effortless-towns:record-tag-off a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-tag-off" ;
+    effortless-towns:townTextId "record-tag-off" ;
+    effortless-towns:text "switched off" .
+
+effortless-towns:record-on a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "record-on" ;
+    effortless-towns:townTextId "record-on" ;
+    effortless-towns:text "Switched on" .
+
+effortless-towns:pairs-none a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pairs-none" ;
+    effortless-towns:townTextId "pairs-none" ;
+    effortless-towns:text "Candidates that conclude nothing right now" .
+
+effortless-towns:pair-from a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pair-from" ;
+    effortless-towns:townTextId "pair-from" ;
+    effortless-towns:text "From {upper} and {lower}." .
+
+effortless-towns:no-rows a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "no-rows" ;
+    effortless-towns:townTextId "no-rows" ;
+    effortless-towns:text "No rows yet." .
+
+effortless-towns:model-index a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "model-index" ;
+    effortless-towns:townTextId "model-index" ;
+    effortless-towns:text "Jump to a table:" .
+
+effortless-towns:TownTexts-credits-summary a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "credits-summary" ;
+    effortless-towns:townTextId "credits-summary" ;
+    effortless-towns:text "Picture credits" .
+
+effortless-towns:credits-note a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "credits-note" ;
+    effortless-towns:townTextId "credits-note" ;
+    effortless-towns:text "The portraits are drawn by the app from the town's own description of each face and place." .
+
+effortless-towns:reset-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "reset-button" ;
+    effortless-towns:townTextId "reset-button" ;
+    effortless-towns:text "Reset to version 1" .
+
+effortless-towns:reset-confirm a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "reset-confirm" ;
+    effortless-towns:townTextId "reset-confirm" ;
+    effortless-towns:text "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too." .
+
+effortless-towns:detail-other a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-other" ;
+    effortless-towns:townTextId "detail-other" ;
+    effortless-towns:text "Stated, with no column of its own" .
+
+effortless-towns:detail-other-rule a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "detail-other-rule" ;
+    effortless-towns:townTextId "detail-other-rule" ;
+    effortless-towns:text "Her property {property}: an other fact here until it gets a column or a table of its own." .
+
+effortless-towns:rules-added-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "rules-added-title" ;
+    effortless-towns:townTextId "rules-added-title" ;
+    effortless-towns:text "Three more rules, added by this rebuild" .
+
+effortless-towns:TownTexts-incomplete-note a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "incomplete-note" ;
+    effortless-towns:townTextId "incomplete-note" ;
+    effortless-towns:text "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete." .
+
+effortless-towns:group-Ancestries a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "group-Ancestries" ;
+    effortless-towns:townTextId "group-Ancestries" ;
+    effortless-towns:text "Family" .
+
+effortless-towns:grid-candidates a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "grid-candidates" ;
+    effortless-towns:townTextId "grid-candidates" ;
+    effortless-towns:text "{count} candidate rows" .
+
+effortless-towns:ontology-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-hint" ;
+    effortless-towns:townTextId "ontology-hint" ;
+    effortless-towns:text "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once." .
+
+effortless-towns:ontology-download-owl a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-download-owl" ;
+    effortless-towns:townTextId "ontology-download-owl" ;
+    effortless-towns:text "Download the town's model as OWL (read only)" .
+
+effortless-towns:ontology-download-shacl a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-download-shacl" ;
+    effortless-towns:townTextId "ontology-download-shacl" ;
+    effortless-towns:text "Download its SHACL checks" .
+
+effortless-towns:ontology-terms-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-terms-title" ;
+    effortless-towns:townTextId "ontology-terms-title" ;
+    effortless-towns:text "Properties, and where each came from" .
+
+effortless-towns:ontology-terms-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-terms-hint" ;
+    effortless-towns:townTextId "ontology-terms-hint" ;
+    effortless-towns:text "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a table of links, such as the parenthoods, makes a property, with what the model says it means." .
+
+effortless-towns:ontology-worlds-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-worlds-title" ;
+    effortless-towns:townTextId "ontology-worlds-title" ;
+    effortless-towns:text "Two readings of the same town" .
+
+effortless-towns:ontology-worlds-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "ontology-worlds-hint" ;
+    effortless-towns:townTextId "ontology-worlds-hint" ;
+    effortless-towns:text "The open world (OWL 2 RL): what is not stated is not known, and conclusions only add. The closed world (SHACL over the rows in hand): what is not there counts as not there." .
+
+effortless-towns:cases-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "cases-title" ;
+    effortless-towns:townTextId "cases-title" ;
+    effortless-towns:text "Open world and closed world, case by case" .
+
+effortless-towns:cases-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "cases-hint" ;
+    effortless-towns:townTextId "cases-hint" ;
+    effortless-towns:text "Each case makes its change on a copy of the town (the town itself is not changed) and asks both readings." .
+
+effortless-towns:onto-links a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-links" ;
+    effortless-towns:townTextId "onto-links" ;
+    effortless-towns:text "links two things" .
+
+effortless-towns:onto-holds a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-holds" ;
+    effortless-towns:townTextId "onto-holds" ;
+    effortless-towns:text "holds a value" .
+
+effortless-towns:onto-functional a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-functional" ;
+    effortless-towns:townTextId "onto-functional" ;
+    effortless-towns:text "functional (one cell)" .
+
+effortless-towns:onto-one-current a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-one-current" ;
+    effortless-towns:townTextId "onto-one-current" ;
+    effortless-towns:text "one current value (a check)" .
+
+effortless-towns:onto-symmetric a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-symmetric" ;
+    effortless-towns:townTextId "onto-symmetric" ;
+    effortless-towns:text "symmetric" .
+
+effortless-towns:onto-transitive a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-transitive" ;
+    effortless-towns:townTextId "onto-transitive" ;
+    effortless-towns:text "transitive" .
+
+effortless-towns:onto-inverse a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-inverse" ;
+    effortless-towns:townTextId "onto-inverse" ;
+    effortless-towns:text "inverse of {first}" .
+
+effortless-towns:onto-subproperty a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-subproperty" ;
+    effortless-towns:townTextId "onto-subproperty" ;
+    effortless-towns:text "narrower than {first}" .
+
+effortless-towns:onto-chain a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-chain" ;
+    effortless-towns:townTextId "onto-chain" ;
+    effortless-towns:text "chain of {first} then {second}" .
+
+effortless-towns:onto-disjoint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-disjoint" ;
+    effortless-towns:townTextId "onto-disjoint" ;
+    effortless-towns:text "never with {first}" .
+
+effortless-towns:onto-domain a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-domain" ;
+    effortless-towns:townTextId "onto-domain" ;
+    effortless-towns:text "said of a {class}" .
+
+effortless-towns:onto-range a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-range" ;
+    effortless-towns:townTextId "onto-range" ;
+    effortless-towns:text "links to a {class}" .
+
+effortless-towns:onto-from a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-from" ;
+    effortless-towns:townTextId "onto-from" ;
+    effortless-towns:text "From: {from}" .
+
+effortless-towns:onto-edit-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-edit-hint" ;
+    effortless-towns:townTextId "onto-edit-hint" ;
+    effortless-towns:text "To change what a table or a field means in the ontology, edit its row under The whole model." .
+
+effortless-towns:world-open a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-open" ;
+    effortless-towns:townTextId "world-open" ;
+    effortless-towns:text "Open world (OWL 2 RL)" .
+
+effortless-towns:world-closed a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-closed" ;
+    effortless-towns:townTextId "world-closed" ;
+    effortless-towns:text "Closed world (SHACL, as stated)" .
+
+effortless-towns:world-closed-after a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-closed-after" ;
+    effortless-towns:townTextId "world-closed-after" ;
+    effortless-towns:text "Closed world, after the open-world conclusions are added" .
+
+effortless-towns:world-consistent a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-consistent" ;
+    effortless-towns:townTextId "world-consistent" ;
+    effortless-towns:text "Consistent; {count} facts concluded." .
+
+effortless-towns:world-inconsistent a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-inconsistent" ;
+    effortless-towns:townTextId "world-inconsistent" ;
+    effortless-towns:text "Inconsistent: a rule that ends in a contradiction fired." .
+
+effortless-towns:world-concluded a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-concluded" ;
+    effortless-towns:townTextId "world-concluded" ;
+    effortless-towns:text "The {count} conclusions" .
+
+effortless-towns:world-no-violations a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "world-no-violations" ;
+    effortless-towns:townTextId "world-no-violations" ;
+    effortless-towns:text "No violations." .
+
+effortless-towns:case-ask a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-ask" ;
+    effortless-towns:townTextId "case-ask" ;
+    effortless-towns:text "Ask both worlds" .
+
+effortless-towns:case-asking a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-asking" ;
+    effortless-towns:townTextId "case-asking" ;
+    effortless-towns:text "Asking both worlds..." .
+
+effortless-towns:case-nothing a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-nothing" ;
+    effortless-towns:townTextId "case-nothing" ;
+    effortless-towns:text "Nothing." .
+
+effortless-towns:case-edits a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-edits" ;
+    effortless-towns:townTextId "case-edits" ;
+    effortless-towns:text "On a copy of the town, with {count} change(s):" .
+
+effortless-towns:case-as-is a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-as-is" ;
+    effortless-towns:townTextId "case-as-is" ;
+    effortless-towns:text "The town as it is." .
+
+effortless-towns:case-added a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-added" ;
+    effortless-towns:townTextId "case-added" ;
+    effortless-towns:text "Concluded now that was not before" .
+
+effortless-towns:case-gone a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-gone" ;
+    effortless-towns:townTextId "case-gone" ;
+    effortless-towns:text "No longer concluded" .
+
+effortless-towns:case-violations-now a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "case-violations-now" ;
+    effortless-towns:townTextId "case-violations-now" ;
+    effortless-towns:text "Violations" .
+
+effortless-towns:link-menu-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-menu-title" ;
+    effortless-towns:townTextId "link-menu-title" ;
+    effortless-towns:text "What is {s} to {o}?" .
+
+effortless-towns:link-change-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-change-title" ;
+    effortless-towns:townTextId "link-change-title" ;
+    effortless-towns:text "{sentence}: change it to" .
+
+effortless-towns:link-remove a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-remove" ;
+    effortless-towns:townTextId "link-remove" ;
+    effortless-towns:text "Remove this link" .
+
+effortless-towns:link-cancel a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-cancel" ;
+    effortless-towns:townTextId "link-cancel" ;
+    effortless-towns:text "Cancel" .
+
+effortless-towns:owl-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "owl-title" ;
+    effortless-towns:townTextId "owl-title" ;
+    effortless-towns:text "The end of the line: the town as OWL and SHACL" .
+
+effortless-towns:owl-lede a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "owl-lede" ;
+    effortless-towns:townTextId "owl-lede" ;
+    effortless-towns:text "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow." .
+
+effortless-towns:owl-files-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "owl-files-title" ;
+    effortless-towns:townTextId "owl-files-title" ;
+    effortless-towns:text "The files themselves" .
+
+effortless-towns:onto-irreflexive a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-irreflexive" ;
+    effortless-towns:townTextId "onto-irreflexive" ;
+    effortless-towns:text "irreflexive: nobody to themselves" .
+
+effortless-towns:onto-asymmetric a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "onto-asymmetric" ;
+    effortless-towns:townTextId "onto-asymmetric" ;
+    effortless-towns:text "asymmetric: never both ways" .
+
+effortless-towns:class-name-BigSchool a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-name-BigSchool" ;
+    effortless-towns:townTextId "class-name-BigSchool" ;
+    effortless-towns:text "Big school" .
+
+effortless-towns:class-name-BigSchoolStudent a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-name-BigSchoolStudent" ;
+    effortless-towns:townTextId "class-name-BigSchoolStudent" ;
+    effortless-towns:text "At a big school" .
+
+effortless-towns:class-name-EmptyBuilding a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-name-EmptyBuilding" ;
+    effortless-towns:townTextId "class-name-EmptyBuilding" ;
+    effortless-towns:text "Empty building" .
+
+effortless-towns:class-defined a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "class-defined" ;
+    effortless-towns:townTextId "class-defined" ;
+    effortless-towns:text "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it." .
+
+effortless-towns:defined-tag a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "defined-tag" ;
+    effortless-towns:townTextId "defined-tag" ;
+    effortless-towns:text "defined" .
+
+effortless-towns:setting-BigSchoolMinSize a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "setting-BigSchoolMinSize" ;
+    effortless-towns:townTextId "setting-BigSchoolMinSize" ;
+    effortless-towns:text "Big School Min Size:" .
+
+effortless-towns:settings-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "settings-title" ;
+    effortless-towns:townTextId "settings-title" ;
+    effortless-towns:text "The town's settings: values the rules read, never lines of code" .
+
+effortless-towns:link-instead a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-instead" ;
+    effortless-towns:townTextId "link-instead" ;
+    effortless-towns:text "{sentence}, instead of {old}" .
+
+effortless-towns:bench-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "bench-title" ;
+    effortless-towns:townTextId "bench-title" ;
+    effortless-towns:text "Not linked to anyone yet: drag from the ring around one of them to somebody" .
+
+effortless-towns:key-help-graph a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "key-help-graph" ;
+    effortless-towns:townTextId "key-help-graph" ;
+    effortless-towns:text "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts." .
+
+effortless-towns:node-edit a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "node-edit" ;
+    effortless-towns:townTextId "node-edit" ;
+    effortless-towns:text "Edit {name} and their facts" .
+
+effortless-towns:link-retarget a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-retarget" ;
+    effortless-towns:townTextId "link-retarget" ;
+    effortless-towns:text "{start} someone else:" .
+
+effortless-towns:tables-rows a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tables-rows" ;
+    effortless-towns:townTextId "tables-rows" ;
+    effortless-towns:text "{count} rows" .
+
+effortless-towns:tables-hidden a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tables-hidden" ;
+    effortless-towns:townTextId "tables-hidden" ;
+    effortless-towns:text "{count} candidate rows that nothing uses are not shown" .
+
+effortless-towns:tables-filter a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tables-filter" ;
+    effortless-towns:townTextId "tables-filter" ;
+    effortless-towns:text "Only the rows in use" .
+
+effortless-towns:tables-own a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tables-own" ;
+    effortless-towns:townTextId "tables-own" ;
+    effortless-towns:text "The town" .
+
+effortless-towns:tables-other a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "tables-other" ;
+    effortless-towns:townTextId "tables-other" ;
+    effortless-towns:text "Behind the page" .
+
+effortless-towns:link-from a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "link-from" ;
+    effortless-towns:townTextId "link-from" ;
+    effortless-towns:text "Drag from this ring to somebody to link {name} to them" .
+
+effortless-towns:follows-resize a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "follows-resize" ;
+    effortless-towns:townTextId "follows-resize" ;
+    effortless-towns:text "Drag to give What follows more or less room; double-click to put it back" .
+
+effortless-towns:pop-help a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pop-help" ;
+    effortless-towns:townTextId "pop-help" ;
+    effortless-towns:text "How to edit the graph" .
+
+effortless-towns:town-open a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-open" ;
+    effortless-towns:townTextId "town-open" ;
+    effortless-towns:text "Town v{number}" .
+
+effortless-towns:TownTexts-town-open-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-open-title" ;
+    effortless-towns:townTextId "town-open-title" ;
+    effortless-towns:text "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place." .
+
+effortless-towns:town-resets-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-resets-title" ;
+    effortless-towns:townTextId "town-resets-title" ;
+    effortless-towns:text "Start again from" .
+
+effortless-towns:town-properties-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-properties-title" ;
+    effortless-towns:townTextId "town-properties-title" ;
+    effortless-towns:text "Properties (a fact can be stated with)" .
+
+effortless-towns:leave-town a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-town" ;
+    effortless-towns:townTextId "leave-town" ;
+    effortless-towns:text "Leave town: nobody, no properties, no rules" .
+
+effortless-towns:leave-town-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-town-title" ;
+    effortless-towns:townTextId "leave-town-title" ;
+    effortless-towns:text "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back." .
+
+effortless-towns:leave-town-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "leave-town-done" ;
+    effortless-towns:townTextId "leave-town-done" ;
+    effortless-towns:text "The town is empty: add people, properties and rules back from here" .
+
+effortless-towns:town-features-note a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-features-note" ;
+    effortless-towns:townTextId "town-features-note" ;
+    effortless-towns:text "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. The switches are saved with the town's versions." .
+
+effortless-towns:town-setting-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-setting-title" ;
+    effortless-towns:townTextId "town-setting-title" ;
+    effortless-towns:text "A big school has at least {count} students" .
+
+effortless-towns:town-setting-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-setting-hint" ;
+    effortless-towns:townTextId "town-setting-hint" ;
+    effortless-towns:text "The town's one big choice: Reasoning.BigSchoolMinSize, a value the rules read, never a line of code. Big school reads it. Part of every version." .
+
+effortless-towns:town-versions-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-versions-title" ;
+    effortless-towns:townTextId "town-versions-title" ;
+    effortless-towns:text "Versions" .
+
+effortless-towns:town-versions-summary a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-versions-summary" ;
+    effortless-towns:townTextId "town-versions-summary" ;
+    effortless-towns:text "v{number} · {name}" .
+
+effortless-towns:town-unsaved-row a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-unsaved-row" ;
+    effortless-towns:townTextId "town-unsaved-row" ;
+    effortless-towns:text "Unsaved ({count} changes) → v{number}" .
+
+effortless-towns:town-save-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-save-hint" ;
+    effortless-towns:townTextId "town-save-hint" ;
+    effortless-towns:text "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws." .
+
+effortless-towns:town-go-version a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-go-version" ;
+    effortless-towns:townTextId "town-go-version" ;
+    effortless-towns:text "Switch to version {number}: exactly that town, with all of its settings." .
+
+effortless-towns:town-go-template a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-go-template" ;
+    effortless-towns:townTextId "town-go-template" ;
+    effortless-towns:text "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo." .
+
+effortless-towns:town-locked-row a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-locked-row" ;
+    effortless-towns:townTextId "town-locked-row" ;
+    effortless-towns:text "Save or discard the unsaved changes first." .
+
+effortless-towns:town-current a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-current" ;
+    effortless-towns:townTextId "town-current" ;
+    effortless-towns:text "current" .
+
+effortless-towns:town-says a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-says" ;
+    effortless-towns:townTextId "town-says" ;
+    effortless-towns:text "{people} people · {facts} facts · {rules} of {ruleCount} rules · {props} of {propCount} relationships · big ≥ {min}" .
+
+effortless-towns:town-pull a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull" ;
+    effortless-towns:townTextId "town-pull" ;
+    effortless-towns:text "Pull facts…" .
+
+effortless-towns:town-pull-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-title" ;
+    effortless-towns:townTextId "town-pull-title" ;
+    effortless-towns:text "Pull facts from v{number}" .
+
+effortless-towns:town-pull-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-hint" ;
+    effortless-towns:townTextId "town-pull-hint" ;
+    effortless-towns:text "Only the kinds ticked are taken: those facts of v{number} replace today's of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered." .
+
+effortless-towns:town-pull-people a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-people" ;
+    effortless-towns:townTextId "town-pull-people" ;
+    effortless-towns:text "People: whoever v{number} has in the town joins" .
+
+effortless-towns:town-pull-kind a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-kind" ;
+    effortless-towns:townTextId "town-pull-kind" ;
+    effortless-towns:text "{label} ({count})" .
+
+effortless-towns:town-pull-go a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-go" ;
+    effortless-towns:townTextId "town-pull-go" ;
+    effortless-towns:text "Pull" .
+
+effortless-towns:town-pull-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-done" ;
+    effortless-towns:townTextId "town-pull-done" ;
+    effortless-towns:text "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back." .
+
+effortless-towns:town-pull-none a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-pull-none" ;
+    effortless-towns:townTextId "town-pull-none" ;
+    effortless-towns:text "Tick at least one kind of fact." .
+
+effortless-towns:town-avatars-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-avatars-title" ;
+    effortless-towns:townTextId "town-avatars-title" ;
+    effortless-towns:text "Avatars" .
+
+effortless-towns:town-avatars-summary a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-avatars-summary" ;
+    effortless-towns:townTextId "town-avatars-summary" ;
+    effortless-towns:text "{inTown} of {count} in town" .
+
+effortless-towns:town-avatar-add a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-avatar-add" ;
+    effortless-towns:townTextId "town-avatar-add" ;
+    effortless-towns:text "Add {name} to the town" .
+
+effortless-towns:town-avatar-in a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-avatar-in" ;
+    effortless-towns:townTextId "town-avatar-in" ;
+    effortless-towns:text "{name} is in the town (leave from the pencil on the card)" .
+
+effortless-towns:town-all-leave a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-all-leave" ;
+    effortless-towns:townTextId "town-all-leave" ;
+    effortless-towns:text "all leave" .
+
+effortless-towns:town-rules-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-rules-title" ;
+    effortless-towns:townTextId "town-rules-title" ;
+    effortless-towns:text "Pick rules" .
+
+effortless-towns:town-rules-summary a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-rules-summary" ;
+    effortless-towns:townTextId "town-rules-summary" ;
+    effortless-towns:text "{rulesOn} of {rules} rules · {propsOn} of {props} relationships · {definedOn} of {defined} classes" .
+
+effortless-towns:town-relationships-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-relationships-title" ;
+    effortless-towns:townTextId "town-relationships-title" ;
+    effortless-towns:text "Relationships and values (a fact can be stated with)" .
+
+effortless-towns:town-defined-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-defined-title" ;
+    effortless-towns:townTextId "town-defined-title" ;
+    effortless-towns:text "Defined classes (the town works them out, nobody states them)" .
+
+effortless-towns:town-defined-town-only a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-defined-town-only" ;
+    effortless-towns:townTextId "town-defined-town-only" ;
+    effortless-towns:text "town only" .
+
+effortless-towns:town-defined-town-only-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-defined-town-only-hint" ;
+    effortless-towns:townTextId "town-defined-town-only-hint" ;
+    effortless-towns:text "Not in the OWL: absence cannot be concluded in an open world. The town alone defines it." .
+
+effortless-towns:town-reads a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-reads" ;
+    effortless-towns:townTextId "town-reads" ;
+    effortless-towns:text "Reads: {what}" .
+
+effortless-towns:town-touched-by a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-touched-by" ;
+    effortless-towns:townTextId "town-touched-by" ;
+    effortless-towns:text "Touched by the {rules} rule(s)" .
+
+effortless-towns:town-off-means a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-off-means" ;
+    effortless-towns:townTextId "town-off-means" ;
+    effortless-towns:text "Off: its facts are kept and none is in effect." .
+
+effortless-towns:town-now a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-now" ;
+    effortless-towns:townTextId "town-now" ;
+    effortless-towns:text "Right now: {count}" .
+
+effortless-towns:town-street-summary a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-street-summary" ;
+    effortless-towns:townTextId "town-street-summary" ;
+    effortless-towns:text "{on} of {count} · picture, not ontology" .
+
+effortless-towns:town-all-versions a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-all-versions" ;
+    effortless-towns:townTextId "town-all-versions" ;
+    effortless-towns:text "All versions →" .
+
+effortless-towns:TownTexts-town-reset-done a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-reset-done" ;
+    effortless-towns:townTextId "town-reset-done" ;
+    effortless-towns:text "The town is {town} again: unsaved, so Undo takes it back." .
+
+effortless-towns:pick-kind-relationship a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-kind-relationship" ;
+    effortless-towns:townTextId "pick-kind-relationship" ;
+    effortless-towns:text "a relationship: a row of {table} per link, {subject} → {object}" .
+
+effortless-towns:pick-kind-values a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-kind-values" ;
+    effortless-towns:townTextId "pick-kind-values" ;
+    effortless-towns:text "a property with a value: a row of {table} per statement, the one stated last current" .
+
+effortless-towns:pick-kind-rule a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-kind-rule" ;
+    effortless-towns:townTextId "pick-kind-rule" ;
+    effortless-towns:text "a rule: {field}" .
+
+effortless-towns:pick-kind-defined a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-kind-defined" ;
+    effortless-towns:townTextId "pick-kind-defined" ;
+    effortless-towns:text "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on" .
+
+effortless-towns:pick-kind-setting a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-kind-setting" ;
+    effortless-towns:townTextId "pick-kind-setting" ;
+    effortless-towns:text "a setting: {field}, a value the rules read, never a line of code" .
+
+effortless-towns:pick-kind-property a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-kind-property" ;
+    effortless-towns:townTextId "pick-kind-property" ;
+    effortless-towns:text "a property of her ontology with no table of its own: its facts are other facts" .
+
+effortless-towns:axiom-IsSymmetric a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-IsSymmetric" ;
+    effortless-towns:townTextId "axiom-IsSymmetric" ;
+    effortless-towns:text "symmetric: true for both" .
+
+effortless-towns:axiom-IsTransitive a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-IsTransitive" ;
+    effortless-towns:townTextId "axiom-IsTransitive" ;
+    effortless-towns:text "transitive: carries along itself" .
+
+effortless-towns:axiom-IsIrreflexive a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-IsIrreflexive" ;
+    effortless-towns:townTextId "axiom-IsIrreflexive" ;
+    effortless-towns:text "irreflexive: never to oneself" .
+
+effortless-towns:axiom-IsAsymmetric a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-IsAsymmetric" ;
+    effortless-towns:townTextId "axiom-IsAsymmetric" ;
+    effortless-towns:text "asymmetric: never both ways" .
+
+effortless-towns:axiom-InverseLabel a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-InverseLabel" ;
+    effortless-towns:townTextId "axiom-InverseLabel" ;
+    effortless-towns:text "inverse: {value}" .
+
+effortless-towns:axiom-SubPropertyOf a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-SubPropertyOf" ;
+    effortless-towns:townTextId "axiom-SubPropertyOf" ;
+    effortless-towns:text "a subproperty of {value}" .
+
+effortless-towns:axiom-DisjointWith a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-DisjointWith" ;
+    effortless-towns:townTextId "axiom-DisjointWith" ;
+    effortless-towns:text "disjoint with {value}" .
+
+effortless-towns:axiom-ChainOf a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-ChainOf" ;
+    effortless-towns:townTextId "axiom-ChainOf" ;
+    effortless-towns:text "the chain {value}" .
+
+effortless-towns:axiom-DomainClass a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-DomainClass" ;
+    effortless-towns:townTextId "axiom-DomainClass" ;
+    effortless-towns:text "domain {value}" .
+
+effortless-towns:axiom-RangeClass a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "axiom-RangeClass" ;
+    effortless-towns:townTextId "axiom-RangeClass" ;
+    effortless-towns:text "range {value}" .
+
+effortless-towns:town-avatar-add-cap a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-avatar-add-cap" ;
+    effortless-towns:townTextId "town-avatar-add-cap" ;
+    effortless-towns:text "+ Add" .
+
+effortless-towns:town-group-other a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-other" ;
+    effortless-towns:townTextId "town-group-other" ;
+    effortless-towns:text "Other" .
+
+effortless-towns:town-group-carried a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-carried" ;
+    effortless-towns:townTextId "town-group-carried" ;
+    effortless-towns:text "Carried with this town" .
+
+effortless-towns:town-group-carried-about a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-carried-about" ;
+    effortless-towns:townTextId "town-group-carried-about" ;
+    effortless-towns:text "Kinds of fact this town brought that the platform does not model: no rule reads them and the street draws nothing for them. They are kept with the town. Tick one and it is on the graph as a plain link." .
+
+effortless-towns:town-carried-tag a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-carried-tag" ;
+    effortless-towns:townTextId "town-carried-tag" ;
+    effortless-towns:text "carried" .
+
+effortless-towns:town-carried-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-carried-title" ;
+    effortless-towns:townTextId "town-carried-title" ;
+    effortless-towns:text "{what} came with this town. The platform has no rule, table or drawing for it: it is kept as the town said it, and goes out again with the town." .
+
+effortless-towns:town-group-all a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-all" ;
+    effortless-towns:townTextId "town-group-all" ;
+    effortless-towns:text "All" .
+
+effortless-towns:town-group-none a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-none" ;
+    effortless-towns:townTextId "town-group-none" ;
+    effortless-towns:text "None" .
+
+effortless-towns:town-group-count a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-count" ;
+    effortless-towns:townTextId "town-group-count" ;
+    effortless-towns:text "{on} of {count}" .
+
+effortless-towns:town-group-all-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-all-title" ;
+    effortless-towns:townTextId "town-group-all-title" ;
+    effortless-towns:text "Switch on everything in {group}: its relationships, its rules and its classes, and what they need." .
+
+effortless-towns:town-group-none-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-group-none-title" ;
+    effortless-towns:townTextId "town-group-none-title" ;
+    effortless-towns:text "Switch off everything in {group}." .
+
+effortless-towns:props-all-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "props-all-title" ;
+    effortless-towns:townTextId "props-all-title" ;
+    effortless-towns:text "Switch on every relationship and class listed here, with the rules each needs." .
+
+effortless-towns:props-none-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "props-none-title" ;
+    effortless-towns:townTextId "props-none-title" ;
+    effortless-towns:text "Switch off every relationship and class listed here. The rules stay as they are." .
+
+effortless-towns:town-needs a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-needs" ;
+    effortless-towns:townTextId "town-needs" ;
+    effortless-towns:text "needs {rules}" .
+
+effortless-towns:town-needs-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-needs-title" ;
+    effortless-towns:townTextId "town-needs-title" ;
+    effortless-towns:text "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on." .
+
+effortless-towns:town-also-on a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-also-on" ;
+    effortless-towns:townTextId "town-also-on" ;
+    effortless-towns:text "Also switched on: {rules} (it is what {what} needs)." .
+
+effortless-towns:town-also-off a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-also-off" ;
+    effortless-towns:townTextId "town-also-off" ;
+    effortless-towns:text "{rules} went off with {what}: nothing switched on needs it any more." .
+
+effortless-towns:town-in-templates a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-in-templates" ;
+    effortless-towns:townTextId "town-in-templates" ;
+    effortless-towns:text "In the templates: {names}" .
+
+effortless-towns:town-in-no-template a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-in-no-template" ;
+    effortless-towns:townTextId "town-in-no-template" ;
+    effortless-towns:text "In no template but the full town" .
+
+effortless-towns:town-needs-hover a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-needs-hover" ;
+    effortless-towns:townTextId "town-needs-hover" ;
+    effortless-towns:text "This relationship is incomplete without {rules}: ticking it switches {rules} on too." .
+
+effortless-towns:street-settings-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-title" ;
+    effortless-towns:townTextId "street-settings-title" ;
+    effortless-towns:text "Street settings" .
+
+effortless-towns:street-settings-open a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-open" ;
+    effortless-towns:townTextId "street-settings-open" ;
+    effortless-towns:text "Street settings: {on} of {count} things shown. Switch some off for a plainer street." .
+
+effortless-towns:street-settings-open-partial a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-open-partial" ;
+    effortless-towns:townTextId "street-settings-open-partial" ;
+    effortless-towns:text "Street settings: {on} of {count} things shown. Part of the town: saved with its versions." .
+
+effortless-towns:street-settings-group-hint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-group-hint" ;
+    effortless-towns:townTextId "street-settings-group-hint" ;
+    effortless-towns:text "{description} Use the box to switch the whole group." .
+
+effortless-towns:street-settings-all a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-all" ;
+    effortless-towns:townTextId "street-settings-all" ;
+    effortless-towns:text "Show everything the street can draw" .
+
+effortless-towns:street-settings-none a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-none" ;
+    effortless-towns:townTextId "street-settings-none" ;
+    effortless-towns:text "Show none of it: the plainest street" .
+
+effortless-towns:street-settings-footer a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-footer" ;
+    effortless-towns:townTextId "street-settings-footer" ;
+    effortless-towns:text "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back." .
+
+effortless-towns:street-settings-from-address a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-from-address" ;
+    effortless-towns:townTextId "street-settings-from-address" ;
+    effortless-towns:text "Set by the address of this page. Use the town's own setting" .
+
+effortless-towns:street-settings-other a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-other" ;
+    effortless-towns:townTextId "street-settings-other" ;
+    effortless-towns:text "Other" .
+
+effortless-towns:pick-band-links a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-band-links" ;
+    effortless-towns:townTextId "pick-band-links" ;
+    effortless-towns:text "Links" .
+
+effortless-towns:pick-band-rules a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-band-rules" ;
+    effortless-towns:townTextId "pick-band-rules" ;
+    effortless-towns:text "Rules" .
+
+effortless-towns:pick-band-classes a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-band-classes" ;
+    effortless-towns:townTextId "pick-band-classes" ;
+    effortless-towns:text "Works out" .
+
+effortless-towns:pick-locked a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-locked" ;
+    effortless-towns:townTextId "pick-locked" ;
+    effortless-towns:text "Needed by {links}: switch those off first." .
+
+effortless-towns:pick-ghost a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-ghost" ;
+    effortless-towns:townTextId "pick-ghost" ;
+    effortless-towns:text "{rule} also acts on {links} here; it is switched in {group}. Click to go to it." .
+
+effortless-towns:pick-rule-acts a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-rule-acts" ;
+    effortless-towns:townTextId "pick-rule-acts" ;
+    effortless-towns:text "{rule}: {sentence}" .
+
+effortless-towns:pick-class-reads a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-class-reads" ;
+    effortless-towns:townTextId "pick-class-reads" ;
+    effortless-towns:text "{class} reads {inputs}." .
+
+effortless-towns:pick-class-setting a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-class-setting" ;
+    effortless-towns:townTextId "pick-class-setting" ;
+    effortless-towns:text "at least {count} students attend" .
+
+effortless-towns:pick-sentence-inverse a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-inverse" ;
+    effortless-towns:townTextId "pick-sentence-inverse" ;
+    effortless-towns:text "{from} ⇄ {to}" .
+
+effortless-towns:pick-sentence-symmetric a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-symmetric" ;
+    effortless-towns:townTextId "pick-sentence-symmetric" ;
+    effortless-towns:text "{links}: true for both" .
+
+effortless-towns:pick-sentence-subproperty a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-subproperty" ;
+    effortless-towns:townTextId "pick-sentence-subproperty" ;
+    effortless-towns:text "{from} ⊂ {to}" .
+
+effortless-towns:pick-sentence-chain a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-chain" ;
+    effortless-towns:townTextId "pick-sentence-chain" ;
+    effortless-towns:text "{from} ∘ {from} = {to}" .
+
+effortless-towns:pick-sentence-disjoint a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-disjoint" ;
+    effortless-towns:townTextId "pick-sentence-disjoint" ;
+    effortless-towns:text "{a} and {b} never both" .
+
+effortless-towns:pick-sentence-transitive a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-transitive" ;
+    effortless-towns:townTextId "pick-sentence-transitive" ;
+    effortless-towns:text "{links} carry along themselves" .
+
+effortless-towns:pick-sentence-domain a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-domain" ;
+    effortless-towns:townTextId "pick-sentence-domain" ;
+    effortless-towns:text "{links}: the one who has it is a Student, the place a School" .
+
+effortless-towns:pick-sentence-subclass a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "pick-sentence-subclass" ;
+    effortless-towns:townTextId "pick-sentence-subclass" ;
+    effortless-towns:text "{sub} is a kind of {super}" .
+
+effortless-towns:town-button a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-button" ;
+    effortless-towns:townTextId "town-button" ;
+    effortless-towns:text "Town v{number}" .
+
+effortless-towns:town-button-open a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "town-button-open" ;
+    effortless-towns:townTextId "town-button-open" ;
+    effortless-towns:text "Close the Town panel" .
+
+effortless-towns:street-settings-off-count a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-off-count" ;
+    effortless-towns:townTextId "street-settings-off-count" ;
+    effortless-towns:text "{count} switched off: the town still works; the street just does not draw them." .
+
+effortless-towns:street-settings-turn-on a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-turn-on" ;
+    effortless-towns:townTextId "street-settings-turn-on" ;
+    effortless-towns:text "Turn everything back on" .
+
+effortless-towns:street-settings-off-badge a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "street-settings-off-badge" ;
+    effortless-towns:townTextId "street-settings-off-badge" ;
+    effortless-towns:text "{count} switched off" .
 
 # === Individuals: Vocabularies ===
 

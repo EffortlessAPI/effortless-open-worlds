@@ -75,16 +75,20 @@ _ƒ обозначает вычисляемый столбец._
 | Is Enabled | Истинно, когда пустая строка. | _The rule's checkbox._ |
 | Sort Order | Определённый атрибут. | _Position in the rule list._ |
 | Is Addition | Истинно, когда пустая строка. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Glyph | Определённый атрибут. | _The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)._ |
+| Pick Group | Определённый атрибут. | _The group of the town's panel the rule is ticked in (PickGroups)._ |
+| Axiom Column | Определённый атрибут. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
+| Is Required | Истинно, когда пустая строка. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | Совпадает с label. | _Order 1. The rule's name._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
-|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
-| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | true | 4 | false | Property chain |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Glyph | Pick Group | Axiom Column | Is Required | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | ⇄ | family | InverseLabel | true | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | ↔ | friends | IsSymmetric | true | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | true | 4 | false | ∘ | family | ChainOf | false | Property chain |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -121,6 +125,7 @@ _ƒ обозначает вычисляемый столбец._
 | Portrait | Определённый атрибут. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Определённый атрибут. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | Истинно, когда пустая строка. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Badge | Определённый атрибут. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | «display name» связанного «portrait». | _Order 1. The name the portrait goes by._ |
 | Portrait Page | Берётся из связанного «portrait». | _Order 1. Where the portrait comes from._ |
 | Portrait Image | Берётся из связанного «portrait». | _Order 1. The picture itself._ |
@@ -138,11 +143,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Is Carried | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto | individual | 1 | — | false | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 1 | 2 | 0 | 6 | 1 | true | person |
-| Martin | individual | 2 | — | false | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 1 | 0 | 6 | 4 | true | person |
-| Clara | individual | 3 | — | false | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Is Carried | Badge | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto | individual | 1 | — | false | — | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 1 | 2 | 0 | 6 | 1 | true | person |
+| Martin | individual | 2 | — | false | — | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 1 | 0 | 6 | 4 | true | person |
+| Clara | individual | 3 | — | false | — | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -202,6 +207,8 @@ _ƒ обозначает вычисляемый столбец._
 | Is Out of Ontology | Истинно, когда пустая строка. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Is Carried | Истинно, когда пустая строка. | _A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | Определённый атрибут. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | Определённый атрибут. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | Определённый атрибут. | _For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Domain Class | Определённый атрибут. | _The class the domain rule gives this property's subject._ |
 | Range Class | Определённый атрибут. | _The class the range rule gives this property's object._ |
 | Sort Order | Определённый атрибут. | _Position in the Add fact form's property list._ |
@@ -215,11 +222,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | false | family | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -262,17 +269,63 @@ _ƒ обозначает вычисляемый столбец._
 | On Class | Определённый атрибут. | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | Определённый атрибут. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
 | Is Closed World | Истинно, когда пустая строка. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Switch Field | Определённый атрибут. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
+| Badge | Определённый атрибут. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
+| Pick Group | Определённый атрибут. | _The group of the town's panel this class is listed under (PickGroups); blank is listed under Other._ |
 | Sort Order | Определённый атрибут. | _The order the definitions are listed in._ |
 | Name | Совпадает с class definition ID. | _Order 1. The definition's key._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | 1 | BigSchool |
-| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | 2 | BigSchoolStudent |
-| Empty building | A school nobody attends, as far as the town's facts say. | School | true | — | — | — | — | — | 0 | true | 3 | EmptyBuilding |
+| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Switch Field | Badge | Pick Group | Sort Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | BigSchoolIsOn | big | school | 1 | BigSchool |
+| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | 2 | BigSchoolStudent |
+| Empty building | A school nobody attends, as far as the town's facts say. | School | true | — | — | — | — | — | 0 | true | EmptyBuildingIsOn | empty | school | 3 | EmptyBuilding |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Pick Group** | The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup). | — |
+| Label | Определённый атрибут. | _How the panel words the group._ |
+| Description | Определённый атрибут. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | Определённый атрибут. | _Position of the group in the panel._ |
+| Name | Совпадает с label. | _Order 1. The group, as the panel words it._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Label | Description | Sort Order | Name ƒ |
+|---|---|---|---|
+| Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 | Family |
+| Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 | Friends and siblings |
+| School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 | School |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Pick Link** | How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs. | — |
+| From Pick | Определённый атрибут. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
+| Relation | Определённый атрибут. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
+| To Pick | Определённый атрибут. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
+| Is Required | Истинно, когда пустая строка. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Name | Совпадает с pick link ID. | _Order 1. The connection's key._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| From Pick | Relation | To Pick | Is Required | Name ƒ |
+|---|---|---|---|---|
+| rule:domain | produces | Student | false | rule:domain\|produces\|Student |
+| rule:domain | produces | School | false | rule:domain\|produces\|School |
+| class:EmptyBuilding | counts | attends | true | class:EmptyBuilding\|counts\|attends |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -708,6 +761,25 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
+| **Town Text** | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys. | — |
+| Text | Определённый атрибут. | _The string._ |
+| Name | Совпадает с town text ID. | _Order 1. The string's key._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Text | Name ƒ |
+|---|---|
+| The town, from the other side of the coin | title |
+| The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. | lede |
+| Computed by | engine-label |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Определённый атрибут. | _The engine's name in the switcher._ |
 | Substrate | Определённый атрибут. | _The conformance harness's name for this substrate._ |
@@ -772,9 +844,53 @@ _ƒ обозначает вычисляемый столбец._
 
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | Street |
+| 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /v2/street/ | tables | — | — | Street |
 | 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
 | 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Street Feature Group** | The groups the street's settings list its drawings under. | — |
+| Label | Определённый атрибут. | _The group's heading in the street's settings._ |
+| Description | Определённый атрибут. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | Определённый атрибут. | _Order of the groups in the street's settings._ |
+| Name | Совпадает с label. | _Order 1. The group's name._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Label | Description | Sort Order | Name ƒ |
+|---|---|---|---|
+| Out and about | What people do on the street: play, juggle, fight. | 1 | Out and about |
+| Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 | Who they are |
+| Schools | Whether children go to school, and how schools are drawn: big, with a bus, or empty. | 3 | Schools |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Street Feature** | What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws. | — |
+| Label | Определённый атрибут. | _How the page words the drawing._ |
+| Description | Определённый атрибут. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | Определённый атрибут. | _The group of the street's settings it is listed under._ |
+| Switch Field | Определённый атрибут. | _The field of the Graphs row that switches the drawing on and off._ |
+| Sort Order | Определённый атрибут. | _Position in the street's settings._ |
+| Name | Совпадает с label. | _Order 1. The drawing, as the page words it._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Label | Description | Switch Field | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of. | StreetFriendsPlayIsOn | 1 | Friends play at the park |
+| A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 | A juggler juggles |
+| Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 | Siblings fight at night |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -1263,6 +1379,7 @@ _ƒ обозначает вычисляемый столбец._
 - **scenario rule setting** ссылается ровно на один **rule**
 - **scenario pick** ссылается ровно на один **scenario**
 - **scenario departure** ссылается ровно на один **scenario**
+- **street feature** может ссылаться на один **street feature group**
 - **rulebook version** может ссылаться на один **engine**
 - **rulebook version** может ссылаться на один **town**
 - **ERB table** может ссылаться на один **ERB table**
@@ -1309,6 +1426,8 @@ _Оперативные правила формулируют, что бизне
 - Property axiom **обязан** ссылаться ровно на один «property».
 - Property axiom **обязан** ссылаться ровно на один «property» в роли «first».
 - Class definition **обязан** иметь label.
+- Pick group **обязан** иметь label; description; и sort order.
+- Pick link **обязан** иметь from pick; relation; и to pick, а также фиксировать то, он является «required» ли.
 - Statement **обязан** ссылаться ровно на один «graph».
 - Statement **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Statement **обязан** ссылаться ровно на один «property».
@@ -1344,9 +1463,12 @@ _Оперативные правила формулируют, что бизне
 - Node layout **обязан** иметь layout; node key; x; и y.
 - Layout slot **обязан** иметь sort order; x; и y.
 - Page text **обязан** иметь text.
+- Town text **обязан** иметь text.
 - Engine **обязан** иметь label; substrate; description; и sort order, а также фиксировать то, он является «default» ли.
 - Rulebook tool **обязан** иметь label; adds; sort order; и form.
 - Stop **обязан** иметь number; label; chip label; shows; adds; editor path; и form.
+- Street feature group **обязан** иметь label; description; и sort order.
+- Street feature **обязан** иметь label; description; switch field; и sort order.
 - Town template **обязан** иметь label; description; file; и sort order, а также фиксировать то, он является «default» ли и то, он является «random» ли.
 - App user **обязан** иметь email address, а также фиксировать то, он является «active» ли.
 - ERB customization **обязан** иметь name.
@@ -1401,135 +1523,140 @@ _Все утверждения выражают истины предметно�
 | **DR-36 Name** | Property: «name» совпадает с label. |
 | **DR-37 Name** | Property axiom: «name» совпадает с property axiom ID. |
 | **DR-38 Name** | Class definition: «name» совпадает с class definition ID. |
-| **DR-39 Subject Label** | Statement: «subject label» — берётся из связанного «subject». |
-| **DR-40 Property Label** | Statement: «property label» — берётся из связанного «property». |
-| **DR-41 Object Label** | Statement: «object label» — берётся из связанного «object thing». |
-| **DR-42 Property Datatype** | Statement: «property datatype» — берётся из связанного «property». |
-| **DR-43 Property Has One Current Value** | Statement: «property has one current value» истинно, когда связанный «property» имеет «one current value». |
-| **DR-44 Property is Out of Ontology** | Statement: «property is out of ontology» истинно, когда связанный «property» является «out of ontology». |
-| **DR-45 Property Domain Class** | Statement: «property domain class» — берётся из связанного «property». |
-| **DR-46 Property Range Class** | Statement: «property range class» — берётся из связанного «property». |
-| **DR-47 Literal Quote** | Statement: «literal quote» — берётся из связанного «graph». |
-| **DR-48 Literal Type Marker** | Statement: «literal type marker» — берётся из связанного «graph». |
-| **DR-49 Built in Source Text** | Statement: «built in source text» — берётся из связанного «graph». |
-| **DR-50 User Source Text** | Statement: «user source text» — берётся из связанного «graph». |
-| **DR-51 Next Fact Sort Order** | Statement: «next fact sort order» — берётся из связанного «graph». |
-| **DR-52 Is Literal** | Statement считается «literal», если object thing пусто. |
-| **DR-53 Object Text** | Поле «object text» (Statement) определяется по следующему приоритету:<br>1. object value, если object thing пусто;<br>2. во всех остальных случаях — object label. |
-| **DR-54 Name** | Statement: «name» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем object text. |
-| **DR-55 Words** | Statement: «words» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем literal quote, затем object value, затем literal quote, затем literal type marker, затем property datatype, если object thing пусто, во всех остальных случаях — object label. ⚠︎ механически <!-- rulespeak:reword --> |
-| **DR-56 Source** | Поле «source» (Statement) определяется по следующему приоритету:<br>1. built in source text, если признак «built in» установлен;<br>2. во всех остальных случаях — user source text. |
-| **DR-57 Subject Property Key** | Statement: «subject property key» вычисляется как subject, затем «|», затем property. |
-| **DR-58 Latest Sibling Activation Seq** | Statement: «latest sibling activation seq» — это наибольшее значение «activation seq» по записям «statements», связанным с statement. |
-| **DR-59 Is in Effect When Stated** | Statement считается «in effect when stated», если выполняется всё следующее: activation seq больше 0 и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
-| **DR-60 Is in Effect** | Statement считается «in effect», если выполняется всё следующее: признак «stated» установлен; признак «property is out of ontology» не установлен; и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
-| **DR-61 Listed Unit** | Поле «listed unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «listed» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-62 In Effect Unit** | Поле «in effect unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-63 Listed Off Unit** | Поле «listed off unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-64 Is Next to Add** | Statement считается «next to add», если выполняется всё следующее: listed off unit равно 1 и sort order равно next fact sort order. |
-| **DR-65 Count of Firings in Round1** | Statement: «count of firings in round1» — это сумма «fired in round1 unit» по записям «firings», связанным с statement. |
-| **DR-66 Holds After Round1** | Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round1 больше 0. |
-| **DR-67 Count of Firings in Round2** | Statement: «count of firings in round2» — это сумма «fired in round2 unit» по записям «firings», связанным с statement. |
-| **DR-68 Holds After Round2** | Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round2 больше 0. |
-| **DR-69 Count of Firings in Round3** | Statement: «count of firings in round3» — это сумма «fired in round3 unit» по записям «firings», связанным с statement. |
-| **DR-70 Holds** | Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round3 больше 0. |
-| **DR-71 Is Conclusion** | Statement считается «conclusion», если выполняется всё следующее: признак «holds» установлен и признак «in effect» не установлен. |
-| **DR-72 Holds Unit** | Поле «holds unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-73 Conclusion Unit** | Поле «conclusion unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «conclusion» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-74 Concluded Round** | Поле «concluded round» (Statement) определяется по следующему приоритету:<br>1. 0, если признак «in effect» установлен;<br>2. 1, если признак «holds after round1» установлен;<br>3. 2, если признак «holds after round2» установлен;<br>4. 3, если признак «holds» установлен;<br>5. во всех остальных случаях — 0. |
-| **DR-75 Ancestor Unit** | Поле «ancestor unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isAncestorOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-76 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-77 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-78 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
-| **DR-79 First Round One Order Key** | Statement: «first round one order key» — это наименьшее значение «round one order key» по записям «firings» (statement), которые являются «round one single fired unit». |
-| **DR-80 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first round one order key, если first round one order key больше 0;<br>3. concluded round умножить на 1000000 плюс sort order, если признак «holds» установлен;<br>4. во всех остальных случаях — 0. |
-| **DR-81 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
-| **DR-82 Subject Node Key** | Statement: «subject node key» совпадает с subject. |
-| **DR-83 Object Node Key** | Поле «object node key» (Statement) определяется по следующему приоритету:<br>1. «literal|», затем object value, затем «|», затем property datatype, если object thing пусто;<br>2. во всех остальных случаях — object thing. |
-| **DR-84 Object Thing Node Kind** | Statement: «object thing node kind» — берётся из связанного «object thing». |
-| **DR-85 Object Node Kind** | Поле «object node kind» (Statement) определяется по следующему приоритету:<br>1. «value», если object thing пусто;<br>2. во всех остальных случаях — object thing node kind. |
-| **DR-86 Object Value Node Label** | Statement: «object value node label» — берётся из связанного «property». |
-| **DR-87 Count of Violations As First** | Statement: «count of violations as first» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
-| **DR-88 Count of Violations As Second** | Statement: «count of violations as second» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
-| **DR-89 Is in Contradiction** | Statement считается «in contradiction», если выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. |
-| **DR-90 Count of Pending Firings** | Statement: «count of pending firings» — это сумма «pending unit» по записям «firings», связанным с statement. |
-| **DR-91 Pending Unit** | Поле «pending unit» (Statement) определяется по следующему приоритету:<br>1. 1, если count of pending firings больше 0;<br>2. во всех остальных случаях — 0. |
-| **DR-92 Rule Enabled** | Firing: «rule enabled» истинно, когда связанный «rule» является «enabled». |
-| **DR-93 Kind Wording** | Firing: «kind wording» — берётся из связанного «kind». |
-| **DR-94 Kind Sort Order** | Firing: «kind sort order» — берётся из связанного «kind». |
-| **DR-95 Target Subject Label** | Firing: «target subject label» — берётся из связанного «target». |
-| **DR-96 Target Property Label** | Firing: «target property label» — берётся из связанного «target». |
-| **DR-97 Target Object Text** | Firing: «target object text» — берётся из связанного «target». |
-| **DR-98 Target is Conclusion** | Firing: «target is conclusion» истинно, когда связанный «target» является «conclusion». |
-| **DR-99 Target Subject Node Key** | Firing: «target subject node key» — берётся из связанного «target». |
-| **DR-100 Target Object Node Key** | Firing: «target object node key» — берётся из связанного «target». |
-| **DR-101 Target First Fired Order Key** | Firing: «target first fired order key» — берётся из связанного «target». |
-| **DR-102 First Words** | Firing: «first words» — берётся из связанного «first». |
-| **DR-103 Second Words** | Firing: «second words» — берётся из связанного «second». |
-| **DR-104 First is in Effect** | Firing: «first is in effect» истинно, когда связанный «first» является «in effect». |
-| **DR-105 First Property** | Firing: «first property» — берётся из связанного «first». |
-| **DR-106 First Property Domain Class** | Firing: «first property domain class» — берётся из связанного «first». |
-| **DR-107 First Property Range Class** | Firing: «first property range class» — берётся из связанного «first». |
-| **DR-108 First Sort Order** | Firing: «first sort order» — берётся из связанного «first». |
-| **DR-109 Second is in Effect** | Firing: «second is in effect» истинно, когда связанный «second» является «in effect». |
-| **DR-110 First Holds After Round1** | Firing: «first holds after round1» истинно, когда связанный «first» является «holds after round1». |
-| **DR-111 Second Holds After Round1** | Firing: «second holds after round1» истинно, когда связанный «second» является «holds after round1». |
-| **DR-112 First Holds After Round2** | Firing: «first holds after round2» истинно, когда связанный «first» является «holds after round2». |
-| **DR-113 Second Holds After Round2** | Firing: «second holds after round2» истинно, когда связанный «second» является «holds after round2». |
-| **DR-114 First Holds** | Firing: «first holds» истинно, когда связанный «first» является «holds». |
-| **DR-115 Second Holds** | Firing: «second holds» истинно, когда связанный «second» является «holds». |
-| **DR-116 Target Holds** | Firing: «target holds» истинно, когда связанный «target» является «holds». |
-| **DR-117 Target Property** | Firing: «target property» — берётся из связанного «target». |
-| **DR-118 Target Property is Out of Ontology** | Firing: «target property is out of ontology» истинно, когда связанный «target» является «out of ontology». |
-| **DR-119 Applies** | Firing считается удовлетворяющим условию «», если выполняется всё следующее: признак «rule enabled» установлен и признак «target property is out of ontology» не установлен. |
-| **DR-120 First Snap Position** | Firing: «first snap position» — берётся из связанного «first». |
-| **DR-121 Second Snap Position** | Firing: «second snap position» — берётся из связанного «second». |
-| **DR-122 Fired in Round1 Unit** | Поле «fired in round1 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first is in effect» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second is in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-123 Fired in Round2 Unit** | Поле «fired in round2 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first holds after round1» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-124 Fired in Round3 Unit** | Поле «fired in round3 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first holds after round2» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-125 Round One Single Fired Unit** | Поле «round one single fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: fired in round1 unit равно 1 и second пусто;<br>2. во всех остальных случаях — 0. |
-| **DR-126 Round One Order Key** | Firing: «round one order key» вычисляется как first sort order умножить на 10 плюс kind sort order. |
-| **DR-127 Pending Unit** | Поле «pending unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first holds» установлен; выполняется хотя бы одно из следующего: second пусто или признак «second holds» установлен; и признак «target holds» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-128 Fired Unit** | Firing: «fired unit» совпадает с fired in round3 unit. |
-| **DR-129 Round** | Поле «round» (Firing) определяется по следующему приоритету:<br>1. 1, если fired in round1 unit равно 1;<br>2. 2, если fired in round2 unit равно 1;<br>3. 3, если fired in round3 unit равно 1;<br>4. во всех остальных случаях — 0. |
-| **DR-130 Order Key** | Firing: «order key» вычисляется как round умножить на 1000000000000000 плюс first snap position умножить на 100000000 плюс kind sort order умножить на 10000000 плюс 0, если second пусто, во всех остальных случаях — second snap position. |
-| **DR-131 Is Chosen** | Firing считается «chosen», если выполняется всё следующее: fired unit равно 1; признак «target is conclusion» установлен; и order key равно target first fired order key. |
-| **DR-132 Card Text** | Поле «card text» (Firing) определяется по следующему приоритету:<br>1. «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если выполняется хотя бы одно из следующего: kind равно «chain» или kind равно «transitive», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», если kind равно «range», во всех остальных случаях — « and “», затем first property, затем « is a subproperty of », затем target property, затем «”», затем точка, если признак «chosen» установлен;<br>2. во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> |
-| **DR-133 Name** | Firing: «name» совпадает с firing ID. |
-| **DR-134 Rule Enabled** | Disjoint check: «rule enabled» истинно, когда связанный «rule» является «enabled». |
-| **DR-135 First Holds** | Disjoint check: «first holds» истинно, когда связанный «first» является «holds». |
-| **DR-136 Second Holds** | Disjoint check: «second holds» истинно, когда связанный «second» является «holds». |
-| **DR-137 Subject Label** | Disjoint check: «subject label» — берётся из связанного «first». |
-| **DR-138 Object Label** | Disjoint check: «object label» — берётся из связанного «first». |
-| **DR-139 Violation Unit** | Поле «violation unit» (Disjoint check) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; и признак «second holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-140 Alarm Text** | Поле «alarm text» (Disjoint check) определяется по следующему приоритету:<br>1. «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-141 Name** | Disjoint check: «name» совпадает с disjoint check ID. |
-| **DR-142 Name** | Vocabulary: «name» совпадает с label. |
-| **DR-143 Namespace** | Vocabulary link: «namespace» — берётся из связанного «vocabulary». |
-| **DR-144 Thing Label** | Vocabulary link: «thing label» — берётся из связанного «thing». |
-| **DR-145 Property Label** | Vocabulary link: «property label» — берётся из связанного «property». |
-| **DR-146 Curie** | Vocabulary link: «curie» вычисляется как vocabulary, затем «:», затем local name. |
-| **DR-147 Term Label** | Поле «term label» (Vocabulary link) определяется по следующему приоритету:<br>1. property label, если thing пусто;<br>2. во всех остальных случаях — thing label. |
-| **DR-148 Name** | Vocabulary link: «name» вычисляется как term label, затем пробел, затем relation, затем пробел, затем curie. |
-| **DR-149 Name** | Scenario: «name» совпадает с label. |
-| **DR-150 Graph Has Facts to Add** | Scenario: «graph has facts to add» истинно, когда связанный «graph» имеет «facts to add». |
-| **DR-151 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
-| **DR-152 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
-| **DR-153 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
-| **DR-154 Name** | Scenario pick: «name» совпадает с scenario pick ID. |
-| **DR-155 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
-| **DR-156 Name** | Node layout: «name» совпадает с node layout ID. |
-| **DR-157 Name** | Layout slot: «name» совпадает с layout slot ID. |
-| **DR-158 Name** | Page text: «name» совпадает с page text ID. |
-| **DR-159 Name** | Engine: «name» совпадает с label. |
-| **DR-160 Name** | Rulebook tool: «name» совпадает с label. |
-| **DR-161 Name** | Stop: «name» совпадает с label. |
-| **DR-162 Name** | Town template: «name» совпадает с label. |
-| **DR-163 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
-| **DR-164 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
-| **DR-165 Name** | App user: «name» совпадает с display name. |
-| **DR-166 Name** | App role: «name» совпадает с title. |
-| **DR-167 Name** | Town: «name» совпадает с label. |
+| **DR-39 Name** | Pick group: «name» совпадает с label. |
+| **DR-40 Name** | Pick link: «name» совпадает с pick link ID. |
+| **DR-41 Subject Label** | Statement: «subject label» — берётся из связанного «subject». |
+| **DR-42 Property Label** | Statement: «property label» — берётся из связанного «property». |
+| **DR-43 Object Label** | Statement: «object label» — берётся из связанного «object thing». |
+| **DR-44 Property Datatype** | Statement: «property datatype» — берётся из связанного «property». |
+| **DR-45 Property Has One Current Value** | Statement: «property has one current value» истинно, когда связанный «property» имеет «one current value». |
+| **DR-46 Property is Out of Ontology** | Statement: «property is out of ontology» истинно, когда связанный «property» является «out of ontology». |
+| **DR-47 Property Domain Class** | Statement: «property domain class» — берётся из связанного «property». |
+| **DR-48 Property Range Class** | Statement: «property range class» — берётся из связанного «property». |
+| **DR-49 Literal Quote** | Statement: «literal quote» — берётся из связанного «graph». |
+| **DR-50 Literal Type Marker** | Statement: «literal type marker» — берётся из связанного «graph». |
+| **DR-51 Built in Source Text** | Statement: «built in source text» — берётся из связанного «graph». |
+| **DR-52 User Source Text** | Statement: «user source text» — берётся из связанного «graph». |
+| **DR-53 Next Fact Sort Order** | Statement: «next fact sort order» — берётся из связанного «graph». |
+| **DR-54 Is Literal** | Statement считается «literal», если object thing пусто. |
+| **DR-55 Object Text** | Поле «object text» (Statement) определяется по следующему приоритету:<br>1. object value, если object thing пусто;<br>2. во всех остальных случаях — object label. |
+| **DR-56 Name** | Statement: «name» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем object text. |
+| **DR-57 Words** | Statement: «words» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем literal quote, затем object value, затем literal quote, затем literal type marker, затем property datatype, если object thing пусто, во всех остальных случаях — object label. ⚠︎ механически <!-- rulespeak:reword --> |
+| **DR-58 Source** | Поле «source» (Statement) определяется по следующему приоритету:<br>1. built in source text, если признак «built in» установлен;<br>2. во всех остальных случаях — user source text. |
+| **DR-59 Subject Property Key** | Statement: «subject property key» вычисляется как subject, затем «|», затем property. |
+| **DR-60 Latest Sibling Activation Seq** | Statement: «latest sibling activation seq» — это наибольшее значение «activation seq» по записям «statements», связанным с statement. |
+| **DR-61 Is in Effect When Stated** | Statement считается «in effect when stated», если выполняется всё следующее: activation seq больше 0 и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
+| **DR-62 Is in Effect** | Statement считается «in effect», если выполняется всё следующее: признак «stated» установлен; признак «property is out of ontology» не установлен; и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
+| **DR-63 Listed Unit** | Поле «listed unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «listed» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-64 In Effect Unit** | Поле «in effect unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-65 Listed Off Unit** | Поле «listed off unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-66 Is Next to Add** | Statement считается «next to add», если выполняется всё следующее: listed off unit равно 1 и sort order равно next fact sort order. |
+| **DR-67 Count of Firings in Round1** | Statement: «count of firings in round1» — это сумма «fired in round1 unit» по записям «firings», связанным с statement. |
+| **DR-68 Holds After Round1** | Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round1 больше 0. |
+| **DR-69 Count of Firings in Round2** | Statement: «count of firings in round2» — это сумма «fired in round2 unit» по записям «firings», связанным с statement. |
+| **DR-70 Holds After Round2** | Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round2 больше 0. |
+| **DR-71 Count of Firings in Round3** | Statement: «count of firings in round3» — это сумма «fired in round3 unit» по записям «firings», связанным с statement. |
+| **DR-72 Holds** | Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round3 больше 0. |
+| **DR-73 Is Conclusion** | Statement считается «conclusion», если выполняется всё следующее: признак «holds» установлен и признак «in effect» не установлен. |
+| **DR-74 Holds Unit** | Поле «holds unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-75 Conclusion Unit** | Поле «conclusion unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «conclusion» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-76 Concluded Round** | Поле «concluded round» (Statement) определяется по следующему приоритету:<br>1. 0, если признак «in effect» установлен;<br>2. 1, если признак «holds after round1» установлен;<br>3. 2, если признак «holds after round2» установлен;<br>4. 3, если признак «holds» установлен;<br>5. во всех остальных случаях — 0. |
+| **DR-77 Ancestor Unit** | Поле «ancestor unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isAncestorOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-78 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-79 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-80 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
+| **DR-81 First Round One Order Key** | Statement: «first round one order key» — это наименьшее значение «round one order key» по записям «firings» (statement), которые являются «round one single fired unit». |
+| **DR-82 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first round one order key, если first round one order key больше 0;<br>3. concluded round умножить на 1000000 плюс sort order, если признак «holds» установлен;<br>4. во всех остальных случаях — 0. |
+| **DR-83 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
+| **DR-84 Subject Node Key** | Statement: «subject node key» совпадает с subject. |
+| **DR-85 Object Node Key** | Поле «object node key» (Statement) определяется по следующему приоритету:<br>1. «literal|», затем object value, затем «|», затем property datatype, если object thing пусто;<br>2. во всех остальных случаях — object thing. |
+| **DR-86 Object Thing Node Kind** | Statement: «object thing node kind» — берётся из связанного «object thing». |
+| **DR-87 Object Node Kind** | Поле «object node kind» (Statement) определяется по следующему приоритету:<br>1. «value», если object thing пусто;<br>2. во всех остальных случаях — object thing node kind. |
+| **DR-88 Object Value Node Label** | Statement: «object value node label» — берётся из связанного «property». |
+| **DR-89 Count of Violations As First** | Statement: «count of violations as first» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
+| **DR-90 Count of Violations As Second** | Statement: «count of violations as second» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
+| **DR-91 Is in Contradiction** | Statement считается «in contradiction», если выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. |
+| **DR-92 Count of Pending Firings** | Statement: «count of pending firings» — это сумма «pending unit» по записям «firings», связанным с statement. |
+| **DR-93 Pending Unit** | Поле «pending unit» (Statement) определяется по следующему приоритету:<br>1. 1, если count of pending firings больше 0;<br>2. во всех остальных случаях — 0. |
+| **DR-94 Rule Enabled** | Firing: «rule enabled» истинно, когда связанный «rule» является «enabled». |
+| **DR-95 Kind Wording** | Firing: «kind wording» — берётся из связанного «kind». |
+| **DR-96 Kind Sort Order** | Firing: «kind sort order» — берётся из связанного «kind». |
+| **DR-97 Target Subject Label** | Firing: «target subject label» — берётся из связанного «target». |
+| **DR-98 Target Property Label** | Firing: «target property label» — берётся из связанного «target». |
+| **DR-99 Target Object Text** | Firing: «target object text» — берётся из связанного «target». |
+| **DR-100 Target is Conclusion** | Firing: «target is conclusion» истинно, когда связанный «target» является «conclusion». |
+| **DR-101 Target Subject Node Key** | Firing: «target subject node key» — берётся из связанного «target». |
+| **DR-102 Target Object Node Key** | Firing: «target object node key» — берётся из связанного «target». |
+| **DR-103 Target First Fired Order Key** | Firing: «target first fired order key» — берётся из связанного «target». |
+| **DR-104 First Words** | Firing: «first words» — берётся из связанного «first». |
+| **DR-105 Second Words** | Firing: «second words» — берётся из связанного «second». |
+| **DR-106 First is in Effect** | Firing: «first is in effect» истинно, когда связанный «first» является «in effect». |
+| **DR-107 First Property** | Firing: «first property» — берётся из связанного «first». |
+| **DR-108 First Property Domain Class** | Firing: «first property domain class» — берётся из связанного «first». |
+| **DR-109 First Property Range Class** | Firing: «first property range class» — берётся из связанного «first». |
+| **DR-110 First Sort Order** | Firing: «first sort order» — берётся из связанного «first». |
+| **DR-111 Second is in Effect** | Firing: «second is in effect» истинно, когда связанный «second» является «in effect». |
+| **DR-112 First Holds After Round1** | Firing: «first holds after round1» истинно, когда связанный «first» является «holds after round1». |
+| **DR-113 Second Holds After Round1** | Firing: «second holds after round1» истинно, когда связанный «second» является «holds after round1». |
+| **DR-114 First Holds After Round2** | Firing: «first holds after round2» истинно, когда связанный «first» является «holds after round2». |
+| **DR-115 Second Holds After Round2** | Firing: «second holds after round2» истинно, когда связанный «second» является «holds after round2». |
+| **DR-116 First Holds** | Firing: «first holds» истинно, когда связанный «first» является «holds». |
+| **DR-117 Second Holds** | Firing: «second holds» истинно, когда связанный «second» является «holds». |
+| **DR-118 Target Holds** | Firing: «target holds» истинно, когда связанный «target» является «holds». |
+| **DR-119 Target Property** | Firing: «target property» — берётся из связанного «target». |
+| **DR-120 Target Property is Out of Ontology** | Firing: «target property is out of ontology» истинно, когда связанный «target» является «out of ontology». |
+| **DR-121 Applies** | Firing считается удовлетворяющим условию «», если выполняется всё следующее: признак «rule enabled» установлен и признак «target property is out of ontology» не установлен. |
+| **DR-122 First Snap Position** | Firing: «first snap position» — берётся из связанного «first». |
+| **DR-123 Second Snap Position** | Firing: «second snap position» — берётся из связанного «second». |
+| **DR-124 Fired in Round1 Unit** | Поле «fired in round1 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first is in effect» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second is in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-125 Fired in Round2 Unit** | Поле «fired in round2 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first holds after round1» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-126 Fired in Round3 Unit** | Поле «fired in round3 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first holds after round2» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-127 Round One Single Fired Unit** | Поле «round one single fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: fired in round1 unit равно 1 и second пусто;<br>2. во всех остальных случаях — 0. |
+| **DR-128 Round One Order Key** | Firing: «round one order key» вычисляется как first sort order умножить на 10 плюс kind sort order. |
+| **DR-129 Pending Unit** | Поле «pending unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «applies» установлен; признак «first holds» установлен; выполняется хотя бы одно из следующего: second пусто или признак «second holds» установлен; и признак «target holds» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-130 Fired Unit** | Firing: «fired unit» совпадает с fired in round3 unit. |
+| **DR-131 Round** | Поле «round» (Firing) определяется по следующему приоритету:<br>1. 1, если fired in round1 unit равно 1;<br>2. 2, если fired in round2 unit равно 1;<br>3. 3, если fired in round3 unit равно 1;<br>4. во всех остальных случаях — 0. |
+| **DR-132 Order Key** | Firing: «order key» вычисляется как round умножить на 1000000000000000 плюс first snap position умножить на 100000000 плюс kind sort order умножить на 10000000 плюс 0, если second пусто, во всех остальных случаях — second snap position. |
+| **DR-133 Is Chosen** | Firing считается «chosen», если выполняется всё следующее: fired unit равно 1; признак «target is conclusion» установлен; и order key равно target first fired order key. |
+| **DR-134 Card Text** | Поле «card text» (Firing) определяется по следующему приоритету:<br>1. «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если выполняется хотя бы одно из следующего: kind равно «chain» или kind равно «transitive», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», если kind равно «range», во всех остальных случаях — « and “», затем first property, затем « is a subproperty of », затем target property, затем «”», затем точка, если признак «chosen» установлен;<br>2. во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> |
+| **DR-135 Name** | Firing: «name» совпадает с firing ID. |
+| **DR-136 Rule Enabled** | Disjoint check: «rule enabled» истинно, когда связанный «rule» является «enabled». |
+| **DR-137 First Holds** | Disjoint check: «first holds» истинно, когда связанный «first» является «holds». |
+| **DR-138 Second Holds** | Disjoint check: «second holds» истинно, когда связанный «second» является «holds». |
+| **DR-139 Subject Label** | Disjoint check: «subject label» — берётся из связанного «first». |
+| **DR-140 Object Label** | Disjoint check: «object label» — берётся из связанного «first». |
+| **DR-141 Violation Unit** | Поле «violation unit» (Disjoint check) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; и признак «second holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-142 Alarm Text** | Поле «alarm text» (Disjoint check) определяется по следующему приоритету:<br>1. «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-143 Name** | Disjoint check: «name» совпадает с disjoint check ID. |
+| **DR-144 Name** | Vocabulary: «name» совпадает с label. |
+| **DR-145 Namespace** | Vocabulary link: «namespace» — берётся из связанного «vocabulary». |
+| **DR-146 Thing Label** | Vocabulary link: «thing label» — берётся из связанного «thing». |
+| **DR-147 Property Label** | Vocabulary link: «property label» — берётся из связанного «property». |
+| **DR-148 Curie** | Vocabulary link: «curie» вычисляется как vocabulary, затем «:», затем local name. |
+| **DR-149 Term Label** | Поле «term label» (Vocabulary link) определяется по следующему приоритету:<br>1. property label, если thing пусто;<br>2. во всех остальных случаях — thing label. |
+| **DR-150 Name** | Vocabulary link: «name» вычисляется как term label, затем пробел, затем relation, затем пробел, затем curie. |
+| **DR-151 Name** | Scenario: «name» совпадает с label. |
+| **DR-152 Graph Has Facts to Add** | Scenario: «graph has facts to add» истинно, когда связанный «graph» имеет «facts to add». |
+| **DR-153 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
+| **DR-154 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
+| **DR-155 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
+| **DR-156 Name** | Scenario pick: «name» совпадает с scenario pick ID. |
+| **DR-157 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
+| **DR-158 Name** | Node layout: «name» совпадает с node layout ID. |
+| **DR-159 Name** | Layout slot: «name» совпадает с layout slot ID. |
+| **DR-160 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-161 Name** | Town text: «name» совпадает с town text ID. |
+| **DR-162 Name** | Engine: «name» совпадает с label. |
+| **DR-163 Name** | Rulebook tool: «name» совпадает с label. |
+| **DR-164 Name** | Stop: «name» совпадает с label. |
+| **DR-165 Name** | Street feature group: «name» совпадает с label. |
+| **DR-166 Name** | Street feature: «name» совпадает с label. |
+| **DR-167 Name** | Town template: «name» совпадает с label. |
+| **DR-168 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
+| **DR-169 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
+| **DR-170 Name** | App user: «name» совпадает с display name. |
+| **DR-171 Name** | App role: «name» совпадает с title. |
+| **DR-172 Name** | Town: «name» совпадает с label. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1576,6 +1703,8 @@ _Колонка выражения — определение правила в 
 | **Properties.Name** | формула | `Label` |
 | **PropertyAxioms.Name** | формула | `PropertyAxiomId` |
 | **ClassDefinitions.Name** | формула | `ClassDefinitionId` |
+| **PickGroups.Name** | формула | `Label` |
+| **PickLinks.Name** | формула | `PickLinkId` |
 | **Statements.SubjectLabel** | подстановка | `Lookup(Things.Label via Subject)` |
 | **Statements.PropertyLabel** | подстановка | `Lookup(Properties.Label via Property)` |
 | **Statements.ObjectLabel** | подстановка | `Lookup(Things.Label via ObjectThing)` |
@@ -1696,9 +1825,12 @@ _Колонка выражения — определение правила в 
 | **NodeLayouts.Name** | формула | `NodeLayoutId` |
 | **LayoutSlots.Name** | формула | `LayoutSlotId` |
 | **PageTexts.Name** | формула | `PageTextId` |
+| **TownTexts.Name** | формула | `TownTextId` |
 | **Engines.Name** | формула | `Label` |
 | **RulebookTools.Name** | формула | `Label` |
 | **Stops.Name** | формула | `Label` |
+| **StreetFeatureGroups.Name** | формула | `Label` |
+| **StreetFeatures.Name** | формула | `Label` |
 | **TownTemplates.Name** | формула | `Label` |
 | **RulebookVersions.Name** | формула | `Concat("v", Number)` |
 | **RulebookEdits.Name** | формула | `Concat(TableName, " ", RowKey)` |

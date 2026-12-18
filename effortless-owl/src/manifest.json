@@ -82,6 +82,10 @@
         "IsEnabled": "https://example.org/effortless-towns#isEnabled",
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
         "IsAddition": "https://example.org/effortless-towns#isAddition",
+        "Glyph": "https://example.org/effortless-towns#glyph",
+        "PickGroup": "https://example.org/effortless-towns#pickGroup",
+        "AxiomColumn": "https://example.org/effortless-towns#axiomColumn",
+        "IsRequired": "https://example.org/effortless-towns#isRequired",
         "Name": "https://example.org/effortless-towns#name"
       }
     },
@@ -108,6 +112,7 @@
         "Portrait": "https://example.org/effortless-towns#portrait",
         "SubClassOf": "https://example.org/effortless-towns#subClassOf",
         "IsCarried": "https://example.org/effortless-towns#isCarried",
+        "Badge": "https://example.org/effortless-towns#badge",
         "PortraitName": "https://example.org/effortless-towns#portraitName",
         "PortraitPage": "https://example.org/effortless-towns#portraitPage",
         "PortraitImage": "https://example.org/effortless-towns#portraitImage",
@@ -159,6 +164,8 @@
         "IsOutOfOntology": "https://example.org/effortless-towns#isOutOfOntology",
         "IsCarried": "https://example.org/effortless-towns#isCarried",
         "PickGroup": "https://example.org/effortless-towns#pickGroup",
+        "InverseWording": "https://example.org/effortless-towns#inverseWording",
+        "Lineage": "https://example.org/effortless-towns#lineage",
         "DomainClass": "https://example.org/effortless-towns#domainClass",
         "RangeClass": "https://example.org/effortless-towns#rangeClass",
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
@@ -199,7 +206,33 @@
         "OnClass": "https://example.org/effortless-towns#onClass",
         "MaxCount": "https://example.org/effortless-towns#maxCount",
         "IsClosedWorld": "https://example.org/effortless-towns#isClosedWorld",
+        "SwitchField": "https://example.org/effortless-towns#switchField",
+        "Badge": "https://example.org/effortless-towns#badge",
+        "PickGroup": "https://example.org/effortless-towns#pickGroup",
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
+        "Name": "https://example.org/effortless-towns#name"
+      }
+    },
+    "PickGroups": {
+      "class": "https://example.org/effortless-towns#PickGroups",
+      "keyField": "PickGroupId",
+      "fields": {
+        "PickGroupId": "https://example.org/effortless-towns#pickGroupId",
+        "Label": "https://example.org/effortless-towns#label",
+        "Description": "https://example.org/effortless-towns#description",
+        "SortOrder": "https://example.org/effortless-towns#sortOrder",
+        "Name": "https://example.org/effortless-towns#name"
+      }
+    },
+    "PickLinks": {
+      "class": "https://example.org/effortless-towns#PickLinks",
+      "keyField": "PickLinkId",
+      "fields": {
+        "PickLinkId": "https://example.org/effortless-towns#pickLinkId",
+        "FromPick": "https://example.org/effortless-towns#fromPick",
+        "Relation": "https://example.org/effortless-towns#relation",
+        "ToPick": "https://example.org/effortless-towns#toPick",
+        "IsRequired": "https://example.org/effortless-towns#isRequired",
         "Name": "https://example.org/effortless-towns#name"
       }
     },
@@ -495,6 +528,15 @@
         "Name": "https://example.org/effortless-towns#name"
       }
     },
+    "TownTexts": {
+      "class": "https://example.org/effortless-towns#TownTexts",
+      "keyField": "TownTextId",
+      "fields": {
+        "TownTextId": "https://example.org/effortless-towns#townTextId",
+        "Text": "https://example.org/effortless-towns#text",
+        "Name": "https://example.org/effortless-towns#name"
+      }
+    },
     "Engines": {
       "class": "https://example.org/effortless-towns#Engines",
       "keyField": "EngineId",
@@ -536,6 +578,30 @@
         "Form": "https://example.org/effortless-towns#form",
         "FileKind": "https://example.org/effortless-towns#fileKind",
         "OpensAlone": "https://example.org/effortless-towns#opensAlone",
+        "Name": "https://example.org/effortless-towns#name"
+      }
+    },
+    "StreetFeatureGroups": {
+      "class": "https://example.org/effortless-towns#StreetFeatureGroups",
+      "keyField": "StreetFeatureGroupId",
+      "fields": {
+        "StreetFeatureGroupId": "https://example.org/effortless-towns#streetFeatureGroupId",
+        "Label": "https://example.org/effortless-towns#label",
+        "Description": "https://example.org/effortless-towns#description",
+        "SortOrder": "https://example.org/effortless-towns#sortOrder",
+        "Name": "https://example.org/effortless-towns#name"
+      }
+    },
+    "StreetFeatures": {
+      "class": "https://example.org/effortless-towns#StreetFeatures",
+      "keyField": "StreetFeatureId",
+      "fields": {
+        "StreetFeatureId": "https://example.org/effortless-towns#streetFeatureId",
+        "Label": "https://example.org/effortless-towns#label",
+        "Description": "https://example.org/effortless-towns#description",
+        "StreetFeatureGroup": "https://example.org/effortless-towns#streetFeatureGroup",
+        "SwitchField": "https://example.org/effortless-towns#switchField",
+        "SortOrder": "https://example.org/effortless-towns#sortOrder",
         "Name": "https://example.org/effortless-towns#name"
       }
     },
@@ -912,9 +978,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 167,
+    "derivedFields": 172,
     "fromAbsence": 95,
-    "neverFromAbsence": 72,
+    "neverFromAbsence": 77,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

@@ -153,6 +153,10 @@ const rulesFieldTypes = {
     is_enabled: "bool",
     sort_order: "int",
     is_addition: "bool",
+    glyph: "*string",
+    pick_group: "*string",
+    axiom_column: "*string",
+    is_required: "*bool",
     name: "*string",
 };
 /** Computes the Name calculated field.
@@ -203,6 +207,7 @@ const thingsFieldTypes = {
     portrait: "*string",
     sub_class_of: "*string",
     is_carried: "*bool",
+    badge: "*string",
     portrait_name: "*string",
     portrait_page: "*string",
     portrait_image: "*string",
@@ -311,6 +316,8 @@ const propertiesFieldTypes = {
     is_out_of_ontology: "*bool",
     is_carried: "*bool",
     pick_group: "*string",
+    inverse_wording: "*string",
+    lineage: "*string",
     domain_class: "*string",
     range_class: "*string",
     sort_order: "int",
@@ -375,6 +382,9 @@ const classDefinitionsFieldTypes = {
     on_class: "*string",
     max_count: "*int",
     is_closed_world: "*bool",
+    switch_field: "*string",
+    badge: "*string",
+    pick_group: "*string",
     sort_order: "*int",
     name: "*string",
 };
@@ -393,6 +403,53 @@ export function computeClassDefinitions(tc) {
 /** Reads ClassDefinitions rows from a JSON array file. */
 export function loadClassDefinitionsRows(file) {
     return loadRows(file, { fields: classDefinitionsFieldTypes });
+}
+const pickGroupsFieldTypes = {
+    pick_group_id: "string",
+    label: "string",
+    description: "string",
+    sort_order: "int",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The group, as the panel words it.
+ *  Formula: ={{Label}} */
+export function calcPickGroupsName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computePickGroups(tc) {
+    // Level 1
+    calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc); });
+    return tc;
+}
+/** Reads PickGroups rows from a JSON array file. */
+export function loadPickGroupsRows(file) {
+    return loadRows(file, { fields: pickGroupsFieldTypes });
+}
+const pickLinksFieldTypes = {
+    pick_link_id: "string",
+    from_pick: "string",
+    relation: "string",
+    to_pick: "string",
+    is_required: "bool",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The connection's key.
+ *  Formula: ={{PickLinkId}} */
+export function calcPickLinksName(tc) {
+    return toStringPtr(vStrPlain(tc.pick_link_id));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computePickLinks(tc) {
+    // Level 1
+    calcGuard(tc, pickLinksFieldTypes, "name", () => { tc.name = calcPickLinksName(tc); });
+    return tc;
+}
+/** Reads PickLinks rows from a JSON array file. */
+export function loadPickLinksRows(file) {
+    return loadRows(file, { fields: pickLinksFieldTypes });
 }
 const statementsFieldTypes = {
     statement_id: "string",
@@ -1171,6 +1228,27 @@ export function computePageTexts(tc) {
 export function loadPageTextsRows(file) {
     return loadRows(file, { fields: pageTextsFieldTypes });
 }
+const townTextsFieldTypes = {
+    town_text_id: "string",
+    text: "string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The string's key.
+ *  Formula: ={{TownTextId}} */
+export function calcTownTextsName(tc) {
+    return toStringPtr(vStrPlain(tc.town_text_id));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeTownTexts(tc) {
+    // Level 1
+    calcGuard(tc, townTextsFieldTypes, "name", () => { tc.name = calcTownTextsName(tc); });
+    return tc;
+}
+/** Reads TownTexts rows from a JSON array file. */
+export function loadTownTextsRows(file) {
+    return loadRows(file, { fields: townTextsFieldTypes });
+}
 const enginesFieldTypes = {
     engine_id: "string",
     label: "string",
@@ -1250,6 +1328,54 @@ export function computeStops(tc) {
 /** Reads Stops rows from a JSON array file. */
 export function loadStopsRows(file) {
     return loadRows(file, { fields: stopsFieldTypes });
+}
+const streetFeatureGroupsFieldTypes = {
+    street_feature_group_id: "string",
+    label: "string",
+    description: "string",
+    sort_order: "int",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The group's name.
+ *  Formula: ={{Label}} */
+export function calcStreetFeatureGroupsName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeStreetFeatureGroups(tc) {
+    // Level 1
+    calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc); });
+    return tc;
+}
+/** Reads StreetFeatureGroups rows from a JSON array file. */
+export function loadStreetFeatureGroupsRows(file) {
+    return loadRows(file, { fields: streetFeatureGroupsFieldTypes });
+}
+const streetFeaturesFieldTypes = {
+    street_feature_id: "string",
+    label: "string",
+    description: "string",
+    street_feature_group: "*string",
+    switch_field: "string",
+    sort_order: "int",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The drawing, as the page words it.
+ *  Formula: ={{Label}} */
+export function calcStreetFeaturesName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeStreetFeatures(tc) {
+    // Level 1
+    calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc); });
+    return tc;
+}
+/** Reads StreetFeatures rows from a JSON array file. */
+export function loadStreetFeaturesRows(file) {
+    return loadRows(file, { fields: streetFeaturesFieldTypes });
 }
 const townTemplatesFieldTypes = {
     town_template_id: "string",
@@ -1778,10 +1904,10 @@ export function loadTownsRows(file) {
     return loadRows(file, { fields: townsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 87;
+export const calculatedFieldCount = 92;
 /** Every table, in rulebook order. */
 export const erbTables = [
-    { name: "__meta__", file: "__meta__", rulebookRows: 13, fields: __meta__FieldTypes,
+    { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
         columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
         stored: ["meta_key", "value_type", "string_value", "json_value"],
         compute: (row) => compute__meta__(row),
@@ -1817,8 +1943,8 @@ export const erbTables = [
             { field: "max_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },
         ] },
     { name: "Rules", file: "rules", rulebookRows: 8, fields: rulesFieldTypes,
-        columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", name: "Name" },
-        stored: ["rule_id", "label", "explanation", "is_enabled", "sort_order", "is_addition"],
+        columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", glyph: "Glyph", pick_group: "PickGroup", axiom_column: "AxiomColumn", is_required: "IsRequired", name: "Name" },
+        stored: ["rule_id", "label", "explanation", "is_enabled", "sort_order", "is_addition", "glyph", "pick_group", "axiom_column", "is_required"],
         compute: (row) => computeRules(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, rulesFieldTypes, "name", () => { tc.name = calcRulesName(tc); }) },
@@ -1837,8 +1963,8 @@ export const erbTables = [
         ],
         aggregations: [] },
     { name: "Things", file: "things", rulebookRows: 15, fields: thingsFieldTypes,
-        columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
-        stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "is_carried"],
+        columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", badge: "Badge", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+        stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "is_carried", "badge"],
         compute: (row) => computeThings(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, thingsFieldTypes, "name", () => { tc.name = calcThingsName(tc); }) },
@@ -1878,8 +2004,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Properties", file: "properties", rulebookRows: 18, fields: propertiesFieldTypes,
-        columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
-        stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
+        columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
+        stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
         compute: (row) => computeProperties(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, propertiesFieldTypes, "name", () => { tc.name = calcPropertiesName(tc); }) },
@@ -1896,11 +2022,29 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
-        columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", sort_order: "SortOrder", name: "Name" },
-        stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "sort_order"],
+        columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", sort_order: "SortOrder", name: "Name" },
+        stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "switch_field", "badge", "pick_group", "sort_order"],
         compute: (row) => computeClassDefinitions(row),
         calcs: [
             { field: "name", deps: ["class_definition_id"], run: (tc) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "PickGroups", file: "pick_groups", rulebookRows: 4, fields: pickGroupsFieldTypes,
+        columns: { pick_group_id: "PickGroupId", label: "Label", description: "Description", sort_order: "SortOrder", name: "Name" },
+        stored: ["pick_group_id", "label", "description", "sort_order"],
+        compute: (row) => computePickGroups(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "PickLinks", file: "pick_links", rulebookRows: 13, fields: pickLinksFieldTypes,
+        columns: { pick_link_id: "PickLinkId", from_pick: "FromPick", relation: "Relation", to_pick: "ToPick", is_required: "IsRequired", name: "Name" },
+        stored: ["pick_link_id", "from_pick", "relation", "to_pick", "is_required"],
+        compute: (row) => computePickLinks(row),
+        calcs: [
+            { field: "name", deps: ["pick_link_id"], run: (tc) => calcGuard(tc, pickLinksFieldTypes, "name", () => { tc.name = calcPickLinksName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },
@@ -2141,6 +2285,15 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
+    { name: "TownTexts", file: "town_texts", rulebookRows: 347, fields: townTextsFieldTypes,
+        columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
+        stored: ["town_text_id", "text"],
+        compute: (row) => computeTownTexts(row),
+        calcs: [
+            { field: "name", deps: ["town_text_id"], run: (tc) => calcGuard(tc, townTextsFieldTypes, "name", () => { tc.name = calcTownTextsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
     { name: "Engines", file: "engines", rulebookRows: 3, fields: enginesFieldTypes,
         columns: { engine_id: "EngineId", label: "Label", substrate: "Substrate", is_default: "IsDefault", description: "Description", sort_order: "SortOrder", name: "Name" },
         stored: ["engine_id", "label", "substrate", "is_default", "description", "sort_order"],
@@ -2165,6 +2318,24 @@ export const erbTables = [
         compute: (row) => computeStops(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "StreetFeatureGroups", file: "street_feature_groups", rulebookRows: 3, fields: streetFeatureGroupsFieldTypes,
+        columns: { street_feature_group_id: "StreetFeatureGroupId", label: "Label", description: "Description", sort_order: "SortOrder", name: "Name" },
+        stored: ["street_feature_group_id", "label", "description", "sort_order"],
+        compute: (row) => computeStreetFeatureGroups(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "StreetFeatures", file: "street_features", rulebookRows: 10, fields: streetFeaturesFieldTypes,
+        columns: { street_feature_id: "StreetFeatureId", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", sort_order: "SortOrder", name: "Name" },
+        stored: ["street_feature_id", "label", "description", "street_feature_group", "switch_field", "sort_order"],
+        compute: (row) => computeStreetFeatures(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

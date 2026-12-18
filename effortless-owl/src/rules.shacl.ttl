@@ -1585,6 +1585,46 @@ effortless-towns-shapes:PageTexts_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for PickGroups ===
+effortless-towns-shapes:PickGroups_Name a sh:NodeShape ;
+    sh:targetClass effortless-towns:PickGroups ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PickGroups_Name" ;
+        sh:construct """
+            PREFIX effortless-towns: <https://example.org/effortless-towns#>
+            CONSTRUCT {
+                $this effortless-towns:name ?_result .
+            }
+            WHERE {
+    $this a effortless-towns:PickGroups .
+    OPTIONAL { $this effortless-towns:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Rules for PickLinks ===
+effortless-towns-shapes:PickLinks_Name a sh:NodeShape ;
+    sh:targetClass effortless-towns:PickLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PickLinks_Name" ;
+        sh:construct """
+            PREFIX effortless-towns: <https://example.org/effortless-towns#>
+            CONSTRUCT {
+                $this effortless-towns:name ?_result .
+            }
+            WHERE {
+    $this a effortless-towns:PickLinks .
+    OPTIONAL { $this effortless-towns:pickLinkId ?pick_link_id . }
+                BIND(?pick_link_id AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for PortraitAliases ===
 effortless-towns-shapes:PortraitAliases_Name a sh:NodeShape ;
     sh:targetClass effortless-towns:PortraitAliases ;
@@ -3042,6 +3082,46 @@ effortless-towns-shapes:Stops_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for StreetFeatureGroups ===
+effortless-towns-shapes:StreetFeatureGroups_Name a sh:NodeShape ;
+    sh:targetClass effortless-towns:StreetFeatureGroups ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StreetFeatureGroups_Name" ;
+        sh:construct """
+            PREFIX effortless-towns: <https://example.org/effortless-towns#>
+            CONSTRUCT {
+                $this effortless-towns:name ?_result .
+            }
+            WHERE {
+    $this a effortless-towns:StreetFeatureGroups .
+    OPTIONAL { $this effortless-towns:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Rules for StreetFeatures ===
+effortless-towns-shapes:StreetFeatures_Name a sh:NodeShape ;
+    sh:targetClass effortless-towns:StreetFeatures ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StreetFeatures_Name" ;
+        sh:construct """
+            PREFIX effortless-towns: <https://example.org/effortless-towns#>
+            CONSTRUCT {
+                $this effortless-towns:name ?_result .
+            }
+            WHERE {
+    $this a effortless-towns:StreetFeatures .
+    OPTIONAL { $this effortless-towns:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Things ===
 effortless-towns-shapes:Things_PortraitName a sh:NodeShape ;
     sh:targetClass effortless-towns:Things ;
@@ -3370,6 +3450,26 @@ effortless-towns-shapes:TownTemplates_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for TownTexts ===
+effortless-towns-shapes:TownTexts_Name a sh:NodeShape ;
+    sh:targetClass effortless-towns:TownTexts ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_TownTexts_Name" ;
+        sh:construct """
+            PREFIX effortless-towns: <https://example.org/effortless-towns#>
+            CONSTRUCT {
+                $this effortless-towns:name ?_result .
+            }
+            WHERE {
+    $this a effortless-towns:TownTexts .
+    OPTIONAL { $this effortless-towns:townTextId ?town_text_id . }
+                BIND(?town_text_id AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Towns ===
 effortless-towns-shapes:Towns_Name a sh:NodeShape ;
     sh:targetClass effortless-towns:Towns ;
@@ -3673,6 +3773,10 @@ effortless-towns-shapes:StatementsCardinality a sh:NodeShape ;
     sh:property [ sh:path effortless-towns:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-towns:subject ; sh:maxCount 1 ] .
 
+effortless-towns-shapes:StreetFeaturesCardinality a sh:NodeShape ;
+    sh:targetClass effortless-towns:StreetFeatures ;
+    sh:property [ sh:path effortless-towns:streetFeatureGroup ; sh:maxCount 1 ] .
+
 effortless-towns-shapes:ThingsCardinality a sh:NodeShape ;
     sh:targetClass effortless-towns:Things ;
     sh:property [ sh:path effortless-towns:portrait ; sh:maxCount 1 ] .
@@ -3687,4 +3791,4 @@ effortless-towns-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:property [ sh:path effortless-towns:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-towns:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 167 SHACL rules
+# Generated 172 SHACL rules

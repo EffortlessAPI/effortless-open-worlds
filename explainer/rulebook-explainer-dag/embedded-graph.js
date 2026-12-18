@@ -25,7 +25,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
-      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"}
+      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
+      {"MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings"}
     ]
   },
   "Graphs": {
@@ -89,17 +90,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsEnabled", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The rule's checkbox."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the rule list."},
       {"name": "IsAddition", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other."},
+      {"name": "Glyph", "datatype": "string", "type": "raw", "nullable": true, "Description": "The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)."},
+      {"name": "PickGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The group of the town's panel the rule is ticked in (PickGroups)."},
+      {"name": "AxiomColumn", "datatype": "string", "type": "raw", "nullable": true, "Description": "Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches."},
+      {"name": "IsRequired", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The rule's name.", "formula": "={{Label}}"}
     ],
     "data": [
-      {"RuleId": "inverse", "Label": "Inverse", "Explanation": "A parent link also gives a child link between the same two people.", "IsEnabled": true, "SortOrder": 1, "IsAddition": false, "Name": "Inverse"},
-      {"RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": true, "SortOrder": 2, "IsAddition": false, "Name": "Symmetric"},
-      {"RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": true, "SortOrder": 4, "IsAddition": false, "Name": "Property chain"},
-      {"RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": true, "SortOrder": 3, "IsAddition": false, "Name": "Domain and range"},
-      {"RuleId": "disjoint", "Label": "Disjoint", "Explanation": "In this example, no person is both the parent and the spouse of the same person.", "IsEnabled": true, "SortOrder": 5, "IsAddition": false, "Name": "Disjoint"},
-      {"RuleId": "subproperty", "Label": "Subproperty", "Explanation": "A parent is also an ancestor.", "IsEnabled": true, "SortOrder": 6, "IsAddition": true, "Name": "Subproperty"},
-      {"RuleId": "transitive", "Label": "Transitive", "Explanation": "An ancestor of an ancestor is an ancestor.", "IsEnabled": true, "SortOrder": 7, "IsAddition": true, "Name": "Transitive"},
-      {"RuleId": "subclass", "Label": "Subclass", "Explanation": "A member of a class is a member of the class it is a kind of.", "IsEnabled": true, "SortOrder": 8, "IsAddition": true, "Name": "Subclass"}
+      {"RuleId": "inverse", "Label": "Inverse", "Explanation": "A parent link also gives a child link between the same two people.", "IsEnabled": true, "SortOrder": 1, "IsAddition": false, "Glyph": "⇄", "PickGroup": "family", "AxiomColumn": "InverseLabel", "IsRequired": true, "Name": "Inverse"},
+      {"RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": true, "SortOrder": 2, "IsAddition": false, "Glyph": "↔", "PickGroup": "friends", "AxiomColumn": "IsSymmetric", "IsRequired": true, "Name": "Symmetric"},
+      {"RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": true, "SortOrder": 4, "IsAddition": false, "Glyph": "∘", "PickGroup": "family", "AxiomColumn": "ChainOf", "IsRequired": false, "Name": "Property chain"},
+      {"RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": true, "SortOrder": 3, "IsAddition": false, "Glyph": "⇥", "PickGroup": "school", "AxiomColumn": "DomainClass, RangeClass", "IsRequired": true, "Name": "Domain and range"},
+      {"RuleId": "disjoint", "Label": "Disjoint", "Explanation": "In this example, no person is both the parent and the spouse of the same person.", "IsEnabled": true, "SortOrder": 5, "IsAddition": false, "Glyph": "⊥", "PickGroup": "family", "AxiomColumn": "DisjointWith", "IsRequired": false, "Name": "Disjoint"},
+      {"RuleId": "subproperty", "Label": "Subproperty", "Explanation": "A parent is also an ancestor.", "IsEnabled": true, "SortOrder": 6, "IsAddition": true, "Glyph": "⊂", "PickGroup": "family", "AxiomColumn": "SubPropertyOf", "IsRequired": false, "Name": "Subproperty"},
+      {"RuleId": "transitive", "Label": "Transitive", "Explanation": "An ancestor of an ancestor is an ancestor.", "IsEnabled": true, "SortOrder": 7, "IsAddition": true, "Glyph": "⁺", "PickGroup": "family", "AxiomColumn": "IsTransitive", "IsRequired": false, "Name": "Transitive"},
+      {"RuleId": "subclass", "Label": "Subclass", "Explanation": "A member of a class is a member of the class it is a kind of.", "IsEnabled": true, "SortOrder": 8, "IsAddition": true, "Glyph": "⊑", "PickGroup": "school", "AxiomColumn": "SubClassOf", "IsRequired": false, "Name": "Subclass"}
     ]
   },
   "FiringKinds": {
@@ -134,6 +139,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Portrait", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The portrait drawn for this thing; set when its name matches a portrait alias.", "RelatedTo": "Portraits"},
       {"name": "SubClassOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."},
       {"name": "IsCarried", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals."},
+      {"name": "Badge", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals."},
       {"name": "PortraitName", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The name the portrait goes by.", "formula": "=INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitPage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. Where the portrait comes from.", "formula": "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitImage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The picture itself.", "formula": "=INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
@@ -149,21 +155,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NodeKind", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 18. How the graph draws the thing: a class, a place someone attends, or a person.", "formula": "=IF({{Kind}} = \"\", \"\", IF({{Kind}} = \"class\", \"class\", IF({{CountAsPlace}} > 0, \"place\", \"person\")))"}
     ],
     "data": [
-      {"ThingId": "Otto", "Label": "Otto", "Kind": "individual", "SortOrder": 1, "Portrait": "Otto", "SubClassOf": null, "IsCarried": false, "PortraitName": "Otto Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "Name": "Otto", "NodeKey": "Otto", "CountOfChildren": 1, "CountOfGrandchildren": 1, "CountOfDescendants": 2, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Martin", "Label": "Martin", "Kind": "individual", "SortOrder": 2, "Portrait": "Martin", "SubClassOf": null, "IsCarried": false, "PortraitName": "Martin Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Martin", "NodeKey": "Martin", "CountOfChildren": 1, "CountOfGrandchildren": 0, "CountOfDescendants": 1, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Clara", "Label": "Clara", "Kind": "individual", "SortOrder": 3, "Portrait": "Clara", "SubClassOf": null, "IsCarried": false, "PortraitName": "Clara Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Clara", "NodeKey": "Clara", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 3, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Donny", "Label": "Donny", "Kind": "individual", "SortOrder": 4, "Portrait": "Donny", "SubClassOf": null, "IsCarried": false, "PortraitName": "Donny \"Donkey\" Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%238f8a86%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bdonkey%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M19%2018%20L13%20-2%20L25%2012%20Z%20M45%2018%20L51%20-2%20L39%2012%20Z%22%20fill%3D%22%238f8a86%22%2F%3E%3Cpath%20d%3D%22M19%2015%20L15.5%203%20L22.5%2012%20Z%20M45%2015%20L48.5%203%20L41.5%2012%20Z%22%20fill%3D%22%23e9c9c2%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%238f8a86%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Donny", "NodeKey": "Donny", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 10, "CountAsObject": 6, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Dax", "Label": "Dax", "Kind": "individual", "SortOrder": 5, "Portrait": "Dax", "SubClassOf": null, "IsCarried": false, "PortraitName": "Dax \"Dog\" Bennett", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bcurly%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23a56b43%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23c98a2b%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bdog%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23c98a2b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23a56b43%22%2F%3E%3Cpath%20d%3D%22M16%2019%20Q6%2021%2010%2041%20Q16%2037%2018%2025%20Z%20M48%2019%20Q58%2021%2054%2041%20Q48%2037%2046%2025%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2236%22%20rx%3D%222.4%22%20ry%3D%221.7%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Dax", "NodeKey": "Dax", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 7, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Cleo", "Label": "Cleo", "Kind": "individual", "SortOrder": 6, "Portrait": "Cleo", "SubClassOf": null, "IsCarried": false, "PortraitName": "Cleo \"Cat\" Carter", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Blong%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23e9b98f%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233a3a40%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bcat%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Cpath%20d%3D%22M17%2020%20L16%204%20L29%2013%20Z%20M47%2020%20L48%204%20L35%2013%20Z%22%20fill%3D%22%233a3a40%22%2F%3E%3Cpath%20d%3D%22M19%2017%20L18.5%208%20L26%2013%20Z%20M45%2017%20L45.5%208%20L38%2013%20Z%22%20fill%3D%22%23f2a9b5%22%2F%3E%3Cpath%20d%3D%22M13%2029%20Q11%2053%2018%2057%20L46%2057%20Q53%2053%2051%2029%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%233a3a40%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23e9b98f%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M30.6%2035.5%20L33.4%2035.5%20L32%2037.4%20Z%22%20fill%3D%22%23f2a9b5%22%2F%3E%3Cpath%20d%3D%22M24%2037%20h-8%20M24%2039%20h-7%20M40%2037%20h8%20M40%2039%20h7%22%20stroke%3D%22%2322201f%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Cleo", "NodeKey": "Cleo", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 10, "CountAsObject": 5, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Rory", "Label": "Rory", "Kind": "individual", "SortOrder": 7, "Portrait": "Rory", "SubClassOf": null, "IsCarried": false, "PortraitName": "Rory \"Rooster\" Carter", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bspiky%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23d8552b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98d62%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b6423b%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Brooster%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M24%2014%20Q24%202%2029%209%20Q32%20-1%2035%209%20Q40%202%2040%2014%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23b6423b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23c98d62%22%2F%3E%3Cpath%20d%3D%22M15%2027%20L17%208%20L24%2017%20L27%206%20L32%2016%20L37%206%20L40%2017%20L47%208%20L49%2027%20Q32%2023%2015%2027%20Z%22%20fill%3D%22%23d8552b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M29.5%2035%20L34.5%2035%20L32%2039%20Z%22%20fill%3D%22%23e8a52b%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Rory", "NodeKey": "Rory", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 10, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "MsCarter", "Label": "Ms. Carter", "Kind": "individual", "SortOrder": 8, "Portrait": "MsCarter", "SubClassOf": null, "IsCarried": false, "PortraitName": "Diane Carter", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23c9953c%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98d62%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232f8f9b%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%23c9953c%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232f8f9b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23c98d62%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%23c9953c%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "Name": "Ms. Carter", "NodeKey": "MsCarter", "CountOfChildren": 2, "CountOfGrandchildren": 0, "CountOfDescendants": 2, "CountAsPlace": 0, "CountAsSubject": 7, "CountAsObject": 2, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "BremenElementary", "Label": "Bremen Elementary", "Kind": "individual", "SortOrder": 9, "Portrait": "BremenElementary", "SubClassOf": null, "IsCarried": false, "PortraitName": "Bremen Elementary", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bschool%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23b5651d%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%2246%22%20height%3D%2231%22%20fill%3D%22%23b5651d%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%2250%22%20height%3D%225%22%20fill%3D%22%2300000033%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2237%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M32%2018%20V5%22%20stroke%3D%22%23555%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%205%20L42%208.5%20L32%2012%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3C%2Fsvg%3E", "Name": "Bremen Elementary", "NodeKey": "BremenElementary", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 4, "CountAsSubject": 1, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "place"},
-      {"ThingId": "TownBandstand", "Label": "Town Square Bandstand", "Kind": "individual", "SortOrder": 10, "Portrait": "TownBandstand", "SubClassOf": null, "IsCarried": false, "PortraitName": "Town Square Bandstand", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bhall%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23e8dcc0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Cpath%20d%3D%22M8%2026%20L32%2010%20L56%2026%20Z%22%20fill%3D%22%23e8dcc0%22%20stroke%3D%22%2300000022%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2226%22%20width%3D%2242%22%20height%3D%2227%22%20fill%3D%22%23e8dcc0%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3C%2Fsvg%3E", "Name": "Town Square Bandstand", "NodeKey": "TownBandstand", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 1, "CountAsObject": 0, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Person", "Label": "Person", "Kind": "class", "SortOrder": 8, "Portrait": null, "SubClassOf": null, "IsCarried": false, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Person", "NodeKey": "Person", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 8, "IsInGraph": true, "NodeKind": "class"},
-      {"ThingId": "School", "Label": "School", "Kind": "class", "SortOrder": 9, "Portrait": null, "SubClassOf": null, "IsCarried": false, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "School", "NodeKey": "School", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
-      {"ThingId": "Student", "Label": "Student", "Kind": "class", "SortOrder": 10, "Portrait": null, "SubClassOf": "Person", "IsCarried": false, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Student", "NodeKey": "Student", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "class"},
-      {"ThingId": "Teacher", "Label": "Teacher", "Kind": "class", "SortOrder": 21, "Portrait": null, "SubClassOf": null, "IsCarried": true, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Teacher", "NodeKey": "Teacher", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
-      {"ThingId": "Bandstand", "Label": "Bandstand", "Kind": "class", "SortOrder": 22, "Portrait": null, "SubClassOf": null, "IsCarried": true, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Bandstand", "NodeKey": "Bandstand", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"}
+      {"ThingId": "Otto", "Label": "Otto", "Kind": "individual", "SortOrder": 1, "Portrait": "Otto", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Otto Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "Name": "Otto", "NodeKey": "Otto", "CountOfChildren": 1, "CountOfGrandchildren": 1, "CountOfDescendants": 2, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Martin", "Label": "Martin", "Kind": "individual", "SortOrder": 2, "Portrait": "Martin", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Martin Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Martin", "NodeKey": "Martin", "CountOfChildren": 1, "CountOfGrandchildren": 0, "CountOfDescendants": 1, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Clara", "Label": "Clara", "Kind": "individual", "SortOrder": 3, "Portrait": "Clara", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Clara Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Clara", "NodeKey": "Clara", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 3, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Donny", "Label": "Donny", "Kind": "individual", "SortOrder": 4, "Portrait": "Donny", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Donny \"Donkey\" Miller", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%238f8a86%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bdonkey%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M19%2018%20L13%20-2%20L25%2012%20Z%20M45%2018%20L51%20-2%20L39%2012%20Z%22%20fill%3D%22%238f8a86%22%2F%3E%3Cpath%20d%3D%22M19%2015%20L15.5%203%20L22.5%2012%20Z%20M45%2015%20L48.5%203%20L41.5%2012%20Z%22%20fill%3D%22%23e9c9c2%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%238f8a86%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Donny", "NodeKey": "Donny", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 10, "CountAsObject": 6, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Dax", "Label": "Dax", "Kind": "individual", "SortOrder": 5, "Portrait": "Dax", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Dax \"Dog\" Bennett", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bcurly%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23a56b43%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23c98a2b%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bdog%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23c98a2b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23a56b43%22%2F%3E%3Cpath%20d%3D%22M16%2019%20Q6%2021%2010%2041%20Q16%2037%2018%2025%20Z%20M48%2019%20Q58%2021%2054%2041%20Q48%2037%2046%2025%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2236%22%20rx%3D%222.4%22%20ry%3D%221.7%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Dax", "NodeKey": "Dax", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 7, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Cleo", "Label": "Cleo", "Kind": "individual", "SortOrder": 6, "Portrait": "Cleo", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Cleo \"Cat\" Carter", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Blong%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23e9b98f%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233a3a40%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bcat%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Cpath%20d%3D%22M17%2020%20L16%204%20L29%2013%20Z%20M47%2020%20L48%204%20L35%2013%20Z%22%20fill%3D%22%233a3a40%22%2F%3E%3Cpath%20d%3D%22M19%2017%20L18.5%208%20L26%2013%20Z%20M45%2017%20L45.5%208%20L38%2013%20Z%22%20fill%3D%22%23f2a9b5%22%2F%3E%3Cpath%20d%3D%22M13%2029%20Q11%2053%2018%2057%20L46%2057%20Q53%2053%2051%2029%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%233a3a40%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23e9b98f%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M30.6%2035.5%20L33.4%2035.5%20L32%2037.4%20Z%22%20fill%3D%22%23f2a9b5%22%2F%3E%3Cpath%20d%3D%22M24%2037%20h-8%20M24%2039%20h-7%20M40%2037%20h8%20M40%2039%20h7%22%20stroke%3D%22%2322201f%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Cleo", "NodeKey": "Cleo", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 10, "CountAsObject": 5, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Rory", "Label": "Rory", "Kind": "individual", "SortOrder": 7, "Portrait": "Rory", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Rory \"Rooster\" Carter", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bspiky%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23d8552b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98d62%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b6423b%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Brooster%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M24%2014%20Q24%202%2029%209%20Q32%20-1%2035%209%20Q40%202%2040%2014%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23b6423b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23c98d62%22%2F%3E%3Cpath%20d%3D%22M15%2027%20L17%208%20L24%2017%20L27%206%20L32%2016%20L37%206%20L40%2017%20L47%208%20L49%2027%20Q32%2023%2015%2027%20Z%22%20fill%3D%22%23d8552b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M29.5%2035%20L34.5%2035%20L32%2039%20Z%22%20fill%3D%22%23e8a52b%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E", "Name": "Rory", "NodeKey": "Rory", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 10, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "MsCarter", "Label": "Ms. Carter", "Kind": "individual", "SortOrder": 8, "Portrait": "MsCarter", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Diane Carter", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23c9953c%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98d62%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232f8f9b%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%23c9953c%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232f8f9b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23c98d62%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%23c9953c%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "Name": "Ms. Carter", "NodeKey": "MsCarter", "CountOfChildren": 2, "CountOfGrandchildren": 0, "CountOfDescendants": 2, "CountAsPlace": 0, "CountAsSubject": 7, "CountAsObject": 2, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "BremenElementary", "Label": "Bremen Elementary", "Kind": "individual", "SortOrder": 9, "Portrait": "BremenElementary", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Bremen Elementary", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bschool%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23b5651d%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%2246%22%20height%3D%2231%22%20fill%3D%22%23b5651d%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%2250%22%20height%3D%225%22%20fill%3D%22%2300000033%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2237%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M32%2018%20V5%22%20stroke%3D%22%23555%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%205%20L42%208.5%20L32%2012%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3C%2Fsvg%3E", "Name": "Bremen Elementary", "NodeKey": "BremenElementary", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 4, "CountAsSubject": 1, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "place"},
+      {"ThingId": "TownBandstand", "Label": "Town Square Bandstand", "Kind": "individual", "SortOrder": 10, "Portrait": "TownBandstand", "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": "Town Square Bandstand", "PortraitPage": "town:bremen-musician-town", "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bhall%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23e8dcc0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Cpath%20d%3D%22M8%2026%20L32%2010%20L56%2026%20Z%22%20fill%3D%22%23e8dcc0%22%20stroke%3D%22%2300000022%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2226%22%20width%3D%2242%22%20height%3D%2227%22%20fill%3D%22%23e8dcc0%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3C%2Fsvg%3E", "Name": "Town Square Bandstand", "NodeKey": "TownBandstand", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 1, "CountAsObject": 0, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Person", "Label": "Person", "Kind": "class", "SortOrder": 8, "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Person", "NodeKey": "Person", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 8, "IsInGraph": true, "NodeKind": "class"},
+      {"ThingId": "School", "Label": "School", "Kind": "class", "SortOrder": 9, "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "School", "NodeKey": "School", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
+      {"ThingId": "Student", "Label": "Student", "Kind": "class", "SortOrder": 10, "Portrait": null, "SubClassOf": "Person", "IsCarried": false, "Badge": "student", "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Student", "NodeKey": "Student", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 4, "IsInGraph": true, "NodeKind": "class"},
+      {"ThingId": "Teacher", "Label": "Teacher", "Kind": "class", "SortOrder": 21, "Portrait": null, "SubClassOf": null, "IsCarried": true, "Badge": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Teacher", "NodeKey": "Teacher", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
+      {"ThingId": "Bandstand", "Label": "Bandstand", "Kind": "class", "SortOrder": 22, "Portrait": null, "SubClassOf": null, "IsCarried": true, "Badge": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Bandstand", "NodeKey": "Bandstand", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"}
     ]
   },
   "Portraits": {
@@ -258,6 +264,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsOutOfOntology", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in."},
       {"name": "IsCarried", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has."},
       {"name": "PickGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)."},
+      {"name": "InverseWording", "datatype": "string", "type": "raw", "nullable": true, "Description": "How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side."},
+      {"name": "Lineage", "datatype": "string", "type": "raw", "nullable": true, "Description": "For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations."},
       {"name": "DomainClass", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The class the domain rule gives this property's subject.", "RelatedTo": "Things"},
       {"name": "RangeClass", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The class the range rule gives this property's object.", "RelatedTo": "Things"},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the Add fact form's property list."},
@@ -269,24 +277,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The property's wording.", "formula": "={{Label}}"}
     ],
     "data": [
-      {"PropertyId": "isParentOf", "Label": "is parent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "DomainClass": null, "RangeClass": null, "SortOrder": 1, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is parent of"},
-      {"PropertyId": "isChildOf", "Label": "is child of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "DomainClass": null, "RangeClass": null, "SortOrder": 2, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is child of"},
-      {"PropertyId": "isSpouseOf", "Label": "is spouse of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "DomainClass": null, "RangeClass": null, "SortOrder": 3, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is spouse of"},
-      {"PropertyId": "isFriendOf", "Label": "is friend of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "friends", "DomainClass": null, "RangeClass": null, "SortOrder": 4, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is friend of"},
-      {"PropertyId": "attends", "Label": "attends", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "DomainClass": "Student", "RangeClass": "School", "SortOrder": 5, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "Name": "attends"},
-      {"PropertyId": "hasAge", "Label": "has age", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": false, "PickGroup": "person", "DomainClass": null, "RangeClass": null, "SortOrder": 6, "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "Name": "has age"},
-      {"PropertyId": "hasGradeLevel", "Label": "has grade level", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "DomainClass": "Student", "RangeClass": null, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "Name": "has grade level"},
-      {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "DomainClass": "Student", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role"},
-      {"PropertyId": "isGrandparentOf", "Label": "is grandparent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "DomainClass": null, "RangeClass": null, "SortOrder": 9, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is grandparent of"},
-      {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a"},
-      {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"},
-      {"PropertyId": "hasFavoriteColor", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "DomainClass": "Person", "RangeClass": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has favorite color"},
-      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address"},
-      {"PropertyId": "isJuggler", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "DomainClass": "Person", "RangeClass": null, "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is juggler"},
-      {"PropertyId": "isSiblingOf", "Label": "is sibling of", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "friends", "DomainClass": "Person", "RangeClass": null, "SortOrder": 15, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is sibling of"},
-      {"PropertyId": "teaches", "Label": "teaches", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": true, "PickGroup": null, "DomainClass": null, "RangeClass": null, "SortOrder": 16, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "teaches"},
-      {"PropertyId": "isClassmateOf", "Label": "is classmate of", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": true, "PickGroup": null, "DomainClass": null, "RangeClass": null, "SortOrder": 17, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is classmate of"},
-      {"PropertyId": "playsAt", "Label": "plays at", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": true, "PickGroup": null, "DomainClass": null, "RangeClass": null, "SortOrder": 18, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "plays at"}
+      {"PropertyId": "isParentOf", "Label": "is parent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "InverseWording": null, "Lineage": "above", "DomainClass": null, "RangeClass": null, "SortOrder": 1, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is parent of"},
+      {"PropertyId": "isChildOf", "Label": "is child of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "InverseWording": null, "Lineage": "below", "DomainClass": null, "RangeClass": null, "SortOrder": 2, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is child of"},
+      {"PropertyId": "isSpouseOf", "Label": "is spouse of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 3, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is spouse of"},
+      {"PropertyId": "isFriendOf", "Label": "is friend of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "friends", "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 4, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is friend of"},
+      {"PropertyId": "attends", "Label": "attends", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "InverseWording": "is attended by", "Lineage": null, "DomainClass": "Student", "RangeClass": "School", "SortOrder": 5, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "Name": "attends"},
+      {"PropertyId": "hasAge", "Label": "has age", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 6, "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "Name": "has age"},
+      {"PropertyId": "hasGradeLevel", "Label": "has grade level", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "InverseWording": null, "Lineage": null, "DomainClass": "Student", "RangeClass": null, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "Name": "has grade level"},
+      {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "InverseWording": null, "Lineage": null, "DomainClass": "Student", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role"},
+      {"PropertyId": "isGrandparentOf", "Label": "is grandparent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "InverseWording": "is grandchild of", "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 9, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is grandparent of"},
+      {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "school", "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a"},
+      {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "family", "InverseWording": "is descendant of", "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"},
+      {"PropertyId": "hasFavoriteColor", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "DomainClass": "Person", "RangeClass": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has favorite color"},
+      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address"},
+      {"PropertyId": "isJuggler", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "DomainClass": "Person", "RangeClass": null, "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is juggler"},
+      {"PropertyId": "isSiblingOf", "Label": "is sibling of", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "friends", "InverseWording": null, "Lineage": null, "DomainClass": "Person", "RangeClass": null, "SortOrder": 15, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is sibling of"},
+      {"PropertyId": "teaches", "Label": "teaches", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": true, "PickGroup": null, "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 16, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "teaches"},
+      {"PropertyId": "isClassmateOf", "Label": "is classmate of", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": true, "PickGroup": null, "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 17, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is classmate of"},
+      {"PropertyId": "playsAt", "Label": "plays at", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "IsCarried": true, "PickGroup": null, "InverseWording": null, "Lineage": null, "DomainClass": null, "RangeClass": null, "SortOrder": 18, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "plays at"}
     ]
   },
   "PropertyAxioms": {
@@ -323,13 +331,58 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "With a least or a most number: only the property's values that are of this class are counted."},
       {"name": "MaxCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL."},
       {"name": "IsClosedWorld", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none."},
+      {"name": "SwitchField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown."},
+      {"name": "Badge", "datatype": "string", "type": "raw", "nullable": true, "Description": "The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none."},
+      {"name": "PickGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The group of the town's panel this class is listed under (PickGroups); blank is listed under Other."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The order the definitions are listed in."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The definition's key.", "formula": "={{ClassDefinitionId}}"}
     ],
     "data": [
-      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the town's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "SortOrder": 1, "Name": "BigSchool"},
-      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "SortOrder": 2, "Name": "BigSchoolStudent"},
-      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A school nobody attends, as far as the town's facts say.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 3, "Name": "EmptyBuilding"}
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the town's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "SwitchField": "BigSchoolIsOn", "Badge": "big", "PickGroup": "school", "SortOrder": 1, "Name": "BigSchool"},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "SwitchField": "BigSchoolStudentIsOn", "Badge": "bus", "PickGroup": "school", "SortOrder": 2, "Name": "BigSchoolStudent"},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A school nobody attends, as far as the town's facts say.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "SwitchField": "EmptyBuildingIsOn", "Badge": "empty", "PickGroup": "school", "SortOrder": 3, "Name": "EmptyBuilding"}
+    ]
+  },
+  "PickGroups": {
+    "Description": "The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).",
+    "schema": [
+      {"name": "PickGroupId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The key of a group of picks."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "How the panel words the group."},
+      {"name": "Description", "datatype": "string", "type": "raw", "nullable": false, "Description": "What the group is about, in plain words: the hover over its heading."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position of the group in the panel."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The group, as the panel words it.", "formula": "={{Label}}"}
+    ],
+    "data": [
+      {"PickGroupId": "family", "Label": "Family", "Description": "Who is whose: parents, children, spouses, and what follows down the generations.", "SortOrder": 1, "Name": "Family"},
+      {"PickGroupId": "friends", "Label": "Friends and siblings", "Description": "Links that hold both ways: who plays with whom, who fights whom.", "SortOrder": 2, "Name": "Friends and siblings"},
+      {"PickGroupId": "school", "Label": "School", "Description": "Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out.", "SortOrder": 3, "Name": "School"},
+      {"PickGroupId": "person", "Label": "About a person", "Description": "What a person says about themselves: an age, a color, an address, whether they juggle.", "SortOrder": 4, "Name": "About a person"}
+    ]
+  },
+  "PickLinks": {
+    "Description": "How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.",
+    "schema": [
+      {"name": "PickLinkId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The key: FromPick|Relation|ToPick."},
+      {"name": "FromPick", "datatype": "string", "type": "raw", "nullable": false, "Description": "A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name."},
+      {"name": "Relation", "datatype": "string", "type": "raw", "nullable": false, "Description": "produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)."},
+      {"name": "ToPick", "datatype": "string", "type": "raw", "nullable": false, "Description": "The other end, named the same way; a setting is setting:<the field of the Graphs row>."},
+      {"name": "IsRequired", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The connection's key.", "formula": "={{PickLinkId}}"}
+    ],
+    "data": [
+      {"PickLinkId": "rule:domain|produces|Student", "FromPick": "rule:domain", "Relation": "produces", "ToPick": "Student", "IsRequired": false, "Name": "rule:domain|produces|Student"},
+      {"PickLinkId": "rule:domain|produces|School", "FromPick": "rule:domain", "Relation": "produces", "ToPick": "School", "IsRequired": false, "Name": "rule:domain|produces|School"},
+      {"PickLinkId": "class:EmptyBuilding|counts|attends", "FromPick": "class:EmptyBuilding", "Relation": "counts", "ToPick": "attends", "IsRequired": true, "Name": "class:EmptyBuilding|counts|attends"},
+      {"PickLinkId": "class:EmptyBuilding|needs|rule:domain", "FromPick": "class:EmptyBuilding", "Relation": "needs", "ToPick": "rule:domain", "IsRequired": true, "Name": "class:EmptyBuilding|needs|rule:domain"},
+      {"PickLinkId": "class:BigSchool|counts|attends", "FromPick": "class:BigSchool", "Relation": "counts", "ToPick": "attends", "IsRequired": true, "Name": "class:BigSchool|counts|attends"},
+      {"PickLinkId": "class:BigSchool|needs|rule:domain", "FromPick": "class:BigSchool", "Relation": "needs", "ToPick": "rule:domain", "IsRequired": true, "Name": "class:BigSchool|needs|rule:domain"},
+      {"PickLinkId": "class:BigSchool|reads|setting:BigSchoolMinSize", "FromPick": "class:BigSchool", "Relation": "reads", "ToPick": "setting:BigSchoolMinSize", "IsRequired": false, "Name": "class:BigSchool|reads|setting:BigSchoolMinSize"},
+      {"PickLinkId": "class:BigSchoolStudent|reads|class:BigSchool", "FromPick": "class:BigSchoolStudent", "Relation": "reads", "ToPick": "class:BigSchool", "IsRequired": true, "Name": "class:BigSchoolStudent|reads|class:BigSchool"},
+      {"PickLinkId": "class:BigSchoolStudent|needs|class:BigSchool", "FromPick": "class:BigSchoolStudent", "Relation": "needs", "ToPick": "class:BigSchool", "IsRequired": true, "Name": "class:BigSchoolStudent|needs|class:BigSchool"},
+      {"PickLinkId": "isGrandparentOf|needs|rule:chain", "FromPick": "isGrandparentOf", "Relation": "needs", "ToPick": "rule:chain", "IsRequired": true, "Name": "isGrandparentOf|needs|rule:chain"},
+      {"PickLinkId": "isGrandparentOf|reads|isParentOf", "FromPick": "isGrandparentOf", "Relation": "reads", "ToPick": "isParentOf", "IsRequired": true, "Name": "isGrandparentOf|reads|isParentOf"},
+      {"PickLinkId": "isAncestorOf|needs|rule:subproperty", "FromPick": "isAncestorOf", "Relation": "needs", "ToPick": "rule:subproperty", "IsRequired": true, "Name": "isAncestorOf|needs|rule:subproperty"},
+      {"PickLinkId": "isAncestorOf|needs|rule:transitive", "FromPick": "isAncestorOf", "Relation": "needs", "ToPick": "rule:transitive", "IsRequired": true, "Name": "isAncestorOf|needs|rule:transitive"}
     ]
   },
   "Statements": {
@@ -4590,6 +4643,363 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-house-deleted", "Text": "House v{number} of {label} is deleted.", "Name": "home-house-deleted"}
     ]
   },
+  "TownTexts": {
+    "Description": "The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.",
+    "schema": [
+      {"name": "TownTextId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the string."},
+      {"name": "Text", "datatype": "string", "type": "raw", "nullable": false, "Description": "The string."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The string's key.", "formula": "={{TownTextId}}"}
+    ],
+    "data": [
+      {"TownTextId": "title", "Text": "The town, from the other side of the coin", "Name": "title"},
+      {"TownTextId": "lede", "Text": "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it.", "Name": "lede"},
+      {"TownTextId": "engine-label", "Text": "Computed by", "Name": "engine-label"},
+      {"TownTextId": "engine-ms", "Text": "{ms} ms", "Name": "engine-ms"},
+      {"TownTextId": "compare", "Text": "Compare the engines", "Name": "compare"},
+      {"TownTextId": "compare-running", "Text": "Comparing every engine's answers on these rows…", "Name": "compare-running"},
+      {"TownTextId": "compare-agree", "Text": "{engines} engines agree on all {cells} computed values.", "Name": "compare-agree"},
+      {"TownTextId": "compare-differ", "Text": "{count} of {cells} computed values differ between the engines.", "Name": "compare-differ"},
+      {"TownTextId": "save-clean", "Text": "Saved", "Name": "save-clean"},
+      {"TownTextId": "save-dirty", "Text": "Save {count} changes", "Name": "save-dirty"},
+      {"TownTextId": "saved-model", "Text": "{rows} rows of the model were saved to {file}.", "Name": "saved-model"},
+      {"TownTextId": "version-label", "Text": "Version {number} · {hash}", "Name": "version-label"},
+      {"TownTextId": "world-title", "Text": "The town", "Name": "world-title"},
+      {"TownTextId": "rules-title", "Text": "Talisman's five rules", "Name": "rules-title"},
+      {"TownTextId": "rules-hint", "Text": "Switch one on and see what it concludes.", "Name": "rules-hint"},
+      {"TownTextId": "inferences-title", "Text": "What follows", "Name": "inferences-title"},
+      {"TownTextId": "inferences-hint", "Text": "Facts nobody stated, concluded by the rules that are on.", "Name": "inferences-hint"},
+      {"TownTextId": "defined-title", "Text": "What is defined", "Name": "defined-title"},
+      {"TownTextId": "stated-title", "Text": "What is stated", "Name": "stated-title"},
+      {"TownTextId": "none-concluded", "Text": "Nothing is concluded yet. Switch a rule on.", "Name": "none-concluded"},
+      {"TownTextId": "contradiction", "Text": "Contradiction: {sentence}.", "Name": "contradiction"},
+      {"TownTextId": "concluded-tag", "Text": "concluded", "Name": "concluded-tag"},
+      {"TownTextId": "class-stated", "Text": "Stated. Click to take the statement back.", "Name": "class-stated"},
+      {"TownTextId": "class-concluded", "Text": "Concluded by the Domain and range rule, not stated. Click to state it.", "Name": "class-concluded"},
+      {"TownTextId": "class-off", "Text": "Not known. Click to state it.", "Name": "class-off"},
+      {"TownTextId": "record-current", "Text": "In effect: the latest one stated. Click the value to switch it off.", "Name": "record-current"},
+      {"TownTextId": "record-replaced", "Text": "Replaced by a later one. Click the value to switch it off.", "Name": "record-replaced"},
+      {"TownTextId": "record-off", "Text": "Switched off. Click the value to switch it on.", "Name": "record-off"},
+      {"TownTextId": "tools-title", "Text": "The model's own rulebook", "Name": "tools-title"},
+      {"TownTextId": "tool-editor", "Text": "Rulebook editor", "Name": "tool-editor"},
+      {"TownTextId": "tool-docs", "Text": "Documentation", "Name": "tool-docs"},
+      {"TownTextId": "tool-explainer", "Text": "Explainer: any value, down to the facts it came from", "Name": "tool-explainer"},
+      {"TownTextId": "tool-file", "Text": "The rulebook file", "Name": "tool-file"},
+      {"TownTextId": "tab-people", "Text": "People and places", "Name": "tab-people"},
+      {"TownTextId": "tab-relationships", "Text": "Relationships", "Name": "tab-relationships"},
+      {"TownTextId": "tab-model", "Text": "The whole model", "Name": "tab-model"},
+      {"TownTextId": "new-person-label", "Text": "Someone new in town:", "Name": "new-person-label"},
+      {"TownTextId": "new-person-button", "Text": "Add", "Name": "new-person-button"},
+      {"TownTextId": "already-here", "Text": "{name} is already in town.", "Name": "already-here"},
+      {"TownTextId": "name-label", "Text": "Name", "Name": "name-label"},
+      {"TownTextId": "add-fact-what", "Text": "What to state", "Name": "add-fact-what"},
+      {"TownTextId": "add-fact-placeholder", "Text": "who, or what value", "Name": "add-fact-placeholder"},
+      {"TownTextId": "add-fact-button", "Text": "State it", "Name": "add-fact-button"},
+      {"TownTextId": "same-person", "Text": "A link needs two different individuals.", "Name": "same-person"},
+      {"TownTextId": "not-a-number", "Text": "{value} is not a number, and {field} is one.", "Name": "not-a-number"},
+      {"TownTextId": "details-button", "Text": "Everything known", "Name": "details-button"},
+      {"TownTextId": "details-title", "Text": "Everything the model knows about {name}", "Name": "details-title"},
+      {"TownTextId": "details-hint", "Text": "Grouped by how it is known. Only what has a value is listed.", "Name": "details-hint"},
+      {"TownTextId": "detail-raw", "Text": "Stated", "Name": "detail-raw"},
+      {"TownTextId": "detail-relationship", "Text": "Linked", "Name": "detail-relationship"},
+      {"TownTextId": "detail-lookup", "Text": "Looked up", "Name": "detail-lookup"},
+      {"TownTextId": "detail-aggregation", "Text": "Rolled up", "Name": "detail-aggregation"},
+      {"TownTextId": "detail-calculated", "Text": "Worked out", "Name": "detail-calculated"},
+      {"TownTextId": "remove", "Text": "Remove", "Name": "remove"},
+      {"TownTextId": "remove-person", "Text": "Leave town", "Name": "remove-person"},
+      {"TownTextId": "close", "Text": "Close", "Name": "close"},
+      {"TownTextId": "add-row", "Text": "Add", "Name": "add-row"},
+      {"TownTextId": "relationships-hint", "Text": "Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.", "Name": "relationships-hint"},
+      {"TownTextId": "model-hint", "Text": "Every table of the model. A stored cell can be edited here; a computed one shows its formula when you point at it.", "Name": "model-hint"},
+      {"TownTextId": "kind-raw", "Text": "stored", "Name": "kind-raw"},
+      {"TownTextId": "kind-relationship", "Text": "link", "Name": "kind-relationship"},
+      {"TownTextId": "kind-lookup", "Text": "lookup", "Name": "kind-lookup"},
+      {"TownTextId": "kind-aggregation", "Text": "rollup", "Name": "kind-aggregation"},
+      {"TownTextId": "kind-calculated", "Text": "formula", "Name": "kind-calculated"},
+      {"TownTextId": "kind-closure", "Text": "closure", "Name": "kind-closure"},
+      {"TownTextId": "value-yes", "Text": "yes", "Name": "value-yes"},
+      {"TownTextId": "value-no", "Text": "no", "Name": "value-no"},
+      {"TownTextId": "export-button", "Text": "Export to Excel", "Name": "export-button"},
+      {"TownTextId": "export-running", "Text": "Exporting ({seconds} s)…", "Name": "export-running"},
+      {"TownTextId": "export-done", "Text": "The workbook is in your downloads: every table of the model, formulas included.", "Name": "export-done"},
+      {"TownTextId": "import-button", "Text": "Import from Excel", "Name": "import-button"},
+      {"TownTextId": "import-running", "Text": "Importing ({seconds} s)…", "Name": "import-running"},
+      {"TownTextId": "imported-model", "Text": "The workbook was read. Rows of Talisman's ontology changed to match it: {rows}.", "Name": "imported-model"},
+      {"TownTextId": "import-stale", "Text": "The facts changed while the workbook was being read, so it was not loaded. Import it again.", "Name": "import-stale"},
+      {"TownTextId": "import-schema", "Text": "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook.", "Name": "import-schema"},
+      {"TownTextId": "imported-linkml", "Text": "The LinkML data was read. Rows of Talisman's ontology changed to match it: {rows}.", "Name": "imported-linkml"},
+      {"TownTextId": "import-stale-linkml", "Text": "The facts changed while the LinkML data was being read, so it was not loaded. Import it again.", "Name": "import-stale-linkml"},
+      {"TownTextId": "aria-views", "Text": "Views of the town", "Name": "aria-views"},
+      {"TownTextId": "aria-tabs", "Text": "What to show", "Name": "aria-tabs"},
+      {"TownTextId": "aria-town", "Text": "The town, its graph and its rules", "Name": "aria-town"},
+      {"TownTextId": "aria-graph", "Text": "The town as a graph. {summary}.", "Name": "aria-graph"},
+      {"TownTextId": "key-stated", "Text": "stated by someone", "Name": "key-stated"},
+      {"TownTextId": "key-concluded", "Text": "concluded by a rule", "Name": "key-concluded"},
+      {"TownTextId": "key-contradiction", "Text": "a contradiction", "Name": "key-contradiction"},
+      {"TownTextId": "key-help", "Text": "Tap someone to find their profile. Drag to move them. Drag one person onto another to link them; click a link to change or remove it.", "Name": "key-help"},
+      {"TownTextId": "stated-tag", "Text": "stated", "Name": "stated-tag"},
+      {"TownTextId": "concluded-by", "Text": "Concluded by the {rule} rule.", "Name": "concluded-by"},
+      {"TownTextId": "rule-effects", "Text": "What the {rule} rule concludes right now", "Name": "rule-effects"},
+      {"TownTextId": "show-in-graph", "Text": "Show {name} in the graph", "Name": "show-in-graph"},
+      {"TownTextId": "numbers-title", "Text": "The town in numbers", "Name": "numbers-title"},
+      {"TownTextId": "add-fact-title", "Text": "State a fact", "Name": "add-fact-title"},
+      {"TownTextId": "add-fact-who", "Text": "Who", "Name": "add-fact-who"},
+      {"TownTextId": "add-fact-whom", "Text": "Whom", "Name": "add-fact-whom"},
+      {"TownTextId": "add-property-title", "Text": "Add a property", "Name": "add-property-title"},
+      {"TownTextId": "add-property-name", "Text": "name it, like favorite color", "Name": "add-property-name"},
+      {"TownTextId": "add-property-text", "Text": "text", "Name": "add-property-text"},
+      {"TownTextId": "add-property-number", "Text": "number", "Name": "add-property-number"},
+      {"TownTextId": "add-property-person", "Text": "another person or place", "Name": "add-property-person"},
+      {"TownTextId": "add-property-button", "Text": "Add property", "Name": "add-property-button"},
+      {"TownTextId": "add-property-done", "Text": "{name} is a property of the town now: every card can state it", "Name": "add-property-done"},
+      {"TownTextId": "graph-clear", "Text": "Clear graph", "Name": "graph-clear"},
+      {"TownTextId": "graph-clear-title", "Text": "Switch every stated fact off. Everybody stays in town.", "Name": "graph-clear-title"},
+      {"TownTextId": "graph-cleared", "Text": "Every fact is off", "Name": "graph-cleared"},
+      {"TownTextId": "leave-all", "Text": "Everyone leaves town", "Name": "leave-all"},
+      {"TownTextId": "leave-all-title", "Text": "Take everybody out of the town. Undo brings them back.", "Name": "leave-all-title"},
+      {"TownTextId": "leave-all-done", "Text": "Everyone has left town", "Name": "leave-all-done"},
+      {"TownTextId": "leave-all-confirm", "Text": "Take all {count} out of town? Undo brings them back.", "Name": "leave-all-confirm"},
+      {"TownTextId": "leave-all-yes", "Text": "Yes, everyone leaves", "Name": "leave-all-yes"},
+      {"TownTextId": "leave-all-cancel", "Text": "Cancel", "Name": "leave-all-cancel"},
+      {"TownTextId": "join-open", "Text": "Move to town", "Name": "join-open"},
+      {"TownTextId": "join-link-title", "Text": "Who joins the town, linked from {name}?", "Name": "join-link-title"},
+      {"TownTextId": "join-none", "Text": "Everybody who could join is in town already", "Name": "join-none"},
+      {"TownTextId": "join-title", "Text": "Could join the town: click a portrait to add them", "Name": "join-title"},
+      {"TownTextId": "join-add", "Text": "Add {name} to the town", "Name": "join-add"},
+      {"TownTextId": "join-done", "Text": "{name} has joined the town", "Name": "join-done"},
+      {"TownTextId": "portrait-title", "Text": "Change the portrait", "Name": "portrait-title"},
+      {"TownTextId": "portrait-none", "Text": "No portrait", "Name": "portrait-none"},
+      {"TownTextId": "portrait-address", "Text": "or the address of an image", "Name": "portrait-address"},
+      {"TownTextId": "portrait-button", "Text": "Use this image", "Name": "portrait-button"},
+      {"TownTextId": "portrait-bad-address", "Text": "That is no image address: it starts with http:// or https://", "Name": "portrait-bad-address"},
+      {"TownTextId": "add-fact-value", "Text": "What value", "Name": "add-fact-value"},
+      {"TownTextId": "group-Parenthoods", "Text": "Family", "Name": "group-Parenthoods"},
+      {"TownTextId": "group-Grandparenthoods", "Text": "Family", "Name": "group-Grandparenthoods"},
+      {"TownTextId": "group-Marriages", "Text": "Family", "Name": "group-Marriages"},
+      {"TownTextId": "group-Friendships", "Text": "Friends", "Name": "group-Friendships"},
+      {"TownTextId": "group-Enrollments", "Text": "School", "Name": "group-Enrollments"},
+      {"TownTextId": "group-GradeLevelRecords", "Text": "School", "Name": "group-GradeLevelRecords"},
+      {"TownTextId": "group-RoleRecords", "Text": "School", "Name": "group-RoleRecords"},
+      {"TownTextId": "group-Individuals", "Text": "About", "Name": "group-Individuals"},
+      {"TownTextId": "stat-ChildCount", "Text": "Children", "Name": "stat-ChildCount"},
+      {"TownTextId": "stat-ParentCount", "Text": "Parents", "Name": "stat-ParentCount"},
+      {"TownTextId": "stat-GrandchildCount", "Text": "Grandchildren", "Name": "stat-GrandchildCount"},
+      {"TownTextId": "stat-GrandparentCount", "Text": "Grandparents", "Name": "stat-GrandparentCount"},
+      {"TownTextId": "stat-DescendantCount", "Text": "Descendants", "Name": "stat-DescendantCount"},
+      {"TownTextId": "stat-AncestorCount", "Text": "Ancestors", "Name": "stat-AncestorCount"},
+      {"TownTextId": "stat-SpouseCount", "Text": "Spouses", "Name": "stat-SpouseCount"},
+      {"TownTextId": "stat-FriendCount", "Text": "Friends", "Name": "stat-FriendCount"},
+      {"TownTextId": "stat-SchoolCount", "Text": "Schools", "Name": "stat-SchoolCount"},
+      {"TownTextId": "stat-StudentCount", "Text": "Students", "Name": "stat-StudentCount"},
+      {"TownTextId": "stat-ChildCount-one", "Text": "Child", "Name": "stat-ChildCount-one"},
+      {"TownTextId": "stat-ParentCount-one", "Text": "Parent", "Name": "stat-ParentCount-one"},
+      {"TownTextId": "stat-GrandchildCount-one", "Text": "Grandchild", "Name": "stat-GrandchildCount-one"},
+      {"TownTextId": "stat-GrandparentCount-one", "Text": "Grandparent", "Name": "stat-GrandparentCount-one"},
+      {"TownTextId": "stat-DescendantCount-one", "Text": "Descendant", "Name": "stat-DescendantCount-one"},
+      {"TownTextId": "stat-AncestorCount-one", "Text": "Ancestor", "Name": "stat-AncestorCount-one"},
+      {"TownTextId": "stat-SpouseCount-one", "Text": "Spouse", "Name": "stat-SpouseCount-one"},
+      {"TownTextId": "stat-FriendCount-one", "Text": "Friend", "Name": "stat-FriendCount-one"},
+      {"TownTextId": "stat-SchoolCount-one", "Text": "School", "Name": "stat-SchoolCount-one"},
+      {"TownTextId": "stat-StudentCount-one", "Text": "Student", "Name": "stat-StudentCount-one"},
+      {"TownTextId": "count-CountOfPeople", "Text": "in the class Person", "Name": "count-CountOfPeople"},
+      {"TownTextId": "count-CountOfSchools", "Text": "in the class School", "Name": "count-CountOfSchools"},
+      {"TownTextId": "record-tag-current", "Text": "in effect", "Name": "record-tag-current"},
+      {"TownTextId": "record-tag-replaced", "Text": "replaced", "Name": "record-tag-replaced"},
+      {"TownTextId": "record-tag-off", "Text": "switched off", "Name": "record-tag-off"},
+      {"TownTextId": "record-on", "Text": "Switched on", "Name": "record-on"},
+      {"TownTextId": "pairs-none", "Text": "Candidates that conclude nothing right now", "Name": "pairs-none"},
+      {"TownTextId": "pair-from", "Text": "From {upper} and {lower}.", "Name": "pair-from"},
+      {"TownTextId": "no-rows", "Text": "No rows yet.", "Name": "no-rows"},
+      {"TownTextId": "model-index", "Text": "Jump to a table:", "Name": "model-index"},
+      {"TownTextId": "credits-summary", "Text": "Picture credits", "Name": "credits-summary"},
+      {"TownTextId": "credits-note", "Text": "The portraits are drawn by the app from the town's own description of each face and place.", "Name": "credits-note"},
+      {"TownTextId": "reset-button", "Text": "Reset to version 1", "Name": "reset-button"},
+      {"TownTextId": "reset-confirm", "Text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.", "Name": "reset-confirm"},
+      {"TownTextId": "detail-other", "Text": "Stated, with no column of its own", "Name": "detail-other"},
+      {"TownTextId": "detail-other-rule", "Text": "Her property {property}: an other fact here until it gets a column or a table of its own.", "Name": "detail-other-rule"},
+      {"TownTextId": "rules-added-title", "Text": "Three more rules, added by this rebuild", "Name": "rules-added-title"},
+      {"TownTextId": "incomplete-note", "Text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete.", "Name": "incomplete-note"},
+      {"TownTextId": "group-Ancestries", "Text": "Family", "Name": "group-Ancestries"},
+      {"TownTextId": "grid-candidates", "Text": "{count} candidate rows", "Name": "grid-candidates"},
+      {"TownTextId": "ontology-hint", "Text": "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once.", "Name": "ontology-hint"},
+      {"TownTextId": "ontology-download-owl", "Text": "Download the town's model as OWL (read only)", "Name": "ontology-download-owl"},
+      {"TownTextId": "ontology-download-shacl", "Text": "Download its SHACL checks", "Name": "ontology-download-shacl"},
+      {"TownTextId": "ontology-terms-title", "Text": "Properties, and where each came from", "Name": "ontology-terms-title"},
+      {"TownTextId": "ontology-terms-hint", "Text": "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a table of links, such as the parenthoods, makes a property, with what the model says it means.", "Name": "ontology-terms-hint"},
+      {"TownTextId": "ontology-worlds-title", "Text": "Two readings of the same town", "Name": "ontology-worlds-title"},
+      {"TownTextId": "ontology-worlds-hint", "Text": "The open world (OWL 2 RL): what is not stated is not known, and conclusions only add. The closed world (SHACL over the rows in hand): what is not there counts as not there.", "Name": "ontology-worlds-hint"},
+      {"TownTextId": "cases-title", "Text": "Open world and closed world, case by case", "Name": "cases-title"},
+      {"TownTextId": "cases-hint", "Text": "Each case makes its change on a copy of the town (the town itself is not changed) and asks both readings.", "Name": "cases-hint"},
+      {"TownTextId": "onto-links", "Text": "links two things", "Name": "onto-links"},
+      {"TownTextId": "onto-holds", "Text": "holds a value", "Name": "onto-holds"},
+      {"TownTextId": "onto-functional", "Text": "functional (one cell)", "Name": "onto-functional"},
+      {"TownTextId": "onto-one-current", "Text": "one current value (a check)", "Name": "onto-one-current"},
+      {"TownTextId": "onto-symmetric", "Text": "symmetric", "Name": "onto-symmetric"},
+      {"TownTextId": "onto-transitive", "Text": "transitive", "Name": "onto-transitive"},
+      {"TownTextId": "onto-inverse", "Text": "inverse of {first}", "Name": "onto-inverse"},
+      {"TownTextId": "onto-subproperty", "Text": "narrower than {first}", "Name": "onto-subproperty"},
+      {"TownTextId": "onto-chain", "Text": "chain of {first} then {second}", "Name": "onto-chain"},
+      {"TownTextId": "onto-disjoint", "Text": "never with {first}", "Name": "onto-disjoint"},
+      {"TownTextId": "onto-domain", "Text": "said of a {class}", "Name": "onto-domain"},
+      {"TownTextId": "onto-range", "Text": "links to a {class}", "Name": "onto-range"},
+      {"TownTextId": "onto-from", "Text": "From: {from}", "Name": "onto-from"},
+      {"TownTextId": "onto-edit-hint", "Text": "To change what a table or a field means in the ontology, edit its row under The whole model.", "Name": "onto-edit-hint"},
+      {"TownTextId": "world-open", "Text": "Open world (OWL 2 RL)", "Name": "world-open"},
+      {"TownTextId": "world-closed", "Text": "Closed world (SHACL, as stated)", "Name": "world-closed"},
+      {"TownTextId": "world-closed-after", "Text": "Closed world, after the open-world conclusions are added", "Name": "world-closed-after"},
+      {"TownTextId": "world-consistent", "Text": "Consistent; {count} facts concluded.", "Name": "world-consistent"},
+      {"TownTextId": "world-inconsistent", "Text": "Inconsistent: a rule that ends in a contradiction fired.", "Name": "world-inconsistent"},
+      {"TownTextId": "world-concluded", "Text": "The {count} conclusions", "Name": "world-concluded"},
+      {"TownTextId": "world-no-violations", "Text": "No violations.", "Name": "world-no-violations"},
+      {"TownTextId": "case-ask", "Text": "Ask both worlds", "Name": "case-ask"},
+      {"TownTextId": "case-asking", "Text": "Asking both worlds...", "Name": "case-asking"},
+      {"TownTextId": "case-nothing", "Text": "Nothing.", "Name": "case-nothing"},
+      {"TownTextId": "case-edits", "Text": "On a copy of the town, with {count} change(s):", "Name": "case-edits"},
+      {"TownTextId": "case-as-is", "Text": "The town as it is.", "Name": "case-as-is"},
+      {"TownTextId": "case-added", "Text": "Concluded now that was not before", "Name": "case-added"},
+      {"TownTextId": "case-gone", "Text": "No longer concluded", "Name": "case-gone"},
+      {"TownTextId": "case-violations-now", "Text": "Violations", "Name": "case-violations-now"},
+      {"TownTextId": "link-menu-title", "Text": "What is {s} to {o}?", "Name": "link-menu-title"},
+      {"TownTextId": "link-change-title", "Text": "{sentence}: change it to", "Name": "link-change-title"},
+      {"TownTextId": "link-remove", "Text": "Remove this link", "Name": "link-remove"},
+      {"TownTextId": "link-cancel", "Text": "Cancel", "Name": "link-cancel"},
+      {"TownTextId": "owl-title", "Text": "The end of the line: the town as OWL and SHACL", "Name": "owl-title"},
+      {"TownTextId": "owl-lede", "Text": "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow.", "Name": "owl-lede"},
+      {"TownTextId": "owl-files-title", "Text": "The files themselves", "Name": "owl-files-title"},
+      {"TownTextId": "onto-irreflexive", "Text": "irreflexive: nobody to themselves", "Name": "onto-irreflexive"},
+      {"TownTextId": "onto-asymmetric", "Text": "asymmetric: never both ways", "Name": "onto-asymmetric"},
+      {"TownTextId": "class-name-BigSchool", "Text": "Big school", "Name": "class-name-BigSchool"},
+      {"TownTextId": "class-name-BigSchoolStudent", "Text": "At a big school", "Name": "class-name-BigSchoolStudent"},
+      {"TownTextId": "class-name-EmptyBuilding", "Text": "Empty building", "Name": "class-name-EmptyBuilding"},
+      {"TownTextId": "class-defined", "Text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it.", "Name": "class-defined"},
+      {"TownTextId": "defined-tag", "Text": "defined", "Name": "defined-tag"},
+      {"TownTextId": "setting-BigSchoolMinSize", "Text": "Big School Min Size:", "Name": "setting-BigSchoolMinSize"},
+      {"TownTextId": "settings-title", "Text": "The town's settings: values the rules read, never lines of code", "Name": "settings-title"},
+      {"TownTextId": "link-instead", "Text": "{sentence}, instead of {old}", "Name": "link-instead"},
+      {"TownTextId": "bench-title", "Text": "Not linked to anyone yet: drag from the ring around one of them to somebody", "Name": "bench-title"},
+      {"TownTextId": "key-help-graph", "Text": "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts.", "Name": "key-help-graph"},
+      {"TownTextId": "node-edit", "Text": "Edit {name} and their facts", "Name": "node-edit"},
+      {"TownTextId": "link-retarget", "Text": "{start} someone else:", "Name": "link-retarget"},
+      {"TownTextId": "tables-rows", "Text": "{count} rows", "Name": "tables-rows"},
+      {"TownTextId": "tables-hidden", "Text": "{count} candidate rows that nothing uses are not shown", "Name": "tables-hidden"},
+      {"TownTextId": "tables-filter", "Text": "Only the rows in use", "Name": "tables-filter"},
+      {"TownTextId": "tables-own", "Text": "The town", "Name": "tables-own"},
+      {"TownTextId": "tables-other", "Text": "Behind the page", "Name": "tables-other"},
+      {"TownTextId": "link-from", "Text": "Drag from this ring to somebody to link {name} to them", "Name": "link-from"},
+      {"TownTextId": "follows-resize", "Text": "Drag to give What follows more or less room; double-click to put it back", "Name": "follows-resize"},
+      {"TownTextId": "pop-help", "Text": "How to edit the graph", "Name": "pop-help"},
+      {"TownTextId": "town-open", "Text": "Town v{number}", "Name": "town-open"},
+      {"TownTextId": "town-open-title", "Text": "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place.", "Name": "town-open-title"},
+      {"TownTextId": "town-resets-title", "Text": "Start again from", "Name": "town-resets-title"},
+      {"TownTextId": "town-properties-title", "Text": "Properties (a fact can be stated with)", "Name": "town-properties-title"},
+      {"TownTextId": "leave-town", "Text": "Leave town: nobody, no properties, no rules", "Name": "leave-town"},
+      {"TownTextId": "leave-town-title", "Text": "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.", "Name": "leave-town-title"},
+      {"TownTextId": "leave-town-done", "Text": "The town is empty: add people, properties and rules back from here", "Name": "leave-town-done"},
+      {"TownTextId": "town-features-note", "Text": "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. The switches are saved with the town's versions.", "Name": "town-features-note"},
+      {"TownTextId": "town-setting-title", "Text": "A big school has at least {count} students", "Name": "town-setting-title"},
+      {"TownTextId": "town-setting-hint", "Text": "The town's one big choice: Reasoning.BigSchoolMinSize, a value the rules read, never a line of code. Big school reads it. Part of every version.", "Name": "town-setting-hint"},
+      {"TownTextId": "town-versions-title", "Text": "Versions", "Name": "town-versions-title"},
+      {"TownTextId": "town-versions-summary", "Text": "v{number} · {name}", "Name": "town-versions-summary"},
+      {"TownTextId": "town-unsaved-row", "Text": "Unsaved ({count} changes) → v{number}", "Name": "town-unsaved-row"},
+      {"TownTextId": "town-save-hint", "Text": "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws.", "Name": "town-save-hint"},
+      {"TownTextId": "town-go-version", "Text": "Switch to version {number}: exactly that town, with all of its settings.", "Name": "town-go-version"},
+      {"TownTextId": "town-go-template", "Text": "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.", "Name": "town-go-template"},
+      {"TownTextId": "town-locked-row", "Text": "Save or discard the unsaved changes first.", "Name": "town-locked-row"},
+      {"TownTextId": "town-current", "Text": "current", "Name": "town-current"},
+      {"TownTextId": "town-says", "Text": "{people} people · {facts} facts · {rules} of {ruleCount} rules · {props} of {propCount} relationships · big ≥ {min}", "Name": "town-says"},
+      {"TownTextId": "town-pull", "Text": "Pull facts…", "Name": "town-pull"},
+      {"TownTextId": "town-pull-title", "Text": "Pull facts from v{number}", "Name": "town-pull-title"},
+      {"TownTextId": "town-pull-hint", "Text": "Only the kinds ticked are taken: those facts of v{number} replace today's of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered.", "Name": "town-pull-hint"},
+      {"TownTextId": "town-pull-people", "Text": "People: whoever v{number} has in the town joins", "Name": "town-pull-people"},
+      {"TownTextId": "town-pull-kind", "Text": "{label} ({count})", "Name": "town-pull-kind"},
+      {"TownTextId": "town-pull-go", "Text": "Pull", "Name": "town-pull-go"},
+      {"TownTextId": "town-pull-done", "Text": "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.", "Name": "town-pull-done"},
+      {"TownTextId": "town-pull-none", "Text": "Tick at least one kind of fact.", "Name": "town-pull-none"},
+      {"TownTextId": "town-avatars-title", "Text": "Avatars", "Name": "town-avatars-title"},
+      {"TownTextId": "town-avatars-summary", "Text": "{inTown} of {count} in town", "Name": "town-avatars-summary"},
+      {"TownTextId": "town-avatar-add", "Text": "Add {name} to the town", "Name": "town-avatar-add"},
+      {"TownTextId": "town-avatar-in", "Text": "{name} is in the town (leave from the pencil on the card)", "Name": "town-avatar-in"},
+      {"TownTextId": "town-all-leave", "Text": "all leave", "Name": "town-all-leave"},
+      {"TownTextId": "town-rules-title", "Text": "Pick rules", "Name": "town-rules-title"},
+      {"TownTextId": "town-rules-summary", "Text": "{rulesOn} of {rules} rules · {propsOn} of {props} relationships · {definedOn} of {defined} classes", "Name": "town-rules-summary"},
+      {"TownTextId": "town-relationships-title", "Text": "Relationships and values (a fact can be stated with)", "Name": "town-relationships-title"},
+      {"TownTextId": "town-defined-title", "Text": "Defined classes (the town works them out, nobody states them)", "Name": "town-defined-title"},
+      {"TownTextId": "town-defined-town-only", "Text": "town only", "Name": "town-defined-town-only"},
+      {"TownTextId": "town-defined-town-only-hint", "Text": "Not in the OWL: absence cannot be concluded in an open world. The town alone defines it.", "Name": "town-defined-town-only-hint"},
+      {"TownTextId": "town-reads", "Text": "Reads: {what}", "Name": "town-reads"},
+      {"TownTextId": "town-touched-by", "Text": "Touched by the {rules} rule(s)", "Name": "town-touched-by"},
+      {"TownTextId": "town-off-means", "Text": "Off: its facts are kept and none is in effect.", "Name": "town-off-means"},
+      {"TownTextId": "town-now", "Text": "Right now: {count}", "Name": "town-now"},
+      {"TownTextId": "town-street-summary", "Text": "{on} of {count} · picture, not ontology", "Name": "town-street-summary"},
+      {"TownTextId": "town-all-versions", "Text": "All versions →", "Name": "town-all-versions"},
+      {"TownTextId": "town-reset-done", "Text": "The town is {town} again: unsaved, so Undo takes it back.", "Name": "town-reset-done"},
+      {"TownTextId": "pick-kind-relationship", "Text": "a relationship: a row of {table} per link, {subject} → {object}", "Name": "pick-kind-relationship"},
+      {"TownTextId": "pick-kind-values", "Text": "a property with a value: a row of {table} per statement, the one stated last current", "Name": "pick-kind-values"},
+      {"TownTextId": "pick-kind-rule", "Text": "a rule: {field}", "Name": "pick-kind-rule"},
+      {"TownTextId": "pick-kind-defined", "Text": "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on", "Name": "pick-kind-defined"},
+      {"TownTextId": "pick-kind-setting", "Text": "a setting: {field}, a value the rules read, never a line of code", "Name": "pick-kind-setting"},
+      {"TownTextId": "pick-kind-property", "Text": "a property of her ontology with no table of its own: its facts are other facts", "Name": "pick-kind-property"},
+      {"TownTextId": "axiom-IsSymmetric", "Text": "symmetric: true for both", "Name": "axiom-IsSymmetric"},
+      {"TownTextId": "axiom-IsTransitive", "Text": "transitive: carries along itself", "Name": "axiom-IsTransitive"},
+      {"TownTextId": "axiom-IsIrreflexive", "Text": "irreflexive: never to oneself", "Name": "axiom-IsIrreflexive"},
+      {"TownTextId": "axiom-IsAsymmetric", "Text": "asymmetric: never both ways", "Name": "axiom-IsAsymmetric"},
+      {"TownTextId": "axiom-InverseLabel", "Text": "inverse: {value}", "Name": "axiom-InverseLabel"},
+      {"TownTextId": "axiom-SubPropertyOf", "Text": "a subproperty of {value}", "Name": "axiom-SubPropertyOf"},
+      {"TownTextId": "axiom-DisjointWith", "Text": "disjoint with {value}", "Name": "axiom-DisjointWith"},
+      {"TownTextId": "axiom-ChainOf", "Text": "the chain {value}", "Name": "axiom-ChainOf"},
+      {"TownTextId": "axiom-DomainClass", "Text": "domain {value}", "Name": "axiom-DomainClass"},
+      {"TownTextId": "axiom-RangeClass", "Text": "range {value}", "Name": "axiom-RangeClass"},
+      {"TownTextId": "town-avatar-add-cap", "Text": "+ Add", "Name": "town-avatar-add-cap"},
+      {"TownTextId": "town-group-other", "Text": "Other", "Name": "town-group-other"},
+      {"TownTextId": "town-group-carried", "Text": "Carried with this town", "Name": "town-group-carried"},
+      {"TownTextId": "town-group-carried-about", "Text": "Kinds of fact this town brought that the platform does not model: no rule reads them and the street draws nothing for them. They are kept with the town. Tick one and it is on the graph as a plain link.", "Name": "town-group-carried-about"},
+      {"TownTextId": "town-carried-tag", "Text": "carried", "Name": "town-carried-tag"},
+      {"TownTextId": "town-carried-title", "Text": "{what} came with this town. The platform has no rule, table or drawing for it: it is kept as the town said it, and goes out again with the town.", "Name": "town-carried-title"},
+      {"TownTextId": "town-group-all", "Text": "All", "Name": "town-group-all"},
+      {"TownTextId": "town-group-none", "Text": "None", "Name": "town-group-none"},
+      {"TownTextId": "town-group-count", "Text": "{on} of {count}", "Name": "town-group-count"},
+      {"TownTextId": "town-group-all-title", "Text": "Switch on everything in {group}: its relationships, its rules and its classes, and what they need.", "Name": "town-group-all-title"},
+      {"TownTextId": "town-group-none-title", "Text": "Switch off everything in {group}.", "Name": "town-group-none-title"},
+      {"TownTextId": "props-all-title", "Text": "Switch on every relationship and class listed here, with the rules each needs.", "Name": "props-all-title"},
+      {"TownTextId": "props-none-title", "Text": "Switch off every relationship and class listed here. The rules stay as they are.", "Name": "props-none-title"},
+      {"TownTextId": "town-needs", "Text": "needs {rules}", "Name": "town-needs"},
+      {"TownTextId": "town-needs-title", "Text": "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on.", "Name": "town-needs-title"},
+      {"TownTextId": "town-also-on", "Text": "Also switched on: {rules} (it is what {what} needs).", "Name": "town-also-on"},
+      {"TownTextId": "town-also-off", "Text": "{rules} went off with {what}: nothing switched on needs it any more.", "Name": "town-also-off"},
+      {"TownTextId": "town-in-templates", "Text": "In the templates: {names}", "Name": "town-in-templates"},
+      {"TownTextId": "town-in-no-template", "Text": "In no template but the full town", "Name": "town-in-no-template"},
+      {"TownTextId": "town-needs-hover", "Text": "This relationship is incomplete without {rules}: ticking it switches {rules} on too.", "Name": "town-needs-hover"},
+      {"TownTextId": "street-settings-title", "Text": "Street settings", "Name": "street-settings-title"},
+      {"TownTextId": "street-settings-open", "Text": "Street settings: {on} of {count} things shown. Switch some off for a plainer street.", "Name": "street-settings-open"},
+      {"TownTextId": "street-settings-open-partial", "Text": "Street settings: {on} of {count} things shown. Part of the town: saved with its versions.", "Name": "street-settings-open-partial"},
+      {"TownTextId": "street-settings-group-hint", "Text": "{description} Use the box to switch the whole group.", "Name": "street-settings-group-hint"},
+      {"TownTextId": "street-settings-all", "Text": "Show everything the street can draw", "Name": "street-settings-all"},
+      {"TownTextId": "street-settings-none", "Text": "Show none of it: the plainest street", "Name": "street-settings-none"},
+      {"TownTextId": "street-settings-footer", "Text": "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back.", "Name": "street-settings-footer"},
+      {"TownTextId": "street-settings-from-address", "Text": "Set by the address of this page. Use the town's own setting", "Name": "street-settings-from-address"},
+      {"TownTextId": "street-settings-other", "Text": "Other", "Name": "street-settings-other"},
+      {"TownTextId": "pick-band-links", "Text": "Links", "Name": "pick-band-links"},
+      {"TownTextId": "pick-band-rules", "Text": "Rules", "Name": "pick-band-rules"},
+      {"TownTextId": "pick-band-classes", "Text": "Works out", "Name": "pick-band-classes"},
+      {"TownTextId": "pick-locked", "Text": "Needed by {links}: switch those off first.", "Name": "pick-locked"},
+      {"TownTextId": "pick-ghost", "Text": "{rule} also acts on {links} here; it is switched in {group}. Click to go to it.", "Name": "pick-ghost"},
+      {"TownTextId": "pick-rule-acts", "Text": "{rule}: {sentence}", "Name": "pick-rule-acts"},
+      {"TownTextId": "pick-class-reads", "Text": "{class} reads {inputs}.", "Name": "pick-class-reads"},
+      {"TownTextId": "pick-class-setting", "Text": "at least {count} students attend", "Name": "pick-class-setting"},
+      {"TownTextId": "pick-sentence-inverse", "Text": "{from} ⇄ {to}", "Name": "pick-sentence-inverse"},
+      {"TownTextId": "pick-sentence-symmetric", "Text": "{links}: true for both", "Name": "pick-sentence-symmetric"},
+      {"TownTextId": "pick-sentence-subproperty", "Text": "{from} ⊂ {to}", "Name": "pick-sentence-subproperty"},
+      {"TownTextId": "pick-sentence-chain", "Text": "{from} ∘ {from} = {to}", "Name": "pick-sentence-chain"},
+      {"TownTextId": "pick-sentence-disjoint", "Text": "{a} and {b} never both", "Name": "pick-sentence-disjoint"},
+      {"TownTextId": "pick-sentence-transitive", "Text": "{links} carry along themselves", "Name": "pick-sentence-transitive"},
+      {"TownTextId": "pick-sentence-domain", "Text": "{links}: the one who has it is a Student, the place a School", "Name": "pick-sentence-domain"},
+      {"TownTextId": "pick-sentence-subclass", "Text": "{sub} is a kind of {super}", "Name": "pick-sentence-subclass"},
+      {"TownTextId": "town-button", "Text": "Town v{number}", "Name": "town-button"},
+      {"TownTextId": "town-button-open", "Text": "Close the Town panel", "Name": "town-button-open"},
+      {"TownTextId": "street-settings-off-count", "Text": "{count} switched off: the town still works; the street just does not draw them.", "Name": "street-settings-off-count"},
+      {"TownTextId": "street-settings-turn-on", "Text": "Turn everything back on", "Name": "street-settings-turn-on"},
+      {"TownTextId": "street-settings-off-badge", "Text": "{count} switched off", "Name": "street-settings-off-badge"}
+    ]
+  },
   "Engines": {
     "Description": "The execution engines the page can be computed by. Each is a build output of this rulebook.",
     "schema": [
@@ -4669,7 +5079,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The stop's name.", "formula": "={{Label}}"}
     ],
     "data": [
-      {"StopId": "street", "Number": 1, "Label": "Street", "ChipLabel": "Street", "Shows": "A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts.", "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.", "EditorPath": "/sdlaf-model/street/", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Street"},
+      {"StopId": "street", "Number": 1, "Label": "Street", "ChipLabel": "Street", "Shows": "A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts.", "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.", "EditorPath": "/v2/street/", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Street"},
       {"StopId": "graph", "Number": 2, "Label": "Graph", "ChipLabel": "Graph", "Shows": "Talisman's explainer: the cast, the links between them and what follows.", "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.", "EditorPath": "/v1/index.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": "left", "Name": "Graph"},
       {"StopId": "owl", "Number": 3, "Label": "OWL and SHACL", "ChipLabel": "OWL and SHACL", "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.", "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.", "EditorPath": "/v2/stop-owl.html?frame=editor", "Form": "ontology", "FileKind": "owl", "OpensAlone": null, "Name": "OWL and SHACL"},
       {"StopId": "linkml", "Number": 4, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/v2/stop-linkml.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "OpensAlone": null, "Name": "LinkML"},
@@ -4679,6 +5089,45 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"StopId": "rulebook", "Number": 8, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it.", "Adds": "A row, a field or a formula; its own Save brings it back.", "EditorPath": "/v1/editor.html?form=sdlaf&frame=editor", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Rulebook editor"},
       {"StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "tables", "FileKind": "excel", "OpensAlone": null, "Name": "Excel"},
       {"StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Docs"}
+    ]
+  },
+  "StreetFeatureGroups": {
+    "Description": "The groups the street's settings list its drawings under.",
+    "schema": [
+      {"name": "StreetFeatureGroupId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The key of a group of street features (outAndAbout...)."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The group's heading in the street's settings."},
+      {"name": "Description", "datatype": "string", "type": "raw", "nullable": false, "Description": "What the group's features have in common: the hover of its heading."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Order of the groups in the street's settings."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The group's name.", "formula": "={{Label}}"}
+    ],
+    "data": [
+      {"StreetFeatureGroupId": "outAndAbout", "Label": "Out and about", "Description": "What people do on the street: play, juggle, fight.", "SortOrder": 1, "Name": "Out and about"},
+      {"StreetFeatureGroupId": "whoTheyAre", "Label": "Who they are", "Description": "What a person's picture and house say about them: a color, an address, a cap.", "SortOrder": 2, "Name": "Who they are"},
+      {"StreetFeatureGroupId": "schools", "Label": "Schools", "Description": "Whether children go to school, and how schools are drawn: big, with a bus, or empty.", "SortOrder": 3, "Name": "Schools"}
+    ]
+  },
+  "StreetFeatures": {
+    "Description": "What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.",
+    "schema": [
+      {"name": "StreetFeatureId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The key of one thing the street can draw."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "How the page words the drawing."},
+      {"name": "Description", "datatype": "string", "type": "raw", "nullable": false, "Description": "What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch."},
+      {"name": "StreetFeatureGroup", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The group of the street's settings it is listed under.", "RelatedTo": "StreetFeatureGroups"},
+      {"name": "SwitchField", "datatype": "string", "type": "raw", "nullable": false, "Description": "The field of the Graphs row that switches the drawing on and off."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the street's settings."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The drawing, as the page words it.", "formula": "={{Label}}"}
+    ],
+    "data": [
+      {"StreetFeatureId": "friendsPlay", "Label": "Friends play at the park", "Description": "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of.", "StreetFeatureGroup": "outAndAbout", "SwitchField": "StreetFriendsPlayIsOn", "SortOrder": 1, "Name": "Friends play at the park"},
+      {"StreetFeatureId": "juggler", "Label": "A juggler juggles", "Description": "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.", "StreetFeatureGroup": "outAndAbout", "SwitchField": "StreetJugglerIsOn", "SortOrder": 2, "Name": "A juggler juggles"},
+      {"StreetFeatureId": "siblingFights", "Label": "Siblings fight at night", "Description": "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.", "StreetFeatureGroup": "outAndAbout", "SwitchField": "StreetSiblingFightsIsOn", "SortOrder": 3, "Name": "Siblings fight at night"},
+      {"StreetFeatureId": "favoriteColor", "Label": "A favorite color rings a picture", "Description": "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.", "StreetFeatureGroup": "whoTheyAre", "SwitchField": "StreetFavoriteColorIsOn", "SortOrder": 4, "Name": "A favorite color rings a picture"},
+      {"StreetFeatureId": "address", "Label": "A physical address is a house plate", "Description": "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.", "StreetFeatureGroup": "whoTheyAre", "SwitchField": "StreetAddressIsOn", "SortOrder": 5, "Name": "A physical address is a house plate"},
+      {"StreetFeatureId": "studentCap", "Label": "A student wears a graduation cap", "Description": "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.", "StreetFeatureGroup": "whoTheyAre", "SwitchField": "StreetStudentCapIsOn", "SortOrder": 6, "Name": "A student wears a graduation cap"},
+      {"StreetFeatureId": "goToSchool", "Label": "Children go to school", "Description": "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school.", "StreetFeatureGroup": "schools", "SwitchField": "StreetGoToSchoolIsOn", "SortOrder": 7, "Name": "Children go to school"},
+      {"StreetFeatureId": "bigSchool", "Label": "A big school is drawn big, with the BIG sign", "Description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.", "StreetFeatureGroup": "schools", "SwitchField": "StreetBigSchoolIsOn", "SortOrder": 8, "Name": "A big school is drawn big, with the BIG sign"},
+      {"StreetFeatureId": "schoolBus", "Label": "The big school's bus", "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.", "StreetFeatureGroup": "schools", "SwitchField": "StreetSchoolBusIsOn", "SortOrder": 9, "Name": "The big school's bus"},
+      {"StreetFeatureId": "emptySchool", "Label": "The EMPTY sign", "Description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.", "StreetFeatureGroup": "schools", "SwitchField": "StreetEmptySchoolIsOn", "SortOrder": 10, "Name": "The EMPTY sign"}
     ]
   },
   "TownTemplates": {
@@ -6103,6 +6552,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "ClassDefinitions",
             "field": "ClassDefinitionId",
             "label": "class definition ID"
+          }
+        ],
+        "structure": null
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A pick group's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A pick link's name is the same as its pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
           }
         ],
         "structure": null
@@ -9842,6 +10321,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A town text's name is the same as its town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -9881,6 +10375,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A street feature group's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A street feature's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -10015,6 +10539,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "A class definition **must** have a label."
       ],
+      "PickGroups": [
+        "A pick group **must** have a label; a description; and a sort order."
+      ],
+      "PickLinks": [
+        "A pick link **must** have a from pick; a relation; and a to pick, and record whether it is required."
+      ],
       "Statements": [
         "A statement **must** reference exactly one graph.",
         "A statement **must** reference exactly one thing as its subject.",
@@ -10078,6 +10608,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "A page text **must** have a text."
       ],
+      "TownTexts": [
+        "A town text **must** have a text."
+      ],
       "Engines": [
         "An engine **must** have a label; a substrate; a description; and a sort order, and record whether it is a default."
       ],
@@ -10086,6 +10619,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "A stop **must** have a number; a label; a chip label; a shows; an adds; an editor path; and a form."
+      ],
+      "StreetFeatureGroups": [
+        "A street feature group **must** have a label; a description; and a sort order."
+      ],
+      "StreetFeatures": [
+        "A street feature **must** have a label; a description; a switch field; and a sort order."
       ],
       "TownTemplates": [
         "A town template **must** have a label; a description; a file; and a sort order, and record whether it is a default and whether it is a random."
@@ -10118,6 +10657,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -10132,9 +10673,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -11055,6 +11599,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «pick group» يطابق حقل «label» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «pick link» يطابق حقل «pick link ID» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -14911,6 +15487,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «town text» يطابق حقل «town text ID» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -14952,6 +15544,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «street feature group» يطابق حقل «label» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «street feature» يطابق حقل «label» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -15093,6 +15717,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "في كل سجل «class definition»، **يجب أن** تُحدّد قيمة حقل «label»."
       ],
+      "PickGroups": [
+        "في كل سجل «pick group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order»."
+      ],
+      "PickLinks": [
+        "في كل سجل «pick link»، **يجب أن** تُحدّد قيمة حقل «from pick»، وحقل «relation»، وحقل «to pick»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «required»."
+      ],
       "Statements": [
         "**يجب أن** يشير كل سجل «statement» إلى سجل «graph» واحد فقط.",
         "**يجب أن** يشير كل سجل «statement» إلى سجل «thing» واحد فقط عبر حقل «subject».",
@@ -15156,6 +15786,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "في كل سجل «page text»، **يجب أن** تُحدّد قيمة حقل «text»."
       ],
+      "TownTexts": [
+        "في كل سجل «town text»، **يجب أن** تُحدّد قيمة حقل «text»."
+      ],
       "Engines": [
         "في كل سجل «engine»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «substrate»، وحقل «description»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default»."
       ],
@@ -15164,6 +15797,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "في كل سجل «stop»، **يجب أن** تُحدّد قيمة حقل «number»، وحقل «label»، وحقل «chip label»، وحقل «shows»، وحقل «adds»، وحقل «editor path»، وحقل «form»."
+      ],
+      "StreetFeatureGroups": [
+        "في كل سجل «street feature group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order»."
+      ],
+      "StreetFeatures": [
+        "في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «switch field»، وحقل «sort order»."
       ],
       "TownTemplates": [
         "في كل سجل «town template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random»."
@@ -15196,6 +15835,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -15210,9 +15851,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -16133,6 +16777,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class Definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Pick Group: Name entspricht Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Pick Link: Name entspricht Pick Link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick Link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -19989,6 +20665,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page Text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Town Text: Name entspricht Town Text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town Text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -20030,6 +20722,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Street Feature Group: Name entspricht Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Eine Street Feature: Name entspricht Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -20171,6 +20895,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Eine Class Definition **muss** ein Label haben."
       ],
+      "PickGroups": [
+        "Ein Pick Group **muss** ein Label; eine Description; und ein Sort Order haben."
+      ],
+      "PickLinks": [
+        "Ein Pick Link **muss** ein From Pick; eine Relation; und ein To Pick haben und erfassen, ob es ist required."
+      ],
       "Statements": [
         "Ein Statement **muss** auf genau einen Graph verweisen.",
         "Ein Statement **muss** auf genau einen Thing als seinen Subject verweisen.",
@@ -20234,6 +20964,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Ein Page Text **muss** ein Text haben."
       ],
+      "TownTexts": [
+        "Ein Town Text **muss** ein Text haben."
+      ],
       "Engines": [
         "Eine Engine **muss** ein Label; eine Substrate; eine Description; und ein Sort Order haben und erfassen, ob es ist ein Default."
       ],
@@ -20242,6 +20975,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Ein Stop **muss** ein Number; ein Label; ein Chip Label; ein Shows; ein Adds; ein Editor Path; und ein Form haben."
+      ],
+      "StreetFeatureGroups": [
+        "Ein Street Feature Group **muss** ein Label; eine Description; und ein Sort Order haben."
+      ],
+      "StreetFeatures": [
+        "Eine Street Feature **muss** ein Label; eine Description; ein Switch Field; und ein Sort Order haben."
       ],
       "TownTemplates": [
         "Eine Town Template **muss** ein Label; eine Description; eine File; und ein Sort Order haben und erfassen, ob es ist ein Default und ob es ist ein Random."
@@ -20274,6 +21013,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "Property",
       "PropertyAxioms": "Property Axiom",
       "ClassDefinitions": "Class Definition",
+      "PickGroups": "Pick Group",
+      "PickLinks": "Pick Link",
       "Statements": "Statement",
       "Firings": "Firing",
       "DisjointChecks": "Disjoint Check",
@@ -20288,9 +21029,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "Node Layout",
       "LayoutSlots": "Layout Slot",
       "PageTexts": "Page Text",
+      "TownTexts": "Town Text",
       "Engines": "Engine",
       "RulebookTools": "Rulebook Tool",
       "Stops": "Stop",
+      "StreetFeatureGroups": "Street Feature Group",
+      "StreetFeatures": "Street Feature",
       "TownTemplates": "Town Template",
       "RulebookVersions": "Rulebook Version",
       "RulebookEdits": "Rulebook Edit",
@@ -21211,6 +21955,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un pick group: name es igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un pick link: name es igual a pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -25067,6 +25843,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un town text: name es igual a town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -25108,6 +25900,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un street feature group: name es igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un street feature: name es igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -25249,6 +26073,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Un class definition **debe** tener un label."
       ],
+      "PickGroups": [
+        "Un pick group **debe** tener un label; un description; y un sort order."
+      ],
+      "PickLinks": [
+        "Un pick link **debe** tener un from pick; un relation; y un to pick, y registrar si es required."
+      ],
       "Statements": [
         "Un statement **debe** referenciar exactamente un graph.",
         "Un statement **debe** referenciar exactamente un thing como su subject.",
@@ -25312,6 +26142,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Un page text **debe** tener un text."
       ],
+      "TownTexts": [
+        "Un town text **debe** tener un text."
+      ],
       "Engines": [
         "Un engine **debe** tener un label; un substrate; un description; y un sort order, y registrar si es un default."
       ],
@@ -25320,6 +26153,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Un stop **debe** tener un number; un label; un chip label; un shows; un adds; un editor path; y un form."
+      ],
+      "StreetFeatureGroups": [
+        "Un street feature group **debe** tener un label; un description; y un sort order."
+      ],
+      "StreetFeatures": [
+        "Un street feature **debe** tener un label; un description; un switch field; y un sort order."
       ],
       "TownTemplates": [
         "Un town template **debe** tener un label; un description; un file; y un sort order, y registrar si es un default y si es un random."
@@ -25352,6 +26191,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -25366,9 +26207,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -26289,6 +27133,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un pick group : name est identique à label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un pick link : name est identique à pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -30145,6 +31021,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un town text : name est identique à town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -30186,6 +31078,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un street feature group : name est identique à label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Une street feature : name est identique à label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -30327,6 +31251,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Une class definition **doit** avoir un label."
       ],
+      "PickGroups": [
+        "Un pick group **doit** avoir un label; une description; et un sort order."
+      ],
+      "PickLinks": [
+        "Un pick link **doit** avoir un from pick; une relation; et un to pick, et consigner si il est required."
+      ],
       "Statements": [
         "Un statement **doit** référencer exactement un graph.",
         "Un statement **doit** référencer exactement un thing comme son subject.",
@@ -30390,6 +31320,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Un page text **doit** avoir un text."
       ],
+      "TownTexts": [
+        "Un town text **doit** avoir un text."
+      ],
       "Engines": [
         "Un engine **doit** avoir un label; un substrate; une description; et un sort order, et consigner si il est un default."
       ],
@@ -30398,6 +31331,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Un stop **doit** avoir un number; un label; un chip label; un shows; un adds; un editor path; et un form."
+      ],
+      "StreetFeatureGroups": [
+        "Un street feature group **doit** avoir un label; une description; et un sort order."
+      ],
+      "StreetFeatures": [
+        "Une street feature **doit** avoir un label; une description; un switch field; et un sort order."
       ],
       "TownTemplates": [
         "Un town template **doit** avoir un label; une description; un file; et un sort order, et consigner si il est un default et si il est un random."
@@ -30430,6 +31369,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -30444,9 +31385,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -31367,6 +32311,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pick group का “name” उसके “label” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pick link का “name” उसके “pick link ID” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -35223,6 +36199,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "town text का “name” उसके “town text ID” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -35264,6 +36256,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "street feature group का “name” उसके “label” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "street feature का “name” उसके “label” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -35405,6 +36429,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "class definition को label रखना **अनिवार्य** है।"
       ],
+      "PickGroups": [
+        "pick group को label, description और sort order रखना **अनिवार्य** है।"
+      ],
+      "PickLinks": [
+        "pick link को from pick, relation और to pick रखना, तथा यह कि वह “required” है या नहीं दर्ज करना **अनिवार्य** है।"
+      ],
       "Statements": [
         "statement को ठीक एक “graph” का संदर्भ देना **अनिवार्य** है।",
         "statement को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
@@ -35468,6 +36498,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "page text को text रखना **अनिवार्य** है।"
       ],
+      "TownTexts": [
+        "town text को text रखना **अनिवार्य** है।"
+      ],
       "Engines": [
         "engine को label, substrate, description और sort order रखना, तथा यह कि वह “default” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
@@ -35476,6 +36509,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "stop को number, label, chip label, shows, adds, editor path और form रखना **अनिवार्य** है।"
+      ],
+      "StreetFeatureGroups": [
+        "street feature group को label, description और sort order रखना **अनिवार्य** है।"
+      ],
+      "StreetFeatures": [
+        "street feature को label, description, switch field और sort order रखना **अनिवार्य** है।"
       ],
       "TownTemplates": [
         "town template को label, description, file और sort order रखना, तथा यह कि वह “default” है या नहीं और यह कि वह “random” है या नहीं दर्ज करना **अनिवार्य** है।"
@@ -35508,6 +36547,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -35522,9 +36563,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -36445,6 +37489,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap pick group, name sama dengan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap pick link, name sama dengan pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -40301,6 +41377,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap town text, name sama dengan town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -40342,6 +41434,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap street feature group, name sama dengan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap street feature, name sama dengan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -40483,6 +41607,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Setiap class definition **harus** memiliki label."
       ],
+      "PickGroups": [
+        "Setiap pick group **harus** memiliki label, description, dan sort order."
+      ],
+      "PickLinks": [
+        "Setiap pick link **harus** memiliki from pick, relation, dan to pick, serta menyatakan apakah tergolong “required”."
+      ],
       "Statements": [
         "Setiap statement **harus** merujuk pada tepat satu graph.",
         "Setiap statement **harus** merujuk pada tepat satu thing sebagai subject.",
@@ -40546,6 +41676,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Setiap page text **harus** memiliki text."
       ],
+      "TownTexts": [
+        "Setiap town text **harus** memiliki text."
+      ],
       "Engines": [
         "Setiap engine **harus** memiliki label, substrate, description, dan sort order, serta menyatakan apakah tergolong “default”."
       ],
@@ -40554,6 +41687,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Setiap stop **harus** memiliki number, label, chip label, shows, adds, editor path, dan form."
+      ],
+      "StreetFeatureGroups": [
+        "Setiap street feature group **harus** memiliki label, description, dan sort order."
+      ],
+      "StreetFeatures": [
+        "Setiap street feature **harus** memiliki label, description, switch field, dan sort order."
       ],
       "TownTemplates": [
         "Setiap town template **harus** memiliki label, description, file, dan sort order, serta menyatakan apakah tergolong “default” dan apakah tergolong “random”."
@@ -40586,6 +41725,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -40600,9 +41741,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -41523,6 +42667,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un pick group: name è uguale a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un pick link: name è uguale a pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -45379,6 +46555,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un town text: name è uguale a town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -45420,6 +46612,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un street feature group: name è uguale a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un street feature: name è uguale a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -45561,6 +46785,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Un class definition **deve** avere un label."
       ],
+      "PickGroups": [
+        "Un pick group **deve** avere un label; un description; e un sort order."
+      ],
+      "PickLinks": [
+        "Un pick link **deve** avere un from pick; un relation; e un to pick, e registrare se è required."
+      ],
       "Statements": [
         "Un statement **deve** referenziare esattamente un graph.",
         "Un statement **deve** referenziare esattamente un thing come suo subject.",
@@ -45624,6 +46854,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Un page text **deve** avere un text."
       ],
+      "TownTexts": [
+        "Un town text **deve** avere un text."
+      ],
       "Engines": [
         "Un engine **deve** avere un label; un substrate; un description; e un sort order, e registrare se è un default."
       ],
@@ -45632,6 +46865,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Un stop **deve** avere un number; un label; un chip label; un shows; un adds; un editor path; e un form."
+      ],
+      "StreetFeatureGroups": [
+        "Un street feature group **deve** avere un label; un description; e un sort order."
+      ],
+      "StreetFeatures": [
+        "Un street feature **deve** avere un label; un description; un switch field; e un sort order."
       ],
       "TownTemplates": [
         "Un town template **deve** avere un label; un description; un file; e un sort order, e registrare se è un default e se è un random."
@@ -45664,6 +46903,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -45678,9 +46919,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -46601,6 +47845,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pick groupの「name」は label と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pick linkの「name」は pick link ID と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -50457,6 +51733,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "town textの「name」は town text ID と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -50498,6 +51790,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "street feature groupの「name」は label と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "street featureの「name」は label と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -50639,6 +51963,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "class definitionは label を持た**なければなりません**。"
       ],
+      "PickGroups": [
+        "pick groupは label、description、およびsort order を持た**なければなりません**。"
+      ],
+      "PickLinks": [
+        "pick linkは from pick、relation、およびto pick を持た、かつ 「Required」であるかどうかを記録し**なければなりません**。"
+      ],
       "Statements": [
         "statementは「graph」をちょうど 1 件参照し**なければなりません**。",
         "statementは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
@@ -50702,6 +52032,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "page textは text を持た**なければなりません**。"
       ],
+      "TownTexts": [
+        "town textは text を持た**なければなりません**。"
+      ],
       "Engines": [
         "engineは label、substrate、description、およびsort order を持た、かつ 「Default」であるかどうかを記録し**なければなりません**。"
       ],
@@ -50710,6 +52043,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "stopは number、label、chip label、shows、adds、editor path、およびform を持た**なければなりません**。"
+      ],
+      "StreetFeatureGroups": [
+        "street feature groupは label、description、およびsort order を持た**なければなりません**。"
+      ],
+      "StreetFeatures": [
+        "street featureは label、description、switch field、およびsort order を持た**なければなりません**。"
       ],
       "TownTemplates": [
         "town templateは label、description、file、およびsort order を持た、かつ 「Default」であるかどうかおよび「Random」であるかどうかを記録し**なければなりません**。"
@@ -50742,6 +52081,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -50756,9 +52097,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -51679,6 +53023,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘pick group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘pick link’ 레코드의 ‘name’ 값은 같은 레코드의 ‘pick link ID’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -55535,6 +56911,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘town text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘town text ID’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -55576,6 +56968,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘street feature group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘street feature’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -55717,6 +57141,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "‘class definition’ 레코드는 ‘label’ 값을 포함**해야 합니다**."
       ],
+      "PickGroups": [
+        "‘pick group’ 레코드는 ‘label’, ‘description’ 및 ‘sort order’ 값을 포함**해야 합니다**."
+      ],
+      "PickLinks": [
+        "‘pick link’ 레코드는 ‘from pick’, ‘relation’ 및 ‘to pick’ 값을 포함하고, 해당 레코드가 ‘required’에 해당하는지 여부를 기록**해야 합니다**."
+      ],
       "Statements": [
         "‘statement’ 레코드는 ‘graph’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘statement’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -55780,6 +57210,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "‘page text’ 레코드는 ‘text’ 값을 포함**해야 합니다**."
       ],
+      "TownTexts": [
+        "‘town text’ 레코드는 ‘text’ 값을 포함**해야 합니다**."
+      ],
       "Engines": [
         "‘engine’ 레코드는 ‘label’, ‘substrate’, ‘description’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부를 기록**해야 합니다**."
       ],
@@ -55788,6 +57221,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "‘stop’ 레코드는 ‘number’, ‘label’, ‘chip label’, ‘shows’, ‘adds’, ‘editor path’ 및 ‘form’ 값을 포함**해야 합니다**."
+      ],
+      "StreetFeatureGroups": [
+        "‘street feature group’ 레코드는 ‘label’, ‘description’ 및 ‘sort order’ 값을 포함**해야 합니다**."
+      ],
+      "StreetFeatures": [
+        "‘street feature’ 레코드는 ‘label’, ‘description’, ‘switch field’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ],
       "TownTemplates": [
         "‘town template’ 레코드는 ‘label’, ‘description’, ‘file’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부 및 해당 레코드가 ‘random’에 해당하는지 여부를 기록**해야 합니다**."
@@ -55820,6 +57259,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -55834,9 +57275,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -56757,6 +58201,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een pick group: name is gelijk aan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een pick link: name is gelijk aan pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -60613,6 +62089,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een town text: name is gelijk aan town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -60654,6 +62146,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een street feature group: name is gelijk aan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een street feature: name is gelijk aan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -60795,6 +62319,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Een class definition **moet** een label hebben."
       ],
+      "PickGroups": [
+        "Een pick group **moet** een label; een description; en een sort order hebben."
+      ],
+      "PickLinks": [
+        "Een pick link **moet** een from pick; een relation; en een to pick hebben, en vastleggen of het is required."
+      ],
       "Statements": [
         "Een statement **moet** naar precies één graph verwijzen.",
         "Een statement **moet** naar precies één thing verwijzen als zijn subject.",
@@ -60858,6 +62388,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Een page text **moet** een text hebben."
       ],
+      "TownTexts": [
+        "Een town text **moet** een text hebben."
+      ],
       "Engines": [
         "Een engine **moet** een label; een substrate; een description; en een sort order hebben, en vastleggen of het is een default."
       ],
@@ -60866,6 +62399,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Een stop **moet** een number; een label; een chip label; een shows; een adds; een editor path; en een form hebben."
+      ],
+      "StreetFeatureGroups": [
+        "Een street feature group **moet** een label; een description; en een sort order hebben."
+      ],
+      "StreetFeatures": [
+        "Een street feature **moet** een label; een description; een switch field; en een sort order hebben."
       ],
       "TownTemplates": [
         "Een town template **moet** een label; een description; een file; en een sort order hebben, en vastleggen of het is een default en of het is een random."
@@ -60898,6 +62437,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -60912,9 +62453,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -61835,6 +63379,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um pick group: name é igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um pick link: name é igual a pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -65691,6 +67267,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um town text: name é igual a town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -65732,6 +67324,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um street feature group: name é igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um street feature: name é igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -65873,6 +67497,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Um class definition **deve** ter um label."
       ],
+      "PickGroups": [
+        "Um pick group **deve** ter um label; um description; e um sort order."
+      ],
+      "PickLinks": [
+        "Um pick link **deve** ter um from pick; um relation; e um to pick, e registrar se é required."
+      ],
       "Statements": [
         "Um statement **deve** referenciar exatamente um graph.",
         "Um statement **deve** referenciar exatamente um thing como seu subject.",
@@ -65936,6 +67566,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Um page text **deve** ter um text."
       ],
+      "TownTexts": [
+        "Um town text **deve** ter um text."
+      ],
       "Engines": [
         "Um engine **deve** ter um label; um substrate; um description; e um sort order, e registrar se é um default."
       ],
@@ -65944,6 +67577,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Um stop **deve** ter um number; um label; um chip label; um shows; um adds; um editor path; e um form."
+      ],
+      "StreetFeatureGroups": [
+        "Um street feature group **deve** ter um label; um description; e um sort order."
+      ],
+      "StreetFeatures": [
+        "Um street feature **deve** ter um label; um description; um switch field; e um sort order."
       ],
       "TownTemplates": [
         "Um town template **deve** ter um label; um description; um file; e um sort order, e registrar se é um default e se é um random."
@@ -65976,6 +67615,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -65990,9 +67631,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -66913,6 +68557,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Pick group: «name» совпадает с label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Pick link: «name» совпадает с pick link ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -70769,6 +72445,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Town text: «name» совпадает с town text ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -70810,6 +72502,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Street feature group: «name» совпадает с label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Street feature: «name» совпадает с label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -70951,6 +72675,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Class definition **обязан** иметь label."
       ],
+      "PickGroups": [
+        "Pick group **обязан** иметь label; description; и sort order."
+      ],
+      "PickLinks": [
+        "Pick link **обязан** иметь from pick; relation; и to pick, а также фиксировать то, он является «required» ли."
+      ],
       "Statements": [
         "Statement **обязан** ссылаться ровно на один «graph».",
         "Statement **обязан** ссылаться ровно на один «thing» в роли «subject».",
@@ -71014,6 +72744,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Page text **обязан** иметь text."
       ],
+      "TownTexts": [
+        "Town text **обязан** иметь text."
+      ],
       "Engines": [
         "Engine **обязан** иметь label; substrate; description; и sort order, а также фиксировать то, он является «default» ли."
       ],
@@ -71022,6 +72755,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Stop **обязан** иметь number; label; chip label; shows; adds; editor path; и form."
+      ],
+      "StreetFeatureGroups": [
+        "Street feature group **обязан** иметь label; description; и sort order."
+      ],
+      "StreetFeatures": [
+        "Street feature **обязан** иметь label; description; switch field; и sort order."
       ],
       "TownTemplates": [
         "Town template **обязан** иметь label; description; file; и sort order, а также фиксировать то, он является «default» ли и то, он является «random» ли."
@@ -71054,6 +72793,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -71068,9 +72809,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -71991,6 +73735,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“pick group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“pick link” kaydının “name” alanı, “pick link ID” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -75847,6 +77623,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“town text” kaydının “name” alanı, “town text ID” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -75888,6 +77680,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“street feature group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“street feature” kaydının “name” alanı, “label” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -76029,6 +77853,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "“class definition” kaydı, “label” alanı dolu olmak **zorundadır**."
       ],
+      "PickGroups": [
+        "“pick group” kaydı, “label” alanı, “description” alanı ve “sort order” alanı dolu olmak **zorundadır**."
+      ],
+      "PickLinks": [
+        "“pick link” kaydı, “from pick” alanı, “relation” alanı ve “to pick” alanı dolu olmak, ayrıca “required” olup olmadığı bilgisini kaydetmek **zorundadır**."
+      ],
       "Statements": [
         "“statement” kaydı, tam olarak bir “graph” kaydına referans vermek **zorundadır**.",
         "“statement” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
@@ -76092,6 +77922,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "“page text” kaydı, “text” alanı dolu olmak **zorundadır**."
       ],
+      "TownTexts": [
+        "“town text” kaydı, “text” alanı dolu olmak **zorundadır**."
+      ],
       "Engines": [
         "“engine” kaydı, “label” alanı, “substrate” alanı, “description” alanı ve “sort order” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
@@ -76100,6 +77933,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "“stop” kaydı, “number” alanı, “label” alanı, “chip label” alanı, “shows” alanı, “adds” alanı, “editor path” alanı ve “form” alanı dolu olmak **zorundadır**."
+      ],
+      "StreetFeatureGroups": [
+        "“street feature group” kaydı, “label” alanı, “description” alanı ve “sort order” alanı dolu olmak **zorundadır**."
+      ],
+      "StreetFeatures": [
+        "“street feature” kaydı, “label” alanı, “description” alanı, “switch field” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ],
       "TownTemplates": [
         "“town template” kaydı, “label” alanı, “description” alanı, “file” alanı ve “sort order” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini ve “random” olup olmadığı bilgisini kaydetmek **zorundadır**."
@@ -76132,6 +77971,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -76146,9 +77987,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -77069,6 +78913,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi pick group có cùng giá trị với trường “label” của chính pick group đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi pick link có cùng giá trị với trường “pick link ID” của chính pick link đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -80925,6 +82801,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi town text có cùng giá trị với trường “town text ID” của chính town text đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -80966,6 +82858,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi street feature group có cùng giá trị với trường “label” của chính street feature group đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi street feature có cùng giá trị với trường “label” của chính street feature đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -81107,6 +83031,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "Mỗi class definition **phải** có label."
       ],
+      "PickGroups": [
+        "Mỗi pick group **phải** có label, description và sort order."
+      ],
+      "PickLinks": [
+        "Mỗi pick link **phải** có from pick, relation và to pick, đồng thời được ghi nhận rõ là “required” hay không."
+      ],
       "Statements": [
         "Mỗi statement **phải** tham chiếu đến đúng một graph.",
         "Mỗi statement **phải** tham chiếu đến đúng một thing với vai trò subject.",
@@ -81170,6 +83100,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "Mỗi page text **phải** có text."
       ],
+      "TownTexts": [
+        "Mỗi town text **phải** có text."
+      ],
       "Engines": [
         "Mỗi engine **phải** có label, substrate, description và sort order, đồng thời được ghi nhận rõ là “default” hay không."
       ],
@@ -81178,6 +83111,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "Mỗi stop **phải** có number, label, chip label, shows, adds, editor path và form."
+      ],
+      "StreetFeatureGroups": [
+        "Mỗi street feature group **phải** có label, description và sort order."
+      ],
+      "StreetFeatures": [
+        "Mỗi street feature **phải** có label, description, switch field và sort order."
       ],
       "TownTemplates": [
         "Mỗi town template **phải** có label, description, file và sort order, đồng thời được ghi nhận rõ là “default” hay không và là “random” hay không."
@@ -81210,6 +83149,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -81224,9 +83165,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -82147,6 +84091,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Class definition ID"
+      },
+      "PickGroups.Name": {
+        "table": "PickGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pick group的“name”与 label 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "PickLinks.Name": {
+        "table": "PickLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pick link的“name”与 pick link ID 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PickLinks",
+            "field": "PickLinkId",
+            "label": "pick link ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Pick link ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -86003,6 +87979,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Page text ID"
       },
+      "TownTexts.Name": {
+        "table": "TownTexts",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "town text的“name”与 town text ID 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "TownTexts",
+            "field": "TownTextId",
+            "label": "town text ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Town text ID"
+      },
       "Engines.Name": {
         "table": "Engines",
         "field": "Name",
@@ -86044,6 +88036,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "refs": [
           {
             "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatureGroups.Name": {
+        "table": "StreetFeatureGroups",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "street feature group的“name”与 label 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatureGroups",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "street feature的“name”与 label 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
             "field": "Label",
             "label": "label"
           }
@@ -86185,6 +88209,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": [
         "class definition**必须**具有label。"
       ],
+      "PickGroups": [
+        "pick group**必须**具有label、description,且sort order。"
+      ],
+      "PickLinks": [
+        "pick link**必须**具有from pick、relation,且to pick,并记录其是“Required”与否。"
+      ],
       "Statements": [
         "statement**必须**恰好引用一个“graph”。",
         "statement**必须**恰好引用一个“thing”作为其subject。",
@@ -86248,6 +88278,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": [
         "page text**必须**具有text。"
       ],
+      "TownTexts": [
+        "town text**必须**具有text。"
+      ],
       "Engines": [
         "engine**必须**具有label、substrate、description,且sort order,并记录其是“Default”与否。"
       ],
@@ -86256,6 +88289,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Stops": [
         "stop**必须**具有number、label、chip label、shows、adds、editor path,且form。"
+      ],
+      "StreetFeatureGroups": [
+        "street feature group**必须**具有label、description,且sort order。"
+      ],
+      "StreetFeatures": [
+        "street feature**必须**具有label、description、switch field,且sort order。"
       ],
       "TownTemplates": [
         "town template**必须**具有label、description、file,且sort order,并记录其是“Default”与否且其是“Random”与否。"
@@ -86288,6 +88327,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Properties": "property",
       "PropertyAxioms": "property axiom",
       "ClassDefinitions": "class definition",
+      "PickGroups": "pick group",
+      "PickLinks": "pick link",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -86302,9 +88343,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
       "PageTexts": "page text",
+      "TownTexts": "town text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
+      "StreetFeatureGroups": "street feature group",
+      "StreetFeatures": "street feature",
       "TownTemplates": "town template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -86334,4 +88378,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "ef568c4779a22ef1" };
+}, stamp: "3c14539951779a38" };

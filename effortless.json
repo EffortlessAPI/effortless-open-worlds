@@ -31,14 +31,6 @@
   "ProjectTranspilers": [
     {
       "IsSSoTTranspiler": false,
-      "Name": "townfacts",
-      "RelativePath": "/town-model/tools",
-      "CommandLine": "-exec ./sdlaf-to-ontology.mjs",
-      "IsDisabled": false,
-      "Description": "The town model is the whole truth: its facts, cast and rule switches are written into her ontology rulebook before anything is built from it."
-    },
-    {
-      "IsSSoTTranspiler": false,
       "Name": "compile-rulebook",
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "compile-rulebook -i effortless-rulebook.json",

@@ -388,6 +388,14 @@ export interface RulesRow {
   sort_order: number;
   /** TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other. */
   is_addition: boolean;
+  /** The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse). */
+  glyph: string | null;
+  /** The group of the town's panel the rule is ticked in (PickGroups). */
+  pick_group: string | null;
+  /** Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches. */
+  axiom_column: string | null;
+  /** TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions. */
+  is_required: boolean | null;
   /** Order 1. The rule's name. */
   name: string | null;
   _erb_errors?: Record<string, string>;
@@ -400,6 +408,10 @@ const rulesFieldTypes: Record<string, FieldType> = {
   is_enabled: "bool",
   sort_order: "int",
   is_addition: "bool",
+  glyph: "*string",
+  pick_group: "*string",
+  axiom_column: "*string",
+  is_required: "*bool",
   name: "*string",
 };
 
@@ -493,6 +505,8 @@ export interface ThingsRow {
   sub_class_of: string | null;
   /** For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. */
   is_carried: boolean | null;
+  /** For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals. */
+  badge: string | null;
   /** Order 1. The name the portrait goes by. */
   portrait_name: string | null;
   /** Order 1. Where the portrait comes from. */
@@ -530,6 +544,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   portrait: "*string",
   sub_class_of: "*string",
   is_carried: "*bool",
+  badge: "*string",
   portrait_name: "*string",
   portrait_page: "*string",
   portrait_image: "*string",
@@ -708,6 +723,10 @@ export interface PropertiesRow {
   is_carried: boolean | null;
   /** The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other). */
   pick_group: string | null;
+  /** How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side. */
+  inverse_wording: string | null;
+  /** For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations. */
+  lineage: string | null;
   /** The class the domain rule gives this property's subject. */
   domain_class: string | null;
   /** The class the range rule gives this property's object. */
@@ -741,6 +760,8 @@ const propertiesFieldTypes: Record<string, FieldType> = {
   is_out_of_ontology: "*bool",
   is_carried: "*bool",
   pick_group: "*string",
+  inverse_wording: "*string",
+  lineage: "*string",
   domain_class: "*string",
   range_class: "*string",
   sort_order: "int",
@@ -854,6 +875,12 @@ export interface ClassDefinitionsRow {
   max_count: number | null;
   /** TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none. */
   is_closed_world: boolean | null;
+  /** The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown. */
+  switch_field: string | null;
+  /** The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none. */
+  badge: string | null;
+  /** The group of the town's panel this class is listed under (PickGroups); blank is listed under Other. */
+  pick_group: string | null;
   /** The order the definitions are listed in. */
   sort_order: number | null;
   /** Order 1. The definition's key. */
@@ -875,6 +902,9 @@ const classDefinitionsFieldTypes: Record<string, FieldType> = {
   on_class: "*string",
   max_count: "*int",
   is_closed_world: "*bool",
+  switch_field: "*string",
+  badge: "*string",
+  pick_group: "*string",
   sort_order: "*int",
   name: "*string",
 };
@@ -896,6 +926,103 @@ export function computeClassDefinitions(tc: ClassDefinitionsRow): ClassDefinitio
 /** Reads ClassDefinitions rows from a JSON array file. */
 export function loadClassDefinitionsRows(file: string): ClassDefinitionsRow[] {
   return loadRows(file, { fields: classDefinitionsFieldTypes }) as unknown as ClassDefinitionsRow[];
+}
+
+// =============================================================================
+// PICKGROUPS TABLE
+// The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+// =============================================================================
+
+/** A row in the PickGroups table. */
+export interface PickGroupsRow {
+  /** The key of a group of picks. */
+  pick_group_id: string;
+  /** How the panel words the group. */
+  label: string;
+  /** What the group is about, in plain words: the hover over its heading. */
+  description: string;
+  /** Position of the group in the panel. */
+  sort_order: number;
+  /** Order 1. The group, as the panel words it. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const pickGroupsFieldTypes: Record<string, FieldType> = {
+  pick_group_id: "string",
+  label: "string",
+  description: "string",
+  sort_order: "int",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The group, as the panel words it.
+ *  Formula: ={{Label}} */
+export function calcPickGroupsName(tc: PickGroupsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePickGroups(tc: PickGroupsRow): PickGroupsRow {
+  // Level 1
+  calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc); });
+  return tc;
+}
+
+/** Reads PickGroups rows from a JSON array file. */
+export function loadPickGroupsRows(file: string): PickGroupsRow[] {
+  return loadRows(file, { fields: pickGroupsFieldTypes }) as unknown as PickGroupsRow[];
+}
+
+// =============================================================================
+// PICKLINKS TABLE
+// How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+// =============================================================================
+
+/** A row in the PickLinks table. */
+export interface PickLinksRow {
+  /** The key: FromPick|Relation|ToPick. */
+  pick_link_id: string;
+  /** A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name. */
+  from_pick: string;
+  /** produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other). */
+  relation: string;
+  /** The other end, named the same way; a setting is setting:<the field of the Graphs row>. */
+  to_pick: string;
+  /** TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked. */
+  is_required: boolean;
+  /** Order 1. The connection's key. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const pickLinksFieldTypes: Record<string, FieldType> = {
+  pick_link_id: "string",
+  from_pick: "string",
+  relation: "string",
+  to_pick: "string",
+  is_required: "bool",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The connection's key.
+ *  Formula: ={{PickLinkId}} */
+export function calcPickLinksName(tc: PickLinksRow): string | null {
+  return toStringPtr(vStrPlain(tc.pick_link_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePickLinks(tc: PickLinksRow): PickLinksRow {
+  // Level 1
+  calcGuard(tc, pickLinksFieldTypes, "name", () => { tc.name = calcPickLinksName(tc); });
+  return tc;
+}
+
+/** Reads PickLinks rows from a JSON array file. */
+export function loadPickLinksRows(file: string): PickLinksRow[] {
+  return loadRows(file, { fields: pickLinksFieldTypes }) as unknown as PickLinksRow[];
 }
 
 // =============================================================================
@@ -2332,6 +2459,47 @@ export function loadPageTextsRows(file: string): PageTextsRow[] {
 }
 
 // =============================================================================
+// TOWNTEXTS TABLE
+// The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+// =============================================================================
+
+/** A row in the TownTexts table. */
+export interface TownTextsRow {
+  /** Key of the string. */
+  town_text_id: string;
+  /** The string. */
+  text: string;
+  /** Order 1. The string's key. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const townTextsFieldTypes: Record<string, FieldType> = {
+  town_text_id: "string",
+  text: "string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The string's key.
+ *  Formula: ={{TownTextId}} */
+export function calcTownTextsName(tc: TownTextsRow): string | null {
+  return toStringPtr(vStrPlain(tc.town_text_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeTownTexts(tc: TownTextsRow): TownTextsRow {
+  // Level 1
+  calcGuard(tc, townTextsFieldTypes, "name", () => { tc.name = calcTownTextsName(tc); });
+  return tc;
+}
+
+/** Reads TownTexts rows from a JSON array file. */
+export function loadTownTextsRows(file: string): TownTextsRow[] {
+  return loadRows(file, { fields: townTextsFieldTypes }) as unknown as TownTextsRow[];
+}
+
+// =============================================================================
 // ENGINES TABLE
 // The execution engines the page can be computed by. Each is a build output of this rulebook.
 // =============================================================================
@@ -2503,6 +2671,106 @@ export function computeStops(tc: StopsRow): StopsRow {
 /** Reads Stops rows from a JSON array file. */
 export function loadStopsRows(file: string): StopsRow[] {
   return loadRows(file, { fields: stopsFieldTypes }) as unknown as StopsRow[];
+}
+
+// =============================================================================
+// STREETFEATUREGROUPS TABLE
+// The groups the street's settings list its drawings under.
+// =============================================================================
+
+/** A row in the StreetFeatureGroups table. */
+export interface StreetFeatureGroupsRow {
+  /** The key of a group of street features (outAndAbout...). */
+  street_feature_group_id: string;
+  /** The group's heading in the street's settings. */
+  label: string;
+  /** What the group's features have in common: the hover of its heading. */
+  description: string;
+  /** Order of the groups in the street's settings. */
+  sort_order: number;
+  /** Order 1. The group's name. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const streetFeatureGroupsFieldTypes: Record<string, FieldType> = {
+  street_feature_group_id: "string",
+  label: "string",
+  description: "string",
+  sort_order: "int",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The group's name.
+ *  Formula: ={{Label}} */
+export function calcStreetFeatureGroupsName(tc: StreetFeatureGroupsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeStreetFeatureGroups(tc: StreetFeatureGroupsRow): StreetFeatureGroupsRow {
+  // Level 1
+  calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc); });
+  return tc;
+}
+
+/** Reads StreetFeatureGroups rows from a JSON array file. */
+export function loadStreetFeatureGroupsRows(file: string): StreetFeatureGroupsRow[] {
+  return loadRows(file, { fields: streetFeatureGroupsFieldTypes }) as unknown as StreetFeatureGroupsRow[];
+}
+
+// =============================================================================
+// STREETFEATURES TABLE
+// What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+// =============================================================================
+
+/** A row in the StreetFeatures table. */
+export interface StreetFeaturesRow {
+  /** The key of one thing the street can draw. */
+  street_feature_id: string;
+  /** How the page words the drawing. */
+  label: string;
+  /** What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch. */
+  description: string;
+  /** The group of the street's settings it is listed under. */
+  street_feature_group: string | null;
+  /** The field of the Graphs row that switches the drawing on and off. */
+  switch_field: string;
+  /** Position in the street's settings. */
+  sort_order: number;
+  /** Order 1. The drawing, as the page words it. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const streetFeaturesFieldTypes: Record<string, FieldType> = {
+  street_feature_id: "string",
+  label: "string",
+  description: "string",
+  street_feature_group: "*string",
+  switch_field: "string",
+  sort_order: "int",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The drawing, as the page words it.
+ *  Formula: ={{Label}} */
+export function calcStreetFeaturesName(tc: StreetFeaturesRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeStreetFeatures(tc: StreetFeaturesRow): StreetFeaturesRow {
+  // Level 1
+  calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc); });
+  return tc;
+}
+
+/** Reads StreetFeatures rows from a JSON array file. */
+export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
+  return loadRows(file, { fields: streetFeaturesFieldTypes }) as unknown as StreetFeaturesRow[];
 }
 
 // =============================================================================
@@ -3805,11 +4073,11 @@ export function loadTownsRows(file: string): TownsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 87;
+export const calculatedFieldCount = 92;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 13, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -3842,8 +4110,8 @@ export const erbTables: TableSpec[] = [
       { field: "max_listed_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }, { range: "listed_unit", kind: "literal", literal: vI(1) }] },
       { field: "max_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },] },
   { name: "Rules", file: "rules", rulebookRows: 8, fields: rulesFieldTypes,
-    columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", name: "Name" },
-    stored: ["rule_id", "label", "explanation", "is_enabled", "sort_order", "is_addition"],
+    columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", glyph: "Glyph", pick_group: "PickGroup", axiom_column: "AxiomColumn", is_required: "IsRequired", name: "Name" },
+    stored: ["rule_id", "label", "explanation", "is_enabled", "sort_order", "is_addition", "glyph", "pick_group", "axiom_column", "is_required"],
     compute: (row: any) => computeRules(row as RulesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, rulesFieldTypes, "name", () => { tc.name = calcRulesName(tc as RulesRow); }) },],
@@ -3859,8 +4127,8 @@ export const erbTables: TableSpec[] = [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 15, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
-    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "is_carried"],
+    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", badge: "Badge", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "is_carried", "badge"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, thingsFieldTypes, "name", () => { tc.name = calcThingsName(tc as ThingsRow); }) },
@@ -3895,8 +4163,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Properties", file: "properties", rulebookRows: 18, fields: propertiesFieldTypes,
-    columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
-    stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
+    columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
+    stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
     compute: (row: any) => computeProperties(row as PropertiesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, propertiesFieldTypes, "name", () => { tc.name = calcPropertiesName(tc as PropertiesRow); }) },],
@@ -3911,11 +4179,27 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
-    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", sort_order: "SortOrder", name: "Name" },
-    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "sort_order"],
+    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", sort_order: "SortOrder", name: "Name" },
+    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "switch_field", "badge", "pick_group", "sort_order"],
     compute: (row: any) => computeClassDefinitions(row as ClassDefinitionsRow),
     calcs: [
       { field: "name", deps: ["class_definition_id"], run: (tc: any) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc as ClassDefinitionsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "PickGroups", file: "pick_groups", rulebookRows: 4, fields: pickGroupsFieldTypes,
+    columns: { pick_group_id: "PickGroupId", label: "Label", description: "Description", sort_order: "SortOrder", name: "Name" },
+    stored: ["pick_group_id", "label", "description", "sort_order"],
+    compute: (row: any) => computePickGroups(row as PickGroupsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc as PickGroupsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "PickLinks", file: "pick_links", rulebookRows: 13, fields: pickLinksFieldTypes,
+    columns: { pick_link_id: "PickLinkId", from_pick: "FromPick", relation: "Relation", to_pick: "ToPick", is_required: "IsRequired", name: "Name" },
+    stored: ["pick_link_id", "from_pick", "relation", "to_pick", "is_required"],
+    compute: (row: any) => computePickLinks(row as PickLinksRow),
+    calcs: [
+      { field: "name", deps: ["pick_link_id"], run: (tc: any) => calcGuard(tc, pickLinksFieldTypes, "name", () => { tc.name = calcPickLinksName(tc as PickLinksRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "Statements", file: "statements", rulebookRows: 798, fields: statementsFieldTypes,
@@ -4136,6 +4420,14 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
+  { name: "TownTexts", file: "town_texts", rulebookRows: 347, fields: townTextsFieldTypes,
+    columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
+    stored: ["town_text_id", "text"],
+    compute: (row: any) => computeTownTexts(row as TownTextsRow),
+    calcs: [
+      { field: "name", deps: ["town_text_id"], run: (tc: any) => calcGuard(tc, townTextsFieldTypes, "name", () => { tc.name = calcTownTextsName(tc as TownTextsRow); }) },],
+    lookups: [],
+    aggregations: [] },
   { name: "Engines", file: "engines", rulebookRows: 3, fields: enginesFieldTypes,
     columns: { engine_id: "EngineId", label: "Label", substrate: "Substrate", is_default: "IsDefault", description: "Description", sort_order: "SortOrder", name: "Name" },
     stored: ["engine_id", "label", "substrate", "is_default", "description", "sort_order"],
@@ -4158,6 +4450,22 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeStops(row as StopsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc as StopsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "StreetFeatureGroups", file: "street_feature_groups", rulebookRows: 3, fields: streetFeatureGroupsFieldTypes,
+    columns: { street_feature_group_id: "StreetFeatureGroupId", label: "Label", description: "Description", sort_order: "SortOrder", name: "Name" },
+    stored: ["street_feature_group_id", "label", "description", "sort_order"],
+    compute: (row: any) => computeStreetFeatureGroups(row as StreetFeatureGroupsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc as StreetFeatureGroupsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "StreetFeatures", file: "street_features", rulebookRows: 10, fields: streetFeaturesFieldTypes,
+    columns: { street_feature_id: "StreetFeatureId", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", sort_order: "SortOrder", name: "Name" },
+    stored: ["street_feature_id", "label", "description", "street_feature_group", "switch_field", "sort_order"],
+    compute: (row: any) => computeStreetFeatures(row as StreetFeaturesRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "TownTemplates", file: "town_templates", rulebookRows: 5, fields: townTemplatesFieldTypes,

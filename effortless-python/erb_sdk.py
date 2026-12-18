@@ -529,6 +529,82 @@ def compute_class_definitions_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# PICKGROUPS
+# The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+# =============================================================================
+
+# Level 1
+
+def calc_pick_groups_name(label):
+    """
+    Order 1. The group, as the panel words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_pick_groups_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PickGroups.
+    
+    The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_pick_groups_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# PICKLINKS
+# How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+# =============================================================================
+
+# Level 1
+
+def calc_pick_links_name(pick_link_id):
+    """
+    Order 1. The connection's key.
+    
+    Formula: ={{PickLinkId}}
+    """
+    return pick_link_id
+
+
+def compute_pick_links_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PickLinks.
+    
+    How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_pick_links_name(result.get('pick_link_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # STATEMENTS
 # Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
 # =============================================================================
@@ -1664,6 +1740,44 @@ def compute_page_texts_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# TOWNTEXTS
+# The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+# =============================================================================
+
+# Level 1
+
+def calc_town_texts_name(town_text_id):
+    """
+    Order 1. The string's key.
+    
+    Formula: ={{TownTextId}}
+    """
+    return town_text_id
+
+
+def compute_town_texts_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for TownTexts.
+    
+    The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_town_texts_name(result.get('town_text_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # ENGINES
 # The execution engines the page can be computed by. Each is a build output of this rulebook.
 # =============================================================================
@@ -1766,6 +1880,82 @@ def compute_stops_fields(record: dict) -> dict:
     # Level 1 calculations
     try:
         result['name'] = calc_stops_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# STREETFEATUREGROUPS
+# The groups the street's settings list its drawings under.
+# =============================================================================
+
+# Level 1
+
+def calc_street_feature_groups_name(label):
+    """
+    Order 1. The group's name.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_street_feature_groups_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for StreetFeatureGroups.
+    
+    The groups the street's settings list its drawings under.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_street_feature_groups_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# STREETFEATURES
+# What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+# =============================================================================
+
+# Level 1
+
+def calc_street_features_name(label):
+    """
+    Order 1. The drawing, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_street_features_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for StreetFeatures.
+    
+    What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_street_features_name(result.get('label'))
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
@@ -2378,6 +2568,10 @@ _ERB_COMPUTE_BY_NAME = {
     'property_axioms': compute_property_axioms_fields,
     'ClassDefinitions': compute_class_definitions_fields,
     'class_definitions': compute_class_definitions_fields,
+    'PickGroups': compute_pick_groups_fields,
+    'pick_groups': compute_pick_groups_fields,
+    'PickLinks': compute_pick_links_fields,
+    'pick_links': compute_pick_links_fields,
     'Statements': compute_statements_fields,
     'statements': compute_statements_fields,
     'Firings': compute_firings_fields,
@@ -2406,12 +2600,18 @@ _ERB_COMPUTE_BY_NAME = {
     'layout_slots': compute_layout_slots_fields,
     'PageTexts': compute_page_texts_fields,
     'page_texts': compute_page_texts_fields,
+    'TownTexts': compute_town_texts_fields,
+    'town_texts': compute_town_texts_fields,
     'Engines': compute_engines_fields,
     'engines': compute_engines_fields,
     'RulebookTools': compute_rulebook_tools_fields,
     'rulebook_tools': compute_rulebook_tools_fields,
     'Stops': compute_stops_fields,
     'stops': compute_stops_fields,
+    'StreetFeatureGroups': compute_street_feature_groups_fields,
+    'street_feature_groups': compute_street_feature_groups_fields,
+    'StreetFeatures': compute_street_features_fields,
+    'street_features': compute_street_features_fields,
     'TownTemplates': compute_town_templates_fields,
     'town_templates': compute_town_templates_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
@@ -2475,11 +2675,11 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 87
+CALCULATED_FIELD_COUNT = 92
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
-    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 13, 'key': 'meta_key',
+    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 14, 'key': 'meta_key',
      'compute': compute___meta___fields,
      'fields': ['meta_key', 'name', 'value_type', 'string_value', 'json_value'],
      'datatypes': {'name': 'string'},
@@ -2504,7 +2704,7 @@ ERB_TABLES = [
         {'field': 'max_sort_order', 'op': 'MAX', 'table': 'statements', 'target': 'sort_order', 'criteria': [('graph', 'raw_field', 'graph_id')], 'suffix': None, 'empty': 0},]},
     {'name': 'Rules', 'file': 'rules', 'rulebook_rows': 8, 'key': 'rule_id',
      'compute': compute_rules_fields,
-     'fields': ['rule_id', 'label', 'explanation', 'is_enabled', 'sort_order', 'is_addition', 'name'],
+     'fields': ['rule_id', 'label', 'explanation', 'is_enabled', 'sort_order', 'is_addition', 'glyph', 'pick_group', 'axiom_column', 'is_required', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2519,7 +2719,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Things', 'file': 'things', 'rulebook_rows': 15, 'key': 'thing_id',
      'compute': compute_things_fields,
-     'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'sub_class_of', 'is_carried', 'portrait_name', 'portrait_page', 'portrait_image', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
+     'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'sub_class_of', 'is_carried', 'badge', 'portrait_name', 'portrait_page', 'portrait_image', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
      'datatypes': {'portrait_name': 'string', 'portrait_page': 'string', 'portrait_image': 'string', 'name': 'string', 'node_key': 'string', 'count_of_children': 'integer', 'count_of_grandchildren': 'integer', 'count_of_descendants': 'integer', 'count_as_place': 'integer', 'count_as_subject': 'integer', 'count_as_object': 'integer', 'is_in_graph': 'boolean', 'node_kind': 'string'},
      'calculated': {'is_in_graph', 'name', 'node_key', 'node_kind'},
      'lookups': [
@@ -2549,7 +2749,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 18, 'key': 'property_id',
      'compute': compute_properties_fields,
-     'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'is_carried', 'pick_group', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'name'],
+     'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'is_carried', 'pick_group', 'inverse_wording', 'lineage', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2563,7 +2763,21 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'ClassDefinitions', 'file': 'class_definitions', 'rulebook_rows': 3, 'key': 'class_definition_id',
      'compute': compute_class_definitions_fields,
-     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'sort_order', 'name'],
+     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'switch_field', 'badge', 'pick_group', 'sort_order', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'PickGroups', 'file': 'pick_groups', 'rulebook_rows': 4, 'key': 'pick_group_id',
+     'compute': compute_pick_groups_fields,
+     'fields': ['pick_group_id', 'label', 'description', 'sort_order', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'PickLinks', 'file': 'pick_links', 'rulebook_rows': 13, 'key': 'pick_link_id',
+     'compute': compute_pick_links_fields,
+     'fields': ['pick_link_id', 'from_pick', 'relation', 'to_pick', 'is_required', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2728,6 +2942,13 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
+    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 347, 'key': 'town_text_id',
+     'compute': compute_town_texts_fields,
+     'fields': ['town_text_id', 'text', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
     {'name': 'Engines', 'file': 'engines', 'rulebook_rows': 3, 'key': 'engine_id',
      'compute': compute_engines_fields,
      'fields': ['engine_id', 'label', 'substrate', 'is_default', 'description', 'sort_order', 'name'],
@@ -2745,6 +2966,20 @@ ERB_TABLES = [
     {'name': 'Stops', 'file': 'stops', 'rulebook_rows': 10, 'key': 'stop_id',
      'compute': compute_stops_fields,
      'fields': ['stop_id', 'number', 'label', 'chip_label', 'shows', 'adds', 'editor_path', 'form', 'file_kind', 'opens_alone', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'StreetFeatureGroups', 'file': 'street_feature_groups', 'rulebook_rows': 3, 'key': 'street_feature_group_id',
+     'compute': compute_street_feature_groups_fields,
+     'fields': ['street_feature_group_id', 'label', 'description', 'sort_order', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'StreetFeatures', 'file': 'street_features', 'rulebook_rows': 10, 'key': 'street_feature_id',
+     'compute': compute_street_features_fields,
+     'fields': ['street_feature_id', 'label', 'description', 'street_feature_group', 'switch_field', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

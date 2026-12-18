@@ -155,6 +155,11 @@ ALTER TABLE scenario_departures DROP CONSTRAINT IF EXISTS fk_scenario_departures
 ALTER TABLE scenario_departures ADD CONSTRAINT fk_scenario_departures_scenario
   FOREIGN KEY (scenario) REFERENCES scenarios (scenario_id);
 
+-- StreetFeatures
+ALTER TABLE street_features DROP CONSTRAINT IF EXISTS fk_street_features_street_feature_group;
+ALTER TABLE street_features ADD CONSTRAINT fk_street_features_street_feature_group
+  FOREIGN KEY (street_feature_group) REFERENCES street_feature_groups (street_feature_group_id);
+
 -- RulebookVersions
 ALTER TABLE rulebook_versions DROP CONSTRAINT IF EXISTS fk_rulebook_versions_engine;
 ALTER TABLE rulebook_versions ADD CONSTRAINT fk_rulebook_versions_engine
@@ -260,4 +265,4 @@ ALTER TABLE towns DROP CONSTRAINT IF EXISTS fk_towns_app_user;
 ALTER TABLE towns ADD CONSTRAINT fk_towns_app_user
   FOREIGN KEY (app_user) REFERENCES app_users (app_user_id);
 
--- 62 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 63 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

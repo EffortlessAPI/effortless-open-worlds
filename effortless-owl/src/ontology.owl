@@ -186,6 +186,16 @@ effortless-towns:PageTexts a owl:Class ;
     rdfs:label "PageTexts" ;
     rdfs:comment "The page's wording, one row per string. {name}-style placeholders are filled by the page." .
 
+# === Class: PickGroups ===
+effortless-towns:PickGroups a owl:Class ;
+    rdfs:label "PickGroups" ;
+    rdfs:comment "The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup)." .
+
+# === Class: PickLinks ===
+effortless-towns:PickLinks a owl:Class ;
+    rdfs:label "PickLinks" ;
+    rdfs:comment "How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs." .
+
 # === Class: PortraitAliases ===
 effortless-towns:PortraitAliases a owl:Class ;
     rdfs:label "PortraitAliases" ;
@@ -261,6 +271,16 @@ effortless-towns:Stops a owl:Class ;
     rdfs:label "Stops" ;
     rdfs:comment "The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right." .
 
+# === Class: StreetFeatureGroups ===
+effortless-towns:StreetFeatureGroups a owl:Class ;
+    rdfs:label "StreetFeatureGroups" ;
+    rdfs:comment "The groups the street's settings list its drawings under." .
+
+# === Class: StreetFeatures ===
+effortless-towns:StreetFeatures a owl:Class ;
+    rdfs:label "StreetFeatures" ;
+    rdfs:comment "What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws." .
+
 # === Class: Things ===
 effortless-towns:Things a owl:Class ;
     rdfs:label "Things" ;
@@ -270,6 +290,11 @@ effortless-towns:Things a owl:Class ;
 effortless-towns:TownTemplates a owl:Class ;
     rdfs:label "TownTemplates" ;
     rdfs:comment "The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page." .
+
+# === Class: TownTexts ===
+effortless-towns:TownTexts a owl:Class ;
+    rdfs:label "TownTexts" ;
+    rdfs:comment "The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys." .
 
 # === Class: Towns ===
 effortless-towns:Towns a owl:Class ;
@@ -379,6 +404,16 @@ effortless-towns:applies a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "Applies" ;
     rdfs:comment "Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off)." .
+
+effortless-towns:axiomColumn a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Rules ;
+    rdfs:range xsd:string ;
+    rdfs:label "AxiomColumn" ;
+    rdfs:comment "Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches." .
+
+effortless-towns:badge a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "Badge" .
 
 effortless-towns:baseNumber a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:RulebookVersions ;
@@ -1089,6 +1124,18 @@ effortless-towns:form a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Form" .
 
+effortless-towns:fromPick a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "FromPick" ;
+    rdfs:comment "A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name." .
+
+effortless-towns:glyph a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Rules ;
+    rdfs:range xsd:string ;
+    rdfs:label "Glyph" ;
+    rdfs:comment "The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)." .
+
 effortless-towns:grandparentUnit a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Statements ;
     rdfs:range xsd:integer ;
@@ -1210,6 +1257,12 @@ effortless-towns:intersectionOf a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "IntersectionOf" ;
     rdfs:comment "The classes a member must be of, comma-separated; with the restriction below, if the row has one." .
+
+effortless-towns:inverseWording a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Properties ;
+    rdfs:range xsd:string ;
+    rdfs:label "InverseWording" ;
+    rdfs:comment "How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side." .
 
 effortless-towns:isAccepted a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBAcceptanceCriteria ;
@@ -1406,10 +1459,8 @@ effortless-towns:isRandom a owl:DatatypeProperty ;
     rdfs:comment "The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance." .
 
 effortless-towns:isRequired a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:ERBUserStories ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsRequired" ;
-    rdfs:comment "True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional." .
+    rdfs:label "IsRequired" .
 
 effortless-towns:isStated a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Statements ;
@@ -1512,6 +1563,12 @@ effortless-towns:lineGroup a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "LineGroup" ;
     rdfs:comment "The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind." .
+
+effortless-towns:lineage a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Properties ;
+    rdfs:range xsd:string ;
+    rdfs:label "Lineage" ;
+    rdfs:comment "For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations." .
 
 effortless-towns:linkText a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:RulebookTools ;
@@ -1798,16 +1855,26 @@ effortless-towns:pick a owl:DatatypeProperty ;
     rdfs:comment "The key of the pick, by its kind." .
 
 effortless-towns:pickGroup a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:Properties ;
     rdfs:range xsd:string ;
-    rdfs:label "PickGroup" ;
-    rdfs:comment "The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)." .
+    rdfs:label "PickGroup" .
+
+effortless-towns:pickGroupId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickGroups ;
+    rdfs:range xsd:string ;
+    rdfs:label "PickGroupId" ;
+    rdfs:comment "The key of a group of picks." .
 
 effortless-towns:pickKind a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ScenarioPicks ;
     rdfs:range xsd:string ;
     rdfs:label "PickKind" ;
     rdfs:comment "relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)." .
+
+effortless-towns:pickLinkId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "PickLinkId" ;
+    rdfs:comment "The key: FromPick|Relation|ToPick." .
 
 effortless-towns:picksDefault a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Scenarios ;
@@ -1970,10 +2037,8 @@ effortless-towns:recurrence a owl:DatatypeProperty ;
     rdfs:comment "one-time, monthly or yearly." .
 
 effortless-towns:relation a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:VocabularyLinks ;
     rdfs:range xsd:string ;
-    rdfs:label "Relation" ;
-    rdfs:comment "'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty." .
+    rdfs:label "Relation" .
 
 effortless-towns:reqId a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBUserStories ;
@@ -2294,6 +2359,24 @@ effortless-towns:streetFavoriteColorIsOn a owl:DatatypeProperty ;
     rdfs:label "StreetFavoriteColorIsOn" ;
     rdfs:comment "Whether the street draws \"A favorite color rings a picture\" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says." .
 
+effortless-towns:streetFeatureGroup a owl:ObjectProperty ;
+    rdfs:domain effortless-towns:StreetFeatures ;
+    rdfs:range effortless-towns:StreetFeatureGroups ;
+    rdfs:label "StreetFeatureGroup" ;
+    rdfs:comment "The group of the street's settings it is listed under." .
+
+effortless-towns:streetFeatureGroupId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:StreetFeatureGroups ;
+    rdfs:range xsd:string ;
+    rdfs:label "StreetFeatureGroupId" ;
+    rdfs:comment "The key of a group of street features (outAndAbout...)." .
+
+effortless-towns:streetFeatureId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:StreetFeatures ;
+    rdfs:range xsd:string ;
+    rdfs:label "StreetFeatureId" ;
+    rdfs:comment "The key of one thing the street can draw." .
+
 effortless-towns:streetFriendsPlayIsOn a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Graphs ;
     rdfs:range xsd:boolean ;
@@ -2373,6 +2456,10 @@ effortless-towns:substrate a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Substrate" ;
     rdfs:comment "The conformance harness's name for this substrate." .
+
+effortless-towns:switchField a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "SwitchField" .
 
 effortless-towns:tableName a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -2469,10 +2556,8 @@ effortless-towns:termLabel a owl:DatatypeProperty ;
     rdfs:comment "Order 2. The name of the thing or property the link is about." .
 
 effortless-towns:text a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:PageTexts ;
     rdfs:range xsd:string ;
-    rdfs:label "Text" ;
-    rdfs:comment "The string." .
+    rdfs:label "Text" .
 
 effortless-towns:thing a owl:ObjectProperty ;
     rdfs:domain effortless-towns:VocabularyLinks ;
@@ -2502,6 +2587,12 @@ effortless-towns:title a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Title" .
 
+effortless-towns:toPick a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:PickLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "ToPick" ;
+    rdfs:comment "The other end, named the same way; a setting is setting:<the field of the Graphs row>." .
+
 effortless-towns:town a owl:ObjectProperty ;
     rdfs:domain effortless-towns:RulebookVersions ;
     rdfs:range effortless-towns:Towns ;
@@ -2529,6 +2620,12 @@ effortless-towns:townTemplateId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "TownTemplateId" ;
     rdfs:comment "Key of the town: the id its town file states, and the file's name without .town.json." .
+
+effortless-towns:townTextId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:TownTexts ;
+    rdfs:range xsd:string ;
+    rdfs:label "TownTextId" ;
+    rdfs:comment "Key of the string." .
 
 effortless-towns:unitsAccepted a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBStatusSnapshots ;
@@ -2794,6 +2891,16 @@ effortless-towns:NodeLayouts
 effortless-towns:PageTexts
     owl:hasKey ( erb:key ) .
 
+effortless-towns:PickGroups
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:family effortless-towns:friends effortless-towns:school effortless-towns:person ) .
+
+effortless-towns:PickLinks
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:rule-domain-produces-Student effortless-towns:rule-domain-produces-School effortless-towns:class-EmptyBuilding-counts-attends effortless-towns:class-EmptyBuilding-needs-rule-domain effortless-towns:class-BigSchool-counts-attends effortless-towns:class-BigSchool-needs-rule-domain effortless-towns:class-BigSchool-reads-setting-BigSchoolMinSize effortless-towns:class-BigSchoolStudent-reads-class-BigSchool effortless-towns:class-BigSchoolStudent-needs-class-BigSchool effortless-towns:isGrandparentOf-needs-rule-chain effortless-towns:isGrandparentOf-reads-isParentOf effortless-towns:isAncestorOf-needs-rule-subproperty effortless-towns:isAncestorOf-needs-rule-transitive ) .
+
 effortless-towns:PortraitAliases
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:someValuesFrom effortless-towns:Portraits ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2897,6 +3004,17 @@ effortless-towns:Stops
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
 
+effortless-towns:StreetFeatureGroups
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:outAndAbout effortless-towns:whoTheyAre effortless-towns:schools ) .
+
+effortless-towns:StreetFeatures
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:streetFeatureGroup ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:friendsPlay effortless-towns:juggler effortless-towns:siblingFights effortless-towns:favoriteColor effortless-towns:address effortless-towns:studentCap effortless-towns:goToSchool effortless-towns:bigSchool effortless-towns:schoolBus effortless-towns:emptySchool ) .
+
 effortless-towns:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
@@ -2907,6 +3025,11 @@ effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town ) .
+
+effortless-towns:TownTexts
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:TownTexts-title effortless-towns:lede effortless-towns:TownTexts-engine-label effortless-towns:engine-ms effortless-towns:compare effortless-towns:compare-running effortless-towns:compare-agree effortless-towns:compare-differ effortless-towns:save-clean effortless-towns:save-dirty effortless-towns:saved-model effortless-towns:TownTexts-version-label effortless-towns:world-title effortless-towns:rules-title effortless-towns:TownTexts-rules-hint effortless-towns:inferences-title effortless-towns:inferences-hint effortless-towns:defined-title effortless-towns:stated-title effortless-towns:none-concluded effortless-towns:contradiction effortless-towns:concluded-tag effortless-towns:class-stated effortless-towns:class-concluded effortless-towns:class-off effortless-towns:record-current effortless-towns:record-replaced effortless-towns:record-off effortless-towns:tools-title effortless-towns:tool-editor effortless-towns:tool-docs effortless-towns:tool-explainer effortless-towns:tool-file effortless-towns:tab-people effortless-towns:tab-relationships effortless-towns:tab-model effortless-towns:new-person-label effortless-towns:new-person-button effortless-towns:already-here effortless-towns:name-label effortless-towns:add-fact-what effortless-towns:add-fact-placeholder effortless-towns:add-fact-button effortless-towns:same-person effortless-towns:not-a-number effortless-towns:details-button effortless-towns:details-title effortless-towns:details-hint effortless-towns:detail-raw effortless-towns:detail-relationship effortless-towns:detail-lookup effortless-towns:detail-aggregation effortless-towns:detail-calculated effortless-towns:TownTexts-remove effortless-towns:remove-person effortless-towns:close effortless-towns:add-row effortless-towns:relationships-hint effortless-towns:model-hint effortless-towns:kind-raw effortless-towns:kind-relationship effortless-towns:kind-lookup effortless-towns:kind-aggregation effortless-towns:kind-calculated effortless-towns:kind-closure effortless-towns:value-yes effortless-towns:value-no effortless-towns:export-button effortless-towns:export-running effortless-towns:export-done effortless-towns:import-button effortless-towns:import-running effortless-towns:imported-model effortless-towns:import-stale effortless-towns:import-schema effortless-towns:imported-linkml effortless-towns:import-stale-linkml effortless-towns:aria-views effortless-towns:aria-tabs effortless-towns:aria-town effortless-towns:aria-graph effortless-towns:TownTexts-key-stated effortless-towns:key-concluded effortless-towns:key-contradiction effortless-towns:TownTexts-key-help effortless-towns:stated-tag effortless-towns:concluded-by effortless-towns:rule-effects effortless-towns:show-in-graph effortless-towns:numbers-title effortless-towns:add-fact-title effortless-towns:add-fact-who effortless-towns:add-fact-whom effortless-towns:add-property-title effortless-towns:add-property-name effortless-towns:add-property-text effortless-towns:add-property-number effortless-towns:add-property-person effortless-towns:add-property-button effortless-towns:add-property-done effortless-towns:graph-clear effortless-towns:graph-clear-title effortless-towns:graph-cleared effortless-towns:leave-all effortless-towns:leave-all-title effortless-towns:leave-all-done effortless-towns:leave-all-confirm effortless-towns:leave-all-yes effortless-towns:leave-all-cancel effortless-towns:join-open effortless-towns:join-link-title effortless-towns:join-none effortless-towns:join-title effortless-towns:join-add effortless-towns:join-done effortless-towns:portrait-title effortless-towns:portrait-none effortless-towns:portrait-address effortless-towns:portrait-button effortless-towns:portrait-bad-address effortless-towns:add-fact-value effortless-towns:group-Parenthoods effortless-towns:group-Grandparenthoods effortless-towns:group-Marriages effortless-towns:group-Friendships effortless-towns:group-Enrollments effortless-towns:group-GradeLevelRecords effortless-towns:group-RoleRecords effortless-towns:group-Individuals effortless-towns:stat-ChildCount effortless-towns:stat-ParentCount effortless-towns:stat-GrandchildCount effortless-towns:stat-GrandparentCount effortless-towns:stat-DescendantCount effortless-towns:stat-AncestorCount effortless-towns:stat-SpouseCount effortless-towns:stat-FriendCount effortless-towns:stat-SchoolCount effortless-towns:stat-StudentCount effortless-towns:stat-ChildCount-one effortless-towns:stat-ParentCount-one effortless-towns:stat-GrandchildCount-one effortless-towns:stat-GrandparentCount-one effortless-towns:stat-DescendantCount-one effortless-towns:stat-AncestorCount-one effortless-towns:stat-SpouseCount-one effortless-towns:stat-FriendCount-one effortless-towns:stat-SchoolCount-one effortless-towns:stat-StudentCount-one effortless-towns:count-CountOfPeople effortless-towns:count-CountOfSchools effortless-towns:record-tag-current effortless-towns:record-tag-replaced effortless-towns:record-tag-off effortless-towns:record-on effortless-towns:pairs-none effortless-towns:pair-from effortless-towns:no-rows effortless-towns:model-index effortless-towns:TownTexts-credits-summary effortless-towns:credits-note effortless-towns:reset-button effortless-towns:reset-confirm effortless-towns:detail-other effortless-towns:detail-other-rule effortless-towns:rules-added-title effortless-towns:TownTexts-incomplete-note effortless-towns:group-Ancestries effortless-towns:grid-candidates effortless-towns:ontology-hint effortless-towns:ontology-download-owl effortless-towns:ontology-download-shacl effortless-towns:ontology-terms-title effortless-towns:ontology-terms-hint effortless-towns:ontology-worlds-title effortless-towns:ontology-worlds-hint effortless-towns:cases-title effortless-towns:cases-hint effortless-towns:onto-links effortless-towns:onto-holds effortless-towns:onto-functional effortless-towns:onto-one-current effortless-towns:onto-symmetric effortless-towns:onto-transitive effortless-towns:onto-inverse effortless-towns:onto-subproperty effortless-towns:onto-chain effortless-towns:onto-disjoint effortless-towns:onto-domain effortless-towns:onto-range effortless-towns:onto-from effortless-towns:onto-edit-hint effortless-towns:world-open effortless-towns:world-closed effortless-towns:world-closed-after effortless-towns:world-consistent effortless-towns:world-inconsistent effortless-towns:world-concluded effortless-towns:world-no-violations effortless-towns:case-ask effortless-towns:case-asking effortless-towns:case-nothing effortless-towns:case-edits effortless-towns:case-as-is effortless-towns:case-added effortless-towns:case-gone effortless-towns:case-violations-now effortless-towns:link-menu-title effortless-towns:link-change-title effortless-towns:link-remove effortless-towns:link-cancel effortless-towns:owl-title effortless-towns:owl-lede effortless-towns:owl-files-title effortless-towns:onto-irreflexive effortless-towns:onto-asymmetric effortless-towns:class-name-BigSchool effortless-towns:class-name-BigSchoolStudent effortless-towns:class-name-EmptyBuilding effortless-towns:class-defined effortless-towns:defined-tag effortless-towns:setting-BigSchoolMinSize effortless-towns:settings-title effortless-towns:link-instead effortless-towns:bench-title effortless-towns:key-help-graph effortless-towns:node-edit effortless-towns:link-retarget effortless-towns:tables-rows effortless-towns:tables-hidden effortless-towns:tables-filter effortless-towns:tables-own effortless-towns:tables-other effortless-towns:link-from effortless-towns:follows-resize effortless-towns:pop-help effortless-towns:town-open effortless-towns:TownTexts-town-open-title effortless-towns:town-resets-title effortless-towns:town-properties-title effortless-towns:leave-town effortless-towns:leave-town-title effortless-towns:leave-town-done effortless-towns:town-features-note effortless-towns:town-setting-title effortless-towns:town-setting-hint effortless-towns:town-versions-title effortless-towns:town-versions-summary effortless-towns:town-unsaved-row effortless-towns:town-save-hint effortless-towns:town-go-version effortless-towns:town-go-template effortless-towns:town-locked-row effortless-towns:town-current effortless-towns:town-says effortless-towns:town-pull effortless-towns:town-pull-title effortless-towns:town-pull-hint effortless-towns:town-pull-people effortless-towns:town-pull-kind effortless-towns:town-pull-go effortless-towns:town-pull-done effortless-towns:town-pull-none effortless-towns:town-avatars-title effortless-towns:town-avatars-summary effortless-towns:town-avatar-add effortless-towns:town-avatar-in effortless-towns:town-all-leave effortless-towns:town-rules-title effortless-towns:town-rules-summary effortless-towns:town-relationships-title effortless-towns:town-defined-title effortless-towns:town-defined-town-only effortless-towns:town-defined-town-only-hint effortless-towns:town-reads effortless-towns:town-touched-by effortless-towns:town-off-means effortless-towns:town-now effortless-towns:town-street-summary effortless-towns:town-all-versions effortless-towns:TownTexts-town-reset-done effortless-towns:pick-kind-relationship effortless-towns:pick-kind-values effortless-towns:pick-kind-rule effortless-towns:pick-kind-defined effortless-towns:pick-kind-setting effortless-towns:pick-kind-property effortless-towns:axiom-IsSymmetric effortless-towns:axiom-IsTransitive effortless-towns:axiom-IsIrreflexive effortless-towns:axiom-IsAsymmetric effortless-towns:axiom-InverseLabel effortless-towns:axiom-SubPropertyOf effortless-towns:axiom-DisjointWith effortless-towns:axiom-ChainOf effortless-towns:axiom-DomainClass effortless-towns:axiom-RangeClass effortless-towns:town-avatar-add-cap effortless-towns:town-group-other effortless-towns:town-group-carried effortless-towns:town-group-carried-about effortless-towns:town-carried-tag effortless-towns:town-carried-title effortless-towns:town-group-all effortless-towns:town-group-none effortless-towns:town-group-count effortless-towns:town-group-all-title effortless-towns:town-group-none-title effortless-towns:props-all-title effortless-towns:props-none-title effortless-towns:town-needs effortless-towns:town-needs-title effortless-towns:town-also-on effortless-towns:town-also-off effortless-towns:town-in-templates effortless-towns:town-in-no-template effortless-towns:town-needs-hover effortless-towns:street-settings-title effortless-towns:street-settings-open effortless-towns:street-settings-open-partial effortless-towns:street-settings-group-hint effortless-towns:street-settings-all effortless-towns:street-settings-none effortless-towns:street-settings-footer effortless-towns:street-settings-from-address effortless-towns:street-settings-other effortless-towns:pick-band-links effortless-towns:pick-band-rules effortless-towns:pick-band-classes effortless-towns:pick-locked effortless-towns:pick-ghost effortless-towns:pick-rule-acts effortless-towns:pick-class-reads effortless-towns:pick-class-setting effortless-towns:pick-sentence-inverse effortless-towns:pick-sentence-symmetric effortless-towns:pick-sentence-subproperty effortless-towns:pick-sentence-chain effortless-towns:pick-sentence-disjoint effortless-towns:pick-sentence-transitive effortless-towns:pick-sentence-domain effortless-towns:pick-sentence-subclass effortless-towns:town-button effortless-towns:town-button-open effortless-towns:street-settings-off-count effortless-towns:street-settings-turn-on effortless-towns:street-settings-off-badge ) .
 
 effortless-towns:Towns
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:appUser ; owl:someValuesFrom effortless-towns:AppUsers ] ;
