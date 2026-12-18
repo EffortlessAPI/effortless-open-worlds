@@ -1044,6 +1044,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Several sessions and Effortless Loops work in this one checkout** (it sits on the Loops line, `effortless-loops-talismans-southpark-ontology`; the owner
   publishes to Production from the Loops editor). Commit only your own files, by name; never `git add -A`, a stash or a checkout of the folder. Loops rebuilds
   the generated files inside `app/` within seconds of a change to the rulebook, so they change under you.
+- **The town model's rulebook file changes under you while the owner uses the app**: the model's rulebook editor (the
+  Rulebook stop) saves `talismans-southpark-sdlaf/effortless-rulebook/...-rulebook.json` with the town he is working
+  on, computed values baked in. That is his work in progress, never the project's version 1. Commit that file only when
+  you changed it yourself, and look at its diff first: on 2026-12-17 a commit made from the list of changed files took
+  his town in, and the file had to be put back.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the
