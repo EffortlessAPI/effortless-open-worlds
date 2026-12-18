@@ -637,6 +637,8 @@ test('a school counts its students, writes their grades under its windows, and a
     assert.ok(graded.length >= 1, `somebody has a grade level: ${graded}`);
     const read = await page.run(`(() => { const g = document.querySelector('.school'); return { count: g.querySelector('.student-count')?.textContent, labels: [...g.querySelectorAll('.grade-label')].map((t) => t.textContent), windows: [...g.querySelectorAll('rect.window')].map((r) => [Number(r.getAttribute('width')), Number(r.getAttribute('height'))]) }; })()`);
     assert.equal(read.count, 'Students: 3');
+    const big = await page.run(`street.plan().schools[0].big`);
+    assert.equal(await page.run(`document.querySelector('.school .grade-label').getAttribute('fill')`), big ? '#ffffff' : '#1c2a3a', 'grades are white on the big school and dark on a small one');
     const grades = [...new Set(graded.map((x) => Number(x.split(':')[1])))].sort((a, b) => a - b);
     assert.deepEqual(read.labels, grades.map((n) => `${n}${['th', 'st', 'nd', 'rd'][n % 10] && ![11, 12, 13].includes(n % 100) ? ['th', 'st', 'nd', 'rd'][n % 10] : 'th'}`));
     assert.ok(read.windows.length && read.windows.every(([w, h]) => w >= 30 && h >= 28), 'the windows are big enough to show a face');

@@ -360,7 +360,7 @@
       if (lower.length) grades.forEach((gr, i) => {
         const wx = lower[Math.min(i, lower.length - 1)];
         s.gradeWindows.set(gr, wx);
-        const t = mk('text', { class: 'grade-label', x: wx, y: WINDOW_ROW_Y + WH / 2 + 10, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1c2a3a' }, g); t.textContent = ordinal(gr);
+        const t = mk('text', { class: 'grade-label', x: wx, y: WINDOW_ROW_Y + WH / 2 + 10, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: s.big ? '#ffffff' : '#1c2a3a' }, g); t.textContent = ordinal(gr);          // white on the big school's brick
       });
       const count = mk('text', { class: 'student-count', x: s.x - 2, y: roof - 6, 'font-size': 12, 'font-weight': 700, fill: '#1c2a3a' }, g);
       count.textContent = `Students: ${s.students.length}`;
