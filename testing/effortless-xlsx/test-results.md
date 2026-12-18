@@ -4,17 +4,17 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Fields Tested | 139907 |
-| Passed | 139907 |
+| Total Fields Tested | 139910 |
+| Passed | 139910 |
 | Failed | 0 |
 | Score | 100.0% |
-| Duration | 55s |
+| Duration | 54s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 54049 | 54049 | 100.0% |
+| Scalar (calculated) | 54052 | 54052 | 100.0% |
 | Lookup (INDEX/MATCH) | 78577 | 78577 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 7281 | 7281 | 100.0% |
 
@@ -58,6 +58,11 @@
 ### property_axioms
 
 - Fields: 5/5 (100.0%)
+- Computed columns: name
+
+### class_definitions
+
+- Fields: 3/3 (100.0%)
 - Computed columns: name
 
 ### statements

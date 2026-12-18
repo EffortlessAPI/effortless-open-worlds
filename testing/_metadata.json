@@ -84,6 +84,13 @@
     ],
     "record_count": 5
   },
+  "class_definitions": {
+    "primary_key": "class_definition_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 3
+  },
   "statements": {
     "primary_key": "statement_id",
     "computed_columns": [
