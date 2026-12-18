@@ -44,7 +44,7 @@ test('describe_town answers for an empty town, and after each person added to it
     for (const id of ['look-empty', 'look-one', 'look-two']) assert.ok(look(id) && !look(id).error, `describe_town (${id}) was answered with an error: ${look(id)?.content.slice(0, 300)}`);
     assert.deepEqual(JSON.parse(look('look-empty').content).individuals, [], 'an empty town has no individuals');
     assert.deepEqual(JSON.parse(look('look-one').content).individuals.map((i) => i.id), ['Donny']);
-    assert.deepEqual(JSON.parse(look('look-two').content).stated_facts.map((f) => f.sentence).sort(), ['Martin is parent of Donny', 'Donny attends Bremen Elementary'], 'and the facts stated are in what is stated');
+    assert.deepEqual(JSON.parse(look('look-two').content).stated_facts.map((f) => f.sentence).sort(), ['Donny attends Bremen Elementary', 'Martin is parent of Donny'], 'and the facts stated are in what is stated');
     // a place named in words is the cast's own school: its name as written, and its picture
     const school = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((i) => i.Label === 'Bremen Elementary');
     assert.ok(school, 'the school is in the town under the name it was given');

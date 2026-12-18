@@ -72,12 +72,12 @@ test('the front hands a copy its town; what is saved in the copy is the front\'s
   const app = await startApp({ engine: 'typescript', port: PORT + 2, env: { ...env, RULEBOOK_PATH: hub } });
   try {
     const before = await peopleOf(PORT + 2);
-    assert.ok(!before.includes('Otto'), `the build's own town has no Otto (${before.join(', ')})`);
+    assert.ok(!before.includes('Tessa'), `the build's own town has no Tessa (${before.join(', ')})`);
     const laid = await asFront(PORT + 2, 'POST', '/api/town', { town: fullTown(), engine: 'postgres' });
     assert.equal(laid.version, 1, 'the town it is handed is its version 1');
     assert.equal(laid.engine, 'postgres', 'on the engine the version was saved with');
     const people = await peopleOf(PORT + 2);
-    assert.ok(people.includes('Otto') && people.includes('BremenHigh'), `the tests' town is in the copy (${people.join(', ')})`);
+    assert.ok(people.includes('Tessa') && people.includes('BremenHigh'), `the tests' town is in the copy (${people.join(', ')})`);
     const state = await asFront(PORT + 2, 'GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.unsavedTotal, state.engine], [1, 0, 'postgres'], 'version 1, nothing unsaved');
     assert.equal(state.file.changedOnDisk, false, 'and no file is held: the copy wrote its own concept file');

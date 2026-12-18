@@ -153,7 +153,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       assert.equal(added.added, true);
       page = added.page;
       const milo = page.things.find((t) => t.label === 'Milo Novak');
-      assert.match(milo.portrait_image, /Milo-novak\.png/, 'the new thing found its portrait by name');
+      assert.match(decodeURIComponent(milo.portrait_image), /^data:image\/svg\+xml.*effortless-town-portrait/, 'the new thing found its portrait by name');
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`);
       assert.ok(cards.includes('Milo Novak is cousin of Donny | Worked out by the symmetric rule from “Donny is cousin of Milo Novak”.'), cards.join('\n'));
       // 3. Wording is a row too.
@@ -211,7 +211,7 @@ test('the TypeScript engine computes in the app process, with no python3 on the 
       const page = await api('GET', '/api/page');
       timings.push(Date.now() - started);
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text}`).sort();
-      assert.deepEqual(cards, on ? ['Martin is child of Otto', 'Tessa is child of Martin', 'Donny is child of Martin'] : []);
+      assert.deepEqual(cards, on ? ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'] : []);
     }
     const ts = (await api('GET', '/api/health')).engines.find((e) => e.id === 'typescript');
     assert.ok(ts.lastMs < 300, `one evaluation took ${ts.lastMs} ms`);
@@ -300,7 +300,7 @@ test('the Postgres engine mirrors the live rows again after its database is load
     await everyRuleOff(api);
     assert.deepEqual(await cards(), [], 'with every rule off nothing is concluded');
     await api('POST', '/api/rules/inverse/switch', { on: true });
-    const live = ['Martin is child of Otto', 'Tessa is child of Martin', 'Donny is child of Martin'];
+    const live = ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'];
     assert.deepEqual(await cards(), live, 'the rules switched in the app, not saved');
     loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
     assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');

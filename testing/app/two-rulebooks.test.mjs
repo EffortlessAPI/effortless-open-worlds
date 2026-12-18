@@ -376,7 +376,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     assert.equal(world(town).InverseIsOn, true);
     assert.ok(keys(town, 'Individuals').includes('Milo'));
     assert.ok(keys(town, 'Friendships').includes('Milo|isFriendOf|Donny'));
-    assert.deepEqual(town.conclusions, ['Martin|isChildOf|Otto', 'Tessa|isChildOf|Martin', 'Donny|isChildOf|Martin']);
+    assert.deepEqual(town.conclusions, ['Donny|isChildOf|Martin', 'Martin|isChildOf|Otto', 'Tessa|isChildOf|Martin']);
     assert.equal(world(town).Summary, '11 stated facts, 3 conclusions, 0 contradictions');
 
     // The town: Milo gets an age and a parent, and the chain rule is switched on.

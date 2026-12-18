@@ -220,7 +220,6 @@
     document.title = T('page-title');
     $('byline-author').href = T('byline-author-url');
     $('link-article').href = T('link-article-url');
-    $('link-original').href = T('link-original-url');
 
     $('facts').innerHTML = P.facts.map((f) =>
       `<li><label class="row"><input type="checkbox" data-fact="${esc(f.statement_id)}"${f.is_in_effect ? ' checked' : ''}>` +

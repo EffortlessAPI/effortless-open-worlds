@@ -10270,12 +10270,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('link-article-url', 'https://jessicatalisman.substack.com/p/what-is-an-ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('link-original', 'Open the original explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('link-original-url', 'https://jessicatalisman.substack.com/p/what-is-an-ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('key-stated', 'a fact we stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -11866,7 +11860,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-credit', 'Built on Jessica Talisman''s ontology explainer, rebuilt on one Effortless rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-credit-link', 'Her original explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-credit-link', 'Her article') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-credit-url', 'https://jessicatalisman.substack.com/p/what-is-an-ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

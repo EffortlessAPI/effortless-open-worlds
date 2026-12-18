@@ -173849,16 +173849,6 @@
         "Name": "link-article-url"
       },
       {
-        "PageTextId": "link-original",
-        "Text": "Open the original explainer",
-        "Name": "link-original"
-      },
-      {
-        "PageTextId": "link-original-url",
-        "Text": "https://jessicatalisman.substack.com/p/what-is-an-ontology",
-        "Name": "link-original-url"
-      },
-      {
         "PageTextId": "key-stated",
         "Text": "a fact we stated",
         "Name": "key-stated"
@@ -176510,7 +176500,7 @@
       },
       {
         "PageTextId": "landing-credit-link",
-        "Text": "Her original explainer",
+        "Text": "Her article",
         "Name": "landing-credit-link"
       },
       {

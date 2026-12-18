@@ -116,12 +116,12 @@ test('the town is the model: a fact only the town file states is on her page', a
   const source = process.env.TOWNS_SDLAF ? path.resolve(process.env.TOWNS_SDLAF)
     : path.join(PROJECT, 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
   const town = JSON.parse(fs.readFileSync(source, 'utf8'));
-  town.Friendships.data.push({ FriendshipId: 'Dax|isFriendOf|Tessa', Reasoning: 'town', FriendA: 'Dax', FriendB: 'Tessa' });
+  town.Friendships.data.push({ FriendshipId: 'Dax|isFriendOf|Rory', Reasoning: 'town', FriendA: 'Dax', FriendB: 'Rory' });
   fs.writeFileSync(path.join(dir, path.basename(source)), JSON.stringify(town, null, 1));
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   try {
     const page = await app.api('GET', '/api/page');
-    assert.ok(page.facts.some((f) => f.statement_id === 'Dax|isFriendOf|Tessa' && f.is_in_effect), 'her page states what the town states');
+    assert.ok(page.facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect), 'her page states what the town states');
     const changes = await app.api('GET', '/api/town-admin/changes');
     assert.equal(changes.unsavedTotal, 0, 'and it is version 1, not an unsaved change');
   } finally {
@@ -146,7 +146,7 @@ test('the town graph: drag a person onto another to link them, click the link to
     await page.until(`!document.getElementById('link-menu')?.hidden && /What is Dax to Tessa/.test(document.getElementById('link-menu').textContent)`, 'the menu asks what Dax is to Tessa');
     await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is friend of/.test(b.textContent)).click()`);
     await page.until(`!!document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"][data-state="stated"]')`, 'a stated link from Dax to Tessa');
-    assert.ok((await app.api('GET', '/api/page')).facts.some((f) => f.statement_id === 'Dax|isFriendOf|Tessa' && f.is_in_effect), 'her page states it');
+    assert.ok((await app.api('GET', '/api/page')).facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect), 'her page states it');
 
     await page.run(`document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"] path.hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
     await page.until(`!document.getElementById('link-menu').hidden && /change it to/.test(document.getElementById('link-menu').textContent)`, 'the menu offers what it can become');
@@ -154,7 +154,7 @@ test('the town graph: drag a person onto another to link them, click the link to
     await page.until(`!!document.querySelector('#graph [data-edge="Dax|isSpouseOf|Tessa"][data-state="stated"]') && !document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"][data-state="stated"]')`, 'the friendship is now a marriage');
     const facts = (await app.api('GET', '/api/page')).facts;
     assert.ok(facts.some((f) => f.statement_id === 'Dax|isSpouseOf|Tessa' && f.is_in_effect));
-    assert.ok(!facts.some((f) => f.statement_id === 'Dax|isFriendOf|Tessa' && f.is_in_effect));
+    assert.ok(!facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect));
   } finally {
     app.stop();
     await page.close();

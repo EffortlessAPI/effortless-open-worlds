@@ -58,7 +58,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       assert.equal(s['Donny|isChildOf|Martin'].IsConclusion, true);
 
       // Removing a statement does not say that its opposite is true.
-      await app.api('POST', '/api/facts/Martin%7CisParentOf%7CStan/switch', { on: false });
+      await app.api('POST', '/api/facts/Martin%7CisParentOf%7CDonny/switch', { on: false });
       s = await statements();
       assert.equal(s['Martin|isParentOf|Donny'].Holds, null, 'switched off: not known, not false');
       assert.equal(s['Donny|isChildOf|Martin'].Holds, null, 'nothing concludes it any more');

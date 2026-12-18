@@ -96,7 +96,7 @@ test('the header scrolls off the top with the page, and the street fills the who
     await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden`), 'the note starts closed');
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note, opened');
-    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 Bremen' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words are in the street');
+    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 Street' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for a town')`)), 'the stop\'s words are in the street');
     const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
     assert.equal(covers, 0, 'and cover no house');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
@@ -127,7 +127,7 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
     assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), c = d.getElementById('wall-clock').getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
     assert.ok(width > 0);
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
-    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 Bremen'`), 'the note comes back');
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 Street'`), 'the note comes back');
   } finally { await page.close(); app.stop(); }
 });
 

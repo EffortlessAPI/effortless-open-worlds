@@ -3898,8 +3898,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "intro", "Text": "An ontology defines kinds of things, their properties and rules. This knowledge graph uses those definitions to connect facts about one small town. Donny’s school facts can change while Donny stays the same person.", "Name": "intro"},
       {"PageTextId": "link-article", "Text": "Read the article", "Name": "link-article"},
       {"PageTextId": "link-article-url", "Text": "https://jessicatalisman.substack.com/p/what-is-an-ontology", "Name": "link-article-url"},
-      {"PageTextId": "link-original", "Text": "Open the original explainer", "Name": "link-original"},
-      {"PageTextId": "link-original-url", "Text": "https://jessicatalisman.substack.com/p/what-is-an-ontology", "Name": "link-original-url"},
       {"PageTextId": "key-stated", "Text": "a fact we stated", "Name": "key-stated"},
       {"PageTextId": "key-conclusion", "Text": "a conclusion from a rule", "Name": "key-conclusion"},
       {"PageTextId": "key-class", "Text": "a class", "Name": "key-class"},
@@ -4430,7 +4428,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "landing-nav-films", "Text": "Films", "Name": "landing-nav-films"},
       {"PageTextId": "landing-cta", "Text": "Sign in and design a town", "Name": "landing-cta"},
       {"PageTextId": "landing-credit", "Text": "Built on Jessica Talisman's ontology explainer, rebuilt on one Effortless rulebook.", "Name": "landing-credit"},
-      {"PageTextId": "landing-credit-link", "Text": "Her original explainer", "Name": "landing-credit-link"},
+      {"PageTextId": "landing-credit-link", "Text": "Her article", "Name": "landing-credit-link"},
       {"PageTextId": "landing-credit-url", "Text": "https://jessicatalisman.substack.com/p/what-is-an-ontology", "Name": "landing-credit-url"},
       {"PageTextId": "landing-expert-label", "Text": "In ontology terms", "Name": "landing-expert-label"},
       {"PageTextId": "landing-for-1-title", "Text": "For ontologists and knowledge managers", "Name": "landing-for-1-title"},
@@ -85988,4 +85986,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "547704e69afcf39e" };
+}, stamp: "c519ef390b1bb636" };

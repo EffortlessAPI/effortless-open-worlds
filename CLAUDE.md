@@ -42,7 +42,7 @@ repository alone runs the app (`app/platform/` carries what a published site nee
 `TOWNS-PLAN.md` step 7. Commit and push HERE (`git` in this folder is this repository; `tools/push-with-loops.sh` as before);
 `effortless-rulebooks` only records which commit of this repository it points at (`git add rulebook-examples/talismans-towns`
 there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
-`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, Bremen out of every name.
+`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, the first town out of every name.
 
 ## A town is a file, and the platform carries what it does not model (2026-12-17)
 
@@ -84,7 +84,7 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   together** (`town-files.test.mjs` holds it), and a carried kind of link has NO candidate rows (`candidates.mjs`): only
   what is stated of it is a row, so a town carries any number of kinds at the cost of their facts. No rule concludes
   anything for a carried kind, its `symmetric` included.
-- **Somebody else's town** (Bremen and the like) is a file outside this repository: `towns-local/` is git-ignored,
+- **Somebody else's town** (a show's, a film's) is a file outside this repository: `towns-local/` is git-ignored,
   and such a file is dropped on home like any other. Nothing of this repository may name it.
 - **A setting is asked for only while what reads it is on** (owner, 2026-12-17: "the dialog box will get simpler until
   the big school specifically is enabled"): "A big school has at least N students" is in the graph's gear and the Town
@@ -554,7 +554,11 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 - **Build this project with `tools/build.sh`, never a bare `effortless build`** (2026-12-15). A build's last step drops and reloads this machine's
   database, and the people who joined, their towns and every saved version exist ONLY there. The script copies those three tables out first (with a
   `pg_dump` of the server's own version: Homebrew's older one refuses, which is how two towns and eight versions were lost that day while the build ran
-  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main.
+  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main. **And there is no building one step**: `effortless build -id <step>` ran EVERY step, the database's reset with it
+  (2026-12-18: a session meant to regenerate two files of `postgres-bootstrap/` that way and wiped this machine's three towns and eight
+  saved versions; they were put back from the copy `tools/build.sh` had made ten minutes earlier, `$TMPDIR/towns-saved-<time>.sql`).
+  Whatever the change, the only command is `tools/build.sh`; in the town model's folder a bare `effortless build` is safe (that
+  database holds nothing of anybody's).
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
@@ -658,7 +662,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
-- **Bremen (stop 1; the Bespoke App, then Schooling, on 2026-12-10, when the owner made it the first stop and named it for the town; StopId `towns`) is Town Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
+- **The street (stop 1; the Bespoke App, then Schooling, then named for the first town from 2026-12-10 to 2026-12-17; StopId `street`) is the town's street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
   `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
   with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
   (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not

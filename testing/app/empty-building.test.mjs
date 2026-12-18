@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 
-const NORTH = 'NorthParkElementary', SPE = 'BremenElementary';
+const NORTH = 'NorthsideElementary', SPE = 'BremenElementary';
 const emptyOf = async (app, id) => (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === id)?.IsEmptyBuilding;
 
 for (const engine of ['typescript', 'postgres', 'owl']) {
@@ -15,7 +15,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     try {
       await app.api('POST', '/api/scenarios/all/run', {});
       await app.api('POST', '/api/rules/domain/switch', { on: true });
-      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
+      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'Northside Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
       assert.equal(await emptyOf(app, NORTH), true, 'a school with no students is an empty building');
       assert.ok(!(await emptyOf(app, SPE)), 'a school Donny attends is not');
       assert.ok(!(await emptyOf(app, 'Dax')), 'and a person never is');
@@ -31,7 +31,7 @@ test('the card says it beside School, and the chip goes when somebody attends', 
   const page = await openPage('http://127.0.0.1:43272/sdlaf.html?backend=typescript');
   const card = `(document.querySelector('.person[data-id="${NORTH}"]')?.textContent || '')`;
   try {
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'Northside Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
     await page.run('location.reload()');
     await page.until(`${card}.includes('Empty building')`, 'the chip');
     assert.match(await page.run(card), /School.*Empty building|Empty building.*School/s);

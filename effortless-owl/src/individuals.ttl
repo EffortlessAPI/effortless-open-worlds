@@ -22839,16 +22839,6 @@ effortless-towns:link-article-url a effortless-towns:PageTexts ;
     effortless-towns:pageTextId "link-article-url" ;
     effortless-towns:text "https://jessicatalisman.substack.com/p/what-is-an-ontology" .
 
-effortless-towns:link-original a effortless-towns:PageTexts ;
-    erb:key "link-original" ;
-    effortless-towns:pageTextId "link-original" ;
-    effortless-towns:text "Open the original explainer" .
-
-effortless-towns:link-original-url a effortless-towns:PageTexts ;
-    erb:key "link-original-url" ;
-    effortless-towns:pageTextId "link-original-url" ;
-    effortless-towns:text "https://jessicatalisman.substack.com/p/what-is-an-ontology" .
-
 effortless-towns:key-stated a effortless-towns:PageTexts ;
     erb:key "key-stated" ;
     effortless-towns:pageTextId "key-stated" ;
@@ -25502,7 +25492,7 @@ effortless-towns:landing-credit a effortless-towns:PageTexts ;
 effortless-towns:landing-credit-link a effortless-towns:PageTexts ;
     erb:key "landing-credit-link" ;
     effortless-towns:pageTextId "landing-credit-link" ;
-    effortless-towns:text "Her original explainer" .
+    effortless-towns:text "Her article" .
 
 effortless-towns:landing-credit-url a effortless-towns:PageTexts ;
     erb:key "landing-credit-url" ;

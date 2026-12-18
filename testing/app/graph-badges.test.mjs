@@ -44,11 +44,11 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
 test('a school nobody attends wears an EMPTY badge beside a stop, until somebody attends it', async () => {
   const app = await startApp({ engine: 'typescript', port: 43307 });
   const page = await openPage('http://127.0.0.1:43307/sdlaf.html?frame=graph');
-  const NORTH = 'NorthParkElementary';
+  const NORTH = 'NorthsideElementary';
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'Northside Elementary', Reasoning: 'town', SortOrder: 9, IsAssertedSchool: true } }] });
     await page.until(`${badgesOf(NORTH)}.join() === 'empty'`, 'the school nobody attends wears EMPTY', 20000);
     assert.equal(await page.run(`document.querySelector('#graph [data-node="${NORTH}"] .node-badge[data-badge="empty"] text').textContent`), 'EMPTY');
     assert.deepEqual(await page.run(badgesOf('BremenElementary')), [], 'a school Donny attends is not empty');

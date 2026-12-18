@@ -61,7 +61,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
       'what was done is listed, the one that failed as a failure, and the reading of the town is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 7 && /Bremen/.test(model.seen[0].body.system));
+    assert.ok(model.seen[0].body.tools.length === 7 && /one town/.test(model.seen[0].body.system));
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
@@ -129,7 +129,7 @@ test('the chat button ends the line of stops: its panel opens under it, changes 
     await page.size(1400, 800);
     const stops = (await app.api('GET', '/api/stops')).stops;
     assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
-    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Bremen' && s.Number === 1), 'stop 1 is Bremen');
+    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Street' && s.Number === 1), 'stop 1 is the street');
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
     assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,chat-wrap', 'the button is the last thing on the row');
     assert.ok(await page.run(`document.querySelector('.chat-open').getBoundingClientRect().right > document.querySelector('.line-stops').getBoundingClientRect().right`), 'at its right end');
@@ -177,10 +177,10 @@ test('when the line narrows its stops are numbers, and each says its whole name 
     await page.size(1000, 800);
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
     assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
-    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except Bremen, which is always its name');
+    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except the street, which is always its name');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
     const names = await page.run(`[...document.querySelectorAll('#steps .step')].map((s) => [s.title.split(':')[0], s.getAttribute('aria-label') || s.textContent.trim()])`);
-    assert.deepEqual(names.map((n) => n[0]), ['Bremen', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
+    assert.deepEqual(names.map((n) => n[0]), ['Street', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
     assert.ok(await page.run(`document.querySelector('.chat-open').title.length > 30 && document.querySelector('.chat-open').getAttribute('aria-label') === 'Discuss'`), 'the button says what it is');
   } finally { await page.close(); app.stop(); }
 });

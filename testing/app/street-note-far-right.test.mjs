@@ -1,4 +1,4 @@
-// The street's note about the stop ("1 Bremen: a page made for this town...") stands at the far right of the street, after the
+// The street's note about the stop ("1 Street: a page made for a town...") stands at the far right of the street, after the
 // houses and the park, with its x (owner, 2026-12-13, on a film of the street: "the description of the town should be on the far
 // right of the screen. with an x"). It used to stand in the row of houses as one more house, which put it in the middle of the
 // picture, between the third house and the park, where every film of the street had it in the way of what was being said.

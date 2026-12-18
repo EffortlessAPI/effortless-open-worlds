@@ -18,7 +18,7 @@ test('a stated fact hovered lights its link and both its people; the rest steps 
     await page.run(`document.querySelector('#stated li[data-light="fact:Martin|isParentOf|Donny"]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
     const lit = await page.run(`({ lighting: document.getElementById('graph').classList.contains('lighting'), edges: [...document.querySelectorAll('#graph .edge.lit')].map((e) => e.getAttribute('data-edge')), nodes: [...document.querySelectorAll('#graph .node.lit')].map((n) => n.getAttribute('data-node')).sort() })`);
     assert.deepEqual(lit.edges, ['Martin|isParentOf|Donny'], 'the link is lit');
-    assert.deepEqual(lit.nodes, ['Martin', 'Donny'], 'and the two people');
+    assert.deepEqual(lit.nodes.slice().sort(), ['Donny', 'Martin'], 'and the two people');
     assert.ok(lit.lighting, 'the rest steps back');
   } finally { await page.close(); app.stop(); }
 });
