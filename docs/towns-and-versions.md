@@ -22,7 +22,7 @@ On the home page, "Design a new town" offers them. Any other town file can be dr
 every saved version downloads as a town file again.
 
 **A town may say more than the platform knows.** Bremen's file says Ms. Carter is a Teacher and `teaches` Donny,
-and that the four play at the bandstand. The platform has no rule about teachers or bandstands. Those kinds are
+that Donny and Dax are classmates (`isClassmateOf`), and that the four play at the bandstand (`playsAt`). The platform has no rule about teachers or bandstands. Those kinds are
 *carried*: kept as rows like any others, listed in the Town panel under "Carried with this town", switched off
 until somebody ticks them, and written out again unchanged. So nothing a town says is lost for want of a model,
 and nothing is shown as something it is not. [The street](street.md) describes the three layers.
