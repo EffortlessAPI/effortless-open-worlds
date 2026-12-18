@@ -247,7 +247,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     const base = `http://127.0.0.1:${port}`;
     const exported = await job(base, 'concept-export');
     assert.equal(exported.ok, true, exported.error);
-    assert.equal(exported.result.file, 'talismans-southpark-ontology-concepts.xlsx');
+    assert.equal(exported.result.file, 'talismans-towns-concepts.xlsx');
     const download = await fetch(`${base}/api/town-admin/jobs/concept-export/download`);
     assert.equal(download.status, 200, 'the finished export downloads');
     const dir = tempDir('southpark-concepts-xlsx-');
@@ -289,7 +289,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
 // overwritten unseen.
 test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded into the ontology, and it is never overwritten unseen', async () => {
   const hub = copyOfHub();
-  const conceptFile = path.join(path.dirname(hub), 'talismans-southpark-ontology-concepts.json');   // beside the copy, never the project's
+  const conceptFile = path.join(path.dirname(hub), 'talismans-towns-concepts.json');   // beside the copy, never the project's
   const app = await startApp({ engine: 'typescript', port: 43285, env: { RULEBOOK_PATH: hub } });
   try {
     const { api } = app;
@@ -406,7 +406,7 @@ test('the concept rulebook\'s explainer lists every table of the concept ruleboo
   const context = vm.createContext(window);
   for (const file of ['embedded-graph.js', 'dag-resolver.js']) vm.runInContext(fs.readFileSync(path.join(dir, file), 'utf8'), context, { filename: file });
   const listed = JSON.parse(JSON.stringify(window.EffortlessDagResolver.listTables())).map((t) => t.table).sort();
-  const concepts = JSON.parse(fs.readFileSync(path.join(PROJECT, 'concept-rulebook', 'talismans-southpark-ontology-concepts.json'), 'utf8'));
+  const concepts = JSON.parse(fs.readFileSync(path.join(PROJECT, 'concept-rulebook', 'talismans-towns-concepts.json'), 'utf8'));
   const tables = Object.keys(concepts).filter((k) => !k.startsWith('_') && concepts[k] && Array.isArray(concepts[k].schema)).sort();
   assert.ok(tables.includes('isParentOf') && tables.length >= 13, `the concept rulebook has its property tables: ${tables.join(', ')}`);
   assert.deepEqual(listed, tables, 'the explainer lists the concept rulebook\'s tables, all of them');

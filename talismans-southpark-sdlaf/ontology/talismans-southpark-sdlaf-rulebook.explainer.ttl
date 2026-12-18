@@ -16,8 +16,3 @@ explainer:hasGradeLevel a owl:DatatypeProperty ;
 
 explainer:hasRole a owl:DatatypeProperty ;
     rdfs:range xsd:string .
-
-explainer:Stan a explainer:Person ;
-    explainer:attends explainer:SouthParkElementary ;
-    explainer:hasGradeLevel "4"^^xsd:integer ;
-    explainer:hasRole "Student"^^xsd:string .

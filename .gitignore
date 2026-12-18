@@ -19,3 +19,18 @@ app/public/town-docs/documentation.html
 # What rulebook-to-documentation writes when a run of the step fails ("No input provided..."): a run's
 # error, not a page of the app.
 app/public/town-docs/error.txt
+
+# What the root of effortless-rulebooks ignored for this folder while the project lived there (until 2026-12-17).
+**/__pycache__/
+**/effortless-typescript/dist/
+# ... but the project's own generated TypeScript is committed: the app imports it, and a published stage has only what is committed.
+!/effortless-typescript/dist/
+**/effortless-typescript/package-lock.json
+**/.build-manifest.json
+**/.applied-manifest.json
+**/_conformance_grades.json
+**/_substrate_results.json
+app/.env.local
+
+# Towns that are somebody else's (a show, a film): files on this machine only, dropped on the home page like any town file. Never committed.
+towns-local/

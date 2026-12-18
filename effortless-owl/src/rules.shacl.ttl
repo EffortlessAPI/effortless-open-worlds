@@ -3330,6 +3330,26 @@ talismans-south-park-ontology-explainer-shapes:Things_NodeKind a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for TownTemplates ===
+talismans-south-park-ontology-explainer-shapes:TownTemplates_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:TownTemplates ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_TownTemplates_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:TownTemplates .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Towns ===
 talismans-south-park-ontology-explainer-shapes:Towns_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Towns ;
@@ -3643,4 +3663,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 165 SHACL rules
+# Generated 166 SHACL rules

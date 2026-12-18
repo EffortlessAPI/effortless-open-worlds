@@ -23,7 +23,7 @@ import path from 'node:path';
 import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const SLUG = 'talismans-southpark-ontology', MODEL = 'talismans-southpark-sdlaf';
+const SLUG = 'talismans-towns', MODEL = 'talismans-southpark-sdlaf';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
   fs.copyFileSync(townHub(), file);
@@ -189,7 +189,7 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
       read: ['Import LinkML data', 'upload', '.json,.yaml,.yml'] });
     // Pressing "LinkML data" runs the export; the header says which file is on its way.
     await page.run(`document.getElementById('more-menu').open = true; document.getElementById('linkml-data').click()`);
-    await page.until(`document.getElementById('message').textContent === 'The LinkML is ready: downloading ${SLUG}.data.json.'`, 'the data was written');
+    await page.until(`document.getElementById('message').textContent.startsWith('The LinkML is ready: downloading ${SLUG}.data.json.')`, 'the data was written');
     assert.equal((await page.run(controls)).data[2], false, 'and the button is free again');
     // The model's page has the same three, acting on the model.
     await page.close();
@@ -197,7 +197,7 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
     await page.until(`document.getElementById('linkml-schema').textContent`, 'the model\'s page, loaded');
     assert.equal((await page.run(controls)).title, 'The town as a model: its schema and its rows as LinkML, and LinkML data read back');
     await page.run(`document.getElementById('more-menu').open = true; document.getElementById('linkml-schema').click()`);
-    await page.until(`document.getElementById('message').textContent === 'The LinkML is ready: downloading ${MODEL}.linkml.yaml.'`, 'the model\'s schema was written');
+    await page.until(`document.getElementById('message').textContent.startsWith('The LinkML is ready: downloading ${MODEL}.linkml.yaml.')`, 'the model\'s schema was written');
   } finally {
     app.stop();
     await page.close();

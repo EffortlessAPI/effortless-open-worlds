@@ -45,7 +45,9 @@ test('the download is the platform tool\'s own writing of the rows, in her IRIs 
     // A term her own Turtle model defines keeps her IRI; a term this rebuild coined is in this ontology's namespace.
     assert.match(text, /@prefix explainer: <https:\/\/southpark-ontology-explainer\.jessica-tali-7056\.chatgpt\.site\/model#> \./);
     assert.match(text, /@prefix southpark: <https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/southpark#> \./);
-    assert.match(text, /explainer:Stan a owl:NamedIndividual, explainer:Person ;/);
+    // (the committed town is the default built-in one: its teacher is a Person, her class, and a Teacher, a class the town carried, in this ontology's namespace)
+    assert.match(text, /southpark:MsCarter a owl:NamedIndividual, explainer:Person, southpark:Teacher ;/);
+    assert.match(text, /southpark:Teacher a owl:Class ;/);
     assert.match(text, /southpark:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( southpark:isParentOf southpark:isParentOf \) \./);
     assert.match(text, /southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
     assert.match(text, /rdfs:subPropertyOf southpark:isAncestorOf, schema:children ;/);

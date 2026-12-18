@@ -190,7 +190,9 @@
   // other: every stated fact the model has no home for, word for word).
   // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
   // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
-  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.PickGroup ?? null })); }).sort((a, b) => a.sort - b.sort);
+  // A kind of fact the town brought that the platform does not model (PropertyDefinitions.IsCarried) is listed in a group of its own, whatever else is said of it.
+  const CARRIED = '~carried';
+  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.IsCarried === true ? CARRIED : r.PickGroup ?? null, carried: r.IsCarried === true })); }).sort((a, b) => a.sort - b.sort);
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   function otherProps() {
     return kind('properties').flatMap((p) => {
@@ -943,7 +945,8 @@
   });
   function relationshipChip(d) {
     const pick = relPick(d.id), needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [], rules = governingOf(d);
-    const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
+    const carriedTag = d.carried ? `<small class="carried" title="${esc(T('town-carried-title', { what: d.label }))}">${esc(T('town-carried-tag'))}</small>` : '';
+    const tag = carriedTag + (missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '');
     const badges = rules.map((r) => `<i class="rule-badge${world()[r.ObjectField] ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
     const held = heldNote(pick);
     const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
@@ -1008,8 +1011,12 @@
   function settingsHtml() {
     const w = world(), fields = worldTable().fields;
     return kind('setting').map((p) => {
+      // A setting is asked for only while something that reads it is on (the town's PickLinks: Big school reads the size that makes a school big). Owner,
+      // 2026-12-17: "the dialog box will get simpler until the big school specifically is enabled. That's the only time we need the setting".
+      const readers = pickLinkRows().filter((r) => r.to === p.FactPatternId).map((r) => asPick(r.from)).filter(Boolean);
+      if (readers.length && !readers.some(isPickOn)) return '';
       const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
-      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
+      return `<div class="town-setting" data-pick="${esc(p.FactPatternId)}" title=""${esc(T('town-setting-hint'))} ${esc(f.description)}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
         `<span class="town-setting-choices" role="radiogroup" aria-label="${esc(T('town-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="town-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
     }).join('');
   }
@@ -1060,6 +1067,7 @@
     const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField));
     const defs = definitions();
     const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+    if (defs.some((d) => d.carried)) groups.push({ id: CARRIED, label: T('town-group-carried'), about: T('town-group-carried-about'), sort: 2e9 });
     const known = new Set(groups.map((g) => g.id));
     const inGroup = (g, id) => (g.id === '' ? isBlank(id) || !known.has(id) : id === g.id);
     const needOther = [...defs.map((d) => d.group), ...kind('switch').map((p) => p.PickGroup), ...definedPatterns.map((p) => p.PickGroup)].some((x) => isBlank(x) || !known.has(x));
@@ -1083,8 +1091,7 @@
     const rsum = T('town-rules-summary', { rulesOn, rules: kind('switch').length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
     const typed = document.getElementById('town-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
     pop.innerHTML = `<div class="town-head"><b>${esc(T('town-open', { number }))}</b><button type="button" class="x" id="town-close" aria-label="${esc(T('close'))}">×</button></div>` +
-      settings +
-      townSection('rules', T('town-rules-title'), esc(rsum), picks) +
+      townSection('rules', T('town-rules-title'), esc(rsum), picks + settings) +
       townSection('avatars', T('town-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('town-all-leave'))}</a>`) +
       townSection('versions', T('town-versions-title'), vsum, versions);
     const name = document.getElementById('town-save-name');
@@ -1166,8 +1173,8 @@
     const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
       .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
     list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span>` +
-      `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + settingsHtml() + sections.map((g) =>
-      `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('');
+      `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + sections.map((g) =>
+      `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('') + settingsHtml();
   }
   if (GRAPH) {
     document.addEventListener('click', (e) => {

@@ -2139,6 +2139,8 @@ export interface OtherPropertiesRow {
   has_one_current_value: boolean;
   /** Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded). */
   is_symmetric: boolean | null;
+  /** A kind of fact a town brought with it that the platform does not model (her Properties.IsCarried): the model has no table, no rule and no drawing for it. It arrives switched off with its facts kept, and is listed with what the town carries. */
+  is_carried: boolean | null;
   /** Position among her properties. */
   sort_order: number;
   /** Its values are individuals of the town (an object property), not values such as a colour. */
@@ -2159,6 +2161,7 @@ const otherPropertiesFieldTypes: Record<string, FieldType> = {
   range_class: "*string",
   has_one_current_value: "bool",
   is_symmetric: "*bool",
+  is_carried: "*bool",
   sort_order: "int",
   value_is_individual: "*bool",
   count_of_stated_facts: "*int",
@@ -2214,6 +2217,8 @@ export interface PropertyDefinitionsRow {
   ancestor_defined_unit: number | null;
   /** The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other. */
   pick_group: string | null;
+  /** A kind of fact a town brought with it that the platform does not model (her Properties.IsCarried): the model has no table, no rule and no drawing for it. It arrives switched off with its facts kept, and is listed with what the town carries. */
+  is_carried: boolean | null;
   /** Position among her properties. */
   sort_order: number;
   _erb_errors?: Record<string, string>;
@@ -2228,6 +2233,7 @@ const propertyDefinitionsFieldTypes: Record<string, FieldType> = {
   grandparent_defined_unit: "*int",
   ancestor_defined_unit: "*int",
   pick_group: "*string",
+  is_carried: "*bool",
   sort_order: "int",
 };
 
@@ -2992,7 +2998,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_pending_ancestries", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_pending", kind: "literal", literal: vB(true) }] },
       { field: "count_of_defined_grandparent", op: "SUM", table: "property_definitions", target: "grandparent_defined_unit", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "count_of_defined_ancestor", op: "SUM", table: "property_definitions", target: "ancestor_defined_unit", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },] },
-  { name: "Portraits", file: "portraits", rulebookRows: 14, fields: portraitsFieldTypes,
+  { name: "Portraits", file: "portraits", rulebookRows: 18, fields: portraitsFieldTypes,
     columns: { portrait_id: "PortraitId", name: "Name", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder" },
     stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
@@ -3000,7 +3006,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Individuals", file: "individuals", rulebookRows: 6, fields: individualsFieldTypes,
+  { name: "Individuals", file: "individuals", rulebookRows: 10, fields: individualsFieldTypes,
     columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_min_size: "BigSchoolMinSize", is_big_school: "IsBigSchool", is_empty_building: "IsEmptyBuilding", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
@@ -3059,7 +3065,7 @@ export const erbTables: TableSpec[] = [
       { field: "stated_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_a", kind: "field", field: "individual_id" }] },
       { field: "mirrored_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_b", kind: "field", field: "individual_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "big_school_enrollment_count", op: "COUNTIFS", table: "enrollments", criteria: [{ range: "student", kind: "field", field: "individual_id" }, { range: "school_is_big", kind: "literal", literal: vB(true) }] },] },
-  { name: "Parenthoods", file: "parenthoods", rulebookRows: 2, fields: parenthoodsFieldTypes,
+  { name: "Parenthoods", file: "parenthoods", rulebookRows: 4, fields: parenthoodsFieldTypes,
     columns: { parenthood_id: "ParenthoodId", name: "Name", reasoning: "Reasoning", parent: "Parent", child: "Child", is_stated_as_parent_of: "IsStatedAsParentOf", is_stated_as_child_of: "IsStatedAsChildOf", parent_label: "ParentLabel", child_label: "ChildLabel", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", disjoint_is_on: "DisjointIsOn", parent_of_holds: "ParentOfHolds", child_of_holds: "ChildOfHolds", parent_of_is_concluded: "ParentOfIsConcluded", child_of_is_concluded: "ChildOfIsConcluded", parent_child_key: "ParentChildKey", child_parent_key: "ChildParentKey", spouse_as_stated_count: "SpouseAsStatedCount", spouse_as_mirrored_count: "SpouseAsMirroredCount", parent_is_spouse_of_child: "ParentIsSpouseOfChild", is_contradiction: "IsContradiction", is_self_link: "IsSelfLink", reverse_row_count: "ReverseRowCount", is_reversed: "IsReversed" },
     stored: ["parenthood_id", "reasoning", "parent", "child", "is_stated_as_parent_of", "is_stated_as_child_of"],
     compute: (row: any) => computeParenthoods(row as ParenthoodsRow),
@@ -3102,7 +3108,7 @@ export const erbTables: TableSpec[] = [
       { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
-  { name: "Friendships", file: "friendships", rulebookRows: 1, fields: friendshipsFieldTypes,
+  { name: "Friendships", file: "friendships", rulebookRows: 3, fields: friendshipsFieldTypes,
     columns: { friendship_id: "FriendshipId", name: "Name", reasoning: "Reasoning", friend_a: "FriendA", friend_b: "FriendB", friend_a_label: "FriendALabel", friend_b_label: "FriendBLabel", symmetric_is_on: "SymmetricIsOn", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded", is_self_link: "IsSelfLink" },
     stored: ["friendship_id", "reasoning", "friend_a", "friend_b"],
     compute: (row: any) => computeFriendships(row as FriendshipsRow),
@@ -3119,7 +3125,7 @@ export const erbTables: TableSpec[] = [
       { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
-  { name: "Enrollments", file: "enrollments", rulebookRows: 2, fields: enrollmentsFieldTypes,
+  { name: "Enrollments", file: "enrollments", rulebookRows: 4, fields: enrollmentsFieldTypes,
     columns: { enrollment_id: "EnrollmentId", name: "Name", reasoning: "Reasoning", student: "Student", school: "School", student_label: "StudentLabel", school_label: "SchoolLabel", school_is_big: "SchoolIsBig" },
     stored: ["enrollment_id", "reasoning", "student", "school"],
     compute: (row: any) => computeEnrollments(row as EnrollmentsRow),
@@ -3130,7 +3136,7 @@ export const erbTables: TableSpec[] = [
       { field: "school_label", target: "individuals", ret: "label", key: "school", match: "individual_id" },
       { field: "school_is_big", target: "individuals", ret: "is_big_school", key: "school", match: "individual_id" },],
     aggregations: [] },
-  { name: "Grandparenthoods", file: "grandparenthoods", rulebookRows: 2, fields: grandparenthoodsFieldTypes,
+  { name: "Grandparenthoods", file: "grandparenthoods", rulebookRows: 12, fields: grandparenthoodsFieldTypes,
     columns: { grandparenthood_id: "GrandparenthoodId", name: "Name", reasoning: "Reasoning", upper_link: "UpperLink", lower_link: "LowerLink", path_number: "PathNumber", grandparent: "Grandparent", upper_child: "UpperChild", lower_parent: "LowerParent", grandchild: "Grandchild", grandparent_label: "GrandparentLabel", grandchild_label: "GrandchildLabel", upper_holds: "UpperHolds", lower_holds: "LowerHolds", links: "Links", chain_is_on: "ChainIsOn", grandparent_is_defined: "GrandparentIsDefined", holds: "Holds", holds_unit: "HoldsUnit", pair_key: "PairKey", first_holding_path: "FirstHoldingPath", is_concluded: "IsConcluded" },
     stored: ["grandparenthood_id", "reasoning", "upper_link", "lower_link", "path_number"],
     compute: (row: any) => computeGrandparenthoods(row as GrandparenthoodsRow),
@@ -3154,7 +3160,7 @@ export const erbTables: TableSpec[] = [
       { field: "grandparent_is_defined", target: "reasoning", ret: "grandparent_is_defined", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "first_holding_path", op: "MIN", table: "grandparenthoods", target: "path_number", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "holds_unit", kind: "literal", literal: vI(1) }] },] },
-  { name: "Ancestries", file: "ancestries", rulebookRows: 30, fields: ancestriesFieldTypes,
+  { name: "Ancestries", file: "ancestries", rulebookRows: 90, fields: ancestriesFieldTypes,
     columns: { ancestry_id: "AncestryId", name: "Name", reasoning: "Reasoning", ancestor: "Ancestor", descendant: "Descendant", pair_number: "PairNumber", is_stated: "IsStated", ancestor_label: "AncestorLabel", descendant_label: "DescendantLabel", subproperty_is_on: "SubpropertyIsOn", ancestor_is_defined: "AncestorIsDefined", pair_key: "PairKey", holding_parenthood_count: "HoldingParenthoodCount", follows_from_parenthood: "FollowsFromParenthood", holds_directly: "HoldsDirectly", count_of_paths_in_round1: "CountOfPathsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_paths_in_round2: "CountOfPathsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_paths_in_round3: "CountOfPathsInRound3", holds_after_round3: "HoldsAfterRound3", holds: "Holds", is_concluded: "IsConcluded", is_concluded_from_parenthood: "IsConcludedFromParenthood", is_concluded_through_others: "IsConcludedThroughOthers", count_of_pending_paths: "CountOfPendingPaths", is_pending: "IsPending" },
     stored: ["ancestry_id", "reasoning", "ancestor", "descendant", "pair_number", "is_stated"],
     compute: (row: any) => computeAncestries(row as AncestriesRow),
@@ -3182,7 +3188,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_paths_in_round2", op: "SUM", table: "ancestry_paths", target: "fires_in_round2_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_paths_in_round3", op: "SUM", table: "ancestry_paths", target: "fires_in_round3_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_pending_paths", op: "SUM", table: "ancestry_paths", target: "pending_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },] },
-  { name: "AncestryPaths", file: "ancestry_paths", rulebookRows: 120, fields: ancestryPathsFieldTypes,
+  { name: "AncestryPaths", file: "ancestry_paths", rulebookRows: 720, fields: ancestryPathsFieldTypes,
     columns: { ancestry_path_id: "AncestryPathId", name: "Name", reasoning: "Reasoning", upper: "Upper", lower: "Lower", whole: "Whole", path_number: "PathNumber", ancestor_label: "AncestorLabel", middle_label: "MiddleLabel", descendant_label: "DescendantLabel", transitive_is_on: "TransitiveIsOn", upper_holds_directly: "UpperHoldsDirectly", lower_holds_directly: "LowerHoldsDirectly", upper_holds_after_round1: "UpperHoldsAfterRound1", lower_holds_after_round1: "LowerHoldsAfterRound1", upper_holds_after_round2: "UpperHoldsAfterRound2", lower_holds_after_round2: "LowerHoldsAfterRound2", upper_holds: "UpperHolds", lower_holds: "LowerHolds", whole_holds: "WholeHolds", fires_in_round1_unit: "FiresInRound1Unit", fires_in_round2_unit: "FiresInRound2Unit", fires_in_round3_unit: "FiresInRound3Unit", pending_unit: "PendingUnit" },
     stored: ["ancestry_path_id", "reasoning", "upper", "lower", "whole", "path_number"],
     compute: (row: any) => computeAncestryPaths(row as AncestryPathsRow),
@@ -3207,7 +3213,7 @@ export const erbTables: TableSpec[] = [
       { field: "lower_holds", target: "ancestries", ret: "holds", key: "lower", match: "ancestry_id" },
       { field: "whole_holds", target: "ancestries", ret: "holds", key: "whole", match: "ancestry_id" },],
     aggregations: [] },
-  { name: "GradeLevelRecords", file: "grade_level_records", rulebookRows: 1, fields: gradeLevelRecordsFieldTypes,
+  { name: "GradeLevelRecords", file: "grade_level_records", rulebookRows: 4, fields: gradeLevelRecordsFieldTypes,
     columns: { grade_level_record_id: "GradeLevelRecordId", name: "Name", reasoning: "Reasoning", individual: "Individual", individual_label: "IndividualLabel", grade_level: "GradeLevel", stated_seq: "StatedSeq", is_on: "IsOn", individual_latest_seq: "IndividualLatestSeq", is_current: "IsCurrent" },
     stored: ["grade_level_record_id", "reasoning", "individual", "grade_level", "stated_seq", "is_on"],
     compute: (row: any) => computeGradeLevelRecords(row as GradeLevelRecordsRow),
@@ -3229,7 +3235,7 @@ export const erbTables: TableSpec[] = [
       { field: "individual_label", target: "individuals", ret: "label", key: "individual", match: "individual_id" },
       { field: "individual_latest_seq", target: "individuals", ret: "latest_role_seq", key: "individual", match: "individual_id" },],
     aggregations: [] },
-  { name: "OtherFacts", file: "other_facts", rulebookRows: 1, fields: otherFactsFieldTypes,
+  { name: "OtherFacts", file: "other_facts", rulebookRows: 16, fields: otherFactsFieldTypes,
     columns: { other_fact_id: "OtherFactId", name: "Name", reasoning: "Reasoning", subject: "Subject", property: "Property", object_text: "ObjectText", stated_seq: "StatedSeq", symmetric_is_on: "SymmetricIsOn", property_is_symmetric: "PropertyIsSymmetric", property_is_individual: "PropertyIsIndividual", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded" },
     stored: ["other_fact_id", "reasoning", "subject", "property", "object_text", "stated_seq"],
     compute: (row: any) => computeOtherFacts(row as OtherFactsRow),
@@ -3245,9 +3251,9 @@ export const erbTables: TableSpec[] = [
       { field: "property_is_individual", target: "other_properties", ret: "value_is_individual", key: "property", match: "other_property_id" },],
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
-  { name: "OtherProperties", file: "other_properties", rulebookRows: 4, fields: otherPropertiesFieldTypes,
-    columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
-    stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "is_symmetric", "sort_order"],
+  { name: "OtherProperties", file: "other_properties", rulebookRows: 7, fields: otherPropertiesFieldTypes,
+    columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_carried: "IsCarried", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
+    stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "is_symmetric", "is_carried", "sort_order"],
     compute: (row: any) => computeOtherProperties(row as OtherPropertiesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, otherPropertiesFieldTypes, "name", () => { tc.name = calcOtherPropertiesName(tc as OtherPropertiesRow); }) },
@@ -3255,9 +3261,9 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [
       { field: "count_of_stated_facts", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "property", kind: "field", field: "other_property_id" }] },] },
-  { name: "PropertyDefinitions", file: "property_definitions", rulebookRows: 15, fields: propertyDefinitionsFieldTypes,
-    columns: { property_definition_id: "PropertyDefinitionId", name: "Name", reasoning: "Reasoning", label: "Label", is_defined: "IsDefined", grandparent_defined_unit: "GrandparentDefinedUnit", ancestor_defined_unit: "AncestorDefinedUnit", pick_group: "PickGroup", sort_order: "SortOrder" },
-    stored: ["property_definition_id", "reasoning", "label", "is_defined", "pick_group", "sort_order"],
+  { name: "PropertyDefinitions", file: "property_definitions", rulebookRows: 18, fields: propertyDefinitionsFieldTypes,
+    columns: { property_definition_id: "PropertyDefinitionId", name: "Name", reasoning: "Reasoning", label: "Label", is_defined: "IsDefined", grandparent_defined_unit: "GrandparentDefinedUnit", ancestor_defined_unit: "AncestorDefinedUnit", pick_group: "PickGroup", is_carried: "IsCarried", sort_order: "SortOrder" },
+    stored: ["property_definition_id", "reasoning", "label", "is_defined", "pick_group", "is_carried", "sort_order"],
     compute: (row: any) => computePropertyDefinitions(row as PropertyDefinitionsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, propertyDefinitionsFieldTypes, "name", () => { tc.name = calcPropertyDefinitionsName(tc as PropertyDefinitionsRow); }) },
@@ -3273,7 +3279,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc as PickGroupsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PickLinks", file: "pick_links", rulebookRows: 12, fields: pickLinksFieldTypes,
+  { name: "PickLinks", file: "pick_links", rulebookRows: 13, fields: pickLinksFieldTypes,
     columns: { pick_link_id: "PickLinkId", name: "Name", from_pick: "FromPick", relation: "Relation", to_pick: "ToPick", is_required: "IsRequired" },
     stored: ["pick_link_id", "from_pick", "relation", "to_pick", "is_required"],
     compute: (row: any) => computePickLinks(row as PickLinksRow),
@@ -3305,7 +3311,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 343, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 347, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3334,7 +3340,7 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 17, fields: vocabularyLinksFieldTypes,
+  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 15, fields: vocabularyLinksFieldTypes,
     columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder" },
     stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
     compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),

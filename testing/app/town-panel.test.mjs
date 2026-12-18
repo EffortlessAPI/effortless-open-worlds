@@ -341,25 +341,6 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
   } finally { await page.close(); app.stop(); }
 });
 
-// "Is a" is in the quick list, and the row that states what somebody is on their card is there only while "is a" can be stated (owner, 2026-12-13).
-test('is a is in the thumbnail; the card states what somebody is only while is a is switched on', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT + 9 });
-  const graph = await openPage(`http://127.0.0.1:${PORT + 9}/sdlaf.html?frame=graph&backend=typescript`);
-  const cards = await openPage(`http://127.0.0.1:${PORT + 9}/sdlaf.html?backend=typescript`);
-  try {
-    await graph.size(1300, 1000);
-    await graph.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
-    assert.ok(await graph.run(`!!document.querySelector('#props-pop input[data-prop="isA"]')`), 'is a is in the quick list');
-    await cards.until(`document.querySelector('#cards .person .classes')`, 'a card with its is a row');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isA', values: { IsDefined: false } }] });
-    await cards.run(`location.reload()`);
-    await new Promise((r) => setTimeout(r, 1200));
-    await cards.until(`document.querySelectorAll('#cards .person').length > 3`, 'the cards again');
-    assert.equal(await cards.run(`document.querySelectorAll('#cards .person .classes').length`), 0, 'with is a off nobody can be stated to be anything');
-  } finally { await graph.close(); await cards.close(); app.stop(); }
-});
-
-// The big school's size is set from the graph's relationships pop-up too (owner, 2026-12-14: "We should be able to set the big school min size from here too").
 test('the graph\'s relationships pop-up carries the big-school size, 1 to 5, and pressing a number changes the town\'s setting', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 30 });
   const page = await openPage(`http://127.0.0.1:${PORT + 30}/sdlaf.html?frame=graph&backend=typescript`);

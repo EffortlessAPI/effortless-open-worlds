@@ -1,0 +1,81 @@
+{
+  "format": "effortless-town/1",
+  "id": "emoji-town",
+  "name": "Emoji Town",
+  "description": "A small town where everybody and every place is one emoji: a family of three generations, a school big enough for the bus, and a family bakery. The bakery, its baker and who works there are more than the platform knows, so they are carried.",
+  "source": "The town, its people and its places are invented for this project; nothing is taken from any existing work. The pictures are standard Unicode emoji.",
+
+  "classes": [
+    { "id": "Bakery", "label": "Bakery" },
+    { "id": "Baker", "label": "Baker" }
+  ],
+  "properties": [
+    { "id": "worksAt", "label": "works at", "kind": "link" }
+  ],
+
+  "individuals": [
+    { "id": "Nell", "label": "Nell", "name": "Nell Hartley", "portrait": { "emoji": "👵" } },
+    { "id": "Tom", "label": "Tom", "name": "Tom Hartley", "portrait": { "emoji": "👨" } },
+    { "id": "Ada", "label": "Ada", "name": "Ada Hartley", "portrait": { "emoji": "👩" } },
+    { "id": "Leo", "label": "Leo", "name": "Leo Hartley", "portrait": { "emoji": "👦" } },
+    { "id": "Ivy", "label": "Ivy", "name": "Ivy Hartley", "portrait": { "emoji": "👧" } },
+    { "id": "Rosa", "label": "Rosa", "name": "Rosa Bell", "portrait": { "emoji": "🥐" } },
+    { "id": "Ben", "label": "Ben", "name": "Ben Bell", "portrait": { "emoji": "🧒" } },
+    { "id": "Theo", "label": "Theo", "name": "Theo Dale", "portrait": { "emoji": "🤹" } },
+    { "id": "MapleSchool", "label": "Maple School", "name": "Maple Street School", "portrait": { "emoji": "🏫" } },
+    { "id": "BellBakery", "label": "Bakery", "name": "Bell Family Bakery", "portrait": { "emoji": "🏪" } }
+  ],
+
+  "portraits": [
+    { "id": "June", "name": "June Finch", "portrait": { "emoji": "👶" } },
+    { "id": "Walt", "name": "Walt Finch", "portrait": { "emoji": "🧓" } },
+    { "id": "Dana", "name": "Dana Reed", "portrait": { "emoji": "👮" } },
+    { "id": "Hank", "name": "Hank Moreno", "portrait": { "emoji": "👷" } },
+    { "id": "Hugo", "name": "Hugo Lane", "portrait": { "emoji": "🧔" } },
+    { "id": "Kit", "name": "Kit Summers", "portrait": { "emoji": "👱" } },
+    { "id": "Gus", "name": "Gus Bell", "portrait": { "emoji": "👴" } },
+    { "id": "OldHillSchool", "name": "Old Hill School", "portrait": { "emoji": "🏢" } }
+  ],
+
+  "facts": [
+    ["Nell", "isParentOf", "Tom"],
+    ["Tom", "isSpouseOf", "Ada"],
+    ["Tom", "isParentOf", "Leo"],
+    ["Tom", "isParentOf", "Ivy"],
+    ["Ada", "isParentOf", "Leo"],
+    ["Ada", "isParentOf", "Ivy"],
+    ["Leo", "isSiblingOf", "Ivy"],
+
+    ["Rosa", "isParentOf", "Ben"],
+
+    ["Leo", "isFriendOf", "Ben"],
+
+    ["Leo", "attends", "MapleSchool"],
+    ["Ivy", "attends", "MapleSchool"],
+    ["Ben", "attends", "MapleSchool"],
+
+    ["Leo", "hasGradeLevel", 4],
+    ["Ivy", "hasGradeLevel", 2],
+    ["Ben", "hasGradeLevel", 4],
+    ["Ben", "hasRole", "hall monitor"],
+
+    ["Leo", "hasFavoriteColor", "teal"],
+    ["Ivy", "hasFavoriteColor", "crimson"],
+
+    ["Theo", "isJuggler", true],
+
+    ["Nell", "hasAddress", "14 Maple St"],
+    ["Tom", "hasAddress", "12 Maple St"],
+    ["Rosa", "hasAddress", "5 Mill St"],
+
+    ["BellBakery", "isA", "Bakery"],
+    ["Rosa", "isA", "Person"],
+    ["Rosa", "isA", "Baker"],
+    ["Rosa", "worksAt", "BellBakery"],
+    ["Theo", "worksAt", "BellBakery"]
+  ],
+
+  "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
+  "uses": { "isSiblingOf": true, "hasAddress": true, "hasFavoriteColor": true, "isGrandparentOf": true, "isAncestorOf": true },
+  "settings": { "BigSchoolMinSize": 3 }
+}

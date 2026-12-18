@@ -23,8 +23,8 @@
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     erb:translationSummary "0 dl, 0 shacl, 0 sparql-only, 2 untranslated" ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/03b3e0589711c40d> ;
-    owl:versionInfo "03b3e0589711c40d" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/e93c762805bcb91a> ;
+    owl:versionInfo "e93c762805bcb91a" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -110,16 +110,20 @@ southpark:Individuals_AttendsBigSchool a owl:DatatypeProperty ;
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( explainer:SouthParkElementary explainer:Stan southpark:Kyle southpark:Randy southpark:Sharon southpark:Shelly ) .
-southpark:Randy rdfs:seeAlso <https://southpark.fandom.com/wiki/Randy_Marsh> .
-explainer:Stan rdfs:seeAlso <https://southpark.fandom.com/wiki/Stan_Marsh> .
-southpark:Sharon rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
-southpark:Shelly rdfs:seeAlso <https://southpark.fandom.com/wiki/Shelley_Marsh> .
-southpark:Kyle rdfs:seeAlso <https://southpark.fandom.com/wiki/Kyle_Broflovski> .
-explainer:SouthParkElementary rdfs:seeAlso <https://southpark.fandom.com/wiki/South_Park_Elementary> .
+    owl:distinctMembers ( southpark:BremenElementary southpark:Clara southpark:Cleo southpark:Dax southpark:Donny southpark:Martin southpark:MsCarter southpark:Otto southpark:Rory southpark:TownBandstand ) .
+southpark:Otto rdfs:seeAlso <town:bremen-musician-town> .
+southpark:Martin rdfs:seeAlso <town:bremen-musician-town> .
+southpark:Clara rdfs:seeAlso <town:bremen-musician-town> .
+southpark:Donny rdfs:seeAlso <town:bremen-musician-town> .
+southpark:Dax rdfs:seeAlso <town:bremen-musician-town> .
+southpark:Cleo rdfs:seeAlso <town:bremen-musician-town> .
+southpark:Rory rdfs:seeAlso <town:bremen-musician-town> .
+southpark:MsCarter rdfs:seeAlso <town:bremen-musician-town> .
+southpark:BremenElementary rdfs:seeAlso <town:bremen-musician-town> .
+southpark:TownBandstand rdfs:seeAlso <town:bremen-musician-town> .
 explainer:Person owl:disjointWith explainer:School .
-southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass southpark:Student ] ) ] .
-southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 2 Student have attends to. Membership is concluded, never stated. The number 2 is pinned to the value of Reasoning.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
+southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass southpark:Student ] ) ] .
+southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Reasoning.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
 southpark:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty explainer:attends ; owl:someValuesFrom southpark:BigSchool ] .
 southpark:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
 southpark:Individuals_AttendsBigSchool erb:translation "untranslated" .
@@ -219,27 +223,47 @@ schema:spouse a owl:ObjectProperty .
 
 # Individuals, and the facts stated about each
 
-southpark:Randy a owl:NamedIndividual ;
-    rdfs:label "Randy" ;
-    southpark:isParentOf explainer:Stan, southpark:Shelly ;
-    southpark:isSpouseOf southpark:Sharon .
+southpark:Otto a owl:NamedIndividual ;
+    rdfs:label "Otto" ;
+    southpark:isParentOf southpark:Martin .
 
-explainer:Stan a owl:NamedIndividual, explainer:Person ;
-    rdfs:label "Stan" ;
-    southpark:isFriendOf southpark:Kyle ;
-    explainer:attends explainer:SouthParkElementary ;
-    explainer:hasGradeLevel "4"^^xsd:integer ;
-    explainer:hasRole "Student"^^xsd:string .
+southpark:Martin a owl:NamedIndividual ;
+    rdfs:label "Martin" ;
+    southpark:isParentOf southpark:Donny ;
+    southpark:isSpouseOf southpark:Clara .
 
-southpark:Sharon a owl:NamedIndividual ;
-    rdfs:label "Sharon" .
+southpark:Clara a owl:NamedIndividual ;
+    rdfs:label "Clara" .
 
-southpark:Shelly a owl:NamedIndividual ;
-    rdfs:label "Shelly" .
+southpark:Donny a owl:NamedIndividual ;
+    rdfs:label "Donny" ;
+    southpark:isFriendOf southpark:Dax, southpark:Cleo ;
+    explainer:attends southpark:BremenElementary ;
+    explainer:hasGradeLevel "3"^^xsd:integer ;
+    explainer:hasRole "Band leader"^^xsd:string .
 
-southpark:Kyle a owl:NamedIndividual ;
-    rdfs:label "Kyle" ;
-    explainer:attends explainer:SouthParkElementary .
+southpark:Dax a owl:NamedIndividual ;
+    rdfs:label "Dax" ;
+    explainer:attends southpark:BremenElementary ;
+    explainer:hasGradeLevel "3"^^xsd:integer .
 
-explainer:SouthParkElementary a owl:NamedIndividual ;
-    rdfs:label "South Park Elementary" .
+southpark:Cleo a owl:NamedIndividual ;
+    rdfs:label "Cleo" ;
+    southpark:isFriendOf southpark:Rory ;
+    explainer:attends southpark:BremenElementary ;
+    explainer:hasGradeLevel "3"^^xsd:integer .
+
+southpark:Rory a owl:NamedIndividual ;
+    rdfs:label "Rory" ;
+    explainer:attends southpark:BremenElementary ;
+    explainer:hasGradeLevel "3"^^xsd:integer .
+
+southpark:MsCarter a owl:NamedIndividual, explainer:Person ;
+    rdfs:label "Ms. Carter" ;
+    southpark:isParentOf southpark:Cleo, southpark:Rory .
+
+southpark:BremenElementary a owl:NamedIndividual ;
+    rdfs:label "Bremen Elementary" .
+
+southpark:TownBandstand a owl:NamedIndividual ;
+    rdfs:label "Town Square Bandstand" .

@@ -322,6 +322,26 @@ window.RulebookAdmin = (function () {
   // The long actions run on the server as jobs: the page starts one, then polls it, so it
   // stays usable meanwhile. The job's button shows how long it has been running.
   // kinds: { <kind>: { control, text, label, running, render?(job), started?(), done(job), failed(job) } }
+  // A finished export is fetched, then saved through a link with a name (as the OWL download is), never by sending the page to the file's address: that
+  // navigation is made after a wait with no click behind it, and Chrome cancels it (2026-12-17, owner: "it says it is downloading ... and never asks").
+  async function saveDownload(url, fallbackName) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `The download failed (${res.status})`);
+    const name = /filename="?([^";]+)"?/.exec(res.headers.get('content-disposition') || '')?.[1] || fallbackName;
+    const href = URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href = href; a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 10000);
+  }
+  // The finished file, as a link anybody can click (owner, 2026-12-17: "SO THAT I CAN CLICK A LINK AND GET THE FILE"). The page also saves it by itself
+  // (saveDownload), but a browser may refuse that (Chrome asked to "ask where to save each file" holds a download without a click behind it), so the
+  // file's name is left in the message as a plain link, which a click of the person's own saves through the browser's usual way. It stays until the next message.
+  function offerFile(message, url, name) {
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.textContent = name; a.className = 'save-link'; a.dataset.kind = 'download';
+    message.append(' ', a);
+  }
   function jobs({ api, say, T, $, kinds }) {
     function render(kind, job) {
       const j = kinds[kind];
@@ -802,7 +822,7 @@ window.RulebookAdmin = (function () {
       [linkmlExportKind]: {
         ...linkmlButton('schema'), running: 'linkml-export-running',
         render(job) { for (const which of ['schema', 'data']) { $(`linkml-${which}`).disabled = job.running; if (which !== linkmlWanted || !job.running) $(`linkml-${which}`).textContent = T(`linkml-${which}`); } },
-        async done(job) { say(T('linkml-exported', { file: job.result.files[linkmlWanted] })); location.href = `/api/town-admin/jobs/${linkmlExportKind}/download?file=${linkmlWanted}`; },
+        async done(job) { const url = `/api/town-admin/jobs/${linkmlExportKind}/download?file=${linkmlWanted}`; say(T('linkml-exported', { file: job.result.files[linkmlWanted] })); offerFile($('message'), url, job.result.files[linkmlWanted]); await saveDownload(url, job.result.files[linkmlWanted]).catch(() => {}); },
         failed: (job) => job.error,
       },
       [linkmlImportKind]: {
@@ -812,7 +832,7 @@ window.RulebookAdmin = (function () {
       },
       [exportKind]: {
         control: 'export', text: 'export', label: 'admin-export', running: 'admin-export-running',
-        async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = `/api/town-admin/jobs/${exportKind}/download`; },
+        async done(job) { const url = `/api/town-admin/jobs/${exportKind}/download`; say(T('admin-exported', { file: job.result.file })); offerFile($('message'), url, job.result.file); await saveDownload(url, job.result.file).catch(() => {}); },
         failed: (job) => job.error,
       },
       [importKind]: {

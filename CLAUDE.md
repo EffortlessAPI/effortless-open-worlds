@@ -3,6 +3,79 @@
 This project follows the Effortless Rulebook (ERB) methodology. Load the
 `effortless-orchestrator` skill first, and read the repo root's `CLAUDE.md`.
 
+## This project is a repository of its own (2026-12-17)
+
+`EffortlessAPI/talismans-towns` (private), moved out of `effortless-rulebooks` with its history (main's, 151 commits). It is
+checked out where it always was, `effortless-rulebooks/rulebook-examples/talismans-southpark-ontology`, as a sub-repo of that
+repository, and it still borrows the platform from there by path (`../../orchestration`, `../../scripts`): a clone of this
+repository alone runs the app (`app/platform/` carries what a published site needs) but cannot build or run every test until
+`TOWNS-PLAN.md` step 7. Commit and push HERE (`git` in this folder is this repository; `tools/push-with-loops.sh` as before);
+`effortless-rulebooks` only records which commit of this repository it points at (`git add rulebook-examples/talismans-southpark-ontology`
+there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
+`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, South Park out of every name.
+
+## A town is a file, and the platform carries what it does not model (2026-12-17)
+
+Owner, 2026-12-17: the towns are data, never part of the platform ("ZERO references to any trademark IP in the public
+repo"); "the rulebook stores all facts even if it does not model them beyond that"; and the three layers below must be
+"REALLY PEDAGOGICALLY obvious". `towns/README.md` is the contract (the format, what the platform understands, what makes
+a good town); `TOWNS-PLAN.md` is what is still to do.
+
+- **A town is one file**, `towns/<id>.town.json`: who and what is in it, the facts in the order they were said, which
+  rules are on, the settings, the portraits as descriptions (an emoji, typewriter characters, the parts of a face, a
+  building: `app/lib/portraits.mjs` draws them, and the description rides inside the picture so it goes out again). It
+  holds no rule. `app/lib/townfile.mjs` is the ONE mapping: `townRows(file, hub)` lays a file over this build as a whole
+  version's rows (over `layTownInto`, the same function a copy of the site is handed its town by), `townFile(ws)` is a
+  town's rows as its file again, `drawTown` draws a town that begins by chance. Never read or write a town file anywhere
+  else, and never make a town's rows by hand.
+- **The built-in towns are rows**: the rulebook's `TownTemplates` (id, label, what it is, its file, `IsDefault`,
+  `IsRandom`). Bremen Musician Town is the default: it is version 1 of the rulebook files (`node tools/lay-town.mjs`,
+  then build) and what a new person starts with. The others: St. Petersburg (Tom Sawyer, public domain), Plainville
+  (drawn by chance each time), ASCII Town, Emoji Town. Home offers them under "Design a new town" (`GET /api/home`
+  `templates`, `POST /api/towns {from: 'town:<id>'}`), takes any other town file dropped on the page
+  (`POST /api/towns/import`), and gives each house back as a town file (`GET /api/houses/:key/town-file`). The admins'
+  towns are offered after the built-in ones, as before. A new built-in town is its file and a row; never a name typed
+  into code.
+- **The three layers.** (1) The town file says everything true of the town. (2) The rulebook understands some kinds of
+  fact and CARRIES the rest: a class or a kind of fact the platform does not have is a row like any other marked
+  `IsCarried` (`Things`, `Properties`; the town model's `PropertyDefinitions` and `OtherProperties` say it too), its
+  facts are stated like any others, and a carried kind of fact arrives out of the town's ontology (`IsOutOfOntology`:
+  kept, none in effect, one tick away in the Town panel's group "Carried with this town"). No rule, table or drawing has
+  to know a kind for a town to be whole, and it goes out again with the town. (3) The street draws some of what the
+  rulebook understands: a thing stated to be of a class it has no drawing for (a Courthouse, a Bandstand) is
+  `plan.others`, LISTED at the side as what it is ("In town, not drawn") and never drawn as a person, a house or a
+  school; somebody who is of such a class and a person (a Teacher) is a person. Never make the street guess what a
+  thing is, and never drop a fact because nothing models it.
+- **Towns stay small, and a carried kind is free.** Every pair of individuals is a candidate row for every kind of
+  link the platform models, and every triple one for each two-premise rule; each statement counts its rule applications
+  in every round, so the work grows about as the fifth power of the town's size. The first town was 8 individuals (486
+  statements); at 15 with three carried kinds it was 2,400 statements and 7,600 rule applications, and `compile-rulebook`
+  and `rulebook-to-xlsx` timed out (2026-12-17). So a built-in town is **at most 10 individuals, people and places
+  together** (`town-files.test.mjs` holds it), and a carried kind of link has NO candidate rows (`candidates.mjs`): only
+  what is stated of it is a row, so a town carries any number of kinds at the cost of their facts. No rule concludes
+  anything for a carried kind, its `symmetric` included.
+- **Somebody else's town** (South Park and the like) is a file outside this repository: `towns-local/` is git-ignored,
+  and such a file is dropped on home like any other. Nothing of this repository may name it.
+- **A setting is asked for only while what reads it is on** (owner, 2026-12-17: "the dialog box will get simpler until
+  the big school specifically is enabled"): "A big school has at least N students" is in the graph's gear and the Town
+  panel only while Big school is ticked, at the FOOT of the box, so ticking it moves nothing above. Which pick reads
+  which setting is a `PickLinks` row of the town model (`defined:isA:BigSchool|reads|setting:BigSchoolMinSize`), never
+  a name in the page (`settingsHtml` in `sdlaf.js`). `testing/app/big-school-setting.test.mjs`.
+- **The project's names follow its folder** (`talismans-towns` since 2026-12-17): the app's database is
+  `erb_<folder>` (`erb_talismans_towns`; `app/server.js`, `start.sh`, `tools/build.sh`, `effortless.json`) and the
+  concept file is `<folder>-concepts.json`. Until this date the folder had been renamed while `start.sh`, the build
+  script and the build steps still said the old names, so the build reset one database and the app read another. Still
+  under the old name, each a production name that needs the owner's yes: the town model's folder
+  (`talismans-southpark-sdlaf`), the Control Plane GVC, the copy's image, the sign-in tenant and the Loops branch.
+- **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `server.js`). Every app
+  started from this folder (the owner's, the Loops preview, each app a test starts) shared `.run/<kind>` until
+  2026-12-17, and each job began by emptying it: a test's export emptied the folder under the owner's app between
+  "exported" and the download ("It SAYS that it has downloaded the excel doc - but there's never actually a file").
+  Never keep anything a person is about to fetch where another running app writes.
+  `testing/app/exports-are-each-apps-own.test.mjs`.
+- `node --test testing/app/town-files.test.mjs` holds the files, the round trip, what is carried and the default;
+  `testing/app/street.test.mjs` holds "a thing of a class the street does not draw".
+
 ## What this project is
 
 Jessica Talisman's interactive South Park Ontology Explainer
@@ -39,7 +112,14 @@ on him. This is about this machine only: a published stage is production and nee
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.
-- `node --test testing/app/readme.test.mjs` holds the README to the rulebook: the counts it states (individuals,
+- **The README is the front page, and the detail is in `docs/`** (2026-12-17: a reviewer's first words were that the
+  project is hard to approach; the README was 74 KB, and the idea sat under a paragraph about bus routes). The README
+  says what this is, the one thing to try (one fact changed at stop after stop), the three layers, what it does not
+  show, how to run it from a clone, and links to every page of `docs/`. Anything longer goes in a page there
+  (`tour`, `street`, `towns-and-versions`, `tools-and-engines`, `checks`, `ontologists`, `editing`, `model`,
+  `building`, `origin`) or a new one linked from the front page. This file is working notes and never the way in.
+- `node --test testing/app/readme.test.mjs` holds the README and the pages of `docs/` to the rulebook, the front page
+  under 12,000 characters, and every page of `docs/` linked from it: the counts they state (individuals,
   properties, rules, each table's rows, what a new name adds, the rounds, the local tools) and every file it links to.
   A reviewer found the README saying five rules while the rulebook had seven (2026-12-01): a number in the README
   that the rulebook can answer is checked there, never left to be remembered.
@@ -471,6 +551,16 @@ expected Marvin failed). A test of how the app BEHAVES starts from `townHub()` /
 (her eight individuals, every rule on) laid over the COMMITTED build's two rulebook files by `app/lib/laytown.mjs`, the same function a copy of the site is
 handed its town by. `startApp` uses it by default. `committedHub()` / `committed(path)` are only for a test ABOUT the committed files (the README's counts,
 the files being level, what is published). A field added since the fixture was made keeps the build's own value. Never point a behaviour test at version 1.
+
+## There is one app: the line of stops (2026-12-17)
+
+Owner, 2026-12-17: "remove the legacy view - just show the new view ... we can remove that entire function - and just ALWAYS go to v2." The four
+tabs (her page, the ontology form, the concept form, the town's page, OWL) are no longer an app: asked for on their own, at `/index.html`, `/admin.html`,
+`/concepts.html`, `/sdlaf.html`, `/owl.html`, under `/v1/`, or at the bare address with a query, they redirect to the stop that shows the same thing (`LEGACY_STOP`
+in `server.js`). The same files still answer INSIDE a stop (`?frame=` or `?embed=`), because the stops are built from them, and `versions.html`, `file.html` and
+`editor.html` are not tabs (Save and More still go to them). The tests of the four-tab app (`explainer-page`, `admin-page`, `town-page`, `explainer-opens`, the
+tab 4 card test) were deleted with it. Still to do, step 6 of `TOWNS-PLAN.md`: the framed pages move under `/v2/`, and her page, her script's comparison tests
+(`testing/her-app/compare-*.mjs`) and the header's `#steps` tabs go. What follows describes the pages as they were built.
 
 ## Two sets of pages: /v2/ is the line of stops, where the app opens; /v1/ is the previous app (2026-12-08)
 
@@ -971,6 +1061,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Several sessions and Effortless Loops work in this one checkout** (it sits on the Loops line, `effortless-loops-talismans-southpark-ontology`; the owner
   publishes to Production from the Loops editor). Commit only your own files, by name; never `git add -A`, a stash or a checkout of the folder. Loops rebuilds
   the generated files inside `app/` within seconds of a change to the rulebook, so they change under you.
+- **The town model's rulebook file changes under you while the owner uses the app**: the model's rulebook editor (the
+  Rulebook stop) saves `talismans-southpark-sdlaf/effortless-rulebook/...-rulebook.json` with the town he is working
+  on, computed values baked in. That is his work in progress, never the project's version 1. Commit that file only when
+  you changed it yourself, and look at its diff first: on 2026-12-17 a commit made from the list of changed files took
+  his town in, and the file had to be put back.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the

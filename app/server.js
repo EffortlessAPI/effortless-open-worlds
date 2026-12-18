@@ -27,6 +27,7 @@ import { layTown, layTownInto, dropOrphans, townTables } from './lib/laytown.mjs
 import { createCopies, inTurn } from './lib/copies.mjs';
 import { createPeople } from './lib/people.mjs';
 import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
+import { builtInTowns, townRows as rowsOfTownFile, townFile, readTownFile } from './lib/townfile.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
@@ -324,7 +325,7 @@ if (FRONT) {
       next();
     } catch (e) { next(e); }
   });
-  const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/[^/]+(\/engine)?$/, /^\/api\/copies\//];
+  const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/[^/]+(\/engine|\/town-file)?$/, /^\/api\/copies\//];
   const FRONT_PAGES = ['/v2/towns.html', '/v2/town.html'];
   app.use((req, res, next) => {
     if (siteAsks(req)) return next();                   // whose towns run in the site itself: every page and route is theirs
@@ -737,7 +738,10 @@ function effortless(args, cwd, timeoutMs = 420000) {
     child.on('close', (code) => { clearTimeout(timer); code === 0 ? resolve(out) : reject(new Error(`effortless ${args.join(' ')} exited ${code}:\n${out.split('\n').slice(-8).join('\n')}`)); });
   });
 }
-const freshDir = (name) => { const dir = path.join(RUN_DIR, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); return dir; };
+// What a job makes (a workbook to download, a file being imported) is in a folder of this running app's own, named for its port. Until 2026-12-17 every
+// app started from this folder shared .run/<kind>, and each job began by emptying it: an app a test started emptied the folder under the owner's app
+// between "exported" and the download, so the page said a workbook was downloaded and there was no file (exports-are-each-apps-own.test.mjs).
+const freshDir = (name) => { const dir = path.join(RUN_DIR, String(PORT), name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); return dir; };
 // The live rows as a rulebook, taken when the job is asked for (not when it gets round to it).
 const liveRulebookText = () => JSON.stringify(rulebookWithRows(ws.hub, ws.data), null, 1);
 
@@ -1628,7 +1632,27 @@ const whoIs = (req) => {
 };
 // A version's rows as a whole rulebook of this build (a table this build has and the version does not is as version 1 has it).
 const fullRows = (rows) => Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? first.rows[name]]));
-const FILE_TEMPLATE = 'file';            // the template every site has: the rulebook file's version 1
+const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the default town, by construction: tools/lay-town.mjs)
+// The towns this build ships with (the rulebook's TownTemplates rows, each a town file of towns/: towns/README.md), and any town file a person drops at
+// home (owner, 2026-12-17: towns are data, never part of the platform; South Park and its like are files somebody brings). A town file is laid over this
+// build's rulebook file as a whole version's rows (lib/townfile.mjs): a new town's first house.
+const TOWNS_DIR = path.join(PROJECT, 'towns'), TOWN_KEY = 'town:';
+const builtIns = () => builtInTowns(ws, TOWNS_DIR);
+// A built-in town's first rows are the same for every asking while its file and this build's rulebook file are the same, so they are made once for that
+// pair (the key says both files' times: a changed file is another key). A town that begins by chance is drawn anew each time and never kept.
+const laidTowns = new Map();
+function builtInRows(t) {
+  if (t.isRandom) return rowsOfTownFile(fs.readFileSync(t.path, 'utf8'), HUB);
+  const key = `${t.path}@${fs.statSync(t.path).mtimeMs}@${fs.statSync(HUB).mtimeMs}`;
+  if (!laidTowns.has(key)) { for (const k of laidTowns.keys()) if (k.startsWith(`${t.path}@`)) laidTowns.delete(k); laidTowns.set(key, rowsOfTownFile(fs.readFileSync(t.path, 'utf8'), HUB)); }
+  return laidTowns.get(key);
+}
+// The rows of a house as the town file they are: a scratch copy of this build's rulebook holding them, read by the one mapping.
+function townFileOf(rows, as) {
+  const scratch = new Workspace(HUB);
+  scratch.replaceAll(fullRows(rows));
+  return townFile(scratch, as);
+}
 // A town of a person's own, begun from a template's rows as its version 1.
 async function newTown(who, { rows, label, from, name, engine }) {
   const town = await people.createTown({ person: who.id, label, startedFrom: from });
@@ -1659,7 +1683,14 @@ app.get('/api/home', route(async (req) => {
   const houses = [];
   for (const h of await people.housesOf(who.id)) houses.push(await say(h));
   for (const h of houses) { const was = houses.find((o) => o.town === h.town && o.number === h.baseNumber && o !== h); if (was) h.since = changedSince(h, was); }
-  const offered = [{ key: FILE_TEMPLATE, name: explainer.text('home-template-file'), builtIn: true, savedAt: first.savedAt, engine: engines.defaultId(), ...(await saysOfSchools(first.rows, first.hash)) }];
+  // What a new town can start from: the towns this build ships with. A town that begins by chance says only what it is (who is in it is not known yet).
+  const offered = [];
+  for (const t of builtIns()) {
+    const rows = t.isRandom ? null : builtInRows(t);
+    offered.push({ key: TOWN_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
+      ...(rows ? await saysOfSchools(rows, contentHash(ws.hub, rows)) : {}) });
+  }
+  // ... and every town of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
   for (const t of templates) offered.push({ ...(await say(t)), name: t.townLabel });
   const engine = statusOf(engineFor(who, req));        // the person's town engine starts as soon as they are home (an admin's is the site itself)
   return { who, mode: signIn.mode, engine, towns: towns.map((t) => ({ ...t, houses: houses.filter((h) => h.town === t.id) })), templates: offered, defaultEngine: engines.defaultId(),
@@ -1671,9 +1702,34 @@ app.post('/api/towns', route(async (req) => {
   const label = String(req.body?.label ?? '').trim();
   if (!label) throw new Error('A town needs a name');
   if (from === FILE_TEMPLATE) return { town: await newTown(who, { rows: first.rows, label, from: explainer.text('home-template-file'), name: explainer.text('home-template-file') }) };
+  if (from.startsWith(TOWN_KEY)) {
+    const t = builtIns().find((x) => TOWN_KEY + x.id === from);
+    if (!t) throw new Error(`There is no built-in town ${from.slice(TOWN_KEY.length)}`);
+    return { town: await newTown(who, { rows: builtInRows(t), label, from: t.label, name: t.label }) };
+  }
   const t = await houseFor(who, from);
   return { town: await newTown(who, { rows: await people.rowsOf(t.key), label, from: t.name, name: t.name, engine: t.engine }) };
 }));
+// A new town from a town file a person brought (dropped on home, or picked): the file is read and laid like a built-in one, and what it says that the
+// platform does not model is carried with it. `file` is the file's text or the object it holds; the town is named as asked, or as the file names it.
+app.post('/api/towns/import', route(async (req) => {
+  const who = whoIs(req);
+  const file = readTownFile(req.body?.file);
+  const label = String(req.body?.label ?? '').trim() || file.name;
+  const rows = rowsOfTownFile(file, HUB);
+  const town = await newTown(who, { rows, label, from: explainer.text('home-from-file'), name: file.name });
+  const carried = { classes: rows.Things.filter((t) => t.IsCarried === true).map((t) => t.Label), kinds: rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.Label) };
+  return { town, label, carried };
+}));
+// A house of one's own as a town file, to keep or to hand to somebody: what it says, and nothing of this build.
+app.get('/api/houses/:key/town-file', async (req, res) => {
+  try {
+    const who = whoIs(req), h = await houseFor(who, req.params.key, { own: true });
+    const file = townFileOf(await people.rowsOf(h.key));
+    res.setHeader('content-disposition', `attachment; filename="${file.id}.town.json"`);
+    res.type('application/json').send(`${JSON.stringify(file, null, 2)}\n`);
+  } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
+});
 // A town of one's own is deleted, with all its houses. If it is the town in the person's engine, the engine forgets it (nothing more is kept from it).
 app.delete('/api/towns/:id', route(async (req) => {
   const who = whoIs(req);
@@ -2070,6 +2126,18 @@ for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/s
 // (A copy has no home of its own: its houses are the front's. Its bare address, and the pages of versions, are the town.)
 if (AS_TOWN || ENGINE_ONLY) app.get(['/', '/v2/towns.html', ...(AS_TOWN ? ['/versions.html', '/v1/versions.html'] : [])], (req, res, next) => (req.path === '/' && Object.keys(req.query).length ? next() : res.redirect('/v2/')));
 app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/towns.html')));
+// There is one app: the line of stops (owner, 2026-12-17: "remove the legacy view - just show the new view ... ALWAYS go to v2"). The pages of the four-tab app
+// answer only INSIDE a stop (a request that says ?frame= or ?embed=: the stops are built from them); asked for on their own, at /index.html, /admin.html, /v1/..., or
+// the bare address with a query, they go to the stop that shows the same thing, or home. (An address in a film or a link of before lands in the right place.)
+const LEGACY_STOP = { 'index.html': 'graph', 'admin.html': 'ontology', 'concepts.html': 'concepts', 'sdlaf.html': 'postgres', 'owl.html': 'owl' };   // the tabs (file, versions and editor are not tabs: the header's More and Save still go to them)
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const page = /^(?:\/v1)?\/([a-z]+\.html)$/.exec(req.path)?.[1], bare = req.path === '/' || req.path === '/v1/' || req.path === '/v1';
+  if (!bare && !LEGACY_STOP[page]) return next();
+  if (req.query.frame !== undefined || req.query.embed !== undefined) return next();
+  if (bare) return res.redirect(Object.keys(req.query).length ? '/v2/' : '/v2/towns.html');
+  return res.redirect(`/v2/?stop=${LEGACY_STOP[page]}`);
+});
 app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
 app.use('/', express.static(path.join(HERE, 'public')));
 
