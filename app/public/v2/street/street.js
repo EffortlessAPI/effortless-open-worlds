@@ -803,7 +803,7 @@
       const badge = p.g.querySelector('.badge');
       if (q.bigSchool && !badge) {
         // A bright orange disc with a white bus on it and a white rim: a badge, which cannot be taken for the colour of somebody's clothes.
-        const b = mk('g', { class: 'badge', transform: 'translate(13 13)' }, p.g.querySelector('.body'));
+        const b = mk('g', { class: 'badge', transform: 'translate(20 20) scale(0.8)' }, p.g.querySelector('.body'));       // off the face, at its bottom right (owner, 2026-12-18)
         mk('circle', { r: 12.5, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.5 }, b);
         mk('circle', { r: 10, fill: '#ff6a00' }, b);
         mk('rect', { x: -7.5, y: -5, width: 15, height: 9, rx: 2.2, fill: '#fff' }, b);
@@ -815,13 +815,12 @@
       // the big school's. Blue with a white rim, on the other side of the picture from the bus, so both can be worn.
       const cap = p.g.querySelector('.student-badge');
       if (q.student && !cap) {
-        const b = mk('g', { class: 'student-badge', transform: 'translate(-13 13)' }, p.g.querySelector('.body'));
-        mk('circle', { r: 12.5, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.5 }, b);
-        mk('circle', { r: 10, fill: '#1f4fd8' }, b);
-        mk('path', { d: 'M-4.5 0 V4 Q0 7 4.5 4 V0', fill: '#fff' }, b);                    // the cap's band
-        mk('path', { d: 'M0 -6.5 L9 -2.2 L0 2 L-9 -2.2 Z', fill: '#fff', stroke: '#1f4fd8', 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, b);   // the board
-        mk('path', { d: 'M7.4 -1.4 V4.2', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, b);                       // the tassel
-        mk('circle', { cx: 7.4, cy: 4.8, r: 1.3, fill: '#ffc400' }, b);
+        // Worn: the cap sits on the top edge of the head, a little shorter than the head is wide, and the tassel hangs at the side (owner, 2026-12-18).
+        const b = mk('g', { class: 'student-badge', transform: 'translate(0 -14) rotate(-5)' }, p.g.querySelector('.body'));
+        mk('path', { d: 'M-8 1 Q-8 -2.5 0 -2.5 Q8 -2.5 8 1 V4.5 Q0 7.5 -8 4.5 Z', fill: '#1b2a5c', stroke: '#fff', 'stroke-width': 1, 'stroke-linejoin': 'round' }, b);    // the cap
+        mk('path', { d: 'M-13 -3 L0 -9 L13 -3 L0 3 Z', fill: '#1b2a5c', stroke: '#fff', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, b);                              // the board
+        mk('path', { d: 'M0 -3 L10.5 -0.5 V5', fill: 'none', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b);          // the tassel's cord
+        mk('circle', { cx: 10.5, cy: 5.6, r: 1.5, fill: '#ffc400' }, b);
         mk('title', {}, b).textContent = 'A student';
       } else if (!q.student && cap) cap.remove();
     }
@@ -1391,10 +1390,21 @@
       sections.map((g) => { const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length;
         return `<section data-group="${esc(g.id)}"><div class="ss-group"><label title="${esc(words('street-settings-group-hint', { description: g.about }))}"><input type="checkbox" data-group-box="${esc(g.id)}" ${n === g.items.length ? 'checked' : ''}>${esc(g.label)} <span class="ss-count">${n} of ${g.items.length}</span></label><span class="ss-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}">All</button><button type="button" class="linkish" data-group-none="${esc(g.id)}">None</button></span></div>` +
           `<ul>${g.items.map((f) => `<li><label title="${esc(f.Description)}"><input type="checkbox" data-feature="${esc(f.StreetFeatureId)}" ${off.has(f.StreetFeatureId) ? '' : 'checked'}>${esc(f.Label)}</label></li>`).join('')}</ul></section>`; }).join('') +
+      sizeRow() +
       `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<span>${esc(words('street-settings-footer'))}</span>`}</div>`;
     for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
     for (const b of panel.querySelectorAll('input')) b.disabled = fromAddress;
   }
+  // How many students make a school big (owner, 2026-12-18: "bring back the big school size so that we can change that in the street view and see how it works"): the
+  // one world row's BigSchoolMinSize, at the foot of the box and there only while the big school is drawn. A change is the town's like any other.
+  const sizeRow = () => {
+    const w = world();
+    if (!w || w.row.BigSchoolMinSize === undefined || off.has('bigSchool') || !catalog().features.some((f) => f.StreetFeatureId === 'bigSchool' && (!f.RequiresProperty || inTownNow(f.RequiresProperty)))) return '';
+    const n = Number(w.row.BigSchoolMinSize);
+    return `<div class="ss-size"><span>${esc(words('street-bigsize-before'))}</span><button type="button" class="step" data-size-step="-1" aria-label="${esc(words('street-bigsize-fewer'))}"${n <= 1 ? ' disabled' : ''}>-</button><b data-size>${n}</b>` +
+      `<button type="button" class="step" data-size-step="1" aria-label="${esc(words('street-bigsize-more'))}"${n >= 9 ? ' disabled' : ''}>+</button><span>${esc(words('street-bigsize-after'))}</span></div>`;
+  };
+  const inTownNow = (id) => (lastView?.properties || []).some((p) => p.PropertyId === id && !p.IsOutOfOntology);
   function openSettings(open) { settingsOpen = open; renderSettings(); if (!open) $('street-gear').focus?.(); }
   $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
   $('street-settings').addEventListener('click', (e) => {
@@ -1406,6 +1416,7 @@
     const ga = t.closest('[data-group-all]'); if (ga) return setOff([...off].filter((id) => !inGroup(ga.dataset.groupAll).includes(id)));
     const gn = t.closest('[data-group-none]'); if (gn) return setOff([...new Set([...off, ...inGroup(gn.dataset.groupNone)])]);
     const gb = t.closest('[data-group-box]'); if (gb) { const mine = inGroup(gb.dataset.groupBox), allOn = mine.every((id) => !off.has(id)); return setOff(allOn ? [...new Set([...off, ...mine])] : [...off].filter((id) => !mine.includes(id))); }
+    const sz = t.closest('[data-size-step]'); if (sz) { const w = world(); if (!w) return undefined; const next = Math.max(1, Math.min(9, Number(w.row.BigSchoolMinSize) + Number(sz.dataset.sizeStep))); w.row.BigSchoolMinSize = next; renderSettings(); return patchWorld({ BigSchoolMinSize: next }); }
     const fb = t.closest('[data-feature]'); if (fb) { const next = new Set(off); if (next.has(fb.dataset.feature)) next.delete(fb.dataset.feature); else next.add(fb.dataset.feature); return setOff(next); }
     return undefined;
   });

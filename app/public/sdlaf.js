@@ -335,10 +335,12 @@
   // bus on orange at the lower right (both as the street draws them); big, the big school's BIG sign across the bottom of its picture;
   // empty, an empty building's EMPTY sign in the same place (a school nobody attends is never big: the setting is at least one).
   const badgeSvg = (kind, x, y, r, title, fresh) => {
-    const at = (dx) => `transform="translate(${(x + dx * r * 0.74).toFixed(1)} ${(y + r * 0.74).toFixed(1)}) scale(0.72)"`;
-    if (kind === 'student') return `<g class="node-badge${fresh}" data-badge="student" ${at(-1)}>${title}<circle r="12.5" class="rim"/><circle r="10" fill="#1f4fd8"/>` +
-      '<path d="M-4.5 0 V4 Q0 7 4.5 4 V0" fill="#fff"/><path d="M0 -6.5 L9 -2.2 L0 2 L-9 -2.2 Z" fill="#fff" stroke="#1f4fd8" stroke-width="0.6" stroke-linejoin="round"/>' +
-      '<path d="M7.4 -1.4 V4.2" stroke="#ffc400" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.4" cy="4.8" r="1.3" fill="#ffc400"/></g>';
+    // The bus badge sits off the face, at its bottom right; the student's cap is worn on the top edge of the head (owner, 2026-12-18).
+    const at = (dx) => `transform="translate(${(x + dx * r * 0.98).toFixed(1)} ${(y + r * 0.98).toFixed(1)}) scale(0.72)"`;
+    if (kind === 'student') return `<g class="node-badge${fresh}" data-badge="student" transform="translate(${x} ${(y - r * 0.875).toFixed(1)}) rotate(-5) scale(${(r / 16).toFixed(3)})">${title}` +
+      '<path d="M-8 1 Q-8 -2.5 0 -2.5 Q8 -2.5 8 1 V4.5 Q0 7.5 -8 4.5 Z" fill="#1b2a5c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>' +
+      '<path d="M-13 -3 L0 -9 L13 -3 L0 3 Z" fill="#1b2a5c" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M0 -3 L10.5 -0.5 V5" fill="none" stroke="#ffc400" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="5.6" r="1.5" fill="#ffc400"/></g>';
     if (kind === 'bus') return `<g class="node-badge${fresh}" data-badge="bus" ${at(1)}>${title}<circle r="12.5" class="rim"/><circle r="10" fill="#ff6a00"/>` +
       '<rect x="-7.5" y="-5" width="15" height="9" rx="2.2" fill="#fff"/>' + [-5.5, -1.3, 2.9].map((wx) => `<rect x="${wx}" y="-3.4" width="3.2" height="3.2" rx="0.6" fill="#ff6a00"/>`).join('') +
       [-4.2, 4.2].map((wx) => `<circle cx="${wx}" cy="4.6" r="1.9" fill="#fff" stroke="#ff6a00" stroke-width="0.8"/>`).join('') + '</g>';

@@ -101,7 +101,7 @@ Rules: `inverse`, `symmetric`, `chain` (a parent of a parent is a grandparent), 
 One of:
 
 - `{ "emoji": "🐱" }` one emoji.
-- `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font.
+- `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font. Optional `"color"` (the ink) and `"background"`: `#rgb`, `#rrggbb` or a colour name, so that characters are told apart by colour (the default is terminal green on dark).
 - `{ "face": { ... } }` a drawn face. Every part is optional:
   `age` `"child" | "adult" | "elder"`, `skin` and `hairColor` and `shirt` and `background` (CSS colors),
   `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"`,

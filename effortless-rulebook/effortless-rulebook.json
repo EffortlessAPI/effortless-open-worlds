@@ -4974,6 +4974,10 @@
       {"TownTextId": "street-settings-all", "Text": "Show everything the street can draw", "Name": "street-settings-all"},
       {"TownTextId": "street-settings-none", "Text": "Show none of it: the plainest street", "Name": "street-settings-none"},
       {"TownTextId": "street-settings-footer", "Text": "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back.", "Name": "street-settings-footer"},
+      {"TownTextId": "street-bigsize-before", "Text": "A big school has at least", "Name": "street-bigsize-before"},
+      {"TownTextId": "street-bigsize-after", "Text": "students", "Name": "street-bigsize-after"},
+      {"TownTextId": "street-bigsize-fewer", "Text": "One student fewer makes a school big", "Name": "street-bigsize-fewer"},
+      {"TownTextId": "street-bigsize-more", "Text": "One student more makes a school big", "Name": "street-bigsize-more"},
       {"TownTextId": "street-settings-from-address", "Text": "Set by the address of this page. Use the town's own setting", "Name": "street-settings-from-address"},
       {"TownTextId": "street-settings-other", "Text": "Other", "Name": "street-settings-other"},
       {"TownTextId": "pick-band-links", "Text": "Links", "Name": "pick-band-links"},
@@ -5146,7 +5150,7 @@
       {"TownTemplateId": "bremen-musician-town", "Label": "Bremen Musician Town", "Description": "Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.", "File": "bremen-musician-town.town.json", "IsDefault": true, "IsRandom": false, "SortOrder": 1, "Name": "Bremen Musician Town"},
       {"TownTemplateId": "st-petersburg", "Label": "St. Petersburg", "Description": "Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all.", "File": "st-petersburg.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 2, "Name": "St. Petersburg"},
       {"TownTemplateId": "plainville", "Label": "Plainville", "Description": "A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance.", "File": "plainville.town.json", "IsDefault": false, "IsRandom": true, "SortOrder": 3, "Name": "Plainville"},
-      {"TownTemplateId": "ascii-town", "Label": "ASCII Town", "Description": "A small town whose every face and building is a few lines of typewriter characters.", "File": "ascii-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 4, "Name": "ASCII Town"},
+      {"TownTemplateId": "ascii-town", "Label": "ASCII Town", "Description": "A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.", "File": "ascii-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 4, "Name": "ASCII Town"},
       {"TownTemplateId": "emoji-town", "Label": "Emoji Town", "Description": "A small town whose every face and building is one emoji.", "File": "emoji-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 5, "Name": "Emoji Town"}
     ]
   },

@@ -168,6 +168,10 @@ html:not(.in-frame) .street-settings { right: 10px; }
 .street-settings ul { list-style: none; margin: 2px 0 0 22px; padding: 0; }
 .street-settings li label { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
 .street-settings input[type="checkbox"] { accent-color: #17635a; width: 16px; height: 16px; margin: 0; }
+.street-settings .ss-size { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; padding-top: 8px; border-top: 1px solid var(--line, #d5dde5); font-size: .85rem; }
+.street-settings .ss-size b { min-width: 1.4em; text-align: center; font-size: 1rem; }
+.street-settings .ss-size .step { width: 26px; height: 26px; padding: 0; border: 1px solid var(--line, #d5dde5); border-radius: 50%; background: #fff; font-weight: 700; cursor: pointer; }
+.street-settings .ss-size .step:disabled { opacity: .4; cursor: default; }
 .street-settings .ss-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #e3e9ee; color: #62707d; font-size: 11px; }
 .street-settings.locked ul label, .street-settings.locked .ss-group label { opacity: 0.6; cursor: not-allowed; }
 @media (max-width: 480px) { .street-settings { left: 10px; right: 10px; width: auto; } }

@@ -190,3 +190,31 @@ test('the street says the town\'s name in its top left corner', async () => {
     assert.ok(name[0] - scene[0] < 40 && name[1] - scene[1] < 30 && name[2] < scene[0] + (scene[2] - scene[0]) / 2, `in the top left corner (${name} in ${scene})`);
   } finally { await page.close(); app.stop(); }
 });
+
+// How many students make a school big is in the street's settings (owner, 2026-12-18: "bring back the big school size so that we can change that in the street view
+// and see how it works"): a stepper at the foot of the box while the big school is drawn, writing the town's one setting; the street shows the result at once.
+test('the gear has the big school size, and changing it changes which schools are big', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 5 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 5}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && window.street.plan() && !document.getElementById('street-gear').hidden`, 'the street, with its gear');
+    await page.run(`document.getElementById('street-gear').click()`);
+    await page.until(`document.querySelector('#street-settings [data-size]')`, 'the size');
+    const size = Number(await page.run(`document.querySelector('#street-settings [data-size]').textContent`));
+    assert.equal(size, (await townNow(app)).world.BigSchoolMinSize, 'it says the town\'s setting');
+    const students = () => page.run(`window.street.plan().schools.map((s) => s.students)`);
+    const big = () => page.run(`window.street.plan().schools.map((s) => s.big)`);
+    const [n] = await students();
+    // one more than the school has: no longer big; back down to the number it has: big again
+    for (let i = size; i < n + 1; i++) await page.run(`document.querySelector('#street-settings [data-size-step="1"]').click()`);
+    await page.until(`window.street.plan().schools[0].big === false`, 'not big at one more than it has');
+    assert.equal((await townNow(app)).world.BigSchoolMinSize, n + 1, 'the town\'s setting moved');
+    await page.run(`document.querySelector('#street-settings [data-size-step="-1"]').click()`);
+    await page.until(`window.street.plan().schools[0].big === true`, 'big at the number it has');
+    assert.equal((await unsaved(app)) > 0, true, 'an unsaved change, like any other');
+    // the big school off: no size to choose
+    await page.run(`document.querySelector('#street-settings input[data-feature="bigSchool"]').click()`);
+    await page.until(`!document.querySelector('#street-settings [data-size]')`, 'no size while the big school is not drawn');
+  } finally { await page.close(); app.stop(); }
+});
