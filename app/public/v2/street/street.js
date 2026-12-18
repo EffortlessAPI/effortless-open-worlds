@@ -5,6 +5,7 @@
 (function () {
   const SVG = 'http://www.w3.org/2000/svg';
   const $ = (id) => document.getElementById(id);
+  const Tools = window.TownTools;              // what the town offers to change it with, read from its own answer (../town-tools.js)
   const mk = (name, attrs = {}, parent) => { const e = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.append(e); return e; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
@@ -653,8 +654,12 @@
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
     // The household in words (hover the address plate, not the house): why these people live at this address, each one's reason as the plan decided it from the town's facts.
-    // The park: a playground of the street's own to the right of the houses, with a sign (the friends who go to a school play here after it).
-    { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').textContent = 'The park: the friends who go to a school play here after it'; }
+    // The park: a playground of the street's own to the right of the houses, with a sign (friends play here every afternoon).
+    { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').remove();          // (no tooltip: the park says who plays here in a popup of its own)
+      // Who plays here and why (hover the park): the friends, each with whose friend they are; a juggler is beside it instead.
+      const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id, pals = plan.people.filter((q) => (plan.friends[q.id] || []).length);
+      why(g, 'The park', pals.length ? 'Friends go to the park every afternoon and play there until it is time to go home.' : 'Nobody in town is a friend of anybody yet. Friends go to the park every afternoon and play there.',
+        { facts: ['is friend of', 'every afternoon'], rows: pals.map((q) => ({ id: q.id, chips: [`friend of ${plan.friends[q.id].map(name).join(' and ')}`, ...(q.juggler ? ['juggles beside it instead'] : [])] })) }); }
     { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = 'Park'; }
     if (L.words) {
       const fo = mk('foreignObject', { class: 'stop-words', x: L.words.x, y: HOUSE_TOP - 20, width: L.words.w, height: 252 - HOUSE_TOP + 20 }, layers.places);
@@ -895,6 +900,15 @@
       try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
       drag = null; p?.g.classList.remove('dragging');
       return pick(id);
+    }
+    // Dropped on somebody else: what links the two is asked there and then (a kind of link the town keeps), and they go back to where they were.
+    const onto = dropped ? personAt(e, id) : null;
+    if (onto) {
+      for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
+      svg.classList.remove('dragging');
+      try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
+      drag = null; p?.g.classList.remove('dragging');
+      return linkMenu(id, onto, e);
     }
     const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null;
     const marry = dropped && !place && canMarry(id, house) ? partnerAt(id, house) : null;
@@ -1190,6 +1204,8 @@
       document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
       ghost.remove();
       if (!moved || ev.type !== 'pointerup') { if (!moved) showCard(id, b); return; }
+      const onto = personAt(ev, id);
+      if (onto) { for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop'); return linkMenu(id, onto, ev); }
       const { place, house } = lit(ev);
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
       const partner = house === null ? null : partnerAt(id, house);
@@ -1436,14 +1452,19 @@
     }
     const sig = JSON.stringify([view.individuals, view.links, view.isA, view.values, view.world]);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
+    // The town's own tools on the street (who could join, what is stated and what follows, the picks) show more than the plan reads: a rule switched, a kind
+    // of fact taken out of the ontology. They are drawn again whenever what they show changed, whether or not the street itself did.
+    const tools = JSON.stringify([sig, view.properties, view.rules, (view.portraits || []).length]), toolsChanged = tools !== toolsSeen;
+    toolsSeen = tools;
     const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
-    if (key === seen) return;
+    if (key === seen) { if (toolsChanged) { renderSettings(); renderTownTools(); } return; }
     seen = key; plan = next;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
     layout(); drawStatic(); syncPeople(); notes(); syncPicked();
-    renderSettings();
+    renderSettings(); renderTownTools();
     say('');
   }
+  let toolsSeen = '';
   async function refresh() {
     const asked = epoch;
     const res = await fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
@@ -1514,11 +1535,35 @@
       sections.map((g) => { const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length;
         return `<section data-group="${esc(g.id)}"><div class="ss-group"><label title="${esc(words('street-settings-group-hint', { description: g.about }))}"><input type="checkbox" data-group-box="${esc(g.id)}" ${n === g.items.length ? 'checked' : ''}>${esc(g.label)} <span class="ss-count">${n} of ${g.items.length}</span></label><span class="ss-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}">All</button><button type="button" class="linkish" data-group-none="${esc(g.id)}">None</button></span></div>` +
           `<ul>${g.items.map((f) => `<li><label title="${esc(f.Description)}"><input type="checkbox" data-feature="${esc(f.StreetFeatureId)}" ${off.has(f.StreetFeatureId) ? '' : 'checked'}>${esc(f.Label)}</label></li>`).join('')}</ul></section>`; }).join('') +
-      sizeRow() +
+      sizeRow() + picksHtml() +
       `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<span>${esc(words('street-settings-footer'))}</span>`}</div>`;
     for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
-    for (const b of panel.querySelectorAll('input')) b.disabled = fromAddress;
+    for (const b of panel.querySelectorAll('input[data-feature], input[data-group-box]')) b.disabled = fromAddress;
   }
+  // What the town keeps (owner, 2026-12-18: "fully do everything we want to with the town right from here without leaving ... the settings lets us pick which
+  // behaviors we want"; "just say the only thing we're going to track is parents"): under the street's own features, the kinds of fact the town keeps, the rules
+  // that are on and the classes it works out, grouped as the town's rows group them (TownTools.picks). Ticking one brings what it needs (a child link brings
+  // Inverse); one that something ticked needs is held, and says by what. Each is a change of the town like any other.
+  const pickAbout = (p) => {
+    if (p.heldBy.length && p.on) return words('pick-locked', { links: p.heldBy.join(', ') });
+    const needs = p.needs.map((id) => lastPicks.byId.get(id)?.label).filter(Boolean);
+    const about = p.about || (p.on ? '' : words('town-off-means'));
+    return [about, needs.length && p.kind !== 'rule' ? words('town-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
+  };
+  let lastPicks = null;
+  const picksHtml = () => {
+    if (!lastView?.properties || !lastView.rules || !lastView.definitions) return '';
+    const P = lastPicks = Tools.picks(lastView), kept = P.all.filter((p) => p.kind !== 'rule');
+    const chip = (p) => { const held = p.on && p.heldBy.length > 0; return `<label class="pk pk-${p.kind}${p.on ? ' on' : ''}${held ? ' held' : ''}" title="${esc(pickAbout(p))}"><input type="checkbox" data-pick="${esc(p.id)}" ${p.on ? 'checked' : ''} ${held ? 'disabled' : ''}>${p.kind === 'rule' ? `<i>${esc(p.glyph)}</i>` : p.kind === 'class' ? '<i>≡</i>' : ''}${esc(p.label)}</label>`; };
+    const band = (key, items) => (items.length ? `<div class="pk-band"><span class="pk-band-name">${esc(words(key))}</span>${items.map(chip).join('')}</div>` : '');
+    return `<div class="ss-picks"><div class="ss-head"><b>${esc(words('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="ss-count">${kept.filter((p) => p.on).length} of ${kept.length}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-picks-all title="${esc(words('props-all-title'))}">${esc(words('town-group-all'))}</button><button type="button" class="linkish" data-picks-none title="${esc(words('props-none-title'))}">${esc(words('town-group-none'))}</button></span></div>` +
+      P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('town-group-carried-about') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'town-group-carried' : 'town-group-other'))}</b>${band('pick-band-links', g.facts)}${band('pick-band-rules', g.rules)}${band('pick-band-classes', g.classes)}</div>`).join('') + '</div>';
+  };
+  const togglePicks = (ids, on) => {
+    const { ops } = Tools.pickOps(lastView, ids, on);
+    if (!ops.length) return renderSettings();
+    return postEdits(ops).catch((e) => { console.error(e); say(e.message); renderSettings(); });
+  };
   // How many students make a school big (owner, 2026-12-18: "bring back the big school size so that we can change that in the street view and see how it works"): the
   // one world row's BigSchoolMinSize, at the foot of the box and there only while the big school is drawn. A change is the town's like any other.
   const sizeRow = () => {
@@ -1540,6 +1585,8 @@
   $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
   $('street-settings').addEventListener('click', (e) => {
     const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
+    const pk = t.closest('input[data-pick]'); if (pk) return pk.disabled ? undefined : togglePicks([pk.dataset.pick], pk.checked);
+    if (t.closest('[data-picks-all], [data-picks-none]')) return togglePicks(lastPicks.all.filter((p) => p.kind !== 'rule').map((p) => p.id), !!t.closest('[data-picks-all]'));
     if (t.closest('[data-saved]')) { fromAddress = false; off = townOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
     if (fromAddress) return;
     if (t.closest('[data-all]')) return setOff([]);
@@ -1553,8 +1600,134 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
   document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
+  // ---------------------------------------------------------------------------------------------- the town, from the street
+  // Everything a town is made with is here on the street (owner, 2026-12-18: "a settings and a plus button here where we can fully do everything we want to with
+  // the town right from here without leaving"): the plus (who could still join, and everyone leaves town), the gear (above: what the street draws and what the
+  // town keeps), three counts beside the town's name that open what is stated, what follows and what is defined, and one person dropped on another to say what
+  // links them. What each offers is read from the town's answer by TownTools; each change is one request to the town (postEdits), an unsaved change like any other.
+  const put = (el, html) => { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } };       // drawn again only when it says something else (a look every few seconds must not undo a hover)
+  const labelOf = (id) => plan?.people.find((q) => q.id === id)?.label ?? lastView?.individuals.find((i) => i.id === id)?.label ?? id;
+  const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
+  // -- the plus: the portraits nobody wears yet. A click adds that one to the town and the list goes; with nothing known about them yet they wait in the list of
+  // unknowns. Its foot: everyone leaves town, asked twice (Undo brings them back).
+  let joinOpen = false, leaveArmed = false;
+  function renderJoin() {
+    const open = $('street-join'), box = $('street-join-pop');
+    if (!lastView?.portraits || !lastView.texts) { open.hidden = true; box.hidden = true; return; }
+    const waiting = Tools.waiting(lastView), here = lastView.individuals.length;
+    open.hidden = !waiting.length && !here;
+    if (open.hidden) joinOpen = false;
+    if (!joinOpen || !here) leaveArmed = false;
+    open.title = `${words('join-title')} (${waiting.length})`;
+    open.setAttribute('aria-label', open.title); open.setAttribute('aria-expanded', String(joinOpen));
+    box.hidden = !joinOpen;
+    if (!joinOpen) return;
+    const foot = !here ? '' : leaveArmed
+      ? `<div class="join-foot armed"><span>${esc(words('leave-all-confirm', { count: here }))}</span><button type="button" class="danger" data-leave-yes>${esc(words('leave-all-yes'))}</button><button type="button" data-leave-no>${esc(words('leave-all-cancel'))}</button></div>`
+      : `<div class="join-foot"><button type="button" class="linkish" data-leave-all title="${esc(words('leave-all-title'))}">${esc(words('leave-all'))}</button></div>`;
+    put(box, `<h3>${esc(words(waiting.length ? 'join-title' : 'join-none'))}</h3>` + (waiting.length ? `<div class="join-grid">${waiting.map((w) => `<button type="button" class="join-item" data-join="${esc(w.id)}" title="${esc(words('join-add', { name: w.label }))}">${w.image ? `<img src="${esc(w.image)}" alt="">` : '<span class="join-blank"></span>'}<span>${esc(w.label)}</span></button>`).join('')}</div>` : '') + foot);
+  }
+  const join = (portraitId) => act([Tools.joinOp(portraitId)]);
+  const everyoneLeaves = () => act(Tools.leaveOps(lastView));
+  $('street-join').addEventListener('click', () => { joinOpen = !joinOpen; leaveArmed = false; renderJoin(); });
+  $('street-join-pop').addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('[data-leave-all]')) { leaveArmed = true; return renderJoin(); }
+    if (t.closest('[data-leave-no]')) { leaveArmed = false; return renderJoin(); }
+    if (t.closest('[data-leave-yes]')) { joinOpen = false; leaveArmed = false; renderJoin(); return everyoneLeaves(); }
+    const item = t.closest('[data-join]');
+    if (item) { joinOpen = false; renderJoin(); return join(item.dataset.join); }
+    return undefined;
+  });
+  // -- what is stated, what follows, what is defined: three counts beside the town's name, each opening its list. A line pointed at is drawn on the street (the
+  // link between its two ends, as the graph draws it; everybody else steps back), and a click keeps it drawn until it is clicked again. A stated line has an x
+  // that takes the statement back; a line that follows says which rules conclude a fact of its kind, and a defined one what the class is.
+  const FACTS = [['stated', 'stated-title', 'stated-tag'], ['follows', 'inferences-title', 'concluded-tag'], ['defined', 'defined-title', 'defined-tag']];
+  let factsOpen = null, factsNow = null, hoverFact = null;
+  const pinned = new Set();
+  const factOf = (key) => { for (const [kind] of FACTS) { const f = factsNow?.[kind].find((x) => x.key === key); if (f) return { ...f, list: kind }; } return null; };
+  function drawFacts() {
+    const chosen = [...new Set([...pinned, ...(hoverFact ? [hoverFact] : [])])].map(factOf).filter(Boolean);
+    if (!chosen.length && !drawFacts.drew) return;                // nothing of the street's own to draw or to clear: what the graph beside it asked for stays
+    drawFacts.drew = chosen.length > 0;
+    showRelated(chosen.filter((f) => f.kind === 'link').map((f) => ({ s: f.subject, o: f.object, words: f.words, state: f.list === 'stated' ? 'stated' : 'concluded' })),
+      chosen.length ? [...new Set(chosen.flatMap((f) => (f.kind === 'link' ? [f.subject, f.object] : [f.subject])))] : null);
+  }
+  function renderFacts() {
+    const bar = $('town-facts'), box = $('facts-pop');
+    if (!lastView?.texts || !Array.isArray(lastView.links)) { bar.hidden = true; box.hidden = true; return; }
+    factsNow = Tools.facts(lastView);
+    for (const key of [...pinned]) if (!factOf(key)) pinned.delete(key);
+    if (hoverFact && !factOf(hoverFact)) hoverFact = null;
+    bar.hidden = false;
+    put(bar, FACTS.map(([kind, title, tag]) => `<button type="button" class="fact-count ${kind}${factsOpen === kind ? ' open' : ''}" data-facts="${kind}" aria-expanded="${factsOpen === kind}" title="${esc(words(title))}"><b>${factsNow[kind].length}</b> ${esc(words(tag))}</button>`).join(''));
+    box.hidden = !factsOpen;
+    if (factsOpen) {
+      const [kind, title] = FACTS.find((x) => x[0] === factsOpen), rows = factsNow[kind];
+      const by = (f) => (kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
+        : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
+      const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
+      put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span><button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
+        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
+          `${kind === 'stated' ? `<button type="button" class="x" data-unstate="${esc(f.key)}" title="${esc(words('class-stated'))}" aria-label="${esc(words('class-stated'))}">×</button>` : ''}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
+          : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
+    }
+    drawFacts();
+  }
+  $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; hoverFact = null; renderFacts(); });
+  $('facts-pop').addEventListener('click', (e) => {
+    if (e.target.closest('[data-facts-close]')) { factsOpen = null; hoverFact = null; return renderFacts(); }
+    const un = e.target.closest('[data-unstate]');
+    if (un) { const f = factOf(un.dataset.unstate); return f ? act([Tools.unstateOp(f)]) : undefined; }
+    const li = e.target.closest('[data-fact]'); if (!li) return undefined;
+    if (pinned.has(li.dataset.fact)) pinned.delete(li.dataset.fact); else pinned.add(li.dataset.fact);
+    return renderFacts();
+  });
+  $('facts-pop').addEventListener('pointerover', (e) => { const key = e.target.closest?.('[data-fact]')?.dataset.fact ?? null; if (key !== hoverFact) { hoverFact = key; drawFacts(); } });
+  $('facts-pop').addEventListener('pointerleave', () => { if (hoverFact) { hoverFact = null; drawFacts(); } });
+  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the town keeps are
+  // offered where they were dropped, and the one picked is stated, the way the graph beside a stop asks when an arrow is drawn from one to another.
+  let linking = null;
+  function linkMenu(s, o, at) {
+    const box = $('link-menu'), kinds = Tools.linkable(lastView), scene = box.parentElement.getBoundingClientRect();
+    linking = { s, o };
+    box.innerHTML = `<b>${esc(words('link-menu-title', { s: labelOf(s), o: labelOf(o) }))}</b>${kinds.map((k) => `<button type="button" data-link="${esc(k.id)}">${esc(labelOf(s))} <i>${esc(k.label)}</i> ${esc(labelOf(o))}</button>`).join('')}<button type="button" class="linkish" data-link-cancel>${esc(words('link-cancel'))}</button>`;
+    box.hidden = false;
+    box.style.left = `${Math.max(6, Math.min(scene.width - box.offsetWidth - 6, at.clientX - scene.left - 20))}px`;
+    box.style.top = `${Math.max(6, Math.min(scene.height - box.offsetHeight - 6, at.clientY - scene.top + 8))}px`;
+  }
+  const closeLinkMenu = () => { linking = null; $('link-menu').hidden = true; };
+  $('link-menu').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-link]'), pair = linking;
+    if (e.target.closest('[data-link-cancel]') || !b || !pair) return closeLinkMenu();
+    closeLinkMenu();
+    return act([{ op: 'state', subject: pair.s, property: b.dataset.link, object: pair.o }]);
+  });
+  // Whoever is under the pointer other than the one being moved: a person on the street, or somebody in the list of unknowns.
+  const personAt = (e, not) => {
+    for (const el of document.elementsFromPoint(e.clientX, e.clientY)) {
+      const id = el.closest?.('.person')?.dataset.person ?? el.closest?.('[data-unknown]')?.dataset.unknown;
+      if (id && id !== not) return id;
+    }
+    return null;
+  };
+  function renderTownTools() { renderJoin(); renderFacts(); }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (joinOpen) { joinOpen = false; renderJoin(); }
+    if (factsOpen) { factsOpen = null; hoverFact = null; renderFacts(); }
+    if (linking) closeLinkMenu();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (joinOpen && !e.target.closest('#street-join-pop, #street-join')) { joinOpen = false; renderJoin(); }
+    if (linking && !e.target.closest('#link-menu')) closeLinkMenu();
+  });
   window.townStreet = {
     picked: () => picked, pick: (id) => pick(id),
+    facts: () => Tools.facts(lastView), openFacts: (kind) => { factsOpen = kind ?? null; hoverFact = null; renderFacts(); }, pinFact: (key, on = true) => { if (on) pinned.add(key); else pinned.delete(key); renderFacts(); },
+    waiting: () => Tools.waiting(lastView), join: (portraitId) => join(portraitId), everyoneLeaves: () => everyoneLeaves(),
+    picks: () => Tools.picks(lastView).all.map((p) => ({ id: p.id, kind: p.kind, label: p.label, on: p.on, needs: p.needs, heldBy: p.heldBy })), setPicks: (ids, on) => togglePicks(ids, on),
+    link: (s, property, o) => act([{ op: 'state', subject: s, property, object: o }]),
     features: () => { const ids = catalog().features.map((f) => f.StreetFeatureId); return { on: ids.filter((id) => !off.has(id)), off: ids.filter((id) => off.has(id)) }; },
     setFeatures: ({ off: next = [] } = {}) => setOff(next),
     openSettings: (open = true) => openSettings(open),

@@ -201,6 +201,23 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
 - **The street is the first page on it** (`app/public/v2/street/`, served at `/v2/street/`; it was a page of the
   hand-written model's folder until this date). `plan.js` asks which links hold and who is of which class; it may name
   a property or a class (it is a page made for this town), never a table.
+- **A town is built on the street without leaving it** (owner, 2026-12-18, on a recording of ASCII Town: "a settings
+  and a plus button here where we can fully do everything we want to with the town right from here ... maybe three
+  pop-ups: one for what is stated, one for what is inferred and one for what is defined"). `app/public/v2/town-tools.js`
+  (`TownTools`) reads what the town offers to change it with from `/api/town` and says each change as an op of
+  `/api/town/edit`: who could join (`waiting`, `joinOp`, `leaveOps`), the three lists (`facts`: stated, follows,
+  defined; they add up to the town's own counts), the picks with what each needs (`picks`, `pickOps`: a property's id,
+  `rule:<RuleId>`, `class:<ClassDefinitionId>`, as `PickLinks` names them; what a kind of fact needs is read from a
+  rule's `AxiomColumn` and `IsRequired` and the tables' Schema rows) and the links a reader may state (`linkable`).
+  It draws nothing. The street draws them: `#street-join` (the plus), the picks inside the gear's box under the
+  street's features (`.ss-picks`; they are no `section`, which the features are), `#town-facts` beside the town's name
+  with `#facts-pop`, and `#link-menu` when one person is dropped on another (`personAt`, on the street or in the list
+  of unknowns). Every word of them is a `TownTexts` row that was there already (`join-*`, `leave-all-*`,
+  `stated-title`, `inferences-title`, `defined-title`, `pick-*`, `link-menu-title`). The graph, the panel and the
+  cards still say the same things from the hand-written model (`sdlaf.js`: `joinable`, `needsOf`, `pickEdits`): when
+  they ask `/api/town`, they use `TownTools`, never a third reading. One difference until then: by the tables' rows a
+  property whose domain is a class (has favorite color: Person) needs Domain and range, which the hand-written model
+  says only of attends, has grade level and has role. `node --test testing/app/street-builds-a-town.test.mjs`.
 - **What the pages are shown with is rows of the stored rulebook**, moved out of the hand-written model on this
   date: the street's catalog (`StreetFeatures`, `StreetFeatureGroups`), the panel's groups and connections
   (`PickGroups`, `PickLinks`: a pick is `rule:<RuleId>`, `class:<ClassDefinitionId>`, a property's id or

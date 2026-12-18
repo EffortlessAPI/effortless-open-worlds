@@ -141,7 +141,9 @@ test('?features= sets the street for a film or a test and never touches the town
     assert.equal(await page.run(`window.street.plan().people.every((p) => !p.juggler && !p.color)`), true);
     await page.run(`document.getElementById('street-gear').click()`);
     await page.until(`!document.getElementById('street-settings').hidden`, 'open');
-    assert.equal(await page.run(`[...document.querySelectorAll('#street-settings input')].every((i) => i.disabled)`), true, 'read-only while the address decides');
+    // (what the street draws is read-only; what the town keeps, further down the same box, is the town's whatever the address says: street-builds-a-town.test.mjs)
+    assert.equal(await page.run(`[...document.querySelectorAll('#street-settings input[data-feature], #street-settings input[data-group-box]')].every((i) => i.disabled)`), true, 'read-only while the address decides');
+    assert.equal(await page.run(`document.querySelectorAll('#street-settings input[data-feature]').length`), 10);
     await page.run(`document.querySelector('#street-settings [data-saved]').click()`);
     await page.until(`window.townStreet.features().off.length === 0`, 'the town\'s own setting (nothing off) is back');
     assert.equal(await unsaved(app), 0);

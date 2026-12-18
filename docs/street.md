@@ -69,13 +69,29 @@ Every house has a number: the address somebody in it says, or the next free one.
 
 ## What you can do on it
 
-- **Drag anybody onto a school or another building.** They attend it, in the town, at once. This is the one thing
-  the street writes.
+A town can be built on the street from nothing, without leaving it:
+
+- **The plus** lists whoever could still join the town; a click adds one. Somebody nothing is known about yet waits
+  in the list of unknowns at the side. At its foot, everyone leaves town (asked twice; Undo brings them back).
+- **Drop one person on another** and the street asks what the first is to the second, offering the kinds of link
+  the town keeps. **Drag anybody onto a school or another building** and they attend it.
+- **The gear** has two parts. The first switches what the street draws, and sets how many students make a school
+  big. The second is what the town keeps: each kind of fact, each rule and each class the town works out, grouped as
+  the town groups them. Ticking a kind of fact brings the rule it cannot do without (a child link brings Inverse),
+  and a rule that something ticked needs is held and says by what.
+- **Three counts beside the town's name** open what is stated, what follows and what is defined. Point at a line and
+  the street draws that link between the two it is about; click it and it stays drawn. A line that follows names the
+  rule that concluded it; a stated line has an x that takes the statement back.
 - **Open a card** with the pencil on a person or a building, and edit them there.
-- **The version in the header** opens the Town panel: which kinds of fact and which rules this town uses.
-- **The gear** switches what the street draws. **The clock** shows the time and changes the speed of the day.
-- **Hover a name or a link in the graph beside it** and the street draws those links between the people where
-  they stand.
+- **Point at a mark** (a cap, a bus badge, the BIG sign, a house number, the park) and it says why it is there.
+- **The clock** shows the time and changes the speed of the day.
+- **The version in the header** opens the Town panel, and **the graph beside the street** shows the same town as a
+  graph: hover a name or a link there and the street draws those links too.
+
+Every one of these is a change of the town itself, said as the fact it is: an unsaved change like any other, saved
+with a version and taken back by Undo.
 
 [`testing/app/street.test.mjs`](../testing/app/street.test.mjs) holds the rules of who lives where and the day
-itself in a real browser; [`street-settings.test.mjs`](../testing/app/street-settings.test.mjs) holds the gear.
+itself in a real browser; [`street-settings.test.mjs`](../testing/app/street-settings.test.mjs) holds the gear, and
+[`street-builds-a-town.test.mjs`](../testing/app/street-builds-a-town.test.mjs) a town built on the street from
+nothing.
