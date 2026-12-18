@@ -188,7 +188,7 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
     const made = await admin.ok('POST', '/api/houses/open', { facts: first.key });
     assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true }, 'the house is laid into the site\'s own rows');
     // (owner, 2026-12-15: "The town is not opening": the page /v2/ sent a signed-in admin home, because the sign-in reads its session only under /api)
-    for (const page of ['/v2/', '/v2/?stop=street', '/v1/sdlaf.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
+    for (const page of ['/v2/', '/v2/?stop=street', '/v2/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
     assert.ok((await people(admin)).includes('Donny'));
     assert.deepEqual((await admin.ok('GET', '/api/frame?form=ontology')).copy.site, true, 'the header knows its town runs in the site');
     // he changes and saves it in the site itself: kept as house 2 of his town

@@ -229,7 +229,12 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
       const totals = Object.fromEntries(['CountOfStatedFacts', 'CountOfConclusions', 'CountOfContradictions', 'CountOfViolations', 'IsConsistent'].map((f) => [f, world[f]]));
       // (schema: the tables' own Schema rows that say what a table or a column is in the ontology: its axioms, in the platform's words)
       const schema = { tables: model.ERBTables.data.filter((r) => r.OntologyRole && r.OntologyRole !== 'none'), fields: model.ERBFields.data.filter((r) => r.OntologyRole && r.OntologyRole !== 'none') };
-      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
+      // (kinds: every kind of fact the tables hold, with the kinds of rule a fact of it can come from; checkKinds: every check they make;
+      // totalsAt: where the totals are held, for a page's marks)
+      const kinds = model.ERBFactSources.data.map((s) => ({ kind: s.Kind, term: s.Term, words: s.Words, rules: s.Rules ? s.Rules.split(', ') : [] }));
+      const checkKinds = model.ERBCheckSources.data.map((c) => ({ kind: c.Kind, terms: c.Terms }));
+      const totalsAt = { table: 'Reasoning', key: world[keyOf('Reasoning')] };
+      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, totalsAt, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
     },
     // Every table of the tables with every computed value, for a page that lists them (rows), with its fields too (view).
     async rows(engine, id) { const { computed, ms, by } = await answer(engine, id); return { ms, by, tables: Object.keys(computed), rows: computed }; },

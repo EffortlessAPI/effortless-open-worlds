@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { startApp, committed, committedHub, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
+import { townOf, CARD, showCard } from './town.mjs';
 
 const MODEL = 'town-model/effortless-rulebook/town-model-rulebook.json';
 const PORT = 43284;
@@ -35,7 +36,7 @@ test('her graph and the town\'s draw every picture with the one crop', async () 
   fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   try {
-    for (const [address, where] of [['/index.html?backend=typescript', '#graph'], ['/sdlaf.html?backend=typescript', '#graph']]) {
+    for (const [address, where] of [['/index.html?frame=editor&backend=typescript', '#graph'], ['/v2/graph.html?frame=graph&backend=typescript', '#graph']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}${address}`);
       try {
         await page.until(`document.querySelectorAll('${where} image').length >= 7`, `${address}: a picture for each of the seven individuals`);
@@ -64,10 +65,11 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
   fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT + 100, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
   const base = `http://127.0.0.1:${PORT + 100}`;
-  const image = (who) => app.api('GET', '/api/sdlaf').then((v) => v.tables.Individuals.rows.find((r) => r.IndividualId === who).PortraitImage);
+  const image = (who) => townOf(app).then((v) => v.individuals.find((r) => r.id === who).image);
   try {
-    const page = await openPage(`${base}/sdlaf.html?backend=typescript`);
+    const page = await openPage(`${base}${CARD}`);
     try {
+      await showCard(page, 'Dax');
       await page.until(`!!document.querySelector('.person[data-id="Dax"] form[data-portrait]')`, 'Dax\'s card has the portrait form');
       const otto = await image('Otto');
       // Another portrait, from the ones there are.
@@ -97,22 +99,20 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
   }
 });
 
-// 2026-12-12: the page files are read from disk at every visit, but the app reads its rulebooks once, when it starts. A page made after
-// the app started (a card that says "Change the portrait") asks for words the running app never had, and the owner saw only
-// 'The SDLAF rulebook has no page text "portrait-title"' and a profile editor that did nothing. The page now says what to do.
+// 2026-12-12: the page files are read from disk at every visit, but the app reads its rulebook once, when it starts. A page made after
+// the app started asks for words the running app never had, and the owner saw only 'The SDLAF rulebook has no page text "portrait-title"'
+// and a profile editor that did nothing. The page says what to do.
 test('a page newer than the app that serves it says the app has to be started again', async () => {
   const dir = tempDir('towns-stale-');
-  const town = path.join(dir, 'town.json');
-  const rulebook = JSON.parse(fs.readFileSync(committed(MODEL), 'utf8'));
-  rulebook.PageTexts.data = rulebook.PageTexts.data.filter((r) => r.PageTextId !== 'portrait-title');
-  fs.writeFileSync(town, JSON.stringify(rulebook));
   const hub = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), hub);
-  const app = await startApp({ engine: 'typescript', port: PORT + 101, env: { RULEBOOK_PATH: hub, SDLAF_RULEBOOK_PATH: town, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
-  const page = await openPage(`http://127.0.0.1:${PORT + 101}/sdlaf.html?backend=typescript`);
+  const rulebook = JSON.parse(fs.readFileSync(townHub(), 'utf8'));
+  rulebook.TownTexts.data = rulebook.TownTexts.data.filter((r) => r.TownTextId !== 'title');           // (the words of the pages that show the town)
+  fs.writeFileSync(hub, JSON.stringify(rulebook));
+  const app = await startApp({ engine: 'typescript', port: PORT + 101, env: { RULEBOOK_PATH: hub } });
+  const page = await openPage(`http://127.0.0.1:${PORT + 101}/v2/graph.html?frame=graph&backend=typescript`);
   try {
-    await page.until(`document.body.innerText.includes('portrait-title')`, 'the missing text is said');
-    const said = await page.run(`document.body.innerText`);
+    await page.until(`document.getElementById('message').textContent.includes('"title"')`, 'the missing text is said');
+    const said = await page.run(`document.getElementById('message').textContent`);
     assert.ok(/started before this page was made, so stop it and start it again \(\.\/start\.sh\)/.test(said), 'and it says what to do');
   } finally { await page.close(); app.stop(); }
 });

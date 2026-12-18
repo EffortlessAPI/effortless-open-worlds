@@ -15,7 +15,7 @@ const escape = `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Esca
 
 test('the graph is at the top of its room; it grows down; a group is dragged together', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelector('#graph [data-node="Clara"]')`, 'the graph');

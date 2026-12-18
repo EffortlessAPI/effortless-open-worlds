@@ -70,7 +70,7 @@ test('the full town is version 1 with everything on; the basic town is her famil
 // of a property the model has no column for (a favorite color); the list is as long as the town's own count of stated facts.
 test('What is stated lists every stated fact, not only the links: as many lines as the count says', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 3}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelectorAll('#stated li').length`, 'the graph and what is stated');

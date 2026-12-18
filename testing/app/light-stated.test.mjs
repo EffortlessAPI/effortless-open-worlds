@@ -9,7 +9,7 @@ import { openPage } from './browser.mjs';
 
 test('a stated fact hovered lights its link and both its people; the rest steps back', async () => {
   const app = await startApp({ engine: 'typescript', port: 43281 });
-  const page = await openPage('http://127.0.0.1:43281/sdlaf.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43281/v2/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll('#stated li[data-light]').length > 0 && document.querySelector('#graph [data-node="Donny"]')`, 'the graph and the stated facts');
@@ -25,7 +25,7 @@ test('a stated fact hovered lights its link and both its people; the rest steps 
 
 test('a line of the graph\'s lists wraps and never clips, so its provenance badge is always whole; the hover card has its grip in a pane of this width', async () => {
   const app = await startApp({ engine: 'typescript', port: 43285 });
-  const page = await openPage('http://127.0.0.1:43285/sdlaf.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43285/v2/graph.html?frame=graph');
   try {
     await page.size(700, 900);
     await page.until(`document.querySelectorAll('#stated li').length > 0 && window.EffortlessExplainer`, 'the lists and the explainer');
@@ -37,13 +37,14 @@ test('a line of the graph\'s lists wraps and never clips, so its provenance badg
 test('What is stated, What follows and What is defined are in alphabetical order', async () => {
   const app = await startApp({ engine: 'typescript', port: 43287 });
   for (const rule of ['inverse', 'symmetric', 'domain', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: true });          // so there is a good deal that follows
-  const page = await openPage('http://127.0.0.1:43287/sdlaf.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43287/v2/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll('#stated li').length > 3 && document.querySelectorAll('#inferences li:not(.none)').length > 3`, 'the lists');
     for (const id of ['stated', 'inferences', 'defined']) {
-      const lines = await page.run(`[...document.querySelectorAll('#${id} li:not(.none)')].map((li) => li.textContent.replace(/\\s+/g, ' ').trim())`);
-      const sorted = [...lines].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true }));
+      // (a line is its subject, its words and its object, in that order: "Martin is a Person" comes before "Martin is ancestor of Donny")
+      const lines = await page.run(`[...document.querySelectorAll('#${id} li:not(.none)')].map((li) => [...li.querySelectorAll('.triple > *')].map((x) => x.textContent.trim()).join(' / '))`);
+      const sorted = [...lines].sort((a, b) => { const [x, y] = [a.split(' / '), b.split(' / ')]; for (let i = 0; i < 3; i++) { const c = x[i].localeCompare(y[i], undefined, { sensitivity: 'base', numeric: true }); if (c) return c; } return 0; });
       assert.deepEqual(lines, sorted, `${id} is in order: ${lines.join(' | ')}`);
     }
   } finally { await page.close(); app.stop(); }

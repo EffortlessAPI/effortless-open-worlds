@@ -19,7 +19,7 @@ const stops = hub.Stops.data.map((r) => r.StopId);
 const PICTURES = {
   ...Object.fromEntries(stops.map((id) => [`stop-${id}`, [`/v2/?stop=${id}`, 1500, 900, 7000]])),
   street: ['/v2/?stop=street', 1500, 900, 7000],
-  graph: ['/v1/sdlaf.html?frame=graph', 900, 760, 6000],
+  graph: ['/v2/graph.html?frame=graph', 900, 760, 6000],
   towns: ['/v2/towns.html', 1100, 760, 4000],
 };
 fs.mkdirSync(OUT, { recursive: true });

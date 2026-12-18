@@ -47,7 +47,7 @@ const pickedLines = (lines) => lines.filter((l) => l.picked).map((l) => l.light)
 test('lit lines next to each other are one box; a click picks one line, a click on another picks it instead, Ctrl-click picks several', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/chain/switch', { on: true });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4`, 'the lists');
@@ -211,7 +211,7 @@ test('picking an individual lights every line that names it, the lines that say 
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/domain/switch', { on: true });
   await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { BigSchoolMinSize: 1 } }] });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelector('#stated [data-who="BremenElementary"]') && document.querySelectorAll('#inferences li[data-light]').length && document.querySelectorAll('#defined li').length`, 'the three lists, the school in each');
@@ -232,7 +232,7 @@ test('picking an individual lights every line that names it, the lines that say 
 // right." A person picked on the graph lit their lines already, but only a name picked in the lists was underlined (`picked`).
 test('a person picked on the graph is underlined by name in the lists, as a name picked there is; letting go takes it away', async () => {
   const app = await startApp({ engine: 'typescript', port: 43312 });
-  const page = await openPage(`http://127.0.0.1:43312/v1/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:43312/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelector('#stated [data-who="Donny"]') && document.querySelector('.graph [data-node="Donny"], [data-node="Donny"]')`, 'the lists and Donny on the graph');

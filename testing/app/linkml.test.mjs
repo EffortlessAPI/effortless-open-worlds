@@ -191,13 +191,6 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
     await page.run(`document.getElementById('more-menu').open = true; document.getElementById('linkml-data').click()`);
     await page.until(`document.getElementById('message').textContent.startsWith('The LinkML is ready: downloading ${SLUG}.data.json.')`, 'the data was written');
     assert.equal((await page.run(controls)).data[2], false, 'and the button is free again');
-    // The model's page has the same three, acting on the model.
-    await page.close();
-    page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
-    await page.until(`document.getElementById('linkml-schema').textContent`, 'the model\'s page, loaded');
-    assert.equal((await page.run(controls)).title, 'The town as a model: its schema and its rows as LinkML, and LinkML data read back');
-    await page.run(`document.getElementById('more-menu').open = true; document.getElementById('linkml-schema').click()`);
-    await page.until(`document.getElementById('message').textContent.startsWith('The LinkML is ready: downloading ${MODEL}.linkml.yaml.')`, 'the model\'s schema was written');
   } finally {
     app.stop();
     await page.close();

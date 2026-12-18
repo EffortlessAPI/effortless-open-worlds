@@ -95,7 +95,7 @@
   });
   window.addEventListener('resize', () => { if (panelOpen) place(); });
   new MutationObserver(mark).observe(document.getElementById('app-header') || document.body, { childList: true, subtree: true });
-  panel.src = '/v1/sdlaf.html?frame=town';
+  panel.src = '/v2/graph.html?frame=town';
   panel.title = 'Town';
 
   const { texts } = await H.ready;
@@ -109,7 +109,7 @@
   $('stop-editor').title = stop.Label;
   $('stop-town').title = T('stop-graph-label');
   $('stop-editor').src = stop.EditorPath;
-  $('stop-town').src = '/v1/sdlaf.html?frame=graph';
+  $('stop-town').src = '/v2/graph.html?frame=graph';
   $('next').href = `/v2/?stop=${encodeURIComponent(next.StopId)}`;
   $('next').textContent = T(next === stops[0] ? 'stop-next-first' : 'stop-next', { stop: next.Label });
 

@@ -9,13 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/sdlaf-model/explainer/rulebook-explainer-dag/dag.css">
+<link rel="stylesheet" href="/town-tables/explainer/rulebook-explainer-dag/dag.css">
 <link rel="stylesheet" href="/sdlaf.css">
 </head>
-<!-- The third view: the same town as people, families and schools. The graph and her five rules stay in
-     view on the left; everything known about each individual, and every link, is on the right.
-     Every word on this page is a row of the SDLAF rulebook's PageTexts (data-text, data-label), a name
-     in that rulebook, or a step name from the ontology rulebook. -->
+<!-- The town, as a page shows it inside a frame of another page: the graph beside a stop (?frame=graph), the Town panel
+     (?frame=town) and one individual's card (?frame=card). It reads what the town answers (GET /api/town) and says a
+     change as the fact it is (POST /api/town/edit); see graph.js. Every word on it is a row of the rulebook's TownTexts. -->
 <body class="town">
 <!-- One header on every page (RulebookAdmin.header): the four tabs, Save, the engine, and More for the model. -->
 <div id="app-header"></div>
@@ -25,8 +24,6 @@
     <p class="lede" data-text="lede"></p>
   </div>
 </header>
-
-<nav class="tabs switch" id="tabs" data-label="aria-tabs"></nav>
 
 <div class="town-grid">
   <!-- The town itself: who is here, what links them, and her five rules. -->
@@ -60,34 +57,10 @@
       <h3 id="defined-title" class="defined-title" data-text="defined-title" hidden></h3>
       <ul id="defined" class="rows inferred defined" hidden></ul>
     </section>
-    <section id="tab-people" class="tab">
-      <form id="new-person" class="adder">
-        <label for="new-name" data-text="new-person-label"></label>
-        <input type="text" id="new-name" autocomplete="off">
-        <button type="submit" data-text="new-person-button"></button>
-      </form>
-      <div id="cards" class="cards"></div>
-    </section>
-    <section id="tab-relationships" class="tab" hidden>
-      <p class="hint" data-text="relationships-hint"></p>
-      <div id="relationships"></div>
-    </section>
   </main>
 </div>
 
-<section id="tab-model" class="tab" hidden>
-  <p class="hint" data-text="model-hint"></p>
-  <nav id="model-index" class="model-index"></nav>
-  <div id="model"></div>
-</section>
-
 <footer class="town-foot">
-  <section class="card foot-card">
-    <div>
-      <h2 data-text="numbers-title"></h2>
-      <ul id="counts" class="counts"></ul>
-    </div>
-  </section>
   <details class="image-credits">
     <summary data-text="credits-summary"></summary>
     <p data-text="credits-note"></p>
@@ -95,13 +68,13 @@
   </details>
 </footer>
 
-<dialog id="detail" class="detail"></dialog>
-<!-- The model's own explainer: hover a derived value for its rule and the values it came from, down to what was stated. -->
-<script src="/sdlaf-model/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
-<script src="/sdlaf-model/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
-<script src="/sdlaf-model/explainer/rulebook-explainer-dag/routing.js"></script>
-<script src="/sdlaf-model/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<!-- The explainer of the town's tables: hover a derived value for its rule and the values it came from, down to what was stated. -->
+<script src="/town-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/town-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/town-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/town-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
 <script src="/admin-shared.js"></script>
-<script src="/sdlaf.js"></script>
+<script src="/v2/town-tools.js"></script>
+<script src="/v2/graph.js"></script>
 </body>
 </html>

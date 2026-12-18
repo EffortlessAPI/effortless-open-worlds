@@ -1426,15 +1426,15 @@ async function townNow(req) {
   for (let asked = 1; ; asked++) {
     const at = ws.version;
     facts = await tablesEngine.facts(engine, engineIdOf(req));
-    things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried']);
+    things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf']);
     if (ws.version === at && facts.rowsAt === at) break;
     if (asked >= 6) throw new Error('The town changed six times while it was being computed: ask again in a moment');
   }
   const inOrder = (rows) => [...rows].sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
-    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true })),
-    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, gaps: facts.gaps, schema: facts.schema,
+    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null })),
+    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, totalsAt: facts.totalsAt, kinds: facts.kinds, checkKinds: facts.checkKinds, gaps: facts.gaps, schema: facts.schema,
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions')), properties: inOrder(ws.rows('Properties')), rules: inOrder(ws.rows('Rules')),
@@ -1461,14 +1461,34 @@ app.post('/api/town/edit', route((req) => write(async () => {
   const engine = engineOf(req), ops = req.body?.ops;
   if (!Array.isArray(ops) || !ops.length) throw new Error('Send the changes as a list of { op, ... }');
   const next = await explainer.nextNumbers(engine);
+  const spaced = (id) => String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');       // a portrait's id as a name (BremenHigh: Bremen High)
+  const unwornPortrait = (typed) => {
+    const k = typed.toLowerCase(), worn = new Set(ws.rows('Things').map((t) => t.Portrait).filter(Boolean));
+    return ws.rows('Portraits').find((r) => !worn.has(r.PortraitId) && (spaced(r.PortraitId).toLowerCase() === k || String(r.DisplayName || '').toLowerCase() === k));
+  };
   const individual = (id) => { const t = ws.need('Things', String(id)); if (t.Kind !== 'individual') throw new Error(`${id} is a ${t.Kind}, not somebody or something in town`); return t.ThingId; };
   const factOf = (op) => {
     const prop = ws.need('Properties', String(op.property)), literal = prop.PropertyKind === 'datatype';
-    if (literal ? op.value == null : op.object == null) throw new Error(`${prop.Label} is said of ${literal ? 'a value' : 'somebody or something in town'}: send ${literal ? 'value' : 'object'}`);
+    if (literal && op.value == null) throw new Error(`${prop.Label} is said of a value: send value`);
     const value = literal ? String(op.value).trim() : null;
     if (literal && value === '') throw new Error(`${prop.Label} needs a value`);
     if (literal && prop.Datatype === 'xsd:integer' && !/^-?\d+$/.test(value)) throw new Error(`${prop.Label} is a whole number, and "${value}" is not one`);
-    return { prop, subject: individual(op.subject), object: literal ? null : ws.need('Things', String(op.object)).ThingId, value };      // (the object of is a is a class)
+    // The other end may be said by a name a reader typed (objectNamed): somebody in town by that name, or else a newcomer, made as her Add fact
+    // form makes one (with the portrait that answers to the name), whose candidate rows follow at once.
+    // A name that is a portrait nobody wears, whatever its case, is that individual wearing it (owner, 2026-12-13: "the dropdown when setting an
+    // object should assume that it is an individual if it matches one of the named portraits in the rulebook").
+    const named = (label) => {
+      const text = String(label ?? '').trim();
+      if (!text) throw new Error(`${prop.Label} needs somebody or something to be said of`);
+      const portrait = ws.rows('Things').some((t) => t.Label === text) ? null : unwornPortrait(text);
+      const { thing, created } = explainer.thingNamed(portrait ? spaced(portrait.PortraitId) : text);
+      if (created) { next.candidate = syncCandidates(ws, next.candidate).nextSortOrder; if (portrait) ws.patch('Things', thing.ThingId, { Portrait: portrait.PortraitId }); }
+      return thing.ThingId;
+    };
+    if (!literal && op.object == null && op.objectNamed == null) throw new Error(`${prop.Label} is said of somebody or something in town: send object`);
+    const subject = individual(op.subject), object = literal ? null : (op.object != null ? ws.need('Things', String(op.object)).ThingId : named(op.objectNamed));      // (the object of is a is a class)
+    if (!literal && object === subject) throw new Error(`${prop.Label} is said of two different individuals`);
+    return { prop, subject, object, value };
   };
   for (const op of ops) {
     if (op.op === 'state') { const f = factOf(op); explainer.stateFact(next, f.subject, f.prop, f.object, f.value); }
@@ -1499,11 +1519,18 @@ app.post('/api/town/edit', route((req) => write(async () => {
     } else if (op.op === 'portrait') {
       // The picture somebody wears: one of the rulebook's portraits, or none.
       ws.patch('Things', individual(op.id), { Portrait: op.portrait == null || op.portrait === '' ? null : ws.need('Portraits', String(op.portrait)).PortraitId });
+    } else if (op.op === 'picture') {
+      // A picture by its address: the portrait of this individual's own (<id>-picture), made or changed, and worn.
+      const id = individual(op.id), image = String(op.image ?? '').trim(), key = `${id}-picture`;
+      if (!/^https?:\/\/\S+$/i.test(image)) throw new Error('A picture is the address of an image (https://...)');
+      if (ws.get('Portraits', key)) ws.patch('Portraits', key, { Image: image });
+      else ws.insert('Portraits', { PortraitId: key, DisplayName: ws.need('Things', id).Label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
+      ws.patch('Things', id, { Portrait: key });
     } else if (op.op === 'leave') {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, rename, portrait or leave`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, rename, portrait, picture or leave`);
   }
   town.level();
   return { view: await townNow(req) };
@@ -2277,6 +2304,9 @@ app.use('/sdlaf-rulebook', express.static(path.dirname(SDLAF_FILE), { maxAge: 0 
 const WITNESS_SOURCES = new Set(['erb_runtime.ts', 'erb_sdk.ts']);
 app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, next) => (WITNESS_SOURCES.has(req.path.slice(1)) ? next() : res.status(404).end()),
   express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
+// The explainer of the town's tables (the build steps towntablesexplainerdag and towntablesexplainertypescript): what the graph
+// beside a stop and a card open behind a concluded fact. It is made for the fields the build's tables have.
+app.use('/town-tables/explainer', express.static(path.join(PROJECT, 'town-tables', 'explainer'), { maxAge: 0 }));
 // (office: the school office page, a page of the model's own made by Claude from one sentence; it reads /api/sdlaf and holds no rules)
 // (the street was a page of the model's folder until 2026-12-18: an address of before goes to where it is now, a page of the app)
 app.use('/sdlaf-model/street', (req, res) => res.redirect(`/v2/street${req.url}`));
@@ -2298,6 +2328,8 @@ app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
   const page = /^(?:\/v1)?\/([a-z]+\.html)$/.exec(req.path)?.[1], bare = req.path === '/' || req.path === '/v1/' || req.path === '/v1';
   if (!bare && !LEGACY_STOP[page]) return next();
+  // (the town's graph, panel and card were modes of the fourth tab's page until 2026-12-18: they are the page /v2/graph.html)
+  if (page === 'sdlaf.html' && req.query.frame !== undefined) return res.redirect(`/v2/graph.html${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
   if (req.query.frame !== undefined || req.query.embed !== undefined) return next();
   if (bare) return res.redirect(Object.keys(req.query).length ? '/v2/' : '/v2/towns.html');
   return res.redirect(`/v2/?stop=${LEGACY_STOP[page]}`);

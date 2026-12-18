@@ -6,13 +6,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
+import { townOf, isIn, CARD, showCard } from './town.mjs';
 
 const PORT = 43691;
 
 test('a card offers "has age" only while it is ticked; a ring at the top of the not-linked-yet row is grabbable', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const graph = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
-  const cards = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  const graph = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const cards = await openPage(`http://127.0.0.1:${PORT}${CARD}`);
   try {
     await graph.size(1300, 1000);
     await app.api('POST', '/api/town/reset/empty-town');
@@ -30,18 +31,18 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
       const el = document.elementFromPoint(r.left + r.width / 2, r.top + 2); return !!(el && el.closest('.ring')); })()`);
     assert.equal(hit, true, 'the top of Martin\'s ring takes the pointer');
     // 1. the card: nothing about age while has age is off
-    const age = (await app.api('GET', '/api/sdlaf')).tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === 'hasAge');
-    assert.equal(age.IsDefined, false, 'the empty town has has-age switched off');
+    assert.equal(isIn(await townOf(app), 'hasAge'), false, 'the empty town has has-age switched off');
     await cards.run(`location.reload()`);
     await new Promise((r) => setTimeout(r, 1200));
-    await cards.until(`document.querySelectorAll('#cards .person').length > 0`, 'the cards');
-    assert.equal(await cards.run(`document.querySelectorAll('#cards .person [data-attr]:not([data-attr="Label"])').length`), 0, 'no attribute box on a card while its property is off');
+    await showCard(cards, 'Martin');
+    assert.equal(await cards.run(`document.querySelectorAll('#person-pop .person [data-value]').length`), 0, 'no value box on a card while its property is off');
+    assert.equal(await cards.run(`document.querySelectorAll('#person-pop .person [data-name]').length`), 1, 'the name is always there');
   } finally { await graph.close(); await cards.close(); app.stop(); }
 });
 
 test('the Town panel\'s header does not cover what is scrolled to the top of it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf.html?frame=town&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=town&backend=typescript`);
   try {
     await page.size(640, 764);
     await app.api('POST', '/api/town/reset/empty-town');

@@ -51,7 +51,9 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
       const res = await fetch(BASE + old, { redirect: 'manual' });
       assert.deepEqual([res.status, res.headers.get('location')], [302, now], `${old} goes to the line of stops`);
     }
-    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/sdlaf.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=sdlaf']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
+    const framed = await fetch(`${BASE}/v1/sdlaf.html?frame=graph&backend=typescript`, { redirect: 'manual' });
+    assert.deepEqual([framed.status, framed.headers.get('location')], [302, '/v2/graph.html?frame=graph&backend=typescript'], 'the town\'s graph was a mode of the fourth tab\'s page: its address goes to the page it is now');
+    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/v2/graph.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=sdlaf']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
     const { stops } = await app.api('GET', '/api/stops');
     assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
     assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
@@ -154,7 +156,7 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
       // The graph alone: the town's cards are not drawn beside it. What follows is (a narrow panel, there while something follows: the tests' town
       // has every rule on, so something does; until 2026-12-13 version 1 had every rule off and this looked for no panel at all).
       const beside = await page.run(inFrame('stop-town', `[...d.querySelectorAll('.town-main > *')].filter((e) => !e.matches('.follows, .follows-bar')).map((e) => [e.id, getComputedStyle(e).display])`));
-      assert.ok(beside.some(([id]) => id === 'tab-people') && beside.every(([, display]) => display === 'none'), `the graph alone: the town's cards are not drawn beside it (${JSON.stringify(beside)})`);
+      assert.ok(beside.every(([, display]) => display === 'none'), `the graph alone: nothing but what follows is drawn beside it (${JSON.stringify(beside)})`);
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .band')).display`)), 'none', 'a page in a frame draws no header band of its own');
       // The stop's file: a button for each of the header's own controls, wearing its words.
       const wanted = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] }[stop.FileKind] || [];
@@ -172,17 +174,17 @@ test('a change on one side of a stop is on the other: a rule ticked on the town\
   await app.api('POST', '/api/town-admin/save', { name: 'Every rule off' });
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   try {
-    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
+    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]')`), 'the rule switches under the town\'s graph');
     await page.until(inFrame('stop-editor', `d.querySelectorAll('#rules input[type="checkbox"]').length > 0`), 'her page, on the left');
     assert.equal(await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length`)), 0, 'her page starts with every rule off');
     assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
-    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]').click()`));
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]').click()`));
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page shows the rule ticked');
     await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
     assert.ok((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled);
     // And the other way: the rule unticked on her page is unticked under the town's graph.
     await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].find((x) => x.checked).click()`));
-    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="InverseIsOn"]').checked`), 'the town\'s graph shows the rule off again');
+    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="inverse"]').checked`), 'the town\'s graph shows the rule off again');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });
@@ -316,14 +318,14 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     // A name typed there that nobody has is a new thing, made and linked to: not a string, a thing like any other (it has a card and a node).
     await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Bremen High'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await page.until(town(`!!d.querySelector('#graph .edge[data-s="Otto"][data-o="BremenHigh"]')`), 'the link points at the new thing');
-    const made = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'BremenHigh');
-    assert.equal(made?.Label, 'Bremen High', 'Bremen High is an individual of the town');
+    const made = (await app.api('GET', '/api/town')).individuals.find((r) => r.id === 'BremenHigh');
+    assert.equal(made?.label, 'Bremen High', 'Bremen High is an individual of the town');
     await clickEdge();
     await page.until(menu(`!!m.querySelector('[data-link-to]')`), 'the menu again');
     await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Donny'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await page.until(town(`!!d.querySelector('#graph .edge[data-s="Otto"][data-o="Donny"]')`), 'the link now points at Donny');
     assert.deepEqual(await stated(), ['Otto isParentOf Donny']);
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'BremenHigh' }] });   // the new thing was only to see it made
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'leave', id: 'BremenHigh' }] });   // the new thing was only to see it made
     await clickEdge();
     await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));
@@ -339,14 +341,14 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.equal(await page.run(town(`d.querySelectorAll('#inferences li[data-light]').length`)), 0, 'nothing follows yet');
     const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height)]; })()`));
     assert.ok(room[0] < 140 && room[1] >= 280, `the graph is at the top with its room, however short the frame (top, height: ${room})`);
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Donny|isFriendOf|Otto"]')`), 'the graph draws what the rule concludes');
     await page.until(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`), 'What follows lists the conclusion beside the graph');
     assert.ok(await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(); return f.left >= g.right - 1 && f.width < g.width; })()`)), 'down the right side of the graph, narrower than it');
     const panel = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(), li = d.querySelector('#inferences li[data-light]'), c = getComputedStyle(li);
       return [Math.round(f.top - g.top), Math.round(f.bottom - g.bottom), getComputedStyle(d.querySelector('.town-main')).overflowY, c.backgroundColor, parseFloat(c.fontSize) < 14, Number(getComputedStyle(li.querySelector('b')).fontWeight) >= 700]; })()`));
     assert.deepEqual(panel, [0, 0, 'auto', 'rgba(0, 0, 0, 0)', true, true], 'a panel as tall as the graph that scrolls; each conclusion small plain text with its two ends in bold');
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con') && !d.querySelector('#inferences li[data-light]')`), 'the rule is off again and nothing follows');
     // A click in the middle of a person picks them, as on the town's own page; a click on the canvas lets go.
     const donny = await page.run(centre('Donny'));
@@ -406,12 +408,12 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.equal(await page.run(town(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
     await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'attends', ObjectThing: 'BremenElementary', IsStated: true });
     await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Donny|attends|BremenElementary"]')`), 'Donny attends the school');
-    await page.run(town(`d.querySelector('#rules input[data-rule="DomainRangeIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="domain"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Donny"][data-o="class:Student"]')`), 'Student is a node, and Donny is one by a dashed line');
     assert.ok(await page.run(town(`!d.querySelector('#graph .node.class-node .ring') && !d.querySelector('#graph .node.class-node [data-edit-person]')`)), 'a class has no ring and no pencil');
     // A rule pointed at overrides, for as long as it is pointed at, whoever is picked (Otto is picked; the rule's
     // conclusions are full strength though they are not his); and What follows can be given more room.
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'a rule on, concluding');
     const marvinPick = await page.run(centre('BremenElementary'));
     await page.run(fire('pointerdown', marvinPick, '#graph [data-node="BremenElementary"] circle.shape'));
@@ -438,13 +440,13 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerdown', [3, 3], '#graph'));
     await page.run(fire('pointerup', [3, 3], '#graph'));
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'the click on the canvas let the school go');
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'the rule off again');
     // Every line of What follows says why on hover: the rule that concluded it and what the rulebook says that rule is
     // (the school is a School by the range of attends); What is defined says how, by the field that decides it.
     await page.until(town(`!!d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]')`), 'the school is a School');
-    assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/);
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]') && true`));
+    assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/i);
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]') && true`));
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
     await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'hasAge', ObjectValue: '10', IsStated: true });
     await page.until(town(`d.querySelector('#graph [data-node="Donny"] title').textContent.includes('10')`), 'Donny has an age');
@@ -703,7 +705,7 @@ test('the Postgres stop: the town\'s tables as a database tool shows them, one t
     await page.until(listed(grand.TableName, all), 'with the filter off, every candidate row');
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
     // A rule switched on the graph beside it is the tables' at once: the chain rule concludes the grandparent links.
-    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="ChainIsOn"]').click() || true`));
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="chain"]').click() || true`));
     const held = async () => (await rowsOf(grand.TableName)).filter((r) => r[grand.HoldsField] === true).length;
     await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${grand.TableName}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length > 0`), 'the grandparent links the chain rule concludes are now in use, and listed');
     assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), await held());

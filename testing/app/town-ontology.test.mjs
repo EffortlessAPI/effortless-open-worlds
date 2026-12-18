@@ -110,34 +110,4 @@ test('the town as an ontology, at the end of the line (tab 5): the properties, a
 // (Until 2026-12-18 a test here held that a fact only the town model's file states is on her page when the app starts. The stored rulebook is
 // the town now, and the model's file is never laid over it: testing/app/stored-rulebook-is-the-town.test.mjs.)
 
-// Drag and drop on the town's graph (owner, 2026-12-02): drop one person on another and pick what links them; click
-// a stated link to change it or take it away. Each is an edit of the town's rows, stated as her facts.
-test('the town graph: drag a person onto another to link them, click the link to change it', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
-  const centre = (id) => `(() => { const r = document.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`;
-  const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
-  try {
-    await page.until(`document.querySelectorAll('#graph [data-node]').length === 8`, 'the graph has its eight individuals');
-    const dax = centre('Dax'), tessa = centre('Tessa');
-    await page.run(fire('pointerdown', dax, '#graph [data-node="Dax"] circle.shape'));
-    await page.run(fire('pointermove', `(() => { const [x, y] = ${dax}; return [x + 30, y + 30]; })()`, '#graph'));
-    await page.run(fire('pointermove', tessa, '#graph'));
-    await page.run(fire('pointerup', tessa, '#graph'));
-    await page.until(`!document.getElementById('link-menu')?.hidden && /What is Dax to Tessa/.test(document.getElementById('link-menu').textContent)`, 'the menu asks what Dax is to Tessa');
-    await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is friend of/.test(b.textContent)).click()`);
-    await page.until(`!!document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"][data-state="stated"]')`, 'a stated link from Dax to Tessa');
-    assert.ok((await app.api('GET', '/api/page')).facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect), 'her page states it');
-
-    await page.run(`document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"] path.hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
-    await page.until(`!document.getElementById('link-menu').hidden && /change it to/.test(document.getElementById('link-menu').textContent)`, 'the menu offers what it can become');
-    await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is spouse of/.test(b.textContent)).click()`);
-    await page.until(`!!document.querySelector('#graph [data-edge="Dax|isSpouseOf|Tessa"][data-state="stated"]') && !document.querySelector('#graph [data-edge="Dax|isFriendOf|Tessa"][data-state="stated"]')`, 'the friendship is now a marriage');
-    const facts = (await app.api('GET', '/api/page')).facts;
-    assert.ok(facts.some((f) => f.statement_id === 'Dax|isSpouseOf|Tessa' && f.is_in_effect));
-    assert.ok(!facts.some((f) => f.statement_id === 'Dax|isFriendOf|Rory' && f.is_in_effect));
-  } finally {
-    app.stop();
-    await page.close();
-  }
-});
+// (Drag and drop on the town's graph is held where the graph is, beside a stop: stops-page.test.mjs and other-links.test.mjs.)

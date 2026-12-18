@@ -55,7 +55,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 
 test('the graph gear lists grandparent, unticking it takes grandparents off the graph, and All and None switch everything it lists', async () => {
   const app = await startApp({ engine: 'typescript', port: 43282, env: env() });
-  const page = await openPage('http://127.0.0.1:43282/sdlaf.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:43282/v2/graph.html?frame=graph&backend=typescript');
   const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]')]`;
   try {
     await page.size(1300, 1000);
@@ -80,7 +80,7 @@ test('the graph gear lists grandparent, unticking it takes grandparents off the 
 // disable that function if the rule in question is the last one that uses it ... the rules follow along from their properties, automatically.")
 test('a rule follows its relationships on the gear: ticked, a relationship brings the rules it needs; unticked, a rule nothing ticked needs any more goes off', async () => {
   const app = await startApp({ engine: 'typescript', port: 43283, env: env() });
-  const page = await openPage('http://127.0.0.1:43283/sdlaf.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:43283/v2/graph.html?frame=graph&backend=typescript');
   const rules = async () => (await town(app)).tables.Reasoning.rows[0];
   const click = (id) => page.run(`document.querySelector('#props-pop input[data-prop="${id}"]').click()`);
   const on = (fields) => soon(rules, (w) => fields.every(([f, v]) => !!w[f] === v), JSON.stringify(fields));
@@ -120,7 +120,7 @@ test('a rule follows its relationships on the gear: ticked, a relationship bring
 // remember it in local storage on that device.") The layout of the screen is the person's, never the town's: it is kept in the browser, per window size.
 test('the gear\'s box is dragged by its title anywhere in the frame, and opens there again at the same window size', async () => {
   const app = await startApp({ engine: 'typescript', port: 43284, env: env() });
-  const page = await openPage('http://127.0.0.1:43284/sdlaf.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:43284/v2/graph.html?frame=graph&backend=typescript');
   const where = `(() => { const r = document.getElementById('props-pop').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; })()`;
   try {
     await page.size(1300, 1000);

@@ -127,16 +127,17 @@ town as tables is written by the platform") is how to work on it.
 
 **Not done, in order.**
 
-1. **The rest of the app on the generated tables.** Still the hand-written model's: the graph beside every stop, the
-   town's panel and the cards (`app/public/sdlaf.js`, which reads `/api/sdlaf` and `FactPatterns`), the Rulebook
-   editor stop (the model's editor), the SHACL on the OWL stop (`/api/sdlaf/shapes.ttl`), the Discuss tools that
-   describe the town, and about thirty tests that set a town up through `/api/sdlaf/edit`. Next, in order: the
-   graph, panel and cards read `/api/town` (what they need beyond it: the tables' Schema rows for the panel's
-   sentences, per-kind counts of conclusions, and an explainer built from the tables for the marks on derived
-   values); a rulebook editor for the tables; then the tests.
+1. **The rest of the app on the generated tables.** Done on 2026-12-18: the graph beside every stop, the town's
+   panel and the cards are the page `app/public/v2/graph.html`, which asks `/api/town` and writes `/api/town/edit`
+   (the old page, `sdlaf.js`, is deleted), with an explainer made from the tables (`town-tables/explainer/`) behind
+   every concluded fact. Still the hand-written model's: the Rulebook editor stop (the model's editor), the SHACL on
+   the OWL stop (`/api/sdlaf/shapes.ttl`), the Discuss tool that describes the town, and about thirty tests that set
+   a town up through `/api/sdlaf/edit` (the page tests moved to `testing/app/town.mjs`). Next, in order: a rulebook
+   editor for the tables; the SHACL and the description from the tables; then the tests.
    Known limits of what is done: on a published stage the tables have no Postgres (the app cannot make a database
-   there); a kind of fact added while the app runs costs one call to the catalog per engine; each change to the town
-   costs one run of the platform's Python (about 0.2 s) to write the tables again.
+   there); a kind of fact added while the app runs costs one call to the catalog per engine, and has no page in the
+   explainer until the next build; each change to the town costs one run of the platform's Python (about 0.2 s) to
+   write the tables again; the panel no longer says how many conclusions each rule drew (the tables count by table).
 2. **The defined classes in the OWL.** The stored rulebook's OWL does not say them yet (the hand-written model's does,
    and HermiT holds it). `ontology_owl.to_owl` already writes a definition it is handed; `from_owl` has to read one
    back, or the OWL stop's own file would be refused.

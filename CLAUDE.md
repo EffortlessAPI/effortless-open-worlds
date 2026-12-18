@@ -214,10 +214,10 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   with `#facts-pop`, and `#link-menu` when one person is dropped on another (`personAt`, on the street or in the list
   of unknowns). Every word of them is a `TownTexts` row that was there already (`join-*`, `leave-all-*`,
   `stated-title`, `inferences-title`, `defined-title`, `pick-*`, `link-menu-title`). The graph, the panel and the
-  cards still say the same things from the hand-written model (`sdlaf.js`: `joinable`, `needsOf`, `pickEdits`): when
-  they ask `/api/town`, they use `TownTools`, never a third reading. One difference until then: by the tables' rows a
-  property whose domain is a class (has favorite color: Person) needs Domain and range, which the hand-written model
-  says only of attends, has grade level and has role. `node --test testing/app/street-builds-a-town.test.mjs`.
+  cards use `TownTools` too since they ask `/api/town` (`v2/graph.js`: `joinable`, `needsOf`, `requiredOf`, `heldBy`,
+  `pickEdits` are calls of it; a link is the pick `rel:<id>` on that page and the bare id in the tools): never a
+  third reading. By the tables' rows a property whose domain is a class (has favorite color: Person) needs Domain
+  and range, on every page. `node --test testing/app/street-builds-a-town.test.mjs`.
 - **What the pages are shown with is rows of the stored rulebook**, moved out of the hand-written model on this
   date: the street's catalog (`StreetFeatures`, `StreetFeatureGroups`), the panel's groups and connections
   (`PickGroups`, `PickLinks`: a pick is `rule:<RuleId>`, `class:<ClassDefinitionId>`, a property's id or
@@ -227,11 +227,41 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
 - **The build no longer writes the town model's file into the stored rulebook** (the step `townfacts` is gone): the
   stored rulebook is where a town's facts are, and the model's file, which the owner's editor saves his town in
   progress into, is never laid over it by a build.
-- **The hand-written model is still what the graph beside a stop, the town's panel, the cards, the Postgres tables
-  and the rulebook editor show** (`town-model/`, `app/lib/sdlaf.mjs`, `FactPatterns`). Its rows were always re-made
-  from the stored rulebook; its schema and formulas are the rules a second time, and they go once those pages ask
-  `/api/town` too. Until then never add a rule to it that the stored rulebook does not say as a row: add the row, and
-  let the test below hold the two together.
+- **The graph beside a stop, the Town panel and a card are the page `/v2/graph.html`** (`v2/graph.js`; 2026-12-18:
+  they were modes of the fourth tab's page, `sdlaf.html` and `sdlaf.js`, which read the hand-written model and are
+  deleted; an address of before, `sdlaf.html?frame=graph|town|card`, goes to the page). It asks `GET /api/town` and
+  writes `POST /api/town/edit`, and names no table: where a fact is held comes with the fact (`at`: the table, the
+  row's key and the fields that say it holds or is concluded, from the tables' contract), so a mark of the explainer
+  is `dag(at, field)`. What it shows that the old page could not: the conclusions are the tables' (21 on the tests'
+  town where the hand-written model said 15: it never read the domain of has address or has favorite color, nor the
+  mirror of a sibling link), and a kind of link somebody adds is drawn, offered and concluded like any other. What
+  it does not show: how many conclusions each rule drew (the tables count conclusions by table, never by rule).
+  In the page a rule's switch is `input[data-rule="<RuleId>"]`, a class's is `input[data-world="<its SwitchField>"]`,
+  a pick is `rel:<PropertyId>`, `rule:<RuleId>` or `class:<ClassDefinitionId>`, a class chip is `data-class` (stated
+  or concluded) or `data-defined`, a value box `data-value`, the name `data-name`.
+- **The explainer of the town's tables** is `town-tables/explainer/` (the steps `towntablesexplainerdag` and
+  `towntablesexplainertypescript`, served at `/town-tables/explainer/`): what the page's marks open, with the witness
+  computed from the tables' rows as they are (`GET /api/tables/rows`). It is made for the fields the build's tables
+  have: a kind of fact added while the app runs has no page in it until the next build.
+- **The small i after a fact IS the explainer's mark** (`whyIcon` in `graph.js`, `.why-icon` in `style.css`): the
+  explainer puts its own mark inside the icon and the stylesheet lays it, unseen, over the whole icon, so the icon is
+  what is pointed at. Until 2026-12-18 the icon only sat beside a much smaller mark, and on camera it took the owner
+  four tries to open the card; a card in the street's frame opened nothing, because that frame hid everything of the
+  body but the card (`framed.css`: the explainer's own layers are let through), and a card opened between two looks
+  at the town had no marks until the next look (`fillPop`). A class that is stated says why too. The explainer
+  itself placed a tall card over a cell by a guess of its height, off the bottom of the window: fixed in
+  `rulebook-to-explainer-dag` v2026.12.18.1726. `node --test testing/app/concluded-icons.test.mjs`.
+- **A test asks the town with `testing/app/town.mjs`** (`townOf`, `change`, `ruleIsOn`, `isIn`, `holds`, `linksOf`,
+  `are`, `valueOf`, `townSays`, `showCard`): `GET /api/town` and `POST /api/town/edit`, the pages' own two calls.
+  A new test never asks `/api/sdlaf`. `openPage(...).errors()` (`browser.mjs`) is what a page threw.
+- **A name typed where an individual is wanted** (`objectNamed` on a `state`, a `join`) is somebody in town by that
+  name; else, whatever its case, the portrait nobody wears that answers to it, as that individual wearing it (owner,
+  2026-12-13); else a newcomer by that name. The server decides it (`unwornPortrait` in `server.js`), never a page.
+- **The hand-written model is still what the Rulebook stop's editor, the OWL stop's SHACL, the conversation's
+  description of the town and about thirty tests read** (`town-model/`, `app/lib/sdlaf.mjs`, `FactPatterns`,
+  `/api/sdlaf`). Its rows were always re-made from the stored rulebook; its schema and formulas are the rules a
+  second time, and they go once those ask `/api/town` and the generated tables too. Until then never add a rule to
+  it that the stored rulebook does not say as a row: add the row, and let the test below hold the two together.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
   engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the
