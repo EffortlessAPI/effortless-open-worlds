@@ -131,7 +131,7 @@ html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .school .pencil, .building .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
 .school:hover .pencil, .building:hover .pencil, .school .pencil:hover, .building .pencil:hover { opacity: 1; }
 .fight { pointer-events: all; cursor: help; }
-.address-indicator, .neon, .empty-neon, .person .clown, .person .balls, .person .badge, .person .student-badge { pointer-events: all; cursor: help; }
+.why-target, .address-indicator, .neon, .empty-neon, .person .clown, .person .balls, .person .badge, .person .juggle-badge, .person .student-badge { pointer-events: all; cursor: help; }
 
 /* The rules, as chips under the street (the same switches as under the town's graph). */
 .rules-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
@@ -209,3 +209,16 @@ html.in-frame .unknowns { right: 54px; }
 .person.picked { filter: drop-shadow(0 0 5px var(--accent)); }
 .school.picked > rect:first-of-type, .building.picked > rect:first-of-type { stroke: var(--accent); stroke-width: 5; }
 .school, .building { cursor: pointer; }
+
+/* The popup that says why an indicator is there: a card with an arrow to the thing, like the account popup but on hover. */
+.why-pop { position: absolute; z-index: 20; width: 250px; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 8px 22px rgb(0 0 0 / 0.28); font: 500 12.5px/1.4 Figtree, system-ui, sans-serif; }
+.why-pop[hidden] { display: none; }
+.why-pop::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 1.5px solid #1c2a3a; border-bottom: 1.5px solid #1c2a3a; transform: translateX(-50%) rotate(45deg); }
+.why-pop.below::after { bottom: auto; top: -8px; transform: translateX(-50%) rotate(225deg); }
+.why-head { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+.why-text { margin: 0; white-space: pre-line; }
+.why-extra:empty { display: none; }
+.why-size { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.why-size button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid #1c2a3a; background: #fff; font: 800 14px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.why-size button:disabled { opacity: 0.35; cursor: default; }
+.why-size b { min-width: 14px; text-align: center; }
