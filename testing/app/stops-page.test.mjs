@@ -580,7 +580,7 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
   const under = (x, y) => `(() => { const lines = [...document.querySelectorAll('.code-sheet .ln')]; const i = lines.findIndex((l) => { const r = l.getBoundingClientRect(); return r.top <= ${y} && r.bottom > ${y}; });
     const w = document.createTreeWalker(lines[i], NodeFilter.SHOW_TEXT); let n, col = 0, hit = -1;
     while ((n = w.nextNode())) for (let k = 0; k < n.length; k++, col++) { const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + 1); const b = r.getBoundingClientRect(); if (hit < 0 && b.left <= ${x} && b.right > ${x}) hit = col; }
-    return [i, hit]; })()`;
+    return [i, hit, col]; })()`;   // the line, the character under the point (-1: the point is past the line's end), and the line's length
   const typedAt = `(() => { const v = document.getElementById('owl-text').value; const k = v.indexOf('ZZ'); const before = v.slice(0, k).split('\\n'); return [before.length - 1, before.at(-1).length]; })()`;
   try {
     await page.size(900, 700);
@@ -589,7 +589,8 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
     for (const [top, left] of [[0, 0], [1500, 120]]) {
       await page.run(`(() => { const a = document.getElementById('owl-text'); a.value = a.value.replace(/ZZ/g, ''); a.scrollTop = ${top}; a.scrollLeft = ${left}; a.dispatchEvent(new Event('scroll')); a.dispatchEvent(new Event('input')); })()`);
       await new Promise((r) => setTimeout(r, 300));
-      const [line, col] = await page.run(under(400, 300));
+      const [line, at, length] = await page.run(under(400, 300));
+      const col = at < 0 ? length : at;   // a click past the end of a line puts the caret at its end
       await page.click(400, 300);
       // The engine is picked in the header of the stop's page, and this one reads its text again before the first key is pressed.
       await page.run(`window.dispatchEvent(new MessageEvent('message', { data: { type: 'erb-engine', engine: '${top ? 'typescript' : 'postgres'}' }, origin: location.origin }))`);

@@ -68,7 +68,7 @@ test('the rules of the street: spouses live together, every child lives with the
   assert.deepEqual(w.structures.map((x) => [x.id, x.kind]), [['Place', 'building'], ['School', 'school']], 'a place somebody attends is a building, and stays one until it is a school');
   // Spouses ALWAYS live together (owner, 2026-12-13): nothing takes one out of the house, and the children are in it, never at one house or the other.
   const marriedPair = town({ people: ['Martin', 'Clara', 'Donny'], parents: [['Martin', 'Donny']], spouses: [['Martin', 'Clara']] });
-  assert.deepEqual(homes(plan(marriedPair, { apart: ['Clara'] })), ['Martin+Clara+Donny'], 'there is no way for the street to keep spouses apart');
+  assert.deepEqual(homes(plan(marriedPair, { apart: ['Clara'] })), ['Clara+Donny+Martin'], 'there is no way for the street to keep spouses apart');
   assert.deepEqual(plan(marriedPair).shared, {});
   // A child whose parents are not married and live in two houses is in one or the other, their first parent's first.
   const unmarried = plan(town({ people: ['Martin', 'Clara', 'Donny'], parents: [['Martin', 'Donny'], ['Clara', 'Donny']] }));
@@ -113,7 +113,7 @@ test('somebody nothing is known about is in the list of unknowns, not in a house
   f.tables.Individuals.rows.find((r) => r.IndividualId === 'Liam').PortraitImage = 'x.png';
   f.tables.Individuals.rows.find((r) => r.IndividualId === 'Liam').FriendCount = 1;
   assert.deepEqual(plan(f).unknowns, []);
-  assert.deepEqual(homes(plan(f)), ['Liam', 'Martin+Donny']);
+  assert.deepEqual(homes(plan(f)), ['Donny+Martin', 'Liam']);
 });
 
 // Every house has a number (owner, 2026-12-13: "The addresses should be 101, 102, 103, etc main st. So we put together a house for '101 main st' for anyone with a
@@ -202,7 +202,7 @@ test('every afternoon the friends play at the park and the juggler juggles besid
     // Siblings fight at night: Donny and Tessa (version 1 says Donny is sibling of Tessa) are at home and fighting, and not in the day.
     await page.run(`street.setTime(0.95)`);
     await page.until(`street.fights().length === 1`, 'a fight at night');
-    assert.deepEqual(await page.run(`street.fights()`), ['Tessa|Donny']);
+    assert.deepEqual(await page.run(`street.fights()`), ['Donny|Tessa']);
     assert.ok(await page.run(`!!document.querySelector('.fight .star')`), 'the cloud is drawn');
     await page.run(`street.setTime(0.4)`);
     await page.until(`street.fights().length === 0`, 'and none by day');
@@ -368,7 +368,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // the day below is told of all four, once the street has all four. (On 2026-12-14 a run found Martin at home while the other three rode.)
     await page.until(`street.plan().schools[0].students.length === 4`, 'the street has all four students');
     await page.run(`street.setTime(0.05)`);
-    assert.deepEqual(homes(await page.run(`street.plan()`)), ['Dax', 'Otto', 'Martin+Clara+Tessa+Donny'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
+    assert.deepEqual(homes(await page.run(`street.plan()`)), ['Clara+Donny+Martin+Tessa', 'Dax', 'Otto'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Donny', 'Dax', 'Tessa', 'Martin', 'Otto'].map(async (w) => [w, (await at(w, t)).mode])));
     assert.deepEqual(await modes(0.05), { Donny: 'home', Dax: 'home', Tessa: 'home', Martin: 'home', Otto: 'home' });
     const morning = await modes(0.25);
