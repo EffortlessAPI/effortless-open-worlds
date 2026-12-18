@@ -169,14 +169,14 @@ async function keepEditorLevel() {
 }
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
 // model's rows as the ontology's make them. At the start, and after a rebuild.
-function startFromFiles() {
+function startFromFiles(number = 1) {
   ws.reload();
-  ws.settle(1);
+  ws.settle(number);
   remember();
   model.reload();
   town.forget();
   town.level();
-  model.settle(1);
+  model.settle(number);
 }
 startFromFiles();
 // The versions there are: 1 (the file) and those kept in the database. The version that says what
@@ -375,20 +375,23 @@ app.post('/api/town', route(async (req) => {
 // A town laid here, as this site's version 1 from now on, with `changes` (tables of another version, or the town as it was left) laid over it unsaved.
 // files: in a copy, over this build's own files, and the app begins again from them (the copy's files are its own); in the front, where an admin's town
 // runs in the site itself, in memory only: the files stay the build's, the platform's version 1.
-async function layHere({ town: handed, changes, engine: asked }, { files, engine }) {
+// number: the number the town's house has, which the header says (a house opened is laid as the engine's version 1 with its own number, owner, 2026-12-18:
+// "This pretty much ALWAYS shows v1, even when I open up v4"); after: the town's highest house, so that the next Save says the number it will be kept as.
+async function layHere({ town: handed, changes, engine: asked, number = 1, after = 0 }, { files, engine }) {
   if (!handed || typeof handed !== 'object') throw new Error('No town was handed over: the request is { town: <a rulebook>, changes?: <tables to lay over it, unsaved>, engine?: <an engine> }');
   const laid = await write(async () => {
     await versions.forgetAll();
+    versions.setFloor(after);
     let result;
     if (files) {
       result = layTown({ hubPath: HUB, sdlafPath: SDLAF_FILE, town: handed });
-      startFromFiles();
+      startFromFiles(number);
       looked = null; conceptFileSeen = undefined;                               // the first look is taken again, on the new files
     } else {
       result = layTownInto(ws, handed);
-      ws.settle(1);
+      ws.settle(number);
       town.forget(); town.level();
-      model.settle(1);
+      model.settle(number);
     }
     engines.forgetSchema();
     if (asked) runOn(asked);
@@ -1391,11 +1394,21 @@ const FORMS = {
 };
 // The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved (the file page shows this first, and the file as it is
 // saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
-// The town's tables computed by their own engine (lib/tables-engine.mjs): the facts that hold in them, which are
-// conclusions, the checks that fail and the totals; and every table with every computed value.
-const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, workDir: path.join(RUN_DIR, 'tables-engine'), effortless });
-app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req))));
-app.get('/api/tables/rows', route((req) => tablesEngine.rows(engineOf(req))));
+// The town's tables computed by the request's engine, the way the stored rulebook is (lib/tables-engine.mjs): the facts
+// that hold in them, which are conclusions, the checks that fail and the totals; and every table with every computed value.
+const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, repoRoot: REPO, workDir: path.join(RUN_DIR, 'tables-engine'), effortless, databaseUrl: DATABASE_URL, engineRows: () => ws.rows('Engines') });
+const engineIdOf = (req) => req.get('X-ERB-Backend') || req.query.backend || runningEngine();
+const townTexts = () => Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text]));
+app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req), engineIdOf(req))));
+app.get('/api/tables/rows', route((req) => tablesEngine.rows(engineOf(req), engineIdOf(req))));
+// The tables as a page lists them (the Postgres stop): each with its fields and every value, and the property a class is said with.
+app.get('/api/tables/view', route(async (req) => {
+  await takeFiles(engineOf(req));
+  const view = await tablesEngine.view(engineOf(req), engineIdOf(req));
+  const label = ws.rows('Engines').find((e) => e.EngineId === view.by)?.Label ?? view.by;
+  return { ...view, computedBy: label, engine: view.by, classProperty: ws.rows('Properties').find((r) => r.PropertyKind === 'type')?.PropertyId ?? null, texts: townTexts() };
+}));
+app.post('/api/tables/conformance', route((req) => tablesEngine.compare(engineOf(req))));
 
 // ------------------------------------------------------------------ the town, as a page asks about it
 // What a page that shows the town reads (the street; the graph beside a stop). Everything that follows from the facts is
@@ -1412,7 +1425,7 @@ async function townNow(req) {
   let facts, things;
   for (let asked = 1; ; asked++) {
     const at = ws.version;
-    facts = await tablesEngine.facts(engine);
+    facts = await tablesEngine.facts(engine, engineIdOf(req));
     things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried']);
     if (ws.version === at && facts.rowsAt === at) break;
     if (asked >= 6) throw new Error('The town changed six times while it was being computed: ask again in a moment');
@@ -1426,8 +1439,8 @@ async function townNow(req) {
     definitions: inOrder(ws.rows('ClassDefinitions')), properties: inOrder(ws.rows('Properties')), rules: inOrder(ws.rows('Rules')),
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
     picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
-    texts: Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text])),
-    engine: req.get('X-ERB-Backend') || req.query.backend || runningEngine(), ms: facts.ms,
+    texts: townTexts(),
+    engine: facts.by, ms: facts.ms,
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
   };
 }
@@ -1946,7 +1959,7 @@ const siteOrCopy = (copy) => (copy === SITE ? {
   ready: Promise.resolve(SITE),
   async pull() { const a = await savedAfter(SITE.pulled); if (a.saved.length) SITE.pulled = Math.max(...a.saved.map((v) => v.number)); return a; },
   now: async () => rowsNow(),
-  async lay({ town: handed, changes, engine, of }) { await layHere({ town: handed, changes, engine }, { files: false, engine: engines.get(engine ?? runningEngine()) }); SITE.of = of; SITE.pulled = 1; },
+  async lay({ town: handed, changes, engine, of, number, after }) { await layHere({ town: handed, changes, engine, number, after }, { files: false, engine: engines.get(engine ?? runningEngine()) }); SITE.of = of; SITE.pulled = 1; },
 } : { ready: copy.ready, pull: () => copies.pull(copy.id), now: () => copies.now(copy), lay: (o) => copies.lay(copy, o) });
 const statusOf = (copy) => (copy === SITE ? { id: SITE.id, state: 'ready', site: true, steps: [], error: null, of: SITE.of ? { town: SITE.of.town, number: SITE.of.at ?? null } : null, parked: [...SITE.parked.keys()] } : copies.status(copy));
 const myCopy = (req) => { const who = whoIs(req); if (req.params.id === SITE.id) return inSite(who) ? SITE : null; const copy = copies?.get(req.params.id); return copy && copy.person === who.id ? copy : null; };
@@ -2021,7 +2034,9 @@ app.post('/api/houses/open', route(async (req) => {
         const theirs = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(rules.key)));
         changes = Object.fromEntries(Object.keys(ruleTablesOf(theirs)).map((name) => [name, { data: theirs[name].data }]));
       } else changes = copy.parked.get(parkKey(facts.town, facts.number)) ?? null;
-      await ops.lay({ town, changes, engine, of: { town: facts.town, at: facts.number, numbers: { 1: facts.number }, engine } });
+      // the town's numbers are the engine's own while this house is open: the header says this house's, the next Save the town's next
+      const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.town === facts.town).map((h) => h.number));
+      await ops.lay({ town, changes, engine, number: facts.number, after, of: { town: facts.town, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
       if (!rules && !from) copy.parked.delete(parkKey(facts.town, facts.number));
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }
