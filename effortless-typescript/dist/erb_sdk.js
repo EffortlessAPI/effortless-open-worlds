@@ -361,6 +361,39 @@ export function computePropertyAxioms(tc) {
 export function loadPropertyAxiomsRows(file) {
     return loadRows(file, { fields: propertyAxiomsFieldTypes });
 }
+const classDefinitionsFieldTypes = {
+    class_definition_id: "string",
+    label: "string",
+    meaning: "*string",
+    intersection_of: "*string",
+    on_property: "*string",
+    on_inverse: "*bool",
+    has_value: "*string",
+    some_values_from: "*string",
+    min_count: "*int",
+    min_count_from: "*string",
+    on_class: "*string",
+    max_count: "*int",
+    is_closed_world: "*bool",
+    sort_order: "*int",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The definition's key.
+ *  Formula: ={{ClassDefinitionId}} */
+export function calcClassDefinitionsName(tc) {
+    return toStringPtr(vStrPlain(tc.class_definition_id));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeClassDefinitions(tc) {
+    // Level 1
+    calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc); });
+    return tc;
+}
+/** Reads ClassDefinitions rows from a JSON array file. */
+export function loadClassDefinitionsRows(file) {
+    return loadRows(file, { fields: classDefinitionsFieldTypes });
+}
 const statementsFieldTypes = {
     statement_id: "string",
     graph: "string",
@@ -1745,7 +1778,7 @@ export function loadTownsRows(file) {
     return loadRows(file, { fields: townsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 86;
+export const calculatedFieldCount = 87;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 13, fields: __meta__FieldTypes,
@@ -1859,6 +1892,15 @@ export const erbTables = [
         compute: (row) => computePropertyAxioms(row),
         calcs: [
             { field: "name", deps: ["property_axiom_id"], run: (tc) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
+        columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", sort_order: "SortOrder", name: "Name" },
+        stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "sort_order"],
+        compute: (row) => computeClassDefinitions(row),
+        calcs: [
+            { field: "name", deps: ["class_definition_id"], run: (tc) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

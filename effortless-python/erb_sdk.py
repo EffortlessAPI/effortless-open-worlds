@@ -491,6 +491,44 @@ def compute_property_axioms_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# CLASSDEFINITIONS
+# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+# =============================================================================
+
+# Level 1
+
+def calc_class_definitions_name(class_definition_id):
+    """
+    Order 1. The definition's key.
+    
+    Formula: ={{ClassDefinitionId}}
+    """
+    return class_definition_id
+
+
+def compute_class_definitions_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ClassDefinitions.
+    
+    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_class_definitions_name(result.get('class_definition_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # STATEMENTS
 # Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
 # =============================================================================
@@ -2338,6 +2376,8 @@ _ERB_COMPUTE_BY_NAME = {
     'properties': compute_properties_fields,
     'PropertyAxioms': compute_property_axioms_fields,
     'property_axioms': compute_property_axioms_fields,
+    'ClassDefinitions': compute_class_definitions_fields,
+    'class_definitions': compute_class_definitions_fields,
     'Statements': compute_statements_fields,
     'statements': compute_statements_fields,
     'Firings': compute_firings_fields,
@@ -2435,7 +2475,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 86
+CALCULATED_FIELD_COUNT = 87
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2517,6 +2557,13 @@ ERB_TABLES = [
     {'name': 'PropertyAxioms', 'file': 'property_axioms', 'rulebook_rows': 5, 'key': 'property_axiom_id',
      'compute': compute_property_axioms_fields,
      'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ClassDefinitions', 'file': 'class_definitions', 'rulebook_rows': 3, 'key': 'class_definition_id',
+     'compute': compute_class_definitions_fields,
+     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

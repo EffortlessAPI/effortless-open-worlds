@@ -20,7 +20,7 @@
       {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "towns", "JsonValue": null, "Name": "model_prefix"},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note"},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Portraits are drawn by the app from each town's own description of its people and places.", "JsonValue": null, "Name": "image_credit"},
-      {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
+      {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"ClassDefinitions\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
@@ -304,6 +304,31 @@
       {"PropertyAxiomId": "inverse:isChildOf", "Kind": "inverse", "Property": "isChildOf", "First": "isParentOf", "Second": null, "Name": "inverse:isChildOf"},
       {"PropertyAxiomId": "chain:isGrandparentOf", "Kind": "chain", "Property": "isGrandparentOf", "First": "isParentOf", "Second": "isParentOf", "Name": "chain:isGrandparentOf"},
       {"PropertyAxiomId": "subproperty:isParentOf~isAncestorOf", "Kind": "subproperty", "Property": "isParentOf", "First": "isAncestorOf", "Second": null, "Name": "subproperty:isParentOf~isAncestorOf"}
+    ]
+  },
+  "ClassDefinitions": {
+    "Description": "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.",
+    "schema": [
+      {"name": "ClassDefinitionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key: the defined class's name, as the town's tables and pages name it (BigSchool)."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The class in words."},
+      {"name": "Meaning", "datatype": "string", "type": "raw", "nullable": true, "Description": "What makes somebody or something one, in a sentence."},
+      {"name": "IntersectionOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member must be of, comma-separated; with the restriction below, if the row has one."},
+      {"name": "OnProperty", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The property the restriction is about.", "RelatedTo": "Properties"},
+      {"name": "OnInverse", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own."},
+      {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "The restriction is a value: the member has this individual, or this literal, as the property's value."},
+      {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)."},
+      {"name": "MinCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The restriction is a least number: the member has the property to at least this many."},
+      {"name": "MinCountFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula."},
+      {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "With a least or a most number: only the property's values that are of this class are counted."},
+      {"name": "MaxCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL."},
+      {"name": "IsClosedWorld", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The order the definitions are listed in."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The definition's key.", "formula": "={{ClassDefinitionId}}"}
+    ],
+    "data": [
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the town's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "SortOrder": 1, "Name": "BigSchool"},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "SortOrder": 2, "Name": "BigSchoolStudent"},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A school nobody attends, as far as the town's facts say.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 3, "Name": "EmptyBuilding"}
     ]
   },
   "Statements": {

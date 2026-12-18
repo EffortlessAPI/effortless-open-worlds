@@ -812,6 +812,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(property_axiom_id, '') FROM property_axioms WHERE property_axiom_id = p_property_axiom_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_class_definitions_name
+-- Field: ClassDefinitions.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_class_definitions_name(p_class_definition_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(class_definition_id, '') FROM class_definitions WHERE class_definition_id = p_class_definition_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_subject_label
 -- Field: Statements.SubjectLabel
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -3499,6 +3509,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON portrait_aliases;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON properties;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON properties FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON class_definitions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON statements;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON statements FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON firings;

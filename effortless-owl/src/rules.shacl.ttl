@@ -45,6 +45,26 @@ effortless-towns-shapes:AppUsers_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for ClassDefinitions ===
+effortless-towns-shapes:ClassDefinitions_Name a sh:NodeShape ;
+    sh:targetClass effortless-towns:ClassDefinitions ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ClassDefinitions_Name" ;
+        sh:construct """
+            PREFIX effortless-towns: <https://example.org/effortless-towns#>
+            CONSTRUCT {
+                $this effortless-towns:name ?_result .
+            }
+            WHERE {
+    $this a effortless-towns:ClassDefinitions .
+    OPTIONAL { $this effortless-towns:classDefinitionId ?class_definition_id . }
+                BIND(?class_definition_id AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for DisjointChecks ===
 effortless-towns-shapes:DisjointChecks_RuleEnabled a sh:NodeShape ;
     sh:targetClass effortless-towns:DisjointChecks ;
@@ -3516,6 +3536,10 @@ effortless-towns-shapes:AppUsersCardinality a sh:NodeShape ;
     sh:targetClass effortless-towns:AppUsers ;
     sh:property [ sh:path effortless-towns:appRole ; sh:maxCount 1 ] .
 
+effortless-towns-shapes:ClassDefinitionsCardinality a sh:NodeShape ;
+    sh:targetClass effortless-towns:ClassDefinitions ;
+    sh:property [ sh:path effortless-towns:onProperty ; sh:maxCount 1 ] .
+
 effortless-towns-shapes:CompetencyQuestionsCardinality a sh:NodeShape ;
     sh:targetClass effortless-towns:CompetencyQuestions ;
     sh:property [ sh:path effortless-towns:object ; sh:maxCount 1 ] ;
@@ -3663,4 +3687,4 @@ effortless-towns-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:property [ sh:path effortless-towns:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-towns:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 166 SHACL rules
+# Generated 167 SHACL rules

@@ -61,14 +61,14 @@
       "RelativePath": "/town-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.18.0115",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-18-0115-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.18.0139",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-18-0139-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
       "IsSSoTTranspiler": false,
       "Name": "towntablestypescript",
-      "RelativePath": "/town-tables/typescript",
+      "RelativePath": "/town-tables/engine",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2251",
@@ -77,8 +77,16 @@
     },
     {
       "IsSSoTTranspiler": false,
+      "Name": "towntablesengine",
+      "RelativePath": "/town-tables/engine",
+      "CommandLine": "-exec ../../tools/compile-tables-engine.mjs",
+      "IsDisabled": false,
+      "Description": "Compile the generated tables' TypeScript engine into its dist/, so the committed dist/ is always the committed sources' (tools/compile-tables-engine.mjs)."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "towntablesxlsx",
-      "RelativePath": "/town-tables/xlsx",
+      "RelativePath": "/town-tables/workbook",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2331",

@@ -822,6 +822,83 @@ export function loadPropertyAxiomsRows(file: string): PropertyAxiomsRow[] {
 }
 
 // =============================================================================
+// CLASSDEFINITIONS TABLE
+// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+// =============================================================================
+
+/** A row in the ClassDefinitions table. */
+export interface ClassDefinitionsRow {
+  /** Key: the defined class's name, as the town's tables and pages name it (BigSchool). */
+  class_definition_id: string;
+  /** The class in words. */
+  label: string;
+  /** What makes somebody or something one, in a sentence. */
+  meaning: string | null;
+  /** The classes a member must be of, comma-separated; with the restriction below, if the row has one. */
+  intersection_of: string | null;
+  /** The property the restriction is about. */
+  on_property: string | null;
+  /** TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own. */
+  on_inverse: boolean | null;
+  /** The restriction is a value: the member has this individual, or this literal, as the property's value. */
+  has_value: string | null;
+  /** The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class). */
+  some_values_from: string | null;
+  /** The restriction is a least number: the member has the property to at least this many. */
+  min_count: number | null;
+  /** The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula. */
+  min_count_from: string | null;
+  /** With a least or a most number: only the property's values that are of this class are counted. */
+  on_class: string | null;
+  /** A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL. */
+  max_count: number | null;
+  /** TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none. */
+  is_closed_world: boolean | null;
+  /** The order the definitions are listed in. */
+  sort_order: number | null;
+  /** Order 1. The definition's key. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const classDefinitionsFieldTypes: Record<string, FieldType> = {
+  class_definition_id: "string",
+  label: "string",
+  meaning: "*string",
+  intersection_of: "*string",
+  on_property: "*string",
+  on_inverse: "*bool",
+  has_value: "*string",
+  some_values_from: "*string",
+  min_count: "*int",
+  min_count_from: "*string",
+  on_class: "*string",
+  max_count: "*int",
+  is_closed_world: "*bool",
+  sort_order: "*int",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The definition's key.
+ *  Formula: ={{ClassDefinitionId}} */
+export function calcClassDefinitionsName(tc: ClassDefinitionsRow): string | null {
+  return toStringPtr(vStrPlain(tc.class_definition_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeClassDefinitions(tc: ClassDefinitionsRow): ClassDefinitionsRow {
+  // Level 1
+  calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc); });
+  return tc;
+}
+
+/** Reads ClassDefinitions rows from a JSON array file. */
+export function loadClassDefinitionsRows(file: string): ClassDefinitionsRow[] {
+  return loadRows(file, { fields: classDefinitionsFieldTypes }) as unknown as ClassDefinitionsRow[];
+}
+
+// =============================================================================
 // STATEMENTS TABLE
 // Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
 // =============================================================================
@@ -3728,7 +3805,7 @@ export function loadTownsRows(file: string): TownsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 86;
+export const calculatedFieldCount = 87;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3831,6 +3908,14 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computePropertyAxioms(row as PropertyAxiomsRow),
     calcs: [
       { field: "name", deps: ["property_axiom_id"], run: (tc: any) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc as PropertyAxiomsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
+    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", sort_order: "SortOrder", name: "Name" },
+    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "sort_order"],
+    compute: (row: any) => computeClassDefinitions(row as ClassDefinitionsRow),
+    calcs: [
+      { field: "name", deps: ["class_definition_id"], run: (tc: any) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc as ClassDefinitionsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "Statements", file: "statements", rulebookRows: 798, fields: statementsFieldTypes,

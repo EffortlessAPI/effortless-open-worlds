@@ -182,6 +182,27 @@
         "Name": "https://example.org/effortless-towns#name"
       }
     },
+    "ClassDefinitions": {
+      "class": "https://example.org/effortless-towns#ClassDefinitions",
+      "keyField": "ClassDefinitionId",
+      "fields": {
+        "ClassDefinitionId": "https://example.org/effortless-towns#classDefinitionId",
+        "Label": "https://example.org/effortless-towns#label",
+        "Meaning": "https://example.org/effortless-towns#meaning",
+        "IntersectionOf": "https://example.org/effortless-towns#intersectionOf",
+        "OnProperty": "https://example.org/effortless-towns#onProperty",
+        "OnInverse": "https://example.org/effortless-towns#onInverse",
+        "HasValue": "https://example.org/effortless-towns#hasValue",
+        "SomeValuesFrom": "https://example.org/effortless-towns#someValuesFrom",
+        "MinCount": "https://example.org/effortless-towns#minCount",
+        "MinCountFrom": "https://example.org/effortless-towns#minCountFrom",
+        "OnClass": "https://example.org/effortless-towns#onClass",
+        "MaxCount": "https://example.org/effortless-towns#maxCount",
+        "IsClosedWorld": "https://example.org/effortless-towns#isClosedWorld",
+        "SortOrder": "https://example.org/effortless-towns#sortOrder",
+        "Name": "https://example.org/effortless-towns#name"
+      }
+    },
     "Statements": {
       "class": "https://example.org/effortless-towns#Statements",
       "keyField": "StatementId",
@@ -891,9 +912,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 166,
+    "derivedFields": 167,
     "fromAbsence": 95,
-    "neverFromAbsence": 71,
+    "neverFromAbsence": 72,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

@@ -248,6 +248,37 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
+| **Class Definition** | Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else. | — |
+| Label | 定義済みの属性。 | _The class in words._ |
+| Meaning | 定義済みの属性。 | _What makes somebody or something one, in a sentence._ |
+| Intersection of | 定義済みの属性。 | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
+| On Property | 定義済みの属性。 | _The property the restriction is about._ |
+| On Inverse | 空文字列とき真。 | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| Has Value | 定義済みの属性。 | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
+| Some Values From | 定義済みの属性。 | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
+| Min Count | 定義済みの属性。 | _The restriction is a least number: the member has the property to at least this many._ |
+| Min Count From | 定義済みの属性。 | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
+| On Class | 定義済みの属性。 | _With a least or a most number: only the property's values that are of this class are counted._ |
+| Max Count | 定義済みの属性。 | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
+| Is Closed World | 空文字列とき真。 | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Sort Order | 定義済みの属性。 | _The order the definitions are listed in._ |
+| Name | class definition ID と同じ。 | _Order 1. The definition's key._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Sort Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | 1 | BigSchool |
+| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | 2 | BigSchoolStudent |
+| Empty building | A school nobody attends, as far as the town's facts say. | School | true | — | — | — | — | — | 0 | true | 3 | EmptyBuilding |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
 | **Statement** | Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold. | — |
 | Graph | 定義済みの属性。 | _The graph the fact belongs to._ |
 | Subject | 定義済みの属性。 | _What the fact describes._ |
@@ -1208,6 +1239,7 @@ _ƒ は計算列を示します。_
 - **property**は**thing**を 1 件参照できます
 - **property axiom**は**firing kind**をちょうど 1 件参照します
 - **property axiom**は**property**をちょうど 1 件参照します
+- **class definition**は**property**を 1 件参照できます
 - **statement**は**graph**をちょうど 1 件参照します
 - **statement**は**thing**をちょうど 1 件参照します
 - **statement**は**property**をちょうど 1 件参照します
@@ -1275,6 +1307,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - property axiomは、kindとして「firing kind」をちょうど 1 件参照し**なければなりません**。
 - property axiomは「property」をちょうど 1 件参照し**なければなりません**。
 - property axiomは、firstとして「property」をちょうど 1 件参照し**なければなりません**。
+- class definitionは label を持た**なければなりません**。
 - statementは「graph」をちょうど 1 件参照し**なければなりません**。
 - statementは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - statementは「property」をちょうど 1 件参照し**なければなりません**。
@@ -1365,135 +1398,136 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-35 Name** | portrait aliaseの「name」は portrait alias ID と同じです。 |
 | **DR-36 Name** | propertyの「name」は label と同じです。 |
 | **DR-37 Name** | property axiomの「name」は property axiom ID と同じです。 |
-| **DR-38 Subject Label** | statementの「subject label」— リンクされた「subject」から取得されます。 |
-| **DR-39 Property Label** | statementの「property label」— リンクされた「property」から取得されます。 |
-| **DR-40 Object Label** | statementの「object label」— リンクされた「object thing」から取得されます。 |
-| **DR-41 Property Datatype** | statementの「property datatype」— リンクされた「property」から取得されます。 |
-| **DR-42 Property Has One Current Value** | statementの「property has one current value」は、リンクされた「property」が「One Current Value」を持つとき真になります。 |
-| **DR-43 Property is Out of Ontology** | statementの「property is out of ontology」は、リンクされた「property」が「Out of Ontology」であるとき真になります。 |
-| **DR-44 Property Domain Class** | statementの「property domain class」— リンクされた「property」から取得されます。 |
-| **DR-45 Property Range Class** | statementの「property range class」— リンクされた「property」から取得されます。 |
-| **DR-46 Literal Quote** | statementの「literal quote」— リンクされた「graph」から取得されます。 |
-| **DR-47 Literal Type Marker** | statementの「literal type marker」— リンクされた「graph」から取得されます。 |
-| **DR-48 Built in Source Text** | statementの「built in source text」— リンクされた「graph」から取得されます。 |
-| **DR-49 User Source Text** | statementの「user source text」— リンクされた「graph」から取得されます。 |
-| **DR-50 Next Fact Sort Order** | statementの「next fact sort order」— リンクされた「graph」から取得されます。 |
-| **DR-51 Is Literal** | object thing が空である場合、statementは「Literal」と見なされます。 |
-| **DR-52 Object Text** | Statementの「object text」は、次の優先順位で決まります:<br>1. object thing が空である場合は object value;<br>2. それ以外の場合は object label。 |
-| **DR-53 Name** | statementの「name」は subject label、続いて 空白 1 つ、続いて property label、続いて 空白 1 つ、続いて object text として計算されます。 |
-| **DR-54 Words** | statementの「words」は subject label、続いて 空白 1 つ、続いて property label、続いて 空白 1 つ、続いて object thing が空である場合は literal quote、続いて object value、続いて literal quote、続いて literal type marker、続いて property datatype、それ以外の場合は object label として計算されます。 ⚠︎ 機械的 <!-- rulespeak:reword --> |
-| **DR-55 Source** | Statementの「source」は、次の優先順位で決まります:<br>1. フラグ「built in」が設定されている場合は built in source text;<br>2. それ以外の場合は user source text。 |
-| **DR-56 Subject Property Key** | statementの「subject property key」は subject、続いて 「|」、続いて property として計算されます。 |
-| **DR-57 Latest Sibling Activation Seq** | statementの「latest sibling activation seq」は statementに関連する「statements」全体での「activation seq」の最大値 です。 |
-| **DR-58 Is in Effect When Stated** | 次のすべてが成り立つ: activation seq が 0 より大きいおよび次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect When Stated」と見なされます。 |
-| **DR-59 Is in Effect** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「property is out of ontology」が設定されていない、および次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect」と見なされます。 |
-| **DR-60 Listed Unit** | Statementの「listed unit」は、次の優先順位で決まります:<br>1. フラグ「listed」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-61 In Effect Unit** | Statementの「in effect unit」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-62 Listed Off Unit** | Statementの「listed off unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「listed」が設定されているおよびフラグ「in effect」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-63 Is Next to Add** | 次のすべてが成り立つ: listed off unit が 1 であるおよびsort order が next fact sort order である場合、statementは「Next to Add」と見なされます。 |
-| **DR-64 Count of Firings in Round1** | statementの「count of firings in round1」は statementに関連する「firings」全体での「fired in round1 unit」の合計 です。 |
-| **DR-65 Holds After Round1** | 次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round1 が 0 より大きい場合、statementは「After Round1」を満たすと見なされます。 |
-| **DR-66 Count of Firings in Round2** | statementの「count of firings in round2」は statementに関連する「firings」全体での「fired in round2 unit」の合計 です。 |
-| **DR-67 Holds After Round2** | 次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round2 が 0 より大きい場合、statementは「After Round2」を満たすと見なされます。 |
-| **DR-68 Count of Firings in Round3** | statementの「count of firings in round3」は statementに関連する「firings」全体での「fired in round3 unit」の合計 です。 |
-| **DR-69 Holds** | 次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round3 が 0 より大きい場合、statementは「」を満たすと見なされます。 |
-| **DR-70 Is Conclusion** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「in effect」が設定されていない場合、statementは「Conclusion」と見なされます。 |
-| **DR-71 Holds Unit** | Statementの「holds unit」は、次の優先順位で決まります:<br>1. フラグ「holds」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-72 Conclusion Unit** | Statementの「conclusion unit」は、次の優先順位で決まります:<br>1. フラグ「conclusion」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-73 Concluded Round** | Statementの「concluded round」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は 0;<br>2. フラグ「holds after round1」が設定されている場合は 1;<br>3. フラグ「holds after round2」が設定されている場合は 2;<br>4. フラグ「holds」が設定されている場合は 3;<br>5. それ以外の場合は 0。 |
-| **DR-74 Ancestor Unit** | Statementの「ancestor unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「isAncestorOf」 である場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-75 Parent Unit** | Statementの「parent unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「isParentOf」 である場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-76 Grandparent Unit** | Statementの「grandparent unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「isGrandparentOf」 である場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-77 Place Unit** | Statementの「place unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「attends」 である場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-78 First Round One Order Key** | statementの「first round one order key」は statementの「firings」のうち「Round One Single Fired Unit」であるものについての「round one order key」の最小値 です。 |
-| **DR-79 Snap Position** | Statementの「snap position」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は sort order;<br>2. first round one order key が 0 より大きい場合は 100000 たす first round one order key;<br>3. フラグ「holds」が設定されている場合は concluded round かける 1000000 たす sort order;<br>4. それ以外の場合は 0。 |
-| **DR-80 First Fired Order Key** | statementの「first fired order key」は statementの「firings」のうち「Fired Unit」であるものについての「order key」の最小値 です。 |
-| **DR-81 Subject Node Key** | statementの「subject node key」は subject と同じです。 |
-| **DR-82 Object Node Key** | Statementの「object node key」は、次の優先順位で決まります:<br>1. object thing が空である場合は 「literal|」、続いて object value、続いて 「|」、続いて property datatype;<br>2. それ以外の場合は object thing。 |
-| **DR-83 Object Thing Node Kind** | statementの「object thing node kind」— リンクされた「object thing」から取得されます。 |
-| **DR-84 Object Node Kind** | Statementの「object node kind」は、次の優先順位で決まります:<br>1. object thing が空である場合は 「value」;<br>2. それ以外の場合は object thing node kind。 |
-| **DR-85 Object Value Node Label** | statementの「object value node label」— リンクされた「property」から取得されます。 |
-| **DR-86 Count of Violations As First** | statementの「count of violations as first」は statementに関連する「disjoint checks」全体での「violation unit」の合計 です。 |
-| **DR-87 Count of Violations As Second** | statementの「count of violations as second」は statementに関連する「disjoint checks」全体での「violation unit」の合計 です。 |
-| **DR-88 Is in Contradiction** | 次のいずれかが成り立つ: count of violations as first が 0 より大きいまたはcount of violations as second が 0 より大きい場合、statementは「In Contradiction」と見なされます。 |
-| **DR-89 Count of Pending Firings** | statementの「count of pending firings」は statementに関連する「firings」全体での「pending unit」の合計 です。 |
-| **DR-90 Pending Unit** | Statementの「pending unit」は、次の優先順位で決まります:<br>1. count of pending firings が 0 より大きい場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-91 Rule Enabled** | firingの「rule enabled」は、リンクされた「rule」が「Enabled」であるとき真になります。 |
-| **DR-92 Kind Wording** | firingの「kind wording」— リンクされた「kind」から取得されます。 |
-| **DR-93 Kind Sort Order** | firingの「kind sort order」— リンクされた「kind」から取得されます。 |
-| **DR-94 Target Subject Label** | firingの「target subject label」— リンクされた「target」から取得されます。 |
-| **DR-95 Target Property Label** | firingの「target property label」— リンクされた「target」から取得されます。 |
-| **DR-96 Target Object Text** | firingの「target object text」— リンクされた「target」から取得されます。 |
-| **DR-97 Target is Conclusion** | firingの「target is conclusion」は、リンクされた「target」が「Conclusion」であるとき真になります。 |
-| **DR-98 Target Subject Node Key** | firingの「target subject node key」— リンクされた「target」から取得されます。 |
-| **DR-99 Target Object Node Key** | firingの「target object node key」— リンクされた「target」から取得されます。 |
-| **DR-100 Target First Fired Order Key** | firingの「target first fired order key」— リンクされた「target」から取得されます。 |
-| **DR-101 First Words** | firingの「first words」— リンクされた「first」から取得されます。 |
-| **DR-102 Second Words** | firingの「second words」— リンクされた「second」から取得されます。 |
-| **DR-103 First is in Effect** | firingの「first is in effect」は、リンクされた「first」が「In Effect」であるとき真になります。 |
-| **DR-104 First Property** | firingの「first property」— リンクされた「first」から取得されます。 |
-| **DR-105 First Property Domain Class** | firingの「first property domain class」— リンクされた「first」から取得されます。 |
-| **DR-106 First Property Range Class** | firingの「first property range class」— リンクされた「first」から取得されます。 |
-| **DR-107 First Sort Order** | firingの「first sort order」— リンクされた「first」から取得されます。 |
-| **DR-108 Second is in Effect** | firingの「second is in effect」は、リンクされた「second」が「In Effect」であるとき真になります。 |
-| **DR-109 First Holds After Round1** | firingの「first holds after round1」は、リンクされた「first」が「Holds After Round1」であるとき真になります。 |
-| **DR-110 Second Holds After Round1** | firingの「second holds after round1」は、リンクされた「second」が「Holds After Round1」であるとき真になります。 |
-| **DR-111 First Holds After Round2** | firingの「first holds after round2」は、リンクされた「first」が「Holds After Round2」であるとき真になります。 |
-| **DR-112 Second Holds After Round2** | firingの「second holds after round2」は、リンクされた「second」が「Holds After Round2」であるとき真になります。 |
-| **DR-113 First Holds** | firingの「first holds」は、リンクされた「first」が「Holds」であるとき真になります。 |
-| **DR-114 Second Holds** | firingの「second holds」は、リンクされた「second」が「Holds」であるとき真になります。 |
-| **DR-115 Target Holds** | firingの「target holds」は、リンクされた「target」が「Holds」であるとき真になります。 |
-| **DR-116 Target Property** | firingの「target property」— リンクされた「target」から取得されます。 |
-| **DR-117 Target Property is Out of Ontology** | firingの「target property is out of ontology」は、リンクされた「target」が「Out of Ontology」であるとき真になります。 |
-| **DR-118 Applies** | 次のすべてが成り立つ: フラグ「rule enabled」が設定されているおよびフラグ「target property is out of ontology」が設定されていない場合、firingは「」を満たすと見なされます。 |
-| **DR-119 First Snap Position** | firingの「first snap position」— リンクされた「first」から取得されます。 |
-| **DR-120 Second Snap Position** | firingの「second snap position」— リンクされた「second」から取得されます。 |
-| **DR-121 Fired in Round1 Unit** | Firingの「fired in round1 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first is in effect」が設定されている、および次のいずれかが成り立つ: second が空であるまたはフラグ「second is in effect」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-122 Fired in Round2 Unit** | Firingの「fired in round2 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first holds after round1」が設定されている、および次のいずれかが成り立つ: second が空であるまたはフラグ「second holds after round1」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-123 Fired in Round3 Unit** | Firingの「fired in round3 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first holds after round2」が設定されている、および次のいずれかが成り立つ: second が空であるまたはフラグ「second holds after round2」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-124 Round One Single Fired Unit** | Firingの「round one single fired unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: fired in round1 unit が 1 であるおよびsecond が空である場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-125 Round One Order Key** | firingの「round one order key」は first sort order かける 10 たす kind sort order として計算されます。 |
-| **DR-126 Pending Unit** | Firingの「pending unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first holds」が設定されている、次のいずれかが成り立つ: second が空であるまたはフラグ「second holds」が設定されている、およびフラグ「target holds」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-127 Fired Unit** | firingの「fired unit」は fired in round3 unit と同じです。 |
-| **DR-128 Round** | Firingの「round」は、次の優先順位で決まります:<br>1. fired in round1 unit が 1 である場合は 1;<br>2. fired in round2 unit が 1 である場合は 2;<br>3. fired in round3 unit が 1 である場合は 3;<br>4. それ以外の場合は 0。 |
-| **DR-129 Order Key** | firingの「order key」は round かける 1000000000000000 たす first snap position かける 100000000 たす kind sort order かける 10000000 たす second が空である場合は 0、それ以外の場合は second snap position として計算されます。 |
-| **DR-130 Is Chosen** | 次のすべてが成り立つ: fired unit が 1 である、フラグ「target is conclusion」が設定されている、およびorder key が target first fired order key である場合、firingは「Chosen」と見なされます。 |
-| **DR-131 Card Text** | Firingの「card text」は、次の優先順位で決まります:<br>1. フラグ「chosen」が設定されている場合は 「Worked out by the 」、続いて kind wording、続いて 「 from “」、続いて first words、続いて 「”」、続いて 次のいずれかが成り立つ: kind が 「chain」 であるまたはkind が 「transitive」 である場合は 「 and “」、続いて second words、続いて 「”」、それ以外の場合は kind が 「domain」 である場合は 「 and “」、続いて first property、続いて 「 has domain 」、続いて first property domain class、続いて 「”」、それ以外の場合は kind が 「range」 である場合は 「 and “」、続いて first property、続いて 「 has range 」、続いて first property range class、続いて 「”」、それ以外の場合は 「 and “」、続いて first property、続いて 「 is a subproperty of 」、続いて target property、続いて 「”」、続いて ピリオド;<br>2. それ以外の場合は 空文字列。 ⚠︎ 機械的 <!-- rulespeak:reword --> |
-| **DR-132 Name** | firingの「name」は firing ID と同じです。 |
-| **DR-133 Rule Enabled** | disjoint checkの「rule enabled」は、リンクされた「rule」が「Enabled」であるとき真になります。 |
-| **DR-134 First Holds** | disjoint checkの「first holds」は、リンクされた「first」が「Holds」であるとき真になります。 |
-| **DR-135 Second Holds** | disjoint checkの「second holds」は、リンクされた「second」が「Holds」であるとき真になります。 |
-| **DR-136 Subject Label** | disjoint checkの「subject label」— リンクされた「first」から取得されます。 |
-| **DR-137 Object Label** | disjoint checkの「object label」— リンクされた「first」から取得されます。 |
-| **DR-138 Violation Unit** | Disjoint checkの「violation unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「rule enabled」が設定されている、フラグ「first holds」が設定されている、およびフラグ「second holds」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-139 Alarm Text** | Disjoint checkの「alarm text」は、次の優先順位で決まります:<br>1. violation unit が 1 である場合は 「Contradiction found. 」、続いて subject label、続いて 「 is recorded as both parent and spouse of 」、続いて object label、続いて 「. Check those facts and the selected disjoint rule.」;<br>2. それ以外の場合は 空文字列。 |
-| **DR-140 Name** | disjoint checkの「name」は disjoint check ID と同じです。 |
-| **DR-141 Name** | vocabularyの「name」は label と同じです。 |
-| **DR-142 Namespace** | vocabulary linkの「namespace」— リンクされた「vocabulary」から取得されます。 |
-| **DR-143 Thing Label** | vocabulary linkの「thing label」— リンクされた「thing」から取得されます。 |
-| **DR-144 Property Label** | vocabulary linkの「property label」— リンクされた「property」から取得されます。 |
-| **DR-145 Curie** | vocabulary linkの「curie」は vocabulary、続いて 「:」、続いて local name として計算されます。 |
-| **DR-146 Term Label** | Vocabulary linkの「term label」は、次の優先順位で決まります:<br>1. thing が空である場合は property label;<br>2. それ以外の場合は thing label。 |
-| **DR-147 Name** | vocabulary linkの「name」は term label、続いて 空白 1 つ、続いて relation、続いて 空白 1 つ、続いて curie として計算されます。 |
-| **DR-148 Name** | scenarioの「name」は label と同じです。 |
-| **DR-149 Graph Has Facts to Add** | scenarioの「graph has facts to add」は、リンクされた「graph」が「Facts to Add」を持つとき真になります。 |
-| **DR-150 Is Available** | 次のいずれかが成り立つ: fact baseline が 「next」 でないまたはフラグ「graph has facts to add」が設定されている場合、scenarioは「Available」と見なされます。 |
-| **DR-151 Name** | scenario fact changeの「name」は scenario fact change ID と同じです。 |
-| **DR-152 Name** | scenario rule settingの「name」は scenario rule setting ID と同じです。 |
-| **DR-153 Name** | scenario pickの「name」は scenario pick ID と同じです。 |
-| **DR-154 Name** | scenario departureの「name」は scenario departure ID と同じです。 |
-| **DR-155 Name** | node layoutの「name」は node layout ID と同じです。 |
-| **DR-156 Name** | layout slotの「name」は layout slot ID と同じです。 |
-| **DR-157 Name** | page textの「name」は page text ID と同じです。 |
-| **DR-158 Name** | engineの「name」は label と同じです。 |
-| **DR-159 Name** | rulebook toolの「name」は label と同じです。 |
-| **DR-160 Name** | stopの「name」は label と同じです。 |
-| **DR-161 Name** | town templateの「name」は label と同じです。 |
-| **DR-162 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
-| **DR-163 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
-| **DR-164 Name** | app userの「name」は display name と同じです。 |
-| **DR-165 Name** | app roleの「name」は title と同じです。 |
-| **DR-166 Name** | townの「name」は label と同じです。 |
+| **DR-38 Name** | class definitionの「name」は class definition ID と同じです。 |
+| **DR-39 Subject Label** | statementの「subject label」— リンクされた「subject」から取得されます。 |
+| **DR-40 Property Label** | statementの「property label」— リンクされた「property」から取得されます。 |
+| **DR-41 Object Label** | statementの「object label」— リンクされた「object thing」から取得されます。 |
+| **DR-42 Property Datatype** | statementの「property datatype」— リンクされた「property」から取得されます。 |
+| **DR-43 Property Has One Current Value** | statementの「property has one current value」は、リンクされた「property」が「One Current Value」を持つとき真になります。 |
+| **DR-44 Property is Out of Ontology** | statementの「property is out of ontology」は、リンクされた「property」が「Out of Ontology」であるとき真になります。 |
+| **DR-45 Property Domain Class** | statementの「property domain class」— リンクされた「property」から取得されます。 |
+| **DR-46 Property Range Class** | statementの「property range class」— リンクされた「property」から取得されます。 |
+| **DR-47 Literal Quote** | statementの「literal quote」— リンクされた「graph」から取得されます。 |
+| **DR-48 Literal Type Marker** | statementの「literal type marker」— リンクされた「graph」から取得されます。 |
+| **DR-49 Built in Source Text** | statementの「built in source text」— リンクされた「graph」から取得されます。 |
+| **DR-50 User Source Text** | statementの「user source text」— リンクされた「graph」から取得されます。 |
+| **DR-51 Next Fact Sort Order** | statementの「next fact sort order」— リンクされた「graph」から取得されます。 |
+| **DR-52 Is Literal** | object thing が空である場合、statementは「Literal」と見なされます。 |
+| **DR-53 Object Text** | Statementの「object text」は、次の優先順位で決まります:<br>1. object thing が空である場合は object value;<br>2. それ以外の場合は object label。 |
+| **DR-54 Name** | statementの「name」は subject label、続いて 空白 1 つ、続いて property label、続いて 空白 1 つ、続いて object text として計算されます。 |
+| **DR-55 Words** | statementの「words」は subject label、続いて 空白 1 つ、続いて property label、続いて 空白 1 つ、続いて object thing が空である場合は literal quote、続いて object value、続いて literal quote、続いて literal type marker、続いて property datatype、それ以外の場合は object label として計算されます。 ⚠︎ 機械的 <!-- rulespeak:reword --> |
+| **DR-56 Source** | Statementの「source」は、次の優先順位で決まります:<br>1. フラグ「built in」が設定されている場合は built in source text;<br>2. それ以外の場合は user source text。 |
+| **DR-57 Subject Property Key** | statementの「subject property key」は subject、続いて 「|」、続いて property として計算されます。 |
+| **DR-58 Latest Sibling Activation Seq** | statementの「latest sibling activation seq」は statementに関連する「statements」全体での「activation seq」の最大値 です。 |
+| **DR-59 Is in Effect When Stated** | 次のすべてが成り立つ: activation seq が 0 より大きいおよび次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect When Stated」と見なされます。 |
+| **DR-60 Is in Effect** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「property is out of ontology」が設定されていない、および次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect」と見なされます。 |
+| **DR-61 Listed Unit** | Statementの「listed unit」は、次の優先順位で決まります:<br>1. フラグ「listed」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-62 In Effect Unit** | Statementの「in effect unit」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-63 Listed Off Unit** | Statementの「listed off unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「listed」が設定されているおよびフラグ「in effect」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-64 Is Next to Add** | 次のすべてが成り立つ: listed off unit が 1 であるおよびsort order が next fact sort order である場合、statementは「Next to Add」と見なされます。 |
+| **DR-65 Count of Firings in Round1** | statementの「count of firings in round1」は statementに関連する「firings」全体での「fired in round1 unit」の合計 です。 |
+| **DR-66 Holds After Round1** | 次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round1 が 0 より大きい場合、statementは「After Round1」を満たすと見なされます。 |
+| **DR-67 Count of Firings in Round2** | statementの「count of firings in round2」は statementに関連する「firings」全体での「fired in round2 unit」の合計 です。 |
+| **DR-68 Holds After Round2** | 次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round2 が 0 より大きい場合、statementは「After Round2」を満たすと見なされます。 |
+| **DR-69 Count of Firings in Round3** | statementの「count of firings in round3」は statementに関連する「firings」全体での「fired in round3 unit」の合計 です。 |
+| **DR-70 Holds** | 次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round3 が 0 より大きい場合、statementは「」を満たすと見なされます。 |
+| **DR-71 Is Conclusion** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「in effect」が設定されていない場合、statementは「Conclusion」と見なされます。 |
+| **DR-72 Holds Unit** | Statementの「holds unit」は、次の優先順位で決まります:<br>1. フラグ「holds」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-73 Conclusion Unit** | Statementの「conclusion unit」は、次の優先順位で決まります:<br>1. フラグ「conclusion」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-74 Concluded Round** | Statementの「concluded round」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は 0;<br>2. フラグ「holds after round1」が設定されている場合は 1;<br>3. フラグ「holds after round2」が設定されている場合は 2;<br>4. フラグ「holds」が設定されている場合は 3;<br>5. それ以外の場合は 0。 |
+| **DR-75 Ancestor Unit** | Statementの「ancestor unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「isAncestorOf」 である場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-76 Parent Unit** | Statementの「parent unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「isParentOf」 である場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-77 Grandparent Unit** | Statementの「grandparent unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「isGrandparentOf」 である場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-78 Place Unit** | Statementの「place unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「holds」が設定されているおよびproperty が 「attends」 である場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-79 First Round One Order Key** | statementの「first round one order key」は statementの「firings」のうち「Round One Single Fired Unit」であるものについての「round one order key」の最小値 です。 |
+| **DR-80 Snap Position** | Statementの「snap position」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は sort order;<br>2. first round one order key が 0 より大きい場合は 100000 たす first round one order key;<br>3. フラグ「holds」が設定されている場合は concluded round かける 1000000 たす sort order;<br>4. それ以外の場合は 0。 |
+| **DR-81 First Fired Order Key** | statementの「first fired order key」は statementの「firings」のうち「Fired Unit」であるものについての「order key」の最小値 です。 |
+| **DR-82 Subject Node Key** | statementの「subject node key」は subject と同じです。 |
+| **DR-83 Object Node Key** | Statementの「object node key」は、次の優先順位で決まります:<br>1. object thing が空である場合は 「literal|」、続いて object value、続いて 「|」、続いて property datatype;<br>2. それ以外の場合は object thing。 |
+| **DR-84 Object Thing Node Kind** | statementの「object thing node kind」— リンクされた「object thing」から取得されます。 |
+| **DR-85 Object Node Kind** | Statementの「object node kind」は、次の優先順位で決まります:<br>1. object thing が空である場合は 「value」;<br>2. それ以外の場合は object thing node kind。 |
+| **DR-86 Object Value Node Label** | statementの「object value node label」— リンクされた「property」から取得されます。 |
+| **DR-87 Count of Violations As First** | statementの「count of violations as first」は statementに関連する「disjoint checks」全体での「violation unit」の合計 です。 |
+| **DR-88 Count of Violations As Second** | statementの「count of violations as second」は statementに関連する「disjoint checks」全体での「violation unit」の合計 です。 |
+| **DR-89 Is in Contradiction** | 次のいずれかが成り立つ: count of violations as first が 0 より大きいまたはcount of violations as second が 0 より大きい場合、statementは「In Contradiction」と見なされます。 |
+| **DR-90 Count of Pending Firings** | statementの「count of pending firings」は statementに関連する「firings」全体での「pending unit」の合計 です。 |
+| **DR-91 Pending Unit** | Statementの「pending unit」は、次の優先順位で決まります:<br>1. count of pending firings が 0 より大きい場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-92 Rule Enabled** | firingの「rule enabled」は、リンクされた「rule」が「Enabled」であるとき真になります。 |
+| **DR-93 Kind Wording** | firingの「kind wording」— リンクされた「kind」から取得されます。 |
+| **DR-94 Kind Sort Order** | firingの「kind sort order」— リンクされた「kind」から取得されます。 |
+| **DR-95 Target Subject Label** | firingの「target subject label」— リンクされた「target」から取得されます。 |
+| **DR-96 Target Property Label** | firingの「target property label」— リンクされた「target」から取得されます。 |
+| **DR-97 Target Object Text** | firingの「target object text」— リンクされた「target」から取得されます。 |
+| **DR-98 Target is Conclusion** | firingの「target is conclusion」は、リンクされた「target」が「Conclusion」であるとき真になります。 |
+| **DR-99 Target Subject Node Key** | firingの「target subject node key」— リンクされた「target」から取得されます。 |
+| **DR-100 Target Object Node Key** | firingの「target object node key」— リンクされた「target」から取得されます。 |
+| **DR-101 Target First Fired Order Key** | firingの「target first fired order key」— リンクされた「target」から取得されます。 |
+| **DR-102 First Words** | firingの「first words」— リンクされた「first」から取得されます。 |
+| **DR-103 Second Words** | firingの「second words」— リンクされた「second」から取得されます。 |
+| **DR-104 First is in Effect** | firingの「first is in effect」は、リンクされた「first」が「In Effect」であるとき真になります。 |
+| **DR-105 First Property** | firingの「first property」— リンクされた「first」から取得されます。 |
+| **DR-106 First Property Domain Class** | firingの「first property domain class」— リンクされた「first」から取得されます。 |
+| **DR-107 First Property Range Class** | firingの「first property range class」— リンクされた「first」から取得されます。 |
+| **DR-108 First Sort Order** | firingの「first sort order」— リンクされた「first」から取得されます。 |
+| **DR-109 Second is in Effect** | firingの「second is in effect」は、リンクされた「second」が「In Effect」であるとき真になります。 |
+| **DR-110 First Holds After Round1** | firingの「first holds after round1」は、リンクされた「first」が「Holds After Round1」であるとき真になります。 |
+| **DR-111 Second Holds After Round1** | firingの「second holds after round1」は、リンクされた「second」が「Holds After Round1」であるとき真になります。 |
+| **DR-112 First Holds After Round2** | firingの「first holds after round2」は、リンクされた「first」が「Holds After Round2」であるとき真になります。 |
+| **DR-113 Second Holds After Round2** | firingの「second holds after round2」は、リンクされた「second」が「Holds After Round2」であるとき真になります。 |
+| **DR-114 First Holds** | firingの「first holds」は、リンクされた「first」が「Holds」であるとき真になります。 |
+| **DR-115 Second Holds** | firingの「second holds」は、リンクされた「second」が「Holds」であるとき真になります。 |
+| **DR-116 Target Holds** | firingの「target holds」は、リンクされた「target」が「Holds」であるとき真になります。 |
+| **DR-117 Target Property** | firingの「target property」— リンクされた「target」から取得されます。 |
+| **DR-118 Target Property is Out of Ontology** | firingの「target property is out of ontology」は、リンクされた「target」が「Out of Ontology」であるとき真になります。 |
+| **DR-119 Applies** | 次のすべてが成り立つ: フラグ「rule enabled」が設定されているおよびフラグ「target property is out of ontology」が設定されていない場合、firingは「」を満たすと見なされます。 |
+| **DR-120 First Snap Position** | firingの「first snap position」— リンクされた「first」から取得されます。 |
+| **DR-121 Second Snap Position** | firingの「second snap position」— リンクされた「second」から取得されます。 |
+| **DR-122 Fired in Round1 Unit** | Firingの「fired in round1 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first is in effect」が設定されている、および次のいずれかが成り立つ: second が空であるまたはフラグ「second is in effect」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-123 Fired in Round2 Unit** | Firingの「fired in round2 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first holds after round1」が設定されている、および次のいずれかが成り立つ: second が空であるまたはフラグ「second holds after round1」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-124 Fired in Round3 Unit** | Firingの「fired in round3 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first holds after round2」が設定されている、および次のいずれかが成り立つ: second が空であるまたはフラグ「second holds after round2」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-125 Round One Single Fired Unit** | Firingの「round one single fired unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: fired in round1 unit が 1 であるおよびsecond が空である場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-126 Round One Order Key** | firingの「round one order key」は first sort order かける 10 たす kind sort order として計算されます。 |
+| **DR-127 Pending Unit** | Firingの「pending unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「applies」が設定されている、フラグ「first holds」が設定されている、次のいずれかが成り立つ: second が空であるまたはフラグ「second holds」が設定されている、およびフラグ「target holds」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-128 Fired Unit** | firingの「fired unit」は fired in round3 unit と同じです。 |
+| **DR-129 Round** | Firingの「round」は、次の優先順位で決まります:<br>1. fired in round1 unit が 1 である場合は 1;<br>2. fired in round2 unit が 1 である場合は 2;<br>3. fired in round3 unit が 1 である場合は 3;<br>4. それ以外の場合は 0。 |
+| **DR-130 Order Key** | firingの「order key」は round かける 1000000000000000 たす first snap position かける 100000000 たす kind sort order かける 10000000 たす second が空である場合は 0、それ以外の場合は second snap position として計算されます。 |
+| **DR-131 Is Chosen** | 次のすべてが成り立つ: fired unit が 1 である、フラグ「target is conclusion」が設定されている、およびorder key が target first fired order key である場合、firingは「Chosen」と見なされます。 |
+| **DR-132 Card Text** | Firingの「card text」は、次の優先順位で決まります:<br>1. フラグ「chosen」が設定されている場合は 「Worked out by the 」、続いて kind wording、続いて 「 from “」、続いて first words、続いて 「”」、続いて 次のいずれかが成り立つ: kind が 「chain」 であるまたはkind が 「transitive」 である場合は 「 and “」、続いて second words、続いて 「”」、それ以外の場合は kind が 「domain」 である場合は 「 and “」、続いて first property、続いて 「 has domain 」、続いて first property domain class、続いて 「”」、それ以外の場合は kind が 「range」 である場合は 「 and “」、続いて first property、続いて 「 has range 」、続いて first property range class、続いて 「”」、それ以外の場合は 「 and “」、続いて first property、続いて 「 is a subproperty of 」、続いて target property、続いて 「”」、続いて ピリオド;<br>2. それ以外の場合は 空文字列。 ⚠︎ 機械的 <!-- rulespeak:reword --> |
+| **DR-133 Name** | firingの「name」は firing ID と同じです。 |
+| **DR-134 Rule Enabled** | disjoint checkの「rule enabled」は、リンクされた「rule」が「Enabled」であるとき真になります。 |
+| **DR-135 First Holds** | disjoint checkの「first holds」は、リンクされた「first」が「Holds」であるとき真になります。 |
+| **DR-136 Second Holds** | disjoint checkの「second holds」は、リンクされた「second」が「Holds」であるとき真になります。 |
+| **DR-137 Subject Label** | disjoint checkの「subject label」— リンクされた「first」から取得されます。 |
+| **DR-138 Object Label** | disjoint checkの「object label」— リンクされた「first」から取得されます。 |
+| **DR-139 Violation Unit** | Disjoint checkの「violation unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「rule enabled」が設定されている、フラグ「first holds」が設定されている、およびフラグ「second holds」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-140 Alarm Text** | Disjoint checkの「alarm text」は、次の優先順位で決まります:<br>1. violation unit が 1 である場合は 「Contradiction found. 」、続いて subject label、続いて 「 is recorded as both parent and spouse of 」、続いて object label、続いて 「. Check those facts and the selected disjoint rule.」;<br>2. それ以外の場合は 空文字列。 |
+| **DR-141 Name** | disjoint checkの「name」は disjoint check ID と同じです。 |
+| **DR-142 Name** | vocabularyの「name」は label と同じです。 |
+| **DR-143 Namespace** | vocabulary linkの「namespace」— リンクされた「vocabulary」から取得されます。 |
+| **DR-144 Thing Label** | vocabulary linkの「thing label」— リンクされた「thing」から取得されます。 |
+| **DR-145 Property Label** | vocabulary linkの「property label」— リンクされた「property」から取得されます。 |
+| **DR-146 Curie** | vocabulary linkの「curie」は vocabulary、続いて 「:」、続いて local name として計算されます。 |
+| **DR-147 Term Label** | Vocabulary linkの「term label」は、次の優先順位で決まります:<br>1. thing が空である場合は property label;<br>2. それ以外の場合は thing label。 |
+| **DR-148 Name** | vocabulary linkの「name」は term label、続いて 空白 1 つ、続いて relation、続いて 空白 1 つ、続いて curie として計算されます。 |
+| **DR-149 Name** | scenarioの「name」は label と同じです。 |
+| **DR-150 Graph Has Facts to Add** | scenarioの「graph has facts to add」は、リンクされた「graph」が「Facts to Add」を持つとき真になります。 |
+| **DR-151 Is Available** | 次のいずれかが成り立つ: fact baseline が 「next」 でないまたはフラグ「graph has facts to add」が設定されている場合、scenarioは「Available」と見なされます。 |
+| **DR-152 Name** | scenario fact changeの「name」は scenario fact change ID と同じです。 |
+| **DR-153 Name** | scenario rule settingの「name」は scenario rule setting ID と同じです。 |
+| **DR-154 Name** | scenario pickの「name」は scenario pick ID と同じです。 |
+| **DR-155 Name** | scenario departureの「name」は scenario departure ID と同じです。 |
+| **DR-156 Name** | node layoutの「name」は node layout ID と同じです。 |
+| **DR-157 Name** | layout slotの「name」は layout slot ID と同じです。 |
+| **DR-158 Name** | page textの「name」は page text ID と同じです。 |
+| **DR-159 Name** | engineの「name」は label と同じです。 |
+| **DR-160 Name** | rulebook toolの「name」は label と同じです。 |
+| **DR-161 Name** | stopの「name」は label と同じです。 |
+| **DR-162 Name** | town templateの「name」は label と同じです。 |
+| **DR-163 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
+| **DR-164 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
+| **DR-165 Name** | app userの「name」は display name と同じです。 |
+| **DR-166 Name** | app roleの「name」は title と同じです。 |
+| **DR-167 Name** | townの「name」は label と同じです。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1539,6 +1573,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **PortraitAliases.Name** | 数式 | `PortraitAliasId` |
 | **Properties.Name** | 数式 | `Label` |
 | **PropertyAxioms.Name** | 数式 | `PropertyAxiomId` |
+| **ClassDefinitions.Name** | 数式 | `ClassDefinitionId` |
 | **Statements.SubjectLabel** | 参照 | `Lookup(Things.Label via Subject)` |
 | **Statements.PropertyLabel** | 参照 | `Lookup(Properties.Label via Property)` |
 | **Statements.ObjectLabel** | 参照 | `Lookup(Things.Label via ObjectThing)` |

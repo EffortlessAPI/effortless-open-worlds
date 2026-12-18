@@ -106,6 +106,51 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
 - `node --test testing/app/town-files.test.mjs` holds the files, the round trip, what is carried and the default;
   `testing/app/street.test.mjs` holds "a thing of a class the street does not draw".
 
+## One stored rulebook; the town as tables is written by the platform (2026-12-18)
+
+Owner, 2026-12-17: "The idea that rules are tracked twice is the opposite of what we are going for"; the mapping between
+the forms is to be platform tooling, for any rulebook, with "NO CHEATING"; and of the town as tables: generate real
+formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated") says what is done and what is next.
+
+- **What is saved is ONE rulebook's rows**: `effortless-rulebook/effortless-rulebook.json`, the ontology form. A version,
+  its hash, Undo, a town file laid over the build: all of them are its stored rows. A rule is a row of it (an axiom, a
+  rule's switch, a property's place in the ontology, a class definition). Every other form is computed from those rows.
+- **`town-tables/` is a build output, never edited**: the step `towntables` runs the catalog's `rulebook-to-ontology`
+  with `-p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true` on the stored
+  rulebook and writes `town-tables/effortless-rulebook.rulebook.json`: `Individuals`, a table for each property, and
+  the formulas that conclude what the axioms state (`reasoning.py` of the tool; its runtime is in `app/platform/`).
+  Every fact of a property is one row of the property's own table with one field that says it holds; the transitive
+  rule is the rulebook's `closure` field (no rounds, any depth); the one row of `Reasoning` has a switch for each rule
+  and each property and the totals, set from the stored rulebook's `Rules.IsEnabled` and `Properties.IsOutOfOntology`.
+  `town-tables/engine/` is its TypeScript engine and `town-tables/workbook/` the same formulas as a workbook.
+- **`ERBFactSources` and `ERBCheckSources` are the contract** (tables of the generated rulebook): which table and
+  field hold each kind of fact, which field says it was stated or is a conclusion, where each contradiction is
+  reported. Whatever reads the generated tables reads those rows and names no table. It is what the hand-written
+  model's `FactPatterns` said by hand.
+- **A defined class is a row of `ClassDefinitions`** (a table of the stored rulebook since this date): Big school,
+  At a big school, Empty building. The columns are OWL's (`IntersectionOf`, `OnProperty`, `OnInverse`, `HasValue`,
+  `SomeValuesFrom`, `MinCount`, `OnClass`) and two that OWL cannot say: `MinCountFrom` names the setting that holds the
+  number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
+  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). A new defined class is
+  a row there, never a formula typed anywhere.
+- **The hand-written model is still what the stops show** (`talismans-southpark-sdlaf/`, `app/lib/sdlaf.mjs`,
+  `FactPatterns`): the street, the Postgres tables, the rulebook editor, Excel and Docs. Its rows were always re-made
+  from the stored rulebook; its schema and formulas are the rules a second time, and they go once the pages read the
+  generated tables. Until then never add a rule to it that the stored rulebook does not say as a row: add the row, and
+  let the test below hold the two together.
+- **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
+  committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
+  engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the
+  tables written back as OWL are the same ontology; the defined classes are the hand-written model's at every
+  setting; and the same on each built-in town, whose tables are written and compiled for it (that last test calls
+  the catalog and takes a few minutes). The tool's own tests (`Versioned-Stable-SSoTme-Tools`,
+  `rulebook-to-ontology/tests/test_reasoning.py`) hold the formulas to owlrl and HermiT on random ontologies.
+- **A step's folder is never named after a conformance substrate** (`xlsx`, `owl`, `python`...): `owl.test.mjs` refuses
+  it, because the harness would grade that substrate against this project. The tables' workbook is `workbook/`.
+- **A carried kind of link gets its rules in the tables**: there every property is a table like any other, so a
+  symmetric kind somebody brings is mirrored once it is switched into the ontology. The stored rulebook's own engine
+  still concludes nothing for a carried kind (it has no candidate rows); where the two differ, the tables are right.
+
 ## What this project is
 
 Jessica Talisman's interactive ontology explainer
@@ -403,6 +448,11 @@ them there. See "Two forms of one rulebook" in the README.
   `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
 
 ## The town model is the whole truth; her ontology is one projection of it (2026-12-02)
+
+> **2026-12-18.** What follows describes the model that was written by hand. In the running app the direction was
+> always the other way round: what is saved is the ontology-form rulebook, and this model's rows are re-made from it.
+> The model is being replaced by tables the platform writes from the stored rulebook: see "One stored rulebook; the
+> town as tables is written by the platform" above.
 
 Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`talismans-southpark-sdlaf/`) says what
 each of its tables and fields is in the ontology, in its own `ERBTables` and `ERBFields` rows (Parenthoods is the

@@ -44,6 +44,41 @@ effortless-towns:AppUsers-ej-effortlessapi.com a effortless-towns:AppUsers ;
     effortless-towns:appRole effortless-towns:AppRoles-admin ;
     effortless-towns:isActive true .
 
+# === Individuals: ClassDefinitions ===
+
+effortless-towns:BigSchool a effortless-towns:ClassDefinitions ;
+    erb:key "BigSchool" ;
+    effortless-towns:classDefinitionId "BigSchool" ;
+    effortless-towns:label "Big school" ;
+    effortless-towns:meaning "A school that at least so many students attend; how many is the town's setting." ;
+    effortless-towns:intersectionOf "School" ;
+    effortless-towns:onProperty effortless-towns:attends ;
+    effortless-towns:onInverse true ;
+    effortless-towns:minCountFrom "Graphs.BigSchoolMinSize" ;
+    effortless-towns:onClass "Student" ;
+    effortless-towns:sortOrder 1 .
+
+effortless-towns:BigSchoolStudent a effortless-towns:ClassDefinitions ;
+    erb:key "BigSchoolStudent" ;
+    effortless-towns:classDefinitionId "BigSchoolStudent" ;
+    effortless-towns:label "At a big school" ;
+    effortless-towns:meaning "Somebody who attends a big school." ;
+    effortless-towns:onProperty effortless-towns:attends ;
+    effortless-towns:someValuesFrom "BigSchool" ;
+    effortless-towns:sortOrder 2 .
+
+effortless-towns:EmptyBuilding a effortless-towns:ClassDefinitions ;
+    erb:key "EmptyBuilding" ;
+    effortless-towns:classDefinitionId "EmptyBuilding" ;
+    effortless-towns:label "Empty building" ;
+    effortless-towns:meaning "A school nobody attends, as far as the town's facts say." ;
+    effortless-towns:intersectionOf "School" ;
+    effortless-towns:onProperty effortless-towns:attends ;
+    effortless-towns:onInverse true ;
+    effortless-towns:maxCount 0 ;
+    effortless-towns:isClosedWorld true ;
+    effortless-towns:sortOrder 3 .
+
 # === Individuals: CompetencyQuestions ===
 
 effortless-towns:cq-01 a effortless-towns:CompetencyQuestions ;

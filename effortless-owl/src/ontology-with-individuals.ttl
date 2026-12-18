@@ -31,6 +31,11 @@ effortless-towns:AppUsers a owl:Class ;
     rdfs:label "AppUsers" ;
     rdfs:comment "The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own." .
 
+# === Class: ClassDefinitions ===
+effortless-towns:ClassDefinitions a owl:Class ;
+    rdfs:label "ClassDefinitions" ;
+    rdfs:comment "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else." .
+
 # === Class: CompetencyQuestions ===
 effortless-towns:CompetencyQuestions a owl:Class ;
     rdfs:label "CompetencyQuestions" ;
@@ -460,6 +465,12 @@ effortless-towns:claimPath a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ClaimPath" ;
     rdfs:comment "For jwt-claim: the claim to read, for example email or app_metadata.tenant." .
+
+effortless-towns:classDefinitionId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "ClassDefinitionId" ;
+    rdfs:comment "Key: the defined class's name, as the town's tables and pages name it (BigSchool)." .
 
 effortless-towns:clearsFormMessage a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Scenarios ;
@@ -1112,6 +1123,12 @@ effortless-towns:hasOneCurrentValue a owl:DatatypeProperty ;
     rdfs:label "HasOneCurrentValue" ;
     rdfs:comment "The page keeps one current value per person: switching a value on replaces the earlier one." .
 
+effortless-towns:hasValue a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "HasValue" ;
+    rdfs:comment "The restriction is a value: the member has this individual, or this literal, as the property's value." .
+
 effortless-towns:hash a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:RulebookVersions ;
     rdfs:range xsd:string ;
@@ -1188,6 +1205,12 @@ effortless-towns:inputName a owl:DatatypeProperty ;
     rdfs:label "InputName" ;
     rdfs:comment "How the integer check names this property's value, as in 'for grade level'." .
 
+effortless-towns:intersectionOf a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "IntersectionOf" ;
+    rdfs:comment "The classes a member must be of, comma-separated; with the restriction below, if the row has one." .
+
 effortless-towns:isAccepted a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBAcceptanceCriteria ;
     rdfs:range xsd:boolean ;
@@ -1231,6 +1254,12 @@ effortless-towns:isChosen a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsChosen" ;
     rdfs:comment "Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order." .
+
+effortless-towns:isClosedWorld a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsClosedWorld" ;
+    rdfs:comment "TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none." .
 
 effortless-towns:isComplete a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Graphs ;
@@ -1522,6 +1551,12 @@ effortless-towns:maxActivationSeq a owl:DatatypeProperty ;
     rdfs:label "MaxActivationSeq" ;
     rdfs:comment "Order 1. Highest activation number used so far." .
 
+effortless-towns:maxCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MaxCount" ;
+    rdfs:comment "A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL." .
+
 effortless-towns:maxListedSortOrder a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Graphs ;
     rdfs:range xsd:integer ;
@@ -1533,6 +1568,24 @@ effortless-towns:maxSortOrder a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "MaxSortOrder" ;
     rdfs:comment "Order 1. Highest sort order of any fact, listed or candidate." .
+
+effortless-towns:meaning a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "Meaning" ;
+    rdfs:comment "What makes somebody or something one, in a sentence." .
+
+effortless-towns:minCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MinCount" ;
+    rdfs:comment "The restriction is a least number: the member has the property to at least this many." .
+
+effortless-towns:minCountFrom a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "MinCountFrom" ;
+    rdfs:comment "The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula." .
 
 effortless-towns:minimumAmount a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ERBDiscountTiers ;
@@ -1669,6 +1722,24 @@ effortless-towns:objectValueNodeLabel a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectValueNodeLabel" ;
     rdfs:comment "Order 1. The small label under a value node." .
+
+effortless-towns:onClass a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "OnClass" ;
+    rdfs:comment "With a least or a most number: only the property's values that are of this class are counted." .
+
+effortless-towns:onInverse a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OnInverse" ;
+    rdfs:comment "TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own." .
+
+effortless-towns:onProperty a owl:ObjectProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range effortless-towns:Properties ;
+    rdfs:label "OnProperty" ;
+    rdfs:comment "The property the restriction is about." .
 
 effortless-towns:opensAlone a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Stops ;
@@ -2143,6 +2214,12 @@ effortless-towns:snapPosition a owl:DatatypeProperty ;
     rdfs:label "SnapPosition" ;
     rdfs:comment "Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round." .
 
+effortless-towns:someValuesFrom a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "SomeValuesFrom" ;
+    rdfs:comment "The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)." .
+
 effortless-towns:sortOrder a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "SortOrder" .
@@ -2543,6 +2620,12 @@ effortless-towns:AppUsers
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:admin-towns.test effortless-towns:donny-towns.test effortless-towns:AppUsers-ej-effortlessapi.com ) .
 
+effortless-towns:ClassDefinitions
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:onProperty ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:BigSchool effortless-towns:BigSchoolStudent effortless-towns:EmptyBuilding ) .
+
 effortless-towns:CompetencyQuestions
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:subject ; owl:someValuesFrom effortless-towns:Things ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2887,6 +2970,41 @@ effortless-towns:AppUsers-ej-effortlessapi.com a owl:NamedIndividual , effortles
     effortless-towns:displayName "EJ" ;
     effortless-towns:appRole effortless-towns:AppRoles-admin ;
     effortless-towns:isActive true .
+
+# === Individuals: ClassDefinitions ===
+
+effortless-towns:BigSchool a owl:NamedIndividual , effortless-towns:ClassDefinitions ;
+    erb:key "BigSchool" ;
+    effortless-towns:classDefinitionId "BigSchool" ;
+    effortless-towns:label "Big school" ;
+    effortless-towns:meaning "A school that at least so many students attend; how many is the town's setting." ;
+    effortless-towns:intersectionOf "School" ;
+    effortless-towns:onProperty effortless-towns:attends ;
+    effortless-towns:onInverse true ;
+    effortless-towns:minCountFrom "Graphs.BigSchoolMinSize" ;
+    effortless-towns:onClass "Student" ;
+    effortless-towns:sortOrder 1 .
+
+effortless-towns:BigSchoolStudent a owl:NamedIndividual , effortless-towns:ClassDefinitions ;
+    erb:key "BigSchoolStudent" ;
+    effortless-towns:classDefinitionId "BigSchoolStudent" ;
+    effortless-towns:label "At a big school" ;
+    effortless-towns:meaning "Somebody who attends a big school." ;
+    effortless-towns:onProperty effortless-towns:attends ;
+    effortless-towns:someValuesFrom "BigSchool" ;
+    effortless-towns:sortOrder 2 .
+
+effortless-towns:EmptyBuilding a owl:NamedIndividual , effortless-towns:ClassDefinitions ;
+    erb:key "EmptyBuilding" ;
+    effortless-towns:classDefinitionId "EmptyBuilding" ;
+    effortless-towns:label "Empty building" ;
+    effortless-towns:meaning "A school nobody attends, as far as the town's facts say." ;
+    effortless-towns:intersectionOf "School" ;
+    effortless-towns:onProperty effortless-towns:attends ;
+    effortless-towns:onInverse true ;
+    effortless-towns:maxCount 0 ;
+    effortless-towns:isClosedWorld true ;
+    effortless-towns:sortOrder 3 .
 
 # === Individuals: CompetencyQuestions ===
 

@@ -103,7 +103,7 @@
         "MetaKey": "ontology-tables",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]",
+        "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"ClassDefinitions\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]",
         "Name": "ontology-tables"
       },
       {

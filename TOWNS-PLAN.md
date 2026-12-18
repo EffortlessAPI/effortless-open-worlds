@@ -83,35 +83,52 @@ of a mapping the platform owns, Big school and Empty building are defined only t
 no rule there.
 
 **Where it is going.** The town as tables is written by the platform from the stored rulebook, formulas included, and
-the hand-written model, `sdlaf.mjs` and the fact rows of `FactPatterns` go.
+the hand-written model, `sdlaf.mjs` and the fact rows of `FactPatterns` go. `CLAUDE.md` ("One stored rulebook; the
+town as tables is written by the platform") is how to work on it.
 
-**Done (platform, `Versioned-Stable-SSoTme-Tools`, commits `10393076` and `4836e0f0`, not yet published to the catalog).**
-`ontology-to-rulebook -p reasoning=true` (`rulebook-to-ontology/workload/python/reasoning.py`) writes any ontology, or
-this project's stored rulebook, as ordinary tables that conclude what its axioms state: inverse, symmetric, subproperty,
-chain, transitive (the rulebook's own `closure` field, to any depth: no rounds), domain, range, subclass; one row of
-`Reasoning` switches each kind of rule; `ERBFactSources` says where each kind of fact holds (what `FactPatterns` said by
-hand); `ERBReasoningGaps` lists what no formula reads. Held to an OWL 2 RL reasoner (owlrl) fact for fact on random
-ontologies with each rule on and off (`tests/test_reasoning.py`). For the default town, written from the stored rulebook
-(239 rows, 107 KB, against 4,278 rows and 5.3 MB): the same 28 links and 15 memberships from the Postgres views, the
-TypeScript engine (6 ms), the Python engine, the stored rulebook's own answers and owlrl; and the tables give back the
-same ontology (166 triples) through `rulebook-to-ontology`.
+**Done, 2026-12-18.**
+
+- **The platform tool** (`Versioned-Stable-SSoTme-Tools`, `rulebook-to-ontology/workload/python/reasoning.py`; published
+  as `rulebook-to-ontology` v2026.12.18.0139 and `ontology-to-rulebook` v2026.12.18.0143; its runtime is in
+  `effortless-rulebooks` and in `app/platform/`). `ontology-to-rulebook -p reasoning=true` writes any ontology, or this
+  project's stored rulebook, as ordinary tables that conclude what its axioms state: inverse, symmetric, subproperty,
+  chain (also one that extends its own head: "located in, then part of"), transitive (the rulebook's own `closure`
+  field, to any depth: no rounds), domain, range, subclass, defined classes; which facts are conclusions; the checks
+  (disjoint, irreflexive, asymmetric); the totals; a switch for each rule and each property; a name on every row.
+  Every fact is one row of its property's own table. `ERBFactSources` says where each kind of fact holds (what
+  `FactPatterns` said by hand); `ERBReasoningGaps` lists what no formula reads; a recursion it cannot compute is
+  refused by name. Held to owlrl on random ontologies, fact for fact, with each rule on and off, and to HermiT for
+  the defined classes (`tests/test_reasoning.py`).
+- **The stored rulebook holds the defined classes** as rows of a new table, `ClassDefinitions`: Big school (the number
+  is the setting `Graphs.BigSchoolMinSize`), At a big school, Empty building (closed-world: a count over the facts in
+  hand, which OWL cannot say and is never written as OWL).
+- **`town-tables/` is a build output** (steps `towntables`, `towntablestypescript`, `towntablesengine`,
+  `towntablesxlsx`): the town as tables, its TypeScript engine and its workbook. For the default town it is 370 rows
+  against the stored rulebook's 4,272, and its engine answers in a few milliseconds.
+- **`testing/tables/town-tables.test.mjs`**: `town-tables/` is what the platform writes from the committed rulebook;
+  the tables conclude what the stored rulebook's own engine concludes (the rules as stored, every rule on, each of the
+  eight off) and count the same; owlrl concludes the same and the tables give back the same ontology; the defined
+  classes are the hand-written model's at every setting; and all of it on each of the five built-in towns.
 
 **Not done, in order.**
 
-1. **The tool, to what the pages need**: which facts are concluded (and by which rule) and the totals; the checks
-   (disjoint, irreflexive, asymmetric) as flags and a count; a name and labels on each row. A recursive chain
-   (`partOf` then `locatedIn` gives `locatedIn`) is refused today, about one random ontology in five.
-2. **Defined classes in the stored rulebook**: a table of the ontology form for "a big school is a school with at least
-   N students who attend it", written and read by the OWL tools, with the number a setting (a row, never a formula's
-   text, so the slider stays instant) and a closed-world definition (Empty building) said to be one.
-3. **Publish** `rulebook-to-ontology` and `ontology-to-rulebook` (the owner's yes: the catalog is production), then the
-   build takes the runtime (`-p runtime=true`).
-4. **The app on the generated tables**: the five stops read them; the rule switches and settings of the stored
-   rulebook's world row ride into `Reasoning`; the street asks by property and class through `ERBFactSources`; a kind of
-   fact added while the app runs changes the tables' schema, so the engines are made again for that ontology (the
-   TypeScript engine already reloads a rebuilt SDK). `two-rulebooks.test.mjs` becomes: the generated tables, the stored
-   rulebook and HermiT say the same.
-5. **Then delete** the hand-written model's rules, `sdlaf.mjs`, the fact rows of `FactPatterns`, and reword the README.
+1. **The app on the generated tables.** The five stops (the street, the Postgres tables, the rulebook editor, Excel,
+   Docs) still show the hand-written model. Next: a fourth form beside the three of `FORMS` in `app/server.js`, whose
+   rulebook is the tables written from the live rows and whose way back is the tables written as OWL and taken in as
+   an OWL file is; then the stops' `Form` rows move to it one at a time, Excel and Docs first. The street asks by
+   property and class through `ERBFactSources`. A kind of fact added while the app runs changes the tables' schema, so
+   their engine is made again for that ontology (the TypeScript engine already reloads a rebuilt SDK).
+2. **The defined classes in the OWL.** The stored rulebook's OWL does not say them yet (the hand-written model's does,
+   and HermiT holds it). `ontology_owl.to_owl` already writes a definition it is handed; `from_owl` has to read one
+   back, or the OWL stop's own file would be refused.
+3. **Then delete** the hand-written model's rules, `app/lib/sdlaf.mjs`, the fact rows of `FactPatterns`, and
+   `two-rulebooks.test.mjs`; reword the README and `docs/`.
+4. **The stored rulebook's own rule machinery** (candidate rows, rule applications in rounds: nine tenths of the
+   file) is then a second computation of what the tables compute. Whether it stays as the explainer's own engine or
+   goes is the owner's decision.
+5. **Wider than towns**: `ontology-to-rulebook` cannot read back the OWL of an ordinary rulebook (its rows' IRIs
+   have no name a rulebook can use), so "any rulebook as tables with reasoning" holds today for an ontology and for
+   an ontology-form rulebook.
 
 ## Towns stay small
 

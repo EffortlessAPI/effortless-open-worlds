@@ -21,7 +21,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "towns", "JsonValue": null, "Name": "model_prefix"},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note"},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Portraits are drawn by the app from each town's own description of its people and places.", "JsonValue": null, "Name": "image_credit"},
-      {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
+      {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"ClassDefinitions\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
@@ -305,6 +305,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PropertyAxiomId": "inverse:isChildOf", "Kind": "inverse", "Property": "isChildOf", "First": "isParentOf", "Second": null, "Name": "inverse:isChildOf"},
       {"PropertyAxiomId": "chain:isGrandparentOf", "Kind": "chain", "Property": "isGrandparentOf", "First": "isParentOf", "Second": "isParentOf", "Name": "chain:isGrandparentOf"},
       {"PropertyAxiomId": "subproperty:isParentOf~isAncestorOf", "Kind": "subproperty", "Property": "isParentOf", "First": "isAncestorOf", "Second": null, "Name": "subproperty:isParentOf~isAncestorOf"}
+    ]
+  },
+  "ClassDefinitions": {
+    "Description": "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.",
+    "schema": [
+      {"name": "ClassDefinitionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key: the defined class's name, as the town's tables and pages name it (BigSchool)."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The class in words."},
+      {"name": "Meaning", "datatype": "string", "type": "raw", "nullable": true, "Description": "What makes somebody or something one, in a sentence."},
+      {"name": "IntersectionOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member must be of, comma-separated; with the restriction below, if the row has one."},
+      {"name": "OnProperty", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The property the restriction is about.", "RelatedTo": "Properties"},
+      {"name": "OnInverse", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own."},
+      {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "The restriction is a value: the member has this individual, or this literal, as the property's value."},
+      {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)."},
+      {"name": "MinCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The restriction is a least number: the member has the property to at least this many."},
+      {"name": "MinCountFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula."},
+      {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "With a least or a most number: only the property's values that are of this class are counted."},
+      {"name": "MaxCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL."},
+      {"name": "IsClosedWorld", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The order the definitions are listed in."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The definition's key.", "formula": "={{ClassDefinitionId}}"}
+    ],
+    "data": [
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the town's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "SortOrder": 1, "Name": "BigSchool"},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "SortOrder": 2, "Name": "BigSchoolStudent"},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A school nobody attends, as far as the town's facts say.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 3, "Name": "EmptyBuilding"}
     ]
   },
   "Statements": {
@@ -6063,6 +6088,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A class definition's name is the same as its class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null
+      },
       "Statements.SubjectLabel": {
         "table": "Statements",
         "field": "SubjectLabel",
@@ -9968,6 +10008,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A property axiom **must** reference exactly one property.",
         "A property axiom **must** reference exactly one property as its first."
       ],
+      "ClassDefinitions": [
+        "A class definition **must** have a label."
+      ],
       "Statements": [
         "A statement **must** reference exactly one graph.",
         "A statement **must** reference exactly one thing as its subject.",
@@ -10070,6 +10113,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -10991,6 +11035,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «class definition» يطابق حقل «class definition ID» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -15026,6 +15086,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «property axiom» إلى سجل «property» واحد فقط.",
         "**يجب أن** يشير كل سجل «property axiom» إلى سجل «property» واحد فقط عبر حقل «first»."
       ],
+      "ClassDefinitions": [
+        "في كل سجل «class definition»، **يجب أن** تُحدّد قيمة حقل «label»."
+      ],
       "Statements": [
         "**يجب أن** يشير كل سجل «statement» إلى سجل «graph» واحد فقط.",
         "**يجب أن** يشير كل سجل «statement» إلى سجل «thing» واحد فقط عبر حقل «subject».",
@@ -15128,6 +15191,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -16049,6 +16113,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property Axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Eine Class Definition: Name entspricht Class Definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class Definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -20084,6 +20164,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein Property Axiom **muss** auf genau einen Property verweisen.",
         "Ein Property Axiom **muss** auf genau einen Property als seinen First verweisen."
       ],
+      "ClassDefinitions": [
+        "Eine Class Definition **muss** ein Label haben."
+      ],
       "Statements": [
         "Ein Statement **muss** auf genau einen Graph verweisen.",
         "Ein Statement **muss** auf genau einen Thing als seinen Subject verweisen.",
@@ -20186,6 +20269,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "Portrait Aliase",
       "Properties": "Property",
       "PropertyAxioms": "Property Axiom",
+      "ClassDefinitions": "Class Definition",
       "Statements": "Statement",
       "Firings": "Firing",
       "DisjointChecks": "Disjoint Check",
@@ -21107,6 +21191,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un class definition: name es igual a class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -25142,6 +25242,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un property axiom **debe** referenciar exactamente un property.",
         "Un property axiom **debe** referenciar exactamente un property como su first."
       ],
+      "ClassDefinitions": [
+        "Un class definition **debe** tener un label."
+      ],
       "Statements": [
         "Un statement **debe** referenciar exactamente un graph.",
         "Un statement **debe** referenciar exactamente un thing como su subject.",
@@ -25244,6 +25347,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -26165,6 +26269,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Une class definition : name est identique à class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -30200,6 +30320,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un property axiom **doit** référencer exactement un property.",
         "Un property axiom **doit** référencer exactement un property comme son first."
       ],
+      "ClassDefinitions": [
+        "Une class definition **doit** avoir un label."
+      ],
       "Statements": [
         "Un statement **doit** référencer exactement un graph.",
         "Un statement **doit** référencer exactement un thing comme son subject.",
@@ -30302,6 +30425,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -31223,6 +31347,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "class definition का “name” उसके “class definition ID” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -35258,6 +35398,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "property axiom को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।",
         "property axiom को अपने “first” के रूप में ठीक एक “property” का संदर्भ देना **अनिवार्य** है।"
       ],
+      "ClassDefinitions": [
+        "class definition को label रखना **अनिवार्य** है।"
+      ],
       "Statements": [
         "statement को ठीक एक “graph” का संदर्भ देना **अनिवार्य** है।",
         "statement को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
@@ -35360,6 +35503,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -36281,6 +36425,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap class definition, name sama dengan class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -40316,6 +40476,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap property axiom **harus** merujuk pada tepat satu property.",
         "Setiap property axiom **harus** merujuk pada tepat satu property sebagai first."
       ],
+      "ClassDefinitions": [
+        "Setiap class definition **harus** memiliki label."
+      ],
       "Statements": [
         "Setiap statement **harus** merujuk pada tepat satu graph.",
         "Setiap statement **harus** merujuk pada tepat satu thing sebagai subject.",
@@ -40418,6 +40581,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -41339,6 +41503,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un class definition: name è uguale a class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -45374,6 +45554,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un property axiom **deve** referenziare esattamente un property.",
         "Un property axiom **deve** referenziare esattamente un property come suo first."
       ],
+      "ClassDefinitions": [
+        "Un class definition **deve** avere un label."
+      ],
       "Statements": [
         "Un statement **deve** referenziare esattamente un graph.",
         "Un statement **deve** referenziare esattamente un thing come suo subject.",
@@ -45476,6 +45659,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -46397,6 +46581,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "class definitionの「name」は class definition ID と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -50432,6 +50632,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "property axiomは「property」をちょうど 1 件参照し**なければなりません**。",
         "property axiomは、firstとして「property」をちょうど 1 件参照し**なければなりません**。"
       ],
+      "ClassDefinitions": [
+        "class definitionは label を持た**なければなりません**。"
+      ],
       "Statements": [
         "statementは「graph」をちょうど 1 件参照し**なければなりません**。",
         "statementは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
@@ -50534,6 +50737,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -51455,6 +51659,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘class definition’ 레코드의 ‘name’ 값은 같은 레코드의 ‘class definition ID’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -55490,6 +55710,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘property axiom’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘property axiom’ 레코드는 ‘first’ 필드를 통해 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
+      "ClassDefinitions": [
+        "‘class definition’ 레코드는 ‘label’ 값을 포함**해야 합니다**."
+      ],
       "Statements": [
         "‘statement’ 레코드는 ‘graph’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘statement’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -55592,6 +55815,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -56513,6 +56737,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een class definition: name is gelijk aan class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -60548,6 +60788,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een property axiom **moet** naar precies één property verwijzen.",
         "Een property axiom **moet** naar precies één property verwijzen als zijn first."
       ],
+      "ClassDefinitions": [
+        "Een class definition **moet** een label hebben."
+      ],
       "Statements": [
         "Een statement **moet** naar precies één graph verwijzen.",
         "Een statement **moet** naar precies één thing verwijzen als zijn subject.",
@@ -60650,6 +60893,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -61571,6 +61815,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um class definition: name é igual a class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -65606,6 +65866,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um property axiom **deve** referenciar exatamente um property.",
         "Um property axiom **deve** referenciar exatamente um property como seu first."
       ],
+      "ClassDefinitions": [
+        "Um class definition **deve** ter um label."
+      ],
       "Statements": [
         "Um statement **deve** referenciar exatamente um graph.",
         "Um statement **deve** referenciar exatamente um thing como seu subject.",
@@ -65708,6 +65971,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -66629,6 +66893,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Class definition: «name» совпадает с class definition ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -70664,6 +70944,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Property axiom **обязан** ссылаться ровно на один «property».",
         "Property axiom **обязан** ссылаться ровно на один «property» в роли «first»."
       ],
+      "ClassDefinitions": [
+        "Class definition **обязан** иметь label."
+      ],
       "Statements": [
         "Statement **обязан** ссылаться ровно на один «graph».",
         "Statement **обязан** ссылаться ровно на один «thing» в роли «subject».",
@@ -70766,6 +71049,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -71687,6 +71971,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“class definition” kaydının “name” alanı, “class definition ID” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -75722,6 +76022,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“property axiom” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.",
         "“property axiom” kaydı, “first” alanı aracılığıyla tam olarak bir “property” kaydına referans vermek **zorundadır**."
       ],
+      "ClassDefinitions": [
+        "“class definition” kaydı, “label” alanı dolu olmak **zorundadır**."
+      ],
       "Statements": [
         "“statement” kaydı, tam olarak bir “graph” kaydına referans vermek **zorundadır**.",
         "“statement” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
@@ -75824,6 +76127,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -76745,6 +77049,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi class definition có cùng giá trị với trường “class definition ID” của chính class definition đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -80780,6 +81100,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi property axiom **phải** tham chiếu đến đúng một property.",
         "Mỗi property axiom **phải** tham chiếu đến đúng một property với vai trò first."
       ],
+      "ClassDefinitions": [
+        "Mỗi class definition **phải** có label."
+      ],
       "Statements": [
         "Mỗi statement **phải** tham chiếu đến đúng một graph.",
         "Mỗi statement **phải** tham chiếu đến đúng một thing với vai trò subject.",
@@ -80882,6 +81205,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -81803,6 +82127,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Property axiom ID"
+      },
+      "ClassDefinitions.Name": {
+        "table": "ClassDefinitions",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "class definition的“name”与 class definition ID 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ClassDefinitions",
+            "field": "ClassDefinitionId",
+            "label": "class definition ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Class definition ID"
       },
       "Statements.SubjectLabel": {
         "table": "Statements",
@@ -85838,6 +86178,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "property axiom**必须**恰好引用一个“property”。",
         "property axiom**必须**恰好引用一个“property”作为其first。"
       ],
+      "ClassDefinitions": [
+        "class definition**必须**具有label。"
+      ],
       "Statements": [
         "statement**必须**恰好引用一个“graph”。",
         "statement**必须**恰好引用一个“thing”作为其subject。",
@@ -85940,6 +86283,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PortraitAliases": "portrait aliase",
       "Properties": "property",
       "PropertyAxioms": "property axiom",
+      "ClassDefinitions": "class definition",
       "Statements": "statement",
       "Firings": "firing",
       "DisjointChecks": "disjoint check",
@@ -85986,4 +86330,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "c519ef390b1bb636" };
+}, stamp: "271dcf5ca88fc34c" };

@@ -14,6 +14,9 @@
 //   the same stated facts and conclusions;
 // - an OWL 2 RL reasoner that knows nothing of rulebooks (owlrl) concludes the same, and the tables written back as
 //   OWL are the ontology the stored rulebook is;
+// - the classes the stored rulebook DEFINES (its ClassDefinitions rows: a big school, somebody at one, an empty
+//   building) are, in the tables, what the hand-written model (talismans-southpark-sdlaf/) says with formulas of its
+//   own, at every setting of "a big school has at least N students";
 // - the same on every built-in town (towns/*.town.json), each laid over this build: for those the tables' TypeScript is
 //   made by the catalog's rulebook-to-typescript, so that test needs the `effortless` command and the network.
 //
@@ -29,6 +32,7 @@ import { PROJECT, committed, committedHub, seeded } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { createEngines, ensurePythonPackages, pythonEnv } from '../../app/lib/engines.mjs';
 import { drawTown, readTownFile, townRows } from '../../app/lib/townfile.mjs';
+import { patterns, project } from '../../app/lib/sdlaf.mjs';
 
 const TABLES = 'town-tables/effortless-rulebook.rulebook.json';
 const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
@@ -89,13 +93,35 @@ function tablesSay(sdk, model) {
 
 const differ = (a, b, what) => [...[...a].filter((x) => !b.has(x)).map((x) => `only the tables: ${what} ${x}`), ...[...b].filter((x) => !a.has(x)).map((x) => `only the stored rulebook: ${what} ${x}`)];
 function same(tables, hub, where) {
-  // The stored rulebook holds facts of every kind; the tables' fact sources are the links and the classes.
-  const problems = [...differ(tables.links, hub.links, 'link'), ...differ(tables.classes, hub.classes, 'class')];
+  // The stored rulebook holds facts of every kind; the tables' fact sources are the links and the classes. Of a class
+  // the stored rulebook defines, its own engine concludes nothing (the tables do: held to the hand-written model below).
+  const rest = withoutDefined(tables), defined = tables.classes.size - rest.classes.size;
+  const problems = [...differ(rest.links, hub.links, 'link'), ...differ(rest.classes, hub.classes, 'class')];
   assert.deepEqual(problems, [], `${where}: ${problems.slice(0, 12).join('; ')}`);
-  assert.equal(tables.conclusions, hub.conclusions, `${where}: the conclusions counted`);
+  assert.equal(tables.conclusions - defined, hub.conclusions, `${where}: the conclusions counted (${defined} of the tables' are members of defined classes)`);
 }
 
-const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'typescript', 'dist', 'erb_sdk.js')).href);
+const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'engine', 'dist', 'erb_sdk.js')).href);
+
+// The classes the stored rulebook DEFINES (its ClassDefinitions rows) against the model that was written by hand
+// (talismans-southpark-sdlaf/), which computes the same three with formulas of its own. Each is named here once, with
+// the hand-written model's field for it: the last place that field is the answer key, until that model goes.
+const DEFINED = { BigSchool: 'IsBigSchool', BigSchoolStudent: 'AttendsBigSchool', EmptyBuilding: 'IsEmptyBuilding' };
+const MODEL_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
+const modelWs = new Workspace(committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json'));
+const modelEngine = createEngines({ ws: modelWs, projectDir: MODEL_DIR, repoRoot: path.resolve(PROJECT, '../..'), databaseUrl: null, engineRows: () => ws.rows('Engines') }).get('typescript');
+// What the hand-written model says of a whole version's rows: its own projection of them, computed by its own engine.
+async function handWritten(rows) {
+  const hub = new Workspace(HUB);
+  hub.replaceAll(rows);
+  const answer = await modelEngine.evaluateRows(project(hub, modelWs));
+  const table = patterns(modelWs).things.TableName, key = modelWs.tables[table].key;
+  return Object.fromEntries(Object.entries(DEFINED).map(([name, field]) => [name, new Set(answer[table].filter((r) => r[field] === true).map((r) => String(r[key])))]));
+}
+const definedBy = (classes) => Object.fromEntries(Object.keys(DEFINED).map((name) => [name, new Set([...classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)))]));
+const withSize = (rows, size) => ({ ...rows, Graphs: rows.Graphs.map((g) => ({ ...g, BigSchoolMinSize: size })) });
+// The stored rulebook's own engine concludes nothing of a defined class: what it and the tables must share is everything else.
+const withoutDefined = (said) => ({ ...said, classes: new Set([...said.classes].filter((c) => !(c.split('|')[0] in DEFINED))) });
 const withRules = (rows, change) => ({ ...rows, Rules: rows.Rules.map((r) => ({ ...r, IsEnabled: change(r) })) });
 
 test('town-tables/ is what the platform writes from the committed stored rulebook', async () => {
@@ -130,7 +156,22 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
   // No rule here concludes that a thing is linked to itself; OWL does (docs/ontologists.md), so such links are the reasoner's alone.
   const links = new Set(reasoner.links.filter(([, s, o]) => s !== o).map((l) => l.join('|')));
   assert.deepEqual(differ(tables.links, links, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), []);
-  assert.deepEqual(differ(tables.classes, new Set(reasoner.classes.map((c) => c.join('|'))), 'class').map((d) => d.replace('the stored rulebook', 'the reasoner')), []);
+  assert.deepEqual(differ(withoutDefined(tables).classes, new Set(reasoner.classes.map((c) => c.join('|'))), 'class').map((d) => d.replace('the stored rulebook', 'the reasoner')), []);
+});
+
+test('the committed town: the classes the stored rulebook defines are the hand-written model\'s, whatever the setting says', async () => {
+  const sdk = await committedSdk();
+  let members = 0;
+  for (const size of [1, 2, 3, 4, 5]) {
+    const rows = withSize(withRules(ws.data, () => true), size);
+    const { model } = await tablesOf((await stored(rows)).doc, 'committed-defined');
+    const tables = definedBy(tablesSay(sdk, model).classes), model_ = await handWritten(rows);
+    for (const name of Object.keys(DEFINED)) {
+      assert.deepEqual([...tables[name]].sort(), [...model_[name]].sort(), `${name}, when a big school has at least ${size} students`);
+      members += tables[name].size;
+    }
+  }
+  assert.ok(members > 0, 'no setting made anybody a member of a defined class: the test proves nothing');
 });
 
 test('every built-in town: its tables, written and compiled for it, conclude what the stored rulebook concludes of it', { timeout: 15 * 60 * 1000 }, async () => {
@@ -158,5 +199,11 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     }
     const reasoner = JSON.parse(await python('reasoner', from, to));
     assert.ok(reasoner.sameOntology, `${id}: the tables, written back as OWL, are not the stored rulebook's ontology: ${reasoner.differences.join('; ')}`);
+    // The defined classes, at two settings: the number is a row of the tables, so the same engine answers both.
+    for (const size of [1, 3]) {
+      const sized = withSize(withRules(rows, () => true), size);
+      const tables = definedBy(tablesSay(sdk, (await tablesOf((await stored(sized)).doc, `${id}-sized`)).model).classes), model_ = await handWritten(sized);
+      for (const name of Object.keys(DEFINED)) assert.deepEqual([...tables[name]].sort(), [...model_[name]].sort(), `${id}: ${name}, when a big school has at least ${size} students`);
+    }
   }
 });

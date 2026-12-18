@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops TownTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops TownTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
 prefixes:
   linkml: https://w3id.org/linkml/
   towns: https://effortlessapi.github.io/effortless-rulebooks/ns/towns#
@@ -59,6 +59,10 @@ classes:
         inlined_as_list: true
       PropertyAxioms:
         range: PropertyAxioms
+        multivalued: true
+        inlined_as_list: true
+      ClassDefinitions:
+        range: ClassDefinitions
         multivalued: true
         inlined_as_list: true
       Statements:
@@ -822,6 +826,60 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{PropertyAxiomId}}
+  ClassDefinitions:
+    description: 'Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL''s owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town''s tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.'
+    attributes:
+      ClassDefinitionId:
+        description: 'Key: the defined class''s name, as the town''s tables and pages name it (BigSchool).'
+        range: string
+        identifier: true
+      Label:
+        description: The class in words.
+        range: string
+        required: true
+      Meaning:
+        description: What makes somebody or something one, in a sentence.
+        range: string
+      IntersectionOf:
+        description: The classes a member must be of, comma-separated; with the restriction below, if the row has one.
+        range: string
+      OnProperty:
+        description: The property the restriction is about.
+        range: Properties
+      OnInverse:
+        description: 'TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member''s own.'
+        range: boolean
+      HasValue:
+        description: 'The restriction is a value: the member has this individual, or this literal, as the property''s value.'
+        range: string
+      SomeValuesFrom:
+        description: 'The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class).'
+        range: string
+      MinCount:
+        description: 'The restriction is a least number: the member has the property to at least this many.'
+        range: integer
+      MinCountFrom:
+        description: 'The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town''s tables get a setting of the same name, so the number is a row and changing it changes no formula.'
+        range: string
+      OnClass:
+        description: 'With a least or a most number: only the property''s values that are of this class are counted.'
+        range: string
+      MaxCount:
+        description: 'A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL.'
+        range: integer
+      IsClosedWorld:
+        description: 'TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none.'
+        range: boolean
+      SortOrder:
+        description: The order the definitions are listed in.
+        range: integer
+      Name:
+        description: Order 1. The definition's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ClassDefinitionId}}
   Statements:
     description: Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
     attributes:
