@@ -166,6 +166,8 @@ export interface ThingsRow {
   portrait: string | null;
   /** For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here. */
   sub_class_of: string | null;
+  /** For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. */
+  is_carried: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -175,6 +177,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   sort_order: "int",
   portrait: "*string",
   sub_class_of: "*string",
+  is_carried: "*bool",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -296,6 +299,70 @@ export function computeStudent(tc: StudentRow): StudentRow {
 /** Reads Student rows from a JSON array file. */
 export function loadStudentRows(file: string): StudentRow[] {
   return loadRows(file, { fields: studentFieldTypes }) as unknown as StudentRow[];
+}
+
+// =============================================================================
+// TEACHER TABLE
+// The class Teacher: one row per individual that belongs to it. Its label and place are its ERBTables row.
+// =============================================================================
+
+/** A row in the Teacher table. */
+export interface TeacherRow {
+  /** The individual (its ThingId). */
+  teacher_id: string;
+  /** The individual's row in Things. */
+  thing: string;
+  /** True when a fact states it is a Teacher. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand. */
+  is_asserted: boolean;
+  _erb_errors?: Record<string, string>;
+}
+
+const teacherFieldTypes: Record<string, FieldType> = {
+  teacher_id: "string",
+  thing: "string",
+  is_asserted: "bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeTeacher(tc: TeacherRow): TeacherRow {
+  return tc;
+}
+
+/** Reads Teacher rows from a JSON array file. */
+export function loadTeacherRows(file: string): TeacherRow[] {
+  return loadRows(file, { fields: teacherFieldTypes }) as unknown as TeacherRow[];
+}
+
+// =============================================================================
+// BANDSTAND TABLE
+// The class Bandstand: one row per individual that belongs to it. Its label and place are its ERBTables row.
+// =============================================================================
+
+/** A row in the Bandstand table. */
+export interface BandstandRow {
+  /** The individual (its ThingId). */
+  bandstand_id: string;
+  /** The individual's row in Things. */
+  thing: string;
+  /** True when a fact states it is a Bandstand. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand. */
+  is_asserted: boolean;
+  _erb_errors?: Record<string, string>;
+}
+
+const bandstandFieldTypes: Record<string, FieldType> = {
+  bandstand_id: "string",
+  thing: "string",
+  is_asserted: "bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeBandstand(tc: BandstandRow): BandstandRow {
+  return tc;
+}
+
+/** Reads Bandstand rows from a JSON array file. */
+export function loadBandstandRows(file: string): BandstandRow[] {
+  return loadRows(file, { fields: bandstandFieldTypes }) as unknown as BandstandRow[];
 }
 
 // =============================================================================
@@ -587,6 +654,102 @@ export function loadisSiblingOfRows(file: string): isSiblingOfRow[] {
 }
 
 // =============================================================================
+// TEACHES TABLE
+// teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the teaches table. */
+export interface teachesRow {
+  /** The fact: subject|property|object. */
+  teaches_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const teachesFieldTypes: Record<string, FieldType> = {
+  teaches_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeteaches(tc: teachesRow): teachesRow {
+  return tc;
+}
+
+/** Reads teaches rows from a JSON array file. */
+export function loadteachesRows(file: string): teachesRow[] {
+  return loadRows(file, { fields: teachesFieldTypes }) as unknown as teachesRow[];
+}
+
+// =============================================================================
+// ISCLASSMATEOF TABLE
+// is classmate of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the isClassmateOf table. */
+export interface isClassmateOfRow {
+  /** The fact: subject|property|object. */
+  is_classmate_of_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const isClassmateOfFieldTypes: Record<string, FieldType> = {
+  is_classmate_of_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeisClassmateOf(tc: isClassmateOfRow): isClassmateOfRow {
+  return tc;
+}
+
+/** Reads isClassmateOf rows from a JSON array file. */
+export function loadisClassmateOfRows(file: string): isClassmateOfRow[] {
+  return loadRows(file, { fields: isClassmateOfFieldTypes }) as unknown as isClassmateOfRow[];
+}
+
+// =============================================================================
+// PLAYSAT TABLE
+// plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the playsAt table. */
+export interface playsAtRow {
+  /** The fact: subject|property|object. */
+  plays_at_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const playsAtFieldTypes: Record<string, FieldType> = {
+  plays_at_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeplaysAt(tc: playsAtRow): playsAtRow {
+  return tc;
+}
+
+/** Reads playsAt rows from a JSON array file. */
+export function loadplaysAtRows(file: string): playsAtRow[] {
+  return loadRows(file, { fields: playsAtFieldTypes }) as unknown as playsAtRow[];
+}
+
+// =============================================================================
 // PORTRAITS TABLE
 // The page's Fandom portraits, including those for characters a reader may add.
 // =============================================================================
@@ -665,6 +828,8 @@ export interface ERBTablesRow {
   portrait: string | null;
   /** For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here. */
   sub_class_of: string | null;
+  /** For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has. */
+  is_carried: boolean | null;
   /** For a property: Offered in the page's Add fact form. */
   is_user_addable: boolean | null;
   /** For a property: The symmetric rule makes this link true in both directions. */
@@ -710,6 +875,7 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   label: "*string",
   portrait: "*string",
   sub_class_of: "*string",
+  is_carried: "*bool",
   is_user_addable: "*bool",
   is_symmetric: "*bool",
   is_transitive: "*bool",
@@ -768,6 +934,8 @@ export interface ERBFieldsRow {
   is_transitive: boolean | null;
   /** For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in. */
   is_out_of_ontology: boolean | null;
+  /** For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has. */
+  is_carried: boolean | null;
   /** For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other). */
   pick_group: string | null;
   /** For a property: Position in the Add fact form's property list. */
@@ -808,6 +976,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   is_symmetric: "*bool",
   is_transitive: "*bool",
   is_out_of_ontology: "*bool",
+  is_carried: "*bool",
   pick_group: "*string",
   sort_order: "*int",
   value_node_label: "*string",
@@ -845,14 +1014,14 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["meta_key"], run: (tc: any) => calcGuard(tc, __meta__FieldTypes, "name", () => { tc.name = calc__meta__Name(tc as __meta__Row); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Things", file: "things", rulebookRows: 6, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf" },
-    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of"],
+  { name: "Things", file: "things", rulebookRows: 10, fields: thingsFieldTypes,
+    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried" },
+    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of", "is_carried"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Person", file: "person", rulebookRows: 2, fields: personFieldTypes,
+  { name: "Person", file: "person", rulebookRows: 8, fields: personFieldTypes,
     columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_favorite_color: "hasFavoriteColor", has_address: "hasAddress", is_juggler: "isJuggler" },
     stored: ["person_id", "thing", "is_asserted", "has_favorite_color", "has_address", "is_juggler"],
     compute: (row: any) => computePerson(row as PersonRow),
@@ -866,14 +1035,28 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Student", file: "student", rulebookRows: 2, fields: studentFieldTypes,
+  { name: "Student", file: "student", rulebookRows: 4, fields: studentFieldTypes,
     columns: { student_id: "StudentId", thing: "Thing", is_asserted: "IsAsserted", has_grade_level: "hasGradeLevel", has_role: "hasRole" },
     stored: ["student_id", "thing", "is_asserted", "has_grade_level", "has_role"],
     compute: (row: any) => computeStudent(row as StudentRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "isParentOf", file: "is_parent_of", rulebookRows: 2, fields: isParentOfFieldTypes,
+  { name: "Teacher", file: "teacher", rulebookRows: 1, fields: teacherFieldTypes,
+    columns: { teacher_id: "TeacherId", thing: "Thing", is_asserted: "IsAsserted" },
+    stored: ["teacher_id", "thing", "is_asserted"],
+    compute: (row: any) => computeTeacher(row as TeacherRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Bandstand", file: "bandstand", rulebookRows: 1, fields: bandstandFieldTypes,
+    columns: { bandstand_id: "BandstandId", thing: "Thing", is_asserted: "IsAsserted" },
+    stored: ["bandstand_id", "thing", "is_asserted"],
+    compute: (row: any) => computeBandstand(row as BandstandRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "isParentOf", file: "is_parent_of", rulebookRows: 4, fields: isParentOfFieldTypes,
     columns: { is_parent_of_id: "isParentOfId", subject: "Subject", object: "Object" },
     stored: ["is_parent_of_id", "subject", "object"],
     compute: (row: any) => computeisParentOf(row as isParentOfRow),
@@ -894,14 +1077,14 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "isFriendOf", file: "is_friend_of", rulebookRows: 1, fields: isFriendOfFieldTypes,
+  { name: "isFriendOf", file: "is_friend_of", rulebookRows: 3, fields: isFriendOfFieldTypes,
     columns: { is_friend_of_id: "isFriendOfId", subject: "Subject", object: "Object" },
     stored: ["is_friend_of_id", "subject", "object"],
     compute: (row: any) => computeisFriendOf(row as isFriendOfRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "attends", file: "attends", rulebookRows: 2, fields: attendsFieldTypes,
+  { name: "attends", file: "attends", rulebookRows: 4, fields: attendsFieldTypes,
     columns: { attends_id: "attendsId", subject: "Subject", object: "Object" },
     stored: ["attends_id", "subject", "object"],
     compute: (row: any) => computeattends(row as attendsRow),
@@ -929,14 +1112,35 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "isSiblingOf", file: "is_sibling_of", rulebookRows: 0, fields: isSiblingOfFieldTypes,
+  { name: "isSiblingOf", file: "is_sibling_of", rulebookRows: 1, fields: isSiblingOfFieldTypes,
     columns: { is_sibling_of_id: "isSiblingOfId", subject: "Subject", object: "Object" },
     stored: ["is_sibling_of_id", "subject", "object"],
     compute: (row: any) => computeisSiblingOf(row as isSiblingOfRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Portraits", file: "portraits", rulebookRows: 14, fields: portraitsFieldTypes,
+  { name: "teaches", file: "teaches", rulebookRows: 0, fields: teachesFieldTypes,
+    columns: { teaches_id: "teachesId", subject: "Subject", object: "Object" },
+    stored: ["teaches_id", "subject", "object"],
+    compute: (row: any) => computeteaches(row as teachesRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "isClassmateOf", file: "is_classmate_of", rulebookRows: 0, fields: isClassmateOfFieldTypes,
+    columns: { is_classmate_of_id: "isClassmateOfId", subject: "Subject", object: "Object" },
+    stored: ["is_classmate_of_id", "subject", "object"],
+    compute: (row: any) => computeisClassmateOf(row as isClassmateOfRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "playsAt", file: "plays_at", rulebookRows: 0, fields: playsAtFieldTypes,
+    columns: { plays_at_id: "playsAtId", subject: "Subject", object: "Object" },
+    stored: ["plays_at_id", "subject", "object"],
+    compute: (row: any) => computeplaysAt(row as playsAtRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Portraits", file: "portraits", rulebookRows: 18, fields: portraitsFieldTypes,
     columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
     stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
@@ -944,16 +1148,16 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 16, fields: eRBTablesFieldTypes,
-    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", pick_group: "PickGroup", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "pick_group", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 21, fields: eRBTablesFieldTypes,
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", pick_group: "PickGroup", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "is_carried", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "pick_group", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 102, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", pick_group: "PickGroup", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "pick_group", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 120, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
+    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],

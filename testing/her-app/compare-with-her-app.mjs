@@ -23,7 +23,7 @@ import { execFileSync } from 'node:child_process';
 import { withStudentDomain } from './lib.mjs';
 
 const APP_URL = 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/';
-const DB = process.env.DATABASE_URL || 'erb_talismans_southpark_ontology';
+const DB = process.env.DATABASE_URL || 'erb_talismans_towns';
 
 // ------------------------------------------------------------------ her page
 const res = await fetch(APP_URL);

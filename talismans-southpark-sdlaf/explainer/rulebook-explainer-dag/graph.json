@@ -10253,6 +10253,13 @@
         "IsRequired": true
       },
       {
+        "PickLinkId": "defined:isA:BigSchool|reads|setting:BigSchoolMinSize",
+        "FromPick": "defined:isA:BigSchool",
+        "Relation": "reads",
+        "ToPick": "setting:BigSchoolMinSize",
+        "IsRequired": false
+      },
+      {
         "PickLinkId": "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool",
         "FromPick": "defined:isA:BigSchoolStudent",
         "Relation": "reads",

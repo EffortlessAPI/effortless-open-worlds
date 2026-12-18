@@ -345,7 +345,7 @@ export async function townConcepts() {
       const text = await res.text();
       if (!res.ok) throw new Error(`The concept form of the tests' town could not be made: ${text}`);
       if (!JSON.parse(text).Things?.data?.length) throw new Error('The concept form of the tests\' town has no individuals');
-      const file = path.join(tempDir('southpark-town-concepts-'), 'talismans-southpark-ontology-concepts.json');
+      const file = path.join(tempDir('southpark-town-concepts-'), 'talismans-towns-concepts.json');
       fs.writeFileSync(file, text);
       townConceptFile = file;
     } finally { app.stop(); }

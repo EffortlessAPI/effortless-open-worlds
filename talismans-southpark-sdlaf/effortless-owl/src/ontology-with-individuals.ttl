@@ -2160,7 +2160,7 @@ south-park-ontology-in-sdlaf:PickGroups
 south-park-ontology-in-sdlaf:PickLinks
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:rule-domain-produces-Student south-park-ontology-in-sdlaf:rule-domain-produces-School south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding-counts-attends south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding-needs-rule-domain south-park-ontology-in-sdlaf:defined-isA-BigSchool-counts-attends south-park-ontology-in-sdlaf:defined-isA-BigSchool-needs-rule-domain south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-reads-defined-isA-BigSchool south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-needs-defined-isA-BigSchool south-park-ontology-in-sdlaf:isGrandparentOf-needs-rule-chain south-park-ontology-in-sdlaf:isGrandparentOf-reads-isParentOf south-park-ontology-in-sdlaf:isAncestorOf-needs-rule-subproperty south-park-ontology-in-sdlaf:isAncestorOf-needs-rule-transitive ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:rule-domain-produces-Student south-park-ontology-in-sdlaf:rule-domain-produces-School south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding-counts-attends south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding-needs-rule-domain south-park-ontology-in-sdlaf:defined-isA-BigSchool-counts-attends south-park-ontology-in-sdlaf:defined-isA-BigSchool-needs-rule-domain south-park-ontology-in-sdlaf:defined-isA-BigSchool-reads-setting-BigSchoolMinSize south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-reads-defined-isA-BigSchool south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-needs-defined-isA-BigSchool south-park-ontology-in-sdlaf:isGrandparentOf-needs-rule-chain south-park-ontology-in-sdlaf:isGrandparentOf-reads-isParentOf south-park-ontology-in-sdlaf:isAncestorOf-needs-rule-subproperty south-park-ontology-in-sdlaf:isAncestorOf-needs-rule-transitive ) .
 
 south-park-ontology-in-sdlaf:Portraits
     owl:hasKey ( erb:key ) .
@@ -13016,6 +13016,14 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchool-needs-rule-domain a owl:Named
     south-park-ontology-in-sdlaf:relation "needs" ;
     south-park-ontology-in-sdlaf:toPick "rule:domain" ;
     south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchool-reads-setting-BigSchoolMinSize a owl:NamedIndividual , south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:BigSchool|reads|setting:BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchool|reads|setting:BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:relation "reads" ;
+    south-park-ontology-in-sdlaf:toPick "setting:BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:isRequired false .
 
 south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-reads-defined-isA-BigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:PickLinks ;
     erb:key "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool" ;

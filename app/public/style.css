@@ -727,3 +727,6 @@ li.held { cursor: help; }
 li.held .held-note { display: block; margin: 4px 0 0 2px; font-size: 0.78rem; font-weight: 600; color: var(--alarm, #b3261e); }
 .holds-it { animation: holds-it 0.8s ease-in-out 3; border-radius: 10px; }
 @keyframes holds-it { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 3px var(--alarm, #b3261e); } }
+
+/* The setting a class reads (how many students make a school big) sits at the foot of the gear's box, there only while that class is on. */
+.props-pop .town-setting { margin: 8px 0 2px; }

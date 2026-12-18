@@ -28,7 +28,7 @@ CONCEPT_EDITOR_PG_PORT=43623
 # Without Docker each editor also runs its page's dev server, behind its UI port, on one of these.
 EDITOR_VITE_PORT=43614
 CONCEPT_EDITOR_VITE_PORT=43624
-export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_talismans_southpark_ontology}"
+export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_talismans_towns}"
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -71,10 +71,10 @@ fi
 if [[ "${1:-}" == "--concept-editor" ]]; then
   [[ -f "$PROJECT_ROOT/concept-rulebook/edit-rulebook.sh" ]] \
     || fail "The concept rulebook editor is not generated: run 'effortless build' in $PROJECT_ROOT"
-  [[ -f "$PROJECT_ROOT/concept-rulebook/talismans-southpark-ontology-concepts.json" ]] \
+  [[ -f "$PROJECT_ROOT/concept-rulebook/talismans-towns-concepts.json" ]] \
     || fail "There is no concept rulebook yet: run 'effortless build' in $PROJECT_ROOT, or Save in the app"
   printf '%s\n' "Concept rulebook editor: http://localhost:${CONCEPT_EDITOR_UI_PORT}  (API http://localhost:${CONCEPT_EDITOR_API_PORT})" \
-    "Its Save rewrites concept-rulebook/talismans-southpark-ontology-concepts.json; the app takes that file into the ontology as the rulebook's next version."
+    "Its Save rewrites concept-rulebook/talismans-towns-concepts.json; the app takes that file into the ontology as the rulebook's next version."
   run_editor "$PROJECT_ROOT/concept-rulebook" "$CONCEPT_EDITOR_API_PORT" "$CONCEPT_EDITOR_UI_PORT" "$CONCEPT_EDITOR_PG_PORT" "$CONCEPT_EDITOR_VITE_PORT"
 fi
 

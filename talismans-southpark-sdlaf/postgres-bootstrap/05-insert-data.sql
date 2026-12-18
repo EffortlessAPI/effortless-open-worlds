@@ -2818,6 +2818,9 @@ INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
 VALUES ('defined:isA:BigSchool|needs|rule:domain', 'defined:isA:BigSchool', 'needs', 'rule:domain', TRUE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
 
 INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
+VALUES ('defined:isA:BigSchool|reads|setting:BigSchoolMinSize', 'defined:isA:BigSchool', 'reads', 'setting:BigSchoolMinSize', FALSE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
+
+INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
 VALUES ('defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool', 'defined:isA:BigSchoolStudent', 'reads', 'defined:isA:BigSchool', TRUE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
 
 INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)

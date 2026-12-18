@@ -1401,6 +1401,7 @@
       {"PickLinkId": "defined:isA:EmptyBuilding|needs|rule:domain", "FromPick": "defined:isA:EmptyBuilding", "Relation": "needs", "ToPick": "rule:domain", "IsRequired": true},
       {"PickLinkId": "defined:isA:BigSchool|counts|attends", "FromPick": "defined:isA:BigSchool", "Relation": "counts", "ToPick": "attends", "IsRequired": true},
       {"PickLinkId": "defined:isA:BigSchool|needs|rule:domain", "FromPick": "defined:isA:BigSchool", "Relation": "needs", "ToPick": "rule:domain", "IsRequired": true},
+      {"PickLinkId": "defined:isA:BigSchool|reads|setting:BigSchoolMinSize", "FromPick": "defined:isA:BigSchool", "Relation": "reads", "ToPick": "setting:BigSchoolMinSize", "IsRequired": false},
       {"PickLinkId": "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "reads", "ToPick": "defined:isA:BigSchool", "IsRequired": true},
       {"PickLinkId": "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "needs", "ToPick": "defined:isA:BigSchool", "IsRequired": true},
       {"PickLinkId": "isGrandparentOf|needs|rule:chain", "FromPick": "isGrandparentOf", "Relation": "needs", "ToPick": "rule:chain", "IsRequired": true},

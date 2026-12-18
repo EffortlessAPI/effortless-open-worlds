@@ -120,3 +120,31 @@ Each step is tested and live before the next begins.
   `~/development/talismans-towns-unsaved-model-2026-12-17.json`. The owner says whether it is kept.
 - **Order changed:** the folder and the project are renamed (step 6's rename) BEFORE effortless-rulebooks' history is
   rewritten (step 5), so the sub-repo's path is not itself something to scrub.
+
+## Where it stands, 2026-12-17 evening: towns are files
+
+Built, tested and pushed (CLAUDE.md, "A town is a file, and the platform carries what it does not model", is how it
+works; `towns/README.md` is the format):
+
+- The town file, in and out (`app/lib/townfile.mjs`), portraits as descriptions (`portraits.mjs`), five built-in towns
+  listed by the rulebook's `TownTemplates`, Bremen Musician Town as version 1 and the default.
+- Carried kinds and classes (`IsCarried`), arriving switched off, with no candidate rows; the Town panel's group
+  "Carried with this town".
+- The street lists what it has no drawing for ("In town, not drawn") and never draws it as a person or a house.
+- Home: the built-in towns as templates, a town file dropped on the page, a house downloaded as a town file.
+- The names that follow the folder (database, concept file) do so everywhere.
+
+**Found on the way, and decided by it:** a town is at most 10 individuals. At 15 the build's own tools timed out
+(the rules' work grows about as the fifth power of a town's size). A larger town needs the reasoning itself reshaped
+(fewer candidates per pair, or rounds that do not count every rule application), which is its own piece of work.
+
+**Still South Park, in this repository** (the purge, step 6): the tests' town (`testing/fixtures/full-town.json`) and
+every test that names its people; the folder `talismans-southpark-sdlaf` and its `WorldCases` rows (which name Stan);
+`Scenarios`, `NodeLayouts`, `PortraitAliases` descriptions and other rows made for her page; `GraphId` `south-park`;
+the README beyond the sections the tests hold; page words; `window.southparkStreet` and the `southpark.*` browser keys;
+the namespace `docs/ns/southpark/`; this repository's history. `/v1/` and the comparison with her page go first, and
+take most of the rows above with them.
+
+**Not done:** the unofficial South Park file exists only on this machine (`towns-local/south-park.town.json`,
+git-ignored; made from the tests' town). Nothing is hosted anywhere. The copy's image (`town-copy`) was not rebuilt or
+published: a member's engine on a published stage runs the old image until the owner says to publish it.

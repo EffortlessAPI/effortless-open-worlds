@@ -96,9 +96,30 @@ rulebooks; what goes between them is the fact pattern (who there is, what is sta
 rules are on), and a test walks both through hundreds of states to hold them to the same
 conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 
+## Towns are files
+
+A town is one file, and the platform ships five of them: **Bremen Musician Town** (the town a new person starts with:
+four friends nicknamed for the donkey, the dog, the cat and the rooster of the old tale), **St. Petersburg** (Tom
+Sawyer's village), **Plainville** (drawn by chance each time), **ASCII Town** and **Emoji Town**. On the home page,
+"Design a new town from a template" offers them; any other town file is dropped anywhere on that page; and every
+house downloads as a town file again. [towns/README.md](towns/README.md) is the format.
+
+A town may say more than the platform knows, in three layers:
+
+1. **The town file** says everything that is true of the town: Ms. Carter is a Teacher, she `teaches` Donny, Donny
+   and Dax are classmates (`isClassmateOf`), the four play at the bandstand.
+2. **The rulebook** understands some kinds of fact (a parent, a school, a grade) and applies its rules to them. A kind
+   it does not understand is **carried**: kept with the town as rows like any others, listed in the Town panel under
+   "Carried with this town", switched off until somebody ticks it (then it is a plain link on the graph), and exported
+   again unchanged. No rule reads a carried kind.
+3. **The street** draws some of what the rulebook understands. The bandstand is of a class the street has no drawing
+   for, so it is listed at the side as "In town, not drawn", as what it is, and never drawn as a person or a house.
+
+So nothing a town says is lost for want of a model, and nothing is shown as something it is not.
+
 ## For ontologists
 
-This is a small ontology (six individuals, three classes, fifteen properties) held as data in one rulebook. Every
+This is a small ontology (ten individuals, five classes, 18 properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -128,7 +149,7 @@ they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL
 | A link to another vocabulary | A row of `VocabularyLinks` (`isSpouseOf rdfs:subPropertyOf schema:spouse`) |
 
 **Her terms keep her IRIs.** Her page offers a small Turtle model of its own (Person, School, `hasRole`,
-`hasGradeLevel`, `attends`, Stan and his school). Those seven terms are written here under her namespace, so every
+`hasGradeLevel`, `attends`). Those five terms are written here under her namespace, so every
 triple of her file is a triple of this one: a test downloads her page and checks that
 ([`scripts/tests/test_ontology_owl.py`](../../scripts/tests/test_ontology_owl.py)). Everything this rebuild had to
 name itself (the family properties, the other individuals) is in a namespace of its own, never coined in hers.
@@ -310,8 +331,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Six individuals are 271 candidate facts and 528 rule applications; a
-  seventh adds 99 and 289. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Ten individuals are 798 candidate facts and 2278 rule applications; an
+  eleventh adds 165 and 721. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One shared state.** Everyone using a running app sees and changes the same rows.
@@ -640,7 +661,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). A seventh name adds 99 candidate facts and 289 ways to conclude them; the count grows with
+does). An eleventh name adds 165 candidate facts and 721 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## How the model works
@@ -650,13 +671,13 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
-| `Things` | 9 | The individuals and classes; a new name becomes a row here |
-| `Portraits`, `PortraitAliases` | 14, 32 | Her Fandom portraits and the names each answers to |
-| `Properties`, `PropertyAxioms` | 15, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
-| `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
-| `Statements` | 271 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 528 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
-| `DisjointChecks` | 30 | Every pair the disjoint rule watches |
+| `Things` | 15 | The individuals and classes; a new name becomes a row here |
+| `Portraits`, `PortraitAliases` | 18, 37 | Her Fandom portraits and the names each answers to |
+| `Properties`, `PropertyAxioms` | 18, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
+| `Vocabularies`, `VocabularyLinks` | 4, 15 | The outside vocabularies, and which term IS or is linked to which of theirs |
+| `Statements` | 798 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
+| `Firings` | 2278 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `DisjointChecks` | 90 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 14, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 670 | Every string on the page and in the admin |
@@ -664,7 +685,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
-The seed data (version 1) is a town of six: 20 facts stated, with the Inverse, Symmetric and Domain and range rules on. A
+The seed data (version 1) is a town of ten: 44 facts stated, with the Inverse, Symmetric, Property chain, Domain and range, Disjoint, Subproperty, Transitive and Subclass rules on. A
 value the page keeps one of per person (grade, role) is current when it was switched on
 most recently, so switching grade 5 on puts grade 4 out of effect without deleting it.
 

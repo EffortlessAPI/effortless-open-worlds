@@ -9,7 +9,9 @@
 #   tools/build.sh            (from anywhere)
 set -euo pipefail
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DB="${SOUTHPARK_DATABASE:-erb_talismans_southpark_ontology}"
+# The database is the app's own: named for the project's folder, as app/server.js names it (erb_<folder>). Until 2026-12-17 this said the folder's old name, so after the
+# folder was renamed the script kept and put back another database's towns while the build reset the one the app reads.
+DB="${TOWNS_DATABASE:-erb_$(basename "$PROJECT" | tr '-' '_')}"
 KEPT_TABLES=(app_users towns rulebook_versions)
 fail() { echo "tools/build.sh: $*" >&2; exit 1; }
 command -v psql >/dev/null 2>&1 || fail "psql was not found on PATH"

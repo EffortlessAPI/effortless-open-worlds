@@ -31,3 +31,6 @@ app/public/town-docs/error.txt
 **/_conformance_grades.json
 **/_substrate_results.json
 app/.env.local
+
+# Towns that are somebody else's (a show, a film): files on this machine only, dropped on the home page like any town file. Never committed.
+towns-local/

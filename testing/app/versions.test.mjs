@@ -19,7 +19,7 @@ import { startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, read
 
 const HUB_NAME = 'effortless-rulebook.json';
 const MODEL_NAME = 'talismans-southpark-sdlaf-rulebook.json';
-const CONCEPT_NAME = 'talismans-southpark-ontology-concepts.json';
+const CONCEPT_NAME = 'talismans-towns-concepts.json';
 const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
 // Version 1 is the file, and its name is the file's own (a row of its __meta__): whatever the build's file is named, never a name kept here.
 const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'version-name')?.StringValue ?? null;

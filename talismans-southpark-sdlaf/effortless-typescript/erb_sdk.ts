@@ -3279,7 +3279,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc as PickGroupsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PickLinks", file: "pick_links", rulebookRows: 12, fields: pickLinksFieldTypes,
+  { name: "PickLinks", file: "pick_links", rulebookRows: 13, fields: pickLinksFieldTypes,
     columns: { pick_link_id: "PickLinkId", name: "Name", from_pick: "FromPick", relation: "Relation", to_pick: "ToPick", is_required: "IsRequired" },
     stored: ["pick_link_id", "from_pick", "relation", "to_pick", "is_required"],
     compute: (row: any) => computePickLinks(row as PickLinksRow),

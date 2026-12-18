@@ -10806,6 +10806,14 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchool-needs-rule-domain a south-par
     south-park-ontology-in-sdlaf:toPick "rule:domain" ;
     south-park-ontology-in-sdlaf:isRequired true .
 
+south-park-ontology-in-sdlaf:defined-isA-BigSchool-reads-setting-BigSchoolMinSize a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:BigSchool|reads|setting:BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchool|reads|setting:BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:relation "reads" ;
+    south-park-ontology-in-sdlaf:toPick "setting:BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:isRequired false .
+
 south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-reads-defined-isA-BigSchool a south-park-ontology-in-sdlaf:PickLinks ;
     erb:key "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool" ;
     south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool" ;

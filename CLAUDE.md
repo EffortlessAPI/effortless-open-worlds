@@ -56,6 +56,17 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   anything for a carried kind, its `symmetric` included.
 - **Somebody else's town** (South Park and the like) is a file outside this repository: `towns-local/` is git-ignored,
   and such a file is dropped on home like any other. Nothing of this repository may name it.
+- **A setting is asked for only while what reads it is on** (owner, 2026-12-17: "the dialog box will get simpler until
+  the big school specifically is enabled"): "A big school has at least N students" is in the graph's gear and the Town
+  panel only while Big school is ticked, at the FOOT of the box, so ticking it moves nothing above. Which pick reads
+  which setting is a `PickLinks` row of the town model (`defined:isA:BigSchool|reads|setting:BigSchoolMinSize`), never
+  a name in the page (`settingsHtml` in `sdlaf.js`). `testing/app/big-school-setting.test.mjs`.
+- **The project's names follow its folder** (`talismans-towns` since 2026-12-17): the app's database is
+  `erb_<folder>` (`erb_talismans_towns`; `app/server.js`, `start.sh`, `tools/build.sh`, `effortless.json`) and the
+  concept file is `<folder>-concepts.json`. Until this date the folder had been renamed while `start.sh`, the build
+  script and the build steps still said the old names, so the build reset one database and the app read another. Still
+  under the old name, each a production name that needs the owner's yes: the town model's folder
+  (`talismans-southpark-sdlaf`), the Control Plane GVC, the copy's image, the sign-in tenant and the Loops branch.
 - `node --test testing/app/town-files.test.mjs` holds the files, the round trip, what is carried and the default;
   `testing/app/street.test.mjs` holds "a thing of a class the street does not draw".
 

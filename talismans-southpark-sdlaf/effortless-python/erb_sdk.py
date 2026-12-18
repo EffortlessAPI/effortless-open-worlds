@@ -2375,7 +2375,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PickLinks', 'file': 'pick_links', 'rulebook_rows': 12, 'key': 'pick_link_id',
+    {'name': 'PickLinks', 'file': 'pick_links', 'rulebook_rows': 13, 'key': 'pick_link_id',
      'compute': compute_pick_links_fields,
      'fields': ['pick_link_id', 'name', 'from_pick', 'relation', 'to_pick', 'is_required'],
      'datatypes': {'name': 'string'},
