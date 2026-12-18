@@ -23919,6 +23919,11 @@ effortless-towns:form-switch-sdlaf a effortless-towns:PageTexts ;
     effortless-towns:pageTextId "form-switch-sdlaf" ;
     effortless-towns:text "The town as a model" .
 
+effortless-towns:form-switch-tables a effortless-towns:PageTexts ;
+    erb:key "form-switch-tables" ;
+    effortless-towns:pageTextId "form-switch-tables" ;
+    effortless-towns:text "The town as tables" .
+
 effortless-towns:versions-title a effortless-towns:PageTexts ;
     erb:key "versions-title" ;
     effortless-towns:pageTextId "versions-title" ;
@@ -27108,6 +27113,32 @@ effortless-towns:sdlaf-rulebook a effortless-towns:RulebookTools ;
     effortless-towns:linkText "Open the file" ;
     effortless-towns:sortOrder 10 ;
     effortless-towns:form "sdlaf" .
+
+effortless-towns:tables-xlsx a effortless-towns:RulebookTools ;
+    erb:key "tables-xlsx" ;
+    effortless-towns:rulebookToolId "tables-xlsx" ;
+    effortless-towns:label "Excel, both ways" ;
+    effortless-towns:adds "Export the town's tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town's facts, rule switches and settings." ;
+    effortless-towns:sortOrder 7 ;
+    effortless-towns:form "tables" .
+
+effortless-towns:tables-linkml a effortless-towns:RulebookTools ;
+    erb:key "tables-linkml" ;
+    effortless-towns:rulebookToolId "tables-linkml" ;
+    effortless-towns:label "LinkML, both ways" ;
+    effortless-towns:adds "The town's tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town's facts, rule switches and settings." ;
+    effortless-towns:sortOrder 8 ;
+    effortless-towns:form "tables" .
+
+effortless-towns:tables-rulebook a effortless-towns:RulebookTools ;
+    erb:key "tables-rulebook" ;
+    effortless-towns:rulebookToolId "tables-rulebook" ;
+    effortless-towns:label "The rulebook" ;
+    effortless-towns:adds "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand." ;
+    effortless-towns:href "/api/tables/rulebook.json" ;
+    effortless-towns:linkText "Open the file" ;
+    effortless-towns:sortOrder 10 ;
+    effortless-towns:form "tables" .
 
 # === Individuals: Rules ===
 
@@ -38973,10 +39004,10 @@ effortless-towns:excel a effortless-towns:Stops ;
     effortless-towns:number 9 ;
     effortless-towns:label "Excel" ;
     effortless-towns:chipLabel "Excel" ;
-    effortless-towns:shows "The workbook: a sheet per table, and every rule a live formula." ;
+    effortless-towns:shows "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom." ;
     effortless-towns:adds "A row or a cell, in Excel." ;
     effortless-towns:editorPath "/v2/stop-file.html?stop=excel&frame=editor" ;
-    effortless-towns:form "sdlaf" ;
+    effortless-towns:form "tables" ;
     effortless-towns:fileKind "excel" .
 
 effortless-towns:Stops-docs a effortless-towns:Stops ;
@@ -38985,10 +39016,10 @@ effortless-towns:Stops-docs a effortless-towns:Stops ;
     effortless-towns:number 10 ;
     effortless-towns:label "Docs" ;
     effortless-towns:chipLabel "Docs" ;
-    effortless-towns:shows "The rules in plain language, in 16 languages." ;
+    effortless-towns:shows "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom." ;
     effortless-towns:adds "Nothing: this stop is only read." ;
     effortless-towns:editorPath "/town-docs/documentation.html" ;
-    effortless-towns:form "sdlaf" .
+    effortless-towns:form "tables" .
 
 # === Individuals: Things ===
 

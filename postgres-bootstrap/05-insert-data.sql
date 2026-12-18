@@ -10909,6 +10909,9 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('form-switch-sdlaf', 'The town as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('form-switch-tables', 'The town as tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-title', 'Versions of the rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -12372,6 +12375,15 @@ VALUES ('sdlaf-editor', 'Rulebook editor', 'The generated editor for tables, fie
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 10, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('tables-xlsx', 'Excel, both ways', 'Export the town''s tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town''s facts, rule switches and settings.', NULL, NULL, 7, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('tables-linkml', 'LinkML, both ways', 'The town''s tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town''s facts, rule switches and settings.', NULL, NULL, 8, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('tables-rulebook', 'The rulebook', 'The town''s tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology''s axioms state. Nothing in it is written by hand.', '/api/tables/rulebook.json', 'Open the file', 10, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
 -- ----------------------------------------------------------------------------
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
 -- ----------------------------------------------------------------------------
@@ -12400,10 +12412,10 @@ INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path,
 VALUES ('rulebook', 8, 'Rulebook editor', 'Rulebook', 'The general-purpose editor every Effortless rulebook gets, on the town''s rulebook: a tool that knows nothing about the town edits it.', 'A row, a field or a formula; its own Save brings it back.', '/v1/editor.html?form=sdlaf&frame=editor', 'sdlaf', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('excel', 9, 'Excel', 'Excel', 'The workbook: a sheet per table, and every rule a live formula.', 'A row or a cell, in Excel.', '/v2/stop-file.html?stop=excel&frame=editor', 'sdlaf', 'excel', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('excel', 9, 'Excel', 'Excel', 'The town''s tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.', 'A row or a cell, in Excel.', '/v2/stop-file.html?stop=excel&frame=editor', 'tables', 'excel', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('docs', 10, 'Docs', 'Docs', 'The rules in plain language, in 16 languages.', 'Nothing: this stop is only read.', '/town-docs/documentation.html', 'sdlaf', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('docs', 10, 'Docs', 'Docs', 'The rules of the town''s tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.', 'Nothing: this stop is only read.', '/town-docs/documentation.html', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 -- ----------------------------------------------------------------------------
 -- TownTemplates: The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.

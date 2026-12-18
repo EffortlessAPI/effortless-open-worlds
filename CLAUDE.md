@@ -134,7 +134,19 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
   formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). A new defined class is
   a row there, never a formula typed anywhere.
-- **The hand-written model is still what the stops show** (`town-model/`, `app/lib/sdlaf.mjs`,
+- **The tables are a form of the running app too** (`FORMS.tables` in `app/server.js`, `app/lib/tables.mjs`): written
+  from the live rows by the platform on request (the same call as the build step; `GET /api/tables/rulebook.json`),
+  kept nowhere. Excel and LinkML go out and come back for it through the same loop as the other three forms (the jobs
+  `tables-export`, `tables-import`, `tables-linkml-export`, `tables-linkml-import`). The way back is the platform's
+  twice over: the tables are written as the ontology they state and laid over the live rows the way an OWL file is
+  (`owl.take`), and what their one `Reasoning` row says (a rule's switch, a property's place in the ontology, a
+  setting) is read by the tool's `reasoning.py said` and set on `Rules`, `Properties` and the one `Graphs` row
+  (`saidByTables`). **The Excel stop is this form's since 2026-12-18** (`Stops` row `excel`, `Form` `tables`): its
+  workbook is the generated one. The form has no rulebook editor of its own yet, so the header draws no editor link
+  for it. `node --test testing/tables/tables-form.test.mjs` holds it: the workbook unedited comes back as no change,
+  one cell edited as that one change, and a rule, a property and a setting changed in the tables' one row are the
+  stored rulebook's afterwards.
+- **The hand-written model is still what the other stops show** (`town-model/`, `app/lib/sdlaf.mjs`,
   `FactPatterns`): the street, the Postgres tables, the rulebook editor, Excel and Docs. Its rows were always re-made
   from the stored rulebook; its schema and formulas are the rules a second time, and they go once the pages read the
   generated tables. Until then never add a rule to it that the stored rulebook does not say as a row: add the row, and
@@ -829,10 +841,11 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   the town's schema changed is asked to rebuild once. Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never
   touch a real editor's database. **An editor's launcher is given the app's own `effortless` command** (`cliEnv`, as the jobs are):
   without Docker `edit-rulebook.sh --host` needs it, and a preview's trimmed PATH has none.
-- **Docs (stop 10) is the model's documentation in all 16 languages**, with the language picker: the build step
-  `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the model's rulebook and
-  writes `app/public/town-docs/` (the 25 MB `documentation.html` is not committed, like the ontology's; a published stage makes
-  it at publish because it is inside the app's folder). The model's own folder keeps its English `rulespeak.html`.
+- **Docs (stop 10) is the documentation of the town's tables in all 16 languages**, with the language picker: the build
+  step `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the tables the
+  step `towntables` wrote (`town-tables/effortless-rulebook.rulebook.json`; until 2026-12-18 on the hand-written model's
+  rulebook) and writes `app/public/town-docs/` (the large `documentation.html` is not committed, like the ontology's; a
+  published stage makes it at publish because it is inside the app's folder). The stop's form is `tables`.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`

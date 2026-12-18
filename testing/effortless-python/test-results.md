@@ -4,17 +4,17 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Fields Tested | 139910 |
-| Passed | 139910 |
+| Total Fields Tested | 139914 |
+| Passed | 139914 |
 | Failed | 0 |
 | Score | 100.0% |
-| Duration | 12s |
+| Duration | 51s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 54052 | 54052 | 100.0% |
+| Scalar (calculated) | 54056 | 54056 | 100.0% |
 | Lookup (INDEX/MATCH) | 78577 | 78577 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 7281 | 7281 | 100.0% |
 
@@ -127,7 +127,7 @@
 
 ### page_texts
 
-- Fields: 673/673 (100.0%)
+- Fields: 674/674 (100.0%)
 - Computed columns: name
 
 ### engines
@@ -137,7 +137,7 @@
 
 ### rulebook_tools
 
-- Fields: 28/28 (100.0%)
+- Fields: 31/31 (100.0%)
 - Computed columns: name
 
 ### stops

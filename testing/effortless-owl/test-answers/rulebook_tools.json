@@ -278,5 +278,35 @@
     "sort_order": 10,
     "form": "sdlaf",
     "name": "The rulebook"
+  },
+  {
+    "rulebook_tool_id": "tables-xlsx",
+    "label": "Excel, both ways",
+    "adds": "Export the town's tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town's facts, rule switches and settings.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 7,
+    "form": "tables",
+    "name": "Excel, both ways"
+  },
+  {
+    "rulebook_tool_id": "tables-linkml",
+    "label": "LinkML, both ways",
+    "adds": "The town's tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town's facts, rule switches and settings.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 8,
+    "form": "tables",
+    "name": "LinkML, both ways"
+  },
+  {
+    "rulebook_tool_id": "tables-rulebook",
+    "label": "The rulebook",
+    "adds": "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand.",
+    "href": "/api/tables/rulebook.json",
+    "link_text": "Open the file",
+    "sort_order": 10,
+    "form": "tables",
+    "name": "The rulebook"
   }
 ]

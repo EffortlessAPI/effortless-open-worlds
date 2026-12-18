@@ -2583,6 +2583,8 @@ export interface ERBFactSourcesRow {
   kind: string | null;
   /** The property or the class. */
   term: string | null;
+  /** The term in words: its label where the ontology gives one. */
+  words: string | null;
   /** The table whose rows are its facts: one row for each. */
   table_name: string | null;
   /** The field holding who the fact is said of. */
@@ -2604,6 +2606,7 @@ const eRBFactSourcesFieldTypes: Record<string, FieldType> = {
   erb_fact_source_id: "*string",
   kind: "*string",
   term: "*string",
+  words: "*string",
   table_name: "*string",
   subject_field: "*string",
   object_field: "*string",
@@ -3053,8 +3056,8 @@ export const erbTables: TableSpec[] = [
       { field: "path_end_label", target: "is_parent_of_links", ret: "object_label", key: "lower", match: "is_parent_of_links_id" },],
     aggregations: [] },
   { name: "ERBFactSources", file: "erb_fact_sources", rulebookRows: 19, fields: eRBFactSourcesFieldTypes,
-    columns: { erb_fact_source_id: "ERBFactSourceId", kind: "Kind", term: "Term", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", holds_field: "HoldsField", stated_field: "StatedField", concluded_field: "ConcludedField", rules: "Rules" },
-    stored: ["erb_fact_source_id", "kind", "term", "table_name", "subject_field", "object_field", "holds_field", "stated_field", "concluded_field", "rules"],
+    columns: { erb_fact_source_id: "ERBFactSourceId", kind: "Kind", term: "Term", words: "Words", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", holds_field: "HoldsField", stated_field: "StatedField", concluded_field: "ConcludedField", rules: "Rules" },
+    stored: ["erb_fact_source_id", "kind", "term", "words", "table_name", "subject_field", "object_field", "holds_field", "stated_field", "concluded_field", "rules"],
     compute: (row: any) => computeERBFactSources(row as ERBFactSourcesRow),
     calcs: [],
     lookups: [],

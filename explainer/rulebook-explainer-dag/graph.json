@@ -175059,6 +175059,11 @@
         "Name": "form-switch-sdlaf"
       },
       {
+        "PageTextId": "form-switch-tables",
+        "Text": "The town as tables",
+        "Name": "form-switch-tables"
+      },
+      {
         "PageTextId": "versions-title",
         "Text": "Versions of the rulebook",
         "Name": "versions-title"
@@ -177760,6 +177765,36 @@
         "SortOrder": 10,
         "Form": "sdlaf",
         "Name": "The rulebook"
+      },
+      {
+        "RulebookToolId": "tables-xlsx",
+        "Label": "Excel, both ways",
+        "Adds": "Export the town's tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town's facts, rule switches and settings.",
+        "Href": null,
+        "LinkText": null,
+        "SortOrder": 7,
+        "Form": "tables",
+        "Name": "Excel, both ways"
+      },
+      {
+        "RulebookToolId": "tables-linkml",
+        "Label": "LinkML, both ways",
+        "Adds": "The town's tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town's facts, rule switches and settings.",
+        "Href": null,
+        "LinkText": null,
+        "SortOrder": 8,
+        "Form": "tables",
+        "Name": "LinkML, both ways"
+      },
+      {
+        "RulebookToolId": "tables-rulebook",
+        "Label": "The rulebook",
+        "Adds": "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand.",
+        "Href": "/api/tables/rulebook.json",
+        "LinkText": "Open the file",
+        "SortOrder": 10,
+        "Form": "tables",
+        "Name": "The rulebook"
       }
     ]
   },
@@ -177955,10 +177990,10 @@
         "Number": 9,
         "Label": "Excel",
         "ChipLabel": "Excel",
-        "Shows": "The workbook: a sheet per table, and every rule a live formula.",
+        "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.",
         "Adds": "A row or a cell, in Excel.",
         "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor",
-        "Form": "sdlaf",
+        "Form": "tables",
         "FileKind": "excel",
         "OpensAlone": null,
         "Name": "Excel"
@@ -177968,10 +178003,10 @@
         "Number": 10,
         "Label": "Docs",
         "ChipLabel": "Docs",
-        "Shows": "The rules in plain language, in 16 languages.",
+        "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.",
         "Adds": "Nothing: this stop is only read.",
         "EditorPath": "/town-docs/documentation.html",
-        "Form": "sdlaf",
+        "Form": "tables",
         "FileKind": null,
         "OpensAlone": null,
         "Name": "Docs"

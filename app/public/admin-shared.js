@@ -105,7 +105,7 @@ window.RulebookAdmin = (function () {
   const COIN = [1, 4];
   const DOWN_THE_LINE = [3, 2, 5];
   const ALL_TABS = [...COIN, ...DOWN_THE_LINE];
-  const FORM_TAB = { ontology: 2, concept: 3, sdlaf: 4 };
+  const FORM_TAB = { ontology: 2, concept: 3, sdlaf: 4, tables: 4 };
   function steps(el, texts, current, related = 0, changed = new Set()) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
     const item = (n) => {
@@ -387,9 +387,9 @@ window.RulebookAdmin = (function () {
   // Returns { ready, engine(), defaultId(), T, say, refresh(), timing(ms) }; ready resolves once
   // the words, the engines and the state have come.
   // Each form's jobs: Excel out and in, LinkML out and in.
-  const FORM_JOBS = Object.fromEntries(Object.entries({ ontology: '', concept: 'concept-', sdlaf: 'model-' })
+  const FORM_JOBS = Object.fromEntries(Object.entries({ ontology: '', concept: 'concept-', sdlaf: 'model-', tables: 'tables-' })
     .map(([form, jobs]) => [form, ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => jobs + job)]));
-  const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
+  const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf', tables: 'form-switch-tables' };
   // What this reader last saw on each tab (the rows' revision and the file's version), for the
   // session: a tab whose rows changed since is marked.
   const SEEN = 'towns.seen';
@@ -949,8 +949,12 @@ window.RulebookAdmin = (function () {
       $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
       $('export').textContent = T('admin-export');
       $('import-text').textContent = T('admin-import');
-      $('editor').href = withFrom(editorHref(f.editor));
-      $('editor').title = editorNote(f.editor, T);
+      // A form the platform writes on request (the town as tables) has no rulebook editor of its own: no link is drawn for one.
+      $('editor').hidden = !f.editor;
+      if (f.editor) {
+        $('editor').href = withFrom(editorHref(f.editor));
+        $('editor').title = editorNote(f.editor, T);
+      }
       // More: the form's tools that are not already in the header (its editor, Excel, the tabs).
       const more = f.tools.filter((t) => t.href && t.href !== 'editor' && !/^\/(admin|concepts|sdlaf)\.html/.test(t.href) && !t.href.startsWith('/?'))
         .map((t) => ({ ...t, href: withFrom(t.href) }));

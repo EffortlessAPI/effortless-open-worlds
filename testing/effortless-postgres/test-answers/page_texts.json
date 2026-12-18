@@ -1255,6 +1255,11 @@
     "name": "form-switch-sdlaf"
   },
   {
+    "page_text_id": "form-switch-tables",
+    "text": "The town as tables",
+    "name": "form-switch-tables"
+  },
+  {
     "page_text_id": "grade-input-note",
     "text": "For has grade level, enter an integer (a number with no fractional part), such as 4 or 5. This form checks integer input as an application check. For has role, enter text such as Student. A new grade or role replaces that person\u2019s previous active value in this page\u2019s current record. Uncheck a role fact to clear it.",
     "name": "grade-input-note"

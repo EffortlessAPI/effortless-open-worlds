@@ -1090,6 +1090,11 @@
     "name": "form-switch-sdlaf"
   },
   {
+    "page_text_id": "form-switch-tables",
+    "text": "The town as tables",
+    "name": "form-switch-tables"
+  },
+  {
     "page_text_id": "versions-title",
     "text": "Versions of the rulebook",
     "name": "versions-title"

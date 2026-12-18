@@ -19,6 +19,7 @@ import { syncCandidates, KEY_PARTS, NEW_ROW, keyFor, isDerivedEntry } from './li
 import { createEdits } from './lib/edits.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
+import { createTables } from './lib/tables.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createTownOntology } from './lib/town-ontology.mjs';
 import { createDiscuss } from './lib/discuss.mjs';
@@ -92,6 +93,7 @@ const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databas
 const explainer = createExplainer({ ws, definedSwitches: () => patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => p.SwitchField) });
 const concepts = createConcepts({ ws, repoRoot: REPO });
 const owl = createOwl({ ws, concepts });
+const tables = createTables({ concepts, owl });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
@@ -605,11 +607,12 @@ app.get('/api/town-admin/changes', route(async (req) => { await takeFiles(engine
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
 app.get('/api/frame', route(async (req) => {
   const form = String(req.query.form ?? '');
-  const editor = editorOf(req);
+  // The town as tables is written by the platform on request and has no rulebook editor of its own yet (TOWNS-PLAN.md).
+  const editor = form === 'tables' ? null : editorOf(req);
   await takeFiles(engineOf(req));
   return { texts: textsOf(ws, HUB),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
-    tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion(),
+    tools: explainer.tools(form), editor: editor ? await editorState(editor) : null, ...fileState(), pending: await pendingVersion(),
     // A copy says so, and where the page that shows it lives: its header has no versions of its own to go to, and tells that page of a Save.
     copy: AS_TOWN ? { front: TOWN.front } : siteAsks(req) ? { front: frontOf(req), site: true } : null };
 }));
@@ -681,7 +684,7 @@ app.post('/api/town-admin/discard', route(() => write(async () => {
 // starts it and answers at once, GET /api/town-admin/jobs/<kind> says how it is going, and the
 // page polls that, so the page (and every other request) stays usable while it runs. One
 // job of each kind at a time; the last one's outcome stays readable until the next starts.
-const JOB_KINDS = new Set(['rebuild', ...['', 'concept-', 'model-'].flatMap((form) => ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => form + job))]);
+const JOB_KINDS = new Set(['rebuild', ...['', 'concept-', 'model-', 'tables-'].flatMap((form) => ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => form + job))]);
 const jobs = {};
 function startJob(kind, run) {
   if (jobs[kind]?.running) throw new Error(`An ${kind} is already running`);
@@ -1300,6 +1303,28 @@ app.post('/api/sdlaf/ontology/case', route(async (req) => {
 //   outside the write queue, so edits are not held up meanwhile; if the rows changed while it ran, loading its
 //   answer would undo that change, so the import refuses. Tables, fields and formulas a file changed are
 //   reported, not applied: an import loads stored rows.
+// What the one Reasoning row of the town's tables says, set on the stored rulebook's own rows: a rule's switch, a
+// property's place in the ontology, a setting of the one world row (the same name in both). Only what differs is
+// written. Which field of the tables says which is the platform's to know (reasoning.py said); the rows are ours.
+function saidByTables({ rules, properties, settings }) {
+  for (const [id, on] of Object.entries(rules)) {
+    const rule = ws.get('Rules', id);
+    if (!rule) throw new Error(`The tables switch the rule ${id}, which the rulebook's Rules table does not have`);
+    if ((rule.IsEnabled === true) !== on) explainer.switchRule(id, on);
+  }
+  for (const [id, isIn] of Object.entries(properties)) {
+    const property = ws.get('Properties', id);
+    if (!property) throw new Error(`The tables switch the property ${id}, which the rulebook's Properties table does not have`);
+    if ((property.IsOutOfOntology !== true) !== isIn) ws.patch('Properties', id, { IsOutOfOntology: !isIn });
+  }
+  const worlds = ws.rows('Graphs');
+  if (worlds.length !== 1) throw new Error(`The rulebook's Graphs table holds ${worlds.length} rows; it describes exactly one world`);
+  for (const [field, value] of Object.entries(settings)) {
+    if (!ws.tables.Graphs.byName[field]) throw new Error(`The tables have the setting ${field}, which is no field of the rulebook's one world row (Graphs)`);
+    if ((worlds[0][field] ?? null) !== (value ?? null)) ws.patch('Graphs', worlds[0][ws.tables.Graphs.key], { [field]: value });
+  }
+}
+
 const FORMS = {
   ontology: {
     jobs: '', working: 'working-rulebook.json', name: () => SLUG, engine: () => null,
@@ -1331,6 +1356,23 @@ const FORMS = {
       });
     },
   },
+  // The town as tables, written from the live rows by the platform with the formulas that conclude what the axioms
+  // state (lib/tables.mjs). What a file of them says comes back as the ontology it states, laid over the rows the way
+  // an OWL file is, and as what its one Reasoning row says: the platform reads both, and saidByTables applies the row.
+  tables: {
+    jobs: 'tables-', working: 'working-tables.json', name: () => `${SLUG}-tables`, engine: (req) => engineOf(req),
+    rulebook: (engine) => tables.rulebook(engine),
+    take(engine, file, version, words, more) {
+      return write(async () => {
+        if (ws.version !== version) throw new Error(explainer.text(words.stale));
+        const before = ws.snapshot();
+        const result = await tables.take(engine, file);
+        saidByTables(result.said);
+        town.level();
+        return { message: fill(explainer.text(words.imported), { rows: madeSince(before) }), changes: ws.changes(), imported: result.imported, schemaDiffers: [], ...more };
+      });
+    },
+  },
   // The town's model: what a file says is stated back as her facts, like any edit made on its page.
   model: {
     jobs: 'model-', working: 'working-rulebook.json', name: () => SDLAF_SLUG, engine: (req) => engineOf(req),
@@ -1348,7 +1390,7 @@ const FORMS = {
 };
 // The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved (the file page shows this first, and the file as it is
 // saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
-for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model]]) {
+for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model], ['/api/tables/rulebook.json', FORMS.tables]]) {
   app.get(route, async (req, res) => {
     try { res.type('application/json').send(layOut(JSON.parse(await form.rulebook(engineOf(req))))); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
   });
