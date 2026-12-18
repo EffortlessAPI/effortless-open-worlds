@@ -57,6 +57,36 @@
     },
     {
       "IsSSoTTranspiler": false,
+      "Name": "towntables",
+      "RelativePath": "/town-tables",
+      "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.18.0115",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-18-0115-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
+    },
+    {
+      "IsSSoTTranspiler": false,
+      "Name": "towntablestypescript",
+      "RelativePath": "/town-tables/typescript",
+      "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook.rulebook.json",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.03.2251",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "The generated tables' own TypeScript engine: what the tests compute them with."
+    },
+    {
+      "IsSSoTTranspiler": false,
+      "Name": "towntablesxlsx",
+      "RelativePath": "/town-tables/xlsx",
+      "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook.rulebook.json",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.03.2331",
+      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-03-2331-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "The generated tables as a workbook whose cells are the same formulas."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "rulebooktolinkml",
       "RelativePath": "/linkml",
       "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/effortless-rulebook.json -p data=none",
