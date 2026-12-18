@@ -1178,11 +1178,21 @@
     list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span>` +
       `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + sections.map((g) =>
       `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('') + settingsHtml();
+    // Everyone leaves town from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
+    const here = things().rows.length;
+    if (!here) gearLeaveArmed = false;
+    if (here) list.insertAdjacentHTML('beforeend', gearLeaveArmed
+      ? `<div class="join-foot armed"><span>${esc(T('leave-all-confirm', { count: here }))}</span><button type="button" class="small danger" id="props-leave-yes">${esc(T('leave-all-yes'))}</button><button type="button" class="small" id="props-leave-no">${esc(T('leave-all-cancel'))}</button></div>`
+      : `<div class="join-foot"><a href="#" class="all-leave" id="props-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`);
   }
+  let gearLeaveArmed = false;
   if (GRAPH) {
     document.addEventListener('click', (e) => {
       const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
       if (!list || !open) return;
+      if (e.target.closest('#props-leave-all')) { e.preventDefault(); gearLeaveArmed = true; renderProps(); return; }
+      if (e.target.closest('#props-leave-no')) { gearLeaveArmed = false; renderProps(); return; }
+      if (e.target.closest('#props-leave-yes')) { gearLeaveArmed = false; renderProps(); everyoneLeaves(); return; }
       if (e.target.closest('#props-open')) {
         list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
         if (!list.hidden) placeGear(list, open);

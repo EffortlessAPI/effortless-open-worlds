@@ -136,3 +136,33 @@ test('the plus\'s list ends with Everyone leaves town, which asks first and only
     await page.until(`document.getElementById('join-pop').hidden`, 'and the list goes');
   } finally { await page.close(); app.stop(); }
 });
+
+// ... and from the settings (the gear's list too; owner, 2026-12-18: "Everyone should be able to leave town from the settings page as well as the add people
+// pop up"): the same ask, the same Cancel, the same Yes.
+test('the settings\' list ends with Everyone leaves town as well, which asks first and only Yes empties the town', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 6 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/sdlaf.html?frame=graph&backend=typescript`);
+  const people = async () => (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length;
+  try {
+    await page.size(1300, 1000);
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
+    const before = await people();
+    assert.ok(before > 0);
+    await page.run(`document.getElementById('props-open').click()`);
+    await page.until(`!document.getElementById('props-pop').hidden && document.getElementById('props-leave-all')`, 'the settings, with Everyone leaves town at the foot');
+    await page.run(`document.getElementById('props-leave-all').click()`);
+    await page.until(`document.getElementById('props-leave-yes') && document.getElementById('props-leave-no')`, 'it asks first');
+    assert.equal(await page.run(`document.getElementById('props-pop').hidden`), false, 'the settings stay open while it asks');
+    assert.equal(await people(), before, 'asking takes nobody out');
+    await page.run(`document.getElementById('props-leave-no').click()`);
+    await page.until(`document.getElementById('props-leave-all') && !document.getElementById('props-leave-yes')`, 'Cancel goes back to the link');
+    assert.equal(await people(), before, 'Cancel takes nobody out');
+    await page.run(`document.getElementById('props-leave-all').click()`);
+    await page.until(`document.getElementById('props-leave-yes')`, 'asked again');
+    await page.run(`document.getElementById('props-leave-yes').click()`);
+    const until = Date.now() + 15000;
+    while (await people() && Date.now() < until) await new Promise((r) => setTimeout(r, 200));
+    assert.equal(await people(), 0, 'Yes takes everybody out of town');
+    await page.until(`!document.getElementById('props-leave-all')`, 'and with nobody in town there is nobody to send away');
+  } finally { await page.close(); app.stop(); }
+});
