@@ -4,7 +4,7 @@
 #                       on this machine (town-copy/). Build the copy's image first: docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
-# ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (town-model/), in a third
+# ./start.sh --tables-editor    the same editor on the town's tables (the Rulebook stop), in a third: on a folder the app prepares
 # (The app runs these itself when a form's "Rulebook editor" link is opened: app/server.js.)
 # An editor runs in Docker where there is docker, and without it where there is not (a published
 # site): edit-rulebook.sh --host, the same editor as this user, on the ports below, under the path
@@ -28,6 +28,11 @@ CONCEPT_EDITOR_PG_PORT=43623
 # Without Docker each editor also runs its page's dev server, behind its UI port, on one of these.
 EDITOR_VITE_PORT=43614
 CONCEPT_EDITOR_VITE_PORT=43624
+# The editor of the town's tables: the app links to its UI port and hands its database the town's rows (app/server.js reads the same names).
+TABLES_EDITOR_API_PORT="${TABLES_EDITOR_API_PORT:-43661}"
+TABLES_EDITOR_UI_PORT="${TABLES_EDITOR_UI_PORT:-43662}"
+TABLES_EDITOR_PG_PORT="${TABLES_EDITOR_PG_PORT:-43663}"
+TABLES_EDITOR_VITE_PORT="${TABLES_EDITOR_VITE_PORT:-43664}"
 export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_talismans_towns}"
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -63,9 +68,15 @@ if [[ "${1:-}" == "--editor" ]]; then
   run_editor "$PROJECT_ROOT/effortless-rulebook" "$EDITOR_API_PORT" "$EDITOR_UI_PORT" "$EDITOR_PG_PORT" "$EDITOR_VITE_PORT"
 fi
 
-if [[ "${1:-}" == "--sdlaf-editor" ]]; then
-  # The SDLAF model is a project of its own inside this one; its start.sh pins its editor's ports (43631-43633).
-  exec bash "$PROJECT_ROOT/town-model/start.sh"
+if [[ "${1:-}" == "--tables-editor" ]]; then
+  # The tables are written from the stored rulebook, so their editor runs on a copy of them in a folder of the running app's own, which the
+  # app prepares when the Rulebook stop is opened (the generated editor's files from town-tables/, and the tables as they are now).
+  TABLES_EDITOR_DIR="${TABLES_EDITOR_DIR:-$PROJECT_ROOT/.run/$PORT/tables-editor}"
+  [[ -f "$TABLES_EDITOR_DIR/edit-rulebook.sh" && -f "$TABLES_EDITOR_DIR/effortless-rulebook.rulebook.json" ]] \
+    || fail "The tables' rulebook editor has no folder yet ($TABLES_EDITOR_DIR): start the app (./start.sh) and open its Rulebook stop, which prepares it and starts this editor"
+  printf '%s\n' "Rulebook editor of the town's tables: http://localhost:${TABLES_EDITOR_UI_PORT}  (API http://localhost:${TABLES_EDITOR_API_PORT})" \
+    "Its Save rewrites $TABLES_EDITOR_DIR/effortless-rulebook.rulebook.json; the app takes what that says into the stored rulebook."
+  run_editor "$TABLES_EDITOR_DIR" "$TABLES_EDITOR_API_PORT" "$TABLES_EDITOR_UI_PORT" "$TABLES_EDITOR_PG_PORT" "$TABLES_EDITOR_VITE_PORT"
 fi
 
 if [[ "${1:-}" == "--concept-editor" ]]; then
@@ -92,7 +103,7 @@ if [[ "${1:-}" == "--front" ]]; then
     || fail "--front needs the copy's image: run 'docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .' in $PROJECT_ROOT"
   export TOWN_COPY_START="$PROJECT_ROOT/town-copy/start-copy.sh" TOWN_COPY_STOP="$PROJECT_ROOT/town-copy/stop-copy.sh"
 elif [[ -n "${1:-}" ]]; then
-  fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --sdlaf-editor]"
+  fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --tables-editor]"
 fi
 free_port "$PORT"
 [[ -d "$PROJECT_ROOT/app/node_modules" ]] || (cd "$PROJECT_ROOT/app" && npm install --no-audit --no-fund)

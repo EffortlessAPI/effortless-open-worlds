@@ -4306,11 +4306,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "hood-inconsistent", "Text": "a contradiction", "Name": "hood-inconsistent"},
       {"PageTextId": "editor-unavailable", "Text": "Not available on this site: the editor runs in Docker, which only the project's own preview has.", "Name": "editor-unavailable"},
       {"PageTextId": "editor-unavailable-page", "Text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.", "Name": "editor-unavailable-page"},
-      {"PageTextId": "file-taken-model", "Text": "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.", "Name": "file-taken-model"},
-      {"PageTextId": "file-model-waiting-unsaved", "Text": "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.", "Name": "file-model-waiting-unsaved"},
-      {"PageTextId": "file-taken-model-unsaved", "Text": "{file} was saved from the model's rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save.", "Name": "file-taken-model-unsaved"},
-      {"PageTextId": "file-model-held-base", "Text": "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.", "Name": "file-model-held-base"},
-      {"PageTextId": "file-model-refused", "Text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}", "Name": "file-model-refused"},
       {"PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete"},
       {"PageTextId": "hood-incomplete", "Text": "{count} more to conclude", "Name": "hood-incomplete"},
       {"PageTextId": "incomplete-note", "Text": "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.", "Name": "incomplete-note"},
@@ -4640,7 +4635,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-house-delete", "Text": "Delete this house", "Name": "home-house-delete"},
       {"PageTextId": "home-house-delete-confirm", "Text": "Delete house v{number} of {label}? This cannot be undone.", "Name": "home-house-delete-confirm"},
       {"PageTextId": "home-house-delete-last-confirm", "Text": "v{number} is the last house of {label}: deleting it deletes {label} too. This cannot be undone.", "Name": "home-house-delete-last-confirm"},
-      {"PageTextId": "home-house-deleted", "Text": "House v{number} of {label} is deleted.", "Name": "home-house-deleted"}
+      {"PageTextId": "home-house-deleted", "Text": "House v{number} of {label} is deleted.", "Name": "home-house-deleted"},
+      {"PageTextId": "editor-heading-tables", "Text": "The rulebook editor, on the town's tables", "Name": "editor-heading-tables"},
+      {"PageTextId": "file-taken-tables", "Text": "Rulebook v{number}: the town's tables were saved from their rulebook editor ({file}) and what they say was taken into the rulebook: {rows} of its rows changed.", "Name": "file-taken-tables"},
+      {"PageTextId": "file-tables-waiting-unsaved", "Text": "The town's tables were saved from their rulebook editor ({file}), but the town has changed here since the editor was handed it and there are unsaved changes, so the Save was not loaded by itself. Save or discard the changes here and it is taken in.", "Name": "file-tables-waiting-unsaved"},
+      {"PageTextId": "file-taken-tables-unsaved", "Text": "The town's tables were saved from their rulebook editor, which held the town as it is here, unsaved changes and all. Rows of the rulebook it changed: {rows}. Review them, then save.", "Name": "file-taken-tables-unsaved"},
+      {"PageTextId": "file-tables-held-base", "Text": "The town's tables were saved from their rulebook editor ({file}), but the editor was not handed rulebook v{number}, so loading its Save would undo what was saved since. Open the Rulebook stop again (the editor is handed the town as it is now) and make the change there.", "Name": "file-tables-held-base"},
+      {"PageTextId": "file-tables-refused", "Text": "The town's tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}", "Name": "file-tables-refused"}
     ]
   },
   "TownTexts": {
@@ -5002,7 +5003,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"TownTextId": "town-button-open", "Text": "Close the Town panel", "Name": "town-button-open"},
       {"TownTextId": "street-settings-off-count", "Text": "{count} switched off: the town still works; the street just does not draw them.", "Name": "street-settings-off-count"},
       {"TownTextId": "street-settings-turn-on", "Text": "Turn everything back on", "Name": "street-settings-turn-on"},
-      {"TownTextId": "street-settings-off-badge", "Text": "{count} switched off", "Name": "street-settings-off-badge"}
+      {"TownTextId": "street-settings-off-badge", "Text": "{count} switched off", "Name": "street-settings-off-badge"},
+      {"TownTextId": "total-stated", "Text": "Stated facts", "Name": "total-stated"},
+      {"TownTextId": "total-concluded", "Text": "Conclusions", "Name": "total-concluded"},
+      {"TownTextId": "total-contradiction", "Text": "Contradictions", "Name": "total-contradiction"},
+      {"TownTextId": "explain-icon", "Text": "Why this holds", "Name": "explain-icon"},
+      {"TownTextId": "pick-kind-value", "Text": "a value each individual says", "Name": "pick-kind-value"},
+      {"TownTextId": "link-add-property", "Text": "Add property", "Name": "link-add-property"},
+      {"TownTextId": "link-add-title", "Text": "Add a property to the town, and use it for this link", "Name": "link-add-title"},
+      {"TownTextId": "link-back", "Text": "Back", "Name": "link-back"},
+      {"TownTextId": "street-tab-ui", "Text": "UI/UX", "Name": "street-tab-ui"},
+      {"TownTextId": "street-tab-ontology", "Text": "Ontology", "Name": "street-tab-ontology"},
+      {"TownTextId": "street-picks-mode", "Text": "How much to show", "Name": "street-picks-mode"},
+      {"TownTextId": "street-picks-simple", "Text": "Simple", "Name": "street-picks-simple"},
+      {"TownTextId": "street-picks-advanced", "Text": "Advanced", "Name": "street-picks-advanced"}
     ]
   },
   "Engines": {
@@ -5063,8 +5077,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"RulebookToolId": "sdlaf-linkml", "Label": "LinkML, both ways", "Adds": "The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts.", "Href": null, "LinkText": null, "SortOrder": 8, "Form": "sdlaf", "Name": "LinkML, both ways"},
       {"RulebookToolId": "sdlaf-editor", "Label": "Rulebook editor", "Adds": "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API.", "Href": "editor", "LinkText": "Open the model's rulebook editor", "SortOrder": 9, "Form": "sdlaf", "Name": "Rulebook editor"},
       {"RulebookToolId": "sdlaf-rulebook", "Label": "The rulebook", "Adds": "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's.", "Href": "/file.html?form=sdlaf", "LinkText": "Open the file", "SortOrder": 10, "Form": "sdlaf", "Name": "The rulebook"},
+      {"RulebookToolId": "tables-explainer", "Label": "Explainer", "Adds": "The tables' own explainer: every table and field as a graph, with each one's rule in plain words and the values it comes from. It is what opens behind a concluded fact on the graph and the cards.", "Href": "/town-tables/explainer/rulebook-explainer-dag/pages/index.html", "LinkText": "Open the explainer", "SortOrder": 3, "Form": "tables", "Name": "Explainer"},
+      {"RulebookToolId": "tables-docs", "Label": "Documentation in 16 languages", "Adds": "Every table, field and rule of the town's tables in plain language, generated from them.", "Href": "/town-docs/documentation.html", "LinkText": "Read the documentation", "SortOrder": 4, "Form": "tables", "Name": "Documentation in 16 languages"},
       {"RulebookToolId": "tables-xlsx", "Label": "Excel, both ways", "Adds": "Export the town's tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town's facts, rule switches and settings.", "Href": null, "LinkText": null, "SortOrder": 7, "Form": "tables", "Name": "Excel, both ways"},
       {"RulebookToolId": "tables-linkml", "Label": "LinkML, both ways", "Adds": "The town's tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town's facts, rule switches and settings.", "Href": null, "LinkText": null, "SortOrder": 8, "Form": "tables", "Name": "LinkML, both ways"},
+      {"RulebookToolId": "tables-editor", "Label": "Rulebook editor", "Adds": "The generated editor for tables, fields and formulas, opened on the town's tables as they are now, with its own database and API. What it saves comes back as the town's facts, rule switches and settings.", "Href": "editor", "LinkText": "Open the tables' rulebook editor", "SortOrder": 9, "Form": "tables", "Name": "Rulebook editor"},
       {"RulebookToolId": "tables-rulebook", "Label": "The rulebook", "Adds": "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand.", "Href": "/api/tables/rulebook.json", "LinkText": "Open the file", "SortOrder": 10, "Form": "tables", "Name": "The rulebook"}
     ]
   },
@@ -5091,7 +5108,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"StopId": "ontology", "Number": 5, "Label": "Ontology editor", "ChipLabel": "Ontology", "Shows": "The OWL as tables: things, properties, statements, axioms and rules.", "Adds": "A property, an axiom or a statement.", "EditorPath": "/v1/admin.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": null, "Name": "Ontology editor"},
       {"StopId": "concepts", "Number": 6, "Label": "Concept editor", "ChipLabel": "Concepts", "Shows": "A table per class and per property, as a domain expert would lay it out.", "Adds": "A class, a property or a row.", "EditorPath": "/v1/concepts.html?frame=editor", "Form": "concept", "FileKind": null, "OpensAlone": null, "Name": "Concept editor"},
       {"StopId": "postgres", "Number": 7, "Label": "Postgres database", "ChipLabel": "Postgres", "Shows": "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.", "Adds": "A fact: tick the box of its row, or type a value in its cell.", "EditorPath": "/v2/stop-tables.html?frame=tables", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Postgres database"},
-      {"StopId": "rulebook", "Number": 8, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it.", "Adds": "A row, a field or a formula; its own Save brings it back.", "EditorPath": "/v1/editor.html?form=sdlaf&frame=editor", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Rulebook editor"},
+      {"StopId": "rulebook", "Number": 8, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it.", "Adds": "A row or a cell; its own Save brings it back as the fact, the rule switch or the setting it is.", "EditorPath": "/v1/editor.html?form=tables&frame=editor", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Rulebook editor"},
       {"StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "tables", "FileKind": "excel", "OpensAlone": null, "Name": "Excel"},
       {"StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Docs"}
     ]
@@ -88384,4 +88401,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "db245ed43b8d2fbe" };
+}, stamp: "0cc010f407a30ef2" };

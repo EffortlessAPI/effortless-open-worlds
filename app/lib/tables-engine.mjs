@@ -24,7 +24,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { compileEngine } from './compile-engine.mjs';
-import { createEngines, display } from './engines.mjs';
+import { createEngines, display, mirrorOf } from './engines.mjs';
 import { openPool } from './dbpool.mjs';
 import { parseHub, storedRows } from './hub.mjs';
 
@@ -194,6 +194,22 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   return {
     // The tables as they are now, as rulebook text (written once for the rows as they stand, and shared with what computes them).
     written: async (engine) => (await tablesNow(engine)).text,
+    // The same, with the name of what their fields say (two writings with one name fit one database) and the rows they were written for.
+    now: async (engine) => { const { text, model, version } = await tablesNow(engine); return { text, fields: fieldsHash(model), version }; },
+    // A database somebody else built from the tables (a rulebook editor's own), made level with the tables' rows: the Postgres engine's
+    // own mirror, over the rows the engines here read. It is for one set of fields at a time: the ones the database was built from.
+    follower(theirDatabase) {
+      let mine = null;                    // { fields, sheet, mirror }
+      return async ({ text, fields }) => {
+        if (!mine || mine.fields !== fields) {
+          if (mine) await mine.mirror.pool.end();
+          const sheet = sheetOf(parseHub(text, path.join(built, RULEBOOK)));
+          mine = { fields, sheet, mirror: mirrorOf({ ws: sheet, databaseUrl: theirDatabase, slug: path.basename(built) }) };
+        }
+        if (mine.sheet.laid !== text) mine.sheet.lay(storedRows(parseHub(text, path.join(built, RULEBOOK))), text);
+        await mine.mirror.sync();
+      };
+    },
     // The facts that hold in the tables, the checks that fail and the totals, read through the tables' own contract.
     // Each fact says where it is held (at: the table, the row's key and the fields that say it holds and that it is a conclusion), so
     // a page can mark it for the explainer. A value is what an individual says of itself in a property whose values are not individuals:

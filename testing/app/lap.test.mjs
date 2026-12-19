@@ -53,9 +53,12 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
   t.after(() => app.stop());
   // How the town stands: what is stated (her page), what is concluded (the town's own list), and what there is to save.
   const state = async () => {
-    const page = await api('GET', '/api/page'), town = await api('GET', '/api/sdlaf');
+    const page = await api('GET', '/api/page'), town = await api('GET', '/api/town');
+    // (what the town's tables conclude: the links and the classes a rule concluded; a class the town works out from a definition is no rule's conclusion)
+    const concluded = [...town.links.filter((l) => l.concluded && !l.stated).map((l) => `${l.subject}|${l.property}|${l.object}`),
+      ...town.isA.filter((m) => m.concluded && !m.stated && !m.rules.includes('definition')).map((m) => `${m.individual}|isA|${m.class}`)];
     return { stated: page.facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`).sort(),
-      concluded: [...town.conclusions].sort(), hers: page.graph.count_of_conclusions, contradictions: town.contradictions.length,
+      concluded: concluded.sort(), hers: page.graph.count_of_conclusions, contradictions: town.checks.length,
       rules: [...page.rules, ...page.addedRules].filter((r) => r.is_enabled).map((r) => r.rule_id).sort() };
   };
   const unsaved = async () => (await api('GET', '/api/town-admin/changes')).unsavedTotal;
@@ -157,12 +160,11 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
 
     // The town's own tables, as the Postgres stop and the graph beside every stop write them: one marriage.
     stated.push('Clara isSpouseOf Martin');
-    await stop('7 Postgres database', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages',
-      values: { MarriageId: 'Clara|isSpouseOf|Martin', Reasoning: 'town', PartnerA: 'Clara', PartnerB: 'Martin' } }] }), { stated, concluded });
+    await stop('7 Postgres database', () => api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Clara', property: 'isSpouseOf', object: 'Martin' }] }), { stated, concluded });
 
     // The town's rule switches, as the pop-up over the graph sets them: Symmetric.
     concluded.push('Martin|isSpouseOf|Clara');
-    await stop('1 Street', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { SymmetricIsOn: true } }] }), { stated, concluded });
+    await stop('1 Street', () => api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] }), { stated, concluded });
 
     await t.test('10 Docs: the rules in plain language are there to read', async () => {
       const { stops } = await api('GET', '/api/stops');
@@ -184,7 +186,8 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     // What a stop cannot do yet. Each is a test to write when the thing is built; until then it is listed, not hidden.
     const notYet = {
       '3 OWL: a rule is switched on by typing its axiom into the Turtle': 'the file always carries every axiom: a switch on each item, and files that hold only what is on, are not built',
-      '8 Rulebook editor: a row saved in the town\'s generated editor is taken in': 'on 2026-12-08 the app answered "saved from outside, but it is not of rulebook v1" and took nothing',
+      // (8 Rulebook editor: a Save of the generated editor on the town's tables is taken in since 2026-12-18. The editor is a container that takes
+      // minutes to start, so it is held with a stand-in in editors.test.mjs, and was run end to end by hand that day.)
       '9 Excel: two rows typed into the town\'s workbook are taken in': 'the workbook goes out and comes back unchanged at every step above; an edit made in a workbook is held only for the ontology form (app.test.mjs)',
       'an upload is a merge that leaves what the file does not name': 'today each file is the whole town',
     };

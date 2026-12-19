@@ -11329,21 +11329,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('editor-unavailable-page', 'The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project''s preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('file-taken-model', 'Rulebook v{number}: {file} was saved from outside this app (the model''s rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('file-model-waiting-unsaved', 'The model''s rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('file-taken-model-unsaved', '{file} was saved from the model''s rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('file-model-held-base', 'The model''s rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('file-model-refused', 'The model''s rulebook file ({file}) was saved from outside but could not be taken in: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('hood-complete', 'nothing left to conclude') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -12332,6 +12317,24 @@ VALUES ('home-house-delete-last-confirm', 'v{number} is the last house of {label
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-house-deleted', 'House v{number} of {label} is deleted.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('editor-heading-tables', 'The rulebook editor, on the town''s tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-taken-tables', 'Rulebook v{number}: the town''s tables were saved from their rulebook editor ({file}) and what they say was taken into the rulebook: {rows} of its rows changed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-tables-waiting-unsaved', 'The town''s tables were saved from their rulebook editor ({file}), but the town has changed here since the editor was handed it and there are unsaved changes, so the Save was not loaded by itself. Save or discard the changes here and it is taken in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-taken-tables-unsaved', 'The town''s tables were saved from their rulebook editor, which held the town as it is here, unsaved changes and all. Rows of the rulebook it changed: {rows}. Review them, then save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-tables-held-base', 'The town''s tables were saved from their rulebook editor ({file}), but the editor was not handed rulebook v{number}, so loading its Save would undo what was saved since. Open the Rulebook stop again (the editor is handed the town as it is now) and make the change there.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-tables-refused', 'The town''s tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- TownTexts: The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
@@ -13392,6 +13395,45 @@ VALUES ('street-settings-turn-on', 'Turn everything back on') ON CONFLICT (town_
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-settings-off-badge', '{count} switched off') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('total-stated', 'Stated facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('total-concluded', 'Conclusions') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('total-contradiction', 'Contradictions') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('explain-icon', 'Why this holds') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('pick-kind-value', 'a value each individual says') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('link-add-property', 'Add property') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('link-add-title', 'Add a property to the town, and use it for this link') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('link-back', 'Back') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('street-tab-ui', 'UI/UX') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('street-tab-ontology', 'Ontology') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('street-picks-mode', 'How much to show') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('street-picks-simple', 'Simple') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('street-picks-advanced', 'Advanced') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
@@ -13492,10 +13534,19 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 10, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('tables-explainer', 'Explainer', 'The tables'' own explainer: every table and field as a graph, with each one''s rule in plain words and the values it comes from. It is what opens behind a concluded fact on the graph and the cards.', '/town-tables/explainer/rulebook-explainer-dag/pages/index.html', 'Open the explainer', 3, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('tables-docs', 'Documentation in 16 languages', 'Every table, field and rule of the town''s tables in plain language, generated from them.', '/town-docs/documentation.html', 'Read the documentation', 4, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('tables-xlsx', 'Excel, both ways', 'Export the town''s tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town''s facts, rule switches and settings.', NULL, NULL, 7, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('tables-linkml', 'LinkML, both ways', 'The town''s tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town''s facts, rule switches and settings.', NULL, NULL, 8, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('tables-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the town''s tables as they are now, with its own database and API. What it saves comes back as the town''s facts, rule switches and settings.', 'editor', 'Open the tables'' rulebook editor', 9, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('tables-rulebook', 'The rulebook', 'The town''s tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology''s axioms state. Nothing in it is written by hand.', '/api/tables/rulebook.json', 'Open the file', 10, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
@@ -13525,7 +13576,7 @@ INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path,
 VALUES ('postgres', 7, 'Postgres database', 'Postgres', 'The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.', 'A fact: tick the box of its row, or type a value in its cell.', '/v2/stop-tables.html?frame=tables', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('rulebook', 8, 'Rulebook editor', 'Rulebook', 'The general-purpose editor every Effortless rulebook gets, on the town''s rulebook: a tool that knows nothing about the town edits it.', 'A row, a field or a formula; its own Save brings it back.', '/v1/editor.html?form=sdlaf&frame=editor', 'sdlaf', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('rulebook', 8, 'Rulebook editor', 'Rulebook', 'The general-purpose editor every Effortless rulebook gets, on the town''s tables: a tool that knows nothing about the town edits it.', 'A row or a cell; its own Save brings it back as the fact, the rule switch or the setting it is.', '/v1/editor.html?form=tables&frame=editor', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('excel', 9, 'Excel', 'Excel', 'The town''s tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.', 'A row or a cell, in Excel.', '/v2/stop-file.html?stop=excel&frame=editor', 'tables', 'excel', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;

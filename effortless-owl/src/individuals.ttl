@@ -24533,31 +24533,6 @@ effortless-towns:editor-unavailable-page a effortless-towns:PageTexts ;
     effortless-towns:pageTextId "editor-unavailable-page" ;
     effortless-towns:text "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in." .
 
-effortless-towns:file-taken-model a effortless-towns:PageTexts ;
-    erb:key "file-taken-model" ;
-    effortless-towns:pageTextId "file-taken-model" ;
-    effortless-towns:text "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology." .
-
-effortless-towns:file-model-waiting-unsaved a effortless-towns:PageTexts ;
-    erb:key "file-model-waiting-unsaved" ;
-    effortless-towns:pageTextId "file-model-waiting-unsaved" ;
-    effortless-towns:text "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in." .
-
-effortless-towns:file-taken-model-unsaved a effortless-towns:PageTexts ;
-    erb:key "file-taken-model-unsaved" ;
-    effortless-towns:pageTextId "file-taken-model-unsaved" ;
-    effortless-towns:text "{file} was saved from the model's rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save." .
-
-effortless-towns:file-model-held-base a effortless-towns:PageTexts ;
-    erb:key "file-model-held-base" ;
-    effortless-towns:pageTextId "file-model-held-base" ;
-    effortless-towns:text "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel." .
-
-effortless-towns:file-model-refused a effortless-towns:PageTexts ;
-    erb:key "file-model-refused" ;
-    effortless-towns:pageTextId "file-model-refused" ;
-    effortless-towns:text "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}" .
-
 effortless-towns:hood-complete a effortless-towns:PageTexts ;
     erb:key "hood-complete" ;
     effortless-towns:pageTextId "hood-complete" ;
@@ -26208,6 +26183,36 @@ effortless-towns:home-house-deleted a effortless-towns:PageTexts ;
     effortless-towns:pageTextId "home-house-deleted" ;
     effortless-towns:text "House v{number} of {label} is deleted." .
 
+effortless-towns:editor-heading-tables a effortless-towns:PageTexts ;
+    erb:key "editor-heading-tables" ;
+    effortless-towns:pageTextId "editor-heading-tables" ;
+    effortless-towns:text "The rulebook editor, on the town's tables" .
+
+effortless-towns:file-taken-tables a effortless-towns:PageTexts ;
+    erb:key "file-taken-tables" ;
+    effortless-towns:pageTextId "file-taken-tables" ;
+    effortless-towns:text "Rulebook v{number}: the town's tables were saved from their rulebook editor ({file}) and what they say was taken into the rulebook: {rows} of its rows changed." .
+
+effortless-towns:file-tables-waiting-unsaved a effortless-towns:PageTexts ;
+    erb:key "file-tables-waiting-unsaved" ;
+    effortless-towns:pageTextId "file-tables-waiting-unsaved" ;
+    effortless-towns:text "The town's tables were saved from their rulebook editor ({file}), but the town has changed here since the editor was handed it and there are unsaved changes, so the Save was not loaded by itself. Save or discard the changes here and it is taken in." .
+
+effortless-towns:file-taken-tables-unsaved a effortless-towns:PageTexts ;
+    erb:key "file-taken-tables-unsaved" ;
+    effortless-towns:pageTextId "file-taken-tables-unsaved" ;
+    effortless-towns:text "The town's tables were saved from their rulebook editor, which held the town as it is here, unsaved changes and all. Rows of the rulebook it changed: {rows}. Review them, then save." .
+
+effortless-towns:file-tables-held-base a effortless-towns:PageTexts ;
+    erb:key "file-tables-held-base" ;
+    effortless-towns:pageTextId "file-tables-held-base" ;
+    effortless-towns:text "The town's tables were saved from their rulebook editor ({file}), but the editor was not handed rulebook v{number}, so loading its Save would undo what was saved since. Open the Rulebook stop again (the editor is handed the town as it is now) and make the change there." .
+
+effortless-towns:file-tables-refused a effortless-towns:PageTexts ;
+    erb:key "file-tables-refused" ;
+    effortless-towns:pageTextId "file-tables-refused" ;
+    effortless-towns:text "The town's tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}" .
+
 # === Individuals: PickGroups ===
 
 effortless-towns:family a effortless-towns:PickGroups ;
@@ -27264,6 +27269,26 @@ effortless-towns:sdlaf-rulebook a effortless-towns:RulebookTools ;
     effortless-towns:sortOrder 10 ;
     effortless-towns:form "sdlaf" .
 
+effortless-towns:tables-explainer a effortless-towns:RulebookTools ;
+    erb:key "tables-explainer" ;
+    effortless-towns:rulebookToolId "tables-explainer" ;
+    effortless-towns:label "Explainer" ;
+    effortless-towns:adds "The tables' own explainer: every table and field as a graph, with each one's rule in plain words and the values it comes from. It is what opens behind a concluded fact on the graph and the cards." ;
+    effortless-towns:href "/town-tables/explainer/rulebook-explainer-dag/pages/index.html" ;
+    effortless-towns:linkText "Open the explainer" ;
+    effortless-towns:sortOrder 3 ;
+    effortless-towns:form "tables" .
+
+effortless-towns:tables-docs a effortless-towns:RulebookTools ;
+    erb:key "tables-docs" ;
+    effortless-towns:rulebookToolId "tables-docs" ;
+    effortless-towns:label "Documentation in 16 languages" ;
+    effortless-towns:adds "Every table, field and rule of the town's tables in plain language, generated from them." ;
+    effortless-towns:href "/town-docs/documentation.html" ;
+    effortless-towns:linkText "Read the documentation" ;
+    effortless-towns:sortOrder 4 ;
+    effortless-towns:form "tables" .
+
 effortless-towns:tables-xlsx a effortless-towns:RulebookTools ;
     erb:key "tables-xlsx" ;
     effortless-towns:rulebookToolId "tables-xlsx" ;
@@ -27278,6 +27303,16 @@ effortless-towns:tables-linkml a effortless-towns:RulebookTools ;
     effortless-towns:label "LinkML, both ways" ;
     effortless-towns:adds "The town's tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town's facts, rule switches and settings." ;
     effortless-towns:sortOrder 8 ;
+    effortless-towns:form "tables" .
+
+effortless-towns:tables-editor a effortless-towns:RulebookTools ;
+    erb:key "tables-editor" ;
+    effortless-towns:rulebookToolId "tables-editor" ;
+    effortless-towns:label "Rulebook editor" ;
+    effortless-towns:adds "The generated editor for tables, fields and formulas, opened on the town's tables as they are now, with its own database and API. What it saves comes back as the town's facts, rule switches and settings." ;
+    effortless-towns:href "editor" ;
+    effortless-towns:linkText "Open the tables' rulebook editor" ;
+    effortless-towns:sortOrder 9 ;
     effortless-towns:form "tables" .
 
 effortless-towns:tables-rulebook a effortless-towns:RulebookTools ;
@@ -39175,10 +39210,10 @@ effortless-towns:Stops-rulebook a effortless-towns:Stops ;
     effortless-towns:number 8 ;
     effortless-towns:label "Rulebook editor" ;
     effortless-towns:chipLabel "Rulebook" ;
-    effortless-towns:shows "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it." ;
-    effortless-towns:adds "A row, a field or a formula; its own Save brings it back." ;
-    effortless-towns:editorPath "/v1/editor.html?form=sdlaf&frame=editor" ;
-    effortless-towns:form "sdlaf" .
+    effortless-towns:shows "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it." ;
+    effortless-towns:adds "A row or a cell; its own Save brings it back as the fact, the rule switch or the setting it is." ;
+    effortless-towns:editorPath "/v1/editor.html?form=tables&frame=editor" ;
+    effortless-towns:form "tables" .
 
 effortless-towns:excel a effortless-towns:Stops ;
     erb:key "excel" ;
@@ -41274,6 +41309,71 @@ effortless-towns:street-settings-off-badge a effortless-towns:TownTexts ;
     erb:key "street-settings-off-badge" ;
     effortless-towns:townTextId "street-settings-off-badge" ;
     effortless-towns:text "{count} switched off" .
+
+effortless-towns:total-stated a effortless-towns:TownTexts ;
+    erb:key "total-stated" ;
+    effortless-towns:townTextId "total-stated" ;
+    effortless-towns:text "Stated facts" .
+
+effortless-towns:total-concluded a effortless-towns:TownTexts ;
+    erb:key "total-concluded" ;
+    effortless-towns:townTextId "total-concluded" ;
+    effortless-towns:text "Conclusions" .
+
+effortless-towns:total-contradiction a effortless-towns:TownTexts ;
+    erb:key "total-contradiction" ;
+    effortless-towns:townTextId "total-contradiction" ;
+    effortless-towns:text "Contradictions" .
+
+effortless-towns:explain-icon a effortless-towns:TownTexts ;
+    erb:key "explain-icon" ;
+    effortless-towns:townTextId "explain-icon" ;
+    effortless-towns:text "Why this holds" .
+
+effortless-towns:pick-kind-value a effortless-towns:TownTexts ;
+    erb:key "pick-kind-value" ;
+    effortless-towns:townTextId "pick-kind-value" ;
+    effortless-towns:text "a value each individual says" .
+
+effortless-towns:link-add-property a effortless-towns:TownTexts ;
+    erb:key "link-add-property" ;
+    effortless-towns:townTextId "link-add-property" ;
+    effortless-towns:text "Add property" .
+
+effortless-towns:link-add-title a effortless-towns:TownTexts ;
+    erb:key "link-add-title" ;
+    effortless-towns:townTextId "link-add-title" ;
+    effortless-towns:text "Add a property to the town, and use it for this link" .
+
+effortless-towns:link-back a effortless-towns:TownTexts ;
+    erb:key "link-back" ;
+    effortless-towns:townTextId "link-back" ;
+    effortless-towns:text "Back" .
+
+effortless-towns:street-tab-ui a effortless-towns:TownTexts ;
+    erb:key "street-tab-ui" ;
+    effortless-towns:townTextId "street-tab-ui" ;
+    effortless-towns:text "UI/UX" .
+
+effortless-towns:street-tab-ontology a effortless-towns:TownTexts ;
+    erb:key "street-tab-ontology" ;
+    effortless-towns:townTextId "street-tab-ontology" ;
+    effortless-towns:text "Ontology" .
+
+effortless-towns:street-picks-mode a effortless-towns:TownTexts ;
+    erb:key "street-picks-mode" ;
+    effortless-towns:townTextId "street-picks-mode" ;
+    effortless-towns:text "How much to show" .
+
+effortless-towns:street-picks-simple a effortless-towns:TownTexts ;
+    erb:key "street-picks-simple" ;
+    effortless-towns:townTextId "street-picks-simple" ;
+    effortless-towns:text "Simple" .
+
+effortless-towns:street-picks-advanced a effortless-towns:TownTexts ;
+    erb:key "street-picks-advanced" ;
+    effortless-towns:townTextId "street-picks-advanced" ;
+    effortless-towns:text "Advanced" .
 
 # === Individuals: Vocabularies ===
 

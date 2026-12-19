@@ -28,7 +28,7 @@ import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versio
 import { layTown, layTownInto, dropOrphans, townTables } from './lib/laytown.mjs';
 import { createCopies, inTurn } from './lib/copies.mjs';
 import { createPeople } from './lib/people.mjs';
-import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
+import { rulebookWithRows, readHub, parseHub, storedRows, layOut, hashOnDisk } from './lib/hub.mjs';
 import { builtInTowns, townRows as rowsOfTownFile, townFile, readTownFile } from './lib/townfile.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -63,10 +63,13 @@ const SDLAF_SOURCE = path.join(SDLAF_DIR, 'effortless-rulebook', `${SDLAF_SLUG}-
 const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), path.basename(SDLAF_SOURCE)) : SDLAF_SOURCE);
 if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(SDLAF_SOURCE, SDLAF_FILE);
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
-const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
-// The model's rulebook editor has a database of its own (pinned in the model's start.sh); the town's rows are kept in it
-// (followTownEditor, when the editor is opened), so the editor shows the town as it is now and not the file's.
-const SDLAF_EDITOR_PG_PORT = Number(process.env.SDLAF_EDITOR_PG_PORT || 43633);
+// The rulebook editor of the town's tables (the Rulebook stop). The tables are written from the stored rulebook, so their editor runs on a
+// copy of them in a folder of this app's own: the generated editor's files (the build's, town-tables/docker and edit-rulebook.sh) and the
+// tables as they were when the editor was last handed them. Its Save rewrites that copy, and this app takes in what it says (takeFiles).
+const TABLES_EDITOR_UI_PORT = Number(process.env.TABLES_EDITOR_UI_PORT || 43662);
+const TABLES_EDITOR_PG_PORT = Number(process.env.TABLES_EDITOR_PG_PORT || 43663);
+const TABLES_EDITOR_DIR = process.env.TABLES_EDITOR_DIR || path.join(RUN_DIR, String(PORT), 'tables-editor');
+const TABLES_EDITOR_FILE = path.join(TABLES_EDITOR_DIR, 'effortless-rulebook.rulebook.json');
 
 // The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
 // it, what the platform builds; every later one is a Save, kept in this app's database (DATABASE_URL:
@@ -114,58 +117,99 @@ const wordsOfFile = (() => {
 const textsOf = (workspace, file) => ({ ...wordsOfFile(file), ...Object.fromEntries(workspace.rows('PageTexts').map((r) => [r.PageTextId, r.Text])) });
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
-// The model's rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
-// updates except when the rulebook tab is selected directly"): its database is made level with the town's live rows when the editor's
-// page is opened (GET and POST /api/editor, which the stop and the More link go through), not after every change. A rebuild of the
-// editor loads the file again, and the next opening puts the rows back. An editor that is not running has nothing to follow, which
-// is no error; any other failure is said once and is in /api/health.
-const townEditor = mirrorOf({ ws: model, databaseUrl: process.env.SDLAF_EDITOR_DATABASE_URL || `postgresql://postgres@127.0.0.1:${SDLAF_EDITOR_PG_PORT}/effortless-rulebook`, slug: SDLAF_SLUG });
+// The tables' rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
+// updates except when the rulebook tab is selected directly"): it is made level with the town's tables when its page is opened (GET and
+// POST /api/editor, which the stop and the More link go through), not after every change. While the tables' fields are the ones the
+// editor was built from, its database is handed the rows (the Postgres engine's own mirror: at once). When they are not (a kind of fact
+// somebody added is a new table), the tables are written into its folder and the editor is asked to build again from them (its own
+// Rebuild: about half a minute). An editor that is not running has nothing to follow, which is no error; any other failure is said once
+// and is in /api/health.
+let tablesFollower = null;
+const followerOfTables = () => (tablesFollower ??= tablesEngine.follower(process.env.TABLES_EDITOR_DATABASE_URL || `postgresql://postgres@127.0.0.1:${TABLES_EDITOR_PG_PORT}/effortless-rulebook`));
 const editorFollows = { state: 'not running', error: null, at: null };
-// An editor whose database was built before the town's schema changed (a column, a table) cannot hold the town's rows: it is asked to
-// rebuild from the file, once, and the next look finds it level. The rebuild is the editor's own (its Rebuild button), never ours.
-const SDLAF_EDITOR_API = process.env.SDLAF_EDITOR_API_URL || `http://127.0.0.1:${process.env.SDLAF_EDITOR_API_PORT || 43631}`;
-let editorRebuildAsked = false;
-// When the editor was last made level with the rows: which rows (ws.version), how the model file stood then, and the
-// editor's last build (its boot page's checkedAt), or null. A Save from it (the file changed since) is taken in over
-// unsaved changes only while the rows here are still those and the editor has not built since: a build loads its database
-// from the file again, and its Save would then undo the unsaved changes (found filming, 2026-12-11: a build that Docker
-// passed on late ran between the opening and the Save). Until 2026-12-11 its Save waited whenever anything was unsaved,
-// so the editor's stop could change the town only at version 1 with nothing unsaved (lap.test.mjs carried it as a todo).
-let editorLevelled = null;
-async function editorBuiltAt() {
-  const e = EDITORS.sdlaf, controller = new AbortController(), timer = setTimeout(() => controller.abort(), 1500);
-  try { const r = await fetch(e.base ? e.probe : `${e.probe}/__boot/status`, { signal: controller.signal }); const at = r.ok ? (await r.json()).checkedAt : null; return typeof at === 'string' ? at : null; } catch { return null; } finally { clearTimeout(timer); }
+// The editor's file as this app last wrote it or took it in: one that says something else was saved by the editor (or by hand).
+const hashOfTablesFile = () => (fs.existsSync(TABLES_EDITOR_FILE) ? hashOnDisk(TABLES_EDITOR_FILE) : null);
+let tablesFileSeen = hashOfTablesFile();
+// Which fields the editor was last handed as a file (the name tablesEngine gives them), kept beside the file: it outlives this app.
+const TABLES_EDITOR_FIELDS = path.join(TABLES_EDITOR_DIR, '.fields-handed');
+const fieldsHanded = () => (fs.existsSync(TABLES_EDITOR_FIELDS) ? fs.readFileSync(TABLES_EDITOR_FIELDS, 'utf8').trim() : null);
+function handTablesFile({ text, fields }) {
+  fs.mkdirSync(TABLES_EDITOR_DIR, { recursive: true });
+  fs.writeFileSync(TABLES_EDITOR_FILE, text);
+  fs.writeFileSync(TABLES_EDITOR_FIELDS, fields);
+  tablesFileSeen = hashOnDisk(TABLES_EDITOR_FILE);
+  tablesFileHeld = null;
 }
-function followTownEditor() {
-  town.level();
-  const levelled = { version: ws.version, fileHash: model.hubHashOnDisk() };
-  return townEditor.sync().then(async () => { editorRebuildAsked = false; editorLevelled = { ...levelled, builtAt: await editorBuiltAt() }; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+// The editor's folder before it is started: the generated editor's own files as the build wrote them, and the tables as they are now.
+async function prepareTablesEditor(engine) {
+  fs.mkdirSync(TABLES_EDITOR_DIR, { recursive: true });
+  for (const part of ['docker', 'edit-rulebook.sh']) {
+    const from = path.join(PROJECT, 'town-tables', part);
+    if (!fs.existsSync(from)) throw new Error(`${path.relative(PROJECT, from)} is missing: build the project (tools/build.sh) to get the rulebook editor of the town's tables`);
+    fs.cpSync(from, path.join(TABLES_EDITOR_DIR, part), { recursive: true });
+  }
+  if (hashOfTablesFile() === tablesFileSeen) handTablesFile(await tablesEngine.now(engine));       // (a file saved from the editor and not taken in yet is left for takeFiles)
+}
+// When the editor was last made level with the rows: which rows (ws.version) of which version of the rulebook, and the editor's last build
+// (its boot page's checkedAt), or null. A Save from it (its file says something new) is taken in over unsaved changes only while the rows
+// here are still those and the editor has not built since: a build loads its database from the file again, and its Save would then undo
+// the unsaved changes (found filming, 2026-12-11: a build that Docker passed on late ran between the opening and the Save).
+let editorLevelled = null;
+// The editor's last finished build, or null while it is not running or is building.
+async function editorBuiltAt() {
+  const e = EDITORS.tables, controller = new AbortController(), timer = setTimeout(() => controller.abort(), 1500);
+  try {
+    const r = await fetch(e.base ? e.probe : `${e.probe}/__boot/status`, { signal: controller.signal });
+    if (!r.ok) return null;
+    const status = await r.json();
+    return ['ready', 'degraded'].includes(status.state) && typeof status.checkedAt === 'string' ? status.checkedAt : null;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+// The editor's own Rebuild (the button on its boot page), asked for by this app: a container does not always hear that its file changed.
+async function askEditorToBuild() {
+  const e = EDITORS.tables, url = e.base ? e.probe.replace(/status$/, 'rebuild') : `${e.probe}/__boot/rebuild`;
+  const r = await fetch(url, { method: 'POST' });
+  if (!r.ok) throw new Error(`The rulebook editor of the town's tables was asked to build again and answered ${r.status} (${url})`);
+}
+async function followTablesEditor(engine) {
+  try {
+    const built = await editorBuiltAt();
+    if (built === null) { editorLevelled = null; Object.assign(editorFollows, { state: (await editorAnswers(EDITORS.tables)) ? 'rebuilding' : 'not running', error: null }); return; }
+    if (editorLevelled?.building === built) return;       // it was asked to build and has not yet: what it holds is about to go
+    const now = await tablesEngine.now(engine), levelled = { version: now.version, rulebookVersion: ws.rulebookVersion() };
+    if (fieldsHanded() !== now.fields) {
+      // Built from other fields: it is handed the tables as its file and builds again from it. It is level once that build is done.
+      handTablesFile(now);
+      await askEditorToBuild();
+      editorLevelled = { ...levelled, builtAt: null, building: built };
+      Object.assign(editorFollows, { state: 'rebuilding', error: null, at: new Date().toISOString() });
+      return;
+    }
+    await followerOfTables()(now);
+    tablesFileSeen = hashOfTablesFile();                  // the editor holds the town as it is here: what its file said before is behind it
+    tablesFileHeld = null;
+    editorLevelled = { ...levelled, builtAt: built };
+    Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() });
+  } catch (e) {
     editorLevelled = null;
     const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
-    const outdated = /the database is from another build/.test(e.message);
-    if (!down && editorFollows.error !== e.message) console.error(`The model's rulebook editor could not be kept level with the town: ${e.message}`);
-    if (outdated && !editorRebuildAsked) {
-      editorRebuildAsked = true;
-      fetch(`${SDLAF_EDITOR_API}/api/town-admin/run-build`, { method: 'POST' })
-        .then((r) => { if (!r.ok) throw new Error(`answered ${r.status}`); })
-        .catch((err) => { editorRebuildAsked = false; console.error(`The model's rulebook editor is out of date and could not be asked to rebuild (${SDLAF_EDITOR_API}/api/town-admin/run-build ${err.message})`); });
-    }
-    Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: outdated ? 'rebuilding' : 'failed', error: e.message });
-  });
+    if (!down && editorFollows.error !== e.message) console.error(`The rulebook editor of the town's tables could not be kept level with the town: ${e.message}`);
+    Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: 'failed', error: e.message });
+  }
 }
 // An editor that was opened is kept level through its own rebuilds (owner, 2026-12-13: "even rebuilding it from inside the editor does not
-// bring in the most recent rulebook"): a build loads the file's rows, which are version 1 and not the town as it is now, so the look at how
-// things stand (a page asks every few seconds) puts the town's rows back when the editor says it built again. Not while the file changed
-// since: that is the editor's own Save, and what it says waits to be taken in (takeFiles), so nothing it holds is written over.
+// bring in the most recent rulebook"): a build loads the file's rows, which are the town as it was when the file was written, so the look at
+// how things stand (a page asks every few seconds) puts the town's rows back when the editor says it built again. Not while its file says
+// something new: that is the editor's own Save, and what it says waits to be taken in (takeFiles), so nothing it holds is written over.
 let editorOpened = false, editorTriedAt = null;
-async function keepEditorLevel() {
+async function keepEditorLevel(engine) {
   if (!editorOpened) return;
   const at = await editorBuiltAt();
-  if (at === null) return;                                              // not running: nothing to follow
-  if (editorLevelled ? editorLevelled.builtAt === at : editorTriedAt === at) return;
-  if (editorLevelled && model.hubHashOnDisk() !== editorLevelled.fileHash) return;
+  if (at === null) return;                                              // not running, or building: nothing to follow yet
+  if (editorLevelled ? (editorLevelled.builtAt === at || editorLevelled.building === at) : editorTriedAt === at) return;
+  if (hashOfTablesFile() !== tablesFileSeen) return;
   editorTriedAt = at;
-  await followTownEditor();
+  await followTablesEditor(engine);
 }
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
 // model's rows as the ontology's make them. At the start, and after a rebuild.
@@ -609,14 +653,14 @@ app.post('/api/town-admin/tables/:table/rows', adminWrite(async (req, table, nex
 app.delete('/api/town-admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/town-admin/changes', route(async (req) => { await takeFiles(engineOf(req)); await keepEditorLevel(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
+app.get('/api/town-admin/changes', route(async (req) => { await takeFiles(engineOf(req)); await keepEditorLevel(engineOf(req)); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
 app.get('/api/frame', route(async (req) => {
   const form = String(req.query.form ?? '');
-  // The town as tables is written by the platform on request and has no rulebook editor of its own yet (TOWNS-PLAN.md).
-  const editor = form === 'tables' ? null : editorOf(req);
+  // (the hand-written model's form has no editor any more: the editor of the town as tables is the form `tables`'s)
+  const editor = form === 'sdlaf' ? null : editorOf(req);
   await takeFiles(engineOf(req));
   return { texts: textsOf(ws, HUB),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
@@ -890,6 +934,8 @@ let conceptFileVersion = 1;
 // The version the model's rulebook file is the form of (null: of something earlier, which saving it from outside cannot be placed on).
 let modelFileVersion = 1;
 let modelFileHeld = null;             // the hash of a model file that waits for the reader, with why
+let tablesFileHeld = null;            // the hash of a file the tables' rulebook editor saved that waits for the reader, with why
+const tablesFileName = path.relative(PROJECT, TABLES_EDITOR_FILE);
 // Where the mapping cannot run (a published site), the concept file is a build output nobody can load or
 // rewrite from here, so it is not watched: no notice, and Make v1 leaves it alone.
 function conceptFileState() {
@@ -1071,25 +1117,25 @@ async function takeFiles(engine) {
   await writing.catch(() => {});
   const waiting = () => {
     const hubHash = ws.hubHashOnDisk(), hash = hashOfFile(CONCEPT_FILE);
-    const modelHash = model.hubHashOnDisk();
-    return { hubHash, hash, modelHash, hub: hubHash !== ws.hub.hash, concept: concepts.available() && hash !== null && hash !== conceptFileSeen, model: modelHash !== model.hub.hash };
+    const tablesHash = hashOfTablesFile();       // the tables as their rulebook editor saved them (its folder's file)
+    return { hubHash, hash, tablesHash, hub: hubHash !== ws.hub.hash, concept: concepts.available() && hash !== null && hash !== conceptFileSeen, tables: tablesHash !== null && tablesHash !== tablesFileSeen };
   };
   // What waits for the reader is said once.
   const wait = (w, form, message) => {
-    const key = [w.hub && w.hubHash, w.concept && w.hash, w.model && w.modelHash, message].join('|');
+    const key = [w.hub && w.hubHash, w.concept && w.hash, w.tables && w.tablesHash, message].join('|');
     if (told !== key) { told = key; tell(form, message, true); }
   };
   const first = waiting();
-  if (!first.hub && !first.concept && !first.model) return;
+  if (!first.hub && !first.concept && !first.tables) return;
   if (conceptFileSeen === undefined) return;                                   // no engine could take the first look yet
-  if (first.hub ? first.hubHash === hubRefused : first.concept ? conceptFileHeld?.hash === first.hash : modelFileHeld === first.modelHash) return;   // already the reader's, and said
+  if (first.hub ? first.hubHash === hubRefused : first.concept ? conceptFileHeld?.hash === first.hash : tablesFileHeld === first.tablesHash) return;   // already the reader's, and said
   let taking = null;
   try {
     await write(async () => {
       const w = waiting();
-      if (!w.hub && !w.concept && !w.model) return;
+      if (!w.hub && !w.concept && !w.tables) return;
       if (w.hub && w.hubHash === hubRefused) return;
-      if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE)) || (w.model && !w.hub && !w.concept && stillBeingWritten(SDLAF_FILE))) return;
+      if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE)) || (w.tables && !w.hub && !w.concept && stillBeingWritten(TABLES_EDITOR_FILE))) return;
       if (w.hub && w.concept) return wait(w, 'ontology', explainer.text('files-both-changed'));
       if (w.hub && ws.changes().total) return wait(w, 'ontology', explainer.text('admin-hub-changed'));
       if (w.hub) {
@@ -1098,30 +1144,32 @@ async function takeFiles(engine) {
         if (message) tell('ontology', message);
         return;
       }
-      // The model's rulebook file: its stored rows are laid over the ontology like an Excel import's, and kept as the next version.
+      // The tables as their rulebook editor saved them: what they say is taken the way a workbook of them is (FORMS.tables: the ontology they
+      // state, and what their one row of switches and settings says), and kept as the next version.
       if (!w.concept) {
-        if (modelFileHeld === w.modelHash) return;
-        const file = modelFileName;
-        const holdModel = (why) => { modelFileHeld = w.modelHash; return wait(w, 'model', why); };
-        // Saved from the editor that follows the town, opened on these very rows (unsaved changes and all) and with nothing
-        // changed here since: what it says is those rows and the editor's own change, so nothing here is lost by taking it.
-        const fromEditor = !!editorLevelled && editorLevelled.version === ws.version && w.modelHash !== editorLevelled.fileHash
-          && editorLevelled.builtAt !== null && (await editorBuiltAt()) === editorLevelled.builtAt;
+        if (tablesFileHeld === w.tablesHash) return;
+        const file = tablesFileName;
+        const holdTables = (why) => { tablesFileHeld = w.tablesHash; return wait(w, 'tables', why); };
+        // Saved from the editor that follows the town, handed these very rows (unsaved changes and all) and with nothing changed here
+        // since: what it says is those rows and the editor's own change, so nothing here is lost by taking it.
+        const fromEditor = !!editorLevelled && editorLevelled.version === ws.version && editorLevelled.builtAt !== null && (await editorBuiltAt()) === editorLevelled.builtAt;
         const unsaved = ws.changes().total;
-        if (unsaved && !fromEditor) return wait(w, 'model', fill(explainer.text('file-model-waiting-unsaved'), { file }));
-        if (!fromEditor && modelFileVersion !== ws.rulebookVersion()) return holdModel(fill(explainer.text('file-model-held-base'), { file, number: ws.rulebookVersion() }));
-        taking = { form: 'model', modelHash: w.modelHash };
+        if (unsaved && !fromEditor) return wait(w, 'tables', fill(explainer.text('file-tables-waiting-unsaved'), { file }));
+        if (!fromEditor && editorLevelled?.rulebookVersion !== ws.rulebookVersion()) return holdTables(fill(explainer.text('file-tables-held-base'), { file, number: ws.rulebookVersion() }));
+        taking = { form: 'tables', tablesHash: w.tablesHash };
         const before = ws.snapshot();
-        const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
-        model.takeFile({ keepRows: true });                              // the file is what this app compares with now
+        saidByTables((await tables.take(engine, TABLES_EDITOR_FILE)).said);
+        town.level();
+        tablesFileSeen = w.tablesHash;                                   // the file is what this app compares with now
+        tablesFileHeld = null;
         const made = madeSince(before);
-        if (fromEditor) editorLevelled = { ...editorLevelled, version: ws.version, fileHash: w.modelHash };   // the editor holds these rows now: its next Save is taken too
+        if (fromEditor) editorLevelled = { ...editorLevelled, version: ws.version };   // the editor holds these rows now: its next Save is taken too
         // Over unsaved changes the editor's change joins them, unsaved: a Save is the reader's (the rows here were not theirs to name).
-        if (unsaved) { if (made) tell('model', fill(explainer.text('file-taken-model-unsaved'), { file, rows: made })); return; }
+        if (unsaved) { if (made) tell('tables', fill(explainer.text('file-taken-tables-unsaved'), { file, rows: made })); return; }
         const { total: rows, mine } = ws.changes();
         if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file }) } });   // the next version, in the database
-        modelFileVersion = ws.rulebookVersion();
-        if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows: mine, number: ws.rulebookVersion() }));
+        if (editorLevelled) editorLevelled = { ...editorLevelled, rulebookVersion: ws.rulebookVersion() };
+        if (rows) tell('tables', fill(explainer.text('file-taken-tables'), { file, rows: mine, number: ws.rulebookVersion() }));
         return;
       }
       // The concept rulebook file.
@@ -1147,7 +1195,7 @@ async function takeFiles(engine) {
     // Nothing was taken (the write was undone). The file stays as it is and waits for the reader.
     if (!taking) throw e;
     console.error(`${taking.form} file saved from outside: ${e.message}`);
-    if (taking.form === 'model') { modelFileHeld = taking.modelHash; tell('model', fill(explainer.text('file-model-refused'), { file: modelFileName, reason: e.message }), true); }
+    if (taking.form === 'tables') { tablesFileHeld = taking.tablesHash; tell('tables', fill(explainer.text('file-tables-refused'), { file: tablesFileName, reason: e.message }), true); }
     else if (taking.form === 'concept') tell('concept', changedText(hold(taking.hash, fill(explainer.text('file-held-refused'), { reason: e.message }))), true);
     else { hubRefused = taking.hubHash; tell('ontology', fill(explainer.text('file-refused-hub'), { file: hubName, reason: e.message }), true); }
   }
@@ -2189,7 +2237,7 @@ const editorAt = (form, flag, port) => {
 const EDITORS = {
   ontology: editorAt('ontology', '--editor', EDITOR_UI_PORT),
   concept: editorAt('concept', '--concept-editor', CONCEPT_EDITOR_UI_PORT),
-  sdlaf: { ...editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT), follows: true },
+  tables: { ...editorAt('tables', '--tables-editor', TABLES_EDITOR_UI_PORT), follows: true },
 };
 const editorOf = (req) => {
   const editor = EDITORS[String(req.query.form ?? '')];
@@ -2245,7 +2293,8 @@ function startEditor(editor) {
   editor.launcher = launching.then(() => new Promise((resolve) => {
     fs.mkdirSync(RUN_DIR, { recursive: true });
     const log = fs.createWriteStream(path.join(RUN_DIR, `editor-${editor.form}.log`));
-    const env = editor.base ? { ...cliEnv(), EDITOR_BASE_PATH: editor.base } : cliEnv();   // the editor without Docker runs the `effortless` command: the app's own, as the jobs' are
+    // (the editor without Docker runs the `effortless` command: the app's own, as the jobs' are; the tables' editor is told its folder, which is this app's)
+    const env = { ...cliEnv(), ...(editor.base ? { EDITOR_BASE_PATH: editor.base } : {}), TABLES_EDITOR_DIR };
     const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     editor.child = child;
     const keep = (data) => { log.write(data); editor.tail = [...editor.tail, ...String(data).split('\n').map((l) => l.trim()).filter(Boolean)].slice(-12); };
@@ -2281,16 +2330,25 @@ function startEditor(editor) {
 process.on('exit', () => { for (const editor of Object.values(EDITORS)) editor.child?.kill(); });
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(0));
 // An editor that follows the town is made level with it when it is opened, before the page goes there (editor.js asks here).
-async function openedEditor(editor) {
+async function openedEditor(editor, engine) {
   const state = await editorState(editor);
-  if (state.state === 'running' && editor.follows) { editorOpened = true; await followTownEditor(); }
+  if (state.state === 'running' && editor.follows) {
+    editorOpened = true;
+    await takeFiles(engine);                              // a Save of it that waits is taken first, or the reader is told why it is not
+    // (a Save that still waits for the reader to save or discard here is not written over; one that was refused is, as the reader was told)
+    const file = hashOfTablesFile();
+    if (file === tablesFileSeen || file === tablesFileHeld) await followTablesEditor(engine);
+  }
   return state;
 }
-app.get('/api/editor', route((req) => openedEditor(editorOf(req))));
+app.get('/api/editor', route((req) => openedEditor(editorOf(req), engineOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);
-  if (!(await editorAnswers(editor))) startEditor(editor);
-  return openedEditor(editor);
+  if (!(await editorAnswers(editor))) {
+    if (editor.follows && !editor.launcher) await prepareTablesEditor(engineOf(req));      // its folder: the editor's own files and the tables as they are now
+    startEditor(editor);
+  }
+  return openedEditor(editor, engineOf(req));
 }));
 
 app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/rulebook-explainer-dag'), { maxAge: 0 }));

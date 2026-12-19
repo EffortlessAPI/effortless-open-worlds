@@ -112,6 +112,7 @@
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook.rulebook.json -p languages=all",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1726",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-18-1726-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The explainer of the generated tables: what the graph beside a stop, the cards and the Postgres stop open behind a concluded fact (the rule, and the values it came from)."
     },
     {
@@ -121,7 +122,18 @@
       "CommandLine": "rulebook-to-typescript -i ../../../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2251",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables' TypeScript beside their explainer, which computes a value's witness in the browser with it."
+    },
+    {
+      "IsSSoTTranspiler": false,
+      "Name": "towntableseditor",
+      "RelativePath": "/town-tables",
+      "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.rulebook.json -p rulebookPath=effortless-rulebook.rulebook.json -p dockerfilePath=docker/Dockerfile",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.11.1716",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "The generated rulebook editor for the town's tables (the Rulebook stop). It is run on a copy of the tables in a folder of the running app's own (.run/tables-editor/), never on the build's file here."
     },
     {
       "IsSSoTTranspiler": false,
@@ -210,7 +222,7 @@
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/effortless-rulebook.json -p languages=all",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1726",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-04-1408-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-18-1726-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Explainer: every derived value's rule and witness down to ground truth, in 16 languages."
     },
     {
@@ -268,7 +280,7 @@
       "CommandLine": "rulebook-to-explainer-dag -i ../talismans-towns-concepts.json -p languages=all",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1726",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-04-1408-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-18-1726-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The concept rulebook's own explainer: the same tool as rulebooktoexplainerdag, on the concept rulebook. The concept form's tools panel links to it."
     },
     {
@@ -292,6 +304,6 @@
   ],
   "ShowHidden": false,
   "ShowAllFiles": false,
-  "CurrentPath": "/concept-rulebook",
+  "CurrentPath": "/.run/tables-editor-trial",
   "SSoTmeProjectFiles": null
 }
