@@ -694,24 +694,27 @@
       const z = mk('g', { class: 'zebra' }, layers.ground);
       for (let yy = 304; yy < 350; yy += 9) mk('rect', { x: st.zx - 15, y: yy, width: 30, height: 5, fill: '#fff', opacity: 0.92 }, z);
     }
-    // A lane from the main road up to each house and each building, named for the street in its address (owner, 2026-12-19: "add a street from the main street up
-    // through each building so that this could be the street that is named on the house. Right now they often have different street names - which is weird with just
-    // the one main street"; "a lane per building"). A house's street is what its address says after the number (14 Old Mill Rd: Old Mill Rd); a building has no
-    // address in the town, so its lane is on Main St.
-    const streetOf = (address) => (address ? String(address).replace(/^\s*\d+[\w-]*\s+/, '').trim() || 'Main St' : 'Main St');
-    // The lane is BETWEEN the houses, to the left of each (owner, 2026-12-19: "The streets need to BETWEEN the houses. Let's do it to the left of each house. And let's give the
-    // sign a post"), and its sign stands on a post at the lane's edge.
-    const lane = (cx, dy, name, who) => {
-      mk('rect', { class: 'road lane', x: cx - 12, y: 252 + dy, width: 24, height: 48, fill: '#4a5562' }, layers.ground);
-      mk('line', { class: 'lane-line', x1: cx, x2: cx, y1: 256 + dy, y2: 296 + dy, stroke: '#f4d35e', 'stroke-width': 2, 'stroke-dasharray': '8 8' }, layers.ground);
-      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(40, Math.min(110, name.length * 6.2 + 12)), px = cx - 17;
+    // The main road is named for the street of the first house that says an address (owner, 2026-12-19: "make the main road the main street name, and then add the up
+    // streets only when a house has a street name that is different than the first"); a house on any other street has a lane up from the road, named for it, to the
+    // left of the house (between the houses), its sign on a post. A house with no address, and every building (a building has none in the town), is on the main street.
+    const streetOf = (address) => (address ? String(address).replace(/^\s*\d+[\w-]*\s+/, '').trim() : '');
+    const mainStreet = streetOf((L.houses.find((h) => streetOf(h.address)) || {}).address) || 'Main St';
+    const sign = (px, dy, name, who, what) => {
+      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(40, Math.min(110, name.length * 6.2 + 12));
       mk('rect', { class: 'lane-post', x: px - 1.5, y: 276 + dy, width: 3, height: 22, fill: '#6b5b4b' }, g);
       mk('rect', { x: px - w / 2, y: 262 + dy, width: w, height: 15, rx: 3, fill: '#2f7d4f', stroke: '#fff', 'stroke-width': 1 }, g);
       const t = mk('text', { x: px, y: 273 + dy, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#fff', 'font-weight': 700 }, g); t.textContent = trim(name, Math.floor(w / 6.2));
-      mk('title', {}, g).textContent = `${name}: the street ${who} is on`;
+      mk('title', {}, g).textContent = `${name}: ${what}`;
     };
-    for (const h of L.houses) lane(h.x - 15, 0, streetOf(h.address), `house ${h.i}`);
-    for (const st of [...L.schools, ...L.buildings]) lane(st.x - 20, DY, streetOf(null), st.id);
+    sign(60, 0, mainStreet, 'main', 'the main street');
+    for (const h of L.houses) {
+      const name = streetOf(h.address);
+      if (!name || name === mainStreet) continue;
+      const cx = h.x - 15;
+      mk('rect', { class: 'road lane', x: cx - 12, y: 252, width: 24, height: 48, fill: '#4a5562' }, layers.ground);
+      mk('line', { class: 'lane-line', x1: cx, x2: cx, y1: 256, y2: 296, stroke: '#f4d35e', 'stroke-width': 2, 'stroke-dasharray': '8 8' }, layers.ground);
+      sign(cx - 17, 0, name, `house ${h.i}`, `the street house ${h.i} is on`);
+    }
     drawPlants();
     drawTrees();
     lit = -1;          // the ground is coloured for the hour again

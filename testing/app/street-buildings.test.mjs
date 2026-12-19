@@ -57,25 +57,27 @@ test('an empty school or building has its windows boarded up; one in use has non
   } finally { await page.close(); app.stop(); }
 });
 
-// A lane from the main road up to each house and each building, named for the street in its address (owner, 2026-12-19: "add a street from the main street up
-// through each building so that this could be the street that is named on the house. Right now they often have different street names").
-test('every house and every building has a lane from the road, named for the street in its address', { timeout: 5 * 60 * 1000 }, async () => {
+// The main road is named for the first house's street; a lane up from it only where a house is on another street (owner, 2026-12-19: "make the main road the main street
+// name, and then add the up streets only when a house has a street name that is different than the first").
+test('the main road has the first house\'s street name, and a lane only for a house on another street', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
   const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?backend=typescript`);
+  const signs = `[...document.querySelectorAll('.lane-sign')].map((g) => [g.dataset.lane, g.querySelector('text').textContent])`;
   try {
     await page.size(1300, 900);
-    await page.until(`window.street && window.street.plan().households.length > 1 && document.querySelectorAll('.lane-sign').length > 1`, 'the street, with its lanes');
-    const lanes = await page.run(`[...document.querySelectorAll('.lane-sign')].map((g) => [g.dataset.lane, g.querySelector('text').textContent])`);
+    await page.until(`window.street && window.street.plan().households.length > 1 && document.querySelectorAll('.lane-sign').length >= 1`, 'the street, with its main sign');
     const plan = await page.run(`window.street.plan()`);
-    assert.equal(lanes.length, plan.households.length + plan.structures.length, 'one lane for each house and each building');
-    for (const h of plan.households) {
-      const named = (h.address || '').replace(/^\s*\d+\S*\s+/, '').trim() || 'Main St';
-      assert.ok(lanes.some(([who, name]) => who === `house ${plan.households.indexOf(h)}` && name === named), `the lane of ${h.label} says ${named}: ${JSON.stringify(lanes)}`);
-    }
-    // A house at another street's address has that street's name on its lane.
+    const street = (a) => (a || '').replace(/^\s*\d+\S*\s+/, '').trim();
+    const main = street((plan.households.find((h) => street(h.address)) || {}).address) || 'Main St';
+    let found = await page.run(signs);
+    assert.deepEqual(found.filter(([who]) => who === 'main'), [['main', main]], 'the main road is named for the first house\'s street');
+    assert.equal(found.length, 1 + plan.households.filter((h) => street(h.address) && street(h.address) !== main).length, `a lane only for a house on another street: ${JSON.stringify(found)}`);
+    // A house at another street's address gets a lane named for it.
     await change(app, { op: 'state', subject: 'Dax', property: 'hasAddress', value: '5 Oak Lane' });
     await page.until(`[...document.querySelectorAll('.lane-sign text')].some((t) => t.textContent === 'Oak Lane')`, 'a lane named Oak Lane');
-    assert.ok(new Set(await page.run(`[...document.querySelectorAll('.lane-sign text')].map((t) => t.textContent)`)).size >= 2, 'the street names differ where the addresses do');
+    found = await page.run(signs);
+    assert.equal(found.filter(([, name]) => name === 'Oak Lane').length, 1, 'one lane, named Oak Lane');
+    assert.equal(found.filter(([who]) => who === 'main')[0][1], main, 'the main street keeps its name');
     await page.shot('/private/tmp/claude-502/s/320288506669/scratchpad/g4/lanes.png', { width: 1300, height: 900 });
   } finally { await page.close(); app.stop(); }
 });
