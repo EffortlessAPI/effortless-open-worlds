@@ -85,7 +85,7 @@ const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databas
 // (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
 const explainer = createExplainer({ ws, definedSwitches: () => ws.rows('ClassDefinitions').filter((d) => d.SwitchField).map((d) => d.SwitchField) });       // (the switch of each class the town works out: its own row names it)
 const concepts = createConcepts({ ws, repoRoot: REPO });
-const owl = createOwl({ ws, concepts });
+const owl = createOwl({ ws, concepts, townFacts: (engine, id) => tablesEngine.facts(engine, id) });
 const tables = createTables({ concepts, owl });
 // A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
 // the app never had, and stops with "no page text" (owner, 2026-12-13, the third time). The words a running app lacks are taken from the rulebook file itself, read
@@ -873,7 +873,7 @@ app.post('/api/owl/import', express.text({ type: () => true, limit: '10mb' }), r
 // HermiT reads the ontology as OWL (the axioms of the rules that are on) and its conclusions are held against this
 // engine's, fact for fact. The words are the rulebook's; what is compared is the platform's (orchestration/owl_reasoner.py).
 app.post('/api/owl/check', route(async (req) => {
-  const engine = engineOf(req), r = await owl.check(engine);
+  const engine = engineOf(req), r = await owl.check(engine, engineIdOf(req));
   const T = (key, values = {}) => fill(explainer.text(key), values);
   const some = (list) => list.slice(0, 6).join('; ') + (list.length > 6 ? '…' : '');
   let message;
@@ -891,7 +891,7 @@ app.post('/api/owl/check', route(async (req) => {
 }));
 
 // The competency questions, written from her explainer, asked of the ontology as it is now (orchestration/owl_reasoner.py ask).
-app.post('/api/owl/ask', route(async (req) => owl.ask(engineOf(req))));
+app.post('/api/owl/ask', route(async (req) => owl.ask(engineOf(req), engineIdOf(req))));
 
 // The concept rulebook as a file: the concept form of version 1, which the build and Make v1 write
 // (Save never does). That editor's own Save rewrites the file, and the file is then taken in (see "a

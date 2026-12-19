@@ -12,13 +12,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensurePythonPackages } from './engines.mjs';
+import { isStepByStep } from './candidates.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 
-export function createOwl({ ws, concepts }) {
+export function createOwl({ ws, concepts, townFacts }) {
   // The live ontology, and with `conclusions` what the engine concluded from it (for the reasoner's comparison).
-  async function live(engine, { conclusions = false } = {}) {
+  async function live(engine, { conclusions = false, id } = {}) {
     const { doc, nextCandidate } = await concepts.ontology(engine);
+    if (conclusions && !isStepByStep(ws)) {
+      // A world past the step-by-step size has no candidate rows: the stored rulebook holds what was stated, and what this app concludes is
+      // what holds in the town's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
+      // each link and each class membership the tables hold, stated or concluded. A class the rulebook DEFINES is left out, as it is for a
+      // small world (its own engine concludes nothing of one, and the file the reasoner reads carries no definition).
+      const facts = await townFacts(engine, id);
+      const label = new Map(ws.rows('Things').map((t) => [t.ThingId, t.Label ?? t.ThingId]));
+      const classes = new Set(ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => t.ThingId));
+      const type = ws.rows('Properties').find((p) => p.PropertyKind === 'type').PropertyId;
+      const rows = new Map(doc.Statements.data.map((r) => [r.StatementId, r]));
+      for (const row of rows.values()) Object.assign(row, { Name: row.Name ?? row.StatementId, Holds: null, PendingUnit: 0 });
+      const holds = (subject, property, object, words) => {
+        const key = [subject, property, object].join('|');
+        if (!rows.has(key)) { const row = { StatementId: key, Subject: subject, Property: property, ObjectThing: object, ObjectValue: null, IsStated: false, IsInEffect: false, PendingUnit: 0 }; rows.set(key, row); doc.Statements.data.push(row); }
+        Object.assign(rows.get(key), { Name: `${label.get(subject) ?? subject} ${words} ${label.get(object) ?? object}`, Holds: true });
+      };
+      for (const l of facts.links) holds(l.subject, l.property, l.object, l.words ?? l.property);
+      for (const c of facts.classes) if (classes.has(c.class)) holds(c.individual, type, c.class, 'is a');
+      // (the tables' transitive rule is a closure, with no rounds to run out of: nothing is left to conclude)
+      for (const row of doc.Graphs.data) Object.assign(row, { IsConsistent: facts.totals.IsConsistent === true, IsComplete: true });
+      return { doc, nextCandidate };
+    }
     if (conclusions) {
       const computed = new Map((await engine.read('Statements', ['StatementId', 'Name', 'Holds', 'PendingUnit'])).map((r) => [r.StatementId, r]));
       for (const row of doc.Statements.data) {
@@ -61,15 +84,15 @@ export function createOwl({ ws, concepts }) {
 
     // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this
     // engine's values, by HermiT and by SHACL's closed world. Which are asked and how each is graded is the platform's.
-    ask: (engine) => concepts.inTemp(async (dir) => {
-      const { doc } = await live(engine, { conclusions: true });
+    ask: (engine, id) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine, { conclusions: true, id });
       await ensurePythonPackages();
       return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
     }),
 
     // HermiT's reading of the ontology as it is now, for the rules that are switched on, beside this engine's.
-    check: (engine) => concepts.inTemp(async (dir) => {
-      const { doc } = await live(engine, { conclusions: true });
+    check: (engine, id) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine, { conclusions: true, id });
       await ensurePythonPackages();   // the reasoner's answer is read with rdflib
       return JSON.parse(await concepts.platform('owl_reasoner.py', ['compare', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
     }),

@@ -26,7 +26,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, herOpening, startApp, seeded } from '../her-app/lib.mjs';
+import fs from 'node:fs';
+import { PROJECT, herOpening, startApp, seeded, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { world } from '../scale/world.mjs';
 
 const PORT = 43293;
 const WALKS = Number(process.env.WALKS || 3), STEPS = Number(process.env.STEPS || 30), SEED = Number(process.env.SEED || 20261201);
@@ -198,6 +202,30 @@ test('a kind of fact switched out of the ontology is not in the file HermiT is a
     r = await api('POST', '/api/owl/check');
     assert.deepEqual([r.agree, r.exact, r.onlyReasoner, r.onlyHere], [true, true, [], []], 'with ancestor and grandparent out: ' + r.message);
     assert.ok(r.facts < withAll, `HermiT concludes fewer facts (${r.facts}) than with them in (${withAll})`);
+  } finally { app.stop(); }
+});
+
+// A world past the step-by-step size (__meta__ step-by-step-reasoning-up-to) has no candidate rows: what the app concludes of it is what holds in
+// the town's tables, and that is what HermiT's answer is held against (2026-12-19; until then the comparison read the stored rulebook's own
+// conclusions, of which such a world has none, so HermiT would have been said to conclude hundreds of facts this page does not).
+test('a world too big to reason step by step: HermiT concludes what the town\'s tables conclude', { skip, timeout: 15 * 60 * 1000 }, async () => {
+  const hubPath = path.join(tempDir('big-world-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const town = world(33);
+  const rows = townRows(town, hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  assert.equal(rows.Firings.length, 0, 'a world of 33 has no candidate rule applications');
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hubPath } });
+  try {
+    const r = await app.api('POST', '/api/owl/check');
+    assert.equal(r.ran, true, r.reason);
+    assert.deepEqual([r.agree, r.onlyReasoner, r.onlyHere], [true, [], []], r.message);
+    assert.ok(r.here.facts > 150, `the page holds ${r.here.facts} facts of a world of 33: stated and concluded`);
+    // ... and it is a comparison: a parent link taken out of the middle is fewer facts on both sides, still the same.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'unstate', subject: 'P12', property: 'isParentOf', object: 'P16' }] });
+    const after = await app.api('POST', '/api/owl/check');
+    assert.deepEqual([after.agree, after.onlyReasoner, after.onlyHere], [true, [], []], after.message);
+    assert.ok(after.here.facts < r.here.facts, `${after.here.facts} facts after the link is gone, ${r.here.facts} before`);
   } finally { app.stop(); }
 });
 
