@@ -1779,7 +1779,7 @@ export const erbTables = [
         aggregations: [
             { field: "is_sibling_of_from_is_sibling_of_links_reversed_count", op: "COUNTIFS", table: "is_sibling_of_links", criteria: [{ range: "reverse_pair_key", kind: "field", field: "pair_key" }, { range: "is_sibling_of_holds_reversed", kind: "literal", literal: vB(true) }] },
         ] },
-    { name: "IsAncestorOfLinks", file: "is_ancestor_of_links", rulebookRows: 90, fields: isAncestorOfLinksFieldTypes,
+    { name: "IsAncestorOfLinks", file: "is_ancestor_of_links", rulebookRows: 5, fields: isAncestorOfLinksFieldTypes,
         columns: { is_ancestor_of_links_id: "IsAncestorOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_ancestor_of_stated_here: "IsAncestorOfStatedHere", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_ancestor_of_from_is_parent_of_links_count: "IsAncestorOfFromIsParentOfLinksCount", holds_directly: "HoldsDirectly", is_ancestor_of_closure: "IsAncestorOfClosure", is_ancestor_of_reach_count: "IsAncestorOfReachCount", transitive_is_on: "TransitiveIsOn", is_ancestor_of_holds: "IsAncestorOfHolds", is_ancestor_of_is_concluded: "IsAncestorOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_ancestor_of_is_stated_and_in: "IsAncestorOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_ancestor_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsAncestorOfLinks(row),

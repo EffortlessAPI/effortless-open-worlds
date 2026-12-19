@@ -317,9 +317,9 @@ _ƒ обозначает вычисляемый столбец._
 
 | Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary is ancestor of Clara | false | false | — | BremenElementary\|Clara | Clara\|BremenElementary | 0 | — | 0 | true | — | — | Bremen Elementary | Clara | false | 0 | 0 |
-| Bremen Elementary is ancestor of Cleo | false | false | — | BremenElementary\|Cleo | Cleo\|BremenElementary | 0 | — | 0 | true | — | — | Bremen Elementary | Cleo | false | 0 | 0 |
-| Bremen Elementary is ancestor of Dax | false | false | — | BremenElementary\|Dax | Dax\|BremenElementary | 0 | — | 0 | true | — | — | Bremen Elementary | Dax | false | 0 | 0 |
+| Martin is ancestor of Donny | false | false | — | Martin\|Donny | Donny\|Martin | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
+| Ms. Carter is ancestor of Cleo | false | false | — | MsCarter\|Cleo | Cleo\|MsCarter | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
+| Ms. Carter is ancestor of Rory | false | false | — | MsCarter\|Rory | Rory\|MsCarter | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
 
 _ƒ обозначает вычисляемый столбец._
 

@@ -102,10 +102,15 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   }
 
   // One engine's part of a folder made by the catalog, beside its place and moved there whole.
+  // A part is kept for as long as it was made by the command that would make it now: the command is written beside it (.made-by), and a part made
+  // by another (a parameter added since: memo_closures, 2026-12-19, when a part made before it went on answering in minutes for a world the
+  // new one answers in a second) is made again. The build's own parts are the build's to make.
   async function generate(h, folder, proof, command, after = () => {}) {
-    const place = path.join(h.dir, folder);
-    if (fs.existsSync(path.join(place, proof))) return place;
+    const place = path.join(h.dir, folder), madeBy = path.join(place, '.made-by'), said = JSON.stringify(command);
+    const made = fs.existsSync(path.join(place, proof));
+    if (made && (h.isBuild || (fs.existsSync(madeBy) && fs.readFileSync(madeBy, 'utf8') === said))) return place;
     if (h.isBuild) throw new Error(`town-tables/${folder}/${proof} is not there: the build writes it (tools/build.sh)`);
+    if (made) fs.rmSync(place, { recursive: true, force: true });
     const making = `${place}.making-${process.pid}`;
     fs.rmSync(making, { recursive: true, force: true });
     fs.mkdirSync(making, { recursive: true });
@@ -113,6 +118,7 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
       await effortless([...command, '-i', `../${RULEBOOK}`], making);
       await after(making);
       if (!fs.existsSync(path.join(making, proof))) throw new Error(`effortless ${command[0]} wrote no ${proof} for the town's tables`);
+      fs.writeFileSync(path.join(making, '.made-by'), said);
       if (!fs.existsSync(path.join(place, proof))) { fs.rmSync(place, { recursive: true, force: true }); fs.renameSync(making, place); }
     } finally { fs.rmSync(making, { recursive: true, force: true }); }
     return place;
@@ -129,7 +135,10 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
     try { await lookingAtSchema; } finally { lookingAtSchema = null; }
   }
   async function schemaFor(h, sql) {
-    const fields = h.key.slice(0, 16);
+    // (what the schema holds is named by its fields AND by the SQL that computes them: the same fields computed by SQL of another build of the
+    // tool, or with another parameter, are another schema's)
+    const sqlOf = (name) => (fs.existsSync(path.join(sql, name)) ? fs.readFileSync(path.join(sql, name)) : '');
+    const fields = `${h.key.slice(0, 16)}:${crypto.createHash('sha256').update(sqlOf('02-create-functions.sql')).update(sqlOf('03-create-views.sql')).digest('hex').slice(0, 12)}`;
     own ??= openPool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 8000 });
     const holds = async () => (await own.query("SELECT obj_description(oid, 'pg_namespace') AS said FROM pg_namespace WHERE nspname = $1", [SCHEMA])).rows[0]?.said === fields;
     if (await holds()) return;
@@ -158,7 +167,9 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
       const part = (async () => {
         if (id === 'typescript') return generate(h, 'effortless-typescript', path.join('dist', 'erb_sdk.js'), ['rulebook-to-typescript'], async (folder) => { compileEngine(folder, compilerHome); });
         if (id === 'owl') return generate(h, 'effortless-owl', path.join('src', 'manifest.json'), ['rulebook-to-owl']);
-        return generate(h, 'postgres-bootstrap', 'reset-rulebook-db.sh', ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`]);
+        // (memo_closures: a transitive property's closure is walked once per write, not once for every row that asks about it: 257 individuals
+        // took minutes to read one table without it, and a tenth of a second with it; testing/scale/scale.test.mjs)
+        return generate(h, 'postgres-bootstrap', 'reset-rulebook-db.sh', ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`, '-p', 'memo_closures=true']);
       })();
       h.parts.set(id, part);
       part.catch(() => h.parts.delete(id));            // a making that failed is tried again by the next asker

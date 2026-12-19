@@ -149,6 +149,13 @@
         "Name": "new-class-kind-of"
       },
       {
+        "MetaKey": "step-by-step-reasoning-up-to",
+        "ValueType": "string",
+        "StringValue": "12",
+        "JsonValue": null,
+        "Name": "step-by-step-reasoning-up-to"
+      },
+      {
         "MetaKey": "ontology-form",
         "ValueType": "string",
         "StringValue": "concepts-of-an-ontology",

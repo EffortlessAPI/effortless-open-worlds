@@ -27,7 +27,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
       {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings"},
-      {"MetaKey": "new-class-kind-of", "ValueType": "string", "StringValue": "Person", "JsonValue": null, "Name": "new-class-kind-of"}
+      {"MetaKey": "new-class-kind-of", "ValueType": "string", "StringValue": "Person", "JsonValue": null, "Name": "new-class-kind-of"},
+      {"MetaKey": "step-by-step-reasoning-up-to", "ValueType": "string", "StringValue": "12", "JsonValue": null, "Name": "step-by-step-reasoning-up-to"}
     ]
   },
   "Graphs": {
@@ -88422,4 +88423,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "b2706ca0ce2ab90d" };
+}, stamp: "834de906e7f8cc29" };

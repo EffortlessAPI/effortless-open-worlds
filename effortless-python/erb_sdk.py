@@ -2679,7 +2679,7 @@ CALCULATED_FIELD_COUNT = 92
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
-    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 15, 'key': 'meta_key',
+    {'name': '__meta__', 'file': '__meta__', 'rulebook_rows': 16, 'key': 'meta_key',
      'compute': compute___meta___fields,
      'fields': ['meta_key', 'name', 'value_type', 'string_value', 'json_value'],
      'datatypes': {'name': 'string'},

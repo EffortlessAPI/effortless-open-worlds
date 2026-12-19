@@ -28,6 +28,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings"},
       {"MetaKey": "new-class-kind-of", "ValueType": "string", "StringValue": "Person", "JsonValue": null, "Name": "new-class-kind-of"},
+      {"MetaKey": "step-by-step-reasoning-up-to", "ValueType": "string", "StringValue": "12", "JsonValue": null, "Name": "step-by-step-reasoning-up-to"},
       {"MetaKey": "ontology-form", "ValueType": "string", "StringValue": "concepts-of-an-ontology", "JsonValue": null, "Name": "ontology-form"}
     ]
   },
@@ -2549,4 +2550,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "edbc7cc1569b12e3" };
+}, stamp: "124f4725aba5a1aa" };

@@ -644,7 +644,8 @@ FROM class_definitions t;
 --          (TRUE iff no direct hop-1 edge asserts the pair).
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_is_ancestor_of_links_closure_where_holds_directly CASCADE;
-CREATE VIEW vw_is_ancestor_of_links_closure_where_holds_directly WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_is_ancestor_of_links_closure_where_holds_directly__compute CASCADE;
+CREATE VIEW vw_is_ancestor_of_links_closure_where_holds_directly__compute WITH (security_invoker = ON) AS
 WITH RECURSIVE edges AS (
     SELECT subject AS from_id, object AS to_id
     FROM vw_is_ancestor_of_links
@@ -686,6 +687,15 @@ SELECT
     ) AS is_inferred
 FROM closure cl
 GROUP BY cl.from_id, cl.to_id;
+
+-- memo_closures: vw_is_ancestor_of_links_closure_where_holds_directly answers from erb_closure_is_ancestor_of_links_closure_where_holds_directly once erb_refresh_memos() has filled it (erb_memo_filled
+-- names it), and walks the edges itself until then. A write to a table the edges reach empties both.
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_filled (name TEXT PRIMARY KEY);
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_closure_is_ancestor_of_links_closure_where_holds_directly (from_id TEXT NOT NULL, to_id TEXT NOT NULL, hop_distance INTEGER, is_inferred BOOLEAN, PRIMARY KEY (from_id, to_id));
+CREATE VIEW vw_is_ancestor_of_links_closure_where_holds_directly WITH (security_invoker = ON) AS
+SELECT from_id, to_id, hop_distance, is_inferred FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly WHERE EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_is_ancestor_of_links_closure_where_holds_directly')
+UNION ALL
+SELECT from_id, to_id, hop_distance, is_inferred FROM vw_is_ancestor_of_links_closure_where_holds_directly__compute WHERE NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_is_ancestor_of_links_closure_where_holds_directly');
 
 
 -- ----------------------------------------------------------------------------

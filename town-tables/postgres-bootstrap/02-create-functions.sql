@@ -1817,7 +1817,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_holds_directly(p_is_ancestor_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_holds_directly__compute(p_is_ancestor_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_ancestor_of_links_is_ancestor_of_stated_here(p_is_ancestor_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_link(p_is_ancestor_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1827,7 +1827,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: aggregation | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_reach_count(p_is_ancestor_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_reach_count__compute(p_is_ancestor_of_links_id TEXT)
 RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM vw_is_ancestor_of_links_closure_where_holds_directly WHERE from_id = (SELECT NULLIF(subject, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id) AND to_id = (SELECT NULLIF(object, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id)))::integer;
 $$ LANGUAGE sql STABLE;
@@ -2709,3 +2709,73 @@ $$ LANGUAGE sql STABLE;
 -- These functions perform reverse FK lookups for inverse-side relationships
 -- ============================================================================
 
+
+-- ============================================================================
+-- SELF-REFERENCING LOOKUPS — memoised evaluation (see 06-refresh-memos.sql)
+-- A table whose lookup reads its own rows recomputes every ancestor row on each
+-- call. The original function is kept as <name>__compute; <name> now returns the
+-- memoised value when present and otherwise falls back to __compute. A write to a
+-- table the value depends on empties the memo (never stale) and refills it through
+-- erb_refresh_memos() once 06-refresh-memos.sql has defined it.
+-- ============================================================================
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_ancestor_of_links_holds_directly (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_holds_directly(p_is_ancestor_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id = p_is_ancestor_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id = p_is_ancestor_of_links_id::text)
+              ELSE calc_is_ancestor_of_links_holds_directly__compute(p_is_ancestor_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_reach_count(p_is_ancestor_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count WHERE id = p_is_ancestor_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count WHERE id = p_is_ancestor_of_links_id::text)
+              ELSE calc_is_ancestor_of_links_is_ancestor_of_reach_count__compute(p_is_ancestor_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly) THEN DELETE FROM erb_memo_is_ancestor_of_links_holds_directly; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count) THEN DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count; END IF;
+  IF to_regclass('erb_memo_filled') IS NOT NULL THEN DELETE FROM erb_memo_filled; END IF;
+  IF to_regclass('erb_closure_is_ancestor_of_links_closure_where_holds_directly') IS NOT NULL THEN DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly; END IF;
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_dirty (id INTEGER PRIMARY KEY);
+CREATE OR REPLACE FUNCTION erb_memo_refill() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  DELETE FROM erb_memo_dirty;
+  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' AND to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
+  RETURN NULL;
+END $$;
+DROP TRIGGER IF EXISTS erb_memo_refill ON erb_memo_dirty;
+CREATE CONSTRAINT TRIGGER erb_memo_refill AFTER INSERT ON erb_memo_dirty DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION erb_memo_refill();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON individuals;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON individuals FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_parent_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_parent_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON attends_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_friend_of_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_spouse_of_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_grandparent_of_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_sibling_of_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_ancestor_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_ancestor_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_classmate_of_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON plays_at_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON teaches_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_ontology_axioms;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON reasoning;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON reasoning FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_grandparent_of_paths;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fact_sources;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_check_sources;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_reasoning_gaps;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON class_definitions;
