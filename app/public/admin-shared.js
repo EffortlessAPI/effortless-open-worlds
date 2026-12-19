@@ -462,6 +462,7 @@ window.RulebookAdmin = (function () {
         <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
         <div class="hdr-actions">
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
+          ${app === 'v2' ? '<button type="button" id="ask-hermit" class="small hermit" data-h="bar-reasoner"></button>' : ''}
           <span class="undoredo" id="undoredo">
             <button type="button" id="undo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/></svg></button>
             <button type="button" id="redo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button>
@@ -680,6 +681,9 @@ window.RulebookAdmin = (function () {
     // The ontology as OWL: a reasoner's reading of it beside this page's, the file itself, and a file taken in.
     if ($('ask-reasoner')) {
       $('ask-reasoner').addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
+      // HermiT can be asked at any point, on every stop, not only from More or on the OWL stop (owner, 2026-12-19: "Hermit should be included at ANY point
+      // (not just the owl page)"): the same question, from a button on the band, answered in the tray under it.
+      $('ask-hermit')?.addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
       // Fetched, then saved: a link the browser follows saves a refusal (JSON) as a file of its own, "ontology.json".
       $('owl-download').addEventListener('click', () => act(async () => {
         $('more-menu').open = false;
@@ -951,6 +955,7 @@ window.RulebookAdmin = (function () {
       if ($('to-v2')) { $('to-v2').textContent = T('brand-to-v2', { app: T('brand-v2') }); }
       $('compare').title = T('conformance-button');
       if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
+      if ($('ask-hermit')) $('ask-hermit').title = T('reasoner-button');
       if ($('peek')) $('peek').title = T('peek-hint');
       $('more-heading').textContent = step === 1 ? T('bar-more-heading-explainer') : T('bar-more-heading', { form: T(FORM_NAME[form]) });
       $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
