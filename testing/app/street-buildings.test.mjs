@@ -72,6 +72,9 @@ test('the main road has the first house\'s street name, and a lane only for a ho
     let found = await page.run(signs);
     assert.deepEqual(found.filter(([who]) => who === 'main'), [['main', main]], 'the main road is named for the first house\'s street');
     assert.equal(found.length, 1 + plan.households.filter((h) => street(h.address) && street(h.address) !== main).length, `a lane only for a house on another street: ${JSON.stringify(found)}`);
+    // A sign's board is the word and a little margin: the owner found the left and right margins too big (2026-12-19).
+    const margins = await page.run(`[...document.querySelectorAll('.lane-sign')].map((g) => g.querySelector('rect:not(.lane-post)').getBBox().width - g.querySelector('text').getBBox().width)`);
+    assert.ok(margins.every((m) => m >= 0 && m <= 9), `each sign's two side margins together are small: ${JSON.stringify(margins)}`);
     // A house at another street's address gets a lane named for it.
     await change(app, { op: 'state', subject: 'Dax', property: 'hasAddress', value: '5 Oak Lane' });
     await page.until(`[...document.querySelectorAll('.lane-sign text')].some((t) => t.textContent === 'Oak Lane')`, 'a lane named Oak Lane');

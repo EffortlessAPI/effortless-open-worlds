@@ -701,10 +701,10 @@
     const mainStreet = streetOf((L.houses.find((h) => streetOf(h.address)) || {}).address) || 'Main St';
     // The signs only explain the cross streets, so they are small and quiet (owner, 2026-12-19): 10 px, regular, no outline, a slim border.
     const sign = (px, dy, name, who, what) => {
-      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(30, Math.min(90, name.length * 5.2 + 8));
+      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(24, Math.min(90, name.length * 4.2 + 6));   // 7.5 px text is about 4.1 wide a letter: the board is the word and a hair of margin
       mk('rect', { class: 'lane-post', x: px - 1, y: 274 + dy, width: 2, height: 20, fill: '#6b5b4b' }, g);
       mk('rect', { x: px - w / 2, y: 264 + dy, width: w, height: 11, rx: 2, fill: '#4f8a68', stroke: '#e8efe9', 'stroke-width': 0.5 }, g);
-      const t = mk('text', { x: px, y: 272.4 + dy, 'text-anchor': 'middle', 'font-size': 7.5, fill: '#fff', 'font-weight': 400, 'stroke': 'none' }, g); t.textContent = trim(name, Math.floor(w / 5.2));
+      const t = mk('text', { x: px, y: 272.4 + dy, 'text-anchor': 'middle', 'font-size': 7.5, fill: '#fff', 'font-weight': 400, 'stroke': 'none' }, g); t.textContent = trim(name, Math.floor((w - 4) / 4.2));
       mk('title', {}, g).textContent = `${name}: ${what}`;
     };
     sign(60, 0, mainStreet, 'main', 'the main street');
