@@ -203,6 +203,8 @@
       else if (buildingIds.has(l.object)) works.set(l.subject, l.object);
     }
     const sizeField = String(definitions.find((d) => d.ClassDefinitionId === 'BigSchool')?.MinCountFrom || '').split('.').pop();
+    // Why a building is empty is the town's own definition (owner, 2026-12-19: "what makes a building empty is something that can be configured in any specific town").
+    const emptyMeaning = definitions.find((d) => d.ClassDefinitionId === 'EmptyBuilding')?.Meaning || null;
     const minSize = sizeField && world[sizeField] != null ? world[sizeField] : null;
     const schools = individuals.filter((p) => schoolIds.has(p.id)).map((s) => {
       const students = people.filter((p) => attends.get(p.id) === s.id).map((p) => p.id);
@@ -211,19 +213,19 @@
       // is the big school's, so with no big school there is none, and with nobody going to school none runs. empty: the EMPTY sign and a bare playground.
       const big = isBig.has(s.id) && shows('BigSchool') && draws('bigSchool');
       return { id: s.id, label: s.label, image: s.image ?? null, students, teachers, big, bus: big && draws('schoolBus') && draws('goToSchool'), minSize,
-        empty: isEmpty.has(s.id) && shows('EmptyBuilding') && draws('emptySchool') };
+        empty: isEmpty.has(s.id) && shows('EmptyBuilding') && draws('emptySchool'), emptyMeaning };
     });
     const busOf = new Map(schools.map((s) => [s.id, s.bus]));
     // Every thing that is not a person is a structure on the street, in the cast's order: a school (a place that is known to be one) or,
     // until something says more, a plain building (a place somebody attends that is no school yet). A new kind of structure is a new
     // `kind` here and a way of drawing it in street.js (STRUCTURES).
     // A building is named by its narrower class: a Library, a Courthouse (the classes it is that are not Building itself).
-    const kindOf = new Map(individuals.filter((p) => buildingIds.has(p.id)).map((p) => [p.id, town.isA.filter((m) => m.individual === p.id && m.class !== 'Building' && m.class !== 'School').map((m) => classLabel.get(m.class) || m.class)]));
+    const kindOf = new Map(individuals.filter((p) => buildingIds.has(p.id)).map((p) => [p.id, town.isA.filter((m) => m.individual === p.id && m.class !== 'Building' && m.class !== 'School' && !drawn.has(m.class)).map((m) => classLabel.get(m.class) || m.class)]));
     const structures = individuals.filter((p) => schoolIds.has(p.id) || places.has(p.id)).map((p) => (schoolIds.has(p.id)
       ? { id: p.id, kind: 'school', label: p.label }
       : { id: p.id, kind: 'building', label: p.label, types: kindOf.get(p.id) || [], workers: people.filter((q) => works.get(q.id) === p.id).map((q) => q.id),
         // Empty is the town's to say (`isA EmptyBuilding`: a building nobody attends), as it is for a school.
-        empty: isEmpty.has(p.id) && shows('EmptyBuilding') && draws('emptySchool') }));
+        empty: isEmpty.has(p.id) && shows('EmptyBuilding') && draws('emptySchool'), emptyMeaning }));
     const grades = valuesOf('hasGradeLevel');
     const gradeOf = (id) => { const g = grades.get(id); return g !== undefined && g !== null && g !== '' && Number.isFinite(Number(g)) ? Number(g) : null; };
     return { toSchool: draws('goToSchool'),

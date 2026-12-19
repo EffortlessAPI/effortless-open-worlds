@@ -445,11 +445,9 @@
       const name = trim(b.label, 26), pw = Math.min(b.w + 40, name.length * 8 + 22), py = top - 74;
       mk('rect', { class: 'plaque', x: b.cx - pw / 2, y: py, width: pw, height: 24, rx: 6, fill: '#fffdf6', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       const sign = mk('text', { class: 'sign', x: b.cx, y: py + 16 }, g); sign.textContent = name;
-      if (b.empty) {
-        mk('rect', { class: 'closed', x: b.cx - 26, y: top + 52, width: 52, height: 14, rx: 3, fill: '#b3261e', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-        const closed = mk('text', { class: 'lot-sign', x: b.cx, y: top + 62 }, g); closed.textContent = 'EMPTY';
-      }
-      mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. Nothing says what it is for yet.` : `${b.label}: ${b.types?.length ? `a ${b.types.join(' and a ')}, ` : ''}a building.`;
+      // The EMPTY sign is the town's isEmpty (the building is of the class EmptyBuilding), the same neon as a school's, over the door.
+      emptyNeon(g, b, top + 46);
+      mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. ${b.emptyMeaning || ''}` : `${b.label}: ${b.types?.length ? `a ${b.types.join(' and a ')}, ` : ''}a building.`;
       structurePencil(g, b.id, b.label, b.x + b.w + 2, top - 70);
     },
   };
@@ -512,7 +510,7 @@
   const emptyStage = new Map(), seenEmpty = new Map();
   function watchEmpty() {
     const now = performance.now();
-    for (const s of plan.schools) {
+    for (const s of [...plan.schools, ...plan.structures.filter((x) => x.kind === 'building')]) {
       const was = seenEmpty.get(s.id);
       if (was !== undefined && was !== s.empty) {
         const wait = s.empty && staging.get(s.id)?.kind === 'down' ? FLICKER_MS : 0;
@@ -537,7 +535,7 @@
     mk('rect', { class: 'plate', x: s.cx - 38, y: top, width: 76, height: 28, rx: 4 }, n);
     mk('rect', { class: 'tube', x: s.cx - 35, y: top + 3, width: 70, height: 22, rx: 3 }, n);
     const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'EMPTY';
-    why(n, `${s.label}: EMPTY`, 'Nobody attends it, so the building is empty. Drop somebody here and they will.', { facts: ['0 students'] });
+    why(n, `${s.label}: EMPTY`, s.emptyMeaning ? `${s.emptyMeaning} So the town says it is empty.` : 'Nobody attends it, so the building is empty. Drop somebody here and they will.', { facts: ['0 students', ...(s.workers ? ['nobody works here'] : [])] });
   }
 
   // Trees and shrubs fill the yard behind the second row and beside the buildings, in the same places every time for the same street, never in

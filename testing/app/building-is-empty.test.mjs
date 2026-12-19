@@ -12,6 +12,7 @@ import { layTown, townTables } from '../../app/lib/laytown.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { townRows } from '../../app/lib/townfile.mjs';
 import { townOf, change, are } from './town.mjs';
+import { openPage } from './browser.mjs';
 
 const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'ascii-town.town.json'), 'utf8'));
 const hubOf = () => { const hub = path.join(tempDir('towns-empty-'), 'effortless-rulebook.json'); fs.copyFileSync(committed('effortless-rulebook/effortless-rulebook.json'), hub); const rows = townRows(file, hub), ws = new Workspace(hub); layTown({ hubPath: hub, town: Object.fromEntries([...townTables(ws), 'ClassDefinitions'].map((n) => [n, { data: rows[n] }])) }); return hub; };
@@ -34,4 +35,22 @@ test('ASCII Town: the library is a building, not a school, and is empty by what 
     await change(app, { op: 'state', subject: 'Asterisk', property: 'worksAt', object: 'BracketLibrary' });
     assert.ok(!are(await townOf(app), 'EmptyBuilding').includes('BracketLibrary'), 'a librarian is back: not empty');
   } finally { app.stop(); }
+});
+
+test('the street: the library\'s EMPTY sign is the town\'s isEmpty, it says the town\'s own reason, and a definition is no kind of building', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43292, env: { RULEBOOK_PATH: hubOf() } });
+  const page = await openPage('http://127.0.0.1:43292/v2/street/');
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    const lib = `document.querySelector('[data-building="BracketLibrary"]')`;
+    await page.until(`window.street && street.plan() && ${lib}`, 'the library on the street');
+    assert.deepEqual(await page.run(`street.plan().structures.find((b) => b.id === 'BracketLibrary').types`), ['Library'], 'named for what it is, never for a class the town works out');
+    assert.equal(await page.run(`!!${lib}.querySelector('.empty-neon')`), false, 'somebody works there: no sign');
+    await change(app, { op: 'unstate', subject: 'Asterisk', property: 'worksAt', object: 'BracketLibrary' });
+    await page.until(`${lib}?.querySelector('.empty-neon[data-empty-neon="on"]')`, 'the EMPTY sign over the library');
+    const meaning = file.definitions.find((d) => d.ClassDefinitionId === 'EmptyBuilding').Meaning;
+    assert.ok((await page.run(`${lib}.querySelector('.empty-neon').dataset.why || ''`)).includes(meaning.split('.')[0]), 'its popup says the town\'s own definition');
+    await change(app, { op: 'state', subject: 'Asterisk', property: 'worksAt', object: 'BracketLibrary' });
+    await page.until(`!${lib}?.querySelector('.empty-neon[data-empty-neon="on"]')`, 'and the sign goes out');
+  } finally { await page.close(); app.stop(); }
 });

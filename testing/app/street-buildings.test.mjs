@@ -22,7 +22,7 @@ test('a Building is drawn as a hall with a plaque and no school things; EMPTY fo
     assert.equal(await page.run(`!!document.querySelector('${b} .student-count, ${b} .playground, ${b} .grade-label')`), false, 'no student count, playground or grades: only a school has them');
     assert.equal(await page.run(`document.querySelectorAll('.school .student-count').length > 0`), true, 'a school has its count');
     assert.equal(await page.run(`street.plan().structures.find((s) => s.id === 'Annex').empty`), true, 'nobody attends it: the town says it is an EmptyBuilding');
-    assert.equal(await page.run(`!!document.querySelector('${b} .closed')`), true, 'and the sign is drawn');
+    assert.equal(await page.run(`!!document.querySelector('${b} .empty-neon')`), true, 'and the EMPTY sign is drawn, the same neon as a school\'s');
   } finally { await page.close(); app.stop(); }
 });
 
