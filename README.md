@@ -41,6 +41,22 @@ again with the town.
 The street never changes when the ontology does. It asks the model one question at a time ("is this school big?")
 and draws the answer. [The street](docs/street.md) lists everything it can draw and the switch for each.
 
+### How open the world is
+
+Every layer is open on its own, and none of them has to know what the next one does with a fact.
+
+- **A fact is true or not known, never false.** Taking a fact away does not state its opposite.
+- **A town may say anything.** A class or a kind of fact nobody planned for is a row like any other: stated, saved,
+  exported, and switched into the ontology with one tick.
+- **The rules reach only what they name.** A kind of fact no rule names is carried, with nothing concluded from it.
+- **The street draws only what it is given a drawing for.** Somebody is in a house once the town concludes they are
+  a person, a place is a school or a building once it concludes that, and everything else waits in a list of
+  unknowns. No fact is dropped because nothing draws it.
+
+What is not open yet: there is one visualizer, the street, and the list of things it can draw is its own. The next
+step is to make a visualizer a row too, with the kinds of fact each of its drawings needs, so the same town can be
+shown by several, each drawing its own part and carrying the rest.
+
 ## What else is here
 
 | | |

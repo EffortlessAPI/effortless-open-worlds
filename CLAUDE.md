@@ -369,6 +369,16 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
     tables are written; a definition edited in the tables (a workbook, the editor) comes back as the stored
     rulebook's row changed, and the tables are then written again. The way to the tables itself asks for the file
     without them (`forms(definitions=False)`): the definitions are handed over as rows, never as OWL to read again.
+- **The file HermiT is asked about is the ontology for one state of the switches: the rules that are on, and the kinds of fact that are in**
+  (2026-12-19; `to_owl(switched=True)`, `without_properties_out` in the tool, v2026.12.19.1302). A kind that is switched out of the ontology goes
+  with its facts, every axiom that names it and its links. Until then its axioms were left in: with grandparent and ancestor off (how every
+  built-in town starts since that day, with has role, favorite color and juggler; owner: "that is too many relationships by default") the page
+  said HermiT disagreed on every ancestor and grandparent link. A competency question about a kind that is out is not asked, and says so
+  (`ask` in `owl_reasoner.py`). The file an ontologist opens says neither switch, so `town-tables.test.mjs` holds a reasoner to the tables with
+  every rule on and every kind of the platform's own in. `owl-reasoner.test.mjs` ("a kind of fact switched out of the ontology").
+- **An axiom keeps what its row holds besides the five columns the mapping models** (2026-12-19; `inject` in the tool's `ontology_form.py`,
+  v2026.12.19.1332): `PropertyAxioms.IsCarried` (whose axiom it is) was lost, and every axiom came back as changed, when the ontology went out
+  as OWL and came back. `python3 ../../scripts/tests/test_ontology_owl.py` holds it.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
   engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the
