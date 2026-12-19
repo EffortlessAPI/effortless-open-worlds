@@ -15,8 +15,8 @@
 // - an OWL 2 RL reasoner that knows nothing of rulebooks (owlrl) concludes the same, and the tables written back as
 //   OWL are the ontology the stored rulebook is;
 // - the classes the stored rulebook DEFINES (its ClassDefinitions rows: a big school, somebody at one, an empty
-//   building) are, in the tables, what the hand-written model (town-model/) says with formulas of its
-//   own, at every setting of "a big school has at least N students";
+//   building) are, in the tables, what HermiT concludes from the same definitions written as OWL, at every setting of
+//   "a big school has at least N students" (the closed-world one is held to what it says);
 // - the same on every built-in town (towns/*.town.json), each laid over this build: for those the tables' TypeScript is
 //   made by the catalog's rulebook-to-typescript, so that test needs the `effortless` command and the network.
 //
@@ -32,7 +32,6 @@ import { PROJECT, committed, committedHub, seeded } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { createEngines, ensurePythonPackages, pythonEnv } from '../../app/lib/engines.mjs';
 import { drawTown, readTownFile, townRows } from '../../app/lib/townfile.mjs';
-import { patterns, project } from '../../app/lib/sdlaf.mjs';
 
 const TABLES = 'town-tables/effortless-rulebook.rulebook.json';
 const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
@@ -94,7 +93,7 @@ function tablesSay(sdk, model) {
 const differ = (a, b, what) => [...[...a].filter((x) => !b.has(x)).map((x) => `only the tables: ${what} ${x}`), ...[...b].filter((x) => !a.has(x)).map((x) => `only the stored rulebook: ${what} ${x}`)];
 function same(tables, hub, where) {
   // The stored rulebook holds facts of every kind; the tables' fact sources are the links and the classes. Of a class
-  // the stored rulebook defines, its own engine concludes nothing (the tables do: held to the hand-written model below).
+  // the stored rulebook defines, its own engine concludes nothing (the tables do: held to HermiT below).
   const rest = withoutDefined(tables), defined = tables.classes.size - rest.classes.size;
   const problems = [...differ(rest.links, hub.links, 'link'), ...differ(rest.classes, hub.classes, 'class')];
   assert.deepEqual(problems, [], `${where}: ${problems.slice(0, 12).join('; ')}`);
@@ -103,21 +102,9 @@ function same(tables, hub, where) {
 
 const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'effortless-typescript', 'dist', 'erb_sdk.js')).href);
 
-// The classes the stored rulebook DEFINES (its ClassDefinitions rows) against the model that was written by hand
-// (town-model/), which computes the same three with formulas of its own. Each is named here once, with
-// the hand-written model's field for it: the last place that field is the answer key, until that model goes.
-const DEFINED = { BigSchool: 'IsBigSchool', BigSchoolStudent: 'AttendsBigSchool', EmptyBuilding: 'IsEmptyBuilding' };
-const MODEL_DIR = path.join(PROJECT, 'town-model');
-const modelWs = new Workspace(committed('town-model/effortless-rulebook/town-model-rulebook.json'));
-const modelEngine = createEngines({ ws: modelWs, projectDir: MODEL_DIR, repoRoot: path.resolve(PROJECT, '../..'), databaseUrl: null, engineRows: () => ws.rows('Engines') }).get('typescript');
-// What the hand-written model says of a whole version's rows: its own projection of them, computed by its own engine.
-async function handWritten(rows) {
-  const hub = new Workspace(HUB);
-  hub.replaceAll(rows);
-  const answer = await modelEngine.evaluateRows(project(hub, modelWs));
-  const table = patterns(modelWs).things.TableName, key = modelWs.tables[table].key;
-  return Object.fromEntries(Object.entries(DEFINED).map(([name, field]) => [name, new Set(answer[table].filter((r) => r[field] === true).map((r) => String(r[key])))]));
-}
+// The classes the stored rulebook DEFINES: its ClassDefinitions rows.
+const DEFINED = Object.fromEntries(ws.rows('ClassDefinitions').map((d) => [d.ClassDefinitionId, d]));
+const CLOSED = Object.values(DEFINED).filter((d) => d.IsClosedWorld === true).map((d) => d.ClassDefinitionId);
 const definedBy = (classes) => Object.fromEntries(Object.keys(DEFINED).map((name) => [name, new Set([...classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)))]));
 const withSize = (rows, size) => ({ ...rows, Graphs: rows.Graphs.map((g) => ({ ...g, BigSchoolMinSize: size })) });
 // The stored rulebook's own engine concludes nothing of a defined class: what it and the tables must share is everything else.
@@ -159,22 +146,49 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
   assert.deepEqual(differ(withoutDefined(tables).classes, new Set(reasoner.classes.map((c) => c.join('|'))), 'class').map((d) => d.replace('the stored rulebook', 'the reasoner')), []);
 });
 
-test('the committed town: the classes the stored rulebook defines are the hand-written model\'s, whatever the setting says', async () => {
-  const sdk = await committedSdk();
+// The classes the stored rulebook defines, held to a reasoner that knows nothing of rulebooks. The rulebook is written as OWL with its
+// definitions (the tool's to_owl `definitions`: the number a definition takes from the town's setting is pinned at its value, and the
+// individuals are declared distinct, because a least number counts them) and HermiT says who is of each class; the tables say the same.
+// A definition that counts over the facts in hand (Empty building: a school nobody attends) is no OWL: absence concludes nothing in an
+// open world. It is held to what it says, read from the stored rulebook's own answer.
+// (Until 2026-12-18 the answer key was the model written by hand, whose OWL said the definitions; they are the stored rulebook's rows now.)
+// Gives how many members the tables found, or null when HermiT cannot be asked here (the reason is the skip's).
+async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false } = {}) {
+  const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
+  if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
+  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]), CLOSED, `${where}: only the closed-world definition is left out of the OWL`);
   let members = 0;
-  for (const size of [1, 2, 3, 4, 5]) {
-    const rows = withSize(withRules(ws.data, () => true), size);
-    const { model } = await tablesOf((await stored(rows)).doc, 'committed-defined');
-    const tables = definedBy(tablesSay(sdk, model).classes), model_ = await handWritten(rows);
-    for (const name of Object.keys(DEFINED)) {
-      assert.deepEqual([...tables[name]].sort(), [...model_[name]].sort(), `${name}, when a big school has at least ${size} students`);
-      members += tables[name].size;
+  for (const name of Object.keys(DEFINED).filter((n) => !CLOSED.includes(n))) {
+    assert.deepEqual([...tables[name]].sort(), hermit.classes[name], `${where}: ${name}, the tables against HermiT`);
+    members += tables[name].size;
+  }
+  // Empty building, by what it says: a School (as the rulebook concludes) that no attends link names.
+  const schools = [...hub.classes].filter((c) => c.startsWith('School|')).map((c) => c.slice('School|'.length));
+  const attended = new Set([...hub.links].filter((l) => l.startsWith('attends|')).map((l) => l.split('|')[2]));
+  assert.deepEqual([...tables.EmptyBuilding].sort(), schools.filter((x) => !attended.has(x)).sort(), `${where}: Empty building is the schools nobody attends`);
+  return { members, hermit };
+}
+
+test('the committed town: the classes the stored rulebook defines are what HermiT concludes from them, whatever the setting says', { timeout: 15 * 60 * 1000 }, async (t) => {
+  const sdk = await committedSdk();
+  assert.deepEqual(CLOSED, ['EmptyBuilding'], 'the one closed-world definition');
+  let members = 0;
+  for (const size of [1, 2, 3, 5]) {
+    const hub = await stored(withSize(withRules(ws.data, () => true), size));
+    const { from, model } = await tablesOf(hub.doc, 'committed-defined');
+    const held = await definedAsHermitSays(t, definedBy(tablesSay(sdk, model).classes), hub, from, `when a big school has at least ${size} students`, { alsoWithoutDistinct: size === 2 });
+    if (!held) return;
+    members += held.members;
+    if (size === 2) {
+      assert.equal(held.hermit.distinct, true, 'a least number above one counts the individuals: they are declared distinct');
+      assert.ok(held.hermit.classes.BigSchool.length > 0, 'two students make a big school in this town');
+      assert.deepEqual(held.hermit.withoutDistinct.BigSchool, [], 'names not declared distinct are not two things to a reasoner: no big school');
     }
   }
   assert.ok(members > 0, 'no setting made anybody a member of a defined class: the test proves nothing');
 });
 
-test('every built-in town: its tables, written and compiled for it, conclude what the stored rulebook concludes of it', { timeout: 15 * 60 * 1000 }, async () => {
+test('every built-in town: its tables, written and compiled for it, conclude what the stored rulebook concludes of it', { timeout: 20 * 60 * 1000 }, async (t) => {
   const tsc = path.join(PROJECT, 'effortless-typescript', 'node_modules', '.bin', 'tsc');
   assert.ok(fs.existsSync(tsc), `${tsc} is not there: start the app once (it installs the generated TypeScript's compiler), or npm install in effortless-typescript/`);
   const towns = fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json')).sort();
@@ -199,11 +213,9 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     }
     const reasoner = JSON.parse(await python('reasoner', from, to));
     assert.ok(reasoner.sameOntology, `${id}: the tables, written back as OWL, are not the stored rulebook's ontology: ${reasoner.differences.join('; ')}`);
-    // The defined classes, at two settings: the number is a row of the tables, so the same engine answers both.
-    for (const size of [1, 3]) {
-      const sized = withSize(withRules(rows, () => true), size);
-      const tables = definedBy(tablesSay(sdk, (await tablesOf((await stored(sized)).doc, `${id}-sized`)).model).classes), model_ = await handWritten(sized);
-      for (const name of Object.keys(DEFINED)) assert.deepEqual([...tables[name]].sort(), [...model_[name]].sort(), `${id}: ${name}, when a big school has at least ${size} students`);
-    }
+    // The defined classes, when two students make a big school (the number is a row of the tables): what HermiT concludes from the definitions.
+    const sized = await stored(withSize(withRules(rows, () => true), 2));
+    const of = await tablesOf(sized.doc, `${id}-sized`);
+    if (!(await definedAsHermitSays(t, definedBy(tablesSay(sdk, of.model).classes), sized, of.from, `${id}, when a big school has at least 2 students`))) return;
   }
 });

@@ -280,16 +280,23 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
     from a template database: the mirror knows a rebuilt table by its new id, and a copy keeps the old ids.
   - `node --test testing/app/editors.test.mjs` (a stand-in editor and database); the real editor was run end to end by
     hand on 2026-12-18 (handed the town, a cell and a new row changed in it, saved, taken in over an unsaved change).
-- **The hand-written model is still what about thirty tests set a town up through, and its OWL is the only one that
-  says the defined classes** (`town-model/`, `app/lib/sdlaf.mjs`, `FactPatterns`, `/api/sdlaf`; no page of the app asks
-  it any more). Its rows were always re-made from the stored rulebook; its schema and formulas are the rules a second
-  time. It goes when (1) the stored rulebook's OWL and the tables' OWL say the defined classes (Big school, held to
-  HermiT by `testing/ontology/test_town_big_school_hermit.py` on the model's file today: `TOWNS-PLAN.md`), and (2) the
-  tests ask `/api/town`. Until then never add a rule to it that the stored rulebook does not say as a row.
+- **Nothing asks the hand-written model any more, and it is about to be deleted** (`town-model/`, `app/lib/sdlaf.mjs`,
+  `FactPatterns`, `/api/sdlaf`; 2026-12-18). No page asks it; the behaviour tests ask `/api/town` (`testing/app/town.mjs`);
+  and the classes the stored rulebook defines are held to HermiT on its own rows (next item), where the model's OWL was
+  the answer key. What still reads it is its own tests (`two-rulebooks`, `office`, `town-ontology`, the model form's
+  LinkML) and the server's plumbing for it, which go with it. Never add anything to it.
+- **The classes the stored rulebook defines are held to HermiT** (`ClassDefinitions` rows). The tool writes them as OWL
+  when asked (`ontology_owl.to_owl(definitions=True)`, `defined_by_rows`: `owl:equivalentClass`; the number a
+  definition takes from a setting, `MinCountFrom`, pinned at its value; the individuals declared `owl:AllDifferent`
+  because a least number counts them; a closed-world count, Empty building, left out, since OWL cannot conclude
+  absence). `testing/tables/platform.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the
+  tables to that on the committed town at settings 1, 2, 3 and 5 and on every built-in town; without the individuals
+  declared distinct HermiT finds no big school, which is why they are. An export nobody asked the definitions of says
+  none (the OWL stop's file and the build's are as they were), and `from_owl` does not read a definition back.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
   engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the
-  tables written back as OWL are the same ontology; the defined classes are the hand-written model's at every
+  tables written back as OWL are the same ontology; the defined classes are what HermiT concludes from them at every
   setting; and the same on each built-in town, whose tables are written and compiled for it (that last test calls
   the catalog and takes a few minutes). The tool's own tests (`Versioned-Stable-SSoTme-Tools`,
   `rulebook-to-ontology/tests/test_reasoning.py`) hold the formulas to owlrl and HermiT on random ontologies.
