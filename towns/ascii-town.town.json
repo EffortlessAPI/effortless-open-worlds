@@ -384,9 +384,11 @@
   "uses": {
     "isSiblingOf": true,
     "hasAddress": true,
-    "hasFavoriteColor": true,
+    "hasFavoriteColor": false,
     "isGrandparentOf": false,
-    "isAncestorOf": false
+    "isAncestorOf": false,
+    "hasRole": false,
+    "isJuggler": false
   },
   "settings": {
     "BigSchoolMinSize": 3

@@ -1951,7 +1951,6 @@ effortless-towns-with-a-rulebook-underneath:Cleo a effortless-towns-with-a-ruleb
     effortless-towns-with-a-rulebook-underneath:label "Cleo" ;
     effortless-towns-with-a-rulebook-underneath:seeAlso "town:bremen-musician-town" ;
     effortless-towns-with-a-rulebook-underneath:hasAddress "3 Market Sq" ;
-    effortless-towns-with-a-rulebook-underneath:hasFavoriteColor "orange" ;
     effortless-towns-with-a-rulebook-underneath:hasGradeLevel 3 ;
     effortless-towns-with-a-rulebook-underneath:reasoning effortless-towns-with-a-rulebook-underneath:world .
 
@@ -1961,7 +1960,6 @@ effortless-towns-with-a-rulebook-underneath:Dax a effortless-towns-with-a-rulebo
     effortless-towns-with-a-rulebook-underneath:label "Dax" ;
     effortless-towns-with-a-rulebook-underneath:seeAlso "town:bremen-musician-town" ;
     effortless-towns-with-a-rulebook-underneath:hasAddress "16 Old Mill Rd" ;
-    effortless-towns-with-a-rulebook-underneath:hasFavoriteColor "peru" ;
     effortless-towns-with-a-rulebook-underneath:hasGradeLevel 3 ;
     effortless-towns-with-a-rulebook-underneath:reasoning effortless-towns-with-a-rulebook-underneath:world .
 
@@ -1971,9 +1969,7 @@ effortless-towns-with-a-rulebook-underneath:Donny a effortless-towns-with-a-rule
     effortless-towns-with-a-rulebook-underneath:label "Donny" ;
     effortless-towns-with-a-rulebook-underneath:seeAlso "town:bremen-musician-town" ;
     effortless-towns-with-a-rulebook-underneath:hasAddress "12 Old Mill Rd" ;
-    effortless-towns-with-a-rulebook-underneath:hasFavoriteColor "slategray" ;
     effortless-towns-with-a-rulebook-underneath:hasGradeLevel 3 ;
-    effortless-towns-with-a-rulebook-underneath:hasRole "Band leader" ;
     effortless-towns-with-a-rulebook-underneath:reasoning effortless-towns-with-a-rulebook-underneath:world .
 
 effortless-towns-with-a-rulebook-underneath:Martin a effortless-towns-with-a-rulebook-underneath:Individuals ;
@@ -2008,9 +2004,7 @@ effortless-towns-with-a-rulebook-underneath:Rory a effortless-towns-with-a-ruleb
     effortless-towns-with-a-rulebook-underneath:label "Rory" ;
     effortless-towns-with-a-rulebook-underneath:seeAlso "town:bremen-musician-town" ;
     effortless-towns-with-a-rulebook-underneath:hasAddress "3 Market Sq" ;
-    effortless-towns-with-a-rulebook-underneath:hasFavoriteColor "crimson" ;
     effortless-towns-with-a-rulebook-underneath:hasGradeLevel 3 ;
-    effortless-towns-with-a-rulebook-underneath:isJuggler true ;
     effortless-towns-with-a-rulebook-underneath:reasoning effortless-towns-with-a-rulebook-underneath:world .
 
 effortless-towns-with-a-rulebook-underneath:TownBandstand a effortless-towns-with-a-rulebook-underneath:Individuals ;

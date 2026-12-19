@@ -133,8 +133,12 @@ test('the committed town: the tables conclude what the stored rulebook concludes
   assert.ok(held > 200, `only ${held} facts were held over ${states.length} states: the test proves too little`);
 });
 
+// The OWL an ontologist opens says neither switch: which rules are on, nor which kinds of fact are in the ontology (reasoning.py: "The OWL between the two
+// says neither"). So a reasoner is held to the tables with every rule on and every kind of the platform's own in, as the file reads. (The built-in towns start
+// with five kinds out, 2026-12-19; what the page asks HermiT about, the file for one state of the switches, leaves a kind that is out, out: owl-reasoner.test.mjs.)
+const withKinds = (rows) => ({ ...rows, Properties: rows.Properties.map((p) => (p.IsCarried === true ? p : { ...p, IsOutOfOntology: false })) });
 test('the committed town: a reasoner that knows nothing of rulebooks concludes the same, and the tables give the same ontology back', async () => {
-  const hub = await stored(withRules(ws.data, () => true));
+  const hub = await stored(withKinds(withRules(ws.data, () => true)));
   const { from, to, model } = await tablesOf(hub.doc, 'committed-reasoner');
   const tables = tablesSay(await committedSdk(), model);
   const reasoner = JSON.parse(await python('reasoner', from, to));

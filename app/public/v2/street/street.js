@@ -669,7 +669,12 @@
     placeSetting();
     const sky = mk('rect', { id: 'sky', x: 0, y: 0, width: L.W, height: 300, fill: '#8ecbff' }, layers.back);
     mk('circle', { id: 'sun', r: 22, fill: '#ffe27a' }, layers.back);
-    const mountains = mk('g', { id: 'mountains' }, layers.back);        // dimmed at night
+    // The ranges run past both ends of the street so a peak is never cut in half at an edge; they are clipped to the street's own width, or a small town (the
+    // picture is fitted to the page, with room at its sides) showed mountains standing in the air beside it (owner, 2026-12-19: "the mountains overflow the town
+    // when the town is empty").
+    const ranges0 = defs.querySelector('#mountains-clip') || mk('rect', { x: 0, y: 0, height: 250 }, mk('clipPath', { id: 'mountains-clip' }, defs)).parentNode;
+    ranges0.firstChild.setAttribute('width', L.W);           // one clip, made again for each street's width
+    const mountains = mk('g', { id: 'mountains', 'clip-path': 'url(#mountains-clip)' }, layers.back);        // dimmed at night
     const ranges = [['#9fb3c8', 80, 150], ['#7f97b0', 110, 120]];
     ranges.forEach(([colour, step, height], r) => {
       const pts = [`0,250`];

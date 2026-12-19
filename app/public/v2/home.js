@@ -310,7 +310,7 @@
     document.body.append(veil);
     drawEngine();
     // (an admin's towns run in this site itself: the town is this site's own pages, not a frame of another)
-    try { const r = await api('POST', '/api/houses/open', what); location.href = r.site ? r.url : `/v2/town.html#${encodeURIComponent(JSON.stringify(r))}`; } catch (e) { veil.remove(); throw e; }
+    try { const r = await api('POST', '/api/houses/open', what); location.href = `/towns/${encodeURIComponent(r.at.town)}/v${r.at.number}`; } catch (e) { veil.remove(); throw e; }      // the house's own address (town.js shows it)
   }
 
   document.addEventListener('click', async (e) => {

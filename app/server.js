@@ -273,6 +273,7 @@ const LAUNCH = { start: commandAt(process.env.TOWN_COPY_START), stop: commandAt(
 if (!!LAUNCH.start !== !!LAUNCH.stop) throw new Error('TOWN_COPY_START and TOWN_COPY_STOP go together: the command that starts a copy of the site and the one that stops it');
 if (AS_TOWN && LAUNCH.start) throw new Error('A copy of the site (RUN_AS=town) starts no copies of its own');
 const FRONT = !AS_TOWN && !ENGINE_ONLY;
+const TOWN_ADDRESS = /^\/towns\/[^/]+\/v\d+(\/[^/]*)?\/?$/;       // /towns/<slug>/v<number>, and the stop or page in it
 if (ENGINE_ONLY && LAUNCH.start) throw new Error('The tests\' one town (RUN_AS=engine) starts no copies');
 // (the front runs no town of its own, so it has no rulebook editors to pass requests on to)
 if (FRONT && LAUNCH.start) app.use('/editor', (req, res) => res.status(404).type('text/plain').send('The rulebook editors are inside a town: open a house.'));
@@ -367,11 +368,12 @@ if (FRONT) {
     } catch (e) { next(e); }
   });
   const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/[^/]+(\/engine|\/town-file)?$/, /^\/api\/copies\//];
-  const FRONT_PAGES = ['/v2/towns.html', '/v2/town.html'];
+  const FRONT_PAGES = ['/towns', '/v2/towns.html', '/v2/town.html'];
   app.use((req, res, next) => {
     if (siteAsks(req)) return next();                   // whose towns run in the site itself: every page and route is theirs
     if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps towns for the people who sign in, and runs none itself: open a house to change a town.' });
-    if (req.method === 'GET' && (req.path.endsWith('/') || req.path.endsWith('.html')) && !FRONT_PAGES.includes(req.path)) return res.redirect('/v2/towns.html');
+    if (req.method === 'GET' && TOWN_ADDRESS.test(req.path)) return next();
+    if (req.method === 'GET' && (req.path.endsWith('/') || req.path.endsWith('.html')) && !FRONT_PAGES.includes(req.path)) return res.redirect('/towns');
     return next();
   });
 }
@@ -1846,6 +1848,28 @@ function ensureStarter(who) {
   return run;
 }
 // A version a person may read: one of their own towns', or a template.
+// A town's address is its name as a slug, /towns/<slug>/v<number>/<stop> (owner, 2026-12-19: "the entire app needs to use /urls/like/this/{with_town_names}
+// ... F5 should always take us back to the same place we were"). Two towns of one person with the same name are told apart by the order they were made in:
+// the first is my-town, the next my-town-2. Renaming a town changes its address; an address that names no town goes home.
+const slugOf = (label) => String(label ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'town';
+function townSlugs(towns) {
+  const taken = new Set(), slugs = new Map();
+  for (const t of [...towns].sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)) || String(a.id).localeCompare(String(b.id)))) {
+    const base = slugOf(t.label);
+    let slug = base;
+    for (let n = 2; taken.has(slug); n += 1) slug = `${base}-${n}`;
+    taken.add(slug); slugs.set(t.id, slug);
+  }
+  return slugs;
+}
+async function slugOfTown(who, town) { return townSlugs(await people.townsOf(who.id)).get(town); }
+async function houseAt(who, slug, number) {
+  const slugs = townSlugs(await people.townsOf(who.id));
+  const town = [...slugs].find(([, s]) => s === String(slug))?.[0];
+  const h = town && (await people.housesOf(who.id)).find((x) => x.town === town && x.number === Number(number));
+  if (!h) throw new Error(`There is no house of yours at /towns/${slug}/v${number}`);
+  return h;
+}
 async function houseFor(who, key, { own = false } = {}) {
   const h = await people.house(String(key));
   if (!h || (h.owner !== who.id && (own || !(await people.templates()).some((t) => t.key === h.key)))) throw new Error('That is not one of your houses');
@@ -1869,7 +1893,8 @@ app.get('/api/home', route(async (req) => {
   // ... and every town of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
   for (const t of templates) offered.push({ ...(await say(t)), name: t.townLabel });
   const engine = statusOf(engineFor(who, req));        // the person's town engine starts as soon as they are home (an admin's is the site itself)
-  return { who, mode: signIn.mode, engine, towns: towns.map((t) => ({ ...t, houses: houses.filter((h) => h.town === t.id) })), templates: offered, defaultEngine: engines.defaultId(),
+  const slugs = townSlugs(towns);
+  return { who, mode: signIn.mode, engine, towns: towns.map((t) => ({ ...t, slug: slugs.get(t.id), houses: houses.filter((h) => h.town === t.id) })), templates: offered, defaultEngine: engines.defaultId(),
     engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
 }));
 // A new town, from a template: its first house is the template's rows.
@@ -2038,7 +2063,7 @@ const ruleTablesOf = (rows) => Object.fromEntries(JSON.parse(first.rows.__meta__
 app.post('/api/houses/open', route(async (req) => {
   if (!FRONT) throw new Error('A town opens houses at the front, never in a copy');
   const who = whoIs(req), dropped = req.body?.into != null;
-  const facts = await houseFor(who, dropped ? req.body.into : req.body?.facts, { own: true });
+  const facts = !dropped && req.body?.at ? await houseAt(who, req.body.at.town, req.body.at.number) : await houseFor(who, dropped ? req.body.into : req.body?.facts, { own: true });
   const from = dropped ? await houseFor(who, req.body.from) : null;
   if (dropped && from.key === facts.key) throw new Error(explainer.text('home-drop-self'));
   const rules = dropped || req.body?.rules == null || req.body.rules === facts.key ? null : await houseFor(who, req.body.rules);
@@ -2065,7 +2090,8 @@ app.post('/api/houses/open', route(async (req) => {
       if (!rules && !from) copy.parked.delete(parkKey(facts.town, facts.number));
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }
-  return copy === SITE ? { copy: SITE.id, url: '/v2/', site: true } : { copy: copy.id, url: `${copy.url}/v2/?ticket=${copy.ticket}` };
+  const at = { town: await slugOfTown(who, facts.town), number: facts.number };
+  return copy === SITE ? { copy: SITE.id, url: '/v2/', site: true, at } : { copy: copy.id, url: `${copy.url}/v2/?ticket=${copy.ticket}`, at };
 }));
 // The page that shows the engine says it is still looked at, and asks for what was saved in it to be kept. Closing it is for going away for good (what is
 // not saved goes with it); going home leaves it running.
@@ -2081,7 +2107,8 @@ app.post('/api/copies/:id/pull', route(async (req) => {
   const copy = myCopy(req);
   if (!copy || !copy.of) throw new Error('That town is not open any more');
   if (copy !== SITE) copies.touch(copy.id);
-  return { kept: await inTurn(copy, async () => keepSaved(copy, await siteOrCopy(copy).pull())) };
+  const kept = await inTurn(copy, async () => keepSaved(copy, await siteOrCopy(copy).pull()));
+  return { kept, at: { town: await slugOfTown(whoIs(req), copy.of.town), number: copy.of.at } };
 }));
 app.post('/api/copies/:id/close', route(async (req) => {
   const copy = myCopy(req);
@@ -2318,7 +2345,14 @@ app.use('/sdlaf-model/street', (req, res) => res.redirect(`/v2/street${req.url}`
 // this full page"): the town's saved versions as houses, and a new town from a template. A house opens the line of stops.
 // (A copy has no home of its own: its houses are the front's. Its bare address, and the pages of versions, are the town.)
 if (AS_TOWN || ENGINE_ONLY) app.get(['/', '/v2/towns.html', ...(AS_TOWN ? ['/versions.html', '/v1/versions.html'] : [])], (req, res, next) => (req.path === '/' && Object.keys(req.query).length ? next() : res.redirect('/v2/')));
-app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/towns.html')));
+app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/towns')));
+// Home is /towns, and a house and the place in it are /towns/<slug>/v<number>/<stop or page> (see townSlugs). The page there is the one that frames the town
+// (v2/town.html): it opens the house the address names, wherever the town runs (a copy, or the site itself), and keeps the address where its person is.
+if (FRONT) {
+  app.get('/towns', (req, res) => res.sendFile(path.join(HERE, 'public/v2/towns.html')));
+  app.get(['/v2/towns.html', '/v2/town.html'], (req, res) => res.redirect('/towns'));
+  app.get(TOWN_ADDRESS, (req, res) => res.sendFile(path.join(HERE, 'public/v2/town.html')));
+}
 // There is one app: the line of stops (owner, 2026-12-17: "remove the legacy view - just show the new view ... ALWAYS go to v2"). The pages of the four-tab app
 // answer only INSIDE a stop (a request that says ?frame= or ?embed=: the stops are built from them); asked for on their own, at /index.html, /admin.html, /v1/..., or
 // the bare address with a query, they go to the stop that shows the same thing, or home. (An address in a film or a link of before lands in the right place.)
@@ -2330,7 +2364,7 @@ app.use((req, res, next) => {
   // (the town's graph, panel and card were modes of the fourth tab's page until 2026-12-18: they are the page /v2/graph.html)
   if (page === 'sdlaf.html' && req.query.frame !== undefined) return res.redirect(`/v2/graph.html${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
   if (req.query.frame !== undefined || req.query.embed !== undefined) return next();
-  if (bare) return res.redirect(Object.keys(req.query).length ? '/v2/' : '/v2/towns.html');
+  if (bare) return res.redirect(Object.keys(req.query).length ? '/v2/' : FRONT ? '/towns' : '/v2/towns.html');
   return res.redirect(`/v2/?stop=${LEGACY_STOP[page]}`);
 });
 app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));

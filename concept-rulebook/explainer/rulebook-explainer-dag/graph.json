@@ -380,7 +380,7 @@
         "PersonId": "Donny",
         "Thing": "Donny",
         "IsAsserted": false,
-        "hasFavoriteColor": "slategray",
+        "hasFavoriteColor": null,
         "hasAddress": "12 Old Mill Rd",
         "isJuggler": null
       },
@@ -388,7 +388,7 @@
         "PersonId": "Dax",
         "Thing": "Dax",
         "IsAsserted": false,
-        "hasFavoriteColor": "peru",
+        "hasFavoriteColor": null,
         "hasAddress": "16 Old Mill Rd",
         "isJuggler": null
       },
@@ -396,7 +396,7 @@
         "PersonId": "Cleo",
         "Thing": "Cleo",
         "IsAsserted": false,
-        "hasFavoriteColor": "orange",
+        "hasFavoriteColor": null,
         "hasAddress": "3 Market Sq",
         "isJuggler": null
       },
@@ -404,9 +404,9 @@
         "PersonId": "Rory",
         "Thing": "Rory",
         "IsAsserted": false,
-        "hasFavoriteColor": "crimson",
+        "hasFavoriteColor": null,
         "hasAddress": "3 Market Sq",
-        "isJuggler": true
+        "isJuggler": null
       },
       {
         "PersonId": "MsCarter",
@@ -526,7 +526,7 @@
         "Thing": "Donny",
         "IsAsserted": false,
         "hasGradeLevel": 3,
-        "hasRole": "Band leader"
+        "hasRole": null
       },
       {
         "StudentId": "Dax",
@@ -2590,7 +2590,7 @@
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "IsCarried": false,
         "PickGroup": "person",
         "InverseWording": null,
@@ -2648,7 +2648,7 @@
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "IsCarried": false,
         "PickGroup": "person",
         "InverseWording": null,
@@ -2967,7 +2967,7 @@
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "IsCarried": false,
         "PickGroup": "school",
         "InverseWording": null,

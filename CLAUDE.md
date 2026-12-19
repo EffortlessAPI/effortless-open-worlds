@@ -774,6 +774,27 @@ runtime - so that we can reclaim that whole top computed by section".
   row: the switch, Compare and Ask HermiT are in More, with the same ids. A request may still name an engine (`X-ERB-Backend`, `?backend=`): tests, Compare.
 - `node --test testing/app/towns-page.test.mjs` holds all of it.
 
+## Every place has an address, and F5 comes back to it (2026-12-19)
+
+Owner, 2026-12-19: "the entire app needs to use /urls/like/this/{with_town_names for example}/and/other urls. F5 should always take us back to the same
+place we were. (including the active tab that we are on)".
+
+- **Home is `/towns`; a house is `/towns/<town>/v<number>`; the place in it is the last part**: `/towns/tiny-town/v3/street` (a stop), `/…/versions`,
+  `/…/file`, `/…/editor`. `/` and `/v2/towns.html` go to `/towns`. A town's part of the address is its name as a slug (`townSlugs` in `server.js`: two
+  towns of one person with the same name are `my-town` and `my-town-2`, in the order they were made; `GET /api/home` gives each town its `slug`).
+  Renaming a town changes its address; an address that names no house of the person's goes home.
+- **The page at a house's address is `v2/town.html` (`town.js`), for every town**, in a copy or in the site itself (an admin's): it opens the house
+  the address names (`POST /api/houses/open {at: {town, number}}`: as a click at home does, so a house that is open there already stays as it is, unsaved
+  changes and all), frames the town, and keeps its own address where the person is. Home only goes to the address (`open` in `home.js`). There is no
+  `town.html#…` any more, and an admin's town is no longer the top page of the browser: it is in the same frame, of this site.
+- **The town's pages say where they are** (`town-at`, from `ROOT` in `admin-shared.js`, each time a page of the town loads or its history changes), and
+  `town.js` maps it both ways (`inner`, `outer`: `/v2/?stop=street` is `/street`, `/versions.html` is `/versions`). `ROOT` stops at the window whose
+  parent says `townDoor`; `DOOR` is "there is a page around this town", and it, not `copy.site`, decides that the logo, a Save and what the person does
+  are SAID to that page (`town-home`, `town-saved`, `town-active`). A Save moves the address to the new house's number (`pull` answers `at`).
+- A new page of the town that is opened at the top of the town (not inside a stop) gets its name in `PAGES` of `town.js`, or it has no address.
+- `node --test testing/app/town-address.test.mjs` (a house, a stop, the versions page, a reload at each, a pasted address, one that names nothing);
+  `front.test.mjs` holds the addresses for a town in a copy of its own.
+
 ## One build, run two ways: the front and a town (2026-12-14)
 
 **There is one site for people: the front (2026-12-17).** Owner: "Why are there two modes? Why are we keeping the old mode?" Until this date a site

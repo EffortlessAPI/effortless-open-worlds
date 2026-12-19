@@ -181,6 +181,26 @@ test('a contradiction here is an inconsistency for HermiT, and only then', { ski
   } finally { app.stop(); }
 });
 
+// A kind of fact switched out of the ontology concludes nothing here (Properties.IsOutOfOntology: "its facts are kept, none in effect, and no rule concludes
+// it"), so the file HermiT is asked about says nothing of it either. Until 2026-12-19 the file still carried its axioms: with grandparent and ancestor off
+// (how every built-in town starts since that day; owner: "that is too many relationships by default") HermiT concluded every ancestor and grandparent link
+// and the page said the two disagreed.
+test('a kind of fact switched out of the ontology is not in the file HermiT is asked about: the two still agree', { skip }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { api } = app;
+    await herOpening(api);
+    for (const rule of ['inverse', 'chain', 'subproperty', 'transitive']) await api('POST', `/api/rules/${rule}/switch`, { on: true });
+    let r = await api('POST', '/api/owl/check');
+    assert.deepEqual([r.agree, r.exact], [true, true], 'with every kind in: ' + r.message);
+    const withAll = r.facts;
+    await api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isAncestorOf', on: false }, { op: 'property', property: 'isGrandparentOf', on: false }] });
+    r = await api('POST', '/api/owl/check');
+    assert.deepEqual([r.agree, r.exact, r.onlyReasoner, r.onlyHere], [true, true, [], []], 'with ancestor and grandparent out: ' + r.message);
+    assert.ok(r.facts < withAll, `HermiT concludes fewer facts (${r.facts}) than with them in (${withAll})`);
+  } finally { app.stop(); }
+});
+
 test('a symmetric and transitive property: HermiT links each thing to itself, this page does not, and that is all that differs', { skip }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {

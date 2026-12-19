@@ -1,40 +1,77 @@
-// A house that was opened (town.html#<what home was told when it opened it>): the person's town engine, a copy of the site that is theirs, in a frame.
-// The copy is another site. It tells this page two things (admin-shared.js, in a copy): that a version was saved in it, which this
-// page has the front keep as the next house, and that its logo was pressed, which is the way home. Going home leaves the engine running with the town
-// in it (owner, 2026-12-15). What its person does in it is said to the front (touch); an engine nobody has done anything in for thirty minutes is
-// switched off, and what was not saved in it goes with it.
+// A house that is open, at its own address: /towns/<town>/v<number>/<stop or page> (owner, 2026-12-19: "the entire app needs to use /urls/like/this/
+// {with_town_names}/and/other urls. F5 should always take us back to the same place we were (including the active tab)"). This page opens the house the
+// address names (POST /api/houses/open {at}: as a click at home does; a house that is open there already stays as it is, unsaved changes and all), and
+// shows the town in a frame: the person's town engine, a copy of the site that is theirs, or, for an admin, this site itself. The page in the frame says
+// where it is (town-at); this page keeps its own address there, so a reload or a shared link comes back to the same stop.
+// It is also told that a version was saved in the town, which it has the front keep as the next house (the address moves to its number), and that the
+// town's logo was pressed, which is the way home. Going home leaves the engine running with the town in it (owner, 2026-12-15). What its person does in
+// it is said to the front (touch); an engine nobody has done anything in for thirty minutes is switched off, and what was not saved in it goes with it.
+window.townDoor = true;        // the town's own pages stop here when they look for the top of their town (ROOT in admin-shared.js)
 (async function () {
   const $ = (id) => document.getElementById(id);
   const post = async (url, body) => { const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || `${url} answered ${r.status}`); return j; };
   const texts = (await (await fetch('/api/frame?form=ontology')).json()).texts;
   const T = (key, values) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key]; };
-  let open;
-  try { open = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch { open = null; }
-  if (!open?.copy || !open?.url) { location.replace('/v2/towns.html'); return; }
-  const origin = new URL(open.url).origin;
+  const asked = /^\/towns\/([^/]+)\/v(\d+)(?:\/([^/]*))?\/?$/.exec(location.pathname);
+  if (!asked) { location.replace('/towns'); return; }
+  let at = { town: decodeURIComponent(asked[1]), number: Number(asked[2]) };
   document.title = T('town-open-title');
   $('opening').textContent = T('town-open-opening');
+
+  // The place in the town, both ways: /v2/?stop=street is /street, /versions.html is /versions; anything else the town's pages are at keeps no address.
+  const PAGES = ['versions', 'file', 'editor'];
+  const inner = (place, search) => {
+    const q = new URLSearchParams(search);
+    if (!place) return `/v2/${q.size ? `?${q}` : ''}`;
+    if (PAGES.includes(place)) return `/${place}.html${q.size ? `?${q}` : ''}`;
+    const stop = new URLSearchParams([['stop', place], ...q]);
+    return `/v2/?${stop}`;
+  };
+  const outer = (pathname, search) => {
+    const q = new URLSearchParams(search);
+    q.delete('ticket');
+    let place;
+    if (pathname === '/v2/' || pathname === '/v2/index.html') { place = q.get('stop') ?? ''; q.delete('stop'); } else {
+      place = /^\/([a-z]+)\.html$/.exec(pathname)?.[1];
+      if (!PAGES.includes(place)) return null;
+    }
+    return `/towns/${encodeURIComponent(at.town)}/v${at.number}${place ? `/${encodeURIComponent(place)}` : ''}${q.size ? `?${q}` : ''}`;
+  };
+  let here = inner(asked[3] ? decodeURIComponent(asked[3]) : '', location.search);
+  const keepAddress = () => { const to = outer(new URL(here, location.origin).pathname, new URL(here, location.origin).search); if (to && to !== location.pathname + location.search) history.replaceState(null, '', to); };
+
+  let open;
+  try { open = await post('/api/houses/open', { at }); } catch (e) { $('opening').textContent = e.message; setTimeout(() => location.replace('/towns'), 4000); return; }
+  at = open.at;
+  const start = new URL(open.url, location.href), origin = start.origin;
+  const first = new URL(here, origin);
+  if (start.searchParams.get('ticket')) first.searchParams.set('ticket', start.searchParams.get('ticket'));
+  keepAddress();
   const frame = $('town');
   frame.addEventListener('load', () => { frame.hidden = false; $('opening').hidden = true; }, { once: true });
-  frame.src = open.url;
-  // The ticket was for this one opening: it is not left in the address, where a reload or a shared link would show it again.
-  history.replaceState(null, '', `${location.pathname}#${encodeURIComponent(JSON.stringify({ copy: open.copy, url: `${origin}/v2/` }))}`);
+  frame.src = first.href;
+
   const say = (text) => { const el = $('kept'); el.textContent = text; el.hidden = !text; if (text) setTimeout(() => { if (el.textContent === text) el.hidden = true; }, 6000); };
-  const home = async () => { try { await post(`/api/copies/${open.copy}/pull`); } finally { location.href = '/v2/towns.html'; } };
+  const home = async () => { try { await post(`/api/copies/${open.copy}/pull`); } finally { location.href = '/towns'; } };
   window.addEventListener('message', async (e) => {
-    if (e.origin !== origin) return;
+    if (e.origin !== origin || e.source !== frame.contentWindow) return;
     try {
-      if (e.data?.type === 'town-saved') { const { kept } = await post(`/api/copies/${open.copy}/pull`); if (kept.length) say(T('town-open-kept', { number: kept[kept.length - 1] })); }
+      if (e.data?.type === 'town-at' && typeof e.data.path === 'string') { here = e.data.path; keepAddress(); }
+      if (e.data?.type === 'town-saved') {
+        const pulled = await post(`/api/copies/${open.copy}/pull`);
+        if (pulled.at?.number) { at = pulled.at; keepAddress(); }
+        if (pulled.kept.length) say(T('town-open-kept', { number: pulled.kept[pulled.kept.length - 1] }));
+      }
       if (e.data?.type === 'town-home') await home();
     } catch (err) { console.error(err); say(err.message); }
   });
   // The engine is held by what its person does, never by the page being open (owner, 2026-12-16): the town tells this page when something was done in
-  // it (town-active, from the copy's own pages), and so does this page's own input; it is said to the front at most every fifteen seconds. Every minute
+  // it (town-active, from the town's own pages), and so does this page's own input; it is said to the front at most every fifteen seconds. Every minute
   // the page only asks whether the engine is still there, and goes home when it is not.
   let saidActive = 0;
   const touch = async (active) => {
     if (active) { if (Date.now() - saidActive < 15000) return; saidActive = Date.now(); } else if (document.hidden) return;
-    try { const { open: still } = await post(`/api/copies/${open.copy}/touch`, { active }); if (!still) location.href = '/v2/towns.html'; } catch (err) { console.error(err); }
+    try { const { open: still } = await post(`/api/copies/${open.copy}/touch`, { active }); if (!still) location.href = '/towns'; } catch (err) { console.error(err); }
   };
   window.addEventListener('message', (e) => { if (e.origin === origin && e.data?.type === 'town-active') touch(true); });
   for (const kind of ['pointerdown', 'keydown', 'wheel', 'touchstart']) document.addEventListener(kind, () => touch(true), { capture: true, passive: true });

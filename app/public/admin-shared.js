@@ -10,7 +10,16 @@ window.RulebookAdmin = (function () {
   const V1 = location.pathname.startsWith('/v1/') ? '/v1' : '';
   // The topmost window of THIS site. A copy of the site that runs one town is shown inside a page of another site (SAAS-PLAN.md): its pages must
   // never reach for window.top, which is that other site's page.
-  const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin) return w; } catch { return w; } w = w.parent; } })();
+  const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin || w.parent.townDoor) return w; } catch { return w; } w = w.parent; } })();
+  // The page a town is shown in at its address (/towns/<town>/v<n>/..., v2/town.js) is around ROOT: in a copy (another site) or in the site itself. ROOT
+  // tells it where it is each time a page of the town is loaded, so the address in the browser is the stop or page the person is on (F5 comes back to it).
+  const DOOR = ROOT.parent !== ROOT;
+  if (DOOR && window === ROOT) {
+    const at = () => { try { const q = new URLSearchParams(location.search); q.delete('ticket'); ROOT.parent.postMessage({ type: 'town-at', path: location.pathname + (q.size ? `?${q}` : '') }, '*'); } catch (e) { console.error(e); } };
+    at();
+    addEventListener('popstate', at);
+    for (const name of ['pushState', 'replaceState']) { const was = history[name].bind(history); history[name] = (...a) => { const r = was(...a); at(); return r; }; }
+  }
   // A page shown inside a stop of the line (/v2/ puts it in a frame and adds ?frame=editor, or ?frame=graph
   // for the town's graph alone): it is the same page with the same header at work (its words, its engine, its
   // look at how things stand), but the header's own rows are not drawn there, since the stop's page has them.
@@ -906,13 +915,13 @@ window.RulebookAdmin = (function () {
         // (an admin's towns run in the front itself, at the top of the browser: its logo keeps what was saved and goes home, here)
         $('brand').addEventListener('click', async (e) => {
           e.preventDefault();
-          if (!copy.site) return ROOT.parent.postMessage({ type: 'town-home' }, copy.front);
-          try { await fetch('/api/copies/site/pull', { method: 'POST' }); } finally { ROOT.location.href = '/v2/towns.html'; }
+          if (DOOR) return ROOT.parent.postMessage({ type: 'town-home' }, copy.front);
+          try { await fetch('/api/copies/site/pull', { method: 'POST' }); } finally { ROOT.location.href = '/towns'; }
         });
         savedVersion = f.version;
         // What its person does in the town (a click, a key, a scroll, in this page or any frame of this site inside it: the street, the graph, an
         // editor) is what holds the engine (owner, 2026-12-16): the page around it is told, at most every fifteen seconds, and tells the front.
-        if (!copy.site && window === ROOT) {
+        if (DOOR && window === ROOT) {
           let said = 0;
           const tell = () => { if (Date.now() - said < 15000) return; said = Date.now(); ROOT.parent.postMessage({ type: 'town-active' }, copy.front); };
           const watch = (w) => {
@@ -990,8 +999,8 @@ window.RulebookAdmin = (function () {
         const now = await api('GET', '/api/town-admin/changes');
         if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) {
           savedVersion = now.version;
-          if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));
-          else ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front);
+          if (DOOR) ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front);
+          else if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));
         }
         if (!asked && now.engine && now.engine !== engineId && engines.some((e) => e.id === now.engine && e.ok)) await choose(now.engine, { told: true });   // chosen on another page
         if (mark(now) === shown) return;

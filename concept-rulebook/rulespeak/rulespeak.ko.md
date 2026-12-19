@@ -83,7 +83,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Is Asserted | has Grade Level | has Role |
 |---|---|---|
-| false | 3 | Band leader |
+| false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
 

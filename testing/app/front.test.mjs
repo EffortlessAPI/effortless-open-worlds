@@ -55,8 +55,9 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual(Object.keys(health.door.words).filter((k) => /^landing-short-\d+-url$/.test(k)).length, 3, 'three shorts');
     assert.equal((await stranger.ask('GET', '/api/home')).status, 401, 'home needs somebody');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401);
-    for (const page of ['/', '/v2/', '/v1/index.html', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/v2/towns.html'], `${page} is home`);
-    assert.equal((await stranger.ask('GET', '/v2/towns.html')).status, 200);
+    for (const page of ['/', '/v2/', '/v1/index.html', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/towns'], `${page} is home`);
+    assert.equal((await stranger.ask('GET', '/towns')).status, 200);
+    assert.deepEqual([(await stranger.ask('GET', '/v2/towns.html')).status, (await stranger.ask('GET', '/v2/towns.html')).location], [302, '/towns'], 'home of before goes home');
     assert.equal((await stranger.ask('POST', '/api/auth/simulated/sign-in', { email: 'nobody@example.org' })).status, 403, 'an address nobody joined with is not let in');
     assert.equal((await stranger.ask('POST', '/api/join', { email: 'not an address' })).status, 400);
     // Wendy joins and signs in: she is a person now, with one town and one house, the rulebook file's version 1
@@ -186,7 +187,7 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
     assert.match((await admin.ask('POST', '/api/copies/mine/restart')).body.error, /open in this site itself/, 'there is nothing of his to restart');
     const first = home.towns[0].houses[0];
     const made = await admin.ok('POST', '/api/houses/open', { facts: first.key });
-    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true }, 'the house is laid into the site\'s own rows');
+    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true, at: { town: home.towns[0].slug, number: first.number } }, 'the house is laid into the site\'s own rows');
     // (owner, 2026-12-15: "The town is not opening": the page /v2/ sent a signed-in admin home, because the sign-in reads its session only under /api)
     for (const page of ['/v2/', '/v2/?stop=street', '/v2/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
     assert.ok((await people(admin)).includes('Donny'));
@@ -195,7 +196,7 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
     await admin.ok('POST', '/api/rules/chain/switch', { on: false });
     await admin.ok('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
     await admin.ok('POST', '/api/town-admin/save', { name: 'Milo, and no chain' });
-    assert.deepEqual((await admin.ok('POST', '/api/copies/site/pull')).kept, [2]);
+    assert.deepEqual(await admin.ok('POST', '/api/copies/site/pull'), { kept: [2], at: { town: home.towns[0].slug, number: 2 } }, 'what was saved is kept as house 2, which is where the town is now');
     assert.deepEqual((await admin.ok('POST', '/api/copies/site/close')), { kept: [], closed: false }, 'the site is not closed');
     const newest = housesOf(await admin.ok('GET', '/api/home'), 'My first town').find((h) => h.number === 2);
     // the rulebook file is untouched: it is still the build's version 1
@@ -376,9 +377,9 @@ test('without the two commands the site is still the front: the door, people and
   try {
     assert.equal((await app.api('GET', '/api/health')).front, true);
     const stranger = visitor(`http://localhost:${PORT + 4}`);
-    assert.deepEqual([(await stranger.ask('GET', '/')).status, (await stranger.ask('GET', '/')).location], [302, '/v2/towns.html'], 'the bare address is home');
+    assert.deepEqual([(await stranger.ask('GET', '/')).status, (await stranger.ask('GET', '/')).location], [302, '/towns'], 'the bare address is home');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401, 'nobody is answered before they sign in');
-    const home = await (await fetch(`http://localhost:${PORT + 4}/v2/towns.html`)).text();
+    const home = await (await fetch(`http://localhost:${PORT + 4}/towns`)).text();
     assert.match(home, /src="\/v2\/home\.js"/, 'home is a person\'s towns');
     assert.doesNotMatch(home, /towns\.js/, 'and there is no other home: the old one town\'s list is gone');
     assert.equal((await stranger.ask('GET', '/v2/towns.js')).status, 404);
@@ -387,7 +388,12 @@ test('without the two commands the site is still the front: the door, people and
     const mine = await donny.ok('GET', '/api/home');
     assert.deepEqual([mine.who.admin, mine.engine.site, mine.engine.state], [false, true, 'ready']);
     const made = await donny.ok('POST', '/api/houses/open', { facts: mine.towns[0].houses[0].key });
-    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true });
+    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true, at: { town: mine.towns[0].slug, number: mine.towns[0].houses[0].number } }, 'and says the house\'s own address');
+    // a house has an address of its own, /towns/<town>/v<number>/<stop> (owner, 2026-12-19): it answers with the page around a town, and opens by it
+    assert.match(mine.towns[0].slug, /^[a-z0-9-]+$/, 'a town\'s name as it is in an address');
+    for (const at of ['', '/street', '/versions']) assert.equal((await donny.ask('GET', `/towns/${mine.towns[0].slug}/v1${at}`)).status, 200, `/towns/<town>/v1${at}`);
+    assert.deepEqual((await donny.ok('POST', '/api/houses/open', { at: { town: mine.towns[0].slug, number: 1 } })).at, made.at, 'opened by its address');
+    assert.match((await donny.ask('POST', '/api/houses/open', { at: { town: 'no-such-town', number: 1 } })).body.error, /There is no house of yours at \/towns\/no-such-town\/v1/);
     assert.equal((await donny.ask('GET', '/v2/?stop=street')).status, 200);
     assert.ok((await people(donny)).includes('Donny'));
     // ... and the town's own routes are hers too: the header's look at how things stand, a change and a Save (the sign-in keeps /api/town-admin/ for admins,
@@ -422,7 +428,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
   try {
     await page.size(1400, 900);
     await page.until(gate(`return [...r.querySelectorAll('button')].some((b) => /Donny/.test(b.textContent))`), 'the door: pick who you are');
-    assert.equal(await page.run(`location.pathname`), '/v2/towns.html', 'the bare address is home');
+    assert.equal(await page.run(`location.pathname`), '/towns', 'the bare address is home');
     assert.equal(await page.run(`document.querySelectorAll('.house-card').length`), 0, 'no house is shown to nobody');
     assert.equal(await page.run(`document.getElementById('join').hidden`), false, 'somebody new can join here');
     // (owner, 2026-12-15: "that landing page should be a landing page for the Effortless Towns designer itself") the door is a landing page: what the
@@ -464,8 +470,8 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.until(`document.querySelectorAll('#model-list [data-start]').length === 5 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
     // a click anywhere on a template's card (here its picture) starts the town AND goes right into it, not back to home (owner, 2026-12-19)
     await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start] .house-open').click(); })()`);
-    await page.until(`location.pathname === '/v2/town.html' || document.querySelector('.opening-veil')`, 'straight into the new town');
-    await page.run(`location.href = '/v2/towns.html'`);
+    await page.until(`/^\\/towns\\/second-town\\/v1$/.test(location.pathname)`, 'straight into the new town, at its own address');
+    await page.run(`location.href = '/towns'`);
     await page.until(`document.querySelectorAll('.town').length === 2`, 'two towns');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('.town-name')].map((h) => h.firstChild.textContent)`), ['Second town', 'My first town'], 'the town saved last is first (owner, 2026-12-15)');
     // the engine a house runs on is one line; a house has no Open button and no buttons for a mix: it is opened by a click on the house, and dragged onto another
@@ -509,16 +515,17 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.until(`document.querySelectorAll('.town').length === 2 && document.querySelector('.town .house-card [data-open]')`, 'home again, its houses drawn');
     // open the first house: the town, in a frame, in a copy of its own
     await page.run(`document.querySelector('.town .house-card [data-open]').click()`);
-    await page.until(`location.pathname === '/v2/town.html' && !document.getElementById('town').hidden`, 'the opened house, in its frame');
-    const shown = JSON.parse(decodeURIComponent(await page.run(`location.hash.slice(1)`)));
-    assert.ok(shown.copy && !shown.url.includes('ticket'), 'the ticket is not left in the address');
+    await page.until(`/^\\/towns\\/[a-z0-9-]+\\/v\\d+$/.test(location.pathname) && !document.getElementById('town').hidden`, 'the opened house, at its own address, in its frame');
+    assert.ok(!(await page.run(`location.href`)).includes('ticket'), 'the ticket is not left in the address');
+    const shown = { copy: (await page.run(`fetch('/api/copies/mine').then((r) => r.json())`)).engine.id };
+    assert.ok(shown.copy && shown.copy !== 'site', 'it runs in a copy of its own');
     await new Promise((r) => setTimeout(r, 4000));
     // a click inside the town (another site, in the frame) tells the page around it, which is what holds the engine
     await page.run(`window.townActive = 0; addEventListener('message', (e) => { if (e.data?.type === 'town-active') window.townActive++; })`);
     await page.click(700, 600);
     await page.until(`window.townActive > 0`, 'something done in the town is said to the page around it');
     await page.click(60, 26);                                   // the logo of the town inside the frame
-    await page.until(`location.pathname === '/v2/towns.html' && document.querySelectorAll('.town').length === 2`, 'home again, still signed in');
+    await page.until(`location.pathname === '/towns' && document.querySelectorAll('.town').length === 2`, 'home again, still signed in');
     assert.equal(await page.run(`fetch('/api/copies/${shown.copy}').then((r) => r.json()).then((j) => j.open)`), true, 'and the engine is still running');
     await page.until(`document.querySelector('.town .house-card .engine-mark')?.textContent === 'Open in your designer now'`, 'the house in it says so');
     assert.equal(await page.run(`document.querySelector('#engine-open .es-text').textContent`), 'Your town designer is ready', 'the band says the designer is ready');
@@ -566,7 +573,7 @@ test('a house that cannot be opened says why on the page, and the page is as it 
     assert.match(said, /could not be opened/, 'in words that say what did not happen');
     assert.doesNotMatch(said, /\/Users\/|\/testing\//, 'and no path of the machine it runs on');
     assert.equal(await page.run(`!!document.querySelector('.opening-veil')`), false, 'the page is not left waiting');
-    assert.equal(await page.run(`location.pathname`), '/v2/towns.html');
+    assert.equal(await page.run(`location.pathname`), '/towns');
     assert.equal(await page.run(`document.querySelectorAll('.town .house-card').length`), 1, 'and the houses are still there');
   } finally { await page.close(); app.stop(); }
 });

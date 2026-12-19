@@ -105,3 +105,20 @@ test('somebody linked to a building walks there by day, on foot, and is home at 
     assert.match(String(clip), /url\(#in-/, 'he is inside the building, clipped to its windows and door: ' + clip);
   } finally { await page.close(); app.stop(); }
 });
+
+// The mountain ranges run past both ends of the street; a small town is fitted to the page with room beside it, where they stood in the air beside the
+// street (owner, 2026-12-19: "the mountains overflow the town when the town is empty"). They are clipped to the street's own width.
+test('the mountains end where the street ends, in an empty town too', { timeout: 5 * 60 * 1000 }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 3 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/street/?backend=typescript`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && document.querySelector('#mountains polygon')`, 'the street');
+    const people = (await page.run(`fetch('/api/town?backend=typescript').then((r) => r.json())`)).individuals.map((i) => i.id);
+    await change(app, ...people.map((id) => ({ op: 'leave', id })));
+    await page.until(`window.street.plan().households.length === 0 && window.street.plan().structures.length === 0`, 'an empty town');
+    const seen = await page.run(`(() => { const s = document.getElementById('street'), w = s.viewBox.baseVal.width, g = document.getElementById('mountains'), r = document.querySelector(g.getAttribute('clip-path').slice(4, -1) + ' rect');
+      return { w, clip: Number(r.getAttribute('width')), x: Number(r.getAttribute('x')), clips: document.querySelectorAll('[id="mountains-clip"]').length }; })()`);
+    assert.deepEqual([seen.clip, seen.x, seen.clips], [seen.w, 0, 1], `one clip, the street's width: ${JSON.stringify(seen)}`);
+  } finally { await page.close(); app.stop(); }
+});

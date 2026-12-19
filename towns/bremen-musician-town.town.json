@@ -509,7 +509,10 @@
   },
   "uses": {
     "isGrandparentOf": false,
-    "isAncestorOf": false
+    "isAncestorOf": false,
+    "hasRole": false,
+    "hasFavoriteColor": false,
+    "isJuggler": false
   },
   "settings": {
     "BigSchoolMinSize": 3
