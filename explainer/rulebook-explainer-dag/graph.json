@@ -181779,6 +181779,16 @@
         "IsRandom": false,
         "SortOrder": 5,
         "Name": "Emoji Town"
+      },
+      {
+        "TownTemplateId": "transitive-town",
+        "Label": "Transitive Town",
+        "Description": "Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town's rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out.",
+        "File": "transitive-town.town.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 6,
+        "Name": "Transitive Town"
       }
     ]
   },

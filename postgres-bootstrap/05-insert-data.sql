@@ -13698,6 +13698,9 @@ VALUES ('ascii-town', 'ASCII Town', 'A small town where everybody and everything
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order)
 VALUES ('emoji-town', 'Emoji Town', 'A small town whose every face and building is one emoji.', 'emoji-town.town.json', FALSE, FALSE, 5) ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order)
+VALUES ('transitive-town', 'Transitive Town', 'Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town''s rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out.', 'transitive-town.town.json', FALSE, FALSE, 6) ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
 -- ----------------------------------------------------------------------------

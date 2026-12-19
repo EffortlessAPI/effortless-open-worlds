@@ -3030,7 +3030,7 @@ effortless-towns:Things
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town ) .
 
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .

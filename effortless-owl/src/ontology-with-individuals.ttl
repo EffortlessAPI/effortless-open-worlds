@@ -3030,7 +3030,7 @@ effortless-towns:Things
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town ) .
 
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .
@@ -42736,6 +42736,16 @@ effortless-towns:emoji-town a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
     effortless-towns:sortOrder 5 .
+
+effortless-towns:transitive-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
+    erb:key "transitive-town" ;
+    effortless-towns:townTemplateId "transitive-town" ;
+    effortless-towns:label "Transitive Town" ;
+    effortless-towns:description "Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town's rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out." ;
+    effortless-towns:file "transitive-town.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 6 .
 
 # === Individuals: TownTexts ===
 

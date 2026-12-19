@@ -2984,7 +2984,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTemplates', 'file': 'town_templates', 'rulebook_rows': 5, 'key': 'town_template_id',
+    {'name': 'TownTemplates', 'file': 'town_templates', 'rulebook_rows': 6, 'key': 'town_template_id',
      'compute': compute_town_templates_fields,
      'fields': ['town_template_id', 'label', 'description', 'file', 'is_default', 'is_random', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},

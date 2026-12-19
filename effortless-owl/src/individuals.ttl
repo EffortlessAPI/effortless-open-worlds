@@ -39689,6 +39689,16 @@ effortless-towns:emoji-town a effortless-towns:TownTemplates ;
     effortless-towns:isRandom false ;
     effortless-towns:sortOrder 5 .
 
+effortless-towns:transitive-town a effortless-towns:TownTemplates ;
+    erb:key "transitive-town" ;
+    effortless-towns:townTemplateId "transitive-town" ;
+    effortless-towns:label "Transitive Town" ;
+    effortless-towns:description "Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town's rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out." ;
+    effortless-towns:file "transitive-town.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 6 .
+
 # === Individuals: TownTexts ===
 
 effortless-towns:TownTexts-title a effortless-towns:TownTexts ;
