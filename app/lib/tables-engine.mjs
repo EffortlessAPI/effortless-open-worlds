@@ -171,22 +171,30 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   // the tables' generated TypeScript beside it, which its witness computes with: the layout the build's two explainer steps write.
   // Until 2026-12-19 every town was explained by the build's, whose formulas know only the build's fields: behind "Person, concluded" of
   // somebody who is one by a kind of fact added since, it said every value was blank.
-  // wait false: the folder when it is made, else null with the making begun (a page's files are not held up; its stamp.json is).
-  async function explainerOf(engine, { wait = true } = {}) {
-    const now = written && written.version === ws.version ? await written.promise : await tablesNow(engine);
+  // A page's files are not held up, by the making or by the tables being written: explainerAtHand answers at once with the folder of the
+  // rows as they are when that is known, else with the last one known (or null: the build's) and the asking begun; stamp.json waits.
+  let explained = null;           // { version, dir }: the explainer of the tables for the rows at that version
+  function explainerAtHand(engine) {
+    if (explained && explained.version === ws.version) return explained.dir;
+    explainerOf(engine).catch(() => {});                 // (whoever waits for it, stamp.json, is told why it failed)
+    return explained ? explained.dir : null;
+  }
+  async function explainerOf(engine) {
+    const version = ws.version;
+    const now = written && written.version === version ? await written.promise : await tablesNow(engine);
     const h = await homeFor(now.model, now.text);
     if (!h.parts.has('explainer')) {
       const part = generate(h, 'explainer', path.join(EXPLAINER, 'typescript', 'erb_sdk.ts'), ['rulebook-to-explainer-dag', '-p', 'languages=all'], async (folder) => {
         const witness = path.join(folder, EXPLAINER, 'typescript');
         fs.mkdirSync(witness, { recursive: true });
         await effortless(['rulebook-to-typescript', '-i', `../../../${RULEBOOK}`], witness);
-      }).then((dir) => { h.explainer = dir; return dir; });
+      });
       h.parts.set('explainer', part);
       part.catch(() => h.parts.delete('explainer'));     // a making that failed is tried again by the next asker
     }
-    if (wait) return h.parts.get('explainer');
-    h.parts.get('explainer').catch(() => {});            // (whoever waits for it is told why it failed)
-    return h.explainer ?? null;
+    const dir = await h.parts.get('explainer');
+    explained = { version, dir };
+    return dir;
   }
 
   // The folder of the tables as they are now, with their rows laid for its engines.
@@ -232,7 +240,7 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   }
 
   return {
-    explainer: explainerOf,
+    explainer: explainerOf, explainerAtHand,
     // The tables as they are now, as rulebook text (written once for the rows as they stand, and shared with what computes them).
     written: async (engine) => (await tablesNow(engine)).text,
     // The same, with the name of what their fields say (two writings with one name fit one database) and the rows they were written for.

@@ -2223,7 +2223,7 @@ const servedFrom = (dir) => { if (!explainerFolders.has(dir)) explainerFolders.s
 app.use('/town-tables/explainer', async (req, res, next) => {
   const stamp = /\/stamp\.json$/.test(req.path);
   try {
-    const dir = await tablesEngine.explainer(engineOf(req), { wait: stamp });
+    const dir = stamp ? await tablesEngine.explainer(engineOf(req)) : tablesEngine.explainerAtHand(engineOf(req));
     servedFrom(dir ?? path.join(PROJECT, 'town-tables', 'explainer'))(req, res, next);
   } catch (e) {
     // (the files are only what the page starts from; what cannot be made is said by stamp.json, which the page asks before a mark opens)
