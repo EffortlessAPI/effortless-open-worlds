@@ -431,7 +431,7 @@
     {
       "ClassDefinitionId": "EmptyBuilding",
       "Label": "Empty building",
-      "Meaning": "A building no student attends and nobody works at. This town counts its employees; a town that does not says only that no student attends.",
+      "Meaning": "A building that no student attends and that nobody works at.",
       "IntersectionOf": "NoStudents, NoEmployees",
       "SwitchField": "EmptyBuildingIsOn",
       "Badge": "empty",
