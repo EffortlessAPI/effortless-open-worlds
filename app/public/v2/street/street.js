@@ -1444,7 +1444,7 @@
         c = mk('g', { class: 'fight', 'data-fight': key }, layers.fx);
         for (const [x, y, r] of [[-7, 2, 7], [6, 3, 8], [0, -5, 7.5], [-1, 7, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.2 }, c);
         for (const [x, y, k] of [[-14, -8, 1], [14, -6, 0.8], [3, -16, 0.9]]) mk('polygon', { class: 'star', points: '0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4', transform: `translate(${x} ${y}) scale(${k})`, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, c);
-        { const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id; why(c, 'Fighting', `${name(a)} and ${name(b)} fight at night.`, { facts: ['is sibling of', 'the same house', 'night'], rows: [{ id: a }, { id: b }] }); }
+        { const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id; why(c, 'Sibling rivalry', `${name(a)} and ${name(b)} are siblings, and so they argue at night.`, { facts: ['is sibling of', 'the same house', 'night'], rows: [{ id: a }, { id: b }] }); }
         fightClouds.set(key, c);
       }
       const k = 0.6 + 0.08 * Math.sin(now / 70);

@@ -219,6 +219,9 @@ test('every afternoon the friends play at the park and the juggler juggles besid
     await page.until(`street.fights().length === 1`, 'a fight at night');
     assert.deepEqual(await page.run(`street.fights()`), ['Donny|Tessa']);
     assert.ok(await page.run(`!!document.querySelector('.fight .star')`), 'the cloud is drawn');
+    // Its popup (owner, 2026-12-19): "Sibling Rivalry: <A> and <B> are siblings, and so they argue at night".
+    assert.deepEqual(await page.run(`(() => { const w = JSON.parse(document.querySelector('.fight').dataset.why); return [w.head, w.lead]; })()`),
+      ['Sibling rivalry', 'Donny and Tessa are siblings, and so they argue at night.'], 'the fight says why');
     await page.run(`street.setTime(0.4)`);
     await page.until(`street.fights().length === 0`, 'and none by day');
     // A school has the pencil a person has: it opens that individual's card.
