@@ -22,7 +22,6 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Stated Teacher | Waar wanneer een lege tekenreeks. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Een gedefinieerd attribuut. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Een gedefinieerd attribuut. | _hasAddress._ |
-| Has Age | Een gedefinieerd attribuut. | _hasAge._ |
 | Has Favorite Color | Een gedefinieerd attribuut. | _hasFavoriteColor._ |
 | Has Grade Level | Een gedefinieerd attribuut. | _hasGradeLevel._ |
 | Has Role | Een gedefinieerd attribuut. | _hasRole._ |
@@ -42,15 +41,15 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Big School Student Count | Het aantal attends links van de individual dat voldoen aan: holds en object is big school zijn. | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | Waar wanneer de big school student count groter is dan 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Building by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘bandstand’ is gezet of de vlag ‘school’ is gezet. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘school’ is gezet. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
 | Is Building | Waar wanneer ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | Het aantal attends links van de individual dat voldoen aan: holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Waar wanneer al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Het aantal is sibling of links van de individual dat sibling of holds zijn. | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | Waar wanneer al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is sibling of as subject count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Teacher | Waar wanneer de vlag ‘stated teacher’ is gezet. | _TRUE when this individual is a Teacher: stated, or concluded._ |
-| Is Person by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘student’ is gezet of de vlag ‘teacher’ is gezet. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘student’ is gezet. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Waar wanneer ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Is Teacher | Waar wanneer de vlag ‘stated teacher’ is gezet. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | Waar wanneer al het volgende geldt: de vlag ‘bandstand’ is gezet en de vlag ‘stated bandstand’ niet is gezet. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | Waar wanneer al het volgende geldt: de vlag ‘building’ is gezet en de vlag ‘stated building’ niet is gezet. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | Waar wanneer al het volgende geldt: de vlag ‘person’ is gezet en de vlag ‘stated person’ niet is gezet. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
@@ -58,16 +57,16 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | Waar wanneer al het volgende geldt: de vlag ‘student’ is gezet en de vlag ‘stated student’ niet is gezet. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Waar wanneer al het volgende geldt: de vlag ‘teacher’ is gezet en de vlag ‘stated teacher’ niet is gezet. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet. | _How many conclusions are counted on this row._ |
-| Stated Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated building’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has age een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft. | _How many facts this row states._ |
+| Stated Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated building’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft. | _How many facts this row states._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ markeert een berekende kolom._
 
@@ -473,7 +472,6 @@ _ƒ markeert een berekende kolom._
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
-| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
@@ -574,7 +572,7 @@ _ƒ markeert een berekende kolom._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 18 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 33 | 0 | 0 | true |
 
 _ƒ markeert een berekende kolom._
 
@@ -752,15 +750,15 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-13 Big School Student Count** | Een individual: big school student count is het aantal attends links van de individual dat voldoen aan: holds en object is big school zijn. |
 | **DR-14 Is Big School Student** | Een individual geldt als een big school student als de big school student count groter is dan 0. |
 | **DR-15 Subclass is on** | Een individual: subclass is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-16 Is Building by Subclass** | Een individual geldt als een building by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘bandstand’ is gezet of de vlag ‘school’ is gezet. |
+| **DR-16 Is Building by Subclass** | Een individual geldt als een building by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘school’ is gezet. |
 | **DR-17 Is Building** | Een individual geldt als building als ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet. |
 | **DR-18 Empty Building Count** | Een individual: empty building count is het aantal attends links van de individual dat voldoen aan: holds. |
 | **DR-19 Is Empty Building** | Een individual geldt als empty building als al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is. |
 | **DR-20 Is Sibling of As Subject Count** | Een individual: is sibling of as subject count is het aantal is sibling of links van de individual dat sibling of holds zijn. |
 | **DR-21 Is Person by Domain** | Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is sibling of as subject count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft. |
-| **DR-22 Is Teacher** | Een individual geldt als een teacher alleen als de individual geldt als een stated teacher. |
-| **DR-23 Is Person by Subclass** | Een individual geldt als een person by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘student’ is gezet of de vlag ‘teacher’ is gezet. |
-| **DR-24 Is Person** | Een individual geldt als een person als ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet. |
+| **DR-22 Is Person by Subclass** | Een individual geldt als een person by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘student’ is gezet. |
+| **DR-23 Is Person** | Een individual geldt als een person als ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet. |
+| **DR-24 Is Teacher** | Een individual geldt als een teacher alleen als de individual geldt als een stated teacher. |
 | **DR-25 Is Bandstand Concluded** | Een individual geldt als bandstand concluded als al het volgende geldt: de vlag ‘bandstand’ is gezet en de vlag ‘stated bandstand’ niet is gezet. |
 | **DR-26 Is Building Concluded** | Een individual geldt als building concluded als al het volgende geldt: de vlag ‘building’ is gezet en de vlag ‘stated building’ niet is gezet. |
 | **DR-27 Is Person Concluded** | Een individual geldt als person concluded als al het volgende geldt: de vlag ‘person’ is gezet en de vlag ‘stated person’ niet is gezet. |
@@ -768,7 +766,7 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-29 Is Student Concluded** | Een individual geldt als student concluded als al het volgende geldt: de vlag ‘student’ is gezet en de vlag ‘stated student’ niet is gezet. |
 | **DR-30 Is Teacher Concluded** | Een individual geldt als teacher concluded als al het volgende geldt: de vlag ‘teacher’ is gezet en de vlag ‘stated teacher’ niet is gezet. |
 | **DR-31 Conclusion Count** | Een individual: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet. |
-| **DR-32 Stated Count** | Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated building’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has age een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft. |
+| **DR-32 Stated Count** | Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated building’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft. |
 | **DR-33 Name** | Een is parent of links: name wordt berekend als de subject label, gevolgd door ‘ is parent of ’, gevolgd door de object label. |
 | **DR-34 Is Child of is in** | Een is parent of links: is child of is in is waar wanneer de gekoppelde reasoning is een child of is in. |
 | **DR-35 Is Parent of is in** | Een is parent of links: is parent of is in is waar wanneer de gekoppelde reasoning is een parent of is in. |
@@ -978,15 +976,15 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Individuals.BigSchoolStudentCount** | rollup | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | formule | `If(BigSchoolStudentCount > 0, True())` |
 | **Individuals.SubclassIsOn** | opzoekwaarde | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsBuildingBySubclass** | formule | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuildingBySubclass** | formule | `And(SubclassIsOn, IsSchool)` |
 | **Individuals.IsBuilding** | formule | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | rollup | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | formule | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | rollup | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | formule | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.IsTeacher** | formule | `If(IsStatedTeacher, True())` |
-| **Individuals.IsPersonBySubclass** | formule | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPersonBySubclass** | formule | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | formule | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
+| **Individuals.IsTeacher** | formule | `If(IsStatedTeacher, True())` |
 | **Individuals.IsBandstandConcluded** | formule | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | formule | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | formule | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
@@ -994,7 +992,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Individuals.IsStudentConcluded** | formule | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | formule | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | formule | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | formule | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | formule | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | formule | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

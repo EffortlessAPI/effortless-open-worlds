@@ -37,7 +37,6 @@ const individualsFieldTypes = {
     is_stated_teacher: "*bool",
     see_also: "*string",
     has_address: "*string",
-    has_age: "*int",
     has_favorite_color: "*string",
     has_grade_level: "*int",
     has_role: "*string",
@@ -63,9 +62,9 @@ const individualsFieldTypes = {
     is_empty_building: "*bool",
     is_sibling_of_as_subject_count: "*int",
     is_person_by_domain: "*bool",
-    is_teacher: "*bool",
     is_person_by_subclass: "*bool",
     is_person: "*bool",
+    is_teacher: "*bool",
     is_bandstand_concluded: "*bool",
     is_building_concluded: "*bool",
     is_person_concluded: "*bool",
@@ -125,9 +124,9 @@ export function calcIndividualsIsBigSchoolStudent(tc) {
 }
 /** Computes the IsBuildingBySubclass calculated field.
  *  TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.
- *  Formula: =AND({{SubclassIsOn}}, OR({{IsBandstand}}, {{IsSchool}})) */
+ *  Formula: =AND({{SubclassIsOn}}, {{IsSchool}}) */
 export function calcIndividualsIsBuildingBySubclass(tc) {
-    return toBoolPtr(erbAnd(erbBool3(vBool(tc.subclass_is_on)), erbBool3(erbOr(erbBool3(vBool(tc.is_bandstand)), erbBool3(vBool(tc.is_school))))));
+    return toBoolPtr(erbAnd(erbBool3(vBool(tc.subclass_is_on)), erbBool3(vBool(tc.is_school))));
 }
 /** Computes the IsBuilding calculated field.
  *  TRUE when this individual is a Building: stated, or concluded.
@@ -147,23 +146,23 @@ export function calcIndividualsIsEmptyBuilding(tc) {
 export function calcIndividualsIsPersonByDomain(tc) {
     return toBoolPtr(erbAnd(erbBool3(vBool(tc.domain_range_is_on)), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.is_sibling_of_as_subject_count), ">", vI(0))), erbBool3(erbIsNotBlank(vStr(tc.has_address))), erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS(""))))))));
 }
-/** Computes the IsTeacher calculated field.
- *  TRUE when this individual is a Teacher: stated, or concluded.
- *  Formula: =IF({{IsStatedTeacher}}, TRUE()) */
-export function calcIndividualsIsTeacher(tc) {
-    return toBoolPtr(erbIf(erbIsTrue(vBool(tc.is_stated_teacher)), () => vB(true), () => Null));
-}
 /** Computes the IsPersonBySubclass calculated field.
  *  TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
- *  Formula: =AND({{SubclassIsOn}}, OR({{IsStudent}}, {{IsTeacher}})) */
+ *  Formula: =AND({{SubclassIsOn}}, {{IsStudent}}) */
 export function calcIndividualsIsPersonBySubclass(tc) {
-    return toBoolPtr(erbAnd(erbBool3(vBool(tc.subclass_is_on)), erbBool3(erbOr(erbBool3(vBool(tc.is_student)), erbBool3(vBool(tc.is_teacher))))));
+    return toBoolPtr(erbAnd(erbBool3(vBool(tc.subclass_is_on)), erbBool3(vBool(tc.is_student))));
 }
 /** Computes the IsPerson calculated field.
  *  TRUE when this individual is a Person: stated, or concluded.
  *  Formula: =IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE()) */
 export function calcIndividualsIsPerson(tc) {
     return toBoolPtr(erbIf(erbBool3(erbOr(erbIsTrue(vBool(tc.is_stated_person)), erbBool3(vBool(tc.is_person_by_domain)), erbBool3(vBool(tc.is_person_by_subclass)))), () => vB(true), () => Null));
+}
+/** Computes the IsTeacher calculated field.
+ *  TRUE when this individual is a Teacher: stated, or concluded.
+ *  Formula: =IF({{IsStatedTeacher}}, TRUE()) */
+export function calcIndividualsIsTeacher(tc) {
+    return toBoolPtr(erbIf(erbIsTrue(vBool(tc.is_stated_teacher)), () => vB(true), () => Null));
 }
 /** Computes the IsBandstandConcluded calculated field.
  *  TRUE when this individual is a Bandstand and nobody stated it: a conclusion.
@@ -209,9 +208,9 @@ export function calcIndividualsConclusionCount(tc) {
 }
 /** Computes the StatedCount calculated field.
  *  How many facts this row states.
- *  Formula: =IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> "", 1, 0) + IF({{HasAge}} <> "", 1, 0) + IF({{HasFavoriteColor}} <> "", 1, 0) + IF({{HasGradeLevel}} <> "", 1, 0) + IF({{HasRole}} <> "", 1, 0) + IF(CONCAT({{IsJuggler}}, "") <> "", 1, 0) */
+ *  Formula: =IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> "", 1, 0) + IF({{HasFavoriteColor}} <> "", 1, 0) + IF({{HasGradeLevel}} <> "", 1, 0) + IF({{HasRole}} <> "", 1, 0) + IF(CONCAT({{IsJuggler}}, "") <> "", 1, 0) */
 export function calcIndividualsStatedCount(tc) {
-    return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbIf(erbIsTrue(vBool(tc.is_stated_bandstand)), () => vI(1), () => vI(0)), erbIf(erbIsTrue(vBool(tc.is_stated_building)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_person)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_school)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_student)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_teacher)), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_address))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_age))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_grade_level))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_role))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS("")))), () => vI(1), () => vI(0)))));
+    return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbIf(erbIsTrue(vBool(tc.is_stated_bandstand)), () => vI(1), () => vI(0)), erbIf(erbIsTrue(vBool(tc.is_stated_building)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_person)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_school)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_student)), () => vI(1), () => vI(0))), erbIf(erbIsTrue(vBool(tc.is_stated_teacher)), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_address))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vInt(tc.has_grade_level))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(vStr(tc.has_role))), () => vI(1), () => vI(0))), erbIf(erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS("")))), () => vI(1), () => vI(0)))));
 }
 /** Computes every calculated field of the row in dependency order. */
 export function computeIndividuals(tc) {
@@ -1588,8 +1587,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Individuals", file: "individuals", rulebookRows: 10, fields: individualsFieldTypes,
-        columns: { individual_id: "IndividualId", name: "Name", label: "Label", is_stated_bandstand: "IsStatedBandstand", is_stated_building: "IsStatedBuilding", is_stated_person: "IsStatedPerson", is_stated_school: "IsStatedSchool", is_stated_student: "IsStatedStudent", is_stated_teacher: "IsStatedTeacher", see_also: "SeeAlso", has_address: "HasAddress", has_age: "HasAge", has_favorite_color: "HasFavoriteColor", has_grade_level: "HasGradeLevel", has_role: "HasRole", is_juggler: "IsJuggler", reasoning: "Reasoning", is_bandstand: "IsBandstand", attends_as_object_count: "AttendsAsObjectCount", domain_range_is_on: "DomainRangeIsOn", is_school_by_domain: "IsSchoolByDomain", is_school: "IsSchool", attends_as_subject_count: "AttendsAsSubjectCount", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", big_school_min_size: "BigSchoolMinSize", big_school_count: "BigSchoolCount", is_big_school: "IsBigSchool", big_school_student_count: "BigSchoolStudentCount", is_big_school_student: "IsBigSchoolStudent", subclass_is_on: "SubclassIsOn", is_building_by_subclass: "IsBuildingBySubclass", is_building: "IsBuilding", empty_building_count: "EmptyBuildingCount", is_empty_building: "IsEmptyBuilding", is_sibling_of_as_subject_count: "IsSiblingOfAsSubjectCount", is_person_by_domain: "IsPersonByDomain", is_teacher: "IsTeacher", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_bandstand_concluded: "IsBandstandConcluded", is_building_concluded: "IsBuildingConcluded", is_person_concluded: "IsPersonConcluded", is_school_concluded: "IsSchoolConcluded", is_student_concluded: "IsStudentConcluded", is_teacher_concluded: "IsTeacherConcluded", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
-        stored: ["individual_id", "label", "is_stated_bandstand", "is_stated_building", "is_stated_person", "is_stated_school", "is_stated_student", "is_stated_teacher", "see_also", "has_address", "has_age", "has_favorite_color", "has_grade_level", "has_role", "is_juggler", "reasoning"],
+        columns: { individual_id: "IndividualId", name: "Name", label: "Label", is_stated_bandstand: "IsStatedBandstand", is_stated_building: "IsStatedBuilding", is_stated_person: "IsStatedPerson", is_stated_school: "IsStatedSchool", is_stated_student: "IsStatedStudent", is_stated_teacher: "IsStatedTeacher", see_also: "SeeAlso", has_address: "HasAddress", has_favorite_color: "HasFavoriteColor", has_grade_level: "HasGradeLevel", has_role: "HasRole", is_juggler: "IsJuggler", reasoning: "Reasoning", is_bandstand: "IsBandstand", attends_as_object_count: "AttendsAsObjectCount", domain_range_is_on: "DomainRangeIsOn", is_school_by_domain: "IsSchoolByDomain", is_school: "IsSchool", attends_as_subject_count: "AttendsAsSubjectCount", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", big_school_min_size: "BigSchoolMinSize", big_school_count: "BigSchoolCount", is_big_school: "IsBigSchool", big_school_student_count: "BigSchoolStudentCount", is_big_school_student: "IsBigSchoolStudent", subclass_is_on: "SubclassIsOn", is_building_by_subclass: "IsBuildingBySubclass", is_building: "IsBuilding", empty_building_count: "EmptyBuildingCount", is_empty_building: "IsEmptyBuilding", is_sibling_of_as_subject_count: "IsSiblingOfAsSubjectCount", is_person_by_domain: "IsPersonByDomain", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_teacher: "IsTeacher", is_bandstand_concluded: "IsBandstandConcluded", is_building_concluded: "IsBuildingConcluded", is_person_concluded: "IsPersonConcluded", is_school_concluded: "IsSchoolConcluded", is_student_concluded: "IsStudentConcluded", is_teacher_concluded: "IsTeacherConcluded", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        stored: ["individual_id", "label", "is_stated_bandstand", "is_stated_building", "is_stated_person", "is_stated_school", "is_stated_student", "is_stated_teacher", "see_also", "has_address", "has_favorite_color", "has_grade_level", "has_role", "is_juggler", "reasoning"],
         compute: (row) => computeIndividuals(row),
         calcs: [
             { field: "name", deps: ["label", "individual_id"], run: (tc) => calcGuard(tc, individualsFieldTypes, "name", () => { tc.name = calcIndividualsName(tc); }) },
@@ -1599,14 +1598,14 @@ export const erbTables = [
             { field: "is_big_school_student", deps: ["big_school_student_count"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_big_school_student", () => { tc.is_big_school_student = calcIndividualsIsBigSchoolStudent(tc); }) },
             { field: "is_person_by_domain", deps: ["domain_range_is_on", "is_sibling_of_as_subject_count", "has_address", "has_favorite_color", "is_juggler"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_person_by_domain", () => { tc.is_person_by_domain = calcIndividualsIsPersonByDomain(tc); }) },
             { field: "is_teacher", deps: ["is_stated_teacher"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_teacher", () => { tc.is_teacher = calcIndividualsIsTeacher(tc); }) },
-            { field: "stated_count", deps: ["is_stated_bandstand", "is_stated_building", "is_stated_person", "is_stated_school", "is_stated_student", "is_stated_teacher", "has_address", "has_age", "has_favorite_color", "has_grade_level", "has_role", "is_juggler"], run: (tc) => calcGuard(tc, individualsFieldTypes, "stated_count", () => { tc.stated_count = calcIndividualsStatedCount(tc); }) },
+            { field: "stated_count", deps: ["is_stated_bandstand", "is_stated_building", "is_stated_person", "is_stated_school", "is_stated_student", "is_stated_teacher", "has_address", "has_favorite_color", "has_grade_level", "has_role", "is_juggler"], run: (tc) => calcGuard(tc, individualsFieldTypes, "stated_count", () => { tc.stated_count = calcIndividualsStatedCount(tc); }) },
             { field: "is_school", deps: ["is_stated_school", "is_school_by_domain"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_school", () => { tc.is_school = calcIndividualsIsSchool(tc); }) },
             { field: "is_student", deps: ["is_stated_student", "is_student_by_domain"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_student", () => { tc.is_student = calcIndividualsIsStudent(tc); }) },
             { field: "is_bandstand_concluded", deps: ["is_bandstand", "is_stated_bandstand"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_bandstand_concluded", () => { tc.is_bandstand_concluded = calcIndividualsIsBandstandConcluded(tc); }) },
             { field: "is_teacher_concluded", deps: ["is_teacher", "is_stated_teacher"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_teacher_concluded", () => { tc.is_teacher_concluded = calcIndividualsIsTeacherConcluded(tc); }) },
             { field: "is_big_school", deps: ["is_school", "big_school_count", "big_school_min_size"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc); }) },
-            { field: "is_building_by_subclass", deps: ["subclass_is_on", "is_bandstand", "is_school"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_building_by_subclass", () => { tc.is_building_by_subclass = calcIndividualsIsBuildingBySubclass(tc); }) },
-            { field: "is_person_by_subclass", deps: ["subclass_is_on", "is_student", "is_teacher"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_person_by_subclass", () => { tc.is_person_by_subclass = calcIndividualsIsPersonBySubclass(tc); }) },
+            { field: "is_building_by_subclass", deps: ["subclass_is_on", "is_school"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_building_by_subclass", () => { tc.is_building_by_subclass = calcIndividualsIsBuildingBySubclass(tc); }) },
+            { field: "is_person_by_subclass", deps: ["subclass_is_on", "is_student"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_person_by_subclass", () => { tc.is_person_by_subclass = calcIndividualsIsPersonBySubclass(tc); }) },
             { field: "is_school_concluded", deps: ["is_school", "is_stated_school"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_school_concluded", () => { tc.is_school_concluded = calcIndividualsIsSchoolConcluded(tc); }) },
             { field: "is_student_concluded", deps: ["is_student", "is_stated_student"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_student_concluded", () => { tc.is_student_concluded = calcIndividualsIsStudentConcluded(tc); }) },
             { field: "is_building", deps: ["is_stated_building", "is_building_by_subclass"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_building", () => { tc.is_building = calcIndividualsIsBuilding(tc); }) },
@@ -1874,14 +1873,14 @@ export const erbTables = [
         calcs: [],
         lookups: [],
         aggregations: [] },
-    { name: "ERBFields", file: "erb_fields", rulebookRows: 199, fields: eRBFieldsFieldTypes,
+    { name: "ERBFields", file: "erb_fields", rulebookRows: 198, fields: eRBFieldsFieldTypes,
         columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", rdfs_label: "RdfsLabel", disjoint_classes: "DisjointClasses", rows_are_distinct: "RowsAreDistinct", is_functional: "IsFunctional", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", domain_class: "DomainClass", range_class: "RangeClass", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", on_class: "OnClass" },
         stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "rdfs_label", "disjoint_classes", "rows_are_distinct", "is_functional", "is_symmetric", "is_transitive", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "domain_class", "range_class", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "on_class"],
         compute: (row) => computeERBFields(row),
         calcs: [],
         lookups: [],
         aggregations: [] },
-    { name: "ERBOntologyAxioms", file: "erb_ontology_axioms", rulebookRows: 4, fields: eRBOntologyAxiomsFieldTypes,
+    { name: "ERBOntologyAxioms", file: "erb_ontology_axioms", rulebookRows: 2, fields: eRBOntologyAxiomsFieldTypes,
         columns: { erb_ontology_axiom_id: "ERBOntologyAxiomId", subject: "Subject", predicate: "Predicate", object: "Object", object_is_literal: "ObjectIsLiteral", datatype: "Datatype", turtle: "Turtle" },
         stored: ["erb_ontology_axiom_id", "subject", "predicate", "object", "object_is_literal", "datatype", "turtle"],
         compute: (row) => computeERBOntologyAxioms(row),
@@ -1895,7 +1894,7 @@ export const erbTables = [
         calcs: [],
         lookups: [],
         aggregations: [] },
-    { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 10, fields: vocabularyLinksFieldTypes,
+    { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 9, fields: vocabularyLinksFieldTypes,
         columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", outside_label: "OutsideLabel" },
         stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "outside_label"],
         compute: (row) => computeVocabularyLinks(row),

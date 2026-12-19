@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | एक परिभाषित विशेषता। | _The value._ |
-
-| पद | विवरण | व्याख्यात्मक टिप्पणी |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **is friend of** ठीक एक **thing** का संदर्भ देता है
 - **attend** ठीक एक **student** का संदर्भ देता है
 - **attend** ठीक एक **school** का संदर्भ देता है
-- **has age** ठीक एक **thing** का संदर्भ देता है
 - **is grandparent of** ठीक एक **thing** का संदर्भ देता है
 - **is ancestor of** ठीक एक **thing** का संदर्भ देता है
 - **is sibling of** ठीक एक **person** का संदर्भ देता है
@@ -358,8 +351,6 @@ _प्रवर्तनकारी नियम बताते हैं क
 - is friend of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - attend को अपने “subject” के रूप में ठीक एक “student” का संदर्भ देना **अनिवार्य** है।
 - attend को अपने “object” के रूप में ठीक एक “school” का संदर्भ देना **अनिवार्य** है।
-- has age को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- has age को value रखना **अनिवार्य** है।
 - is grandparent of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is grandparent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is ancestor of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।

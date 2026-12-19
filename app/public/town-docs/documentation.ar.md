@@ -21,7 +21,6 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Stated Teacher | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | سمة معرّفة. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | سمة معرّفة. | _hasAddress._ |
-| Has Age | سمة معرّفة. | _hasAge._ |
 | Has Favorite Color | سمة معرّفة. | _hasFavoriteColor._ |
 | Has Grade Level | سمة معرّفة. | _hasGradeLevel._ |
 | Has Role | سمة معرّفة. | _hasRole._ |
@@ -41,15 +40,15 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Big School Student Count | عدد سجلات «attends links» المرتبطة بسجل «individual» التي تحقق شرط «attends holds» وتحمل علامة «object is big school». | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | صحيح إذا تحقق أنّ حقل «big school student count» أكبر من 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Building by Subclass | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «bandstand» مفعّلة أو علامة «school» مفعّلة. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building by Subclass | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة وعلامة «school» مفعّلة. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
 | Is Building | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated building» مفعّلة أو علامة «building by subclass» مفعّلة. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | عدد سجلات «attends links» المرتبطة بسجل «individual» التي تحقق شرط «attends holds». | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وحقل «empty building count» يساوي 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | عدد سجلات «is sibling of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «sibling of holds». | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Teacher | صحيح إذا تحقق أنّ علامة «stated teacher» مفعّلة. | _TRUE when this individual is a Teacher: stated, or concluded._ |
-| Is Person by Subclass | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «student» مفعّلة أو علامة «teacher» مفعّلة. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person by Subclass | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة وعلامة «student» مفعّلة. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated person» مفعّلة، أو علامة «person by domain» مفعّلة، أو علامة «person by subclass» مفعّلة. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Is Teacher | صحيح إذا تحقق أنّ علامة «stated teacher» مفعّلة. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «bandstand» مفعّلة وعلامة «stated bandstand» غير مفعّلة. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وعلامة «stated building» غير مفعّلة. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «person» مفعّلة وعلامة «stated person» غير مفعّلة. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
@@ -57,16 +56,16 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «student» مفعّلة وعلامة «stated student» غير مفعّلة. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «teacher» مفعّلة وعلامة «stated teacher» غير مفعّلة. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «bandstand concluded» مفعّلة، وعلامة «big school» مفعّلة، وعلامة «big school student» مفعّلة، وعلامة «building concluded» مفعّلة، وعلامة «empty building» مفعّلة، وعلامة «person concluded» مفعّلة، وعلامة «school concluded» مفعّلة، وعلامة «student concluded» مفعّلة، وعلامة «teacher concluded» مفعّلة. | _How many conclusions are counted on this row._ |
-| Stated Count | يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated building» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has age» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة. | _How many facts this row states._ |
+| Stated Count | يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated building» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة. | _How many facts this row states._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -472,7 +471,6 @@ _ƒ تدل على عمود محسوب._
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
-| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
@@ -573,7 +571,7 @@ _ƒ تدل على عمود محسوب._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 18 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 33 | 0 | 0 | true |
 
 _ƒ تدل على عمود محسوب._
 
@@ -749,15 +747,15 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-13 Big School Student Count** | حقل «big school student count» في سجل «individual» هو عدد سجلات «attends links» المرتبطة بسجل «individual» التي تحقق شرط «attends holds» وتحمل علامة «object is big school». |
 | **DR-14 Is Big School Student** | يُصنّف سجل «individual» على أنه «big school student» إذا تحقق أنّ حقل «big school student count» أكبر من 0. |
 | **DR-15 Subclass is on** | حقل «subclass is on» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-16 Is Building by Subclass** | يُصنّف سجل «individual» على أنه «building by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «bandstand» مفعّلة أو علامة «school» مفعّلة. |
+| **DR-16 Is Building by Subclass** | يُصنّف سجل «individual» على أنه «building by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة وعلامة «school» مفعّلة. |
 | **DR-17 Is Building** | يُصنّف سجل «individual» على أنه «building» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated building» مفعّلة أو علامة «building by subclass» مفعّلة. |
 | **DR-18 Empty Building Count** | حقل «empty building count» في سجل «individual» هو عدد سجلات «attends links» المرتبطة بسجل «individual» التي تحقق شرط «attends holds». |
 | **DR-19 Is Empty Building** | يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وحقل «empty building count» يساوي 0. |
 | **DR-20 Is Sibling of As Subject Count** | حقل «is sibling of as subject count» في سجل «individual» هو عدد سجلات «is sibling of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «sibling of holds». |
 | **DR-21 Is Person by Domain** | يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة. |
-| **DR-22 Is Teacher** | يُصنّف سجل «individual» على أنه «teacher» فقط إذا كان سجل «individual» نفسه يُصنّف على أنه «stated teacher». |
-| **DR-23 Is Person by Subclass** | يُصنّف سجل «individual» على أنه «person by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «student» مفعّلة أو علامة «teacher» مفعّلة. |
-| **DR-24 Is Person** | يُصنّف سجل «individual» على أنه «person» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated person» مفعّلة، أو علامة «person by domain» مفعّلة، أو علامة «person by subclass» مفعّلة. |
+| **DR-22 Is Person by Subclass** | يُصنّف سجل «individual» على أنه «person by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة وعلامة «student» مفعّلة. |
+| **DR-23 Is Person** | يُصنّف سجل «individual» على أنه «person» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated person» مفعّلة، أو علامة «person by domain» مفعّلة، أو علامة «person by subclass» مفعّلة. |
+| **DR-24 Is Teacher** | يُصنّف سجل «individual» على أنه «teacher» فقط إذا كان سجل «individual» نفسه يُصنّف على أنه «stated teacher». |
 | **DR-25 Is Bandstand Concluded** | يُصنّف سجل «individual» على أنه «bandstand concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «bandstand» مفعّلة وعلامة «stated bandstand» غير مفعّلة. |
 | **DR-26 Is Building Concluded** | يُصنّف سجل «individual» على أنه «building concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وعلامة «stated building» غير مفعّلة. |
 | **DR-27 Is Person Concluded** | يُصنّف سجل «individual» على أنه «person concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «person» مفعّلة وعلامة «stated person» غير مفعّلة. |
@@ -765,7 +763,7 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-29 Is Student Concluded** | يُصنّف سجل «individual» على أنه «student concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «student» مفعّلة وعلامة «stated student» غير مفعّلة. |
 | **DR-30 Is Teacher Concluded** | يُصنّف سجل «individual» على أنه «teacher concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «teacher» مفعّلة وعلامة «stated teacher» غير مفعّلة. |
 | **DR-31 Conclusion Count** | حقل «conclusion count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «bandstand concluded» مفعّلة، وعلامة «big school» مفعّلة، وعلامة «big school student» مفعّلة، وعلامة «building concluded» مفعّلة، وعلامة «empty building» مفعّلة، وعلامة «person concluded» مفعّلة، وعلامة «school concluded» مفعّلة، وعلامة «student concluded» مفعّلة، وعلامة «teacher concluded» مفعّلة. |
-| **DR-32 Stated Count** | حقل «stated count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated building» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has age» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة. |
+| **DR-32 Stated Count** | حقل «stated count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated building» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة. |
 | **DR-33 Name** | حقل «name» في سجل «is parent of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is parent of »، ثم حقل «object label». |
 | **DR-34 Is Child of is in** | حقل «is child of is in» في سجل «is parent of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «child of is in». |
 | **DR-35 Is Parent of is in** | حقل «is parent of is in» في سجل «is parent of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «parent of is in». |
@@ -975,15 +973,15 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Individuals.BigSchoolStudentCount** | تجميع | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | صيغة | `If(BigSchoolStudentCount > 0, True())` |
 | **Individuals.SubclassIsOn** | بحث | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsBuildingBySubclass** | صيغة | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuildingBySubclass** | صيغة | `And(SubclassIsOn, IsSchool)` |
 | **Individuals.IsBuilding** | صيغة | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | تجميع | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | صيغة | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | تجميع | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | صيغة | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.IsTeacher** | صيغة | `If(IsStatedTeacher, True())` |
-| **Individuals.IsPersonBySubclass** | صيغة | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPersonBySubclass** | صيغة | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | صيغة | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
+| **Individuals.IsTeacher** | صيغة | `If(IsStatedTeacher, True())` |
 | **Individuals.IsBandstandConcluded** | صيغة | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | صيغة | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | صيغة | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
@@ -991,7 +989,7 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Individuals.IsStudentConcluded** | صيغة | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | صيغة | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | صيغة | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | صيغة | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | صيغة | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | صيغة | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | بحث | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | بحث | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

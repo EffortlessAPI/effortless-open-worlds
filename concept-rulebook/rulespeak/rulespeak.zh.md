@@ -151,12 +151,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | 一个已定义的属性。 | _The value._ |
-
-| 术语 | 描述 | 补充说明 |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -313,7 +307,6 @@ _ƒ 表示计算列。_
 - **is friend of**恰好引用一个**thing**
 - **attend**恰好引用一个**student**
 - **attend**恰好引用一个**school**
-- **has age**恰好引用一个**thing**
 - **is grandparent of**恰好引用一个**thing**
 - **is ancestor of**恰好引用一个**thing**
 - **is sibling of**恰好引用一个**person**
@@ -356,8 +349,6 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - is friend of**必须**恰好引用一个“thing”作为其object。
 - attend**必须**恰好引用一个“student”作为其subject。
 - attend**必须**恰好引用一个“school”作为其object。
-- has age**必须**恰好引用一个“thing”作为其subject。
-- has age**必须**具有value。
 - is grandparent of**必须**恰好引用一个“thing”作为其subject。
 - is grandparent of**必须**恰好引用一个“thing”作为其object。
 - is ancestor of**必须**恰好引用一个“thing”作为其subject。

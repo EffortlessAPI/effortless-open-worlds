@@ -22,7 +22,6 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Stated Teacher | Истинно, когда пустая строка. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Определённый атрибут. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Определённый атрибут. | _hasAddress._ |
-| Has Age | Определённый атрибут. | _hasAge._ |
 | Has Favorite Color | Определённый атрибут. | _hasFavoriteColor._ |
 | Has Grade Level | Определённый атрибут. | _hasGradeLevel._ |
 | Has Role | Определённый атрибут. | _hasRole._ |
@@ -42,15 +41,15 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Big School Student Count | Число записей «attends links» (individual), которые удовлетворяют условию «holds» и являются «object is big school». | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | Истинно, когда big school student count больше 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Building by Subclass | Истинно, когда выполняется всё следующее: признак «subclass is on» установлен и выполняется хотя бы одно из следующего: признак «bandstand» установлен или признак «school» установлен. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building by Subclass | Истинно, когда выполняется всё следующее: признак «subclass is on» установлен и признак «school» установлен. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
 | Is Building | Истинно, когда выполняется хотя бы одно из следующего: признак «stated building» установлен или признак «building by subclass» установлен. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | Число записей «attends links» (individual), которые удовлетворяют условию «holds». | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Истинно, когда выполняется всё следующее: признак «building» установлен и empty building count равно 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Число записей «is sibling of links» (individual), которые являются «sibling of holds». | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | Истинно, когда выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is sibling of as subject count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Teacher | Истинно, когда признак «stated teacher» установлен. | _TRUE when this individual is a Teacher: stated, or concluded._ |
-| Is Person by Subclass | Истинно, когда выполняется всё следующее: признак «subclass is on» установлен и выполняется хотя бы одно из следующего: признак «student» установлен или признак «teacher» установлен. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person by Subclass | Истинно, когда выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Истинно, когда выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Is Teacher | Истинно, когда признак «stated teacher» установлен. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | Истинно, когда выполняется всё следующее: признак «bandstand» установлен и признак «stated bandstand» не установлен. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | Истинно, когда выполняется всё следующее: признак «building» установлен и признак «stated building» не установлен. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | Истинно, когда выполняется всё следующее: признак «person» установлен и признак «stated person» не установлен. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
@@ -58,16 +57,16 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | Истинно, когда выполняется всё следующее: признак «student» установлен и признак «stated student» не установлен. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Истинно, когда выполняется всё следующее: признак «teacher» установлен и признак «stated teacher» не установлен. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Вычисляется как число выполняющихся условий из следующих: признак «bandstand concluded» установлен; признак «big school» установлен; признак «big school student» установлен; признак «building concluded» установлен; признак «empty building» установлен; признак «person concluded» установлен; признак «school concluded» установлен; признак «student concluded» установлен; и признак «teacher concluded» установлен. | _How many conclusions are counted on this row._ |
-| Stated Count | Вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated building» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has age имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение. | _How many facts this row states._ |
+| Stated Count | Вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated building» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение. | _How many facts this row states._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -473,7 +472,6 @@ _ƒ обозначает вычисляемый столбец._
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
-| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
@@ -574,7 +572,7 @@ _ƒ обозначает вычисляемый столбец._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 18 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 33 | 0 | 0 | true |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -752,15 +750,15 @@ _Все утверждения выражают истины предметно�
 | **DR-13 Big School Student Count** | Individual: «big school student count» — это число записей «attends links» (individual), которые удовлетворяют условию «holds» и являются «object is big school». |
 | **DR-14 Is Big School Student** | Individual считается «big school student», если big school student count больше 0. |
 | **DR-15 Subclass is on** | Individual: «subclass is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-16 Is Building by Subclass** | Individual считается «building by subclass», если выполняется всё следующее: признак «subclass is on» установлен и выполняется хотя бы одно из следующего: признак «bandstand» установлен или признак «school» установлен. |
+| **DR-16 Is Building by Subclass** | Individual считается «building by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «school» установлен. |
 | **DR-17 Is Building** | Individual считается «building», если выполняется хотя бы одно из следующего: признак «stated building» установлен или признак «building by subclass» установлен. |
 | **DR-18 Empty Building Count** | Individual: «empty building count» — это число записей «attends links» (individual), которые удовлетворяют условию «holds». |
 | **DR-19 Is Empty Building** | Individual считается «empty building», если выполняется всё следующее: признак «building» установлен и empty building count равно 0. |
 | **DR-20 Is Sibling of As Subject Count** | Individual: «is sibling of as subject count» — это число записей «is sibling of links» (individual), которые являются «sibling of holds». |
 | **DR-21 Is Person by Domain** | Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is sibling of as subject count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение. |
-| **DR-22 Is Teacher** | Individual считается «teacher» только если individual считается «stated teacher». |
-| **DR-23 Is Person by Subclass** | Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и выполняется хотя бы одно из следующего: признак «student» установлен или признак «teacher» установлен. |
-| **DR-24 Is Person** | Individual считается «person», если выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен. |
+| **DR-22 Is Person by Subclass** | Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. |
+| **DR-23 Is Person** | Individual считается «person», если выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен. |
+| **DR-24 Is Teacher** | Individual считается «teacher» только если individual считается «stated teacher». |
 | **DR-25 Is Bandstand Concluded** | Individual считается «bandstand concluded», если выполняется всё следующее: признак «bandstand» установлен и признак «stated bandstand» не установлен. |
 | **DR-26 Is Building Concluded** | Individual считается «building concluded», если выполняется всё следующее: признак «building» установлен и признак «stated building» не установлен. |
 | **DR-27 Is Person Concluded** | Individual считается «person concluded», если выполняется всё следующее: признак «person» установлен и признак «stated person» не установлен. |
@@ -768,7 +766,7 @@ _Все утверждения выражают истины предметно�
 | **DR-29 Is Student Concluded** | Individual считается «student concluded», если выполняется всё следующее: признак «student» установлен и признак «stated student» не установлен. |
 | **DR-30 Is Teacher Concluded** | Individual считается «teacher concluded», если выполняется всё следующее: признак «teacher» установлен и признак «stated teacher» не установлен. |
 | **DR-31 Conclusion Count** | Individual: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «bandstand concluded» установлен; признак «big school» установлен; признак «big school student» установлен; признак «building concluded» установлен; признак «empty building» установлен; признак «person concluded» установлен; признак «school concluded» установлен; признак «student concluded» установлен; и признак «teacher concluded» установлен. |
-| **DR-32 Stated Count** | Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated building» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has age имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение. |
+| **DR-32 Stated Count** | Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated building» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение. |
 | **DR-33 Name** | Is parent of links: «name» вычисляется как subject label, затем « is parent of », затем object label. |
 | **DR-34 Is Child of is in** | Is parent of links: «is child of is in» истинно, когда связанный «reasoning» является «child of is in». |
 | **DR-35 Is Parent of is in** | Is parent of links: «is parent of is in» истинно, когда связанный «reasoning» является «parent of is in». |
@@ -978,15 +976,15 @@ _Колонка выражения — определение правила в 
 | **Individuals.BigSchoolStudentCount** | свёртка | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | формула | `If(BigSchoolStudentCount > 0, True())` |
 | **Individuals.SubclassIsOn** | подстановка | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsBuildingBySubclass** | формула | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuildingBySubclass** | формула | `And(SubclassIsOn, IsSchool)` |
 | **Individuals.IsBuilding** | формула | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | свёртка | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | формула | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | свёртка | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | формула | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.IsTeacher** | формула | `If(IsStatedTeacher, True())` |
-| **Individuals.IsPersonBySubclass** | формула | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPersonBySubclass** | формула | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | формула | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
+| **Individuals.IsTeacher** | формула | `If(IsStatedTeacher, True())` |
 | **Individuals.IsBandstandConcluded** | формула | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | формула | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | формула | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
@@ -994,7 +992,7 @@ _Колонка выражения — определение правила в 
 | **Individuals.IsStudentConcluded** | формула | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | формула | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | формула | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | формула | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | формула | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | формула | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | подстановка | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | подстановка | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

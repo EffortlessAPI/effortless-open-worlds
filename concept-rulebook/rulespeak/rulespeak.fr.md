@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Un attribut défini. | _The value._ |
-
-| Terme | Description | Commentaire narratif |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ signale une colonne calculée._
 - un **is friend of** référence exactement un **thing**
 - un **attend** référence exactement un **student**
 - un **attend** référence exactement un **school**
-- un **has age** référence exactement un **thing**
 - un **is grandparent of** référence exactement un **thing**
 - un **is ancestor of** référence exactement un **thing**
 - un **is sibling of** référence exactement un **person**
@@ -358,8 +351,6 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un is friend of **doit** référencer exactement un thing comme son object.
 - Un attend **doit** référencer exactement un student comme son subject.
 - Un attend **doit** référencer exactement un school comme son object.
-- Un has age **doit** référencer exactement un thing comme son subject.
-- Un has age **doit** avoir un value.
 - Un is grandparent of **doit** référencer exactement un thing comme son subject.
 - Un is grandparent of **doit** référencer exactement un thing comme son object.
 - Un is ancestor of **doit** référencer exactement un thing comme son subject.

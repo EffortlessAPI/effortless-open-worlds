@@ -61,7 +61,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
       'what was done is listed, the one that failed as a failure, and the reading of the town is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 9 && /one town/.test(model.seen[0].body.system));
+    assert.ok(model.seen[0].body.tools.length === 13 && /one town/.test(model.seen[0].body.system));
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
@@ -182,6 +182,75 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     assert.ok(library.isA.some((m) => m.individual === 'TownLibrary' && m.class === 'Building' && m.concluded && !m.stated), 'the town concludes that the library is a Building');
     assert.ok(!library.isA.some((m) => m.individual === 'TownLibrary' && m.class === 'Person'), 'and nothing says it is a Person');
     assert.ok(!after.individuals.some((i) => /Plumber|Mechanic/.test(i.label)), 'still nobody by a class\'s name');
+  } finally { app.stop(); model.stop(); }
+});
+
+// The rails (owner, 2026-12-19: "We keep trying to do things with the chat - and it doesn't let us. Why can't we open up the rails, and basically
+// train that bot to update anything about the ontology. Nothing should break, right?"). His case: "a building is not empty if it has any employees".
+// The conversation reads the ontology's own tables and writes them; here it does what he asked for the ontology's way: the kinds of fact that
+// count as use (attends, works at) are each a subproperty of one kind of fact, and Empty building counts that one. A change the town cannot be
+// computed with is refused in words and nothing changes.
+test('the rails: the conversation reads and writes the ontology\'s own tables, a rule is a row it can rewrite, and a change that cannot work is refused and undone', { timeout: 15 * 60 * 1000 }, async () => {
+  let definitions = null, refused = null;
+  const model = await fakeModel((req) => {
+    const results = lastResults(req), ids = results.map((r) => r.tool_use_id), said = req.messages[0].content;
+    if (/^BREAK/.test(said)) {
+      if (!results.length) return calls(use('b1', 'change_row', { table: 'ClassDefinitions', key: 'EmptyBuilding', values: { IntersectionOf: 'Nonsense' } }), use('b2', 'change_row', { table: 'Things', key: 'School', values: { SubClassOf: 'Person' } }),
+        use('b3', 'add_row', { table: 'PageTexts', values: { PageTextId: 'x', Text: 'y' } }), use('b4', 'remove_row', { table: 'Properties', key: 'attends' }));
+      refused = results;
+      return says('None of those could be done.');
+    }
+    if (!results.length) return calls(use('r1', 'read_table', { table: 'ClassDefinitions' }));
+    if (ids.includes('r1')) {
+      definitions = JSON.parse(results[0].content);
+      return calls(use('r2', 'add_property', { label: 'works at', type: 'link', applies_to: 'person' }), use('r3', 'add_property', { label: 'uses', type: 'link', applies_to: 'person' }));
+    }
+    if (ids.includes('r3')) return calls(
+      use('r4', 'add_row', { table: 'PropertyAxioms', values: { PropertyAxiomId: 'subproperty:attends~uses', Kind: 'subproperty', Property: 'attends', First: 'uses' } }),
+      use('r5', 'add_row', { table: 'PropertyAxioms', values: { PropertyAxiomId: 'subproperty:worksAt~uses', Kind: 'subproperty', Property: 'worksAt', First: 'uses' } }),
+      use('r6', 'change_row', { table: 'ClassDefinitions', key: 'EmptyBuilding', values: { OnProperty: 'uses', Meaning: 'A building nobody uses: nobody attends it and nobody works at it.' } }),
+      use('r7', 'switch_rule', { rule: 'subproperty', on: true }), use('r8', 'switch_rule', { rule: 'subclass', on: true }));
+    if (ids.includes('r8')) return calls(use('r9', 'state_fact', { subject: 'Dax', property: 'worksAt', object: 'Bremen High' }));
+    return says('A building is empty only when nobody attends it and nobody works at it.');
+  });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const empty = (t) => t.isA.filter((m) => m.class === 'EmptyBuilding').map((m) => m.individual).sort();
+  try {
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'subclass', on: true }, { op: 'rule', rule: 'domain', on: true }] });
+    const before = await app.api('GET', '/api/town');
+    assert.deepEqual(empty(before), ['BremenHigh'], 'to begin with, the school nobody attends is the empty building');
+    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'A building is not empty if it has any employees. Dax works at Bremen High.' }] });
+    assert.deepEqual(r.actions.filter((a) => a.error), [], 'every change was kept: ' + JSON.stringify(r.actions.filter((a) => a.error)));
+    assert.deepEqual(r.actions.map((a) => a.tool), ['add_property', 'add_property', 'add_row', 'add_row', 'change_row', 'switch_rule', 'switch_rule', 'state_fact'], 'reading a table is no change');
+    // What the conversation was told of the table: what it is, each field with what it means, and the rows.
+    assert.equal(definitions.table, 'ClassDefinitions');
+    assert.ok(definitions.says.length > 40 && definitions.fields.find((f) => f.name === 'OnProperty').says.length > 10, 'the table and its fields say what they are, in the rulebook\'s own words');
+    assert.equal(definitions.rows.find((d) => d.ClassDefinitionId === 'EmptyBuilding').IntersectionOf, 'Building', 'and the row that says what an empty building is');
+    // The rule is the town's now, and the town computes with it: somebody works at the school nobody attends, so it is not empty.
+    const town = await app.api('GET', '/api/town');
+    const rule = town.definitions.find((d) => d.ClassDefinitionId === 'EmptyBuilding');
+    assert.deepEqual([rule.OnProperty, rule.IsCarried], ['uses', true], 'the definition counts the broader kind of fact, and is marked the town\'s own');
+    assert.deepEqual(empty(town), [], 'nothing is empty: Dax works at Bremen High, and working at a place is using it');
+    assert.ok(town.links.some((l) => l.property === 'uses' && l.subject === 'Donny' && l.object === 'BremenElementary' && l.concluded), 'attending a school is using it (concluded by Subproperty)');
+    // Taken back (the fact, by Undo), the building is empty again: the rule stands.
+    await app.api('POST', '/api/edits/undo');
+    assert.deepEqual(empty(await app.api('GET', '/api/town')), ['BremenHigh'], 'with nobody working there it is empty again');
+    // What cannot work is refused in words, and nothing changes: a definition that names no class, one of the platform's own classes, a
+    // table that is no part of the ontology, a kind of fact that stated facts stand on.
+    const was = JSON.stringify((await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows);
+    const no = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'BREAK things' }] });
+    assert.deepEqual(no.actions.map((a) => [a.tool, a.error]), [['change_row', true], ['change_row', true], ['add_row', true], ['remove_row', true]], JSON.stringify(no.actions));
+    assert.match(no.actions[0].result, /Nonsense/, 'the platform says what is wrong with the definition');
+    assert.match(no.actions[1].result, /platform's own/);
+    assert.match(no.actions[2].result, /not one of the ontology's tables/);
+    assert.match(no.actions[3].result, /nothing to stand on|attends/);
+    assert.ok(refused.every((x) => x.is_error), 'and the model is told each failed');
+    assert.equal(JSON.stringify((await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows), was, 'the definitions are as they were');
+    assert.deepEqual(empty(await app.api('GET', '/api/town')), ['BremenHigh'], 'and the town still answers');
+    // A page says the same change as a row (POST /api/town/edit), and it is computed before it is kept there too.
+    await assert.rejects(() => app.api('POST', '/api/town/edit', { ops: [{ op: 'change', table: 'ClassDefinitions', key: 'EmptyBuilding', values: { OnProperty: 'nothingSuch' } }] }), /nothingSuch/);
+    const back = (await app.api('POST', '/api/town/edit', { ops: [{ op: 'change', table: 'ClassDefinitions', key: 'EmptyBuilding', values: { OnProperty: 'attends' } }] })).view;
+    assert.equal(back.definitions.find((d) => d.ClassDefinitionId === 'EmptyBuilding').OnProperty, 'attends');
   } finally { app.stop(); model.stop(); }
 });
 

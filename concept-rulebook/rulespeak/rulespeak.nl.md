@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Een gedefinieerd attribuut. | _The value._ |
-
-| Term | Beschrijving | Toelichting |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ markeert een berekende kolom._
 - een **is friend of** verwijst naar precies één **thing**
 - een **attend** verwijst naar precies één **student**
 - een **attend** verwijst naar precies één **school**
-- een **has age** verwijst naar precies één **thing**
 - een **is grandparent of** verwijst naar precies één **thing**
 - een **is ancestor of** verwijst naar precies één **thing**
 - een **is sibling of** verwijst naar precies één **person**
@@ -358,8 +351,6 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een is friend of **moet** naar precies één thing verwijzen als zijn object.
 - Een attend **moet** naar precies één student verwijzen als zijn subject.
 - Een attend **moet** naar precies één school verwijzen als zijn object.
-- Een has age **moet** naar precies één thing verwijzen als zijn subject.
-- Een has age **moet** een value hebben.
 - Een is grandparent of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is grandparent of **moet** naar precies één thing verwijzen als zijn object.
 - Een is ancestor of **moet** naar precies één thing verwijzen als zijn subject.

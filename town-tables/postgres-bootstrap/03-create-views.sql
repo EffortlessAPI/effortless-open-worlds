@@ -51,7 +51,6 @@ SELECT
   t.is_stated_teacher,                                                          -- Stated to be a Teacher (rdf:type).
   t.see_also,                                                                   -- A page about it (rdfs:seeAlso).
   t.has_address,                                                                -- hasAddress.
-  t.has_age,                                                                    -- hasAge.
   t.has_favorite_color,                                                         -- hasFavoriteColor.
   t.has_grade_level,                                                            -- hasGradeLevel.
   t.has_role,                                                                   -- hasRole.
@@ -77,9 +76,9 @@ SELECT
   calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
-  calc_individuals_is_teacher(t.individual_id) AS is_teacher,                   -- TRUE when this individual is a Teacher: stated, or concluded.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
   calc_individuals_is_person(t.individual_id) AS is_person,                     -- TRUE when this individual is a Person: stated, or concluded.
+  calc_individuals_is_teacher(t.individual_id) AS is_teacher,                   -- TRUE when this individual is a Teacher: stated, or concluded.
   calc_individuals_is_bandstand_concluded(t.individual_id) AS is_bandstand_concluded,-- TRUE when this individual is a Bandstand and nobody stated it: a conclusion.
   calc_individuals_is_building_concluded(t.individual_id) AS is_building_concluded,-- TRUE when this individual is a Building and nobody stated it: a conclusion.
   calc_individuals_is_person_concluded(t.individual_id) AS is_person_concluded, -- TRUE when this individual is a Person and nobody stated it: a conclusion.

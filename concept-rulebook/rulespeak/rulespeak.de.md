@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Ein definiertes Attribut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Ein definiertes Attribut. | _The value._ |
-
-| Begriff | Beschreibung | Erläuternder Kommentar |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Ein definiertes Attribut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Ein definiertes Attribut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **is Friend of** verweist auf genau ein **Thing**
 - ein **attend** verweist auf genau ein **Student**
 - ein **attend** verweist auf genau ein **School**
-- eine **has Age** verweist auf genau ein **Thing**
 - ein **is Grandparent of** verweist auf genau ein **Thing**
 - ein **is Ancestor of** verweist auf genau ein **Thing**
 - ein **is Sibling of** verweist auf genau ein **Person**
@@ -358,8 +351,6 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein is Friend of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein attend **muss** auf genau einen Student als seinen Subject verweisen.
 - Ein attend **muss** auf genau einen School als seinen Object verweisen.
-- Eine has Age **muss** auf genau einen Thing als seinen Subject verweisen.
-- Eine has Age **muss** eine Value haben.
 - Ein is Grandparent of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Grandparent of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Ancestor of **muss** auf genau einen Thing als seinen Subject verweisen.

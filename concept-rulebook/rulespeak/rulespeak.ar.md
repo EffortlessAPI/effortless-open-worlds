@@ -151,12 +151,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | سمة معرّفة. | _The value._ |
-
-| المصطلح | الوصف | تعليق توضيحي |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -313,7 +307,6 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**is friend of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**attend**» يشير إلى سجل «**student**» واحد فقط
 - كل سجل «**attend**» يشير إلى سجل «**school**» واحد فقط
-- كل سجل «**has age**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is grandparent of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is ancestor of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is sibling of**» يشير إلى سجل «**person**» واحد فقط
@@ -357,8 +350,6 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «is friend of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «attend» إلى سجل «student» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «attend» إلى سجل «school» واحد فقط عبر حقل «object».
-- **يجب أن** يشير كل سجل «has age» إلى سجل «thing» واحد فقط عبر حقل «subject».
-- في كل سجل «has age»، **يجب أن** تُحدّد قيمة حقل «value».
 - **يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «subject».

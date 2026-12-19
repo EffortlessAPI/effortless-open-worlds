@@ -6,8 +6,8 @@
   "source": "Mark Twain, The Adventures of Tom Sawyer (1876), public domain. Grandpa Amos Thatcher, the grade levels, the house numbers and the favorite colors are invented for the town.",
 
   "classes": [
-    { "id": "Judge", "label": "Judge", "subClassOf": "Person" },
-    { "id": "Courthouse", "label": "Courthouse", "subClassOf": "Building" }
+    { "id": "Judge", "label": "Judge" },
+    { "id": "Courthouse", "label": "Courthouse" }
   ],
   "properties": [
     { "id": "isGuardianOf", "label": "is guardian of", "kind": "link" },

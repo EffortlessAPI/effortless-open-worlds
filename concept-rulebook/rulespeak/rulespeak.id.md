@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Atribut terdefinisi. | _The value._ |
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ menandai kolom terhitung._
 - Setiap **is friend of** merujuk pada tepat satu **thing**
 - Setiap **attend** merujuk pada tepat satu **student**
 - Setiap **attend** merujuk pada tepat satu **school**
-- Setiap **has age** merujuk pada tepat satu **thing**
 - Setiap **is grandparent of** merujuk pada tepat satu **thing**
 - Setiap **is ancestor of** merujuk pada tepat satu **thing**
 - Setiap **is sibling of** merujuk pada tepat satu **person**
@@ -358,8 +351,6 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap is friend of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap attend **harus** merujuk pada tepat satu student sebagai subject.
 - Setiap attend **harus** merujuk pada tepat satu school sebagai object.
-- Setiap has age **harus** merujuk pada tepat satu thing sebagai subject.
-- Setiap has age **harus** memiliki value.
 - Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is ancestor of **harus** merujuk pada tepat satu thing sebagai subject.

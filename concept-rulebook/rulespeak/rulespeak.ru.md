@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Определённый атрибут. | _The value._ |
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Определённый атрибут. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ обозначает вычисляемый столбец._
 - **is friend of** ссылается ровно на один **thing**
 - **attend** ссылается ровно на один **student**
 - **attend** ссылается ровно на один **school**
-- **has age** ссылается ровно на один **thing**
 - **is grandparent of** ссылается ровно на один **thing**
 - **is ancestor of** ссылается ровно на один **thing**
 - **is sibling of** ссылается ровно на один **person**
@@ -358,8 +351,6 @@ _Оперативные правила формулируют, что бизне
 - Is friend of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Attend **обязан** ссылаться ровно на один «student» в роли «subject».
 - Attend **обязан** ссылаться ровно на один «school» в роли «object».
-- Has age **обязан** ссылаться ровно на один «thing» в роли «subject».
-- Has age **обязан** иметь value.
 - Is grandparent of **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Is grandparent of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Is ancestor of **обязан** ссылаться ровно на один «thing» в роли «subject».

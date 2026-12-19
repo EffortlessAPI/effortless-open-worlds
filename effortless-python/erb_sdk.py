@@ -492,7 +492,7 @@ def compute_property_axioms_fields(record: dict) -> dict:
 
 # =============================================================================
 # CLASSDEFINITIONS
-# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 # =============================================================================
 
 # Level 1
@@ -510,7 +510,7 @@ def compute_class_definitions_fields(record: dict) -> dict:
     """
     Compute all calculated fields for ClassDefinitions.
     
-    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
     """
     result = dict(record)
 
@@ -2747,7 +2747,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 18, 'key': 'property_id',
+    {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 17, 'key': 'property_id',
      'compute': compute_properties_fields,
      'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'is_carried', 'pick_group', 'inverse_wording', 'lineage', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'name'],
      'datatypes': {'name': 'string'},
@@ -2756,14 +2756,14 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'PropertyAxioms', 'file': 'property_axioms', 'rulebook_rows': 5, 'key': 'property_axiom_id',
      'compute': compute_property_axioms_fields,
-     'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'name'],
+     'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'is_carried', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
     {'name': 'ClassDefinitions', 'file': 'class_definitions', 'rulebook_rows': 3, 'key': 'class_definition_id',
      'compute': compute_class_definitions_fields,
-     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'switch_field', 'badge', 'pick_group', 'sort_order', 'name'],
+     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'switch_field', 'badge', 'pick_group', 'is_carried', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2813,7 +2813,7 @@ ERB_TABLES = [
         {'field': 'count_of_violations_as_first', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('first', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_violations_as_second', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('second', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_pending_firings', 'op': 'SUM', 'table': 'firings', 'target': 'pending_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},]},
-    {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 2308, 'key': 'firing_id',
+    {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 2288, 'key': 'firing_id',
      'compute': compute_firings_fields,
      'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'target_property_is_out_of_ontology', 'applies', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'card_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'target_property_is_out_of_ontology': 'boolean', 'applies': 'boolean', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'card_text': 'string', 'name': 'string'},
@@ -2868,7 +2868,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 10, 'key': 'vocabulary_link_id',
+    {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 9, 'key': 'vocabulary_link_id',
      'compute': compute_vocabulary_links_fields,
      'fields': ['vocabulary_link_id', 'thing', 'property', 'relation', 'vocabulary', 'local_name', 'sort_order', 'namespace', 'thing_label', 'property_label', 'curie', 'term_label', 'name'],
      'datatypes': {'namespace': 'string', 'thing_label': 'string', 'property_label': 'string', 'curie': 'string', 'term_label': 'string', 'name': 'string'},
@@ -2907,7 +2907,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ScenarioPicks', 'file': 'scenario_picks', 'rulebook_rows': 14, 'key': 'scenario_pick_id',
+    {'name': 'ScenarioPicks', 'file': 'scenario_picks', 'rulebook_rows': 13, 'key': 'scenario_pick_id',
      'compute': compute_scenario_picks_fields,
      'fields': ['scenario_pick_id', 'scenario', 'pick_kind', 'pick', 'is_on', 'name'],
      'datatypes': {'name': 'string'},
@@ -2942,7 +2942,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 371, 'key': 'town_text_id',
+    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 372, 'key': 'town_text_id',
      'compute': compute_town_texts_fields,
      'fields': ['town_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Tanımlı bir öznitelik. | _The value._ |
-
-| Terim | Açıklama | Açıklayıcı Not |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **is friend of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **attend** kaydı tam olarak bir **student** kaydına referans verir
 - Her **attend** kaydı tam olarak bir **school** kaydına referans verir
-- Her **has age** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is grandparent of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is ancestor of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is sibling of** kaydı tam olarak bir **person** kaydına referans verir
@@ -358,8 +351,6 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “is friend of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “attend” kaydı, “subject” alanı aracılığıyla tam olarak bir “student” kaydına referans vermek **zorundadır**.
 - “attend” kaydı, “object” alanı aracılığıyla tam olarak bir “school” kaydına referans vermek **zorundadır**.
-- “has age” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “has age” kaydı, “value” alanı dolu olmak **zorundadır**.
 - “is grandparent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is grandparent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is ancestor of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.

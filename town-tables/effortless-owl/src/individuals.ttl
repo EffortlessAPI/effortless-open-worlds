@@ -423,16 +423,6 @@ effortless-towns-with-a-rulebook-underneath:Individuals.HasAddress a effortless-
     effortless-towns-with-a-rulebook-underneath:isFunctional false ;
     effortless-towns-with-a-rulebook-underneath:domainClass "Person" .
 
-effortless-towns-with-a-rulebook-underneath:Individuals.HasAge a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "Individuals.HasAge" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.HasAge" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "HasAge" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "property" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyLabel "hasAge" ;
-    effortless-towns-with-a-rulebook-underneath:rdfsLabel "has age" ;
-    effortless-towns-with-a-rulebook-underneath:isFunctional false .
-
 effortless-towns-with-a-rulebook-underneath:Individuals.HasFavoriteColor a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.HasFavoriteColor" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.HasFavoriteColor" ;
@@ -1156,13 +1146,6 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsPersonByDomain a effor
     effortless-towns-with-a-rulebook-underneath:fieldName "IsPersonByDomain" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-towns-with-a-rulebook-underneath:Individuals.IsTeacher a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "Individuals.IsTeacher" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsTeacher" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "IsTeacher" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-towns-with-a-rulebook-underneath:Individuals.IsPersonBySubclass a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsPersonBySubclass" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsPersonBySubclass" ;
@@ -1175,6 +1158,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsPerson a effortless-to
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsPerson" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsPerson" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsTeacher a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsTeacher" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsTeacher" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsTeacher" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:Individuals.IsBandstandConcluded a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -1777,28 +1767,14 @@ effortless-towns-with-a-rulebook-underneath:TeachesLinks.StatedCount a effortles
 effortless-towns-with-a-rulebook-underneath:kept-1 a effortless-towns-with-a-rulebook-underneath:ERBOntologyAxioms ;
     erb:key "kept-1" ;
     effortless-towns-with-a-rulebook-underneath:eRBOntologyAxiomId "kept-1" ;
-    effortless-towns-with-a-rulebook-underneath:subject_ERBOntologyAxioms "{Bandstand}" ;
+    effortless-towns-with-a-rulebook-underneath:subject_ERBOntologyAxioms "{School}" ;
     effortless-towns-with-a-rulebook-underneath:predicate "<http://www.w3.org/2000/01/rdf-schema#subClassOf>" ;
     effortless-towns-with-a-rulebook-underneath:object_ERBOntologyAxioms "{Building}" .
 
 effortless-towns-with-a-rulebook-underneath:kept-2 a effortless-towns-with-a-rulebook-underneath:ERBOntologyAxioms ;
     erb:key "kept-2" ;
     effortless-towns-with-a-rulebook-underneath:eRBOntologyAxiomId "kept-2" ;
-    effortless-towns-with-a-rulebook-underneath:subject_ERBOntologyAxioms "{School}" ;
-    effortless-towns-with-a-rulebook-underneath:predicate "<http://www.w3.org/2000/01/rdf-schema#subClassOf>" ;
-    effortless-towns-with-a-rulebook-underneath:object_ERBOntologyAxioms "{Building}" .
-
-effortless-towns-with-a-rulebook-underneath:kept-3 a effortless-towns-with-a-rulebook-underneath:ERBOntologyAxioms ;
-    erb:key "kept-3" ;
-    effortless-towns-with-a-rulebook-underneath:eRBOntologyAxiomId "kept-3" ;
     effortless-towns-with-a-rulebook-underneath:subject_ERBOntologyAxioms "{Student}" ;
-    effortless-towns-with-a-rulebook-underneath:predicate "<http://www.w3.org/2000/01/rdf-schema#subClassOf>" ;
-    effortless-towns-with-a-rulebook-underneath:object_ERBOntologyAxioms "{Person}" .
-
-effortless-towns-with-a-rulebook-underneath:kept-4 a effortless-towns-with-a-rulebook-underneath:ERBOntologyAxioms ;
-    erb:key "kept-4" ;
-    effortless-towns-with-a-rulebook-underneath:eRBOntologyAxiomId "kept-4" ;
-    effortless-towns-with-a-rulebook-underneath:subject_ERBOntologyAxioms "{Teacher}" ;
     effortless-towns-with-a-rulebook-underneath:predicate "<http://www.w3.org/2000/01/rdf-schema#subClassOf>" ;
     effortless-towns-with-a-rulebook-underneath:object_ERBOntologyAxioms "{Person}" .
 
@@ -2981,14 +2957,6 @@ effortless-towns-with-a-rulebook-underneath:School-schema-School-rdfs-subClassOf
     effortless-towns-with-a-rulebook-underneath:relation "rdfs:subClassOf" ;
     effortless-towns-with-a-rulebook-underneath:vocabulary "schema" ;
     effortless-towns-with-a-rulebook-underneath:localName "School" .
-
-effortless-towns-with-a-rulebook-underneath:hasAge-foaf-age-rdfs-subPropertyOf a effortless-towns-with-a-rulebook-underneath:VocabularyLinks ;
-    erb:key "hasAge~foaf:age~rdfs:subPropertyOf" ;
-    effortless-towns-with-a-rulebook-underneath:vocabularyLinkId "hasAge~foaf:age~rdfs:subPropertyOf" ;
-    effortless-towns-with-a-rulebook-underneath:property "hasAge" ;
-    effortless-towns-with-a-rulebook-underneath:relation "rdfs:subPropertyOf" ;
-    effortless-towns-with-a-rulebook-underneath:vocabulary "foaf" ;
-    effortless-towns-with-a-rulebook-underneath:localName "age" .
 
 effortless-towns-with-a-rulebook-underneath:isChildOf-schema-parent-rdfs-subPropertyOf a effortless-towns-with-a-rulebook-underneath:VocabularyLinks ;
     erb:key "isChildOf~schema:parent~rdfs:subPropertyOf" ;

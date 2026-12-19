@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Thuộc tính đã được định nghĩa. | _The value._ |
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **is friend of** tham chiếu đến đúng một **thing**
 - Mỗi **attend** tham chiếu đến đúng một **student**
 - Mỗi **attend** tham chiếu đến đúng một **school**
-- Mỗi **has age** tham chiếu đến đúng một **thing**
 - Mỗi **is grandparent of** tham chiếu đến đúng một **thing**
 - Mỗi **is ancestor of** tham chiếu đến đúng một **thing**
 - Mỗi **is sibling of** tham chiếu đến đúng một **person**
@@ -358,8 +351,6 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi is friend of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi attend **phải** tham chiếu đến đúng một student với vai trò subject.
 - Mỗi attend **phải** tham chiếu đến đúng một school với vai trò object.
-- Mỗi has age **phải** tham chiếu đến đúng một thing với vai trò subject.
-- Mỗi has age **phải** có value.
 - Mỗi is grandparent of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is grandparent of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is ancestor of **phải** tham chiếu đến đúng một thing với vai trò subject.

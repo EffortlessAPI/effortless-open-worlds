@@ -22528,22 +22528,6 @@ effortless-towns:subclass-Otto-isA-School-Otto-isA-Building a effortless-towns:F
     effortless-towns:target effortless-towns:Otto-isA-Building ;
     effortless-towns:first effortless-towns:Otto-isA-School .
 
-effortless-towns:subclass-Otto-isA-Teacher-Otto-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Otto|isA|Teacher>Otto|isA|Person" ;
-    effortless-towns:firingId "subclass:Otto|isA|Teacher>Otto|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Otto-isA-Person ;
-    effortless-towns:first effortless-towns:Otto-isA-Teacher .
-
-effortless-towns:subclass-Otto-isA-Bandstand-Otto-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Otto|isA|Bandstand>Otto|isA|Building" ;
-    effortless-towns:firingId "subclass:Otto|isA|Bandstand>Otto|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Otto-isA-Building ;
-    effortless-towns:first effortless-towns:Otto-isA-Bandstand .
-
 effortless-towns:subclass-Martin-isA-School-Martin-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:Martin|isA|School>Martin|isA|Building" ;
     effortless-towns:firingId "subclass:Martin|isA|School>Martin|isA|Building" ;
@@ -22551,22 +22535,6 @@ effortless-towns:subclass-Martin-isA-School-Martin-isA-Building a effortless-tow
     effortless-towns:rule effortless-towns:Rules-subclass ;
     effortless-towns:target effortless-towns:Martin-isA-Building ;
     effortless-towns:first effortless-towns:Martin-isA-School .
-
-effortless-towns:subclass-Martin-isA-Teacher-Martin-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Martin|isA|Teacher>Martin|isA|Person" ;
-    effortless-towns:firingId "subclass:Martin|isA|Teacher>Martin|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Martin-isA-Person ;
-    effortless-towns:first effortless-towns:Martin-isA-Teacher .
-
-effortless-towns:subclass-Martin-isA-Bandstand-Martin-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Martin|isA|Bandstand>Martin|isA|Building" ;
-    effortless-towns:firingId "subclass:Martin|isA|Bandstand>Martin|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Martin-isA-Building ;
-    effortless-towns:first effortless-towns:Martin-isA-Bandstand .
 
 effortless-towns:subclass-Clara-isA-School-Clara-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:Clara|isA|School>Clara|isA|Building" ;
@@ -22576,22 +22544,6 @@ effortless-towns:subclass-Clara-isA-School-Clara-isA-Building a effortless-towns
     effortless-towns:target effortless-towns:Clara-isA-Building ;
     effortless-towns:first effortless-towns:Clara-isA-School .
 
-effortless-towns:subclass-Clara-isA-Teacher-Clara-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Clara|isA|Teacher>Clara|isA|Person" ;
-    effortless-towns:firingId "subclass:Clara|isA|Teacher>Clara|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Clara-isA-Person ;
-    effortless-towns:first effortless-towns:Clara-isA-Teacher .
-
-effortless-towns:subclass-Clara-isA-Bandstand-Clara-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Clara|isA|Bandstand>Clara|isA|Building" ;
-    effortless-towns:firingId "subclass:Clara|isA|Bandstand>Clara|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Clara-isA-Building ;
-    effortless-towns:first effortless-towns:Clara-isA-Bandstand .
-
 effortless-towns:subclass-Donny-isA-School-Donny-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:Donny|isA|School>Donny|isA|Building" ;
     effortless-towns:firingId "subclass:Donny|isA|School>Donny|isA|Building" ;
@@ -22599,22 +22551,6 @@ effortless-towns:subclass-Donny-isA-School-Donny-isA-Building a effortless-towns
     effortless-towns:rule effortless-towns:Rules-subclass ;
     effortless-towns:target effortless-towns:Donny-isA-Building ;
     effortless-towns:first effortless-towns:Donny-isA-School .
-
-effortless-towns:subclass-Donny-isA-Teacher-Donny-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Donny|isA|Teacher>Donny|isA|Person" ;
-    effortless-towns:firingId "subclass:Donny|isA|Teacher>Donny|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Donny-isA-Person ;
-    effortless-towns:first effortless-towns:Donny-isA-Teacher .
-
-effortless-towns:subclass-Donny-isA-Bandstand-Donny-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Donny|isA|Bandstand>Donny|isA|Building" ;
-    effortless-towns:firingId "subclass:Donny|isA|Bandstand>Donny|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Donny-isA-Building ;
-    effortless-towns:first effortless-towns:Donny-isA-Bandstand .
 
 effortless-towns:subclass-Dax-isA-School-Dax-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:Dax|isA|School>Dax|isA|Building" ;
@@ -22624,22 +22560,6 @@ effortless-towns:subclass-Dax-isA-School-Dax-isA-Building a effortless-towns:Fir
     effortless-towns:target effortless-towns:Dax-isA-Building ;
     effortless-towns:first effortless-towns:Dax-isA-School .
 
-effortless-towns:subclass-Dax-isA-Teacher-Dax-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Dax|isA|Teacher>Dax|isA|Person" ;
-    effortless-towns:firingId "subclass:Dax|isA|Teacher>Dax|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Dax-isA-Person ;
-    effortless-towns:first effortless-towns:Dax-isA-Teacher .
-
-effortless-towns:subclass-Dax-isA-Bandstand-Dax-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Dax|isA|Bandstand>Dax|isA|Building" ;
-    effortless-towns:firingId "subclass:Dax|isA|Bandstand>Dax|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Dax-isA-Building ;
-    effortless-towns:first effortless-towns:Dax-isA-Bandstand .
-
 effortless-towns:subclass-Cleo-isA-School-Cleo-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:Cleo|isA|School>Cleo|isA|Building" ;
     effortless-towns:firingId "subclass:Cleo|isA|School>Cleo|isA|Building" ;
@@ -22647,22 +22567,6 @@ effortless-towns:subclass-Cleo-isA-School-Cleo-isA-Building a effortless-towns:F
     effortless-towns:rule effortless-towns:Rules-subclass ;
     effortless-towns:target effortless-towns:Cleo-isA-Building ;
     effortless-towns:first effortless-towns:Cleo-isA-School .
-
-effortless-towns:subclass-Cleo-isA-Teacher-Cleo-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Cleo|isA|Teacher>Cleo|isA|Person" ;
-    effortless-towns:firingId "subclass:Cleo|isA|Teacher>Cleo|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Cleo-isA-Person ;
-    effortless-towns:first effortless-towns:Cleo-isA-Teacher .
-
-effortless-towns:subclass-Cleo-isA-Bandstand-Cleo-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Cleo|isA|Bandstand>Cleo|isA|Building" ;
-    effortless-towns:firingId "subclass:Cleo|isA|Bandstand>Cleo|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Cleo-isA-Building ;
-    effortless-towns:first effortless-towns:Cleo-isA-Bandstand .
 
 effortless-towns:subclass-Rory-isA-School-Rory-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:Rory|isA|School>Rory|isA|Building" ;
@@ -22672,22 +22576,6 @@ effortless-towns:subclass-Rory-isA-School-Rory-isA-Building a effortless-towns:F
     effortless-towns:target effortless-towns:Rory-isA-Building ;
     effortless-towns:first effortless-towns:Rory-isA-School .
 
-effortless-towns:subclass-Rory-isA-Teacher-Rory-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:Rory|isA|Teacher>Rory|isA|Person" ;
-    effortless-towns:firingId "subclass:Rory|isA|Teacher>Rory|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Rory-isA-Person ;
-    effortless-towns:first effortless-towns:Rory-isA-Teacher .
-
-effortless-towns:subclass-Rory-isA-Bandstand-Rory-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:Rory|isA|Bandstand>Rory|isA|Building" ;
-    effortless-towns:firingId "subclass:Rory|isA|Bandstand>Rory|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:Rory-isA-Building ;
-    effortless-towns:first effortless-towns:Rory-isA-Bandstand .
-
 effortless-towns:subclass-MsCarter-isA-School-MsCarter-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:MsCarter|isA|School>MsCarter|isA|Building" ;
     effortless-towns:firingId "subclass:MsCarter|isA|School>MsCarter|isA|Building" ;
@@ -22695,22 +22583,6 @@ effortless-towns:subclass-MsCarter-isA-School-MsCarter-isA-Building a effortless
     effortless-towns:rule effortless-towns:Rules-subclass ;
     effortless-towns:target effortless-towns:MsCarter-isA-Building ;
     effortless-towns:first effortless-towns:MsCarter-isA-School .
-
-effortless-towns:subclass-MsCarter-isA-Teacher-MsCarter-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:MsCarter|isA|Teacher>MsCarter|isA|Person" ;
-    effortless-towns:firingId "subclass:MsCarter|isA|Teacher>MsCarter|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
-    effortless-towns:first effortless-towns:MsCarter-isA-Teacher .
-
-effortless-towns:subclass-MsCarter-isA-Bandstand-MsCarter-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:MsCarter|isA|Bandstand>MsCarter|isA|Building" ;
-    effortless-towns:firingId "subclass:MsCarter|isA|Bandstand>MsCarter|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:MsCarter-isA-Building ;
-    effortless-towns:first effortless-towns:MsCarter-isA-Bandstand .
 
 effortless-towns:subclass-BremenElementary-isA-School-BremenElementary-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:BremenElementary|isA|School>BremenElementary|isA|Building" ;
@@ -22720,22 +22592,6 @@ effortless-towns:subclass-BremenElementary-isA-School-BremenElementary-isA-Build
     effortless-towns:target effortless-towns:BremenElementary-isA-Building ;
     effortless-towns:first effortless-towns:BremenElementary-isA-School .
 
-effortless-towns:subclass-BremenElementary-isA-Teacher-BremenElementary-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:BremenElementary|isA|Teacher>BremenElementary|isA|Person" ;
-    effortless-towns:firingId "subclass:BremenElementary|isA|Teacher>BremenElementary|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
-    effortless-towns:first effortless-towns:BremenElementary-isA-Teacher .
-
-effortless-towns:subclass-BremenElementary-isA-Bandstand-BremenElementary-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:BremenElementary|isA|Bandstand>BremenElementary|isA|Building" ;
-    effortless-towns:firingId "subclass:BremenElementary|isA|Bandstand>BremenElementary|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:BremenElementary-isA-Building ;
-    effortless-towns:first effortless-towns:BremenElementary-isA-Bandstand .
-
 effortless-towns:subclass-TownBandstand-isA-School-TownBandstand-isA-Building a effortless-towns:Firings ;
     erb:key "subclass:TownBandstand|isA|School>TownBandstand|isA|Building" ;
     effortless-towns:firingId "subclass:TownBandstand|isA|School>TownBandstand|isA|Building" ;
@@ -22743,22 +22599,6 @@ effortless-towns:subclass-TownBandstand-isA-School-TownBandstand-isA-Building a 
     effortless-towns:rule effortless-towns:Rules-subclass ;
     effortless-towns:target effortless-towns:TownBandstand-isA-Building ;
     effortless-towns:first effortless-towns:TownBandstand-isA-School .
-
-effortless-towns:subclass-TownBandstand-isA-Teacher-TownBandstand-isA-Person a effortless-towns:Firings ;
-    erb:key "subclass:TownBandstand|isA|Teacher>TownBandstand|isA|Person" ;
-    effortless-towns:firingId "subclass:TownBandstand|isA|Teacher>TownBandstand|isA|Person" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
-    effortless-towns:first effortless-towns:TownBandstand-isA-Teacher .
-
-effortless-towns:subclass-TownBandstand-isA-Bandstand-TownBandstand-isA-Building a effortless-towns:Firings ;
-    erb:key "subclass:TownBandstand|isA|Bandstand>TownBandstand|isA|Building" ;
-    effortless-towns:firingId "subclass:TownBandstand|isA|Bandstand>TownBandstand|isA|Building" ;
-    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
-    effortless-towns:rule effortless-towns:Rules-subclass ;
-    effortless-towns:target effortless-towns:TownBandstand-isA-Building ;
-    effortless-towns:first effortless-towns:TownBandstand-isA-Bandstand .
 
 # === Individuals: Graphs ===
 
@@ -25821,7 +25661,7 @@ effortless-towns:landing-step-3-body a effortless-towns:PageTexts ;
 effortless-towns:landing-step-3-expert a effortless-towns:PageTexts ;
     erb:key "landing-step-3-expert" ;
     effortless-towns:pageTextId "landing-step-3-expert" ;
-    effortless-towns:text "Object property assertions (isParentOf, isSpouseOf, isFriendOf, isSiblingOf, attends) and datatype property assertions (hasAge, hasAddress). A property added from a card is a new property of the ontology, for people or for schools." .
+    effortless-towns:text "Object property assertions (isParentOf, isSpouseOf, isFriendOf, isSiblingOf, attends) and datatype property assertions (hasAddress, hasFavoriteColor). A property added from a card is a new property of the ontology, for people or for schools." .
 
 effortless-towns:landing-step-3-picture a effortless-towns:PageTexts ;
     erb:key "landing-step-3-picture" ;
@@ -26999,23 +26839,6 @@ effortless-towns:attends a effortless-towns:Properties ;
     effortless-towns:recordKind "school" ;
     effortless-towns:recordOrder 3 .
 
-effortless-towns:hasAge a effortless-towns:Properties ;
-    erb:key "hasAge" ;
-    effortless-towns:propertyId "hasAge" ;
-    effortless-towns:label "has age" ;
-    effortless-towns:propertyKind "datatype" ;
-    effortless-towns:datatype "xsd:integer" ;
-    effortless-towns:isUserAddable true ;
-    effortless-towns:hasOneCurrentValue false ;
-    effortless-towns:isSymmetric false ;
-    effortless-towns:isTransitive false ;
-    effortless-towns:isOutOfOntology true ;
-    effortless-towns:isCarried false ;
-    effortless-towns:pickGroup "person" ;
-    effortless-towns:sortOrder 6 ;
-    effortless-towns:valueNodeLabel "number value" ;
-    effortless-towns:inputName "age" .
-
 effortless-towns:hasGradeLevel a effortless-towns:Properties ;
     erb:key "hasGradeLevel" ;
     effortless-towns:propertyId "hasGradeLevel" ;
@@ -27721,14 +27544,6 @@ effortless-towns:basic-town-attends a effortless-towns:ScenarioPicks ;
     effortless-towns:scenario effortless-towns:basic-town ;
     effortless-towns:pickKind "relationship" ;
     effortless-towns:pick "attends" ;
-    effortless-towns:isOn true .
-
-effortless-towns:basic-town-hasAge a effortless-towns:ScenarioPicks ;
-    erb:key "basic-town:hasAge" ;
-    effortless-towns:scenarioPickId "basic-town:hasAge" ;
-    effortless-towns:scenario effortless-towns:basic-town ;
-    effortless-towns:pickKind "relationship" ;
-    effortless-towns:pick "hasAge" ;
     effortless-towns:isOn true .
 
 effortless-towns:basic-town-hasGradeLevel a effortless-towns:ScenarioPicks ;
@@ -39812,7 +39627,6 @@ effortless-towns:Teacher a effortless-towns:Things ;
     effortless-towns:label "Teacher" ;
     effortless-towns:kind_Things "class" ;
     effortless-towns:sortOrder 22 ;
-    effortless-towns:subClassOf "Person" ;
     effortless-towns:isCarried true .
 
 effortless-towns:Bandstand a effortless-towns:Things ;
@@ -39821,7 +39635,6 @@ effortless-towns:Bandstand a effortless-towns:Things ;
     effortless-towns:label "Bandstand" ;
     effortless-towns:kind_Things "class" ;
     effortless-towns:sortOrder 23 ;
-    effortless-towns:subClassOf "Building" ;
     effortless-towns:isCarried true .
 
 # === Individuals: TownTemplates ===
@@ -40392,6 +40205,11 @@ effortless-towns:add-property-number a effortless-towns:TownTexts ;
     erb:key "add-property-number" ;
     effortless-towns:townTextId "add-property-number" ;
     effortless-towns:text "number" .
+
+effortless-towns:add-property-yesno a effortless-towns:TownTexts ;
+    erb:key "add-property-yesno" ;
+    effortless-towns:townTextId "add-property-yesno" ;
+    effortless-towns:text "yes / no" .
 
 effortless-towns:add-property-person a effortless-towns:TownTexts ;
     erb:key "add-property-person" ;
@@ -41841,12 +41659,3 @@ effortless-towns:isFriendOf-rel-friendOf a effortless-towns:VocabularyLinks ;
     effortless-towns:vocabulary effortless-towns:rel ;
     effortless-towns:localName "friendOf" ;
     effortless-towns:sortOrder 16 .
-
-effortless-towns:hasAge-foaf-age a effortless-towns:VocabularyLinks ;
-    erb:key "hasAge~foaf:age" ;
-    effortless-towns:vocabularyLinkId "hasAge~foaf:age" ;
-    effortless-towns:property effortless-towns:hasAge ;
-    effortless-towns:relation "rdfs:subPropertyOf" ;
-    effortless-towns:vocabulary effortless-towns:foaf ;
-    effortless-towns:localName "age" ;
-    effortless-towns:sortOrder 18 .

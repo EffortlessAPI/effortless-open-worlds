@@ -195,15 +195,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"attendsId": "Rory|attends|BremenElementary", "Subject": "Rory", "Object": "BremenElementary"}
     ]
   },
-  "hasAge": {
-    "Description": "has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
-    "schema": [
-      {"name": "hasAgeId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
-      {"name": "Value", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The value."}
-    ],
-    "data": []
-  },
   "isGrandparentOf": {
     "Description": "is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
@@ -331,14 +322,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBTableId": "Building", "TableName": "Building", "Description": "The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "Building", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "School", "TableName": "School", "Description": "The class School: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 10, "Label": "School", "Portrait": null, "SubClassOf": "Building", "IsCarried": false, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "Student", "TableName": "Student", "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 11, "Label": "Student", "Portrait": null, "SubClassOf": "Person", "IsCarried": false, "Badge": "student", "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "Teacher", "TableName": "Teacher", "Description": "The class Teacher: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 22, "Label": "Teacher", "Portrait": null, "SubClassOf": "Person", "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "Bandstand", "TableName": "Bandstand", "Description": "The class Bandstand: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 23, "Label": "Bandstand", "Portrait": null, "SubClassOf": "Building", "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Teacher", "TableName": "Teacher", "Description": "The class Teacher: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 22, "Label": "Teacher", "Portrait": null, "SubClassOf": null, "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Bandstand", "TableName": "Bandstand", "Description": "The class Bandstand: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 23, "Label": "Bandstand", "Portrait": null, "SubClassOf": null, "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isParentOf", "TableName": "isParentOf", "Description": "is parent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 1, "Label": "is parent of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": null, "Lineage": "above", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": "isChildOf", "SubPropertyOf": "isAncestorOf", "ChainFirst": null, "ChainSecond": null, "DisjointWith": "isSpouseOf"},
       {"ERBTableId": "isChildOf", "TableName": "isChildOf", "Description": "is child of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 2, "Label": "is child of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": null, "Lineage": "below", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": "isParentOf", "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isSpouseOf", "TableName": "isSpouseOf", "Description": "is spouse of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 3, "Label": "is spouse of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isFriendOf", "TableName": "isFriendOf", "Description": "is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 4, "Label": "is friend of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "friends", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "attends", "TableName": "attends", "Description": "attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 5, "Label": "attends", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "school", "InverseWording": "is attended by", "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "hasAge", "TableName": "hasAge", "Description": "has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 6, "Label": "has age", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "PickGroup": "person", "InverseWording": null, "Lineage": null, "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isGrandparentOf", "TableName": "isGrandparentOf", "Description": "is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "is grandparent of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": "is grandchild of", "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": "isParentOf", "ChainSecond": "isParentOf", "DisjointWith": null},
       {"ERBTableId": "isAncestorOf", "TableName": "isAncestorOf", "Description": "is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 11, "Label": "is ancestor of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": "is descendant of", "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isSiblingOf", "TableName": "isSiblingOf", "Description": "is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 15, "Label": "is sibling of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "friends", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -427,9 +417,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "attends.attendsId", "ERBTable": "attends", "FieldName": "attendsId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "attends.Subject", "ERBTable": "attends", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "attends.Object", "ERBTable": "attends", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "hasAge.hasAgeId", "ERBTable": "hasAge", "FieldName": "hasAgeId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "hasAge.Subject", "ERBTable": "hasAge", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "hasAge.Value", "ERBTable": "hasAge", "FieldName": "Value", "FieldType": "raw", "Datatype": "integer", "IsPrimaryKey": false, "Description": "The value.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "isGrandparentOf.isGrandparentOfId", "ERBTable": "isGrandparentOf", "FieldName": "isGrandparentOfId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "isGrandparentOf.Subject", "ERBTable": "isGrandparentOf", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "isGrandparentOf.Object", "ERBTable": "isGrandparentOf", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -598,10 +585,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "An attend **must** reference exactly one student as its subject.",
         "An attend **must** reference exactly one school as its object."
       ],
-      "hasAge": [
-        "A has age **must** reference exactly one thing as its subject.",
-        "A has age **must** have a value."
-      ],
       "isGrandparentOf": [
         "An is grandparent of **must** reference exactly one thing as its subject.",
         "An is grandparent of **must** reference exactly one thing as its object."
@@ -650,7 +633,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -730,10 +712,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «attend» إلى سجل «student» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «attend» إلى سجل «school» واحد فقط عبر حقل «object»."
       ],
-      "hasAge": [
-        "**يجب أن** يشير كل سجل «has age» إلى سجل «thing» واحد فقط عبر حقل «subject».",
-        "في كل سجل «has age»، **يجب أن** تُحدّد قيمة حقل «value»."
-      ],
       "isGrandparentOf": [
         "**يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «object»."
@@ -782,7 +760,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -862,10 +839,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein attend **muss** auf genau einen Student als seinen Subject verweisen.",
         "Ein attend **muss** auf genau einen School als seinen Object verweisen."
       ],
-      "hasAge": [
-        "Eine has Age **muss** auf genau einen Thing als seinen Subject verweisen.",
-        "Eine has Age **muss** eine Value haben."
-      ],
       "isGrandparentOf": [
         "Ein is Grandparent of **muss** auf genau einen Thing als seinen Subject verweisen.",
         "Ein is Grandparent of **muss** auf genau einen Thing als seinen Object verweisen."
@@ -914,7 +887,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is Spouse of",
       "isFriendOf": "is Friend of",
       "attends": "attend",
-      "hasAge": "has Age",
       "isGrandparentOf": "is Grandparent of",
       "isAncestorOf": "is Ancestor of",
       "isSiblingOf": "is Sibling of",
@@ -994,10 +966,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un attend **debe** referenciar exactamente un student como su subject.",
         "Un attend **debe** referenciar exactamente un school como su object."
       ],
-      "hasAge": [
-        "Un has age **debe** referenciar exactamente un thing como su subject.",
-        "Un has age **debe** tener un value."
-      ],
       "isGrandparentOf": [
         "Un is grandparent of **debe** referenciar exactamente un thing como su subject.",
         "Un is grandparent of **debe** referenciar exactamente un thing como su object."
@@ -1046,7 +1014,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1126,10 +1093,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un attend **doit** référencer exactement un student comme son subject.",
         "Un attend **doit** référencer exactement un school comme son object."
       ],
-      "hasAge": [
-        "Un has age **doit** référencer exactement un thing comme son subject.",
-        "Un has age **doit** avoir un value."
-      ],
       "isGrandparentOf": [
         "Un is grandparent of **doit** référencer exactement un thing comme son subject.",
         "Un is grandparent of **doit** référencer exactement un thing comme son object."
@@ -1178,7 +1141,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1258,10 +1220,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "attend को अपने “subject” के रूप में ठीक एक “student” का संदर्भ देना **अनिवार्य** है।",
         "attend को अपने “object” के रूप में ठीक एक “school” का संदर्भ देना **अनिवार्य** है।"
       ],
-      "hasAge": [
-        "has age को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
-        "has age को value रखना **अनिवार्य** है।"
-      ],
       "isGrandparentOf": [
         "is grandparent of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
         "is grandparent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
@@ -1310,7 +1268,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1390,10 +1347,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap attend **harus** merujuk pada tepat satu student sebagai subject.",
         "Setiap attend **harus** merujuk pada tepat satu school sebagai object."
       ],
-      "hasAge": [
-        "Setiap has age **harus** merujuk pada tepat satu thing sebagai subject.",
-        "Setiap has age **harus** memiliki value."
-      ],
       "isGrandparentOf": [
         "Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai subject.",
         "Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai object."
@@ -1442,7 +1395,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1522,10 +1474,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un attend **deve** referenziare esattamente un student come suo subject.",
         "Un attend **deve** referenziare esattamente un school come suo object."
       ],
-      "hasAge": [
-        "Un has age **deve** referenziare esattamente un thing come suo subject.",
-        "Un has age **deve** avere un value."
-      ],
       "isGrandparentOf": [
         "Un is grandparent of **deve** referenziare esattamente un thing come suo subject.",
         "Un is grandparent of **deve** referenziare esattamente un thing come suo object."
@@ -1574,7 +1522,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1654,10 +1601,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "attendは、subjectとして「student」をちょうど 1 件参照し**なければなりません**。",
         "attendは、objectとして「school」をちょうど 1 件参照し**なければなりません**。"
       ],
-      "hasAge": [
-        "has ageは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
-        "has ageは value を持た**なければなりません**。"
-      ],
       "isGrandparentOf": [
         "is grandparent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
         "is grandparent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
@@ -1706,7 +1649,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1786,10 +1728,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘attend’ 레코드는 ‘subject’ 필드를 통해 ‘student’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘attend’ 레코드는 ‘object’ 필드를 통해 ‘school’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
-      "hasAge": [
-        "‘has age’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘has age’ 레코드는 ‘value’ 값을 포함**해야 합니다**."
-      ],
       "isGrandparentOf": [
         "‘is grandparent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘is grandparent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
@@ -1838,7 +1776,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -1918,10 +1855,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een attend **moet** naar precies één student verwijzen als zijn subject.",
         "Een attend **moet** naar precies één school verwijzen als zijn object."
       ],
-      "hasAge": [
-        "Een has age **moet** naar precies één thing verwijzen als zijn subject.",
-        "Een has age **moet** een value hebben."
-      ],
       "isGrandparentOf": [
         "Een is grandparent of **moet** naar precies één thing verwijzen als zijn subject.",
         "Een is grandparent of **moet** naar precies één thing verwijzen als zijn object."
@@ -1970,7 +1903,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -2050,10 +1982,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um attend **deve** referenciar exatamente um student como seu subject.",
         "Um attend **deve** referenciar exatamente um school como seu object."
       ],
-      "hasAge": [
-        "Um has age **deve** referenciar exatamente um thing como seu subject.",
-        "Um has age **deve** ter um value."
-      ],
       "isGrandparentOf": [
         "Um is grandparent of **deve** referenciar exatamente um thing como seu subject.",
         "Um is grandparent of **deve** referenciar exatamente um thing como seu object."
@@ -2102,7 +2030,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -2182,10 +2109,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Attend **обязан** ссылаться ровно на один «student» в роли «subject».",
         "Attend **обязан** ссылаться ровно на один «school» в роли «object»."
       ],
-      "hasAge": [
-        "Has age **обязан** ссылаться ровно на один «thing» в роли «subject».",
-        "Has age **обязан** иметь value."
-      ],
       "isGrandparentOf": [
         "Is grandparent of **обязан** ссылаться ровно на один «thing» в роли «subject».",
         "Is grandparent of **обязан** ссылаться ровно на один «thing» в роли «object»."
@@ -2234,7 +2157,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -2314,10 +2236,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“attend” kaydı, “subject” alanı aracılığıyla tam olarak bir “student” kaydına referans vermek **zorundadır**.",
         "“attend” kaydı, “object” alanı aracılığıyla tam olarak bir “school” kaydına referans vermek **zorundadır**."
       ],
-      "hasAge": [
-        "“has age” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
-        "“has age” kaydı, “value” alanı dolu olmak **zorundadır**."
-      ],
       "isGrandparentOf": [
         "“is grandparent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
         "“is grandparent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
@@ -2366,7 +2284,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -2446,10 +2363,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi attend **phải** tham chiếu đến đúng một student với vai trò subject.",
         "Mỗi attend **phải** tham chiếu đến đúng một school với vai trò object."
       ],
-      "hasAge": [
-        "Mỗi has age **phải** tham chiếu đến đúng một thing với vai trò subject.",
-        "Mỗi has age **phải** có value."
-      ],
       "isGrandparentOf": [
         "Mỗi is grandparent of **phải** tham chiếu đến đúng một thing với vai trò subject.",
         "Mỗi is grandparent of **phải** tham chiếu đến đúng một thing với vai trò object."
@@ -2498,7 +2411,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -2578,10 +2490,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "attend**必须**恰好引用一个“student”作为其subject。",
         "attend**必须**恰好引用一个“school”作为其object。"
       ],
-      "hasAge": [
-        "has age**必须**恰好引用一个“thing”作为其subject。",
-        "has age**必须**具有value。"
-      ],
       "isGrandparentOf": [
         "is grandparent of**必须**恰好引用一个“thing”作为其subject。",
         "is grandparent of**必须**恰好引用一个“thing”作为其object。"
@@ -2630,7 +2538,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSpouseOf": "is spouse of",
       "isFriendOf": "is friend of",
       "attends": "attend",
-      "hasAge": "has age",
       "isGrandparentOf": "is grandparent of",
       "isAncestorOf": "is ancestor of",
       "isSiblingOf": "is sibling of",
@@ -2642,4 +2549,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "92d3f8f27b6272a0" };
+}, stamp: "5acb6e8990d1154e" };

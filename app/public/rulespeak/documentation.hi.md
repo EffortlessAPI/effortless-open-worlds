@@ -61,7 +61,7 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 
 | Label | Town ID | Town Description | Town Source | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | Bremen Musician Town | 34 | 29 | 0 | true | 0 | true | — | 10 | true | 35 | 44 | 45 | 44 | 45 | 808 | 809 |
+| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | Bremen Musician Town | 34 | 28 | 0 | true | 0 | true | — | 10 | true | 35 | 44 | 45 | 44 | 45 | 808 | 809 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -239,16 +239,17 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Property | एक परिभाषित विशेषता। | _The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair._ |
 | First | एक परिभाषित विशेषता। | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | एक परिभाषित विशेषता। | _The chain's second link._ |
+| Is Carried | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms._ |
 | Name | उसके “property axiom ID” के समान। | _Order 1. The axiom's key._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ |
-|---|
-| inverse:isParentOf |
-| disjoint:isParentOf~isSpouseOf |
-| inverse:isChildOf |
+| Is Carried | Name ƒ |
+|---|---|
+| — | inverse:isParentOf |
+| — | disjoint:isParentOf~isSpouseOf |
+| — | inverse:isChildOf |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -256,7 +257,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
-| **Class Definition** | Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else. | — |
+| **Class Definition** | Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else. | — |
 | Label | एक परिभाषित विशेषता। | _The class in words._ |
 | Meaning | एक परिभाषित विशेषता। | _What makes somebody or something one, in a sentence._ |
 | Intersection of | एक परिभाषित विशेषता। | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
@@ -272,17 +273,18 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Switch Field | एक परिभाषित विशेषता। | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
 | Badge | एक परिभाषित विशेषता। | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
 | Pick Group | एक परिभाषित विशेषता। | _The group of the town's panel this class is listed under (PickGroups); blank is listed under Other._ |
+| Is Carried | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them._ |
 | Sort Order | एक परिभाषित विशेषता। | _The order the definitions are listed in._ |
 | Name | उसके “class definition ID” के समान। | _Order 1. The definition's key._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Switch Field | Badge | Pick Group | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | BigSchoolIsOn | big | school | 1 | BigSchool |
-| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | 2 | BigSchoolStudent |
-| Empty building | A building nobody attends, as far as the town's facts say. A school is a building. | Building | true | — | — | — | — | — | 0 | true | EmptyBuildingIsOn | empty | school | 3 | EmptyBuilding |
+| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Switch Field | Badge | Pick Group | Is Carried | Sort Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | BigSchoolIsOn | big | school | — | 1 | BigSchool |
+| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | — | 2 | BigSchoolStudent |
+| Empty building | A building nobody attends, as far as the town's facts say. A school is a building. | Building | true | — | — | — | — | — | 0 | true | EmptyBuildingIsOn | empty | school | — | 3 | EmptyBuilding |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 

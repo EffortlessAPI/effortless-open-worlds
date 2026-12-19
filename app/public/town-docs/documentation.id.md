@@ -22,7 +22,6 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Stated Teacher | Bernilai benar jika teks kosong. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Atribut terdefinisi. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Atribut terdefinisi. | _hasAddress._ |
-| Has Age | Atribut terdefinisi. | _hasAge._ |
 | Has Favorite Color | Atribut terdefinisi. | _hasFavoriteColor._ |
 | Has Grade Level | Atribut terdefinisi. | _hasGradeLevel._ |
 | Has Role | Atribut terdefinisi. | _hasRole._ |
@@ -42,15 +41,15 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Big School Student Count | Jumlah attends links dari individual tersebut yang memenuhi kondisi “attends holds” dan tergolong “object is big school”. | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | Bernilai benar jika big school student count lebih dari 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | Bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Building by Subclass | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “bandstand” aktif atau penanda “school” aktif. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building by Subclass | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “school” aktif. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
 | Is Building | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated building” aktif atau penanda “building by subclass” aktif. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | Jumlah attends links dari individual tersebut yang memenuhi kondisi “attends holds”. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Jumlah is sibling of links dari individual tersebut yang tergolong “sibling of holds”. | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is sibling of as subject count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Teacher | Bernilai benar jika penanda “stated teacher” aktif. | _TRUE when this individual is a Teacher: stated, or concluded._ |
-| Is Person by Subclass | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “student” aktif atau penanda “teacher” aktif. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person by Subclass | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “student” aktif. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated person” aktif, penanda “person by domain” aktif, atau penanda “person by subclass” aktif. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Is Teacher | Bernilai benar jika penanda “stated teacher” aktif. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “bandstand” aktif dan penanda “stated bandstand” tidak aktif. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “building” aktif dan penanda “stated building” tidak aktif. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “person” aktif dan penanda “stated person” tidak aktif. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
@@ -58,16 +57,16 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “student” aktif dan penanda “stated student” tidak aktif. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “teacher” aktif dan penanda “stated teacher” tidak aktif. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “bandstand concluded” aktif, penanda “big school” aktif, penanda “big school student” aktif, penanda “building concluded” aktif, penanda “empty building” aktif, penanda “person concluded” aktif, penanda “school concluded” aktif, penanda “student concluded” aktif, dan penanda “teacher concluded” aktif. | _How many conclusions are counted on this row._ |
-| Stated Count | Dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated building” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has age memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai. | _How many facts this row states._ |
+| Stated Count | Dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated building” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai. | _How many facts this row states._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ menandai kolom terhitung._
 
@@ -473,7 +472,6 @@ _ƒ menandai kolom terhitung._
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
-| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
@@ -574,7 +572,7 @@ _ƒ menandai kolom terhitung._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 18 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 33 | 0 | 0 | true |
 
 _ƒ menandai kolom terhitung._
 
@@ -751,15 +749,15 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-13 Big School Student Count** | Untuk setiap individual, big school student count adalah jumlah attends links dari individual tersebut yang memenuhi kondisi “attends holds” dan tergolong “object is big school”. |
 | **DR-14 Is Big School Student** | Setiap individual dianggap “big school student” jika big school student count lebih dari 0. |
 | **DR-15 Subclass is on** | Untuk setiap individual, subclass is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-16 Is Building by Subclass** | Setiap individual dianggap “building by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “bandstand” aktif atau penanda “school” aktif. |
+| **DR-16 Is Building by Subclass** | Setiap individual dianggap “building by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “school” aktif. |
 | **DR-17 Is Building** | Setiap individual dianggap “building” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated building” aktif atau penanda “building by subclass” aktif. |
 | **DR-18 Empty Building Count** | Untuk setiap individual, empty building count adalah jumlah attends links dari individual tersebut yang memenuhi kondisi “attends holds”. |
 | **DR-19 Is Empty Building** | Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0. |
 | **DR-20 Is Sibling of As Subject Count** | Untuk setiap individual, is sibling of as subject count adalah jumlah is sibling of links dari individual tersebut yang tergolong “sibling of holds”. |
 | **DR-21 Is Person by Domain** | Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is sibling of as subject count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai. |
-| **DR-22 Is Teacher** | Setiap individual dianggap “teacher” hanya jika individual tersebut dianggap “stated teacher”. |
-| **DR-23 Is Person by Subclass** | Setiap individual dianggap “person by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “student” aktif atau penanda “teacher” aktif. |
-| **DR-24 Is Person** | Setiap individual dianggap “person” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated person” aktif, penanda “person by domain” aktif, atau penanda “person by subclass” aktif. |
+| **DR-22 Is Person by Subclass** | Setiap individual dianggap “person by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “student” aktif. |
+| **DR-23 Is Person** | Setiap individual dianggap “person” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated person” aktif, penanda “person by domain” aktif, atau penanda “person by subclass” aktif. |
+| **DR-24 Is Teacher** | Setiap individual dianggap “teacher” hanya jika individual tersebut dianggap “stated teacher”. |
 | **DR-25 Is Bandstand Concluded** | Setiap individual dianggap “bandstand concluded” jika semua kondisi berikut terpenuhi: penanda “bandstand” aktif dan penanda “stated bandstand” tidak aktif. |
 | **DR-26 Is Building Concluded** | Setiap individual dianggap “building concluded” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan penanda “stated building” tidak aktif. |
 | **DR-27 Is Person Concluded** | Setiap individual dianggap “person concluded” jika semua kondisi berikut terpenuhi: penanda “person” aktif dan penanda “stated person” tidak aktif. |
@@ -767,7 +765,7 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-29 Is Student Concluded** | Setiap individual dianggap “student concluded” jika semua kondisi berikut terpenuhi: penanda “student” aktif dan penanda “stated student” tidak aktif. |
 | **DR-30 Is Teacher Concluded** | Setiap individual dianggap “teacher concluded” jika semua kondisi berikut terpenuhi: penanda “teacher” aktif dan penanda “stated teacher” tidak aktif. |
 | **DR-31 Conclusion Count** | Untuk setiap individual, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “bandstand concluded” aktif, penanda “big school” aktif, penanda “big school student” aktif, penanda “building concluded” aktif, penanda “empty building” aktif, penanda “person concluded” aktif, penanda “school concluded” aktif, penanda “student concluded” aktif, dan penanda “teacher concluded” aktif. |
-| **DR-32 Stated Count** | Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated building” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has age memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai. |
+| **DR-32 Stated Count** | Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated building” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai. |
 | **DR-33 Name** | Untuk setiap is parent of links, name dihitung sebagai subject label, diikuti “ is parent of ”, diikuti object label. |
 | **DR-34 Is Child of is in** | Untuk setiap is parent of links, is child of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “child of is in”. |
 | **DR-35 Is Parent of is in** | Untuk setiap is parent of links, is parent of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “parent of is in”. |
@@ -977,15 +975,15 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Individuals.BigSchoolStudentCount** | agregasi | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | rumus | `If(BigSchoolStudentCount > 0, True())` |
 | **Individuals.SubclassIsOn** | pencarian | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsBuildingBySubclass** | rumus | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuildingBySubclass** | rumus | `And(SubclassIsOn, IsSchool)` |
 | **Individuals.IsBuilding** | rumus | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | agregasi | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | rumus | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | agregasi | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | rumus | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.IsTeacher** | rumus | `If(IsStatedTeacher, True())` |
-| **Individuals.IsPersonBySubclass** | rumus | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPersonBySubclass** | rumus | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | rumus | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
+| **Individuals.IsTeacher** | rumus | `If(IsStatedTeacher, True())` |
 | **Individuals.IsBandstandConcluded** | rumus | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | rumus | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | rumus | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
@@ -993,7 +991,7 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Individuals.IsStudentConcluded** | rumus | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | rumus | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | rumus | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | rumus | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | rumus | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | rumus | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | pencarian | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | pencarian | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

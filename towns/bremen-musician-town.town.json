@@ -7,13 +7,11 @@
   "classes": [
     {
       "id": "Teacher",
-      "label": "Teacher",
-      "subClassOf": "Person"
+      "label": "Teacher"
     },
     {
       "id": "Bandstand",
-      "label": "Bandstand",
-      "subClassOf": "Building"
+      "label": "Bandstand"
     }
   ],
   "properties": [
@@ -508,9 +506,6 @@
     "subproperty": true,
     "transitive": true,
     "subclass": true
-  },
-  "uses": {
-    "hasAge": false
   },
   "settings": {
     "BigSchoolMinSize": 3

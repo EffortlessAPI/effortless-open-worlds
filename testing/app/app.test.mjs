@@ -42,10 +42,10 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
   // The tests' town has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
-  // directions with each of them, and membership of 3 classes (Person, School and Student).
+  // directions with each of them, and membership of 4 classes (Person, Building, School and Student).
   assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
-    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 3], 'the town the test starts from');
-  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 3);
+    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 4], 'the town the test starts from');
+  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 4);
   assert.ok(ws.get('Firings', 'subproperty:Martin|isParentOf|Wendy>Martin|isAncestorOf|Wendy'), 'a parent is an ancestor');
   assert.ok(ws.get('Firings', 'transitive:Otto|isAncestorOf|Martin+Martin|isAncestorOf|Wendy>Otto|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
   assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8);

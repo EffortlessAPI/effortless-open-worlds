@@ -22,7 +22,6 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Stated Teacher | Verdadero cuando una cadena vacía. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Un atributo definido. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Un atributo definido. | _hasAddress._ |
-| Has Age | Un atributo definido. | _hasAge._ |
 | Has Favorite Color | Un atributo definido. | _hasFavoriteColor._ |
 | Has Grade Level | Un atributo definido. | _hasGradeLevel._ |
 | Has Role | Un atributo definido. | _hasRole._ |
@@ -42,15 +41,15 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Big School Student Count | El número de attends links del individual que cumplen: holds y son object is big school. | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | Verdadero cuando el big school student count es mayor que 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | Verdadero cuando el reasoning vinculado es on. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Building by Subclass | Verdadero cuando se cumple todo lo siguiente: el indicador «subclass is on» está activado y se cumple al menos una de las siguientes: el indicador «bandstand» está activado o el indicador «school» está activado. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building by Subclass | Verdadero cuando se cumple todo lo siguiente: el indicador «subclass is on» está activado y el indicador «school» está activado. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
 | Is Building | Verdadero cuando se cumple al menos una de las siguientes: el indicador «stated building» está activado o el indicador «building by subclass» está activado. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | El número de attends links del individual que cumplen: holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Verdadero cuando se cumple todo lo siguiente: el indicador «building» está activado y el empty building count es 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | El número de is sibling of links del individual que son sibling of holds. | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | Verdadero cuando se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is sibling of as subject count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Teacher | Verdadero cuando el indicador «stated teacher» está activado. | _TRUE when this individual is a Teacher: stated, or concluded._ |
-| Is Person by Subclass | Verdadero cuando se cumple todo lo siguiente: el indicador «subclass is on» está activado y se cumple al menos una de las siguientes: el indicador «student» está activado o el indicador «teacher» está activado. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person by Subclass | Verdadero cuando se cumple todo lo siguiente: el indicador «subclass is on» está activado y el indicador «student» está activado. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Verdadero cuando se cumple al menos una de las siguientes: el indicador «stated person» está activado; el indicador «person by domain» está activado; o el indicador «person by subclass» está activado. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Is Teacher | Verdadero cuando el indicador «stated teacher» está activado. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | Verdadero cuando se cumple todo lo siguiente: el indicador «bandstand» está activado y el indicador «stated bandstand» no está activado. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | Verdadero cuando se cumple todo lo siguiente: el indicador «building» está activado y el indicador «stated building» no está activado. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | Verdadero cuando se cumple todo lo siguiente: el indicador «person» está activado y el indicador «stated person» no está activado. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
@@ -58,16 +57,16 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Student Concluded | Verdadero cuando se cumple todo lo siguiente: el indicador «student» está activado y el indicador «stated student» no está activado. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Verdadero cuando se cumple todo lo siguiente: el indicador «teacher» está activado y el indicador «stated teacher» no está activado. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
 | Conclusion Count | Calculado como el número de las siguientes condiciones que se cumplen: el indicador «bandstand concluded» está activado; el indicador «big school» está activado; el indicador «big school student» está activado; el indicador «building concluded» está activado; el indicador «empty building» está activado; el indicador «person concluded» está activado; el indicador «school concluded» está activado; el indicador «student concluded» está activado; y el indicador «teacher concluded» está activado. | _How many conclusions are counted on this row._ |
-| Stated Count | Calculado como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated building» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has age tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor. | _How many facts this row states._ |
+| Stated Count | Calculado como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated building» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor. | _How many facts this row states._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ indica una columna calculada._
 
@@ -473,7 +472,6 @@ _ƒ indica una columna calculada._
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
-| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
@@ -574,7 +572,7 @@ _ƒ indica una columna calculada._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 18 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 33 | 0 | 0 | true |
 
 _ƒ indica una columna calculada._
 
@@ -752,15 +750,15 @@ tosca — una señal para una reescritura opcional, no un defecto._
 | **DR-13 Big School Student Count** | Un individual: big school student count es el número de attends links del individual que cumplen: holds y son object is big school. |
 | **DR-14 Is Big School Student** | Un individual se considera un big school student si el big school student count es mayor que 0. |
 | **DR-15 Subclass is on** | Un individual: subclass is on es verdadero cuando el reasoning vinculado es on. |
-| **DR-16 Is Building by Subclass** | Un individual se considera un building by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y se cumple al menos una de las siguientes: el indicador «bandstand» está activado o el indicador «school» está activado. |
+| **DR-16 Is Building by Subclass** | Un individual se considera un building by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y el indicador «school» está activado. |
 | **DR-17 Is Building** | Un individual se considera building si se cumple al menos una de las siguientes: el indicador «stated building» está activado o el indicador «building by subclass» está activado. |
 | **DR-18 Empty Building Count** | Un individual: empty building count es el número de attends links del individual que cumplen: holds. |
 | **DR-19 Is Empty Building** | Un individual se considera empty building si se cumple todo lo siguiente: el indicador «building» está activado y el empty building count es 0. |
 | **DR-20 Is Sibling of As Subject Count** | Un individual: is sibling of as subject count es el número de is sibling of links del individual que son sibling of holds. |
 | **DR-21 Is Person by Domain** | Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is sibling of as subject count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor. |
-| **DR-22 Is Teacher** | Un individual se considera un teacher solo si el individual se considera un stated teacher. |
-| **DR-23 Is Person by Subclass** | Un individual se considera un person by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y se cumple al menos una de las siguientes: el indicador «student» está activado o el indicador «teacher» está activado. |
-| **DR-24 Is Person** | Un individual se considera un person si se cumple al menos una de las siguientes: el indicador «stated person» está activado; el indicador «person by domain» está activado; o el indicador «person by subclass» está activado. |
+| **DR-22 Is Person by Subclass** | Un individual se considera un person by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y el indicador «student» está activado. |
+| **DR-23 Is Person** | Un individual se considera un person si se cumple al menos una de las siguientes: el indicador «stated person» está activado; el indicador «person by domain» está activado; o el indicador «person by subclass» está activado. |
+| **DR-24 Is Teacher** | Un individual se considera un teacher solo si el individual se considera un stated teacher. |
 | **DR-25 Is Bandstand Concluded** | Un individual se considera bandstand concluded si se cumple todo lo siguiente: el indicador «bandstand» está activado y el indicador «stated bandstand» no está activado. |
 | **DR-26 Is Building Concluded** | Un individual se considera building concluded si se cumple todo lo siguiente: el indicador «building» está activado y el indicador «stated building» no está activado. |
 | **DR-27 Is Person Concluded** | Un individual se considera person concluded si se cumple todo lo siguiente: el indicador «person» está activado y el indicador «stated person» no está activado. |
@@ -768,7 +766,7 @@ tosca — una señal para una reescritura opcional, no un defecto._
 | **DR-29 Is Student Concluded** | Un individual se considera student concluded si se cumple todo lo siguiente: el indicador «student» está activado y el indicador «stated student» no está activado. |
 | **DR-30 Is Teacher Concluded** | Un individual se considera teacher concluded si se cumple todo lo siguiente: el indicador «teacher» está activado y el indicador «stated teacher» no está activado. |
 | **DR-31 Conclusion Count** | Un individual: conclusion count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «bandstand concluded» está activado; el indicador «big school» está activado; el indicador «big school student» está activado; el indicador «building concluded» está activado; el indicador «empty building» está activado; el indicador «person concluded» está activado; el indicador «school concluded» está activado; el indicador «student concluded» está activado; y el indicador «teacher concluded» está activado. |
-| **DR-32 Stated Count** | Un individual: stated count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated building» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has age tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor. |
+| **DR-32 Stated Count** | Un individual: stated count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated building» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor. |
 | **DR-33 Name** | Un is parent of links: name se calcula como el subject label, seguido de « is parent of », seguido de el object label. |
 | **DR-34 Is Child of is in** | Un is parent of links: is child of is in es verdadero cuando el reasoning vinculado es un child of is in. |
 | **DR-35 Is Parent of is in** | Un is parent of links: is parent of is in es verdadero cuando el reasoning vinculado es un parent of is in. |
@@ -978,15 +976,15 @@ la misma lógica que almacena el libro de reglas, escrita para un lector de nego
 | **Individuals.BigSchoolStudentCount** | agregado | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | fórmula | `If(BigSchoolStudentCount > 0, True())` |
 | **Individuals.SubclassIsOn** | búsqueda | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsBuildingBySubclass** | fórmula | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuildingBySubclass** | fórmula | `And(SubclassIsOn, IsSchool)` |
 | **Individuals.IsBuilding** | fórmula | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | agregado | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | fórmula | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | agregado | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | fórmula | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.IsTeacher** | fórmula | `If(IsStatedTeacher, True())` |
-| **Individuals.IsPersonBySubclass** | fórmula | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPersonBySubclass** | fórmula | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | fórmula | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
+| **Individuals.IsTeacher** | fórmula | `If(IsStatedTeacher, True())` |
 | **Individuals.IsBandstandConcluded** | fórmula | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | fórmula | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | fórmula | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
@@ -994,7 +992,7 @@ la misma lógica que almacena el libro de reglas, escrita para un lector de nego
 | **Individuals.IsStudentConcluded** | fórmula | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | fórmula | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
 | **Individuals.ConclusionCount** | fórmula | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | fórmula | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | fórmula | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | fórmula | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | búsqueda | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | búsqueda | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | A defined attribute. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | A defined attribute. | _The value._ |
-
-| Term | Description | Narrative Comment |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | A defined attribute. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | A defined attribute. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ marks a computed column._
 - an **is friend of** references exactly one **thing**
 - an **attend** references exactly one **student**
 - an **attend** references exactly one **school**
-- a **has age** references exactly one **thing**
 - an **is grandparent of** references exactly one **thing**
 - an **is ancestor of** references exactly one **thing**
 - an **is sibling of** references exactly one **person**
@@ -358,8 +351,6 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An is friend of **must** reference exactly one thing as its object.
 - An attend **must** reference exactly one student as its subject.
 - An attend **must** reference exactly one school as its object.
-- A has age **must** reference exactly one thing as its subject.
-- A has age **must** have a value.
 - An is grandparent of **must** reference exactly one thing as its subject.
 - An is grandparent of **must** reference exactly one thing as its object.
 - An is ancestor of **must** reference exactly one thing as its subject.

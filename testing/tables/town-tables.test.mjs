@@ -167,10 +167,10 @@ async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDis
     assert.deepEqual([...tables[name]].sort(), hermit.classes[name], `${where}: ${name}, the tables against HermiT`);
     members += tables[name].size;
   }
-  // Empty building, by what it says: a School (as the rulebook concludes) that no attends link names.
-  const schools = [...hub.classes].filter((c) => c.startsWith('School|')).map((c) => c.slice('School|'.length));
+  // Empty building, by what it says: a Building (as the rulebook concludes: a school is one, by the Subclass rule) that no attends link names.
+  const buildings = [...hub.classes].filter((c) => c.startsWith('Building|')).map((c) => c.slice('Building|'.length));
   const attended = new Set([...hub.links].filter((l) => l.startsWith('attends|')).map((l) => l.split('|')[2]));
-  assert.deepEqual([...tables.EmptyBuilding].sort(), schools.filter((x) => !attended.has(x)).sort(), `${where}: Empty building is the schools nobody attends`);
+  assert.deepEqual([...tables.EmptyBuilding].sort(), buildings.filter((x) => !attended.has(x)).sort(), `${where}: Empty building is the buildings nobody attends`);
   return { members, hermit };
 }
 

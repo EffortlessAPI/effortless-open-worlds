@@ -186,6 +186,7 @@
         "Property": "https://example.org/effortless-towns#property",
         "First": "https://example.org/effortless-towns#first",
         "Second": "https://example.org/effortless-towns#second",
+        "IsCarried": "https://example.org/effortless-towns#isCarried",
         "Name": "https://example.org/effortless-towns#name"
       }
     },
@@ -209,6 +210,7 @@
         "SwitchField": "https://example.org/effortless-towns#switchField",
         "Badge": "https://example.org/effortless-towns#badge",
         "PickGroup": "https://example.org/effortless-towns#pickGroup",
+        "IsCarried": "https://example.org/effortless-towns#isCarried",
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
         "Name": "https://example.org/effortless-towns#name"
       }

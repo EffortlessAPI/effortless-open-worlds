@@ -70,6 +70,19 @@ export function layTownInto(ws, town) {
     const has = new Set(rows.Things.map((thing) => thing[t.key]));
     for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : c[f] ?? null])));
   }
+  // The classes a town works out (ClassDefinitions) are the platform's, as this build's file has them, with the town's OWN laid over them: a
+  // definition the town wrote or changed is marked IsCarried and wins; one it did not touch is this build's, whatever the build the town was
+  // saved under said (a town saved when Empty building was "a school nobody attends" is laid with today's). A copy's file may hold the last
+  // town's own definition under a platform's name: then the town's unmarked row stands for the platform's.
+  if (ws.tables.ClassDefinitions) {
+    const t = ws.table('ClassDefinitions');
+    const stored = (row) => Object.fromEntries(t.stored.map((f) => [f, row[f] ?? null]));
+    const theirs = Array.isArray(town.ClassDefinitions?.data) ? town.ClassDefinitions.data : [], laid = new Map();
+    for (const row of theirs) if (row.IsCarried !== true) laid.set(row[t.key], stored(row));
+    for (const row of ws.hub.doc.ClassDefinitions?.data || []) if (row.IsCarried !== true) laid.set(row[t.key], stored(row));
+    for (const row of theirs) if (row.IsCarried === true) laid.set(row[t.key], stored(row));
+    rows.ClassDefinitions = [...laid.values()].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
+  }
   ws.replaceAll(rows);
   const dropped = dropOrphans(ws, tables);
   for (const name of tables) for (const row of ws.rows(name)) ws.checkLinks(name, row);

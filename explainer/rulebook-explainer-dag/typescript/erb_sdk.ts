@@ -809,6 +809,8 @@ export interface PropertyAxiomsRow {
   first: string;
   /** The chain's second link. */
   second: string | null;
+  /** TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms. */
+  is_carried: boolean | null;
   /** Order 1. The axiom's key. */
   name: string | null;
   _erb_errors?: Record<string, string>;
@@ -820,6 +822,7 @@ const propertyAxiomsFieldTypes: Record<string, FieldType> = {
   property: "string",
   first: "string",
   second: "*string",
+  is_carried: "*bool",
   name: "*string",
 };
 
@@ -844,7 +847,7 @@ export function loadPropertyAxiomsRows(file: string): PropertyAxiomsRow[] {
 
 // =============================================================================
 // CLASSDEFINITIONS TABLE
-// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 // =============================================================================
 
 /** A row in the ClassDefinitions table. */
@@ -881,6 +884,8 @@ export interface ClassDefinitionsRow {
   badge: string | null;
   /** The group of the town's panel this class is listed under (PickGroups); blank is listed under Other. */
   pick_group: string | null;
+  /** TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them. */
+  is_carried: boolean | null;
   /** The order the definitions are listed in. */
   sort_order: number | null;
   /** Order 1. The definition's key. */
@@ -905,6 +910,7 @@ const classDefinitionsFieldTypes: Record<string, FieldType> = {
   switch_field: "*string",
   badge: "*string",
   pick_group: "*string",
+  is_carried: "*bool",
   sort_order: "*int",
   name: "*string",
 };
@@ -4165,7 +4171,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["portrait_alias_id"], run: (tc: any) => calcGuard(tc, portraitAliasesFieldTypes, "name", () => { tc.name = calcPortraitAliasesName(tc as PortraitAliasesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Properties", file: "properties", rulebookRows: 18, fields: propertiesFieldTypes,
+  { name: "Properties", file: "properties", rulebookRows: 17, fields: propertiesFieldTypes,
     columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
     stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
     compute: (row: any) => computeProperties(row as PropertiesRow),
@@ -4174,16 +4180,16 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "PropertyAxioms", file: "property_axioms", rulebookRows: 5, fields: propertyAxiomsFieldTypes,
-    columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", name: "Name" },
-    stored: ["property_axiom_id", "kind", "property", "first", "second"],
+    columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", is_carried: "IsCarried", name: "Name" },
+    stored: ["property_axiom_id", "kind", "property", "first", "second", "is_carried"],
     compute: (row: any) => computePropertyAxioms(row as PropertyAxiomsRow),
     calcs: [
       { field: "name", deps: ["property_axiom_id"], run: (tc: any) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc as PropertyAxiomsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
-    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", sort_order: "SortOrder", name: "Name" },
-    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "switch_field", "badge", "pick_group", "sort_order"],
+    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", is_carried: "IsCarried", sort_order: "SortOrder", name: "Name" },
+    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "switch_field", "badge", "pick_group", "is_carried", "sort_order"],
     compute: (row: any) => computeClassDefinitions(row as ClassDefinitionsRow),
     calcs: [
       { field: "name", deps: ["class_definition_id"], run: (tc: any) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc as ClassDefinitionsRow); }) },],
@@ -4265,7 +4271,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_violations_as_first", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "first", kind: "field", field: "statement_id" }] },
       { field: "count_of_violations_as_second", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "second", kind: "field", field: "statement_id" }] },
       { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },] },
-  { name: "Firings", file: "firings", rulebookRows: 2308, fields: firingsFieldTypes,
+  { name: "Firings", file: "firings", rulebookRows: 2288, fields: firingsFieldTypes,
     columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", target_property_is_out_of_ontology: "TargetPropertyIsOutOfOntology", applies: "Applies", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
     stored: ["firing_id", "kind", "rule", "target", "first", "second"],
     compute: (row: any) => computeFirings(row as FiringsRow),
@@ -4337,7 +4343,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, vocabulariesFieldTypes, "name", () => { tc.name = calcVocabulariesName(tc as VocabulariesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 10, fields: vocabularyLinksFieldTypes,
+  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 9, fields: vocabularyLinksFieldTypes,
     columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder", namespace: "Namespace", thing_label: "ThingLabel", property_label: "PropertyLabel", curie: "Curie", term_label: "TermLabel", name: "Name" },
     stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
     compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),
@@ -4383,7 +4389,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["scenario_rule_setting_id"], run: (tc: any) => calcGuard(tc, scenarioRuleSettingsFieldTypes, "name", () => { tc.name = calcScenarioRuleSettingsName(tc as ScenarioRuleSettingsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ScenarioPicks", file: "scenario_picks", rulebookRows: 14, fields: scenarioPicksFieldTypes,
+  { name: "ScenarioPicks", file: "scenario_picks", rulebookRows: 13, fields: scenarioPicksFieldTypes,
     columns: { scenario_pick_id: "ScenarioPickId", scenario: "Scenario", pick_kind: "PickKind", pick: "Pick", is_on: "IsOn", name: "Name" },
     stored: ["scenario_pick_id", "scenario", "pick_kind", "pick", "is_on"],
     compute: (row: any) => computeScenarioPicks(row as ScenarioPicksRow),
@@ -4423,7 +4429,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTexts", file: "town_texts", rulebookRows: 371, fields: townTextsFieldTypes,
+  { name: "TownTexts", file: "town_texts", rulebookRows: 372, fields: townTextsFieldTypes,
     columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
     stored: ["town_text_id", "text"],
     compute: (row: any) => computeTownTexts(row as TownTextsRow),

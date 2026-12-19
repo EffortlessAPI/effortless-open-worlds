@@ -142,13 +142,6 @@
         "Description": "hasAddress."
       },
       {
-        "name": "HasAge",
-        "datatype": "integer",
-        "type": "raw",
-        "nullable": true,
-        "Description": "hasAge."
-      },
-      {
         "name": "HasFavoriteColor",
         "datatype": "string",
         "type": "raw",
@@ -302,7 +295,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.",
-        "formula": "=AND({{SubclassIsOn}}, OR({{IsBandstand}}, {{IsSchool}}))"
+        "formula": "=AND({{SubclassIsOn}}, {{IsSchool}})"
       },
       {
         "name": "IsBuilding",
@@ -345,20 +338,12 @@
         "formula": "=AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
       },
       {
-        "name": "IsTeacher",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this individual is a Teacher: stated, or concluded.",
-        "formula": "=IF({{IsStatedTeacher}}, TRUE())"
-      },
-      {
         "name": "IsPersonBySubclass",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.",
-        "formula": "=AND({{SubclassIsOn}}, OR({{IsStudent}}, {{IsTeacher}}))"
+        "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"
       },
       {
         "name": "IsPerson",
@@ -367,6 +352,14 @@
         "nullable": true,
         "Description": "TRUE when this individual is a Person: stated, or concluded.",
         "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())"
+      },
+      {
+        "name": "IsTeacher",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this individual is a Teacher: stated, or concluded.",
+        "formula": "=IF({{IsStatedTeacher}}, TRUE())"
       },
       {
         "name": "IsBandstandConcluded",
@@ -430,7 +423,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "How many facts this row states.",
-        "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasAge}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"
+        "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"
       }
     ],
     "data": [
@@ -439,7 +432,6 @@
         "Label": "Bremen Elementary",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": null,
-        "HasAge": null,
         "HasFavoriteColor": null,
         "HasGradeLevel": null,
         "HasRole": null,
@@ -457,7 +449,6 @@
         "Label": "Clara",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "12 Old Mill Rd",
-        "HasAge": null,
         "HasFavoriteColor": null,
         "HasGradeLevel": null,
         "HasRole": null,
@@ -475,7 +466,6 @@
         "Label": "Cleo",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "3 Market Sq",
-        "HasAge": null,
         "HasFavoriteColor": "orange",
         "HasGradeLevel": 3,
         "HasRole": null,
@@ -493,7 +483,6 @@
         "Label": "Dax",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "16 Old Mill Rd",
-        "HasAge": null,
         "HasFavoriteColor": "peru",
         "HasGradeLevel": 3,
         "HasRole": null,
@@ -511,7 +500,6 @@
         "Label": "Donny",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "12 Old Mill Rd",
-        "HasAge": null,
         "HasFavoriteColor": "slategray",
         "HasGradeLevel": 3,
         "HasRole": "Band leader",
@@ -529,7 +517,6 @@
         "Label": "Martin",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "12 Old Mill Rd",
-        "HasAge": null,
         "HasFavoriteColor": null,
         "HasGradeLevel": null,
         "HasRole": null,
@@ -547,7 +534,6 @@
         "Label": "Ms. Carter",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "3 Market Sq",
-        "HasAge": null,
         "HasFavoriteColor": null,
         "HasGradeLevel": null,
         "HasRole": null,
@@ -565,7 +551,6 @@
         "Label": "Otto",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "14 Old Mill Rd",
-        "HasAge": null,
         "HasFavoriteColor": null,
         "HasGradeLevel": null,
         "HasRole": null,
@@ -583,7 +568,6 @@
         "Label": "Rory",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": "3 Market Sq",
-        "HasAge": null,
         "HasFavoriteColor": "crimson",
         "HasGradeLevel": 3,
         "HasRole": null,
@@ -601,7 +585,6 @@
         "Label": "Town Square Bandstand",
         "SeeAlso": "town:bremen-musician-town",
         "HasAddress": null,
-        "HasAge": null,
         "HasFavoriteColor": null,
         "HasGradeLevel": null,
         "HasRole": null,
@@ -3788,33 +3771,6 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "Individuals.HasAge",
-        "ERBTable": "Individuals",
-        "FieldName": "HasAge",
-        "OntologyRole": "property",
-        "OntologyLabel": "hasAge",
-        "TypeOf": null,
-        "RdfsLabel": "has age",
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": false,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
         "ERBFieldId": "Individuals.HasFavoriteColor",
         "ERBTable": "Individuals",
         "FieldName": "HasFavoriteColor",
@@ -6542,33 +6498,6 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "Individuals.IsTeacher",
-        "ERBTable": "Individuals",
-        "FieldName": "IsTeacher",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
         "ERBFieldId": "Individuals.IsPersonBySubclass",
         "ERBTable": "Individuals",
         "FieldName": "IsPersonBySubclass",
@@ -6599,6 +6528,33 @@
         "ERBFieldId": "Individuals.IsPerson",
         "ERBTable": "Individuals",
         "FieldName": "IsPerson",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsTeacher",
+        "ERBTable": "Individuals",
+        "FieldName": "IsTeacher",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -8968,15 +8924,6 @@
     "data": [
       {
         "ERBOntologyAxiomId": "kept-1",
-        "Subject": "{Bandstand}",
-        "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
-        "Object": "{Building}",
-        "ObjectIsLiteral": null,
-        "Datatype": null,
-        "Turtle": null
-      },
-      {
-        "ERBOntologyAxiomId": "kept-2",
         "Subject": "{School}",
         "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
         "Object": "{Building}",
@@ -8985,17 +8932,8 @@
         "Turtle": null
       },
       {
-        "ERBOntologyAxiomId": "kept-3",
+        "ERBOntologyAxiomId": "kept-2",
         "Subject": "{Student}",
-        "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
-        "Object": "{Person}",
-        "ObjectIsLiteral": null,
-        "Datatype": null,
-        "Turtle": null
-      },
-      {
-        "ERBOntologyAxiomId": "kept-4",
-        "Subject": "{Teacher}",
         "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
         "Object": "{Person}",
         "ObjectIsLiteral": null,
@@ -9114,15 +9052,6 @@
         "Relation": "rdfs:subClassOf",
         "Vocabulary": "schema",
         "LocalName": "School",
-        "OutsideLabel": null
-      },
-      {
-        "VocabularyLinkId": "hasAge~foaf:age~rdfs:subPropertyOf",
-        "Thing": null,
-        "Property": "hasAge",
-        "Relation": "rdfs:subPropertyOf",
-        "Vocabulary": "foaf",
-        "LocalName": "age",
         "OutsideLabel": null
       },
       {

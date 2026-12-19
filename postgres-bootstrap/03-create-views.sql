@@ -256,11 +256,12 @@ SELECT
   t.property,                                                                   -- The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair.
   t.first,                                                                      -- The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
   t.second,                                                                     -- The chain's second link.
+  t.is_carried,                                                                 -- TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms.
   calc_property_axioms_name(t.property_axiom_id) AS name                        -- Order 1. The axiom's key.
 FROM property_axioms t;
 
 -- ----------------------------------------------------------------------------
--- vw_class_definitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+-- vw_class_definitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_class_definitions CASCADE;
@@ -282,6 +283,7 @@ SELECT
   t.switch_field,                                                               -- The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown.
   t.badge,                                                                      -- The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none.
   t.pick_group,                                                                 -- The group of the town's panel this class is listed under (PickGroups); blank is listed under Other.
+  t.is_carried,                                                                 -- TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them.
   t.sort_order,                                                                 -- The order the definitions are listed in.
   calc_class_definitions_name(t.class_definition_id) AS name                    -- Order 1. The definition's key.
 FROM class_definitions t;

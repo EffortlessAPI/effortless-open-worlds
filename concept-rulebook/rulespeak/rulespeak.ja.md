@@ -151,12 +151,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | 定義済みの属性。 | _The value._ |
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -313,7 +307,6 @@ _ƒ は計算列を示します。_
 - **is friend of**は**thing**をちょうど 1 件参照します
 - **attend**は**student**をちょうど 1 件参照します
 - **attend**は**school**をちょうど 1 件参照します
-- **has age**は**thing**をちょうど 1 件参照します
 - **is grandparent of**は**thing**をちょうど 1 件参照します
 - **is ancestor of**は**thing**をちょうど 1 件参照します
 - **is sibling of**は**person**をちょうど 1 件参照します
@@ -357,8 +350,6 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - is friend ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - attendは、subjectとして「student」をちょうど 1 件参照し**なければなりません**。
 - attendは、objectとして「school」をちょうど 1 件参照し**なければなりません**。
-- has ageは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- has ageは value を持た**なければなりません**。
 - is grandparent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is grandparent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is ancestor ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。

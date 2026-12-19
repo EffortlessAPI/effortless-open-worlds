@@ -118,10 +118,10 @@ INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, i
 VALUES ('Student', 'Student', 'class', 11, NULL, 'Person', FALSE, 'student') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, is_carried = EXCLUDED.is_carried, badge = EXCLUDED.badge;
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, is_carried, badge)
-VALUES ('Teacher', 'Teacher', 'class', 22, NULL, 'Person', TRUE, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, is_carried = EXCLUDED.is_carried, badge = EXCLUDED.badge;
+VALUES ('Teacher', 'Teacher', 'class', 22, NULL, NULL, TRUE, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, is_carried = EXCLUDED.is_carried, badge = EXCLUDED.badge;
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, is_carried, badge)
-VALUES ('Bandstand', 'Bandstand', 'class', 23, NULL, 'Building', TRUE, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, is_carried = EXCLUDED.is_carried, badge = EXCLUDED.badge;
+VALUES ('Bandstand', 'Bandstand', 'class', 23, NULL, NULL, TRUE, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, is_carried = EXCLUDED.is_carried, badge = EXCLUDED.badge;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The pictures of the town's people and places, including those of people a reader may add.
@@ -313,9 +313,6 @@ INSERT INTO properties (property_id, label, property_kind, datatype, is_user_add
 VALUES ('attends', 'attends', 'object', '', TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, 'school', 'is attended by', NULL, 'Student', 'School', 5, NULL, NULL, NULL, 'school', 3) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, is_out_of_ontology = EXCLUDED.is_out_of_ontology, is_carried = EXCLUDED.is_carried, pick_group = EXCLUDED.pick_group, inverse_wording = EXCLUDED.inverse_wording, lineage = EXCLUDED.lineage, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, is_out_of_ontology, is_carried, pick_group, inverse_wording, lineage, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('hasAge', 'has age', 'datatype', 'xsd:integer', TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, 'person', NULL, NULL, NULL, NULL, 6, 'number value', NULL, 'age', NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, is_out_of_ontology = EXCLUDED.is_out_of_ontology, is_carried = EXCLUDED.is_carried, pick_group = EXCLUDED.pick_group, inverse_wording = EXCLUDED.inverse_wording, lineage = EXCLUDED.lineage, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
-
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, is_out_of_ontology, is_carried, pick_group, inverse_wording, lineage, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
 VALUES ('hasGradeLevel', 'has grade level', 'datatype', 'xsd:integer', TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, 'school', NULL, NULL, 'Student', NULL, 7, 'number value', 'grade level', 'grade level', 'grade', 2) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, is_out_of_ontology = EXCLUDED.is_out_of_ontology, is_carried = EXCLUDED.is_carried, pick_group = EXCLUDED.pick_group, inverse_wording = EXCLUDED.inverse_wording, lineage = EXCLUDED.lineage, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, is_out_of_ontology, is_carried, pick_group, inverse_wording, lineage, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
@@ -354,32 +351,32 @@ VALUES ('playsAt', 'plays at', 'object', NULL, TRUE, FALSE, FALSE, FALSE, TRUE, 
 -- ----------------------------------------------------------------------------
 -- PropertyAxioms: Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 -- ----------------------------------------------------------------------------
-INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
-VALUES ('inverse:isParentOf', 'inverse', 'isParentOf', 'isChildOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
+INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, is_carried)
+VALUES ('inverse:isParentOf', 'inverse', 'isParentOf', 'isChildOf', NULL, NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, is_carried = EXCLUDED.is_carried;
 
-INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
-VALUES ('disjoint:isParentOf~isSpouseOf', 'disjoint', 'isParentOf', 'isSpouseOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
+INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, is_carried)
+VALUES ('disjoint:isParentOf~isSpouseOf', 'disjoint', 'isParentOf', 'isSpouseOf', NULL, NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, is_carried = EXCLUDED.is_carried;
 
-INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
-VALUES ('inverse:isChildOf', 'inverse', 'isChildOf', 'isParentOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
+INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, is_carried)
+VALUES ('inverse:isChildOf', 'inverse', 'isChildOf', 'isParentOf', NULL, NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, is_carried = EXCLUDED.is_carried;
 
-INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
-VALUES ('chain:isGrandparentOf', 'chain', 'isGrandparentOf', 'isParentOf', 'isParentOf') ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
+INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, is_carried)
+VALUES ('chain:isGrandparentOf', 'chain', 'isGrandparentOf', 'isParentOf', 'isParentOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, is_carried = EXCLUDED.is_carried;
 
-INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
-VALUES ('subproperty:isParentOf~isAncestorOf', 'subproperty', 'isParentOf', 'isAncestorOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
+INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, is_carried)
+VALUES ('subproperty:isParentOf~isAncestorOf', 'subproperty', 'isParentOf', 'isAncestorOf', NULL, NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, is_carried = EXCLUDED.is_carried;
 
 -- ----------------------------------------------------------------------------
--- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). No page and no engine holds a definition anywhere else.
+-- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 -- ----------------------------------------------------------------------------
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, sort_order)
-VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the town''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, 'BigSchoolIsOn', 'big', 'school', 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the town''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, sort_order)
-VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, sort_order)
-VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the town''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, 'EmptyBuildingIsOn', 'empty', 'school', 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the town''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PickGroups: The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
@@ -9709,91 +9706,31 @@ INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Otto|isA|School>Otto|isA|Building', 'subclass', 'subclass', 'Otto|isA|Building', 'Otto|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Otto|isA|Teacher>Otto|isA|Person', 'subclass', 'subclass', 'Otto|isA|Person', 'Otto|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Otto|isA|Bandstand>Otto|isA|Building', 'subclass', 'subclass', 'Otto|isA|Building', 'Otto|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Martin|isA|School>Martin|isA|Building', 'subclass', 'subclass', 'Martin|isA|Building', 'Martin|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Martin|isA|Teacher>Martin|isA|Person', 'subclass', 'subclass', 'Martin|isA|Person', 'Martin|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Martin|isA|Bandstand>Martin|isA|Building', 'subclass', 'subclass', 'Martin|isA|Building', 'Martin|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Clara|isA|School>Clara|isA|Building', 'subclass', 'subclass', 'Clara|isA|Building', 'Clara|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Clara|isA|Teacher>Clara|isA|Person', 'subclass', 'subclass', 'Clara|isA|Person', 'Clara|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Clara|isA|Bandstand>Clara|isA|Building', 'subclass', 'subclass', 'Clara|isA|Building', 'Clara|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Donny|isA|School>Donny|isA|Building', 'subclass', 'subclass', 'Donny|isA|Building', 'Donny|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Donny|isA|Teacher>Donny|isA|Person', 'subclass', 'subclass', 'Donny|isA|Person', 'Donny|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Donny|isA|Bandstand>Donny|isA|Building', 'subclass', 'subclass', 'Donny|isA|Building', 'Donny|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Dax|isA|School>Dax|isA|Building', 'subclass', 'subclass', 'Dax|isA|Building', 'Dax|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Dax|isA|Teacher>Dax|isA|Person', 'subclass', 'subclass', 'Dax|isA|Person', 'Dax|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Dax|isA|Bandstand>Dax|isA|Building', 'subclass', 'subclass', 'Dax|isA|Building', 'Dax|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Cleo|isA|School>Cleo|isA|Building', 'subclass', 'subclass', 'Cleo|isA|Building', 'Cleo|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Cleo|isA|Teacher>Cleo|isA|Person', 'subclass', 'subclass', 'Cleo|isA|Person', 'Cleo|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Cleo|isA|Bandstand>Cleo|isA|Building', 'subclass', 'subclass', 'Cleo|isA|Building', 'Cleo|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:Rory|isA|School>Rory|isA|Building', 'subclass', 'subclass', 'Rory|isA|Building', 'Rory|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Rory|isA|Teacher>Rory|isA|Person', 'subclass', 'subclass', 'Rory|isA|Person', 'Rory|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:Rory|isA|Bandstand>Rory|isA|Building', 'subclass', 'subclass', 'Rory|isA|Building', 'Rory|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:MsCarter|isA|School>MsCarter|isA|Building', 'subclass', 'subclass', 'MsCarter|isA|Building', 'MsCarter|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:MsCarter|isA|Teacher>MsCarter|isA|Person', 'subclass', 'subclass', 'MsCarter|isA|Person', 'MsCarter|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:MsCarter|isA|Bandstand>MsCarter|isA|Building', 'subclass', 'subclass', 'MsCarter|isA|Building', 'MsCarter|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:BremenElementary|isA|School>BremenElementary|isA|Building', 'subclass', 'subclass', 'BremenElementary|isA|Building', 'BremenElementary|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:BremenElementary|isA|Teacher>BremenElementary|isA|Person', 'subclass', 'subclass', 'BremenElementary|isA|Person', 'BremenElementary|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:BremenElementary|isA|Bandstand>BremenElementary|isA|Building', 'subclass', 'subclass', 'BremenElementary|isA|Building', 'BremenElementary|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('subclass:TownBandstand|isA|School>TownBandstand|isA|Building', 'subclass', 'subclass', 'TownBandstand|isA|Building', 'TownBandstand|isA|School', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:TownBandstand|isA|Teacher>TownBandstand|isA|Person', 'subclass', 'subclass', 'TownBandstand|isA|Person', 'TownBandstand|isA|Teacher', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('subclass:TownBandstand|isA|Bandstand>TownBandstand|isA|Building', 'subclass', 'subclass', 'TownBandstand|isA|Building', 'TownBandstand|isA|Bandstand', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 -- ----------------------------------------------------------------------------
 -- DisjointChecks: Every pair the disjointness rule watches: the same two people linked by two disjoint properties.
@@ -10110,9 +10047,6 @@ VALUES ('isFriendOf~foaf:knows', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'foaf
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
 VALUES ('isFriendOf~rel:friendOf', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('hasAge~foaf:age', NULL, 'hasAge', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
-
 -- ----------------------------------------------------------------------------
 -- CompetencyQuestions: Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.
 -- ----------------------------------------------------------------------------
@@ -10286,9 +10220,6 @@ VALUES ('basic-town:isFriendOf', 'basic-town', 'relationship', 'isFriendOf', TRU
 
 INSERT INTO scenario_picks (scenario_pick_id, scenario, pick_kind, pick, is_on)
 VALUES ('basic-town:attends', 'basic-town', 'relationship', 'attends', TRUE) ON CONFLICT (scenario_pick_id) DO UPDATE SET scenario = EXCLUDED.scenario, pick_kind = EXCLUDED.pick_kind, pick = EXCLUDED.pick, is_on = EXCLUDED.is_on;
-
-INSERT INTO scenario_picks (scenario_pick_id, scenario, pick_kind, pick, is_on)
-VALUES ('basic-town:hasAge', 'basic-town', 'relationship', 'hasAge', TRUE) ON CONFLICT (scenario_pick_id) DO UPDATE SET scenario = EXCLUDED.scenario, pick_kind = EXCLUDED.pick_kind, pick = EXCLUDED.pick, is_on = EXCLUDED.is_on;
 
 INSERT INTO scenario_picks (scenario_pick_id, scenario, pick_kind, pick, is_on)
 VALUES ('basic-town:hasGradeLevel', 'basic-town', 'relationship', 'hasGradeLevel', TRUE) ON CONFLICT (scenario_pick_id) DO UPDATE SET scenario = EXCLUDED.scenario, pick_kind = EXCLUDED.pick_kind, pick = EXCLUDED.pick, is_on = EXCLUDED.is_on;
@@ -12082,7 +12013,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-3-body', 'Drag one person onto another and pick the link: parent, spouse, friend or sibling. Drop a child on a school to enrol them. Give anybody an age, a favourite colour or an address on their card, or add a property of your own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-3-expert', 'Object property assertions (isParentOf, isSpouseOf, isFriendOf, isSiblingOf, attends) and datatype property assertions (hasAge, hasAddress). A property added from a card is a new property of the ontology, for people or for schools.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-3-expert', 'Object property assertions (isParentOf, isSpouseOf, isFriendOf, isSiblingOf, attends) and datatype property assertions (hasAddress, hasFavoriteColor). A property added from a card is a new property of the ontology, for people or for schools.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-3-picture', '/v2/landing/graph.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12764,6 +12695,9 @@ VALUES ('add-property-text', 'text') ON CONFLICT (town_text_id) DO UPDATE SET te
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-property-number', 'number') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('add-property-yesno', 'yes / no') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-property-person', 'another person or place') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;

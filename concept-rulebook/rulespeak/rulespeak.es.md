@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Término | Descripción | Comentario narrativo |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Un atributo definido. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Un atributo definido. | _The value._ |
-
-| Término | Descripción | Comentario narrativo |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un atributo definido. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un atributo definido. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ indica una columna calculada._
 - un **is friend of** referencia exactamente un **thing**
 - un **attend** referencia exactamente un **student**
 - un **attend** referencia exactamente un **school**
-- un **has age** referencia exactamente un **thing**
 - un **is grandparent of** referencia exactamente un **thing**
 - un **is ancestor of** referencia exactamente un **thing**
 - un **is sibling of** referencia exactamente un **person**
@@ -358,8 +351,6 @@ que el libro de reglas ya calcula (referenciado como DR-N en las reglas definito
 - Un is friend of **debe** referenciar exactamente un thing como su object.
 - Un attend **debe** referenciar exactamente un student como su subject.
 - Un attend **debe** referenciar exactamente un school como su object.
-- Un has age **debe** referenciar exactamente un thing como su subject.
-- Un has age **debe** tener un value.
 - Un is grandparent of **debe** referenciar exactamente un thing como su subject.
 - Un is grandparent of **debe** referenciar exactamente un thing como su object.
 - Un is ancestor of **debe** referenciar exactamente un thing como su subject.

@@ -561,38 +561,6 @@ export function loadattendsRows(file: string): attendsRow[] {
 }
 
 // =============================================================================
-// HASAGE TABLE
-// has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
-// =============================================================================
-
-/** A row in the hasAge table. */
-export interface hasAgeRow {
-  /** The fact: subject|property|object. */
-  has_age_id: string;
-  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
-  subject: string;
-  /** The value. */
-  value: number;
-  _erb_errors?: Record<string, string>;
-}
-
-const hasAgeFieldTypes: Record<string, FieldType> = {
-  has_age_id: "string",
-  subject: "string",
-  value: "int",
-};
-
-/** Computes every calculated field of the row in dependency order. */
-export function computehasAge(tc: hasAgeRow): hasAgeRow {
-  return tc;
-}
-
-/** Reads hasAge rows from a JSON array file. */
-export function loadhasAgeRows(file: string): hasAgeRow[] {
-  return loadRows(file, { fields: hasAgeFieldTypes }) as unknown as hasAgeRow[];
-}
-
-// =============================================================================
 // ISGRANDPARENTOF TABLE
 // is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
@@ -1148,13 +1116,6 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "hasAge", file: "has_age", rulebookRows: 0, fields: hasAgeFieldTypes,
-    columns: { has_age_id: "hasAgeId", subject: "Subject", value: "Value" },
-    stored: ["has_age_id", "subject", "value"],
-    compute: (row: any) => computehasAge(row as hasAgeRow),
-    calcs: [],
-    lookups: [],
-    aggregations: [] },
   { name: "isGrandparentOf", file: "is_grandparent_of", rulebookRows: 0, fields: isGrandparentOfFieldTypes,
     columns: { is_grandparent_of_id: "isGrandparentOfId", subject: "Subject", object: "Object" },
     stored: ["is_grandparent_of_id", "subject", "object"],
@@ -1205,14 +1166,14 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 22, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 21, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", badge: "Badge", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "is_carried", "badge", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 129, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 126, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

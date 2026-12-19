@@ -37,7 +37,6 @@
         "IsStatedTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedTeacher",
         "SeeAlso": "https://example.org/effortless-towns-with-a-rulebook-underneath#seeAlso",
         "HasAddress": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasAddress",
-        "HasAge": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasAge",
         "HasFavoriteColor": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasFavoriteColor",
         "HasGradeLevel": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasGradeLevel",
         "HasRole": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasRole",
@@ -63,9 +62,9 @@
         "IsEmptyBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isEmptyBuilding",
         "IsSiblingOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfAsSubjectCount",
         "IsPersonByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonByDomain",
-        "IsTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTeacher",
         "IsPersonBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonBySubclass",
         "IsPerson": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPerson",
+        "IsTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTeacher",
         "IsBandstandConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBandstandConcluded",
         "IsBuildingConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuildingConcluded",
         "IsPersonConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonConcluded",
@@ -885,10 +884,6 @@
           {
             "kind": "blank",
             "of": "Individuals.HasAddress"
-          },
-          {
-            "kind": "blank",
-            "of": "Individuals.HasAge"
           },
           {
             "kind": "blank",

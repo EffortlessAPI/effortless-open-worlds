@@ -151,12 +151,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | 정의된 속성입니다. | _The value._ |
-
-| 용어 | 설명 | 부연 설명 |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -313,7 +307,6 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **is friend of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **attend** 레코드는 **student** 레코드를 정확히 하나 참조합니다
 - **attend** 레코드는 **school** 레코드를 정확히 하나 참조합니다
-- **has age** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is grandparent of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is ancestor of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is sibling of** 레코드는 **person** 레코드를 정확히 하나 참조합니다
@@ -357,8 +350,6 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘is friend of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘attend’ 레코드는 ‘subject’ 필드를 통해 ‘student’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘attend’ 레코드는 ‘object’ 필드를 통해 ‘school’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘has age’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘has age’ 레코드는 ‘value’ 값을 포함**해야 합니다**.
 - ‘is grandparent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is grandparent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is ancestor of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.

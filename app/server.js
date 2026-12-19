@@ -588,25 +588,27 @@ app.post('/api/town-admin/tables/:table/bulk', adminWrite((req, table) => {
 // row, as it was, is taken back if it was stated. Until 2026-12-11 the row was patched in place and came to say a fact its key
 // did not (Donny|attends|BremenElementary naming Bremen High).
 const FACT_PARTS = ['Subject', 'Property', 'ObjectThing', 'ObjectValue'];
-app.patch('/api/town-admin/tables/:table/rows/:key', adminWrite(async (req, table, next) => {
-  const was = table === 'Statements' ? ws.get(table, req.params.key) : null;
-  const moved = was && FACT_PARTS.some((f) => f in req.body && (req.body[f] ?? null) !== (was[f] ?? null));
-  if (!moved) return { row: ws.patch(table, req.params.key, req.body) };
-  const parts = Object.fromEntries(FACT_PARTS.map((f) => [f, f in req.body ? req.body[f] : was[f]]));
+// (rowChange and rowAdd are the ontology form's own way of changing and adding a row; its routes and the rails of /api/town/edit both end in them)
+async function rowChange(engine, table, key, body, next) {
+  const was = table === 'Statements' ? ws.get(table, key) : null;
+  const moved = was && FACT_PARTS.some((f) => f in body && (body[f] ?? null) !== (was[f] ?? null));
+  if (!moved) return ws.patch(table, key, body);
+  const parts = Object.fromEntries(FACT_PARTS.map((f) => [f, f in body ? body[f] : was[f]]));
   const property = ws.get('Properties', parts.Property);
   if (!property) throw new Error(`The rulebook has no property "${parts.Property}"`);
-  const rest = Object.fromEntries(Object.entries(req.body).filter(([f]) => !FACT_PARTS.includes(f)));
-  if (was.IsStated) ws.patch(table, req.params.key, { IsStated: false });
+  const rest = Object.fromEntries(Object.entries(body).filter(([f]) => !FACT_PARTS.includes(f)));
+  if (was.IsStated) ws.patch(table, key, { IsStated: false });
   const object = parts.ObjectThing == null || parts.ObjectThing === '' ? null : parts.ObjectThing;
-  const { id } = explainer.stateFact(next || await explainer.nextNumbers(engineOf(req)), parts.Subject, property, object, object ? null : parts.ObjectValue);
+  const { id } = explainer.stateFact(next || await explainer.nextNumbers(engine), parts.Subject, property, object, object ? null : parts.ObjectValue);
   if (Object.keys(rest).length) ws.patch(table, id, rest);
-  return { row: ws.get(table, id) };
-}));
+  return ws.get(table, id);
+}
+app.patch('/api/town-admin/tables/:table/rows/:key', adminWrite(async (req, table, next) => ({ row: await rowChange(engineOf(req), table, req.params.key, req.body, next) })));
 // A new row of a table whose key is made from its parts may come without it: the key is made here.
 // A fact (a row of Statements) that is to be stated is stated the way the Add fact form states one
 // (explainer.stateFact): every candidate fact has a row already, so "adding" one is listing it and switching it on.
-app.post('/api/town-admin/tables/:table/rows', adminWrite(async (req, table, next) => {
-  const key = ws.table(table).key, values = { ...req.body };
+async function rowAdd(engine, table, given, next) {
+  const key = ws.table(table).key, values = { ...given };
   if (KEY_PARTS[table] && (values[key] == null || values[key] === '')) {
     values[key] = keyFor(table, values);
     if (values[key] === null) throw new Error(`A new row of ${table} needs ${KEY_PARTS[table].parts.map((names) => names.join(' or ')).join(', ')}: its ${key} is made from them`);
@@ -617,11 +619,12 @@ app.post('/api/town-admin/tables/:table/rows', adminWrite(async (req, table, nex
     const property = ws.get('Properties', values.Property);
     if (!property) throw new Error(`The rulebook has no property "${values.Property}"`);
     const object = values.ObjectThing == null || values.ObjectThing === '' ? null : values.ObjectThing;
-    const { id } = explainer.stateFact(next || await explainer.nextNumbers(engineOf(req)), values.Subject, property, object, values.ObjectValue);
-    return { row: ws.get(table, id) };
+    const { id } = explainer.stateFact(next || await explainer.nextNumbers(engine), values.Subject, property, object, values.ObjectValue);
+    return ws.get(table, id);
   }
-  return { row: ws.insert(table, values) };
-}));
+  return ws.insert(table, values);
+}
+app.post('/api/town-admin/tables/:table/rows', adminWrite(async (req, table, next) => ({ row: await rowAdd(engineOf(req), table, req.body, next) })));
 app.delete('/api/town-admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
@@ -1161,11 +1164,23 @@ async function takeFiles(engine) {
 const townSettings = () => ws.rows('ClassDefinitions').filter((d) => d.MinCountFrom).map((d) => ({ field: String(d.MinCountFrom).split('.').pop(), says: `${d.Label}: ${d.Meaning ?? ''}`.trim() }));
 // The conversation (the Discuss stop): a language model that changes the town with the operations below, which are the ones the
 // pages use. Each is one write, so each is one change that can be undone and saved.
+const kept = write;
 const discuss = createDiscuss({
   actionsFor: (req) => {
     const engine = engineOf(req);
     const sentence = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;
+    // Every change the conversation makes is computed before it is kept: the town's tables (what every page asks) and the stored rulebook's own
+    // engine. One the town cannot be computed with is refused, with the platform's own words for why, and undone (write restores the rows).
+    const write = (fn) => kept(async () => { const said = await fn(); await townNow(req); await explainer.page(engine); return said; });
+    const rowsOf = (table) => { const t = ws.table(table); return (table === 'Statements' ? ws.rows(table).filter((r) => r.IsStated) : ws.rows(table)).map((r) => Object.fromEntries(t.stored.filter((f) => r[f] !== null && r[f] !== undefined && r[f] !== '').map((f) => [f, r[f]]))); };
+    const rail = (op, words) => write(async () => { await changeTown(req, [op]); return words(); });
     return {
+      // One of the ontology's own tables: what it is, its fields with what each means (the rulebook's own descriptions), and its rows.
+      readTable: ({ table }) => { const name = railOf(table), t = ws.table(name); return JSON.stringify({ table: name, says: t.description, key: t.key,
+        fields: t.fields.filter((f) => f.stored).map((f) => ({ name: f.name, holds: f.relatedTo ? `the ${ws.table(f.relatedTo).key} of a row of ${f.relatedTo}` : f.datatype, says: f.description })), rows: rowsOf(name) }); },
+      addRow: ({ table, values }) => rail({ op: 'add', table, values }, () => `Added a row to ${railOf(table)}: ${JSON.stringify(values)}`),
+      changeRow: ({ table, key, values }) => rail({ op: 'change', table, key, values }, () => `Changed ${key} of ${railOf(table)}: ${JSON.stringify(values)}`),
+      removeRow: ({ table, key }) => rail({ op: 'remove', table, key }, () => `Removed ${key} from ${railOf(table)}`),
       // The town as it is now: who is in it and what each is, what is stated, what the rules conclude and what clashes (as the town's tables
       // answer them: townNow, what every page asks), the rules, the kinds of fact, and the settings a class reads.
       async describe() {
@@ -1198,7 +1213,6 @@ const discuss = createDiscuss({
         const was = explainer.classSaid(name);
         // (a class there is already, with a kind named: that is the change the reader asked for, not a second class)
         await changeTown(req, [was && kind_of != null ? { op: 'class', class: was.ThingId, subClassOf: kind_of } : { op: 'class', label: name, subClassOf: kind_of }]);
-        await townNow(req);          // the town is computed with the change in it: one it cannot be computed with is refused, and undone
         const made = explainer.classSaid(name), isA = ws.rows('Properties').find((p) => p.PropertyKind === 'type');
         const kind = made.SubClassOf ? ` a kind of ${ws.need('Things', made.SubClassOf).Label}` : ' a kind of nothing';
         return was ? `${made.Label} is${kind} now` : `Added the class ${made.Label},${kind}: say somebody is one with state_fact, property ${isA.PropertyId}, object ${made.Label}`;
@@ -1206,7 +1220,6 @@ const discuss = createDiscuss({
       // A class there is, changed: what it is a kind of (none: a kind of nothing), or its name in words.
       changeClass: ({ class: cls, kind_of, label }) => write(async () => {
         await changeTown(req, [{ op: 'class', class: cls, ...(kind_of !== undefined ? { subClassOf: /^(none|nothing)$/i.test(String(kind_of).trim()) ? null : kind_of } : {}), ...(label !== undefined ? { newLabel: label } : {}) }]);
-        await townNow(req);
         const now = explainer.classSaid(label ?? cls);
         return `${now.Label} is ${now.SubClassOf ? `a kind of ${ws.need('Things', now.SubClassOf).Label}` : 'a kind of nothing'} now`;
       }),
@@ -1383,6 +1396,10 @@ app.get('/api/town', route(async (req) => { await takeFiles(engineOf(req)); retu
 // setting it reads, and the street's own settings (__meta__ street-settings).
 const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
   ...metaList('street-settings')].filter(Boolean));
+// The ontology's own tables, which the rails may write (the rulebook says which: __meta__ ontology-tables), and the ones whose rows are the
+// town's own once a town wrote them.
+const railOf = (name) => { const tables = metaList('ontology-tables'); if (!tables.includes(String(name))) throw new Error(`${JSON.stringify(name)} is not one of the ontology's tables: they are ${tables.join(', ')}`); return ws.table(String(name)).name; };
+const OWN_WHEN_WRITTEN = new Set(['ClassDefinitions', 'PropertyAxioms']);
 async function changeTown(req, ops) {
   const engine = engineOf(req);
   if (!Array.isArray(ops) || !ops.length) throw new Error('Send the changes as a list of { op, ... }');
@@ -1450,6 +1467,28 @@ async function changeTown(req, ops) {
       else if (op.class != null && !there) throw new Error(`"${op.class}" is not a class of this town`);
       else explainer.classNamed(op.label, { subClassOf: op.subClassOf });
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+    } else if (op.op === 'add' || op.op === 'change' || op.op === 'remove') {
+      // The rails (owner, 2026-12-19: "Why can't we open up the rails, and basically train that bot to update anything about the ontology. Nothing
+      // should break, right?"): a row of one of the ontology's own tables (__meta__ ontology-tables: the classes, the kinds of fact, how they relate,
+      // the classes the town works out, the rules) added, changed or removed the way the ontology form does it. What keeps it from breaking is
+      // whoever calls this computing the town in the same write (the route below, and each tool of the conversation): a change the town cannot be
+      // computed with is refused in words and undone. A definition or an axiom written here is the town's own (IsCarried): it goes with the town.
+      const table = railOf(op.table), t = ws.table(table), key = op.key == null ? null : String(op.key);
+      const platforms = (row) => table === 'Things' && row && row.Kind === 'class' && row.IsCarried !== true;
+      const mine = OWN_WHEN_WRITTEN.has(table) ? { IsCarried: true } : {};
+      if (op.op !== 'add' && key === null) throw new Error(`Say which row of ${table}: its ${t.key}`);
+      if (op.op !== 'add' && platforms(ws.need(table, key))) throw new Error(`${ws.get(table, key).Label} is one of the platform's own classes: it is the same in every town, and a town does not change or remove it`);
+      if (op.op === 'add') {
+        const values = { ...(op.values ?? {}), ...mine };
+        if (t.stored.includes('SortOrder') && values.SortOrder == null) values.SortOrder = Math.max(0, ...ws.rows(table).map((r) => Number(r.SortOrder) || 0)) + 1;
+        await rowAdd(engine, table, values, next);
+      } else if (op.op === 'change') await rowChange(engine, table, key, { ...(op.values ?? {}), ...mine }, next);
+      else if (table === 'Things') explainer.removeThings([key]);
+      else if (table === 'Statements') ws.patch(table, key, { IsStated: false });            // (a fact is taken back, its candidate row stays)
+      else ws.remove(table, key);
+      const synced = syncCandidates(ws, next.candidate);
+      next.candidate = synced.nextSortOrder;
+      if (synced.lostStated?.length) throw new Error(`That would leave ${synced.lostStated.length} stated fact(s) with nothing to stand on (${synced.lostStated.slice(0, 4).join(', ')}): take them back first`);
     } else if (op.op === 'rename') {
       const label = String(op.label ?? '').trim();
       if (!label) throw new Error('A name cannot be blank');
@@ -1468,7 +1507,7 @@ async function changeTown(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, class, rename, portrait, picture or leave`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, class, rename, portrait, picture, leave, or add, change, remove (a row of one of the ontology's tables)`);
   }
 }
 app.post('/api/town/edit', route((req) => write(async () => { await changeTown(req, req.body?.ops); return { view: await townNow(req) }; })));

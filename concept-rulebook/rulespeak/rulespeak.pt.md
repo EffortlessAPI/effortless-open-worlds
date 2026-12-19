@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Um atributo definido. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Um atributo definido. | _The value._ |
-
-| Termo | Descrição | Comentário narrativo |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Um atributo definido. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Um atributo definido. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ marca uma coluna calculada._
 - um **is friend of** referencia exatamente um **thing**
 - um **attend** referencia exatamente um **student**
 - um **attend** referencia exatamente um **school**
-- um **has age** referencia exatamente um **thing**
 - um **is grandparent of** referencia exatamente um **thing**
 - um **is ancestor of** referencia exatamente um **thing**
 - um **is sibling of** referencia exatamente um **person**
@@ -358,8 +351,6 @@ que o livro de regras já calcula (referenciado como DR-N nas regras definidoras
 - Um is friend of **deve** referenciar exatamente um thing como seu object.
 - Um attend **deve** referenciar exatamente um student como seu subject.
 - Um attend **deve** referenciar exatamente um school como seu object.
-- Um has age **deve** referenciar exatamente um thing como seu subject.
-- Um has age **deve** ter um value.
 - Um is grandparent of **deve** referenciar exatamente um thing como seu subject.
 - Um is grandparent of **deve** referenciar exatamente um thing como seu object.
 - Um is ancestor of **deve** referenciar exatamente um thing como seu subject.

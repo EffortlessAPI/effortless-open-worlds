@@ -7,13 +7,11 @@
   "classes": [
     {
       "id": "Librarian",
-      "label": "Librarian",
-      "subClassOf": "Person"
+      "label": "Librarian"
     },
     {
       "id": "Library",
-      "label": "Library",
-      "subClassOf": "Building"
+      "label": "Library"
     }
   ],
   "properties": [

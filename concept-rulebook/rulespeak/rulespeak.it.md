@@ -152,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Un attributo definito. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Un attributo definito. | _The value._ |
-
-| Termine | Descrizione | Commento narrativo |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attributo definito. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attributo definito. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -314,7 +308,6 @@ _ƒ indica una colonna calcolata._
 - un **is friend of** referenzia esattamente un **thing**
 - un **attend** referenzia esattamente un **student**
 - un **attend** referenzia esattamente un **school**
-- un **has age** referenzia esattamente un **thing**
 - un **is grandparent of** referenzia esattamente un **thing**
 - un **is ancestor of** referenzia esattamente un **thing**
 - un **is sibling of** referenzia esattamente un **person**
@@ -358,8 +351,6 @@ il libro delle regole già calcola (referenziato come DR-N nelle regole definito
 - Un is friend of **deve** referenziare esattamente un thing come suo object.
 - Un attend **deve** referenziare esattamente un student come suo subject.
 - Un attend **deve** referenziare esattamente un school come suo object.
-- Un has age **deve** referenziare esattamente un thing come suo subject.
-- Un has age **deve** avere un value.
 - Un is grandparent of **deve** referenziare esattamente un thing come suo subject.
 - Un is grandparent of **deve** referenziare esattamente un thing come suo object.
 - Un is ancestor of **deve** referenziare esattamente un thing come suo subject.
