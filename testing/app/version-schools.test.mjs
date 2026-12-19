@@ -23,8 +23,7 @@ const env = () => {
 const says = (v) => [v.rules.bigSchoolMinSize, ...v.data.schools.map((s) => [s.id, s.students])];
 const byNumber = (v) => Object.fromEntries(v.versions.map((x) => [x.number, says(x)]));
 const setBigAt = async (app, n) => {
-  const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { BigSchoolMinSize: n } }] });
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: n } }] });
 };
 
 test('every version says how many students make a school big (its rules) and how many attend each school (its data); the unsaved row says the combination', async () => {

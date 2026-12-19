@@ -26,7 +26,7 @@ const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.fin
 // The tests' own town (testing/fixtures/full-town.json): 22 stated facts, every rule on. So a change to a rule is the rule switched OFF, and
 // what brings version 1 back is the town's own reset, the full town (version 1 with everything on, which this town is). Until 2026-12-13
 // version 1 was her page as it opens (ten facts, every rule off), and this file still switched rules on and pressed her Reset button.
-const TOWN = '22 stated facts, 15 conclusions, 0 contradictions';
+const TOWN = '22 stated facts, 21 conclusions, 0 contradictions';       // (as the town's tables count them: every rule's conclusions, the ones about a class included)
 const PORT = 43299;
 
 // An app on the three files of the tests' own town (lib.mjs townHub, townModel, townConcepts), in a folder of its own: never one file of the
@@ -48,7 +48,8 @@ async function app({ dir, hubText, modelText, env = {} } = {}) {
 // Each file's text and time: what "not written" means.
 const look = (files) => files.map((f) => ({ file: path.basename(f), text: fs.readFileSync(f, 'utf8'), mtime: fs.statSync(f).mtimeMs }));
 const versionIn = (file) => JSON.parse(fs.readFileSync(file, 'utf8')).__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue;
-const town = async (a) => (await a.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].Summary;
+// (how the town stands, in a line: what its tables count)
+const town = async (a) => { const t = (await a.api('GET', '/api/town')).totals; return `${t.CountOfStatedFacts} stated facts, ${t.CountOfConclusions} conclusions, ${t.CountOfContradictions} contradictions`; };
 const listed = async (a) => (await a.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id).sort();
 // The versions the database holds (set aside or not), as "number|name|set aside".
 const kept = (a) => a.sql("SELECT number, coalesce(version_name, ''), set_aside_at IS NOT NULL FROM vw_rulebook_versions ORDER BY number, saved_at").split('\n').filter(Boolean);
@@ -87,7 +88,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
     await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
     // Version 3: the Inverse rule off, from the model's page (a version is always named).
-    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { InverseIsOn: false } }] });
+    await a.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
     await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, V1_NAME], [2, 'Milo moves in'], [3, 'A test']]);
@@ -96,7 +97,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     assert.deepEqual(kept(a), ['2|Milo moves in|f', '3|A test|f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
     // Milo's friendship is one fact more, and one conclusion more (Donny is his friend too); the three child links are no longer concluded.
-    assert.equal(third.town, '23 stated facts, 13 conclusions, 0 contradictions');
+    assert.equal(third.town, '23 stated facts, 19 conclusions, 0 contradictions');
 
     // Switching is refused over unsaved changes, and changes nothing.
     await a.api('POST', '/api/rules/chain/switch', { on: false });
@@ -138,7 +139,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     assert.deepEqual(kept(a), []);
     assert.deepEqual(await listed(a), original.facts);
     assert.equal(await town(a), original.town);
-    assert.ok(!(await a.api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => ['Milo', 'Liam'].includes(r.IndividualId)), 'the model has only her cast');
+    assert.ok(!(await a.api('GET', '/api/town')).individuals.some((r) => ['Milo', 'Liam'].includes(r.id)), 'the town has only her cast');
 
     // And the next Save is version 2 again.
     await a.api('POST', '/api/rules/symmetric/switch', { on: false });
@@ -188,7 +189,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
   try {
     await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
     await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
-    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { InverseIsOn: false } }] });
+    await a.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
     await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     let v = await a.api('GET', '/api/versions');
     assert.equal(v.current, 3);

@@ -17,15 +17,16 @@ import { openPage } from './browser.mjs';
 const copy = () => { const dir = tempDir('towns-concluded-off-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
 const env = () => ({ RULEBOOK_PATH: copy() });
 
-const define = (app, id, on) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: id, values: { IsDefined: on } }] });
+const define = (app, id, on) => app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: id, on }] });
 const holding = async (app, property) => (await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows.filter((r) => r.Property === property && r.Holds === true).length;
-const town = (app) => app.api('GET', '/api/sdlaf');
+const town = (app) => app.api('GET', '/api/town');
 // (a click on the page changes its own box at once; the server's answer comes after it)
 async function soon(read, ok, what) {
   for (let i = 0; i < 50; i++) { const v = await read(); if (ok(v)) return v; await new Promise((r) => setTimeout(r, 200)); }
   throw new Error(`Never: ${what} (last ${JSON.stringify(await read())})`);
 }
-const townCount = async (app, table, flag) => (await town(app)).tables[table].rows.filter((r) => r[flag] === true).length;
+// (how many links of a kind hold in the town's tables: all of them, or only the ones a rule concluded)
+const townCount = async (app, property, concluded = false) => (await town(app)).links.filter((l) => l.property === property && (!concluded || l.concluded)).length;
 
 for (const engine of ['typescript', 'postgres', 'owl']) {
   test(`${engine}: grandparent and ancestor switched off conclude nothing, in her ontology and in the town; switched on they come back`, async () => {
@@ -33,18 +34,18 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     try {
       assert.ok(await holding(app, 'isGrandparentOf') > 0, 'the full town concludes grandparents');
       assert.ok(await holding(app, 'isAncestorOf') > 0, 'and ancestors');
-      assert.ok(await townCount(app, 'Grandparenthoods', 'IsConcluded') > 0, 'so does the town');
+      assert.ok(await townCount(app, 'isGrandparentOf', true) > 0, 'so do the town\'s tables');
 
       await define(app, 'isGrandparentOf', false);
       assert.equal(await holding(app, 'isGrandparentOf'), 0, 'grandparent is off: no grandparent holds in her ontology');
-      assert.equal(await townCount(app, 'Grandparenthoods', 'IsConcluded'), 0, 'nor in the town');
+      assert.equal(await townCount(app, 'isGrandparentOf', true), 0, 'nor in the town\'s tables');
       assert.ok(await holding(app, 'isAncestorOf') > 0, 'ancestors are untouched');
-      const g = (await town(app)).tables.Reasoning.rows[0];
+      const g = (await app.api('GET', '/api/town-admin/tables/Graphs?computed=1')).rows[0];
       assert.equal(g.IsComplete, true, 'what is off is not counted as missed');
 
       await define(app, 'isAncestorOf', false);
       assert.equal(await holding(app, 'isAncestorOf'), 0, 'ancestor is off: no ancestor holds');
-      assert.equal(await townCount(app, 'Ancestries', 'Holds'), 0, 'nor in the town');
+      assert.equal(await townCount(app, 'isAncestorOf'), 0, 'nor in the town\'s tables');
 
       await define(app, 'isGrandparentOf', true);
       await define(app, 'isAncestorOf', true);
@@ -68,7 +69,7 @@ test('the graph gear lists grandparent, unticking it takes grandparents off the 
 
     await page.run(`document.querySelector('#props-pop [data-props-none]').click()`);
     await page.until(`${boxes}.every((i) => !i.checked)`, 'None unticks everything the gear lists');
-    await soon(async () => (await town(app)).tables.PropertyDefinitions.rows.filter((r) => r.IsDefined).length, (n) => n === 0, 'None: every relationship is out');
+    await soon(async () => (await town(app)).properties.filter((r) => r.IsOutOfOntology !== true).length, (n) => n === 0, 'None: every relationship is out');
 
     await page.run(`document.querySelector('#props-pop [data-props-all]').click()`);
     await page.until(`${boxes}.every((i) => i.checked)`, 'All ticks everything the gear lists');
@@ -81,7 +82,9 @@ test('the graph gear lists grandparent, unticking it takes grandparents off the 
 test('a rule follows its relationships on the gear: ticked, a relationship brings the rules it needs; unticked, a rule nothing ticked needs any more goes off', async () => {
   const app = await startApp({ engine: 'typescript', port: 43283, env: env() });
   const page = await openPage('http://127.0.0.1:43283/v2/graph.html?frame=graph&backend=typescript');
-  const rules = async () => (await town(app)).tables.Reasoning.rows[0];
+  // (the rules as the fields this test names them by: <Rule>IsOn)
+  const FIELD = { inverse: 'InverseIsOn', symmetric: 'SymmetricIsOn', chain: 'ChainIsOn', domain: 'DomainRangeIsOn', disjoint: 'DisjointIsOn', subproperty: 'SubpropertyIsOn', transitive: 'TransitiveIsOn', subclass: 'SubclassIsOn' };
+  const rules = async () => Object.fromEntries((await town(app)).rules.map((r) => [FIELD[r.RuleId], r.IsEnabled === true]));
   const click = (id) => page.run(`document.querySelector('#props-pop input[data-prop="${id}"]').click()`);
   const on = (fields) => soon(rules, (w) => fields.every(([f, v]) => !!w[f] === v), JSON.stringify(fields));
   try {
@@ -106,7 +109,7 @@ test('a rule follows its relationships on the gear: ticked, a relationship bring
     await click('isFriendOf');
     await on([['SymmetricIsOn', true]]);
     await click('isSiblingOf');
-    await soon(async () => (await town(app)).tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === 'isSiblingOf').IsDefined, Boolean, 'sibling ticked');
+    await soon(async () => (await town(app)).properties.find((r) => r.PropertyId === 'isSiblingOf').IsOutOfOntology !== true, Boolean, 'sibling ticked');
     await new Promise((r) => setTimeout(r, 1500));              // (the page has the answer before the next click, as it does for a person)
     await click('isFriendOf');
     await new Promise((r) => setTimeout(r, 1500));

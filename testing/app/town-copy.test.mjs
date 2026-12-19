@@ -24,12 +24,12 @@ const asFront = async (port, method, url, body) => {
 };
 const fullTown = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8'));
 // (asked of the TypeScript engine by name: the tests keep no database for the model's Postgres engine)
-const peopleOf = async (port) => (await asFront(port, 'GET', '/api/sdlaf?backend=typescript')).tables.Individuals.rows.map((r) => r.IndividualId);
+const peopleOf = async (port) => (await asFront(port, 'GET', '/api/town?backend=typescript')).individuals.map((r) => r.id);
 
 test('a copy answers the site that started it and the browser that site gave a ticket to, and nobody else', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env });
   try {
-    const bare = await fetch(`${copyAt(PORT)}/api/sdlaf`);
+    const bare = await fetch(`${copyAt(PORT)}/api/town`);
     assert.equal(bare.status, 403, 'a stranger is refused');
     assert.equal((await fetch(`${copyAt(PORT)}/v2/`)).status, 403, 'its pages too');
     assert.equal((await fetch(`${copyAt(PORT)}/api/health`)).status, 200, 'but it says it is up');
@@ -39,10 +39,10 @@ test('a copy answers the site that started it and the browser that site gave a t
     assert.equal(shown.headers.get('location'), '/v2/?stop=street', 'and is not left in the address');
     const cookie = shown.headers.get('set-cookie');
     assert.match(cookie, /^town=the-browser-shows-this-ticket-0001; Path=\/; HttpOnly; SameSite=Lax$/, 'kept as a cookie the page cannot read');
-    const page = await fetch(`${copyAt(PORT)}/api/sdlaf`, { headers: { cookie: cookie.split(';')[0] } });
+    const page = await fetch(`${copyAt(PORT)}/api/town`, { headers: { cookie: cookie.split(';')[0] } });
     assert.equal(page.status, 200, 'the browser with the ticket is answered');
     assert.equal(page.headers.get('content-security-policy'), `frame-ancestors 'self' ${FRONT}`, 'and only the front may frame it (and the copy its own pages: a stop frames the street and the graph)');
-    assert.equal((await fetch(`${copyAt(PORT)}/api/sdlaf`, { headers: { 'X-Town-Token': 'not-the-token-not-the-token-000000000' } })).status, 403);
+    assert.equal((await fetch(`${copyAt(PORT)}/api/town`, { headers: { 'X-Town-Token': 'not-the-token-not-the-token-000000000' } })).status, 403);
     assert.ok((await peopleOf(PORT)).length > 0, 'the front is answered');
     // the browser's ticket is not the front's token: it cannot hand the copy a town or read what was saved in it
     for (const [method, url] of [['POST', '/api/town'], ['GET', '/api/town/saved']]) {

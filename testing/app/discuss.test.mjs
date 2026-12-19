@@ -68,10 +68,11 @@ test('the conversation changes the town with the pages\' own operations, says wh
     assert.ok(facts.includes('Dax|isParentOf|Maya'), 'the fact is stated');
     assert.ok(facts.includes('BremenElementary|schoolMascot|Cows'), 'and so is a value of the property the conversation added');
     assert.ok(page.rules.find((x) => x.rule_id === 'inverse').is_enabled, 'the rule is on');
-    const town = await app.api('GET', '/api/sdlaf');
-    assert.ok(town.tables.Individuals.rows.some((i) => i.IndividualId === 'Maya'), 'the town has Maya');
-    assert.equal(town.tables.Reasoning.rows[0].BigSchoolMinSize, 5, 'and the setting');
-    assert.ok(town.tables.OtherProperties.rows.some((p) => p.OtherPropertyId === 'schoolMascot'), 'and the property');
+    const town = await app.api('GET', '/api/town');
+    assert.ok(town.individuals.some((i) => i.id === 'Maya'), 'the town has Maya');
+    assert.equal(town.world.BigSchoolMinSize, 5, 'and the setting');
+    assert.ok(town.properties.some((p) => p.PropertyId === 'schoolMascot'), 'and the property');
+    assert.ok(town.values.some((v) => v.individual === 'BremenElementary' && v.property === 'schoolMascot' && v.value === 'Cows'), 'whose value the town\'s tables hold');
     const after = await app.api('GET', '/api/town-admin/changes');
     assert.ok(after.unsaved > before.unsaved || (after.changes ?? 0) > (before.changes ?? 0) || JSON.stringify(after) !== JSON.stringify(before), 'the changes are unsaved changes, the reader\'s to save');
     // Undo goes change by change, like any change.

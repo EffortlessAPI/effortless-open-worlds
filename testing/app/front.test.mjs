@@ -40,7 +40,7 @@ async function inCopy(url) {
   assert.equal((await v.ask('GET', u.pathname + u.search)).status, 302, 'the copy takes the ticket');
   return v;
 }
-const people = async (copy) => (await copy.ok('GET', '/api/sdlaf?backend=typescript')).tables.Individuals.rows.map((r) => r.IndividualId);
+const people = async (copy) => (await copy.ok('GET', '/api/town?backend=typescript')).individuals.map((r) => r.id);
 const housesOf = (home, label) => home.towns.find((t) => t.label === label).houses;
 
 test('the door: nobody is answered before they sign in; anybody with an email joins and is given a starter town; a person sees only their own', async () => {

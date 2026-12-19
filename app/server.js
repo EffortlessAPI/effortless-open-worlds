@@ -106,12 +106,11 @@ const model = new Workspace(SDLAF_FILE);
 // again when the file changes; the words it has (and any a reader changed) are never replaced.
 const wordsOfFile = (() => {
   const seen = new Map();
-  return (file) => {
+  return (file, table = 'PageTexts', key = 'PageTextId') => {
     const at = fs.statSync(file).mtimeMs, kept = seen.get(file);
-    if (kept && kept.at === at) return kept.words;
-    const words = Object.fromEntries((JSON.parse(fs.readFileSync(file, 'utf8')).PageTexts?.data ?? []).map((r) => [r.PageTextId, r.Text]));
-    seen.set(file, { at, words });
-    return words;
+    const tables = kept && kept.at === at ? kept.tables : JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!kept || kept.at !== at) seen.set(file, { at, tables });
+    return Object.fromEntries((tables[table]?.data ?? []).map((r) => [r[key], r.Text]));
   };
 })();
 const textsOf = (workspace, file) => ({ ...wordsOfFile(file), ...Object.fromEntries(workspace.rows('PageTexts').map((r) => [r.PageTextId, r.Text])) });
@@ -1449,7 +1448,8 @@ const FORMS = {
 // that hold in them, which are conclusions, the checks that fail and the totals; and every table with every computed value.
 const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, repoRoot: REPO, workDir: path.join(RUN_DIR, 'tables-engine'), effortless, databaseUrl: DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const engineIdOf = (req) => req.get('X-ERB-Backend') || req.query.backend || runningEngine();
-const townTexts = () => Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text]));
+// (the words of the pages that show the town: the app's own, and any the rulebook file has that the running app lacks, as textsOf does for PageTexts)
+const townTexts = () => ({ ...wordsOfFile(HUB, 'TownTexts', 'TownTextId'), ...Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text])) });
 app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req), engineIdOf(req))));
 // The town's closed-world checks as SHACL, written by the platform from the tables as they are now (the OWL stop shows them beside the ontology's Turtle).
 app.get('/api/tables/shapes.ttl', async (req, res) => {

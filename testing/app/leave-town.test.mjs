@@ -16,9 +16,9 @@ test('Otto leaves town from his card, and the questions that named him go with h
     assert.ok((await things()).includes('Otto'));
     assert.ok((await questions()).includes('cq-04'), 'the seed asks whether Otto is Donny\'s grandparent');
 
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'Otto' }] });
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'leave', id: 'Otto' }] });
     assert.ok(!(await things()).includes('Otto'), 'he is gone from the ontology');
-    assert.ok(!(await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => r.IndividualId === 'Otto'), 'and from the town');
+    assert.ok(!(await app.api('GET', '/api/town')).individuals.some((r) => r.id === 'Otto'), 'and from the town');
     const left = await questions();
     assert.ok(!left.includes('cq-04') && !left.includes('cq-07'), `the questions about him went with him: ${left.join(', ')}`);
     assert.ok(left.includes('cq-01'), 'and the others stay');

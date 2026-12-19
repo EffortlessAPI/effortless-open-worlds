@@ -375,7 +375,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     assert.deepEqual([state.model.changes, state.unsavedTotal], [0, 0], 'nothing is left to save');
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved);
     assert.deepEqual(others(), untouched);
-    assert.ok((await api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => r.IndividualId === 'Liam'), 'the model follows, in its rows');
+    assert.ok((await api('GET', '/api/town')).individuals.some((r) => r.id === 'Liam'), 'the town\'s tables follow');
 
     // 2. Saved again saying the same: no new version, nothing said.
     const news = state.news.id;

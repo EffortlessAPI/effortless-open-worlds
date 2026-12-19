@@ -20,7 +20,7 @@ test('Donny is friend of Dax, changed to Tessa in the ontology editor, is a new 
     assert.notEqual(old.IsStated, true, 'and is no longer stated');
     assert.equal(now.IsStated, true, 'the new fact is stated');
     assert.equal(now.ObjectThing, 'Tessa');
-    const friends = (await app.api('GET', '/api/sdlaf')).tables.Friendships.rows.filter((r) => r.IsStated !== false).map((r) => `${r.PersonA ?? r.Subject ?? r.FriendA}|${r.PersonB ?? r.Object ?? r.FriendB}`);
-    assert.ok(friends.some((f) => f.includes('Donny') && f.includes('Tessa')), `the town says Donny and Tessa are friends: ${friends.join(', ')}`);
+    const friends = (await app.api('GET', '/api/town')).links.filter((l) => l.property === 'isFriendOf' && l.stated).map((l) => `${l.subject}|${l.object}`);
+    assert.ok(friends.includes('Donny|Tessa') && !friends.includes('Donny|Dax'), `the town's tables say Donny and Tessa are friends, and no longer Donny and Dax: ${friends.join(', ')}`);
   } finally { app.stop(); }
 });

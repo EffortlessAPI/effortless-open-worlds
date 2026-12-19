@@ -210,7 +210,7 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
 test('picking an individual lights every line that names it, the lines that say what it is among them', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/domain/switch', { on: true });
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'town', values: { BigSchoolMinSize: 1 } }] });
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
@@ -257,7 +257,7 @@ test('a person picked on the graph is underlined by name in the lists, as a name
 test('a person picked on the graph is picked on the street too (the rest step back), and a relationship that is off has no links, concluded or stated', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
   await app.api('POST', '/api/rules/inverse/switch', { on: true });
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isChildOf', values: { IsDefined: false } }] });
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isChildOf', on: false }] });
   const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/?stop=street`, { timeoutMs: 40000 });
   const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
   const at = (selector) => page.run(`(() => { const el = ${town}.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);

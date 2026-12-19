@@ -271,9 +271,10 @@ test('the time beside the engine is its computation time, not the time to read a
         const hers = await get(`/api/page?backend=${e.id}`);
         const took = (await get('/api/engines')).engines.find((x) => x.id === e.id).lastMs;
         if (hers.pageMs !== took) wrong.push(`her page, ${e.label}, ${read} read: shown ${hers.pageMs} ms, the computation took ${took} ms`);
-        const town = await get(`/api/sdlaf?backend=${e.id}`);
-        const modelTook = town.engines.find((x) => x.id === e.id).lastMs;
-        if (town.ms !== modelTook) wrong.push(`the model's page, ${e.label}, ${read} read: shown ${town.ms} ms, the computation took ${modelTook} ms`);
+        // (the town's pages: the time is the one the town's tables took on that engine, for the same rows)
+        const town = await get(`/api/town?backend=${e.id}`);
+        const tablesTook = (await get(`/api/tables/facts?backend=${e.id}`)).ms;
+        if (town.ms !== tablesTook || town.engine !== e.id) wrong.push(`the town's pages, ${e.label}, ${read} read: shown ${town.ms} ms on ${town.engine}, the tables took ${tablesTook} ms`);
       }
     }
     assert.deepEqual(wrong, []);

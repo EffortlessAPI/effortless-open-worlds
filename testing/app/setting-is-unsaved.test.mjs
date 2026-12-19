@@ -13,17 +13,16 @@ const PORT = 43271;
 const env = () => {
   const dir = tempDir('towns-setting-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
-  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' };
+  return { RULEBOOK_PATH: file };
 };
 
 test('changing the big-school setting is an unsaved change, shows in the header count, and Save names a new version', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    const town = await app.api('GET', '/api/sdlaf');
-    const world = town.tables.Reasoning.rows[0], was = world.BigSchoolMinSize;
+    const size = async () => (await app.api('GET', '/api/town')).world.BigSchoolMinSize, was = await size();
     assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'nothing is unsaved to begin with');
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { BigSchoolMinSize: was + 1 } }] });
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, was + 1, 'the town holds the new setting');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: was + 1 } }] });
+    assert.equal(await size(), was + 1, 'the town holds the new setting');
     const state = await app.api('GET', '/api/town-admin/changes');
     assert.ok(state.unsavedTotal > 0, `the setting is an unsaved change (the header says ${state.unsavedTotal})`);
     assert.ok(state.pending, 'the next version is pending');
@@ -32,8 +31,8 @@ test('changing the big-school setting is an unsaved change, shows in the header 
     assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'nothing is unsaved after Save');
     // The version keeps it: version 1 has the setting it had, version 2 the new one.
     await app.api('POST', '/api/versions/1/switch');
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, was, 'version 1 has the setting it had');
+    assert.equal(await size(), was, 'version 1 has the setting it had');
     await app.api('POST', '/api/versions/2/switch');
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, was + 1, 'version 2 has the new setting');
+    assert.equal(await size(), was + 1, 'version 2 has the new setting');
   } finally { app.stop(); }
 });

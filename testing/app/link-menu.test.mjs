@@ -32,7 +32,7 @@ test('the menu\'s Add property lists the links the town does not have, and the o
   const page = await openPage('http://127.0.0.1:43284/v2/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isFriendOf', values: { IsDefined: false } }] });
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isFriendOf', on: false }] });
     await page.until(`document.querySelector('#graph [data-node="Otto"]') && document.querySelector('#graph [data-node="Dax"]')`, 'the graph');
     const drop = async () => {
       const ring = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Otto"] .ring').getBoundingClientRect(); return [r.right - 2, r.y + r.height / 2]; })()`);
@@ -49,8 +49,8 @@ test('the menu\'s Add property lists the links the town does not have, and the o
     await page.run(`[...document.querySelectorAll('#link-menu [data-link-enable]')].find((b) => /friend/.test(b.textContent)).click()`);
     const until = Date.now() + 15000; let linked = false;
     while (!linked && Date.now() < until) {
-      const t = (await app.api('GET', '/api/sdlaf')).tables;
-      linked = t.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === 'isFriendOf').IsDefined === true && t.Friendships.rows.some((r) => [r.FriendA, r.FriendB].sort().join() === 'Dax,Otto');
+      const t = await app.api('GET', '/api/town');
+      linked = t.properties.find((r) => r.PropertyId === 'isFriendOf').IsOutOfOntology !== true && t.links.some((l) => l.property === 'isFriendOf' && l.stated && [l.subject, l.object].sort().join() === 'Dax,Otto');
       if (!linked) await new Promise((r) => setTimeout(r, 250));
     }
     assert.ok(linked, 'is friend of is in the town now, and Otto and Dax are friends');

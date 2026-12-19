@@ -37,8 +37,8 @@ test('describe_town answers for an empty town, and after each person added to it
   await new Promise((r) => server.listen(FAKE, '127.0.0.1', r));
   const app = await startApp({ engine: 'typescript', port: PORT, env: { ANTHROPIC_API_KEY: 'test-key-not-real', DISCUSS_API_URL: `http://127.0.0.1:${FAKE}/v1/messages` } });
   try {
-    const town = await app.api('GET', '/api/sdlaf');
-    await app.api('POST', '/api/sdlaf/edit', { edits: town.tables.Individuals.rows.map((r) => ({ op: 'remove', table: 'Individuals', key: r.IndividualId })) });
+    const town = await app.api('GET', '/api/town');
+    await app.api('POST', '/api/town/edit', { ops: town.individuals.map((r) => ({ op: 'leave', id: r.id })) });
     const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Martin is the parent of Donny.' }] });
     const look = (id) => told.find((t) => t.id === id);
     for (const id of ['look-empty', 'look-one', 'look-two']) assert.ok(look(id) && !look(id).error, `describe_town (${id}) was answered with an error: ${look(id)?.content.slice(0, 300)}`);
@@ -46,9 +46,9 @@ test('describe_town answers for an empty town, and after each person added to it
     assert.deepEqual(JSON.parse(look('look-one').content).individuals.map((i) => i.id), ['Donny']);
     assert.deepEqual(JSON.parse(look('look-two').content).stated_facts.map((f) => f.sentence).sort(), ['Donny attends Bremen Elementary', 'Martin is parent of Donny'], 'and the facts stated are in what is stated');
     // a place named in words is the cast's own school: its name as written, and its picture
-    const school = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((i) => i.Label === 'Bremen Elementary');
+    const school = (await app.api('GET', '/api/town')).individuals.find((i) => i.label === 'Bremen Elementary');
     assert.ok(school, 'the school is in the town under the name it was given');
-    assert.ok(school.PortraitImage, 'and it wears the school\'s picture');
+    assert.ok(school.image, 'and it wears the school\'s picture');
     assert.deepEqual(r.actions.filter((a) => a.error), [], 'no tool was refused');
     // A place the conversation adds is named as a person writes it: the school it built on camera stood on the street as
     // "BremenElementary", because the only names it had been shown were ids.
