@@ -68,6 +68,12 @@ for (const n of SIZES) {
     try {
       for (const engine of ENGINES) t.diagnostic(`${engine}, first asked (its part made if these fields are new): ${(await ask(engine)).s.toFixed(1)} s`);
 
+      // The page that reasons step by step (the Graph stop's left side) says so when the world is too big for it, and where its conclusions are:
+      // it never shows "0 conclusions" beside a graph that draws hundreds.
+      const page = await (await fetch(`http://127.0.0.1:${PORT}/api/page`, { headers: { 'X-ERB-Backend': 'typescript' } })).json();
+      assert.deepEqual([page.size.individuals, page.size.stepByStep], [n, n <= page.size.upTo], 'the page knows whether it reasons this world step by step');
+      assert.match(page.texts['big-world-note'], /\{individuals\}/, 'and has the words to say where a large world\'s conclusions are');
+
       // 3. A change, as a page makes it: the last parent link of the line is taken away, so everybody above loses a descendant. Then every
       //    engine is asked again, and THAT is what is held to the limit: a write, and the town after it.
       const line = Array.from({ length: Math.ceil((n - 1) / 4) }, (_, k) => `P${k * 4}`);

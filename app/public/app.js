@@ -258,9 +258,12 @@
       complete: dag('Graphs.IsComplete', P.graph.graph_id, esc(P.graph.is_complete ? T('hood-complete') : T('hood-incomplete', { count: P.graph.count_of_pending_conclusions }))),
     });
     // Said out loud when the rules conclude more than the rounds reach: a conclusion is never passed over in silence.
-    $('incomplete-note').hidden = !!P.graph.is_complete;
-    $('incomplete-note').innerHTML = P.graph.is_complete ? ''
-      : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions, rounds: P.graph.rounds })));
+    // ... and when the world is too big to be reasoned step by step here: its conclusions are the town's tables', and the page says where they are.
+    const big = P.size && !P.size.stepByStep;
+    $('incomplete-note').hidden = !big && !!P.graph.is_complete;
+    $('incomplete-note').innerHTML = big ? esc(T('big-world-note', { individuals: P.size.individuals, upTo: P.size.upTo }))
+      : P.graph.is_complete ? ''
+        : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions, rounds: P.graph.rounds })));
     renderFocus(info);
   }
 
