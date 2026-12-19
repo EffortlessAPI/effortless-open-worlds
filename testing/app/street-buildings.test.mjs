@@ -38,15 +38,22 @@ test('an empty school or building has its windows boarded up; one in use has non
     const emptySchool = await page.run(`street.plan().schools.find((s) => s.empty).id`), used = await page.run(`street.plan().schools.find((s) => !s.empty).id`);
     for (const sel of [`.school[data-school="${emptySchool}"]`, `.building[data-building="Annex"]`]) {
       const [windows, boards] = await boarded(sel);
-      assert.ok(windows > 0 && boards >= windows * 2, `${sel}: every window boarded (${boards} planks over ${windows} windows)`);
+      assert.ok(windows > 0 && boards >= windows * 3, `${sel}: every window boarded (${boards} planks over ${windows} windows)`);
     }
     assert.equal((await boarded(`.school[data-school="${used}"]`))[1], 0, 'a school in use has its windows open');
-    // Light wood (owner: "The boards should be a lighter color"): every plank is lighter than mid grey.
-    const dark = await page.run(`[...document.querySelectorAll('.board')].map((l) => getComputedStyle(l).stroke).filter((c) => { const [r, g, b] = c.match(/\\d+/g).map(Number); return 0.299 * r + 0.587 * g + 0.114 * b < 160; })`);
-    assert.deepEqual(dark, [], 'the planks are light');
-    // Crossed (owner: "And crossed"): each window's two planks slope opposite ways, an X.
-    const crossed = await page.run(`[...document.querySelectorAll('.board')].map((l) => Math.sign((l.y2.baseVal.value - l.y1.baseVal.value) * (l.x2.baseVal.value - l.x1.baseVal.value)))`);
-    assert.ok(crossed.length >= 2 && crossed.filter((v) => v > 0).length === crossed.filter((v) => v < 0).length, `half slope one way, half the other: ${crossed}`);
+    // Light (owner: "The boards should be a lighter color") and not the house's colour (owner: "the boards on the building need to be a different color than the house"): every plank is a
+    // light, neutral silver-grey, and none is the colour of a wall.
+    const planks = await page.run(`[...document.querySelectorAll('.board line:not([opacity])')].map((l) => getComputedStyle(l).stroke)`);
+    const walls = await page.run(`[...document.querySelectorAll('.school > rect:first-of-type, .building > rect')].map((r) => getComputedStyle(r).fill)`);
+    const rgb = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
+    assert.ok(planks.length > 0 && planks.every((c) => { const [r, g, b] = rgb(c); return 0.299 * r + 0.587 * g + 0.114 * b > 140 && Math.max(r, g, b) - Math.min(r, g, b) < 30; }), 'the planks are light and grey: ' + planks);
+    assert.ok(planks.every((c) => !walls.includes(c)), 'and not the colour of any wall');
+    // Haphazard (owner: "not an exact X, it should be more haphazard and not even so that it looks like they were hammered up"): in a window the planks slope at different angles, are
+    // different lengths and thicknesses, and some slope each way.
+    const per = await page.run(`(() => { const g = document.querySelector('.building[data-building="Annex"]'); const rows = [...g.querySelectorAll('.board')].map((b) => { const l = b.querySelectorAll('line')[1]; const dx = l.x2.baseVal.value - l.x1.baseVal.value, dy = l.y2.baseVal.value - l.y1.baseVal.value; return { angle: Math.round(Math.atan2(dy, dx) * 180 / Math.PI), len: Math.round(Math.hypot(dx, dy)), width: +(+l.getAttribute('stroke-width')).toFixed(1) }; }); return rows; })()`);
+    assert.ok(new Set(per.map((r) => r.angle)).size >= 4, 'the planks slant differently: ' + JSON.stringify(per));
+    assert.ok(new Set(per.map((r) => r.len)).size >= 3 && new Set(per.map((r) => r.width)).size >= 3, 'and are not of one length and thickness: ' + JSON.stringify(per));
+    assert.ok(per.some((r) => r.angle > 0) && per.some((r) => r.angle < 0), 'some slope each way');
   } finally { await page.close(); app.stop(); }
 });
 
