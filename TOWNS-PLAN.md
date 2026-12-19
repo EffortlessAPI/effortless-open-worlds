@@ -38,7 +38,6 @@ files or in its history.
 
 | Name | What it is | To rename it |
 |---|---|---|
-| `effortless-loops-talismans-southpark-ontology` | The branch Effortless Loops works on | In the platform (the project's slug) |
 | `talismans-southpark-ontology` | The Control Plane GVC, the effortlessapi.com project, the project's folder inside the engine's image | Control Plane and the platform; then `effortless-app.json` and `town-copy/` |
 | `southpark-town-copy`, `southpark-town-copies` | The engine's image and the service account that starts engines | Publish a renamed image (`town-copy/publish-image.sh`), a new service account and Secret |
 | `talismans-southpark` | The sign-in tenant | magiclink.effortlessapi.com |

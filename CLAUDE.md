@@ -11,7 +11,7 @@ show's name, its people and links to pictures of them were in rows, tests, page 
 
 - **`node --test testing/app/no-borrowed-names.test.mjs` reads every tracked file** and fails on the show's name, its
   people's surnames and the picture sites. Its two lists are the whole exception: `STILL_LIVE` (names of things outside this
-  repository that still carry the old name: the Loops branch, the Control Plane GVC and the sign-in tenant, the engine's image
+  repository that still carry the old name: the Control Plane GVC and the sign-in tenant, the engine's image
   and its service account) and `HELD_ELSEWHERE` (folders this repository does not
   write: `migrations/`, `town-copy/`, `app/platform/`, the tool's runtime, the sign-in seed). Each live name is renamed where
   it lives, with the owner's yes, and then taken off the list; never add a line to make a new mention pass.
@@ -97,7 +97,7 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   script and the build steps still said the old names, so the build reset one database and the app read another. The town model's
   folder is `town-model/` and its database `erb_town_model` since 2026-12-18 (owner: "keep going"; it was the last name inside the
   repository). Still under the old name, each a production name that needs the owner's yes: the Control Plane GVC, the copy's
-  image, the sign-in tenant and the Loops branch.
+  image and the sign-in tenant (the Loops branch is `effortless-loops-talismans-towns` since 2026-12-19).
 - **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `server.js`). Every app
   started from this folder (the owner's, the Loops preview, each app a test starts) shared `.run/<kind>` until
   2026-12-17, and each job began by emptying it: a test's export emptied the folder under the owner's app between
@@ -1398,7 +1398,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
   is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
   `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every
   rule is off afterwards.
-- **Several sessions and Effortless Loops work in this one checkout** (it sits on the Loops line, `effortless-loops-talismans-southpark-ontology`; the owner
+- **Several sessions and Effortless Loops work in this one checkout** (it sits on the Loops line, `effortless-loops-talismans-towns`: until 2026-12-19 the folder was on a branch of the first town's name, which the
+  owner had deleted here and online: the project has nothing to do with that town; the owner
   publishes to Production from the Loops editor). Commit only your own files, by name; never `git add -A`, a stash or a checkout of the folder. Loops rebuilds
   the generated files inside `app/` within seconds of a change to the rulebook, so they change under you.
 - **The town model's rulebook file changed under you while the owner used the app, until 2026-12-18** (nothing saves into it any more; a diff of it in the working tree is his town of before, never to be committed): the model's rulebook editor (the

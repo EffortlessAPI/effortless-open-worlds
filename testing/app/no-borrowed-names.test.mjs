@@ -19,7 +19,6 @@ import { execFileSync } from 'node:child_process';
 import { PROJECT } from '../her-app/lib.mjs';
 
 const STILL_LIVE = [
-  'effortless-loops-talismans-southpark-ontology',   // the branch Effortless Loops works on
   'talismans-southpark-ontology',                    // the Control Plane GVC, the effortlessapi.com project, the project's folder inside the engine's image
   'talismans-southpark',                             // the sign-in tenant on magiclink.effortlessapi.com
   'southpark-town-copies',                           // the service account that starts a person's engine

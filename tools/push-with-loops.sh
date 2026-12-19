@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pushes this line of work (the branch effortless-loops-talismans-southpark-ontology) and keeps its one pull request into main open.
+# Pushes this line of work (the branch effortless-loops-talismans-towns, the one Effortless Loops works on) and keeps its one pull request into main open.
 #
 # main is reached ONLY through that pull request's "Squash and merge" (the only merge GitHub offers on this repository since 2026-12-15): the whole
 # branch lands on main as one commit, whatever merges it holds. Never push this branch to main, and never fast-forward main to it.
@@ -17,7 +17,7 @@ REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$REPO"
 # The project is its own repository (EffortlessAPI/talismans-towns, since 2026-12-17), so the rulebook is at its root. The one layout of a rulebook file is
 # the platform's (effortless-rulebooks' scripts/rulebook_layout.py), reached two folders up, where this repository sits as a sub-repo of that one.
-B=effortless-loops-talismans-southpark-ontology; F=effortless-rulebook/effortless-rulebook.json; LAYOUT="$REPO/../../scripts/rulebook_layout.py"
+B=effortless-loops-talismans-towns; F=effortless-rulebook/effortless-rulebook.json; LAYOUT="$REPO/../../scripts/rulebook_layout.py"
 stop() { echo "$*" >&2; exit 1; }
 [ -f "$LAYOUT" ] || stop "$LAYOUT is not there: this checkout is not inside effortless-rulebooks, where the rulebook's layout script is"
 [ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || stop "this checkout is on $(git rev-parse --abbrev-ref HEAD), not $B"
