@@ -27,5 +27,11 @@ test('a click on somebody draws their links on the street, and a click again tak
     const [x2, y2] = await at();
     await page.click(x2, y2);
     await page.until(`street.related().length === 0`, 'let go: no links');
+    // a school picked: the lines of everybody who attends it
+    const sc = t.links.filter((l) => l.object === 'BremenElementary' && l.property === 'attends').map((l) => l.subject);
+    await page.run(`document.querySelector('[data-school="BremenElementary"] .school-name, [data-school="BremenElementary"] rect').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+    await page.until(`street.related().length > 0`, 'the school\'s links drawn');
+    const st = await page.run(`street.related()`);
+    for (const who of sc) assert.ok(st.some((l) => l.s === who && l.o === 'BremenElementary'), `${who} attends it: drawn`);
   } finally { await page.close(); app.stop(); }
 });

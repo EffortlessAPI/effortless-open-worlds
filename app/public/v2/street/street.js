@@ -1757,9 +1757,9 @@
   const pinned = new Set();
   const factOf = (key) => { for (const [kind] of FACTS) { const f = factsNow?.[kind].find((x) => x.key === key); if (f) return { ...f, list: kind }; } return null; };
   function drawFacts() {
-    // Somebody picked on the street has every link they have drawn (owner, 2026-12-19: "click them individually so that their friend group is shown"), with the
-    // lines of the lists pointed at or clicked.
-    const ofPicked = picked && factsNow && people.has(picked) ? [...factsNow.stated, ...factsNow.follows].filter((f) => f.kind === 'link' && (f.subject === picked || f.object === picked)).map((f) => f.key) : [];
+    // Somebody (or a school, a building) picked on the street has every link they have drawn (owner, 2026-12-19: "click them individually so that their friend
+    // group is shown"), with the lines of the lists pointed at or clicked.
+    const ofPicked = picked && factsNow ? [...factsNow.stated, ...factsNow.follows].filter((f) => f.kind === 'link' && (f.subject === picked || f.object === picked)).map((f) => f.key) : [];
     const chosen = [...new Set([...pinned, ...(hoverFact ? [hoverFact] : []), ...ofPicked])].map(factOf).filter(Boolean);
     if (!chosen.length && !drawFacts.drew) return;                // nothing of the street's own to draw or to clear: what the graph beside it asked for stays
     drawFacts.drew = chosen.length > 0;
