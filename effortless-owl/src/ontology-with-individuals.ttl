@@ -27654,6 +27654,11 @@ effortless-towns:hood-incomplete a owl:NamedIndividual , effortless-towns:PageTe
     effortless-towns:pageTextId "hood-incomplete" ;
     effortless-towns:text "{count} more to conclude" .
 
+effortless-towns:big-world-note a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "big-world-note" ;
+    effortless-towns:pageTextId "big-world-note" ;
+    effortless-towns:text "This world has {individuals} individuals. Up to {upTo}, this page reasons step by step and shows each conclusion as a card. A larger world is reasoned by its tables instead: its conclusions are in the graph beside this page, and on every other stop." .
+
 effortless-towns:PageTexts-incomplete-note a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "incomplete-note" ;
     effortless-towns:pageTextId "incomplete-note" ;

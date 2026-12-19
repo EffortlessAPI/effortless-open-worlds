@@ -4326,6 +4326,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "editor-unavailable-page", "Text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.", "Name": "editor-unavailable-page"},
       {"PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete"},
       {"PageTextId": "hood-incomplete", "Text": "{count} more to conclude", "Name": "hood-incomplete"},
+      {"PageTextId": "big-world-note", "Text": "This world has {individuals} individuals. Up to {upTo}, this page reasons step by step and shows each conclusion as a card. A larger world is reasoned by its tables instead: its conclusions are in the graph beside this page, and on every other stop.", "Name": "big-world-note"},
       {"PageTextId": "incomplete-note", "Text": "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.", "Name": "incomplete-note"},
       {"PageTextId": "rules-added-note", "Text": "Three more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note"},
       {"PageTextId": "focus-descendants", "Text": "descendants", "Name": "focus-descendants"},
@@ -88423,4 +88424,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "834de906e7f8cc29" };
+}, stamp: "6b4e460fcb72ba39" };
