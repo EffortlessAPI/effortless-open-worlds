@@ -1912,7 +1912,9 @@
   document.addEventListener('pointerdown', (e) => { if (!$('clock-pop').hidden && !e.target.closest('#clock-pop, #wall-clock')) $('clock-pop').hidden = true; });
   for (const b of document.querySelectorAll('#clock-pop [data-speed]')) b.addEventListener('click', () => {
     if (b.dataset.speed === 'pause') { paused = !paused; setSpeed(); return; }
-    paused = false; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed(); townPace = speed; patchWorld({ StreetSpeed: speed });
+    paused = false; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed();
+    // (the town's StreetSpeed is a whole number: half speed is a way of watching, like a pause, and is not saved)
+    if (Number.isInteger(speed)) { townPace = speed; patchWorld({ StreetSpeed: speed }); }
   });
   for (const b of document.querySelectorAll('#clock-pop [data-when]')) b.addEventListener('click', () => goTo(WHEN[b.dataset.when]));
   $('words-open').addEventListener('click', () => toggleWords(false));

@@ -20,6 +20,11 @@ test('the clock picks a speed, pauses the day, and goes to a time of day', async
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#clock-pop [data-speed]')].map((b) => b.dataset.speed)`), ['pause', '0.5', '1', '2', '5', '10']);
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#clock-pop [data-when]')].map((b) => b.dataset.when)`), ['morning', 'day', 'evening', 'night']);
     for (const s of [0.5, 5, 1]) { await click(`#clock-pop [data-speed="${s}"]`); assert.equal(await page.run(`street.speed()`), s, `${s}x`); }
+    // half speed is a way of watching, like a pause: the town's StreetSpeed is a whole number, and asking it to say 0.5 was refused (a 400 and an error on the street)
+    await click('#clock-pop [data-speed="0.5"]'); await new Promise((r) => setTimeout(r, 1500));
+    assert.deepEqual(page.errors(), [], 'nothing the page threw');
+    assert.equal(await page.run(`street.speed()`), 0.5);
+    await click('#clock-pop [data-speed="1"]');
     // pause: the time stands still, and nothing else of the town is saved for it
     await click('#clock-pop [data-speed="pause"]');
     assert.equal(await page.run(`street.paused()`), true);
