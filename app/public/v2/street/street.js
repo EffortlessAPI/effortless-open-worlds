@@ -218,7 +218,9 @@
         : [a, { x: a.x, y: WALK_Y }, { x: px, y: WALK_Y }, here];
       const path2 = [here, { x: px, y: WALK_Y }, { x: a.x, y: WALK_Y }, a];
       const walks = (polyLength(out) + polyLength(path2)) / L.pace, f = Math.min(1, 0.1 / walks);
-      L.players.set(m, { slot: mySlot, juggle: jug, path1: out, path2, t1: polyLength(out) / L.pace * f, t2: polyLength(path2) / L.pace * f });
+      // From the bus's stop at the park (the curb of the road under the houses) to their place there: a child of a big school with a bus rides it to the park (see `where`).
+      const off = [{ x: px, y: CURB_Y }, { x: px, y: WALK_Y }, here];
+      L.players.set(m, { slot: mySlot, juggle: jug, path1: out, path2, off, tOff: polyLength(off) / L.pace, t1: polyLength(out) / L.pace * f, t2: polyLength(path2) / L.pace * f });
     });
     L.juggleSpot = spotJ;
     // A bus stays on the street, which is a U round the right side, and keeps to its right (the lanes are the halves of each road). It leaves its
@@ -230,18 +232,20 @@
       const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[q].cx - houses[p].cx);
       const park = { x: s.lotX, y: PARK_Y + DY }, stop = { x: s.lotX - 46, y: LBW };
       const endB = 72, endA = Math.max(72, houses[stops.at(-1)].cx - 70);          // (room at the west end for the bus to turn on its circle without leaving the picture)
-      const lap = (first) => rounded([first,
+      const toPark = s.students.some((m) => L.players.has(m));          // somebody of this school goes to the park after it: the afternoon bus stops there first
+      const lap = (first, park = false) => rounded([first,
         { x: endB + 12, y: LBW }, ...uTurn(endB + 12, LBW, LBE), { x: VN, y: LBE }, { x: VN, y: LAW },
+        ...(park ? [{ x: L.park.x0 + L.park.w / 2, y: LAW, key: 'park', dwell: true }] : []),
         ...stops.map((i) => ({ x: houses[i].cx, y: LAW, key: i, dwell: true })),
         { x: endA + 12, y: LAW }, ...uTurn(endA + 12, LAW, LAE), { x: VS, y: LAE }, { x: VS, y: LBW }, stop], 30);
       L.pads.push({ x: endB + 12 - 10, y: (LBW + LBE) / 2 }, { x: endA + 12 - 10, y: (LAW + LAE) / 2 });
       const toSchool = { ...stop };
       L.buses.set(s.id, {
-        school: s, park, stop,
+        school: s, park, stop, parkStop: toPark,
         // the morning: out of the place, round the street, to the school's front (where the children get off)
         morning: route([park, { x: stop.x, y: LBW }, ...lap({ x: stop.x, y: LBW }).slice(1)], GO, ARRIVE),
         // the afternoon: from the school's front (where they get on) the same way round, to the school's front again
-        afternoon: route(lap({ ...toSchool, key: 'school', dwell: true }).map((p, i) => (i === 0 ? { ...p, key: 'school', dwell: true } : p)), BELL, HOME_BY),
+        afternoon: route(lap({ ...toSchool, key: 'school', dwell: true }, toPark).map((p, i) => (i === 0 ? { ...p, key: 'school', dwell: true } : p)), BELL, HOME_BY),
         out: route([park, { x: stop.x, y: LBW }], BELL - 0.02, BELL),
         in1: route([stop, { x: stop.x - 46, y: LBW }, { ...park, rev: true }], ARRIVE + 0.014, ARRIVE + 0.014 + 0.02),
         in2: route([stop, { x: stop.x - 46, y: LBW }, { ...park, rev: true }], HOME_BY, HOME_BY + 0.02),
@@ -266,11 +270,28 @@
   }
 
   // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus), 'school' or 'park'. A friend who
-  // goes to a school goes to the park when the school is out (the bus does not take them), plays there, and walks home from it.
+  // goes to a school goes to the park when the school is out (on foot, or on the school bus when it is a big school's), plays there, and walks home from it.
   const PARK_HOME_BY = HOME_BY - 0.015;
+  // On the bus: where a rider sits (side on, along its windows; end on, in the windscreen).
+  const rideAt = (s, id, p) => { const slot = s.students.indexOf(id); return Math.abs(p.hx) >= Math.abs(p.hy)
+    ? { x: p.x - 27 + (slot % 6) * 11, y: p.y - 7, mode: 'ride', s: 0.5, bus: s.id, slot }
+    : { x: p.x - 9 + (slot % 3) * 9, y: p.y - 11, mode: 'ride', s: 0.45, bus: s.id, slot }; };
   function where(id, at) {
     const g = L.players.get(id);
     if (!g || at < BELL) return routine(id, at);
+    // A child of a big school goes to the park on the school bus (owner, 2026-12-18: "The kids all go to the park after school, but they currently ALL WALK, even those that go to a big
+    // school"): they walk to the bus as they always do, ride it to its stop at the park, step off and walk the few steps to where they play, and walk home from it.
+    const sch = L.school.get(id), bus = sch && L.buses.get(sch.id), pd = bus?.parkStop ? bus.afternoon.dwells.get('park') : null;
+    if (pd) {
+      const [sa, sb] = bus.afternoon.dwells.get('school'), [pa, pb] = pd, b = sch.spots[id];
+      const toBus = sa + (sb - sa) * 0.6, off = Math.min(g.tOff, (pb - pa) * 0.9), start = pa + off, back = Math.max(start, PARK_HOME_BY - g.t2);
+      if (at < toBus) return { ...along([b, { x: b.x, y: WALK_Y + DY }, { x: bus.stop.x, y: CURB_Y + DY }], (at - BELL) / (toBus - BELL)), mode: 'walk', s: 1 };
+      if (at < pa) return rideAt(sch, id, bus.afternoon.at(at));
+      if (at < start) return { ...along(g.off, (at - pa) / off), mode: 'walk', s: 1 };
+      if (at < back) return { ...g.path1.at(-1), mode: g.juggle ? 'juggle' : 'park', s: 1 };
+      if (at < PARK_HOME_BY) return { ...along(g.path2, (at - back) / g.t2), mode: 'walk', s: 1 };
+      return { ...L.home.get(id).spots[id], mode: 'home', s: 1 };
+    }
     const start = BELL + g.t1, back = Math.max(start, PARK_HOME_BY - g.t2);
     if (at < start) return { ...along(g.path1, (at - BELL) / g.t1), mode: 'walk', s: 1 };
     if (at < back) return { ...g.path1.at(-1), mode: g.juggle ? 'juggle' : 'park', s: 1 };

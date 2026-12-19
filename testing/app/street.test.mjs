@@ -231,14 +231,15 @@ test('every afternoon the friends play at the park and the juggler juggles besid
   } finally { await page.close(); app.stop(); }
 });
 
-test('after school the friends who go to a school walk to the park, to the right of the houses, play there and walk home; the others go home', async () => {
+test('after school the friends who go to a small school walk to the park, to the right of the houses, play there and walk home; the others go home', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43265 });
   const page = await openPage('http://127.0.0.1:43265/v2/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     // Donny and Dax are friends; both go to Bremen Elementary (Dax is enrolled here), Tessa goes too and has no friend.
-    await change(app, fact('state', 'Dax', 'attends', SPE), fact('state', 'Tessa', 'attends', SPE));
+    // (a small school: five make one big here, so there is no bus and they walk; a big school's children ride to the park, and the next test holds that)
+    await change(app, { op: 'set', values: { BigSchoolMinSize: 5 } }, fact('state', 'Dax', 'attends', SPE), fact('state', 'Tessa', 'attends', SPE));
     await page.until(`window.street && street.plan()?.attends.Dax && street.layout().players.size`, 'the friends who go to a school are players');
     assert.deepEqual([...(await page.run(`[...street.layout().players.keys()].sort()`))], ['Dax', 'Donny'], 'Donny and Dax are friends and at school; Tessa has no friend');
     const park = await page.run(`street.layout().park`);
@@ -957,5 +958,37 @@ test('somebody dragged onto bare ground stays where they were put, and the stree
     await page.until(`street.asides().length === 0 || document.querySelector('.person[data-person="Dax"]')?.dataset.mode !== 'home'`, 'he has gone on to something else');
     await page.run(`street.resume(); street.jump(0.62)`);
     await page.until(`street.asides().every((a) => a.id !== 'Dax')`, 'and the street forgot');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The children of a big school go to the park on its bus (owner, 2026-12-18: "The kids all go to the park after school, but they currently ALL WALK, even those that go to a big school").
+test('a child of a big school who goes to the park rides the school bus there, steps off at the park, plays and walks home', async () => {
+  const app = await startOneSchool({ engine: 'typescript', port: 43266 });
+  const page = await openPage('http://127.0.0.1:43266/v2/street/');
+  const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    // Three students make the school big (the seed's setting here is 3): Donny, Dax and Tessa. Donny and Dax are friends, so they go to the park; Tessa has no friend.
+    await change(app, fact('state', 'Dax', 'attends', SPE), fact('state', 'Tessa', 'attends', SPE));
+    await page.until(`window.street && street.plan()?.schools.find((s) => s.big) && street.layout().players.size >= 2 && street.layout().buses.size === 1`, 'a big school with its bus, and two who go to the park');
+    const park = await page.run(`street.layout().park`);
+    const [pa, pb] = await page.run(`street.layout().buses.get(${JSON.stringify(SPE)}).afternoon.dwells.get('park')`);
+    const [, sb] = await page.run(`street.layout().buses.get(${JSON.stringify(SPE)}).afternoon.dwells.get('school')`);
+    assert.ok(pa > sb, 'the bus reaches the park after it leaves the school');
+    for (const who of ['Donny', 'Dax']) {
+      assert.equal((await at(who, 0.5)).mode, 'school');
+      const riding = await at(who, (sb + pa) / 2);
+      assert.equal(riding.mode, 'ride', `${who} rides the bus to the park, not walks`);
+      assert.equal(riding.bus, SPE);
+      assert.equal((await at(who, pa + 0.0005)).mode, 'walk', `${who} steps off at the park`);
+      const g = await page.run(`(() => { const g = street.layout().players.get(${JSON.stringify(who)}); return { t2: g.t2 }; })()`);
+      const p = await at(who, (pb + (0.735 - g.t2)) / 2);
+      assert.equal(p.mode, 'park', `${who} plays at the park`);
+      assert.ok(p.x >= park.x0 - 5 && p.x <= park.x0 + park.w + 5, `${who} is at the park (${p.x})`);
+      assert.equal((await at(who, 0.735 - g.t2 / 2)).mode, 'walk', `${who} walks home from it`);
+      assert.equal((await at(who, 0.78)).mode, 'home');
+    }
+    // Tessa has no friend: the bus takes her home, as before, and she never stands in the park.
+    assert.notEqual((await at('Tessa', (pb + 0.65) / 2)).mode, 'park');
   } finally { await page.close(); app.stop(); }
 });
