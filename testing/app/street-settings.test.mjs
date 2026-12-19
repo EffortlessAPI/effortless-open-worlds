@@ -438,3 +438,26 @@ test('the student count over a school is dark by day and white at night', async 
     assert.equal(await fill(), 'rgb(255, 255, 255)', 'white at night');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "Chat needs to go away clicking outside of it." A press in the street's frame (a page of its own, which told the stop's page nothing) left the chat open.
+test('the chat goes when the street, in its frame, is pressed', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 13 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 13}/v2/?stop=street`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`document.querySelector('.chat-open')`, 'the chat button');
+    await page.run(`document.querySelector('.chat-open').click()`);
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the chat open');
+    const inChat = await page.run(`(() => { const r = document.querySelector('.chat-pop').getBoundingClientRect(); return [r.left + r.width / 2, r.bottom - 30]; })()`);
+    await page.click(inChat[0], inChat[1]);                         // a press in the chat itself: its page has the focus now, as when somebody types
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(await page.run(`document.querySelector('.chat-pop').hidden`), false, 'a press inside the chat keeps it');
+    const at = await page.run(`(() => { const r = document.getElementById('stop-editor').getBoundingClientRect(); return [r.left + 40, r.top + 300]; })()`);
+    await page.run(`(() => { window.__pointer = 0; window.addEventListener('message', (e) => { if (e.data?.type === 'erb-pointer') window.__pointer++; }); return 1; })()`);
+    await page.click(at[0], at[1]);
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the chat gone after a press in the street');
+    // The street is a page of its own: like every framed page it says it was pressed, which is what closes the chat when the focus was already in a frame
+    // (no window loses its focus then, so the blur that closes it otherwise never comes).
+    await page.until(`window.__pointer > 0`, 'the street says to the page around it that it was pressed');
+  } finally { await page.close(); app.stop(); }
+});

@@ -1810,6 +1810,9 @@
     if (joinOpen && !e.target.closest('#street-join-pop, #street-join')) { joinOpen = false; renderJoin(); }
     if (linking && !e.target.closest('#link-menu')) closeLinkMenu();
   });
+  // Framed in a stop, the street tells the page around it that it was pressed, as every framed page does (admin-shared.js): that is what closes the chat and the Town panel
+  // when the focus was already in another frame, where no window loses its focus and nothing else says so.
+  if (window.parent !== window) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
   window.townStreet = {
     picked: () => picked, pick: (id) => pick(id),
     facts: () => Tools.facts(lastView), openFacts: (kind) => { factsOpen = kind ?? null; hoverFact = null; renderFacts(); }, pinFact: (key, on = true) => { if (on) pinned.add(key); else pinned.delete(key); renderFacts(); },
