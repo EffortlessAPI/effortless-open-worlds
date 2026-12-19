@@ -53,6 +53,7 @@ test('the explainer behind a conclusion is the town\'s own: a kind of fact added
     assert.match(said, /is person concluded/, 'the card is about the conclusion');
     assert.ok(!/is person = blank/.test(said), `and the value it came from is not blank either: ${said}`);
     assert.equal(await page.run(`window.__EFFORTLESS_EXPLAINER__.stamp`), after, 'the page holds the explainer the server serves');
+    console.log(`# what the card says behind "Person, concluded": ${said.slice(0, 400)}`);
 
     // The change taken back, the explainer is the one of before.
     await app.api('POST', '/api/edits/undo');

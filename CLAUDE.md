@@ -393,6 +393,12 @@ with `./start.sh` in the foreground (a detached one is refused by Postgres.app).
 restarted it. Until this date this file said never to test while the owner was using the app, and a session waited
 on him. This is about this machine only: a published stage is production and needs his yes.
 
+**An app a session starts has no chat** (2026-12-19). `./start.sh` run from a session's shell has no `ANTHROPIC_API_KEY`
+(the owner's terminal has it; a session never reads or sets it), so Discuss answers "ANTHROPIC_API_KEY is not set": that
+day a session restarted the owner's app while he was using the chat, and he had to start it again himself. `start.sh`
+says so when it starts without the key. When the owner is using the app, tell him the code is in and let him restart it
+from his terminal; restart it yourself only for your own checks, and say that its chat is off until he starts it.
+
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.

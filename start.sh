@@ -120,5 +120,11 @@ printf '%s\n' \
 # The server stays in the foreground: it reports each engine's state itself (a
 # missing database only switches the Postgres engine off), and a detached process
 # is refused by Postgres.app's client check on this kind of machine.
+# The conversation (Discuss) talks to a language model with a key the app reads from THIS shell's environment when a
+# message is sent. Started where there is none (a Claude session's shell has none: 2026-12-19, a session restarted the
+# owner's app and his chat answered "ANTHROPIC_API_KEY is not set"), everything else runs and Discuss does not: say so now.
+if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+  echo "NOTE: ANTHROPIC_API_KEY is not set in this shell. The app runs, but Discuss (the chat) will answer that there is no language model. Start it from a shell that has the key to use the chat." >&2
+fi
 cd "$PROJECT_ROOT/app"
 RULEBOOK_EDITOR_UI_PORT="$EDITOR_UI_PORT" CONCEPT_EDITOR_UI_PORT="$CONCEPT_EDITOR_UI_PORT" PORT="$PORT" exec node server.js
