@@ -1485,6 +1485,12 @@ async function changeTown(req, ops) {
       } else if (op.op === 'change') await rowChange(engine, table, key, { ...(op.values ?? {}), ...mine }, next);
       else if (table === 'Things') explainer.removeThings([key]);
       else if (table === 'Statements') ws.patch(table, key, { IsStated: false });            // (a fact is taken back, its candidate row stays)
+      else if (table === 'Properties') {
+        // A kind of fact goes with the facts stated with it (owner, 2026-12-19: "removing a property and its statements"), and the rows that name it.
+        for (const row of ws.rows('Statements').filter((r) => r.Property === key && r.IsStated)) ws.patch('Statements', row.StatementId, { IsStated: false });
+        ws.remove(table, key);
+        dropOrphans(ws, ['PropertyAxioms', 'VocabularyLinks', 'ScenarioPicks'].filter((n) => ws.tables[n]));
+      }
       else ws.remove(table, key);
       const synced = syncCandidates(ws, next.candidate);
       next.candidate = synced.nextSortOrder;

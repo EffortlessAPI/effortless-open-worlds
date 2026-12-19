@@ -63,7 +63,7 @@ export function createDiscuss({ actionsFor }) {
         const tool = tools.find((t) => t.name === use.name);
         let result, error = false;
         try { if (!tool) throw new Error(`There is no tool ${use.name}`); result = await tool.run(use.input || {}); } catch (e) { result = e.message; error = true; }
-        if (use.name !== 'describe_town') done.push({ tool: use.name, input: use.input, result: String(result), error });
+        if (!['describe_town', 'read_table'].includes(use.name)) done.push({ tool: use.name, input: use.input, result: String(result), error });
         results.push({ type: 'tool_result', tool_use_id: use.id, content: String(result), ...(error ? { is_error: true } : {}) });
       }
       convo.push({ role: 'user', content: results });

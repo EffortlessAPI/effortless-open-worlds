@@ -243,7 +243,7 @@ test('the rails: the conversation reads and writes the ontology\'s own tables, a
     assert.match(no.actions[0].result, /Nonsense/, 'the platform says what is wrong with the definition');
     assert.match(no.actions[1].result, /platform's own/);
     assert.match(no.actions[2].result, /not one of the ontology's tables/);
-    assert.match(no.actions[3].result, /nothing to stand on|attends/);
+    assert.match(no.actions[3].result, /attends/);
     assert.ok(refused.every((x) => x.is_error), 'and the model is told each failed');
     assert.equal(JSON.stringify((await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows), was, 'the definitions are as they were');
     assert.deepEqual(empty(await app.api('GET', '/api/town')), ['BremenHigh'], 'and the town still answers');
