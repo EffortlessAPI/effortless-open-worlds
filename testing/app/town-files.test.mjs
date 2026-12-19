@@ -29,7 +29,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in towns: each TownTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town']);
+  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town', 'transitive-town']);
   assert.deepEqual(TOWNS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default town');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json')).map((f) => f.replace('.town.json', '')).sort();
   assert.deepEqual(onDisk, TOWNS.map((t) => t.id).sort(), 'every town file of towns/ is a row of TownTemplates, and the other way round');
@@ -80,6 +80,9 @@ test('what the platform does not model is carried: a row marked so, its facts st
     const file = JSON.parse(fs.readFileSync(path.join(PROJECT, `towns/${id}.town.json`), 'utf8'));
     assert.deepEqual(off.map((kind) => file.uses[kind]), off.map(() => false), `${id} starts with ${off.join(', ')} off`);
   }
+  // (Transitive Town is about ancestors: it keeps that one kind in, and the other four out.)
+  const transitive = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/transitive-town.town.json'), 'utf8')).uses;
+  assert.deepEqual(off.map((kind) => transitive[kind]), off.map((kind) => kind === 'isAncestorOf'));
   // A carried kind the file says it uses arrives in.
   const using = townRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
   assert.equal(using.Properties.find((p) => p.PropertyId === 'teaches').IsOutOfOntology, false);
