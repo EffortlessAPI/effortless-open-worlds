@@ -70,6 +70,14 @@ test('the town\'s tables say the same on TypeScript, on Postgres and on the OWL 
     assert.ok(small.classes.some((c) => JSON.parse(c)[1] === 'BigSchool'), 'and every engine says a school is big');
     await ask('typescript', 'POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: size } }] });
 
+    // A class the town did not have, a kind of Person, and a newcomer stated to be one: the tables get the class (their fields change, so each
+    // engine's part is made for them), and every engine says he is one and concludes that he is a Person.
+    await ask('typescript', 'POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Mr. Carter' }, { op: 'class', label: 'Mechanic', subClassOf: 'Person' },
+      { op: 'state', subject: 'MrCarter', property: 'isA', object: 'Mechanic' }, { op: 'rule', rule: 'subclass', on: true }] });
+    const classed = await same('a class added and somebody stated to be one');
+    assert.ok(classed.classes.includes(JSON.stringify(['MrCarter', 'Mechanic', true, false])), 'every engine says he is a Mechanic, as stated');
+    assert.ok(classed.classes.includes(JSON.stringify(['MrCarter', 'Person', false, true])), 'and concludes that he is a Person: a Mechanic is a kind of Person');
+
     // The page of the Postgres stop: every table with its fields and values, and which engine computed them.
     for (const engine of ENGINES) {
       const view = await ask(engine, 'GET', '/api/tables/view');

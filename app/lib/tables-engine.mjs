@@ -32,6 +32,7 @@ import { parseHub, storedRows } from './hub.mjs';
 
 const run = promisify(execFile);
 const RULEBOOK = 'effortless-rulebook.rulebook.json';       // as the catalog's rulebook-to-ontology names what it writes
+const EXPLAINER = 'rulebook-explainer-dag';                 // as the catalog's rulebook-to-explainer-dag names the folder it writes
 const isTable = (t) => t && typeof t === 'object' && Array.isArray(t.schema);
 // What the tables' fields say, as one name: every table's fields with their formulas, and nothing of the rows.
 const fieldsHash = (model) => crypto.createHash('sha256')
@@ -165,6 +166,29 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
     return id === 'postgres' ? h.parts.get(id).then((sql) => database(h, sql)) : h.parts.get(id);
   }
 
+  // The explainer of the tables as they are (what a page's marks open: the rule behind a value and the values it came from). The build's
+  // while the fields are the build's; for any other set of fields, one the catalog writes for them the first time it is asked for, with
+  // the tables' generated TypeScript beside it, which its witness computes with: the layout the build's two explainer steps write.
+  // Until 2026-12-19 every town was explained by the build's, whose formulas know only the build's fields: behind "Person, concluded" of
+  // somebody who is one by a kind of fact added since, it said every value was blank.
+  // wait false: the folder when it is made, else null with the making begun (a page's files are not held up; its stamp.json is).
+  async function explainerOf(engine, { wait = true } = {}) {
+    const now = written && written.version === ws.version ? await written.promise : await tablesNow(engine);
+    const h = await homeFor(now.model, now.text);
+    if (!h.parts.has('explainer')) {
+      const part = generate(h, 'explainer', path.join(EXPLAINER, 'typescript', 'erb_sdk.ts'), ['rulebook-to-explainer-dag', '-p', 'languages=all'], async (folder) => {
+        const witness = path.join(folder, EXPLAINER, 'typescript');
+        fs.mkdirSync(witness, { recursive: true });
+        await effortless(['rulebook-to-typescript', '-i', `../../../${RULEBOOK}`], witness);
+      }).then((dir) => { h.explainer = dir; return dir; });
+      h.parts.set('explainer', part);
+      part.catch(() => h.parts.delete('explainer'));     // a making that failed is tried again by the next asker
+    }
+    if (wait) return h.parts.get('explainer');
+    h.parts.get('explainer').catch(() => {});            // (whoever waits for it is told why it failed)
+    return h.explainer ?? null;
+  }
+
   // The folder of the tables as they are now, with their rows laid for its engines.
   async function ready(engine) {
     const { model, text } = await tablesNow(engine);
@@ -208,6 +232,7 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   }
 
   return {
+    explainer: explainerOf,
     // The tables as they are now, as rulebook text (written once for the rows as they stand, and shared with what computes them).
     written: async (engine) => (await tablesNow(engine)).text,
     // The same, with the name of what their fields say (two writings with one name fit one database) and the rows they were written for.

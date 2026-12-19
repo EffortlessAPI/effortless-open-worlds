@@ -76,7 +76,7 @@
   const KINDS = {
     link: () => V.properties.filter((p) => p.PropertyKind === 'object').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'link', Property: p.PropertyId, Wording: p.Label, InverseWording: p.InverseWording ?? null, lineage: p.Lineage ?? null })),
     value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean' })),
-    class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id)).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
+    class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id)).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Label: c.label ?? c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
     defined: () => V.definitions.map((d) => ({ FactPatternId: `class:${d.ClassDefinitionId}`, Kind: 'defined', Property: typeProperty().PropertyId, ObjectClass: d.ClassDefinitionId, Wording: typeProperty().Label, SwitchField: d.SwitchField ?? null, Badge: d.Badge ?? null, PickGroup: d.PickGroup ?? null, row: d })),
     switch: () => V.rules.map((r) => ({ FactPatternId: `rule:${r.RuleId}`, Kind: 'switch', Property: r.RuleId, Wording: r.Label, description: r.Explanation ?? '', on: r.IsEnabled === true, IsAddition: r.IsAddition === true, RuleGlyph: r.Glyph ?? null, PickGroup: r.PickGroup ?? null, AxiomColumn: r.AxiomColumn ?? null, IsRequired: r.IsRequired === true })),
     setting: () => [...new Set(V.definitions.map((d) => d.MinCountFrom).filter((x) => !isBlank(x)).map((x) => String(x).split('.').pop()))].map((field) => ({ FactPatternId: `setting:${field}`, Kind: 'setting', ObjectField: field })),
@@ -1156,7 +1156,7 @@
     const id = row.id, isA = typeProperty();
     const classes = classesOf(id).map(({ c, state, at, rules }) => (state === 'defined'
       ? `<span class="chip defined" title="${esc(defineClass(c))}" data-defined="${esc(c.ObjectClass)}">${dag(at, at.holds, esc(className(c)))}<small>${esc(T('defined-tag'))}</small>${whyIcon(at, at.holds)}</span>`
-      : `<button type="button" class="chip ${state}" data-class="${esc(c.ObjectClass)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(state === 'concluded' && rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : T(`class-${state}`))}"${state === 'concluded' ? ruleAttr(rules) : ''}>${state === 'concluded' ? dag(at, at.concluded, esc(c.ObjectClass)) : esc(c.ObjectClass)}` +
+      : `<button type="button" class="chip ${state}" data-class="${esc(c.ObjectClass)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(state === 'concluded' && rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : T(`class-${state}`))}"${state === 'concluded' ? ruleAttr(rules) : ''}>${state === 'concluded' ? dag(at, at.concluded, esc(c.Label)) : esc(c.Label)}` +
       (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + (state === 'concluded' ? whyIcon(at, at.concluded) : state === 'stated' ? whyIcon(at, at.holds) : '') + '</button>')).join('');
 
     // The facts about this individual, grouped by the story each kind of fact belongs to (the rulebook's pick groups: Family, Friends and
@@ -1280,6 +1280,13 @@
     const X = window.EffortlessExplainer;
     if (!X) return;                                 // the page was opened without the explainer's script: the marks stay, unopened
     // (a table link in the explainer's card opens its window: its own routing, left alone, leaves THIS page, and the profile with it)
+    // The explainer is the one of the town as it is: a kind of fact added since the page loaded (or since the build) has other tables, and
+    // the server then serves another explainer, named by its stamp. It is taken in place before a mark opens and before it is handed the
+    // town's rows, so what a card says was computed by this town's own rules (owner, 2026-12-19: a card said every value behind "Person,
+    // concluded" was blank). A making that failed is said.
+    const served = (await api('GET', '/town-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
+    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) await X.refresh();
+    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this town's yet: asked again at the next look)
     if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
     X.setRows((await api('GET', '/api/tables/rows')).rows);
   }

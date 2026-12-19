@@ -207,10 +207,22 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   picture, the one world row, the classes, properties, rules and defined classes there are, the pages' catalogs and
   words. A page asks by property and by class and names no table. A change is said as what it is, `{ op: 'state' |
   'unstate', subject, property, object | value }`, `{ op: 'rule' | 'property', ..., on }`, `{ op: 'set', values }`,
-  `{ op: 'join', label, portrait }`, `{ op: 'leave', id }`: each is the stored rulebook's own operation (the ones her
+  `{ op: 'join', label, portrait }`, `{ op: 'class', label, subClassOf }`, `{ op: 'leave', id }`: each is the stored rulebook's own operation (the ones her
   Add fact form and rule switches use), all of a request in one write. What a page may `set` on the world row is
   what rows name: a street feature's switch, a defined class's switch and the setting it reads, and the `__meta__`
   list `street-settings`.
+- **What somebody is, is a class, and a class is a row anybody can add** (2026-12-19; owner: "let's make the 'isA' connected to a general
+  purpose, extendable class model"). Asked to say "Mr. Carter is a Mechanic", the conversation stated `isA` with a name that was no class: a
+  stray individual named Mechanic was made, the fact named it as a class, and the town's tables could not be written any more ("names a class
+  that is not a class"), so no page had a town to show. Now `stateFact` (`app/lib/explainer.mjs`), which every way of stating a fact ends
+  in, refuses a fact whose subject is no individual, whose object under the `type` property is no class, or whose object under a link is no
+  individual, in words, and the write is undone. A class is added with `explainer.classNamed` (`{ op: 'class', label, subClassOf }` of
+  `/api/town/edit`; the conversation's `add_class`, with `kind_of`): a `Things` row of `Kind` `class`, `IsCarried` true, exactly the row a
+  town file's class is laid as, so it goes out in the town's file again, is a chip on every card, a node on the graph, a class in the OWL and a
+  field of the tables, and the Subclass rule reads its `SubClassOf` on every engine. The street draws nothing for it: somebody who is one and
+  a Person is a person, and a thing that is only one is listed "In town, not drawn". A name typed for the object of "is a" is a class there is
+  (by name or id, whatever the case), never a newcomer. `node --test testing/app/discuss.test.mjs` and `testing/tables/tables-engines.test.mjs`
+  (the three engines on a town with a class added) hold it.
 - **The street is the first page on it** (`app/public/v2/street/`, served at `/v2/street/`; it was a page of the
   hand-written model's folder until this date). `plan.js` asks which links hold and who is of which class; it may name
   a property or a class (it is a page made for this town), never a table.
@@ -254,8 +266,17 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   or concluded) or `data-defined`, a value box `data-value`, the name `data-name`.
 - **The explainer of the town's tables** is `town-tables/explainer/` (the steps `towntablesexplainerdag` and
   `towntablesexplainertypescript`, served at `/town-tables/explainer/`): what the page's marks open, with the witness
-  computed from the tables' rows as they are (`GET /api/tables/rows`). It is made for the fields the build's tables
-  have: a kind of fact added while the app runs has no page in it until the next build.
+  computed from the tables' rows as they are (`GET /api/tables/rows`). **It is the explainer of the fields the town has
+  now** (2026-12-19): `town-tables/explainer/` while they are the build's; for any other set of fields (a kind of fact
+  or a class somebody added), `tablesEngine.explainer` has the catalog write one into `.run/tables-engine/<fields>/explainer/`
+  the first time it is asked for (`rulebook-to-explainer-dag`, and `rulebook-to-typescript` for its witness: the layout
+  of the two build steps), and the route `/town-tables/explainer` serves that one. A page's files are never held up by
+  the making (until it is made they are the build's); `stamp.json` waits for it and names it, the explainer takes the
+  newer one in place (its own way of following a build), and `explain()` in `graph.js` lets no mark open, and hands over
+  no rows, before the stamp the page holds is the one served. Until this date every town was explained by the build's
+  formulas over its own rows: behind "Person, concluded" of a newcomer who was one by the domain of a property the
+  conversation had just added, the card said "is person concluded = blank, is person = blank" (owner: "This feels
+  pretty big bug, no?"). `node --test testing/app/explainer-follows-the-town.test.mjs`.
 - **The small i after a fact IS the explainer's mark** (`whyIcon` in `graph.js`, `.why-icon` in `style.css`): the
   explainer puts its own mark inside the icon and the stylesheet lays it, unseen, over the whole icon, so the icon is
   what is pointed at. Until 2026-12-18 the icon only sat beside a much smaller mark, and on camera it took the owner
@@ -1003,8 +1024,8 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   `Friendships.MirrorIsConcluded` does for friends), so Tessa's card does not say "is sibling of Donny" yet. `testing/app/other-links.test.mjs`.
 - **Discuss is a conversation that changes the town, and a button, not a stop** (owner, 2026-12-10: "back to 10 tabs + a chat icon on the right"; it was stop 11 for a day). `chatButton` in `admin-shared.js` ends the second row of the band on every page of `/v2/` and opens a small panel under it holding `v2/stop-discuss.html?frame=editor`; the panel goes on a click anywhere else (another frame tells the page with `erb-pointer`, as every framed page does; the window losing focus and Escape do too) and comes back with the conversation, which the page keeps loaded and the tab keeps (`sessionStorage`). Its words are `chat-*` in `PageTexts`. A stop's hover is `Label: Shows`, so a stop that is only its number when the band narrows still says its whole name. `testing/app/discuss.test.mjs` drives it with real clicks. (owner, 2026-12-10: "we talk to the chatbot about the
   conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the panel's page; `POST /api/discuss` (`lib/discuss.mjs`) runs a
-  language model with seven tools (describe the town; state or unstate a fact; switch a rule; add a person; add a property for people
-  or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
+  language model with eight tools (describe the town; state or unstate a fact; switch a rule; add a person; add a class; add a property
+  for people or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
   `switchFact`, `switchRule`, `addThing`, `concepts.edit` addColumn, `town.edit`) and each is one `write()`, so what the chat did is
   undone and saved like any other change; the model decides nothing the pages cannot. **The model is reached with
   `ANTHROPIC_API_KEY` from the app's environment, read when a message is sent (owner's explicit yes, 2026-12-10)**; a missing key is

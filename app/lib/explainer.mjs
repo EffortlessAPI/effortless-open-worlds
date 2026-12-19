@@ -218,10 +218,47 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { thing, created: true };
   }
 
+  // The classes there are, and one of them by what a reader typed: its name or its id, whatever the case.
+  const classes = () => ws.rows('Things').filter((thing) => thing.Kind === 'class');
+  function classSaid(text) {
+    const k = String(text ?? '').trim().toLowerCase();
+    return classes().find((c) => String(c.Label).toLowerCase() === k || String(c.ThingId).toLowerCase() === k) ?? null;
+  }
+  const notAClass = (text) => new Error(`"${text}" is not a class of this town. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
+
+  // A class a reader adds: a row like the ones a town file brings (townfile.mjs: Kind class, carried with the town, and so written into its
+  // file again), optionally a kind of another class (SubClassOf, which the Subclass rule reads). Somebody is stated to be one like any
+  // other class. A name that is taken, by a class or by somebody in town, is refused.
+  function classNamed(label, { subClassOf = null } = {}) {
+    const name = String(label ?? '').trim();
+    if (!name) throw new Error('A class needs a name');
+    const id = name.replace(/[^A-Za-z0-9]+/g, '');
+    if (!/^[A-Za-z]/.test(id)) throw new Error(`"${name}" cannot name a class: a class's name starts with a letter`);
+    if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this town`);
+    const taken = ws.rows('Things').find((thing) => thing.Label === name || thing.ThingId === id);
+    if (taken) throw new Error(`${taken.Label} is somebody or something in town; a class cannot take the name`);
+    let broader = null;
+    if (subClassOf != null && String(subClassOf).trim() !== '') {
+      broader = classSaid(subClassOf);
+      if (!broader) throw notAClass(subClassOf);
+    }
+    const order = Math.max(0, ...ws.rows('Things').map((thing) => Number(thing.SortOrder) || 0)) + 1;
+    return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });
+  }
+
   // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook
   // has no row for yet gets its rows, the fact joins the list and is switched on. next is
   // nextNumbers(), read before anything changed; it is moved on, so several facts can follow.
+  // What somebody is, is a class, and a link is to somebody or something in town: a fact that names anything else is refused here, whoever
+  // asks for it, because the town's tables cannot be written from one (owner, 2026-12-19: "Mr. Carter is a Mechanic", Mechanic no class).
   function stateFact(next, subjectId, prop, objectId, value) {
+    const about = ws.need('Things', subjectId);
+    if (about.Kind !== 'individual') throw new Error(`${about.Label} is a ${about.Kind}, not somebody or something in town: a fact is stated of an individual`);
+    if (objectId != null) {
+      const object = ws.need('Things', objectId);
+      if (prop.PropertyKind === 'type' && object.Kind !== 'class') throw notAClass(object.Label);
+      if (prop.PropertyKind !== 'type' && object.Kind !== 'individual') throw new Error(`${object.Label} is a ${object.Kind}, not somebody or something in town: "${prop.Label}" links two individuals`);
+    }
     const id = `${subjectId}|${prop.PropertyId}|${objectId ?? value}`;
     let candidates = null;
     if (!ws.get('Statements', id)) {
@@ -257,9 +294,12 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       o = integerValue(o0);
       if (o === null) return { added: false, message: fill(text('integer-error'), { field: prop.InputName }) };
     }
+    // What somebody is, is one of the classes there are (by name or id): a name that is none is refused before anybody is made.
+    const cls = prop.PropertyKind === 'type' ? classSaid(o) : null;
+    if (prop.PropertyKind === 'type' && !cls) throw notAClass(o);
     const next = await nextNumbers(engine);
     const subj = thingNamed(s);
-    const obj = literal ? null : thingNamed(o);
+    const obj = literal ? null : (cls ? { thing: cls } : thingNamed(o));
     const { candidates } = stateFact(next, subj.thing.ThingId, prop, literal ? null : obj.thing.ThingId, literal ? o : null);
     const message = prop.CurrentValueWording ? fill(text('form-replaced'), { subject: s, kind: prop.CurrentValueWording, value: o }) : '';
     return { added: true, message, candidates };
@@ -275,5 +315,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, classSaid, stateFact, nextNumbers, text };
 }

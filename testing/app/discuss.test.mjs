@@ -61,7 +61,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
       'what was done is listed, the one that failed as a failure, and the reading of the town is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 7 && /one town/.test(model.seen[0].body.system));
+    assert.ok(model.seen[0].body.tools.length === 8 && /one town/.test(model.seen[0].body.system));
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
@@ -101,6 +101,62 @@ test('a link the conversation adds can be symmetric: the symmetric rule conclude
     assert.ok(page.facts.some((f) => f.statement_id === 'Donny|isCousinOf|Tessa' && f.is_in_effect), 'the stated link');
     assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Tessa|isCousinOf|Donny'), 'and the symmetric rule concludes the other direction');
     assert.ok(page.edges.some((e) => e.statement_id === 'Tessa|isCousinOf|Donny' && e.is_conclusion), 'which the graph draws');
+  } finally { app.stop(); model.stop(); }
+});
+
+// (Owner, 2026-12-19: asked to say "Mr. Carter is a Mechanic", the conversation stated isA with a name that was no class. A stray individual named
+// Mechanic was made, the fact named it as a class, and the town's tables could no longer be written: "MrCarter|isA|Mechanic names a class that is
+// not a class". The conversation had no way to add a class.)
+test('what somebody is, is a class: a name that is no class is refused in words and changes nothing, and a class is added like a property is', async () => {
+  let refusal = null, described = null;
+  const model = await fakeModel((req) => {
+    const results = lastResults(req), ids = results.map((r) => r.tool_use_id);
+    const said = req.messages[0].content;
+    if (/^Mr\. Carter is a mechanic/.test(said)) {
+      if (!results.length) return calls(use('c1', 'state_fact', { subject: 'Mr. Carter', property: 'isA', object: 'Mechanic' }));
+      refusal = results[0];
+      return says('Mechanic is not a class here.');
+    }
+    if (!results.length) return calls(use('c2', 'add_class', { name: 'Mechanic', kind_of: 'Person' }));
+    if (ids.includes('c2')) return calls(use('c3', 'state_fact', { subject: 'Mr. Carter', property: 'isA', object: 'Mechanic' }), use('c4', 'switch_rule', { rule: 'subclass', on: true }));
+    if (ids.includes('c3')) return calls(use('c5', 'describe_town', {}));
+    described = JSON.parse(results[0].content);
+    return says('Mr. Carter is a Mechanic.');
+  });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  try {
+    const before = await app.api('GET', '/api/town');
+    // The name is no class: nothing is stated, nobody is made, and the town still answers.
+    const no = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Mr. Carter is a mechanic' }] });
+    assert.deepEqual(no.actions.map((a) => [a.tool, a.error]), [['state_fact', true]], JSON.stringify(no.actions));
+    assert.match(no.actions[0].result, /Mechanic/, 'the refusal names what was typed');
+    assert.match(no.actions[0].result, /not a class/, 'says it is no class');
+    assert.match(no.actions[0].result, /add_class/, 'and how the conversation adds one');
+    assert.equal(refusal.is_error, true, 'the model is told it failed');
+    const still = await app.api('GET', '/api/town');
+    assert.deepEqual(still.individuals.map((i) => i.id), before.individuals.map((i) => i.id), 'nobody was made: not Mr. Carter, and no individual named Mechanic');
+    assert.deepEqual(still.classes.map((c) => c.id), before.classes.map((c) => c.id), 'and no class');
+    // The class is added, as a kind of Person, and then somebody is one.
+    const yes = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Add a class Mechanic, a kind of Person, and say Mr. Carter is one.' }] });
+    assert.deepEqual(yes.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(yes.actions));
+    assert.match(yes.actions[0].result, /Mechanic/, 'what was added is said');
+    assert.ok(described.classes.some((c) => c.id === 'Mechanic' && c.kind_of === 'Person'), 'the model is told the classes there are: ' + JSON.stringify(described.classes));
+    const town = await app.api('GET', '/api/town');
+    const cls = town.classes.find((c) => c.id === 'Mechanic');
+    assert.ok(cls && cls.carried === true && cls.subClassOf === 'Person', 'the class is a row of the town, carried with it, a kind of Person: ' + JSON.stringify(cls));
+    assert.ok(town.individuals.some((i) => i.id === 'MrCarter') && !town.individuals.some((i) => i.label === 'Mechanic'), 'Mr. Carter is in town, and Mechanic is nobody');
+    assert.ok(town.isA.some((m) => m.individual === 'MrCarter' && m.class === 'Mechanic' && m.stated), 'the town\'s tables say he is a Mechanic, as stated');
+    assert.ok(town.isA.some((m) => m.individual === 'MrCarter' && m.class === 'Person' && m.concluded && !m.stated), 'and conclude that he is a Person, because a Mechanic is a kind of Person');
+    // The pages' own way says the same: the object of "is a" is a class, of a link somebody in town; a class is a change of its own.
+    const edit = (...ops) => app.api('POST', '/api/town/edit', { ops });
+    await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isA', objectNamed: 'Plumber' }), /Plumber.*not a class/s);
+    await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isA', object: 'Donny' }), /Donny.*not a class/s);
+    await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isParentOf', object: 'Mechanic' }), /Mechanic is a class/);
+    await assert.rejects(() => edit({ op: 'class', label: 'Mechanic' }), /already/);
+    await assert.rejects(() => edit({ op: 'class', label: 'Donny' }), /Donny/);
+    const after = (await edit({ op: 'class', label: 'Plumber' }, { op: 'state', subject: 'Dax', property: 'isA', object: 'Plumber' })).view;
+    assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a class added from a page, and somebody stated to be one');
+    assert.ok(!after.individuals.some((i) => /Plumber|Mechanic/.test(i.label)), 'still nobody by a class\'s name');
   } finally { app.stop(); model.stop(); }
 });
 

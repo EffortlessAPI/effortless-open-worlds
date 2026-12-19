@@ -1172,6 +1172,7 @@ const discuss = createDiscuss({
         const page = await explainer.page(engine), t = await townNow(req);
         return JSON.stringify({
           individuals: t.individuals.map((i) => ({ id: i.id, name: i.label, classes: [...new Set(t.isA.filter((m) => m.individual === i.id).map((m) => m.class))] })),
+          classes: t.classes.map((c) => ({ id: c.id, name: c.label, ...(c.subClassOf ? { kind_of: c.subClassOf } : {}) })),
           stated_facts: page.facts.filter((f) => f.is_in_effect).map((f) => ({ id: f.statement_id, sentence: sentence(f) })),
           rules: [...page.rules, ...page.addedRules].map((r) => ({ id: r.rule_id, name: r.label, on: r.is_enabled, says: r.explanation })),
           concluded: [...t.links.filter((l) => l.concluded && !l.stated).map((l) => `${l.subject}|${l.property}|${l.object}`), ...t.isA.filter((m) => m.concluded && !m.stated).map((m) => `${m.individual}|isA|${m.class}`)],
@@ -1182,12 +1183,22 @@ const discuss = createDiscuss({
       },
       stateFact: ({ subject, property, object }) => write(async () => {
         const named = (x) => ws.get('Things', x)?.Label ?? x;      // an id from describe_town is as good as a name
+        // What somebody is, is a class there is: a name that is none is refused, with how the conversation adds one.
+        if (ws.get('Properties', property)?.PropertyKind === 'type' && !explainer.classSaid(object)) {
+          throw new Error(`"${object}" is not a class of this town (the classes are: ${ws.rows('Things').filter((x) => x.Kind === 'class').map((x) => x.Label).join(', ')}). Nothing was stated. To make it a class, call add_class first, then state the fact again.`);
+        }
         const r = await explainer.addFact(engine, { subject: named(subject), property, object: ws.get('Properties', property)?.PropertyKind === 'datatype' ? object : named(object) }, { anyProperty: true });
         return r.added ? `Stated: ${subject} ${ws.get('Properties', property).Label} ${object}${r.message ? ` (${r.message})` : ''}` : (r.message || 'Nothing was stated: a fact needs a subject, a property and an object, and a thing cannot be linked to itself');
       }),
       unstateFact: ({ statement_id }) => write(async () => { await explainer.switchFact(engine, statement_id, false); return `Switched off: ${statement_id}`; }),
       switchRule: ({ rule, on }) => write(async () => { explainer.switchRule(rule, on); return `The ${rule} rule is ${on ? 'on' : 'off'}`; }),
       addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
+      // A class the town did not have, optionally a kind of another class: the pages' own change (changeTown, op class).
+      addClass: ({ name, kind_of }) => write(async () => {
+        await changeTown(req, [{ op: 'class', label: name, subClassOf: kind_of }]);
+        const made = explainer.classSaid(name), isA = ws.rows('Properties').find((p) => p.PropertyKind === 'type');
+        return `Added the class ${made.Label}${made.SubClassOf ? ` (a kind of ${ws.need('Things', made.SubClassOf).Label})` : ''}: say somebody is one with state_fact, property ${isA.PropertyId}, object ${made.Label}`;
+      }),
       addProperty: ({ label, type, applies_to, symmetric, transitive }) => write(async () => {
         const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
         const home = applies_to === 'school' ? 'School' : 'Person';
@@ -1390,7 +1401,10 @@ async function changeTown(req, ops) {
       return thing.ThingId;
     };
     if (!literal && op.object == null && op.objectNamed == null) throw new Error(`${prop.Label} is said of somebody or something in town: send object`);
-    const subject = individual(op.subject), object = literal ? null : (op.object != null ? ws.need('Things', String(op.object)).ThingId : named(op.objectNamed));      // (the object of is a is a class)
+    // (the object of is a is a class: one there is, by its id, or by its name when a reader typed it; never a newcomer. stateFact holds both ends.)
+    const isClass = prop.PropertyKind === 'type';
+    const typed = () => { const c = explainer.classSaid(op.objectNamed); if (!c) throw new Error(`"${String(op.objectNamed ?? '').trim()}" is not a class of this town: add the class first ({ op: 'class', label })`); return c.ThingId; };
+    const subject = individual(op.subject), object = literal ? null : (op.object != null ? ws.need('Things', String(op.object)).ThingId : (isClass ? typed() : named(op.objectNamed)));
     if (!literal && object === subject) throw new Error(`${prop.Label} is said of two different individuals`);
     return { prop, subject, object, value };
   };
@@ -1416,6 +1430,11 @@ async function changeTown(req, ops) {
       if (thing.Kind !== 'individual') throw new Error(`${label} is a ${thing.Kind} of the rulebook; an individual cannot take its name`);
       if (created) next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
       if (op.portrait != null) ws.patch('Things', thing.ThingId, { Portrait: ws.need('Portraits', String(op.portrait)).PortraitId });
+    } else if (op.op === 'class') {
+      // A class the town did not have (explainer.classNamed: a row like the ones a town file brings, optionally a kind of another class);
+      // somebody is then stated to be one like any other class.
+      explainer.classNamed(op.label, { subClassOf: op.subClassOf });
+      next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
     } else if (op.op === 'rename') {
       const label = String(op.label ?? '').trim();
       if (!label) throw new Error('A name cannot be blank');
@@ -1434,7 +1453,7 @@ async function changeTown(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, rename, portrait, picture or leave`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, class, rename, portrait, picture or leave`);
   }
 }
 app.post('/api/town/edit', route((req) => write(async () => { await changeTown(req, req.body?.ops); return { view: await townNow(req) }; })));
@@ -2194,7 +2213,24 @@ app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 app.use('/concept-rulebook', express.static(path.join(PROJECT, 'concept-rulebook'), { maxAge: 0 }));
 // The explainer of the town's tables (the build steps towntablesexplainerdag and towntablesexplainertypescript): what the graph
 // beside a stop and a card open behind a concluded fact. It is made for the fields the build's tables have.
-app.use('/town-tables/explainer', express.static(path.join(PROJECT, 'town-tables', 'explainer'), { maxAge: 0 }));
+// The explainer of the town's tables is the one for the fields the town has NOW (tablesEngine.explainer): the build's while they are the
+// build's, else one the catalog writes for them. A page's files are never held up by the making: until it is made they are the build's,
+// and stamp.json, which the explainer asks whenever a card opens and the page asks before it lets a mark open, waits for the making and
+// then names it, so the page takes the town's own explainer in place (the explainer's own way of following a build). A making that
+// failed is said by stamp.json, in words.
+const explainerFolders = new Map();
+const servedFrom = (dir) => { if (!explainerFolders.has(dir)) explainerFolders.set(dir, express.static(dir, { maxAge: 0 })); return explainerFolders.get(dir); };
+app.use('/town-tables/explainer', async (req, res, next) => {
+  const stamp = /\/stamp\.json$/.test(req.path);
+  try {
+    const dir = await tablesEngine.explainer(engineOf(req), { wait: stamp });
+    servedFrom(dir ?? path.join(PROJECT, 'town-tables', 'explainer'))(req, res, next);
+  } catch (e) {
+    // (the files are only what the page starts from; what cannot be made is said by stamp.json, which the page asks before a mark opens)
+    if (!stamp) return servedFrom(path.join(PROJECT, 'town-tables', 'explainer'))(req, res, next);
+    res.status(500).json({ error: `The explainer of this town's tables could not be made: ${e.message}` });
+  }
+});
 // (the tables as the build wrote them from version 1: what the rulebook file page shows as "the file as saved")
 app.get('/town-tables/effortless-rulebook.rulebook.json', (req, res) => res.sendFile(path.join(PROJECT, 'town-tables', 'effortless-rulebook.rulebook.json')));
 // (the street was a page of the hand-written model's folder until 2026-12-18: an address of before goes to where it is now, a page of the app)
