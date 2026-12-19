@@ -31,16 +31,23 @@ test('a copy answers the site that started it and the browser that site gave a t
   try {
     const bare = await fetch(`${copyAt(PORT)}/api/town`);
     assert.equal(bare.status, 403, 'a stranger is refused');
-    assert.equal((await fetch(`${copyAt(PORT)}/v2/`)).status, 403, 'its pages too');
+    // (the app's own pages and scripts are code, open to anybody: a page loads before it can show its ticket; everything that reads or changes the town is closed)
+    assert.equal((await fetch(`${copyAt(PORT)}/v2/`)).status, 200, 'its pages are code, open');
+    for (const url of ['/api/town', '/api/town/saved', '/town-tables/effortless-rulebook.rulebook.json', '/rulebook/effortless-rulebook.json', '/editor/ontology/', '/town-tables/explainer/rulebook-explainer-dag/embedded-graph.js']) {
+      assert.equal((await fetch(copyAt(PORT) + url)).status, 403, `${url} needs the ticket`);
+    }
+    assert.equal((await fetch(`${copyAt(PORT)}/v2/..%2f..%2fserver.js`)).status, 403, 'and nothing outside the public folder is open');
     assert.equal((await fetch(`${copyAt(PORT)}/api/health`)).status, 200, 'but it says it is up');
     assert.equal((await fetch(`${copyAt(PORT)}/v2/?ticket=not-the-ticket-not-the-ticket-000`, { redirect: 'manual' })).status, 403, 'a wrong ticket is refused');
     const shown = await fetch(`${copyAt(PORT)}/v2/?stop=street&ticket=${TICKET}`, { redirect: 'manual' });
-    assert.equal(shown.status, 302, 'the ticket is taken');
-    assert.equal(shown.headers.get('location'), '/v2/?stop=street', 'and is not left in the address');
+    assert.equal(shown.status, 200, 'the page is shown with the ticket in its address: the page takes it (public/ticket.js), and is not sent away');
     const cookie = shown.headers.get('set-cookie');
     assert.match(cookie, /^town=the-browser-shows-this-ticket-0001; Path=\/; HttpOnly; SameSite=Lax$/, 'kept as a cookie the page cannot read');
     const page = await fetch(`${copyAt(PORT)}/api/town`, { headers: { cookie: cookie.split(';')[0] } });
     assert.equal(page.status, 200, 'the browser with the ticket is answered');
+    // A browser that keeps no cookie for another site (Safari, an iPhone; owner, 2026-12-19) says the ticket in a header instead.
+    assert.equal((await fetch(`${copyAt(PORT)}/api/town`, { headers: { 'X-Town-Ticket': TICKET } })).status, 200, 'the ticket in a header is answered with no cookie at all');
+    assert.equal((await fetch(`${copyAt(PORT)}/api/town`, { headers: { 'X-Town-Ticket': 'not-the-ticket-not-the-ticket-000' } })).status, 403, 'a wrong one is not');
     assert.equal(page.headers.get('content-security-policy'), `frame-ancestors 'self' ${FRONT}`, 'and only the front may frame it (and the copy its own pages: a stop frames the street and the graph)');
     assert.equal((await fetch(`${copyAt(PORT)}/api/town`, { headers: { 'X-Town-Token': 'not-the-token-not-the-token-000000000' } })).status, 403);
     assert.ok((await peopleOf(PORT)).length > 0, 'the front is answered');
@@ -119,6 +126,28 @@ test('inside the page that shows it: the copy\'s header has no versions to go to
     assert.equal((await asFront(PORT + 3, 'POST', '/api/town-admin/save', { name: 'No chain' })).version, 2);
     await page.until(`window.told.some((m) => m.type === 'town-saved' && m.version === 2)`, 'the page around the copy told of the Save');
     assert.deepEqual((await told()).filter((m) => m.type === 'town-saved'), [{ type: 'town-saved', version: 2 }], 'told once');
+  } finally { await page.close(); front.close(); app.stop(); }
+});
+
+// Owner, 2026-12-19: the town opened on his laptop and answered "This town is not open to you: open it from your houses" on his phone. A browser that keeps no cookie for
+// a site inside another site (Safari, every browser on an iPhone) never sent the cookie back. Here the front is 127.0.0.1 and the copy localhost: two sites, so the
+// cookie (SameSite=Lax, over http) is not sent in the frame, as on the phone. The page must still work, by the ticket it keeps itself and says in a header.
+test('inside a page of another site, with no cookie sent back, the copy still works: the page says its ticket in a header', async () => {
+  const OTHER = `http://127.0.0.1:${FRONT_PORT}`;
+  const app = await startApp({ engine: 'typescript', port: PORT + 5, env: { ...env, TOWN_FRONT_ORIGIN: OTHER } });
+  const front = http.createServer((req, res) => {
+    res.setHeader('content-type', 'text/html');
+    res.end(`<!doctype html><title>front</title><script>window.told = []; addEventListener('message', (e) => { if (e.origin === '${copyAt(PORT + 5)}') told.push(e.data); });</script>
+      <iframe id="town" style="width:1300px;height:800px" src="${copyAt(PORT + 5)}/v2/?stop=street&ticket=${TICKET}"></iframe>`);
+  });
+  await new Promise((r) => front.listen(FRONT_PORT, '127.0.0.1', r));
+  const page = await openPage(`${OTHER}/`);
+  try {
+    await page.size(1400, 900);
+    await page.until(`document.getElementById('town')`, 'the frame');
+    await asFront(PORT + 5, 'POST', '/api/rules/chain/switch', { on: false });
+    assert.equal((await asFront(PORT + 5, 'POST', '/api/town-admin/save', { name: 'No chain' })).version, 2);
+    await page.until(`window.told.some((m) => m.type === 'town-saved' && m.version === 2)`, 'the page around the copy told of the Save: the copy\'s own page asked its town, with no cookie, and was answered');
   } finally { await page.close(); front.close(); app.stop(); }
 });
 

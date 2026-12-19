@@ -277,6 +277,14 @@ if (ENGINE_ONLY && LAUNCH.start) throw new Error('The tests\' one town (RUN_AS=e
 // (the front runs no town of its own, so it has no rulebook editors to pass requests on to)
 if (FRONT && LAUNCH.start) app.use('/editor', (req, res) => res.status(404).type('text/plain').send('The rulebook editors are inside a town: open a house.'));
 const sameText = (a, b) => typeof a === 'string' && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const CLOSED_TO_STRANGERS = /^\/(api|editor|town-tables|concept-rulebook|rulebook|effortless-xlsx|rulebook-explainer-dag)(\/|$)/;
+// A path that is a file (or a folder's index) of the app's own public folder, and nothing else (no way out of it).
+const inPublic = (urlPath) => {
+  const root = path.join(HERE, 'public');
+  const file = path.join(root, decodeURIComponent(urlPath).replace(/^\/(v1\/)?/, ''));
+  if (file !== root && !file.startsWith(root + path.sep)) return false;
+  try { const st = fs.statSync(file); return st.isFile() || (st.isDirectory() && fs.existsSync(path.join(file, 'index.html'))); } catch { return false; }
+};
 const fromFront = (req) => AS_TOWN && sameText(req.get('X-Town-Token'), TOWN.token);
 if (AS_TOWN) {
   app.use((req, res, next) => {
@@ -286,13 +294,17 @@ if (AS_TOWN) {
     if (typeof req.query.ticket === 'string') {
       if (!sameText(req.query.ticket, TOWN.ticket)) return res.status(403).type('text/plain').send('This town is not open to you.');
       // Inside the front's page the copy is another site: there a cookie is kept only when it is partitioned to that page (and sent over https).
+      // Safari and every browser on an iPhone keep none at all, so the cookie is not what the town depends on (owner, 2026-12-19: it opened on a laptop and answered "This town
+      // is not open to you" on a phone): the page keeps the ticket itself (public/ticket.js: sessionStorage) and says it in a header with every request it makes. The ticket stays
+      // in the address for that script to take; it is not redirected away.
       res.setHeader('Set-Cookie', `town=${TOWN.ticket}; Path=/; HttpOnly; ${secure ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax'}`);
-      const url = new URL(req.originalUrl, 'http://copy');
-      url.searchParams.delete('ticket');
-      return res.redirect(url.pathname + url.search);
+      return next();
     }
     const kept = (req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).find(([k]) => k === 'town')?.[1];
-    if (sameText(kept, TOWN.ticket)) return next();
+    if (sameText(kept, TOWN.ticket) || sameText(req.get('X-Town-Ticket'), TOWN.ticket)) return next();
+    // The app's own pages and scripts are code every site serves: they say nothing of the town, so they are open, and a page loads before it can show its ticket in a header
+    // (a script tag sends none). What reads or changes the town (/api, the editors, the town's tables and files) needs the ticket.
+    if ((req.method === 'GET' || req.method === 'HEAD') && !CLOSED_TO_STRANGERS.test(req.path) && inPublic(req.path)) return next();
     return res.status(403).type('text/plain').send('This town is not open to you: open it from your houses.');
   });
   // The front shows this copy in a frame of its own page, and nobody else may. (The copy's own pages frame each other too: a stop holds the street and the

@@ -37,7 +37,7 @@ async function signedIn(port, email, { join = true } = {}) {
 // The browser's side of a copy: the ticket in the address the front gave is taken once.
 async function inCopy(url) {
   const v = visitor(new URL(url).origin), u = new URL(url);
-  assert.equal((await v.ask('GET', u.pathname + u.search)).status, 302, 'the copy takes the ticket');
+  assert.equal((await v.ask('GET', u.pathname + u.search)).status, 200, 'the copy takes the ticket (the page keeps it itself: public/ticket.js) and shows its page');
   return v;
 }
 const people = async (copy) => (await copy.ok('GET', '/api/town?backend=typescript')).individuals.map((r) => r.id);

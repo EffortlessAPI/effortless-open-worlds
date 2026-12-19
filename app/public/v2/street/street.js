@@ -361,9 +361,25 @@
     pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
   }
   // An empty school or building (the town's EmptyBuilding) has its windows boarded up: two planks of light wood across each (owner, 2026-12-19: "The boards should be a lighter color").
-  const boardUp = (g, x, y, w, h) => {          // crossed: an X of two planks over the window (owner: "And crossed")
-    mk('line', { class: 'board', x1: x - 2, y1: y - 1, x2: x + w + 2, y2: y + h + 1, stroke: '#e2bd84', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
-    mk('line', { class: 'board', x1: x + w + 2, y1: y - 1, x2: x - 2, y2: y + h + 1, stroke: '#d3a96a', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
+  // Planks hammered over a window, haphazard and uneven (owner, 2026-12-19: "make them not an exact X, it should be more haphazard and not even so that it looks like they were
+  // hammered up"; "the boards on the building need to be a different color than the house"): three or four planks at different slants, lengths and thicknesses, each sticking out
+  // a little differently, in a weathered silver-grey that no wall of the street is, with a nail at each end. The same window always gets the same planks (from where it is).
+  const boardUp = (g, x, y, w, h) => {
+    let seed = Math.floor(x * 31 + y * 17 + w * 7) % 2147483647 || 1;
+    const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+    const jit = (n) => (rnd() - 0.5) * 2 * n;
+    const greys = ['#b9c1c4', '#a6aeb2', '#c7cdd0', '#9fa8ac'];
+    const count = 3 + (rnd() > 0.55 ? 1 : 0);
+    for (let k = 0; k < count; k++) {
+      const down = k % 2 === 0, third = (k + 0.5) / count;
+      const x1 = x - 3 + jit(2.5), x2 = x + w + 3 + jit(2.5);
+      const y1 = y + h * third - h * 0.45 + jit(4), y2 = y + h * third + h * 0.45 + jit(4);
+      const [ya, yb] = down ? [y1, y2] : [y2, y1];
+      const planks = mk('g', { class: 'board' }, g), width = 3.6 + rnd() * 2.6;
+      mk('line', { x1, y1: ya, x2, y2: yb, stroke: '#2b3036', 'stroke-width': width + 1.4, 'stroke-linecap': 'butt', opacity: 0.35 }, planks);           // its shadow
+      mk('line', { x1, y1: ya, x2, y2: yb, stroke: greys[Math.floor(rnd() * greys.length)], 'stroke-width': width, 'stroke-linecap': 'butt' }, planks);
+      for (const [nx, ny] of [[x1 + (x2 - x1) * 0.08, ya + (yb - ya) * 0.08], [x1 + (x2 - x1) * 0.92, ya + (yb - ya) * 0.92]]) mk('circle', { cx: nx, cy: ny, r: 0.9, fill: '#3a3f45' }, planks);
+    }
   };
   // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
   const STRUCTURES = {
