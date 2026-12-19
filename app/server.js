@@ -1223,19 +1223,22 @@ const discuss = createDiscuss({
         const now = explainer.classSaid(label ?? cls);
         return `${now.Label} is ${now.SubClassOf ? `a kind of ${ws.need('Things', now.SubClassOf).Label}` : 'a kind of nothing'} now`;
       }),
-      addProperty: ({ label, type, applies_to, symmetric, transitive }) => write(async () => {
+      // A kind of fact, said of any class or of none (owner, 2026-12-19: "Remove this limit": applies_to took only person or school): a row of Properties
+      // like any other, written by the rails, so the town is computed with it before it is kept.
+      addProperty: ({ label, type, applies_to, range, symmetric, transitive }) => write(async () => {
         const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
-        const home = applies_to === 'school' ? 'School' : 'Person';
-        // Symmetric and transitive are what a link of many people can be (a column holds one current value): such a link is a
-        // property of its own with a table of facts, and the two are its attributes, the checkboxes of the concept form.
-        const traits = { ...(symmetric ? { IsSymmetric: true } : {}), ...(transitive ? { IsTransitive: true } : {}) };
-        if (Object.keys(traits).length) {
-          if (type !== 'link') throw new Error('Only a link between individuals can be symmetric or transitive');
-          await concepts.edit(engine, [{ op: 'addProperty', name: id, label, subject: home, object: 'Things' }, { op: 'patch', table: 'ERBTables', key: id, values: traits }]);
-          return `Added the property ${id} ("${label}"), a link${symmetric ? ' that is symmetric' : ''}${transitive ? ' that is transitive' : ''}: state facts with it using the id ${id}, and switch the ${[symmetric && 'symmetric', transitive && 'transitive'].filter(Boolean).join(' and ')} rule on to see what it concludes`;
-        }
-        await concepts.edit(engine, [{ op: 'addColumn', table: home, name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
-        return `Added the property ${id} ("${label}"): state facts with it using the id ${id}`;
+        if (!id || !/^[a-z]/.test(id)) throw new Error('A property needs a name that starts with a letter');
+        if (ws.get('Properties', id)) throw new Error(`There already is a property ${id}: change it with change_row on Properties`);
+        if ((symmetric || transitive) && type !== 'link') throw new Error('Only a link between individuals can be symmetric or transitive');
+        const domain = applies_to ? explainer.classSaid(applies_to === 'person' ? 'Person' : applies_to === 'school' ? 'School' : applies_to) : null;
+        if (applies_to && !domain) throw new Error(`"${applies_to}" is not a class of this town: add it first, or leave applies_to out`);
+        const ended = range ? explainer.classSaid(range) : null;
+        if (range && !ended) throw new Error(`"${range}" is not a class of this town`);
+        const datatype = { text: 'xsd:string', number: 'xsd:integer', 'yes/no': 'xsd:boolean' }[type];
+        await changeTown(req, [{ op: 'add', table: 'Properties', values: { PropertyId: id, Label: label, PropertyKind: type === 'link' ? 'object' : 'datatype', Datatype: type === 'link' ? null : datatype,
+          IsUserAddable: true, HasOneCurrentValue: type !== 'link', IsSymmetric: symmetric === true, IsTransitive: transitive === true, IsOutOfOntology: false, IsCarried: true,
+          DomainClass: domain ? domain.ThingId : null, RangeClass: ended ? ended.ThingId : null, InputName: label } }]);
+        return `Added the property ${id} ("${label}")${domain ? `, said of a ${domain.Label}` : ''}: state facts with it using the id ${id}${symmetric || transitive ? ', and switch its rule on to see what it concludes' : ''}`;
       }),
       setSetting: ({ name, value }) => write(async () => {
         const setting = townSettings().find((x) => x.field === name);

@@ -254,6 +254,32 @@ test('the rails: the conversation reads and writes the ontology\'s own tables, a
   } finally { app.stop(); model.stop(); }
 });
 
+// (Owner, 2026-12-19: "Remove this limit": add_property took only "person" or "school", and a number of employees tied to schools made a library a School.)
+test('a property is said of any class, or of none: the limit to person and school is gone, and a scope that is no class is refused', { timeout: 10 * 60 * 1000 }, async () => {
+  const model = await fakeModel((req) => {
+    const results = lastResults(req), ids = results.map((r) => r.tool_use_id);
+    if (!results.length) return calls(use('p1', 'add_class', { name: 'Library', kind_of: 'Building' }), use('p2', 'add_property', { label: 'number of employees', type: 'number', applies_to: 'Library' }),
+      use('p3', 'add_property', { label: 'nickname', type: 'text' }), use('p4', 'add_property', { label: 'is open', type: 'yes/no', applies_to: 'Building' }), use('p5', 'add_property', { label: 'x', type: 'text', applies_to: 'Nowhere' }));
+    if (ids.includes('p5') && !ids.includes('q1')) return calls(use('q1', 'state_fact', { subject: 'Bracket Library', property: 'numberOfEmployees', object: '2' }), use('q2', 'state_fact', { subject: 'Dax', property: 'nickname', object: 'D' }));
+    return says('done');
+  });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  try {
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'domain', on: true }, { op: 'rule', rule: 'subclass', on: true }] });
+    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'x' }] });
+    assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['add_property', false], ['add_property', false], ['add_property', false], ['add_property', true], ['state_fact', false], ['state_fact', false]], JSON.stringify(r.actions));
+    assert.match(r.actions[4].result, /Nowhere.*not a class/s);
+    const t = await app.api('GET', '/api/town');
+    const p = (id) => t.properties.find((x) => x.PropertyId === id);
+    assert.equal(p('numberOfEmployees').DomainClass, 'Library');
+    assert.equal(p('nickname').DomainClass, null, 'no scope: the property says nothing about what its subject is');
+    assert.equal(p('isOpen').Datatype, 'xsd:boolean');
+    assert.ok(t.isA.some((m) => m.individual === 'BracketLibrary' && m.class === 'Library'), 'whoever has the property is concluded to be of its class (a domain)');
+    assert.ok(!t.isA.some((m) => m.individual === 'BracketLibrary' && m.class === 'School'), 'and is not a School');
+    assert.ok(!t.isA.some((m) => m.individual === 'Dax' && m.class === 'Library'), 'a property of no class concludes nothing');
+  } finally { app.stop(); model.stop(); }
+});
+
 test('without ANTHROPIC_API_KEY there is no conversation, and the error says why; a service that refuses is reported as it said', async () => {
   const model = await fakeModel(() => ({ status: 401, body: { error: { message: 'invalid x-api-key' } } }));
   let app = await startApp({ engine: 'typescript', port: PORT, env: env({ ANTHROPIC_API_KEY: '' }) });
