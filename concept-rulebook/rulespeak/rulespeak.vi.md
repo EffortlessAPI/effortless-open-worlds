@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
+| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
 | Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ đánh dấu cột được tính._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ đánh dấu cột được tính._
 
 - Mỗi **thing** có thể tham chiếu đến một **portrait**
 - Mỗi **person** tham chiếu đến đúng một **thing**
+- Mỗi **building** tham chiếu đến đúng một **thing**
 - Mỗi **school** tham chiếu đến đúng một **thing**
 - Mỗi **student** tham chiếu đến đúng một **thing**
 - Mỗi **teacher** tham chiếu đến đúng một **thing**
@@ -331,6 +338,8 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi thing **phải** có label và sort order.
 - Mỗi person **phải** tham chiếu đến đúng một thing.
 - Mỗi person **phải** được ghi nhận rõ là “asserted” hay không.
+- Mỗi building **phải** tham chiếu đến đúng một thing.
+- Mỗi building **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi school **phải** tham chiếu đến đúng một thing.
 - Mỗi school **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi student **phải** tham chiếu đến đúng một thing.

@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Atribut terdefinisi. | _The individual's row in Things._ |
+| Is Asserted | Bernilai benar jika teks kosong. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Atribut terdefinisi. | _The individual's row in Things._ |
 | Is Asserted | Bernilai benar jika teks kosong. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ menandai kolom terhitung._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ menandai kolom terhitung._
 
 - Setiap **thing** dapat merujuk pada satu **portrait**
 - Setiap **person** merujuk pada tepat satu **thing**
+- Setiap **building** merujuk pada tepat satu **thing**
 - Setiap **school** merujuk pada tepat satu **thing**
 - Setiap **student** merujuk pada tepat satu **thing**
 - Setiap **teacher** merujuk pada tepat satu **thing**
@@ -331,6 +338,8 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap thing **harus** memiliki label dan sort order.
 - Setiap person **harus** merujuk pada tepat satu thing.
 - Setiap person **harus** menyatakan apakah tergolong “asserted”.
+- Setiap building **harus** merujuk pada tepat satu thing.
+- Setiap building **harus** menyatakan apakah tergolong “asserted”.
 - Setiap school **harus** merujuk pada tepat satu thing.
 - Setiap school **harus** menyatakan apakah tergolong “asserted”.
 - Setiap student **harus** merujuk pada tepat satu thing.

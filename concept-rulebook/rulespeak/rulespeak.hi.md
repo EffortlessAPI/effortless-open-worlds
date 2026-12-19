@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
+| Is Asserted | तब सत्य, जब एक खाली स्ट्रिंग। | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
 | Is Asserted | तब सत्य, जब एक खाली स्ट्रिंग। | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 - **thing** एक **portrait** का संदर्भ दे सकता है
 - **person** ठीक एक **thing** का संदर्भ देता है
+- **building** ठीक एक **thing** का संदर्भ देता है
 - **school** ठीक एक **thing** का संदर्भ देता है
 - **student** ठीक एक **thing** का संदर्भ देता है
 - **teacher** ठीक एक **thing** का संदर्भ देता है
@@ -331,6 +338,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - thing को label और sort order रखना **अनिवार्य** है।
 - person को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - person को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
+- building को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- building को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - school को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - school को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - student को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।

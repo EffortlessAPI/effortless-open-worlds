@@ -15,6 +15,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Name | प्राथमिकता से निर्धारित: individual ID, यदि label खाली है; अन्य सभी स्थितियों में, label। | _The individual's label, or its id when it has none._ |
 | Label | एक परिभाषित विशेषता। | _Its rdfs:label._ |
 | Is Stated Bandstand | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Building (rdf:type)._ |
 | Is Stated Person | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Person (rdf:type)._ |
 | Is Stated School | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a School (rdf:type)._ |
 | Is Stated Student | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Student (rdf:type)._ |
@@ -40,30 +41,33 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Big School | तब सत्य, जब निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और big school count कम से कम big school min size है। | _TRUE when this individual is what BigSchool is defined as._ |
 | Big School Student Count | Individual के उन “attends links” की संख्या, जो “holds” की शर्त पूरी करते हैं और “object is big school” हैं। | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | तब सत्य, जब big school student count 0 से अधिक है। | _TRUE when this individual is what BigSchoolStudent is defined as._ |
+| Subclass is on | तब सत्य, जब individual के “reasoning” का “on” है। | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
+| Is Building by Subclass | तब सत्य, जब निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “bandstand” ध्वज लगा हुआ है या “school” ध्वज लगा हुआ है। | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “stated building” ध्वज लगा हुआ है या “building by subclass” ध्वज लगा हुआ है। | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | Individual के उन “attends links” की संख्या, जो “holds” की शर्त पूरी करते हैं। | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
-| Is Empty Building | तब सत्य, जब निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और empty building count 0 है। | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Is Empty Building | तब सत्य, जब निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और empty building count 0 है। | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Individual के उन “is sibling of links” की संख्या, जो “sibling of holds” हैं। | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | तब सत्य, जब निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is sibling of as subject count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है। | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Subclass is on | तब सत्य, जब individual के “reasoning” का “on” है। | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Person by Subclass | तब सत्य, जब निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और “student” ध्वज लगा हुआ है। | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
-| Is Person | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “stated person” ध्वज लगा हुआ है, “person by domain” ध्वज लगा हुआ है या “person by subclass” ध्वज लगा हुआ है। | _TRUE when this individual is a Person: stated, or concluded._ |
 | Is Teacher | तब सत्य, जब “stated teacher” ध्वज लगा हुआ है। | _TRUE when this individual is a Teacher: stated, or concluded._ |
+| Is Person by Subclass | तब सत्य, जब निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “student” ध्वज लगा हुआ है या “teacher” ध्वज लगा हुआ है। | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “stated person” ध्वज लगा हुआ है, “person by domain” ध्वज लगा हुआ है या “person by subclass” ध्वज लगा हुआ है। | _TRUE when this individual is a Person: stated, or concluded._ |
 | Is Bandstand Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “bandstand” ध्वज लगा हुआ है और “stated bandstand” ध्वज लगा हुआ नहीं है। | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
+| Is Building Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और “stated building” ध्वज लगा हुआ नहीं है। | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “person” ध्वज लगा हुआ है और “stated person” ध्वज लगा हुआ नहीं है। | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
 | Is School Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और “stated school” ध्वज लगा हुआ नहीं है। | _TRUE when this individual is a School and nobody stated it: a conclusion._ |
 | Is Student Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “student” ध्वज लगा हुआ है और “stated student” ध्वज लगा हुआ नहीं है। | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “teacher” ध्वज लगा हुआ है और “stated teacher” ध्वज लगा हुआ नहीं है। | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
-| Conclusion Count | निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “bandstand concluded” ध्वज लगा हुआ है, “big school” ध्वज लगा हुआ है, “big school student” ध्वज लगा हुआ है, “empty building” ध्वज लगा हुआ है, “person concluded” ध्वज लगा हुआ है, “school concluded” ध्वज लगा हुआ है, “student concluded” ध्वज लगा हुआ है और “teacher concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है। | _How many conclusions are counted on this row._ |
-| Stated Count | निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has age में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है। | _How many facts this row states._ |
+| Conclusion Count | निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “bandstand concluded” ध्वज लगा हुआ है, “big school” ध्वज लगा हुआ है, “big school student” ध्वज लगा हुआ है, “building concluded” ध्वज लगा हुआ है, “empty building” ध्वज लगा हुआ है, “person concluded” ध्वज लगा हुआ है, “school concluded” ध्वज लगा हुआ है, “student concluded” ध्वज लगा हुआ है और “teacher concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है। | _How many conclusions are counted on this row._ |
+| Stated Count | निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated building” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has age में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है। | _How many facts this row states._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Subclass is on ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | 4 | — | 0 | false | true | false | — | — | — | — | true | — | — | 2 | 0 |
-| Clara | Clara | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | 0 | — | 0 | true | true | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | 0 | — | 1 | true | true | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -450,7 +454,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Individuals | IsStatedBandstand | type | — | Bandstand | Bandstand | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Individuals | IsStatedPerson | type | — | Person | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Individuals | IsStatedBuilding | type | — | Building | Building | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -469,6 +473,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
+| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
+| {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
 </details>
@@ -568,7 +574,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 17 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 32 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -681,7 +687,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 |---|---|---|---|---|---|---|---|---|---|---|
 | Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
 | At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
-| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true |
 
 </details>
 
@@ -745,207 +751,210 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-12 Is Big School** | यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और big school count कम से कम big school min size है, तो individual “big school” माना जाता है। |
 | **DR-13 Big School Student Count** | individual का “big school student count” individual के उन “attends links” की संख्या, जो “holds” की शर्त पूरी करते हैं और “object is big school” हैं है। |
 | **DR-14 Is Big School Student** | यदि big school student count 0 से अधिक है, तो individual “big school student” माना जाता है। |
-| **DR-15 Empty Building Count** | individual का “empty building count” individual के उन “attends links” की संख्या, जो “holds” की शर्त पूरी करते हैं है। |
-| **DR-16 Is Empty Building** | यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और empty building count 0 है, तो individual “empty building” माना जाता है। |
-| **DR-17 Is Sibling of As Subject Count** | individual का “is sibling of as subject count” individual के उन “is sibling of links” की संख्या, जो “sibling of holds” हैं है। |
-| **DR-18 Is Person by Domain** | यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is sibling of as subject count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है। |
-| **DR-19 Subclass is on** | individual का “subclass is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-20 Is Person by Subclass** | यदि निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और “student” ध्वज लगा हुआ है, तो individual “person by subclass” माना जाता है। |
-| **DR-21 Is Person** | यदि निम्नलिखित में से कम से कम एक सही है: “stated person” ध्वज लगा हुआ है, “person by domain” ध्वज लगा हुआ है या “person by subclass” ध्वज लगा हुआ है, तो individual “person” माना जाता है। |
+| **DR-15 Subclass is on** | individual का “subclass is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-16 Is Building by Subclass** | यदि निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “bandstand” ध्वज लगा हुआ है या “school” ध्वज लगा हुआ है, तो individual “building by subclass” माना जाता है। |
+| **DR-17 Is Building** | यदि निम्नलिखित में से कम से कम एक सही है: “stated building” ध्वज लगा हुआ है या “building by subclass” ध्वज लगा हुआ है, तो individual “building” माना जाता है। |
+| **DR-18 Empty Building Count** | individual का “empty building count” individual के उन “attends links” की संख्या, जो “holds” की शर्त पूरी करते हैं है। |
+| **DR-19 Is Empty Building** | यदि निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और empty building count 0 है, तो individual “empty building” माना जाता है। |
+| **DR-20 Is Sibling of As Subject Count** | individual का “is sibling of as subject count” individual के उन “is sibling of links” की संख्या, जो “sibling of holds” हैं है। |
+| **DR-21 Is Person by Domain** | यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is sibling of as subject count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है। |
 | **DR-22 Is Teacher** | individual “teacher” माना जाता है, केवल तभी जब individual “stated teacher” माना जाता है। |
-| **DR-23 Is Bandstand Concluded** | यदि निम्नलिखित सभी सही हैं: “bandstand” ध्वज लगा हुआ है और “stated bandstand” ध्वज लगा हुआ नहीं है, तो individual “bandstand concluded” माना जाता है। |
-| **DR-24 Is Person Concluded** | यदि निम्नलिखित सभी सही हैं: “person” ध्वज लगा हुआ है और “stated person” ध्वज लगा हुआ नहीं है, तो individual “person concluded” माना जाता है। |
-| **DR-25 Is School Concluded** | यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और “stated school” ध्वज लगा हुआ नहीं है, तो individual “school concluded” माना जाता है। |
-| **DR-26 Is Student Concluded** | यदि निम्नलिखित सभी सही हैं: “student” ध्वज लगा हुआ है और “stated student” ध्वज लगा हुआ नहीं है, तो individual “student concluded” माना जाता है। |
-| **DR-27 Is Teacher Concluded** | यदि निम्नलिखित सभी सही हैं: “teacher” ध्वज लगा हुआ है और “stated teacher” ध्वज लगा हुआ नहीं है, तो individual “teacher concluded” माना जाता है। |
-| **DR-28 Conclusion Count** | individual का “conclusion count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “bandstand concluded” ध्वज लगा हुआ है, “big school” ध्वज लगा हुआ है, “big school student” ध्वज लगा हुआ है, “empty building” ध्वज लगा हुआ है, “person concluded” ध्वज लगा हुआ है, “school concluded” ध्वज लगा हुआ है, “student concluded” ध्वज लगा हुआ है और “teacher concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है। |
-| **DR-29 Stated Count** | individual का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has age में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है। |
-| **DR-30 Name** | is parent of links का “name” subject label, उसके बाद “ is parent of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-31 Is Child of is in** | is parent of links का “is child of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “child of is in” है। |
-| **DR-32 Is Parent of is in** | is parent of links का “is parent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “parent of is in” है। |
-| **DR-33 Inverse is on** | is parent of links का “inverse is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-34 Is Child of Holds Reversed** | यदि निम्नलिखित में से कम से कम एक सही है: निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “child of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “inverse is on” ध्वज लगा हुआ है और subject object नहीं है या निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है और “child of is in” ध्वज लगा हुआ है, तो is parent of links “child of holds reversed” माना जाता है। |
-| **DR-35 Is Parent of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “parent of is in” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है, “child of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “inverse is on” ध्वज लगा हुआ है और subject object नहीं है, तो is parent of links “parent of holds” माना जाता है। |
-| **DR-36 Is Ancestor of is in** | is parent of links का “is ancestor of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “ancestor of is in” है। |
-| **DR-37 Subproperty is on** | is parent of links का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-38 Is Ancestor of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “ancestor of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और subject object नहीं है या निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है, “ancestor of is in” ध्वज लगा हुआ है, “child of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “inverse is on” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और subject object नहीं है, तो is parent of links “ancestor of holds” माना जाता है। |
-| **DR-39 Pair Key** | is parent of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-40 Reverse Pair Key** | is parent of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-41 Is Child of is Concluded Reversed** | यदि निम्नलिखित सभी सही हैं: “child of holds reversed” ध्वज लगा हुआ है और “stated as inverse” ध्वज लगा हुआ नहीं है, तो is parent of links “child of is concluded reversed” माना जाता है। |
-| **DR-42 Is Parent of is Concluded** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is parent of links “parent of is concluded” माना जाता है। |
-| **DR-43 Is Parent of Meets is Spouse of Count** | is parent of links का “is parent of meets is spouse of count” is parent of links के उन “is spouse of links” की संख्या, जो “spouse of holds” हैं है। |
-| **DR-44 Disjoint is on** | is parent of links का “disjoint is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-45 Is Parent of Clashes is Spouse of** | यदि निम्नलिखित सभी सही हैं: “disjoint is on” ध्वज लगा हुआ है, “parent of holds” ध्वज लगा हुआ है और is parent of meets is spouse of count 0 से अधिक है, तो is parent of links “parent of clashes is spouse of” माना जाता है। |
-| **DR-46 Subject Label** | is parent of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-47 Object Label** | is parent of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-48 Is Child of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है और “child of is in” ध्वज लगा हुआ है, तो is parent of links “child of is stated and in” माना जाता है। |
-| **DR-49 Is Parent of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “parent of is in” ध्वज लगा हुआ है, तो is parent of links “parent of is stated and in” माना जाता है। |
-| **DR-50 Conclusion Count** | is parent of links का “conclusion count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “child of is concluded reversed” ध्वज लगा हुआ है और “parent of is concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है। |
-| **DR-51 Contradiction Count** | Is parent of links का “contradiction count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “parent of clashes is spouse of” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-52 Stated Count** | is parent of links का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “child of is stated and in” ध्वज लगा हुआ है और “parent of is stated and in” ध्वज लगा हुआ है के रूप में गणना किया जाता है। |
-| **DR-53 Name** | attends link का “name” subject label, उसके बाद “ attends ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-54 Attends is in** | attends link का “attends is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-55 Attends Holds** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “attends is in” ध्वज लगा हुआ है, तो attends link “holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-56 Subject is Student** | attends link का “subject is student” तब सत्य होता है, जब लिंक किए गए “subject” का “student” है। |
-| **DR-57 Object is Big School** | attends link का “object is big school” तब सत्य होता है, जब लिंक किए गए “object” का “big school” है। |
-| **DR-58 Attends is Concluded** | यदि निम्नलिखित सभी सही हैं: “attends holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो attends link “is concluded” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-59 Subject Label** | attends link का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-60 Object Label** | attends link का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-61 Attends is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “attends is in” ध्वज लगा हुआ है, तो attends link “is stated and in” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-62 Conclusion Count** | Attends link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “attends is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-63 Stated Count** | Attends link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “attends is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-64 Name** | is friend of links का “name” subject label, उसके बाद “ is friend of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-65 Is Friend of is in** | is friend of links का “is friend of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “friend of is in” है। |
-| **DR-66 Is Friend of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of stated here” माना जाता है। |
-| **DR-67 Symmetric is on** | is friend of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-68 Is Friend of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “friend of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is friend of links “friend of holds reversed” माना जाता है। |
-| **DR-69 Pair Key** | is friend of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-70 Reverse Pair Key** | is friend of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-71 Is Friend of From is Friend of Links Reversed Count** | is friend of links का “is friend of from is friend of links reversed count” is friend of links के उन “is friend of links” की संख्या, जो “friend of holds reversed” हैं है। |
-| **DR-72 Is Friend of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “friend of stated here” ध्वज लगा हुआ है या is friend of from is friend of links reversed count 0 से अधिक है, तो is friend of links “friend of holds” माना जाता है। |
-| **DR-73 Is Friend of is Concluded** | यदि निम्नलिखित सभी सही हैं: “friend of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is friend of links “friend of is concluded” माना जाता है। |
-| **DR-74 Subject Label** | is friend of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-75 Object Label** | is friend of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-76 Is Friend of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of is stated and in” माना जाता है। |
-| **DR-77 Conclusion Count** | Is friend of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “friend of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-78 Stated Count** | Is friend of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “friend of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-79 Name** | is spouse of links का “name” subject label, उसके बाद “ is spouse of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-80 Is Spouse of is in** | is spouse of links का “is spouse of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “spouse of is in” है। |
-| **DR-81 Is Spouse of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of stated here” माना जाता है। |
-| **DR-82 Symmetric is on** | is spouse of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-83 Is Spouse of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “spouse of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is spouse of links “spouse of holds reversed” माना जाता है। |
-| **DR-84 Pair Key** | is spouse of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-85 Reverse Pair Key** | is spouse of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-86 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of links का “is spouse of from is spouse of links reversed count” is spouse of links के उन “is spouse of links” की संख्या, जो “spouse of holds reversed” हैं है। |
-| **DR-87 Is Spouse of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “spouse of stated here” ध्वज लगा हुआ है या is spouse of from is spouse of links reversed count 0 से अधिक है, तो is spouse of links “spouse of holds” माना जाता है। |
-| **DR-88 Is Spouse of is Concluded** | यदि निम्नलिखित सभी सही हैं: “spouse of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is spouse of links “spouse of is concluded” माना जाता है। |
-| **DR-89 Subject Label** | is spouse of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-90 Object Label** | is spouse of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-91 Is Spouse of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of is stated and in” माना जाता है। |
-| **DR-92 Conclusion Count** | Is spouse of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “spouse of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-93 Stated Count** | Is spouse of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “spouse of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-94 Name** | is grandparent of links का “name” subject label, उसके बाद “ is grandparent of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-95 Is Grandparent of is in** | is grandparent of links का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
-| **DR-96 Is Grandparent of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of links “grandparent of stated here” माना जाता है। |
-| **DR-97 Pair Key** | is grandparent of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-98 Reverse Pair Key** | is grandparent of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-99 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of links का “is grandparent of from is grandparent of paths count” is grandparent of links के उन “is grandparent of paths” की संख्या, जो “grandparent of holds” हैं है। |
-| **DR-100 Is Grandparent of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “grandparent of stated here” ध्वज लगा हुआ है या is grandparent of from is grandparent of paths count 0 से अधिक है, तो is grandparent of links “grandparent of holds” माना जाता है। |
-| **DR-101 Is Grandparent of is Concluded** | यदि निम्नलिखित सभी सही हैं: “grandparent of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is grandparent of links “grandparent of is concluded” माना जाता है। |
-| **DR-102 Subject Label** | is grandparent of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-103 Object Label** | is grandparent of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-104 Is Grandparent of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of links “grandparent of is stated and in” माना जाता है। |
-| **DR-105 Conclusion Count** | Is grandparent of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “grandparent of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-106 Stated Count** | Is grandparent of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “grandparent of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-107 Name** | is sibling of links का “name” subject label, उसके बाद “ is sibling of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-108 Is Sibling of is in** | is sibling of links का “is sibling of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “sibling of is in” है। |
-| **DR-109 Is Sibling of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “sibling of is in” ध्वज लगा हुआ है, तो is sibling of links “sibling of stated here” माना जाता है। |
-| **DR-110 Symmetric is on** | is sibling of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-111 Is Sibling of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “sibling of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is sibling of links “sibling of holds reversed” माना जाता है। |
-| **DR-112 Pair Key** | is sibling of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-113 Reverse Pair Key** | is sibling of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-114 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of links का “is sibling of from is sibling of links reversed count” is sibling of links के उन “is sibling of links” की संख्या, जो “sibling of holds reversed” हैं है। |
-| **DR-115 Is Sibling of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “sibling of stated here” ध्वज लगा हुआ है या is sibling of from is sibling of links reversed count 0 से अधिक है, तो is sibling of links “sibling of holds” माना जाता है। |
-| **DR-116 Is Sibling of is Concluded** | यदि निम्नलिखित सभी सही हैं: “sibling of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is sibling of links “sibling of is concluded” माना जाता है। |
-| **DR-117 Subject Label** | is sibling of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-118 Object Label** | is sibling of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-119 Is Sibling of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “sibling of is in” ध्वज लगा हुआ है, तो is sibling of links “sibling of is stated and in” माना जाता है। |
-| **DR-120 Conclusion Count** | Is sibling of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “sibling of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-121 Stated Count** | Is sibling of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “sibling of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-122 Name** | is ancestor of links का “name” subject label, उसके बाद “ is ancestor of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-123 Is Ancestor of is in** | is ancestor of links का “is ancestor of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “ancestor of is in” है। |
-| **DR-124 Is Ancestor of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “ancestor of is in” ध्वज लगा हुआ है, तो is ancestor of links “ancestor of stated here” माना जाता है। |
-| **DR-125 Pair Key** | is ancestor of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-126 Reverse Pair Key** | is ancestor of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-127 Is Ancestor of From is Parent of Links Count** | is ancestor of links का “is ancestor of from is parent of links count” is ancestor of links के उन “is parent of links” की संख्या, जो “ancestor of holds” हैं है। |
-| **DR-128 Holds Directly** | यदि निम्नलिखित में से कम से कम एक सही है: “ancestor of stated here” ध्वज लगा हुआ है या is ancestor of from is parent of links count 0 से अधिक है, तो is ancestor of links “directly” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-129 Is Ancestor of Reach Count** | is ancestor of links का “is ancestor of reach count” is ancestor of links से संबंधित “vw is ancestor of links closure where holds directly” की संख्या है। |
-| **DR-130 Transitive is on** | is ancestor of links का “transitive is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-131 Is Ancestor of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “holds directly” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है और is ancestor of reach count 0 से अधिक है, तो is ancestor of links “ancestor of holds” माना जाता है। |
-| **DR-132 Is Ancestor of is Concluded** | यदि निम्नलिखित सभी सही हैं: “ancestor of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is ancestor of links “ancestor of is concluded” माना जाता है। |
-| **DR-133 Subject Label** | is ancestor of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-134 Object Label** | is ancestor of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-135 Is Ancestor of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “ancestor of is in” ध्वज लगा हुआ है, तो is ancestor of links “ancestor of is stated and in” माना जाता है। |
-| **DR-136 Conclusion Count** | Is ancestor of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “ancestor of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-137 Stated Count** | Is ancestor of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “ancestor of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-138 Name** | is classmate of links का “name” subject label, उसके बाद “ is classmate of ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-139 Is Classmate of is in** | is classmate of links का “is classmate of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “classmate of is in” है। |
-| **DR-140 Is Classmate of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “classmate of is in” ध्वज लगा हुआ है, तो is classmate of links “classmate of stated here” माना जाता है। |
-| **DR-141 Symmetric is on** | is classmate of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-142 Is Classmate of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “classmate of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is classmate of links “classmate of holds reversed” माना जाता है। |
-| **DR-143 Pair Key** | is classmate of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
-| **DR-144 Reverse Pair Key** | is classmate of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-145 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of links का “is classmate of from is classmate of links reversed count” is classmate of links के उन “is classmate of links” की संख्या, जो “classmate of holds reversed” हैं है। |
-| **DR-146 Is Classmate of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “classmate of stated here” ध्वज लगा हुआ है या is classmate of from is classmate of links reversed count 0 से अधिक है, तो is classmate of links “classmate of holds” माना जाता है। |
-| **DR-147 Is Classmate of is Concluded** | यदि निम्नलिखित सभी सही हैं: “classmate of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is classmate of links “classmate of is concluded” माना जाता है। |
-| **DR-148 Subject Label** | is classmate of links का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-149 Object Label** | is classmate of links का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-150 Is Classmate of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “classmate of is in” ध्वज लगा हुआ है, तो is classmate of links “classmate of is stated and in” माना जाता है। |
-| **DR-151 Conclusion Count** | Is classmate of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “classmate of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-152 Stated Count** | Is classmate of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “classmate of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-153 Name** | plays at link का “name” subject label, उसके बाद “ plays at ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-154 Plays At is in** | plays at link का “plays at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-155 Plays At Holds** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “plays at is in” ध्वज लगा हुआ है, तो plays at link “at holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-156 Plays At is Concluded** | यदि निम्नलिखित सभी सही हैं: “plays at holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो plays at link “at is concluded” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-157 Subject Label** | plays at link का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-158 Object Label** | plays at link का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-159 Plays At is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “plays at is in” ध्वज लगा हुआ है, तो plays at link “at is stated and in” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-160 Conclusion Count** | Plays at link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “plays at is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-161 Stated Count** | Plays at link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “plays at is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-162 Name** | teaches link का “name” subject label, उसके बाद “ teaches ”, उसके बाद object label के रूप में गणना किया जाता है। |
-| **DR-163 Teaches is in** | teaches link का “teaches is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-164 Teaches Holds** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “teaches is in” ध्वज लगा हुआ है, तो teaches link “holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-165 Teaches is Concluded** | यदि निम्नलिखित सभी सही हैं: “teaches holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो teaches link “is concluded” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-166 Subject Label** | teaches link का “subject label” लिंक किए गए “subject” का “name” है। |
-| **DR-167 Object Label** | teaches link का “object label” लिंक किए गए “object” का “name” है। |
-| **DR-168 Teaches is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “teaches is in” ध्वज लगा हुआ है, तो teaches link “is stated and in” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-169 Conclusion Count** | Teaches link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “teaches is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-170 Stated Count** | Teaches link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “teaches is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-171 Attends Links Conclusion Count** | reasoning का “attends links conclusion count” reasoning से संबंधित “attends links” पर कुल “conclusion count” है। |
-| **DR-172 Attends Links Stated Count** | reasoning का “attends links stated count” reasoning से संबंधित “attends links” पर कुल “stated count” है। |
-| **DR-173 Individuals Conclusion Count** | reasoning का “individuals conclusion count” reasoning से संबंधित “individuals” पर कुल “conclusion count” है। |
-| **DR-174 Individuals Stated Count** | reasoning का “individuals stated count” reasoning से संबंधित “individuals” पर कुल “stated count” है। |
-| **DR-175 Is Ancestor of Links Conclusion Count** | reasoning का “is ancestor of links conclusion count” reasoning से संबंधित “is ancestor of links” पर कुल “conclusion count” है। |
-| **DR-176 Is Ancestor of Links Stated Count** | reasoning का “is ancestor of links stated count” reasoning से संबंधित “is ancestor of links” पर कुल “stated count” है। |
-| **DR-177 Is Classmate of Links Conclusion Count** | reasoning का “is classmate of links conclusion count” reasoning से संबंधित “is classmate of links” पर कुल “conclusion count” है। |
-| **DR-178 Is Classmate of Links Stated Count** | reasoning का “is classmate of links stated count” reasoning से संबंधित “is classmate of links” पर कुल “stated count” है। |
-| **DR-179 Is Friend of Links Conclusion Count** | reasoning का “is friend of links conclusion count” reasoning से संबंधित “is friend of links” पर कुल “conclusion count” है। |
-| **DR-180 Is Friend of Links Stated Count** | reasoning का “is friend of links stated count” reasoning से संबंधित “is friend of links” पर कुल “stated count” है। |
-| **DR-181 Is Grandparent of Links Conclusion Count** | reasoning का “is grandparent of links conclusion count” reasoning से संबंधित “is grandparent of links” पर कुल “conclusion count” है। |
-| **DR-182 Is Grandparent of Links Stated Count** | reasoning का “is grandparent of links stated count” reasoning से संबंधित “is grandparent of links” पर कुल “stated count” है। |
-| **DR-183 Is Parent of Links Conclusion Count** | reasoning का “is parent of links conclusion count” reasoning से संबंधित “is parent of links” पर कुल “conclusion count” है। |
-| **DR-184 Is Parent of Links Contradiction Count** | reasoning का “is parent of links contradiction count” reasoning से संबंधित “is parent of links” पर कुल “contradiction count” है। |
-| **DR-185 Is Parent of Links Stated Count** | reasoning का “is parent of links stated count” reasoning से संबंधित “is parent of links” पर कुल “stated count” है। |
-| **DR-186 Is Sibling of Links Conclusion Count** | reasoning का “is sibling of links conclusion count” reasoning से संबंधित “is sibling of links” पर कुल “conclusion count” है। |
-| **DR-187 Is Sibling of Links Stated Count** | reasoning का “is sibling of links stated count” reasoning से संबंधित “is sibling of links” पर कुल “stated count” है। |
-| **DR-188 Is Spouse of Links Conclusion Count** | reasoning का “is spouse of links conclusion count” reasoning से संबंधित “is spouse of links” पर कुल “conclusion count” है। |
-| **DR-189 Is Spouse of Links Stated Count** | reasoning का “is spouse of links stated count” reasoning से संबंधित “is spouse of links” पर कुल “stated count” है। |
-| **DR-190 Plays At Links Conclusion Count** | reasoning का “plays at links conclusion count” reasoning से संबंधित “plays at links” पर कुल “conclusion count” है। |
-| **DR-191 Plays At Links Stated Count** | reasoning का “plays at links stated count” reasoning से संबंधित “plays at links” पर कुल “stated count” है। |
-| **DR-192 Teaches Links Conclusion Count** | reasoning का “teaches links conclusion count” reasoning से संबंधित “teaches links” पर कुल “conclusion count” है। |
-| **DR-193 Teaches Links Stated Count** | reasoning का “teaches links stated count” reasoning से संबंधित “teaches links” पर कुल “stated count” है। |
-| **DR-194 Count of Stated Facts** | reasoning का “count of stated facts” attends links stated count जोड़ individuals stated count जोड़ is ancestor of links stated count जोड़ is classmate of links stated count जोड़ is friend of links stated count जोड़ is grandparent of links stated count जोड़ is parent of links stated count जोड़ is sibling of links stated count जोड़ is spouse of links stated count जोड़ plays at links stated count जोड़ teaches links stated count के रूप में गणना किया जाता है। |
-| **DR-195 Count of Conclusions** | reasoning का “count of conclusions” attends links conclusion count जोड़ individuals conclusion count जोड़ is ancestor of links conclusion count जोड़ is classmate of links conclusion count जोड़ is friend of links conclusion count जोड़ is grandparent of links conclusion count जोड़ is parent of links conclusion count जोड़ is sibling of links conclusion count जोड़ is spouse of links conclusion count जोड़ plays at links conclusion count जोड़ teaches links conclusion count के रूप में गणना किया जाता है। |
-| **DR-196 Count of Contradictions** | reasoning का “count of contradictions” उसके “is parent of links contradiction count” के समान है। |
-| **DR-197 Count of Violations** | reasoning का “count of violations” 0 के रूप में गणना किया जाता है। |
-| **DR-198 Is Consistent** | यदि निम्नलिखित सभी सही हैं: count of contradictions 0 है और count of violations 0 है, तो reasoning “consistent” माना जाता है। |
-| **DR-199 Name** | is grandparent of paths का “name” path start label, उसके बाद “ is grandparent of ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-200 Path Start** | is grandparent of paths का “path start” लिंक किए गए “upper” का “subject” है। |
-| **DR-201 Middle** | is grandparent of paths का “middle” लिंक किए गए “upper” का “object” है। |
-| **DR-202 Lower Start** | is grandparent of paths का “lower start” लिंक किए गए “lower” का “subject” है। |
-| **DR-203 Path End** | is grandparent of paths का “path end” लिंक किए गए “lower” का “object” है। |
-| **DR-204 Upper Holds** | is grandparent of paths का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “parent of holds” है। |
-| **DR-205 Lower Holds** | is grandparent of paths का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “parent of holds” है। |
-| **DR-206 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-207 Chain is on** | is grandparent of paths का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-208 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-209 Is Grandparent of is in** | is grandparent of paths का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
-| **DR-210 Is Grandparent of Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of paths “grandparent of holds” माना जाता है। |
-| **DR-211 Pair Key** | is grandparent of paths का “pair key” path start, उसके बाद “|”, उसके बाद path end के रूप में गणना किया जाता है। |
-| **DR-212 Reverse Pair Key** | is grandparent of paths का “reverse pair key” path end, उसके बाद “|”, उसके बाद path start के रूप में गणना किया जाता है। |
-| **DR-213 Path Start Label** | is grandparent of paths का “path start label” लिंक किए गए “upper” का “subject label” है। |
-| **DR-214 Middle Label** | is grandparent of paths का “middle label” लिंक किए गए “upper” का “object label” है। |
-| **DR-215 Path End Label** | is grandparent of paths का “path end label” लिंक किए गए “lower” का “object label” है। |
+| **DR-23 Is Person by Subclass** | यदि निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “student” ध्वज लगा हुआ है या “teacher” ध्वज लगा हुआ है, तो individual “person by subclass” माना जाता है। |
+| **DR-24 Is Person** | यदि निम्नलिखित में से कम से कम एक सही है: “stated person” ध्वज लगा हुआ है, “person by domain” ध्वज लगा हुआ है या “person by subclass” ध्वज लगा हुआ है, तो individual “person” माना जाता है। |
+| **DR-25 Is Bandstand Concluded** | यदि निम्नलिखित सभी सही हैं: “bandstand” ध्वज लगा हुआ है और “stated bandstand” ध्वज लगा हुआ नहीं है, तो individual “bandstand concluded” माना जाता है। |
+| **DR-26 Is Building Concluded** | यदि निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और “stated building” ध्वज लगा हुआ नहीं है, तो individual “building concluded” माना जाता है। |
+| **DR-27 Is Person Concluded** | यदि निम्नलिखित सभी सही हैं: “person” ध्वज लगा हुआ है और “stated person” ध्वज लगा हुआ नहीं है, तो individual “person concluded” माना जाता है। |
+| **DR-28 Is School Concluded** | यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और “stated school” ध्वज लगा हुआ नहीं है, तो individual “school concluded” माना जाता है। |
+| **DR-29 Is Student Concluded** | यदि निम्नलिखित सभी सही हैं: “student” ध्वज लगा हुआ है और “stated student” ध्वज लगा हुआ नहीं है, तो individual “student concluded” माना जाता है। |
+| **DR-30 Is Teacher Concluded** | यदि निम्नलिखित सभी सही हैं: “teacher” ध्वज लगा हुआ है और “stated teacher” ध्वज लगा हुआ नहीं है, तो individual “teacher concluded” माना जाता है। |
+| **DR-31 Conclusion Count** | individual का “conclusion count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “bandstand concluded” ध्वज लगा हुआ है, “big school” ध्वज लगा हुआ है, “big school student” ध्वज लगा हुआ है, “building concluded” ध्वज लगा हुआ है, “empty building” ध्वज लगा हुआ है, “person concluded” ध्वज लगा हुआ है, “school concluded” ध्वज लगा हुआ है, “student concluded” ध्वज लगा हुआ है और “teacher concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है। |
+| **DR-32 Stated Count** | individual का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated building” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has age में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है। |
+| **DR-33 Name** | is parent of links का “name” subject label, उसके बाद “ is parent of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-34 Is Child of is in** | is parent of links का “is child of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “child of is in” है। |
+| **DR-35 Is Parent of is in** | is parent of links का “is parent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “parent of is in” है। |
+| **DR-36 Inverse is on** | is parent of links का “inverse is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-37 Is Child of Holds Reversed** | यदि निम्नलिखित में से कम से कम एक सही है: निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “child of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “inverse is on” ध्वज लगा हुआ है और subject object नहीं है या निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है और “child of is in” ध्वज लगा हुआ है, तो is parent of links “child of holds reversed” माना जाता है। |
+| **DR-38 Is Parent of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “parent of is in” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है, “child of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “inverse is on” ध्वज लगा हुआ है और subject object नहीं है, तो is parent of links “parent of holds” माना जाता है। |
+| **DR-39 Is Ancestor of is in** | is parent of links का “is ancestor of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “ancestor of is in” है। |
+| **DR-40 Subproperty is on** | is parent of links का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-41 Is Ancestor of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “ancestor of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और subject object नहीं है या निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है, “ancestor of is in” ध्वज लगा हुआ है, “child of is in” ध्वज लगा हुआ है, “parent of is in” ध्वज लगा हुआ है, “inverse is on” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और subject object नहीं है, तो is parent of links “ancestor of holds” माना जाता है। |
+| **DR-42 Pair Key** | is parent of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-43 Reverse Pair Key** | is parent of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-44 Is Child of is Concluded Reversed** | यदि निम्नलिखित सभी सही हैं: “child of holds reversed” ध्वज लगा हुआ है और “stated as inverse” ध्वज लगा हुआ नहीं है, तो is parent of links “child of is concluded reversed” माना जाता है। |
+| **DR-45 Is Parent of is Concluded** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is parent of links “parent of is concluded” माना जाता है। |
+| **DR-46 Is Parent of Meets is Spouse of Count** | is parent of links का “is parent of meets is spouse of count” is parent of links के उन “is spouse of links” की संख्या, जो “spouse of holds” हैं है। |
+| **DR-47 Disjoint is on** | is parent of links का “disjoint is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-48 Is Parent of Clashes is Spouse of** | यदि निम्नलिखित सभी सही हैं: “disjoint is on” ध्वज लगा हुआ है, “parent of holds” ध्वज लगा हुआ है और is parent of meets is spouse of count 0 से अधिक है, तो is parent of links “parent of clashes is spouse of” माना जाता है। |
+| **DR-49 Subject Label** | is parent of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-50 Object Label** | is parent of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-51 Is Child of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated as inverse” ध्वज लगा हुआ है और “child of is in” ध्वज लगा हुआ है, तो is parent of links “child of is stated and in” माना जाता है। |
+| **DR-52 Is Parent of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “parent of is in” ध्वज लगा हुआ है, तो is parent of links “parent of is stated and in” माना जाता है। |
+| **DR-53 Conclusion Count** | is parent of links का “conclusion count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “child of is concluded reversed” ध्वज लगा हुआ है और “parent of is concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है। |
+| **DR-54 Contradiction Count** | Is parent of links का “contradiction count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “parent of clashes is spouse of” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-55 Stated Count** | is parent of links का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “child of is stated and in” ध्वज लगा हुआ है और “parent of is stated and in” ध्वज लगा हुआ है के रूप में गणना किया जाता है। |
+| **DR-56 Name** | attends link का “name” subject label, उसके बाद “ attends ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-57 Attends is in** | attends link का “attends is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-58 Attends Holds** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “attends is in” ध्वज लगा हुआ है, तो attends link “holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-59 Subject is Student** | attends link का “subject is student” तब सत्य होता है, जब लिंक किए गए “subject” का “student” है। |
+| **DR-60 Object is Big School** | attends link का “object is big school” तब सत्य होता है, जब लिंक किए गए “object” का “big school” है। |
+| **DR-61 Attends is Concluded** | यदि निम्नलिखित सभी सही हैं: “attends holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो attends link “is concluded” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-62 Subject Label** | attends link का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-63 Object Label** | attends link का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-64 Attends is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “attends is in” ध्वज लगा हुआ है, तो attends link “is stated and in” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-65 Conclusion Count** | Attends link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “attends is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-66 Stated Count** | Attends link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “attends is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-67 Name** | is friend of links का “name” subject label, उसके बाद “ is friend of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-68 Is Friend of is in** | is friend of links का “is friend of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “friend of is in” है। |
+| **DR-69 Is Friend of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of stated here” माना जाता है। |
+| **DR-70 Symmetric is on** | is friend of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-71 Is Friend of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “friend of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is friend of links “friend of holds reversed” माना जाता है। |
+| **DR-72 Pair Key** | is friend of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-73 Reverse Pair Key** | is friend of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-74 Is Friend of From is Friend of Links Reversed Count** | is friend of links का “is friend of from is friend of links reversed count” is friend of links के उन “is friend of links” की संख्या, जो “friend of holds reversed” हैं है। |
+| **DR-75 Is Friend of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “friend of stated here” ध्वज लगा हुआ है या is friend of from is friend of links reversed count 0 से अधिक है, तो is friend of links “friend of holds” माना जाता है। |
+| **DR-76 Is Friend of is Concluded** | यदि निम्नलिखित सभी सही हैं: “friend of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is friend of links “friend of is concluded” माना जाता है। |
+| **DR-77 Subject Label** | is friend of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-78 Object Label** | is friend of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-79 Is Friend of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of is stated and in” माना जाता है। |
+| **DR-80 Conclusion Count** | Is friend of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “friend of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-81 Stated Count** | Is friend of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “friend of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-82 Name** | is spouse of links का “name” subject label, उसके बाद “ is spouse of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-83 Is Spouse of is in** | is spouse of links का “is spouse of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “spouse of is in” है। |
+| **DR-84 Is Spouse of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of stated here” माना जाता है। |
+| **DR-85 Symmetric is on** | is spouse of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-86 Is Spouse of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “spouse of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is spouse of links “spouse of holds reversed” माना जाता है। |
+| **DR-87 Pair Key** | is spouse of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-88 Reverse Pair Key** | is spouse of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-89 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of links का “is spouse of from is spouse of links reversed count” is spouse of links के उन “is spouse of links” की संख्या, जो “spouse of holds reversed” हैं है। |
+| **DR-90 Is Spouse of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “spouse of stated here” ध्वज लगा हुआ है या is spouse of from is spouse of links reversed count 0 से अधिक है, तो is spouse of links “spouse of holds” माना जाता है। |
+| **DR-91 Is Spouse of is Concluded** | यदि निम्नलिखित सभी सही हैं: “spouse of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is spouse of links “spouse of is concluded” माना जाता है। |
+| **DR-92 Subject Label** | is spouse of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-93 Object Label** | is spouse of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-94 Is Spouse of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of is stated and in” माना जाता है। |
+| **DR-95 Conclusion Count** | Is spouse of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “spouse of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-96 Stated Count** | Is spouse of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “spouse of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-97 Name** | is grandparent of links का “name” subject label, उसके बाद “ is grandparent of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-98 Is Grandparent of is in** | is grandparent of links का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
+| **DR-99 Is Grandparent of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of links “grandparent of stated here” माना जाता है। |
+| **DR-100 Pair Key** | is grandparent of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-101 Reverse Pair Key** | is grandparent of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-102 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of links का “is grandparent of from is grandparent of paths count” is grandparent of links के उन “is grandparent of paths” की संख्या, जो “grandparent of holds” हैं है। |
+| **DR-103 Is Grandparent of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “grandparent of stated here” ध्वज लगा हुआ है या is grandparent of from is grandparent of paths count 0 से अधिक है, तो is grandparent of links “grandparent of holds” माना जाता है। |
+| **DR-104 Is Grandparent of is Concluded** | यदि निम्नलिखित सभी सही हैं: “grandparent of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is grandparent of links “grandparent of is concluded” माना जाता है। |
+| **DR-105 Subject Label** | is grandparent of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-106 Object Label** | is grandparent of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-107 Is Grandparent of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of links “grandparent of is stated and in” माना जाता है। |
+| **DR-108 Conclusion Count** | Is grandparent of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “grandparent of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-109 Stated Count** | Is grandparent of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “grandparent of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-110 Name** | is sibling of links का “name” subject label, उसके बाद “ is sibling of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-111 Is Sibling of is in** | is sibling of links का “is sibling of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “sibling of is in” है। |
+| **DR-112 Is Sibling of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “sibling of is in” ध्वज लगा हुआ है, तो is sibling of links “sibling of stated here” माना जाता है। |
+| **DR-113 Symmetric is on** | is sibling of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-114 Is Sibling of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “sibling of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is sibling of links “sibling of holds reversed” माना जाता है। |
+| **DR-115 Pair Key** | is sibling of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-116 Reverse Pair Key** | is sibling of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-117 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of links का “is sibling of from is sibling of links reversed count” is sibling of links के उन “is sibling of links” की संख्या, जो “sibling of holds reversed” हैं है। |
+| **DR-118 Is Sibling of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “sibling of stated here” ध्वज लगा हुआ है या is sibling of from is sibling of links reversed count 0 से अधिक है, तो is sibling of links “sibling of holds” माना जाता है। |
+| **DR-119 Is Sibling of is Concluded** | यदि निम्नलिखित सभी सही हैं: “sibling of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is sibling of links “sibling of is concluded” माना जाता है। |
+| **DR-120 Subject Label** | is sibling of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-121 Object Label** | is sibling of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-122 Is Sibling of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “sibling of is in” ध्वज लगा हुआ है, तो is sibling of links “sibling of is stated and in” माना जाता है। |
+| **DR-123 Conclusion Count** | Is sibling of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “sibling of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-124 Stated Count** | Is sibling of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “sibling of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-125 Name** | is ancestor of links का “name” subject label, उसके बाद “ is ancestor of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-126 Is Ancestor of is in** | is ancestor of links का “is ancestor of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “ancestor of is in” है। |
+| **DR-127 Is Ancestor of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “ancestor of is in” ध्वज लगा हुआ है, तो is ancestor of links “ancestor of stated here” माना जाता है। |
+| **DR-128 Pair Key** | is ancestor of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-129 Reverse Pair Key** | is ancestor of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-130 Is Ancestor of From is Parent of Links Count** | is ancestor of links का “is ancestor of from is parent of links count” is ancestor of links के उन “is parent of links” की संख्या, जो “ancestor of holds” हैं है। |
+| **DR-131 Holds Directly** | यदि निम्नलिखित में से कम से कम एक सही है: “ancestor of stated here” ध्वज लगा हुआ है या is ancestor of from is parent of links count 0 से अधिक है, तो is ancestor of links “directly” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-132 Is Ancestor of Reach Count** | is ancestor of links का “is ancestor of reach count” is ancestor of links से संबंधित “vw is ancestor of links closure where holds directly” की संख्या है। |
+| **DR-133 Transitive is on** | is ancestor of links का “transitive is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-134 Is Ancestor of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “holds directly” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है और is ancestor of reach count 0 से अधिक है, तो is ancestor of links “ancestor of holds” माना जाता है। |
+| **DR-135 Is Ancestor of is Concluded** | यदि निम्नलिखित सभी सही हैं: “ancestor of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is ancestor of links “ancestor of is concluded” माना जाता है। |
+| **DR-136 Subject Label** | is ancestor of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-137 Object Label** | is ancestor of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-138 Is Ancestor of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “ancestor of is in” ध्वज लगा हुआ है, तो is ancestor of links “ancestor of is stated and in” माना जाता है। |
+| **DR-139 Conclusion Count** | Is ancestor of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “ancestor of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-140 Stated Count** | Is ancestor of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “ancestor of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-141 Name** | is classmate of links का “name” subject label, उसके बाद “ is classmate of ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-142 Is Classmate of is in** | is classmate of links का “is classmate of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “classmate of is in” है। |
+| **DR-143 Is Classmate of Stated Here** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “classmate of is in” ध्वज लगा हुआ है, तो is classmate of links “classmate of stated here” माना जाता है। |
+| **DR-144 Symmetric is on** | is classmate of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-145 Is Classmate of Holds Reversed** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “classmate of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is classmate of links “classmate of holds reversed” माना जाता है। |
+| **DR-146 Pair Key** | is classmate of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है। |
+| **DR-147 Reverse Pair Key** | is classmate of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-148 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of links का “is classmate of from is classmate of links reversed count” is classmate of links के उन “is classmate of links” की संख्या, जो “classmate of holds reversed” हैं है। |
+| **DR-149 Is Classmate of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “classmate of stated here” ध्वज लगा हुआ है या is classmate of from is classmate of links reversed count 0 से अधिक है, तो is classmate of links “classmate of holds” माना जाता है। |
+| **DR-150 Is Classmate of is Concluded** | यदि निम्नलिखित सभी सही हैं: “classmate of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is classmate of links “classmate of is concluded” माना जाता है। |
+| **DR-151 Subject Label** | is classmate of links का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-152 Object Label** | is classmate of links का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-153 Is Classmate of is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “classmate of is in” ध्वज लगा हुआ है, तो is classmate of links “classmate of is stated and in” माना जाता है। |
+| **DR-154 Conclusion Count** | Is classmate of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “classmate of is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-155 Stated Count** | Is classmate of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “classmate of is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-156 Name** | plays at link का “name” subject label, उसके बाद “ plays at ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-157 Plays At is in** | plays at link का “plays at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-158 Plays At Holds** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “plays at is in” ध्वज लगा हुआ है, तो plays at link “at holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-159 Plays At is Concluded** | यदि निम्नलिखित सभी सही हैं: “plays at holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो plays at link “at is concluded” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-160 Subject Label** | plays at link का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-161 Object Label** | plays at link का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-162 Plays At is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “plays at is in” ध्वज लगा हुआ है, तो plays at link “at is stated and in” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-163 Conclusion Count** | Plays at link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “plays at is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-164 Stated Count** | Plays at link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “plays at is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-165 Name** | teaches link का “name” subject label, उसके बाद “ teaches ”, उसके बाद object label के रूप में गणना किया जाता है। |
+| **DR-166 Teaches is in** | teaches link का “teaches is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-167 Teaches Holds** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “teaches is in” ध्वज लगा हुआ है, तो teaches link “holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-168 Teaches is Concluded** | यदि निम्नलिखित सभी सही हैं: “teaches holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो teaches link “is concluded” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-169 Subject Label** | teaches link का “subject label” लिंक किए गए “subject” का “name” है। |
+| **DR-170 Object Label** | teaches link का “object label” लिंक किए गए “object” का “name” है। |
+| **DR-171 Teaches is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “teaches is in” ध्वज लगा हुआ है, तो teaches link “is stated and in” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-172 Conclusion Count** | Teaches link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “teaches is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-173 Stated Count** | Teaches link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “teaches is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-174 Attends Links Conclusion Count** | reasoning का “attends links conclusion count” reasoning से संबंधित “attends links” पर कुल “conclusion count” है। |
+| **DR-175 Attends Links Stated Count** | reasoning का “attends links stated count” reasoning से संबंधित “attends links” पर कुल “stated count” है। |
+| **DR-176 Individuals Conclusion Count** | reasoning का “individuals conclusion count” reasoning से संबंधित “individuals” पर कुल “conclusion count” है। |
+| **DR-177 Individuals Stated Count** | reasoning का “individuals stated count” reasoning से संबंधित “individuals” पर कुल “stated count” है। |
+| **DR-178 Is Ancestor of Links Conclusion Count** | reasoning का “is ancestor of links conclusion count” reasoning से संबंधित “is ancestor of links” पर कुल “conclusion count” है। |
+| **DR-179 Is Ancestor of Links Stated Count** | reasoning का “is ancestor of links stated count” reasoning से संबंधित “is ancestor of links” पर कुल “stated count” है। |
+| **DR-180 Is Classmate of Links Conclusion Count** | reasoning का “is classmate of links conclusion count” reasoning से संबंधित “is classmate of links” पर कुल “conclusion count” है। |
+| **DR-181 Is Classmate of Links Stated Count** | reasoning का “is classmate of links stated count” reasoning से संबंधित “is classmate of links” पर कुल “stated count” है। |
+| **DR-182 Is Friend of Links Conclusion Count** | reasoning का “is friend of links conclusion count” reasoning से संबंधित “is friend of links” पर कुल “conclusion count” है। |
+| **DR-183 Is Friend of Links Stated Count** | reasoning का “is friend of links stated count” reasoning से संबंधित “is friend of links” पर कुल “stated count” है। |
+| **DR-184 Is Grandparent of Links Conclusion Count** | reasoning का “is grandparent of links conclusion count” reasoning से संबंधित “is grandparent of links” पर कुल “conclusion count” है। |
+| **DR-185 Is Grandparent of Links Stated Count** | reasoning का “is grandparent of links stated count” reasoning से संबंधित “is grandparent of links” पर कुल “stated count” है। |
+| **DR-186 Is Parent of Links Conclusion Count** | reasoning का “is parent of links conclusion count” reasoning से संबंधित “is parent of links” पर कुल “conclusion count” है। |
+| **DR-187 Is Parent of Links Contradiction Count** | reasoning का “is parent of links contradiction count” reasoning से संबंधित “is parent of links” पर कुल “contradiction count” है। |
+| **DR-188 Is Parent of Links Stated Count** | reasoning का “is parent of links stated count” reasoning से संबंधित “is parent of links” पर कुल “stated count” है। |
+| **DR-189 Is Sibling of Links Conclusion Count** | reasoning का “is sibling of links conclusion count” reasoning से संबंधित “is sibling of links” पर कुल “conclusion count” है। |
+| **DR-190 Is Sibling of Links Stated Count** | reasoning का “is sibling of links stated count” reasoning से संबंधित “is sibling of links” पर कुल “stated count” है। |
+| **DR-191 Is Spouse of Links Conclusion Count** | reasoning का “is spouse of links conclusion count” reasoning से संबंधित “is spouse of links” पर कुल “conclusion count” है। |
+| **DR-192 Is Spouse of Links Stated Count** | reasoning का “is spouse of links stated count” reasoning से संबंधित “is spouse of links” पर कुल “stated count” है। |
+| **DR-193 Plays At Links Conclusion Count** | reasoning का “plays at links conclusion count” reasoning से संबंधित “plays at links” पर कुल “conclusion count” है। |
+| **DR-194 Plays At Links Stated Count** | reasoning का “plays at links stated count” reasoning से संबंधित “plays at links” पर कुल “stated count” है। |
+| **DR-195 Teaches Links Conclusion Count** | reasoning का “teaches links conclusion count” reasoning से संबंधित “teaches links” पर कुल “conclusion count” है। |
+| **DR-196 Teaches Links Stated Count** | reasoning का “teaches links stated count” reasoning से संबंधित “teaches links” पर कुल “stated count” है। |
+| **DR-197 Count of Stated Facts** | reasoning का “count of stated facts” attends links stated count जोड़ individuals stated count जोड़ is ancestor of links stated count जोड़ is classmate of links stated count जोड़ is friend of links stated count जोड़ is grandparent of links stated count जोड़ is parent of links stated count जोड़ is sibling of links stated count जोड़ is spouse of links stated count जोड़ plays at links stated count जोड़ teaches links stated count के रूप में गणना किया जाता है। |
+| **DR-198 Count of Conclusions** | reasoning का “count of conclusions” attends links conclusion count जोड़ individuals conclusion count जोड़ is ancestor of links conclusion count जोड़ is classmate of links conclusion count जोड़ is friend of links conclusion count जोड़ is grandparent of links conclusion count जोड़ is parent of links conclusion count जोड़ is sibling of links conclusion count जोड़ is spouse of links conclusion count जोड़ plays at links conclusion count जोड़ teaches links conclusion count के रूप में गणना किया जाता है। |
+| **DR-199 Count of Contradictions** | reasoning का “count of contradictions” उसके “is parent of links contradiction count” के समान है। |
+| **DR-200 Count of Violations** | reasoning का “count of violations” 0 के रूप में गणना किया जाता है। |
+| **DR-201 Is Consistent** | यदि निम्नलिखित सभी सही हैं: count of contradictions 0 है और count of violations 0 है, तो reasoning “consistent” माना जाता है। |
+| **DR-202 Name** | is grandparent of paths का “name” path start label, उसके बाद “ is grandparent of ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-203 Path Start** | is grandparent of paths का “path start” लिंक किए गए “upper” का “subject” है। |
+| **DR-204 Middle** | is grandparent of paths का “middle” लिंक किए गए “upper” का “object” है। |
+| **DR-205 Lower Start** | is grandparent of paths का “lower start” लिंक किए गए “lower” का “subject” है। |
+| **DR-206 Path End** | is grandparent of paths का “path end” लिंक किए गए “lower” का “object” है। |
+| **DR-207 Upper Holds** | is grandparent of paths का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “parent of holds” है। |
+| **DR-208 Lower Holds** | is grandparent of paths का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “parent of holds” है। |
+| **DR-209 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-210 Chain is on** | is grandparent of paths का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-211 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-212 Is Grandparent of is in** | is grandparent of paths का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
+| **DR-213 Is Grandparent of Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of paths “grandparent of holds” माना जाता है। |
+| **DR-214 Pair Key** | is grandparent of paths का “pair key” path start, उसके बाद “|”, उसके बाद path end के रूप में गणना किया जाता है। |
+| **DR-215 Reverse Pair Key** | is grandparent of paths का “reverse pair key” path end, उसके बाद “|”, उसके बाद path start के रूप में गणना किया जाता है। |
+| **DR-216 Path Start Label** | is grandparent of paths का “path start label” लिंक किए गए “upper” का “subject label” है। |
+| **DR-217 Middle Label** | is grandparent of paths का “middle label” लिंक किए गए “upper” का “object label” है। |
+| **DR-218 Path End Label** | is grandparent of paths का “path end label” लिंक किए गए “lower” का “object label” है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -968,21 +977,24 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Individuals.IsBigSchool** | सूत्र | `If(And(IsSchool, BigSchoolCount >= BigSchoolMinSize), True())` |
 | **Individuals.BigSchoolStudentCount** | समुच्चय | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | सूत्र | `If(BigSchoolStudentCount > 0, True())` |
+| **Individuals.SubclassIsOn** | संदर्भ-मान | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
+| **Individuals.IsBuildingBySubclass** | सूत्र | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuilding** | सूत्र | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | समुच्चय | `Count(AttendsLinks via Object)` |
-| **Individuals.IsEmptyBuilding** | सूत्र | `If(And(IsSchool, EmptyBuildingCount = 0), True())` |
+| **Individuals.IsEmptyBuilding** | सूत्र | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | समुच्चय | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | सूत्र | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.SubclassIsOn** | संदर्भ-मान | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsPersonBySubclass** | सूत्र | `And(SubclassIsOn, IsStudent)` |
-| **Individuals.IsPerson** | सूत्र | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
 | **Individuals.IsTeacher** | सूत्र | `If(IsStatedTeacher, True())` |
+| **Individuals.IsPersonBySubclass** | सूत्र | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPerson** | सूत्र | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
 | **Individuals.IsBandstandConcluded** | सूत्र | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
+| **Individuals.IsBuildingConcluded** | सूत्र | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | सूत्र | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
 | **Individuals.IsSchoolConcluded** | सूत्र | `If(And(IsSchool, Not(IsStatedSchool)), True())` |
 | **Individuals.IsStudentConcluded** | सूत्र | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | सूत्र | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
-| **Individuals.ConclusionCount** | सूत्र | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | सूत्र | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.ConclusionCount** | सूत्र | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
+| **Individuals.StatedCount** | सूत्र | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | सूत्र | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | संदर्भ-मान | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | संदर्भ-मान | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

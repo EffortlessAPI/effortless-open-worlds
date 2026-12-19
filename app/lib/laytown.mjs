@@ -52,12 +52,23 @@ export function layTownInto(ws, town) {
   const missing = tables.filter((name) => !Array.isArray(town[name]?.data));
   if (missing.length) throw new Error(`The town to lay has no rows for ${missing.join(', ')}: a town is the rows of ${tables.join(', ')}`);
   const rows = { ...ws.data };
+  // The platform's own classes (Person, Building, School, Student: rows of Things no town brought) are this BUILD's, whatever the town's rows say of
+  // them and whether or not the town has them: a town saved before the platform had Building, and School as a kind of it (2026-12-19), is laid with
+  // both, as a town file is (townfile.mjs takes them from the build too). Without it such a town had a class definition that names a class it lacks.
+  const platformClasses = ws.rows('Things').filter((thing) => thing.Kind === 'class' && thing.IsCarried !== true).map((thing) => ({ ...thing }));
   for (const name of tables) {
     const t = ws.table(name);
     rows[name] = town[name].data.map((theirs) => {
       const ours = ws.get(name, theirs[t.key]);
       return Object.fromEntries(t.stored.map((f) => [f, f in theirs ? theirs[f] : ours ? ours[f] : null]));
     });
+  }
+  {
+    const t = ws.table('Things'), mine = new Map(platformClasses.map((c) => [c[t.key], c]));
+    let last = Math.max(0, ...rows.Things.map((thing) => Number(thing.SortOrder) || 0));
+    rows.Things = rows.Things.map((thing) => (mine.has(thing[t.key]) ? Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? thing.SortOrder : mine.get(thing[t.key])[f] ?? null])) : thing));
+    const has = new Set(rows.Things.map((thing) => thing[t.key]));
+    for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : c[f] ?? null])));
   }
   ws.replaceAll(rows);
   const dropped = dropOrphans(ws, tables);

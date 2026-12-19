@@ -25,6 +25,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The individual's label, or its id when it has none.", "formula": "=IF({{Label}} = \"\", {{IndividualId}}, {{Label}})"},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": true, "Description": "Its rdfs:label."},
       {"name": "IsStatedBandstand", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a Bandstand (rdf:type)."},
+      {"name": "IsStatedBuilding", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a Building (rdf:type)."},
       {"name": "IsStatedPerson", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a Person (rdf:type)."},
       {"name": "IsStatedSchool", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a School (rdf:type)."},
       {"name": "IsStatedStudent", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a Student (rdf:type)."},
@@ -50,33 +51,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchool is defined as.", "formula": "=IF(AND({{IsSchool}}, {{BigSchoolCount}} >= {{BigSchoolMinSize}}), TRUE())"},
       {"name": "BigSchoolStudentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{ObjectIsBigSchool}}, TRUE())"},
       {"name": "IsBigSchoolStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchoolStudent is defined as.", "formula": "=IF({{BigSchoolStudentCount}} > 0, TRUE())"},
+      {"name": "SubclassIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.", "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsBuildingBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, OR({{IsBandstand}}, {{IsSchool}}))"},
+      {"name": "IsBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building: stated, or concluded.", "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())"},
       {"name": "EmptyBuildingCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"},
-      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{IsSchool}}, {{EmptyBuildingCount}} = 0), TRUE())"},
+      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())"},
       {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())"},
       {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
-      {"name": "SubclassIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.", "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"},
-      {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())"},
       {"name": "IsTeacher", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher: stated, or concluded.", "formula": "=IF({{IsStatedTeacher}}, TRUE())"},
+      {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, OR({{IsStudent}}, {{IsTeacher}}))"},
+      {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())"},
       {"name": "IsBandstandConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Bandstand and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsBandstand}}, NOT({{IsStatedBandstand}})), TRUE())"},
+      {"name": "IsBuildingConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsBuilding}}, NOT({{IsStatedBuilding}})), TRUE())"},
       {"name": "IsPersonConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsPerson}}, NOT({{IsStatedPerson}})), TRUE())"},
       {"name": "IsSchoolConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a School and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsSchool}}, NOT({{IsStatedSchool}})), TRUE())"},
       {"name": "IsStudentConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Student and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsStudent}}, NOT({{IsStatedStudent}})), TRUE())"},
       {"name": "IsTeacherConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsTeacher}}, NOT({{IsStatedTeacher}})), TRUE())"},
-      {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsBandstandConcluded}}, 1, 0) + IF({{IsBigSchool}}, 1, 0) + IF({{IsBigSchoolStudent}}, 1, 0) + IF({{IsEmptyBuilding}}, 1, 0) + IF({{IsPersonConcluded}}, 1, 0) + IF({{IsSchoolConcluded}}, 1, 0) + IF({{IsStudentConcluded}}, 1, 0) + IF({{IsTeacherConcluded}}, 1, 0)"},
-      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasAge}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"}
+      {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsBandstandConcluded}}, 1, 0) + IF({{IsBigSchool}}, 1, 0) + IF({{IsBigSchoolStudent}}, 1, 0) + IF({{IsBuildingConcluded}}, 1, 0) + IF({{IsEmptyBuilding}}, 1, 0) + IF({{IsPersonConcluded}}, 1, 0) + IF({{IsSchoolConcluded}}, 1, 0) + IF({{IsStudentConcluded}}, 1, 0) + IF({{IsTeacherConcluded}}, 1, 0)"},
+      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasAge}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"}
     ],
     "data": [
-      {"IndividualId": "BremenElementary", "Label": "Bremen Elementary", "SeeAlso": "town:bremen-musician-town", "HasAddress": null, "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "Clara", "Label": "Clara", "SeeAlso": "town:bremen-musician-town", "HasAddress": "12 Old Mill Rd", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "Cleo", "Label": "Cleo", "SeeAlso": "town:bremen-musician-town", "HasAddress": "3 Market Sq", "HasAge": null, "HasFavoriteColor": "orange", "HasGradeLevel": 3, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "Dax", "Label": "Dax", "SeeAlso": "town:bremen-musician-town", "HasAddress": "16 Old Mill Rd", "HasAge": null, "HasFavoriteColor": "peru", "HasGradeLevel": 3, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "Donny", "Label": "Donny", "SeeAlso": "town:bremen-musician-town", "HasAddress": "12 Old Mill Rd", "HasAge": null, "HasFavoriteColor": "slategray", "HasGradeLevel": 3, "HasRole": "Band leader", "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "Martin", "Label": "Martin", "SeeAlso": "town:bremen-musician-town", "HasAddress": "12 Old Mill Rd", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "MsCarter", "Label": "Ms. Carter", "SeeAlso": "town:bremen-musician-town", "HasAddress": "3 Market Sq", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": true, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": true},
-      {"IndividualId": "Otto", "Label": "Otto", "SeeAlso": "town:bremen-musician-town", "HasAddress": "14 Old Mill Rd", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "Rory", "Label": "Rory", "SeeAlso": "town:bremen-musician-town", "HasAddress": "3 Market Sq", "HasAge": null, "HasFavoriteColor": "crimson", "HasGradeLevel": 3, "HasRole": null, "IsJuggler": true, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
-      {"IndividualId": "TownBandstand", "Label": "Town Square Bandstand", "SeeAlso": "town:bremen-musician-town", "HasAddress": null, "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": true, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null}
+      {"IndividualId": "BremenElementary", "Label": "Bremen Elementary", "SeeAlso": "town:bremen-musician-town", "HasAddress": null, "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "Clara", "Label": "Clara", "SeeAlso": "town:bremen-musician-town", "HasAddress": "12 Old Mill Rd", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "Cleo", "Label": "Cleo", "SeeAlso": "town:bremen-musician-town", "HasAddress": "3 Market Sq", "HasAge": null, "HasFavoriteColor": "orange", "HasGradeLevel": 3, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "Dax", "Label": "Dax", "SeeAlso": "town:bremen-musician-town", "HasAddress": "16 Old Mill Rd", "HasAge": null, "HasFavoriteColor": "peru", "HasGradeLevel": 3, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "Donny", "Label": "Donny", "SeeAlso": "town:bremen-musician-town", "HasAddress": "12 Old Mill Rd", "HasAge": null, "HasFavoriteColor": "slategray", "HasGradeLevel": 3, "HasRole": "Band leader", "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "Martin", "Label": "Martin", "SeeAlso": "town:bremen-musician-town", "HasAddress": "12 Old Mill Rd", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "MsCarter", "Label": "Ms. Carter", "SeeAlso": "town:bremen-musician-town", "HasAddress": "3 Market Sq", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": true, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": true},
+      {"IndividualId": "Otto", "Label": "Otto", "SeeAlso": "town:bremen-musician-town", "HasAddress": "14 Old Mill Rd", "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "Rory", "Label": "Rory", "SeeAlso": "town:bremen-musician-town", "HasAddress": "3 Market Sq", "HasAge": null, "HasFavoriteColor": "crimson", "HasGradeLevel": 3, "HasRole": null, "IsJuggler": true, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
+      {"IndividualId": "TownBandstand", "Label": "Town Square Bandstand", "SeeAlso": "town:bremen-musician-town", "HasAddress": null, "HasAge": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": true, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null}
     ]
   },
   "IsParentOfLinks": {
@@ -521,6 +525,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStatedBandstand", "ERBTable": "Individuals", "FieldName": "IsStatedBandstand", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Bandstand", "RdfsLabel": "Bandstand", "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedBuilding", "ERBTable": "Individuals", "FieldName": "IsStatedBuilding", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Building", "RdfsLabel": "Building", "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStatedPerson", "ERBTable": "Individuals", "FieldName": "IsStatedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "RdfsLabel": "Person", "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStatedSchool", "ERBTable": "Individuals", "FieldName": "IsStatedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "RdfsLabel": "School", "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStatedStudent", "ERBTable": "Individuals", "FieldName": "IsStatedStudent", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Student", "RdfsLabel": "Student", "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -622,15 +627,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "AttendsLinks.ObjectIsBigSchool", "ERBTable": "AttendsLinks", "FieldName": "ObjectIsBigSchool", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.BigSchoolStudentCount", "ERBTable": "Individuals", "FieldName": "BigSchoolStudentCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBigSchoolStudent", "ERBTable": "Individuals", "FieldName": "IsBigSchoolStudent", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.SubclassIsOn", "ERBTable": "Individuals", "FieldName": "SubclassIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsBuildingBySubclass", "ERBTable": "Individuals", "FieldName": "IsBuildingBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsBuilding", "ERBTable": "Individuals", "FieldName": "IsBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.EmptyBuildingCount", "ERBTable": "Individuals", "FieldName": "EmptyBuildingCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsEmptyBuilding", "ERBTable": "Individuals", "FieldName": "IsEmptyBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSiblingOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSiblingOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonByDomain", "ERBTable": "Individuals", "FieldName": "IsPersonByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "Individuals.SubclassIsOn", "ERBTable": "Individuals", "FieldName": "SubclassIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsTeacher", "ERBTable": "Individuals", "FieldName": "IsTeacher", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonBySubclass", "ERBTable": "Individuals", "FieldName": "IsPersonBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPerson", "ERBTable": "Individuals", "FieldName": "IsPerson", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "Individuals.IsTeacher", "ERBTable": "Individuals", "FieldName": "IsTeacher", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBandstandConcluded", "ERBTable": "Individuals", "FieldName": "IsBandstandConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsBuildingConcluded", "ERBTable": "Individuals", "FieldName": "IsBuildingConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonConcluded", "ERBTable": "Individuals", "FieldName": "IsPersonConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSchoolConcluded", "ERBTable": "Individuals", "FieldName": "IsSchoolConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStudentConcluded", "ERBTable": "Individuals", "FieldName": "IsStudentConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -728,7 +736,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Turtle", "datatype": "string", "type": "raw", "nullable": true}
     ],
     "data": [
-      {"ERBOntologyAxiomId": "kept-1", "Subject": "{Student}", "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>", "Object": "{Person}", "ObjectIsLiteral": null, "Datatype": null, "Turtle": null}
+      {"ERBOntologyAxiomId": "kept-1", "Subject": "{Bandstand}", "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>", "Object": "{Building}", "ObjectIsLiteral": null, "Datatype": null, "Turtle": null},
+      {"ERBOntologyAxiomId": "kept-2", "Subject": "{School}", "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>", "Object": "{Building}", "ObjectIsLiteral": null, "Datatype": null, "Turtle": null},
+      {"ERBOntologyAxiomId": "kept-3", "Subject": "{Student}", "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>", "Object": "{Person}", "ObjectIsLiteral": null, "Datatype": null, "Turtle": null},
+      {"ERBOntologyAxiomId": "kept-4", "Subject": "{Teacher}", "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>", "Object": "{Person}", "ObjectIsLiteral": null, "Datatype": null, "Turtle": null}
     ]
   },
   "Vocabularies": {
@@ -882,6 +893,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFactSourceId": "class:Bandstand", "Kind": "class", "Term": "Bandstand", "Words": "Bandstand", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsBandstand", "StatedField": "IsStatedBandstand", "ConcludedField": "IsBandstandConcluded", "Rules": null},
       {"ERBFactSourceId": "class:BigSchool", "Kind": "class", "Term": "BigSchool", "Words": "Big school", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsBigSchool", "StatedField": null, "ConcludedField": "IsBigSchool", "Rules": "definition"},
       {"ERBFactSourceId": "class:BigSchoolStudent", "Kind": "class", "Term": "BigSchoolStudent", "Words": "At a big school", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsBigSchoolStudent", "StatedField": null, "ConcludedField": "IsBigSchoolStudent", "Rules": "definition"},
+      {"ERBFactSourceId": "class:Building", "Kind": "class", "Term": "Building", "Words": "Building", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsBuilding", "StatedField": "IsStatedBuilding", "ConcludedField": "IsBuildingConcluded", "Rules": "subclass"},
       {"ERBFactSourceId": "class:EmptyBuilding", "Kind": "class", "Term": "EmptyBuilding", "Words": "Empty building", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsEmptyBuilding", "StatedField": null, "ConcludedField": "IsEmptyBuilding", "Rules": "definition"},
       {"ERBFactSourceId": "class:Person", "Kind": "class", "Term": "Person", "Words": "Person", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsPerson", "StatedField": "IsStatedPerson", "ConcludedField": "IsPersonConcluded", "Rules": "domain, subclass"},
       {"ERBFactSourceId": "class:School", "Kind": "class", "Term": "School", "Words": "School", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "HoldsField": "IsSchool", "StatedField": "IsStatedSchool", "ConcludedField": "IsSchoolConcluded", "Rules": "domain"},
@@ -932,7 +944,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"ClassDefinitionId": "BigSchool", "Label": "Big school", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Reasoning.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null},
       {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null},
-      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true}
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true}
     ]
   }
 }, languages: [
@@ -1405,6 +1417,123 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "An individual's subclass is on when the linked reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "An individual is considered a building by subclass if all of the following hold: the subclass is on flag is set and at least one of the following holds: the bandstand flag is set or the school flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a building by subclass if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the subclass is on flag is set"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the bandstand flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the school flag is set"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "An individual is considered building if at least one of the following holds: the stated building flag is set or the building by subclass flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered building if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated building flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the building by subclass flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -1434,13 +1563,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "An individual is considered empty-building if all of the following hold: the school flag is set and the empty building count is 0.",
+        "rule": "An individual is considered empty-building if all of the following hold: the building flag is set and the empty building count is 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -1458,7 +1587,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the school flag is set"
+                  "text": "the building flag is set"
                 },
                 {
                   "kind": "leaf",
@@ -1565,27 +1694,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "An individual's subclass is on when the linked reasoning is on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "An individual is considered a teacher only if the individual is considered a stated teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null
@@ -1594,7 +1713,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "An individual is considered a person by subclass if all of the following hold: the subclass is on flag is set and the student flag is set.",
+        "rule": "An individual is considered a person by subclass if all of the following hold: the subclass is on flag is set and at least one of the following holds: the student flag is set or the teacher flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -1606,6 +1725,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -1621,8 +1745,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "the subclass is on flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the student flag is set"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the student flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the teacher flag is set"
+                    }
+                  ]
                 }
               ]
             }
@@ -1677,21 +1810,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "An individual is considered a teacher only if the individual is considered a stated teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -1725,6 +1843,45 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                 {
                   "kind": "leaf",
                   "text": "the stated bandstand flag is not set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "An individual is considered building-concluded if all of the following hold: the building flag is set and the stated building flag is not set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered building-concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the building flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated building flag is not set"
                 }
               ]
             }
@@ -1891,7 +2048,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "An individual's conclusion count is computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set.",
+        "rule": "An individual's conclusion count is computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the building concluded flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -1908,6 +2065,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -1941,13 +2103,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "An individual's stated count is computed as the count of the following that hold: the stated bandstand flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has age has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value.",
+        "rule": "An individual's stated count is computed as the count of the following that hold: the stated bandstand flag is set; the stated building flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has age has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -8243,6 +8410,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "إذا تحقق أنّ big school student count أكبر من 0 فالناتج true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "حقل «subclass is on» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «subclass is on» من السجل المرتبط عبر «reasoning»"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «building by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «bandstand» مفعّلة أو علامة «school» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «building by subclass» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «subclass is on» مفعّلة"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «bandstand» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «school» مفعّلة"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on وis bandstand أو is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «building» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated building» مفعّلة أو علامة «building by subclass» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «building» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated building» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «building by subclass» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is stated building أو is building by subclass فالناتج true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -8273,13 +8560,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «empty building count» يساوي 0.",
+        "rule": "يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وحقل «empty building count» يساوي 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -8297,7 +8584,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «school» مفعّلة"
+                  "text": "علامة «building» مفعّلة"
                 },
                 {
                   "kind": "leaf",
@@ -8307,7 +8594,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is school وempty building count يساوي 0 فالناتج true()"
+        "plain": "إذا تحقق أنّ is building وempty building count يساوي 0 فالناتج true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -8407,37 +8694,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on؛ وis sibling of as subject count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "حقل «subclass is on» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on».",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «teacher» فقط إذا كان سجل «individual» نفسه يُصنّف على أنه «stated teacher».",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "حقل «subclass is on» من السجل المرتبط عبر «reasoning»"
+        "plain": "إذا تحقق أنّ is stated teacher فالناتج true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «person by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة وعلامة «student» مفعّلة.",
+        "rule": "يُصنّف سجل «individual» على أنه «person by subclass» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subclass is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «student» مفعّلة أو علامة «teacher» مفعّلة.",
         "mechanical": false,
         "refs": [
           {
@@ -8449,6 +8726,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -8464,14 +8746,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "علامة «subclass is on» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "علامة «student» مفعّلة"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «student» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «teacher» مفعّلة"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on وis student"
+        "plain": "Subclass is on وis student أو is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -8522,22 +8813,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated person، أو is person by domain، أو is person by subclass فالناتج true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «teacher» فقط إذا كان سجل «individual» نفسه يُصنّف على أنه «stated teacher».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "إذا تحقق أنّ is stated teacher فالناتج true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -8577,6 +8852,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "إذا تحقق أنّ is bandstand والشرط (is stated bandstand) غير متحقق فالناتج true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «building concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وعلامة «stated building» غير مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «building concluded» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «building» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated building» غير مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is building والشرط (is stated building) غير متحقق فالناتج true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -8742,7 +9057,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "حقل «conclusion count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «bandstand concluded» مفعّلة، وعلامة «big school» مفعّلة، وعلامة «big school student» مفعّلة، وعلامة «empty building» مفعّلة، وعلامة «person concluded» مفعّلة، وعلامة «school concluded» مفعّلة، وعلامة «student concluded» مفعّلة، وعلامة «teacher concluded» مفعّلة.",
+        "rule": "حقل «conclusion count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «bandstand concluded» مفعّلة، وعلامة «big school» مفعّلة، وعلامة «big school student» مفعّلة، وعلامة «building concluded» مفعّلة، وعلامة «empty building» مفعّلة، وعلامة «person concluded» مفعّلة، وعلامة «school concluded» مفعّلة، وعلامة «student concluded» مفعّلة، وعلامة «teacher concluded» مفعّلة.",
         "mechanical": false,
         "refs": [
           {
@@ -8759,6 +9074,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -8787,19 +9107,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((إذا تحقق أنّ is bandstand concluded فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is big school فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is big school student فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is empty building فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is person concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is school concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is student concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is teacher concluded فالناتج 1، وإلا فالناتج 0"
+        "plain": "(((((((إذا تحقق أنّ is bandstand concluded فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is big school فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is big school student فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is building concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is empty building فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is person concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is school concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is student concluded فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is teacher concluded فالناتج 1، وإلا فالناتج 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "حقل «stated count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has age» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة.",
+        "rule": "حقل «stated count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated building» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has age» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -8853,7 +9178,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((إذا تحقق أنّ is stated bandstand فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is stated person فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated school فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated student فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated teacher فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has address لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has age لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has favorite color لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has grade level لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has role لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is juggler ثم \"\" لا يساوي \"\" فالناتج 1، وإلا فالناتج 0"
+        "plain": "((((((((((إذا تحقق أنّ is stated bandstand فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is stated building فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated person فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated school فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated student فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated teacher فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has address لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has age لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has favorite color لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has grade level لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has role لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is juggler ثم \"\" لا يساوي \"\" فالناتج 1، وإلا فالناتج 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -15282,6 +15607,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Wenn Big School Student Count größer als 0 ist, dann true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Subclass is on ist wahr, wenn der zugehörige Reasoning des Individual ist on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Subclass is on des verknüpften Reasoning"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Building by Subclass, wenn alles Folgende gilt: das Kennzeichen „Subclass is on“ gesetzt ist und mindestens eines des Folgenden gilt: das Kennzeichen „Is Bandstand“ gesetzt ist oder das Kennzeichen „Is School“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Building by Subclass, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Subclass is on“ gesetzt ist"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Bandstand“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is School“ gesetzt ist"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on und Is Bandstand oder Is School"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als building, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Building“ gesetzt ist oder das Kennzeichen „Is Building by Subclass“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als building, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Building“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Building by Subclass“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Stated Building oder Is Building by Subclass, dann true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -15312,13 +15757,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Ein Individual gilt als empty building, wenn alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Empty Building Count 0 ist.",
+        "rule": "Ein Individual gilt als empty building, wenn alles Folgende gilt: das Kennzeichen „Is Building“ gesetzt ist und der Empty Building Count 0 ist.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -15336,7 +15781,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is School“ gesetzt ist"
+                  "text": "das Kennzeichen „Is Building“ gesetzt ist"
                 },
                 {
                   "kind": "leaf",
@@ -15346,7 +15791,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Wenn Is School und Empty Building Count gleich 0 ist, dann true()"
+        "plain": "Wenn Is Building und Empty Building Count gleich 0 ist, dann true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -15446,37 +15891,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain Range is on und Is Sibling of As Subject Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Ein Individual: Subclass is on ist wahr, wenn der zugehörige Reasoning des Individual ist on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Teacher nur dann, wenn der Individual gilt als ein Stated Teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Der Subclass is on des verknüpften Reasoning"
+        "plain": "Wenn Is Stated Teacher, dann true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Person by Subclass, wenn alles Folgende gilt: das Kennzeichen „Subclass is on“ gesetzt ist und das Kennzeichen „Is Student“ gesetzt ist.",
+        "rule": "Ein Individual gilt als ein Person by Subclass, wenn alles Folgende gilt: das Kennzeichen „Subclass is on“ gesetzt ist und mindestens eines des Folgenden gilt: das Kennzeichen „Is Student“ gesetzt ist oder das Kennzeichen „Is Teacher“ gesetzt ist.",
         "mechanical": false,
         "refs": [
           {
@@ -15488,6 +15923,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -15503,14 +15943,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "das Kennzeichen „Subclass is on“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Student“ gesetzt ist"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Student“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Teacher“ gesetzt ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on und Is Student"
+        "plain": "Subclass is on und Is Student oder Is Teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -15561,22 +16010,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated Person, Is Person by Domain, oder Is Person by Subclass, dann true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Ein Individual gilt als ein Teacher nur dann, wenn der Individual gilt als ein Stated Teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Wenn Is Stated Teacher, dann true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -15616,6 +16049,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Wenn Is Bandstand und nicht Is Stated Bandstand, dann true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als building concluded, wenn alles Folgende gilt: das Kennzeichen „Is Building“ gesetzt ist und das Kennzeichen „Is Stated Building“ nicht gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als building concluded, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Building“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Building“ nicht gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Building und nicht Is Stated Building, dann true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -15781,7 +16254,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Ein Individual: Conclusion Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Bandstand Concluded“ gesetzt ist; das Kennzeichen „Is Big School“ gesetzt ist; das Kennzeichen „Is Big School Student“ gesetzt ist; das Kennzeichen „Is Empty Building“ gesetzt ist; das Kennzeichen „Is Person Concluded“ gesetzt ist; das Kennzeichen „Is School Concluded“ gesetzt ist; das Kennzeichen „Is Student Concluded“ gesetzt ist; und das Kennzeichen „Is Teacher Concluded“ gesetzt ist.",
+        "rule": "Ein Individual: Conclusion Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Bandstand Concluded“ gesetzt ist; das Kennzeichen „Is Big School“ gesetzt ist; das Kennzeichen „Is Big School Student“ gesetzt ist; das Kennzeichen „Is Building Concluded“ gesetzt ist; das Kennzeichen „Is Empty Building“ gesetzt ist; das Kennzeichen „Is Person Concluded“ gesetzt ist; das Kennzeichen „Is School Concluded“ gesetzt ist; das Kennzeichen „Is Student Concluded“ gesetzt ist; und das Kennzeichen „Is Teacher Concluded“ gesetzt ist.",
         "mechanical": false,
         "refs": [
           {
@@ -15798,6 +16271,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -15826,19 +16304,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((wenn Is Bandstand Concluded, dann 1, andernfalls 0 plus wenn Is Big School, dann 1, andernfalls 0) plus wenn Is Big School Student, dann 1, andernfalls 0) plus wenn Is Empty Building, dann 1, andernfalls 0) plus wenn Is Person Concluded, dann 1, andernfalls 0) plus wenn Is School Concluded, dann 1, andernfalls 0) plus wenn Is Student Concluded, dann 1, andernfalls 0) plus wenn Is Teacher Concluded, dann 1, andernfalls 0"
+        "plain": "(((((((wenn Is Bandstand Concluded, dann 1, andernfalls 0 plus wenn Is Big School, dann 1, andernfalls 0) plus wenn Is Big School Student, dann 1, andernfalls 0) plus wenn Is Building Concluded, dann 1, andernfalls 0) plus wenn Is Empty Building, dann 1, andernfalls 0) plus wenn Is Person Concluded, dann 1, andernfalls 0) plus wenn Is School Concluded, dann 1, andernfalls 0) plus wenn Is Student Concluded, dann 1, andernfalls 0) plus wenn Is Teacher Concluded, dann 1, andernfalls 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Ein Individual: Stated Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Stated Bandstand“ gesetzt ist; das Kennzeichen „Is Stated Person“ gesetzt ist; das Kennzeichen „Is Stated School“ gesetzt ist; das Kennzeichen „Is Stated Student“ gesetzt ist; das Kennzeichen „Is Stated Teacher“ gesetzt ist; der Has Address einen Wert hat; die Has Age einen Wert hat; der Has Favorite Color einen Wert hat; der Has Grade Level einen Wert hat; die Has Role einen Wert hat; und der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
+        "rule": "Ein Individual: Stated Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Stated Bandstand“ gesetzt ist; das Kennzeichen „Is Stated Building“ gesetzt ist; das Kennzeichen „Is Stated Person“ gesetzt ist; das Kennzeichen „Is Stated School“ gesetzt ist; das Kennzeichen „Is Stated Student“ gesetzt ist; das Kennzeichen „Is Stated Teacher“ gesetzt ist; der Has Address einen Wert hat; die Has Age einen Wert hat; der Has Favorite Color einen Wert hat; der Has Grade Level einen Wert hat; die Has Role einen Wert hat; und der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -15892,7 +16375,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((wenn Is Stated Bandstand, dann 1, andernfalls 0 plus wenn Is Stated Person, dann 1, andernfalls 0) plus wenn Is Stated School, dann 1, andernfalls 0) plus wenn Is Stated Student, dann 1, andernfalls 0) plus wenn Is Stated Teacher, dann 1, andernfalls 0) plus wenn Has Address nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Age nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Favorite Color nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Grade Level nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Role nicht \"\" ist, dann 1, andernfalls 0) plus wenn Is Juggler verbunden mit \"\" nicht \"\" ist, dann 1, andernfalls 0"
+        "plain": "((((((((((wenn Is Stated Bandstand, dann 1, andernfalls 0 plus wenn Is Stated Building, dann 1, andernfalls 0) plus wenn Is Stated Person, dann 1, andernfalls 0) plus wenn Is Stated School, dann 1, andernfalls 0) plus wenn Is Stated Student, dann 1, andernfalls 0) plus wenn Is Stated Teacher, dann 1, andernfalls 0) plus wenn Has Address nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Age nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Favorite Color nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Grade Level nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Role nicht \"\" ist, dann 1, andernfalls 0) plus wenn Is Juggler verbunden mit \"\" nicht \"\" ist, dann 1, andernfalls 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -22321,6 +22804,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Si big school student count es mayor que 0, entonces true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Un individual: subclass is on es verdadero cuando el reasoning vinculado es on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El subclass is on del reasoning vinculado"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Un individual se considera un building by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y se cumple al menos una de las siguientes: el indicador «bandstand» está activado o el indicador «school» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un building by subclass si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «subclass is on» está activado"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «bandstand» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «school» está activado"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on y is bandstand o is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Un individual se considera building si se cumple al menos una de las siguientes: el indicador «stated building» está activado o el indicador «building by subclass» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera building si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated building» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «building by subclass» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated building o is building by subclass, entonces true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -22351,13 +22954,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Un individual se considera empty building si se cumple todo lo siguiente: el indicador «school» está activado y el empty building count es 0.",
+        "rule": "Un individual se considera empty building si se cumple todo lo siguiente: el indicador «building» está activado y el empty building count es 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -22375,7 +22978,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «school» está activado"
+                  "text": "el indicador «building» está activado"
                 },
                 {
                   "kind": "leaf",
@@ -22385,7 +22988,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Si is school y empty building count es igual a 0, entonces true()"
+        "plain": "Si is building y empty building count es igual a 0, entonces true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -22485,37 +23088,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on y is sibling of as subject count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Un individual: subclass is on es verdadero cuando el reasoning vinculado es on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Un individual se considera un teacher solo si el individual se considera un stated teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "El subclass is on del reasoning vinculado"
+        "plain": "Si is stated teacher, entonces true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Un individual se considera un person by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y el indicador «student» está activado.",
+        "rule": "Un individual se considera un person by subclass si se cumple todo lo siguiente: el indicador «subclass is on» está activado y se cumple al menos una de las siguientes: el indicador «student» está activado o el indicador «teacher» está activado.",
         "mechanical": false,
         "refs": [
           {
@@ -22527,6 +23120,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -22542,14 +23140,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "el indicador «subclass is on» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el indicador «student» está activado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «student» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «teacher» está activado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on y is student"
+        "plain": "Subclass is on y is student o is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -22600,22 +23207,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated person, is person by domain, o is person by subclass, entonces true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Un individual se considera un teacher solo si el individual se considera un stated teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Si is stated teacher, entonces true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -22655,6 +23246,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Si is bandstand y no is stated bandstand, entonces true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Un individual se considera building concluded si se cumple todo lo siguiente: el indicador «building» está activado y el indicador «stated building» no está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera building concluded si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «building» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated building» no está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is building y no is stated building, entonces true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -22820,7 +23451,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Un individual: conclusion count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «bandstand concluded» está activado; el indicador «big school» está activado; el indicador «big school student» está activado; el indicador «empty building» está activado; el indicador «person concluded» está activado; el indicador «school concluded» está activado; el indicador «student concluded» está activado; y el indicador «teacher concluded» está activado.",
+        "rule": "Un individual: conclusion count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «bandstand concluded» está activado; el indicador «big school» está activado; el indicador «big school student» está activado; el indicador «building concluded» está activado; el indicador «empty building» está activado; el indicador «person concluded» está activado; el indicador «school concluded» está activado; el indicador «student concluded» está activado; y el indicador «teacher concluded» está activado.",
         "mechanical": false,
         "refs": [
           {
@@ -22837,6 +23468,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -22865,19 +23501,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((si is bandstand concluded, entonces 1, de lo contrario 0 más si is big school, entonces 1, de lo contrario 0) más si is big school student, entonces 1, de lo contrario 0) más si is empty building, entonces 1, de lo contrario 0) más si is person concluded, entonces 1, de lo contrario 0) más si is school concluded, entonces 1, de lo contrario 0) más si is student concluded, entonces 1, de lo contrario 0) más si is teacher concluded, entonces 1, de lo contrario 0"
+        "plain": "(((((((si is bandstand concluded, entonces 1, de lo contrario 0 más si is big school, entonces 1, de lo contrario 0) más si is big school student, entonces 1, de lo contrario 0) más si is building concluded, entonces 1, de lo contrario 0) más si is empty building, entonces 1, de lo contrario 0) más si is person concluded, entonces 1, de lo contrario 0) más si is school concluded, entonces 1, de lo contrario 0) más si is student concluded, entonces 1, de lo contrario 0) más si is teacher concluded, entonces 1, de lo contrario 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Un individual: stated count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has age tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor.",
+        "rule": "Un individual: stated count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated building» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has age tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -22931,7 +23572,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((si is stated bandstand, entonces 1, de lo contrario 0 más si is stated person, entonces 1, de lo contrario 0) más si is stated school, entonces 1, de lo contrario 0) más si is stated student, entonces 1, de lo contrario 0) más si is stated teacher, entonces 1, de lo contrario 0) más si has address no es \"\", entonces 1, de lo contrario 0) más si has age no es \"\", entonces 1, de lo contrario 0) más si has favorite color no es \"\", entonces 1, de lo contrario 0) más si has grade level no es \"\", entonces 1, de lo contrario 0) más si has role no es \"\", entonces 1, de lo contrario 0) más si is juggler unido con \"\" no es \"\", entonces 1, de lo contrario 0"
+        "plain": "((((((((((si is stated bandstand, entonces 1, de lo contrario 0 más si is stated building, entonces 1, de lo contrario 0) más si is stated person, entonces 1, de lo contrario 0) más si is stated school, entonces 1, de lo contrario 0) más si is stated student, entonces 1, de lo contrario 0) más si is stated teacher, entonces 1, de lo contrario 0) más si has address no es \"\", entonces 1, de lo contrario 0) más si has age no es \"\", entonces 1, de lo contrario 0) más si has favorite color no es \"\", entonces 1, de lo contrario 0) más si has grade level no es \"\", entonces 1, de lo contrario 0) más si has role no es \"\", entonces 1, de lo contrario 0) más si is juggler unido con \"\" no es \"\", entonces 1, de lo contrario 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -29360,6 +30001,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Si big school student count est supérieur à 0, alors true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Un individual : subclass is on est vrai lorsque le reasoning lié est on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le subclass is on du reasoning lié"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un building by subclass si tout ce qui suit est vrai : l'indicateur « subclass is on » est activé et au moins une des conditions suivantes est vraie : l'indicateur « bandstand » est activé ou l'indicateur « school » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un building by subclass si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « subclass is on » est activé"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « bandstand » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « school » est activé"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on et is bandstand ou is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme building si au moins une des conditions suivantes est vraie : l'indicateur « stated building » est activé ou l'indicateur « building by subclass » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme building si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated building » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « building by subclass » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated building ou is building by subclass, alors true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -29390,13 +30151,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Un individual est considéré comme empty building si tout ce qui suit est vrai : l'indicateur « school » est activé et l'empty building count est 0.",
+        "rule": "Un individual est considéré comme empty building si tout ce qui suit est vrai : l'indicateur « building » est activé et l'empty building count est 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -29414,7 +30175,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « school » est activé"
+                  "text": "l'indicateur « building » est activé"
                 },
                 {
                   "kind": "leaf",
@@ -29424,7 +30185,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Si is school et empty building count est égal à 0, alors true()"
+        "plain": "Si is building et empty building count est égal à 0, alors true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -29524,37 +30285,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on et is sibling of as subject count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Un individual : subclass is on est vrai lorsque le reasoning lié est on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un teacher seulement si l'individual est considéré comme un stated teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Le subclass is on du reasoning lié"
+        "plain": "Si is stated teacher, alors true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un person by subclass si tout ce qui suit est vrai : l'indicateur « subclass is on » est activé et l'indicateur « student » est activé.",
+        "rule": "Un individual est considéré comme un person by subclass si tout ce qui suit est vrai : l'indicateur « subclass is on » est activé et au moins une des conditions suivantes est vraie : l'indicateur « student » est activé ou l'indicateur « teacher » est activé.",
         "mechanical": false,
         "refs": [
           {
@@ -29566,6 +30317,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -29581,14 +30337,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "l'indicateur « subclass is on » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicateur « student » est activé"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « student » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « teacher » est activé"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on et is student"
+        "plain": "Subclass is on et is student ou is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -29639,22 +30404,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated person, is person by domain, ou is person by subclass, alors true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Un individual est considéré comme un teacher seulement si l'individual est considéré comme un stated teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Si is stated teacher, alors true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -29694,6 +30443,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Si is bandstand et non is stated bandstand, alors true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme building concluded si tout ce qui suit est vrai : l'indicateur « building » est activé et l'indicateur « stated building » n'est pas activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme building concluded si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « building » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated building » n'est pas activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is building et non is stated building, alors true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -29859,7 +30648,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Un individual : conclusion count est calculé comme le nombre des conditions suivantes qui sont remplies : l'indicateur « bandstand concluded » est activé; l'indicateur « big school » est activé; l'indicateur « big school student » est activé; l'indicateur « empty building » est activé; l'indicateur « person concluded » est activé; l'indicateur « school concluded » est activé; l'indicateur « student concluded » est activé; et l'indicateur « teacher concluded » est activé.",
+        "rule": "Un individual : conclusion count est calculé comme le nombre des conditions suivantes qui sont remplies : l'indicateur « bandstand concluded » est activé; l'indicateur « big school » est activé; l'indicateur « big school student » est activé; l'indicateur « building concluded » est activé; l'indicateur « empty building » est activé; l'indicateur « person concluded » est activé; l'indicateur « school concluded » est activé; l'indicateur « student concluded » est activé; et l'indicateur « teacher concluded » est activé.",
         "mechanical": false,
         "refs": [
           {
@@ -29876,6 +30665,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -29904,19 +30698,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((si is bandstand concluded, alors 1, sinon 0 plus si is big school, alors 1, sinon 0) plus si is big school student, alors 1, sinon 0) plus si is empty building, alors 1, sinon 0) plus si is person concluded, alors 1, sinon 0) plus si is school concluded, alors 1, sinon 0) plus si is student concluded, alors 1, sinon 0) plus si is teacher concluded, alors 1, sinon 0"
+        "plain": "(((((((si is bandstand concluded, alors 1, sinon 0 plus si is big school, alors 1, sinon 0) plus si is big school student, alors 1, sinon 0) plus si is building concluded, alors 1, sinon 0) plus si is empty building, alors 1, sinon 0) plus si is person concluded, alors 1, sinon 0) plus si is school concluded, alors 1, sinon 0) plus si is student concluded, alors 1, sinon 0) plus si is teacher concluded, alors 1, sinon 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Un individual : stated count est calculé comme le nombre des conditions suivantes qui sont remplies : l'indicateur « stated bandstand » est activé; l'indicateur « stated person » est activé; l'indicateur « stated school » est activé; l'indicateur « stated student » est activé; l'indicateur « stated teacher » est activé; l'has address a une valeur; l'has age a une valeur; l'has favorite color a une valeur; l'has grade level a une valeur; l'has role a une valeur; et l'is juggler, suivi de une chaîne vide a une valeur.",
+        "rule": "Un individual : stated count est calculé comme le nombre des conditions suivantes qui sont remplies : l'indicateur « stated bandstand » est activé; l'indicateur « stated building » est activé; l'indicateur « stated person » est activé; l'indicateur « stated school » est activé; l'indicateur « stated student » est activé; l'indicateur « stated teacher » est activé; l'has address a une valeur; l'has age a une valeur; l'has favorite color a une valeur; l'has grade level a une valeur; l'has role a une valeur; et l'is juggler, suivi de une chaîne vide a une valeur.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -29970,7 +30769,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((si is stated bandstand, alors 1, sinon 0 plus si is stated person, alors 1, sinon 0) plus si is stated school, alors 1, sinon 0) plus si is stated student, alors 1, sinon 0) plus si is stated teacher, alors 1, sinon 0) plus si has address n'est pas \"\", alors 1, sinon 0) plus si has age n'est pas \"\", alors 1, sinon 0) plus si has favorite color n'est pas \"\", alors 1, sinon 0) plus si has grade level n'est pas \"\", alors 1, sinon 0) plus si has role n'est pas \"\", alors 1, sinon 0) plus si is juggler joint à \"\" n'est pas \"\", alors 1, sinon 0"
+        "plain": "((((((((((si is stated bandstand, alors 1, sinon 0 plus si is stated building, alors 1, sinon 0) plus si is stated person, alors 1, sinon 0) plus si is stated school, alors 1, sinon 0) plus si is stated student, alors 1, sinon 0) plus si is stated teacher, alors 1, sinon 0) plus si has address n'est pas \"\", alors 1, sinon 0) plus si has age n'est pas \"\", alors 1, sinon 0) plus si has favorite color n'est pas \"\", alors 1, sinon 0) plus si has grade level n'est pas \"\", alors 1, sinon 0) plus si has role n'est pas \"\", alors 1, sinon 0) plus si is juggler joint à \"\" n'est pas \"\", alors 1, sinon 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -36399,6 +37198,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "यदि big school student count 0 से अधिक है, तो true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "individual का “subclass is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का subclass is on"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “bandstand” ध्वज लगा हुआ है या “school” ध्वज लगा हुआ है, तो individual “building by subclass” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “building by subclass” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“subclass is on” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“bandstand” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“school” ध्वज लगा हुआ है"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on और is bandstand या is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “stated building” ध्वज लगा हुआ है या “building by subclass” ध्वज लगा हुआ है, तो individual “building” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “building” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated building” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“building by subclass” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is stated building या is building by subclass, तो true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -36429,13 +37348,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और empty building count 0 है, तो individual “empty building” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और empty building count 0 है, तो individual “empty building” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -36453,7 +37372,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“school” ध्वज लगा हुआ है"
+                  "text": "“building” ध्वज लगा हुआ है"
                 },
                 {
                   "kind": "leaf",
@@ -36463,7 +37382,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "यदि is school और empty building count 0 के बराबर है, तो true()"
+        "plain": "यदि is building और empty building count 0 के बराबर है, तो true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -36563,37 +37482,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on और is sibling of as subject count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "individual का “subclass is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है।",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "individual “teacher” माना जाता है, केवल तभी जब individual “stated teacher” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "लिंक किए गए “reasoning” का subclass is on"
+        "plain": "यदि is stated teacher, तो true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और “student” ध्वज लगा हुआ है, तो individual “person by subclass” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “subclass is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “student” ध्वज लगा हुआ है या “teacher” ध्वज लगा हुआ है, तो individual “person by subclass” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -36605,6 +37514,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -36620,14 +37534,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "“subclass is on” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“student” ध्वज लगा हुआ है"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“student” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“teacher” ध्वज लगा हुआ है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on और is student"
+        "plain": "Subclass is on और is student या is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -36678,22 +37601,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated person, is person by domain या is person by subclass, तो true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "individual “teacher” माना जाता है, केवल तभी जब individual “stated teacher” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "यदि is stated teacher, तो true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -36733,6 +37640,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "यदि is bandstand और is stated bandstand नहीं, तो true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और “stated building” ध्वज लगा हुआ नहीं है, तो individual “building concluded” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “building concluded” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“building” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated building” ध्वज लगा हुआ नहीं है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is building और is stated building नहीं, तो true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -36898,7 +37845,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "individual का “conclusion count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “bandstand concluded” ध्वज लगा हुआ है, “big school” ध्वज लगा हुआ है, “big school student” ध्वज लगा हुआ है, “empty building” ध्वज लगा हुआ है, “person concluded” ध्वज लगा हुआ है, “school concluded” ध्वज लगा हुआ है, “student concluded” ध्वज लगा हुआ है और “teacher concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है।",
+        "rule": "individual का “conclusion count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “bandstand concluded” ध्वज लगा हुआ है, “big school” ध्वज लगा हुआ है, “big school student” ध्वज लगा हुआ है, “building concluded” ध्वज लगा हुआ है, “empty building” ध्वज लगा हुआ है, “person concluded” ध्वज लगा हुआ है, “school concluded” ध्वज लगा हुआ है, “student concluded” ध्वज लगा हुआ है और “teacher concluded” ध्वज लगा हुआ है के रूप में गणना किया जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -36915,6 +37862,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -36943,19 +37895,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((यदि is bandstand concluded, तो 1, अन्यथा 0 जोड़ यदि is big school, तो 1, अन्यथा 0) जोड़ यदि is big school student, तो 1, अन्यथा 0) जोड़ यदि is empty building, तो 1, अन्यथा 0) जोड़ यदि is person concluded, तो 1, अन्यथा 0) जोड़ यदि is school concluded, तो 1, अन्यथा 0) जोड़ यदि is student concluded, तो 1, अन्यथा 0) जोड़ यदि is teacher concluded, तो 1, अन्यथा 0"
+        "plain": "(((((((यदि is bandstand concluded, तो 1, अन्यथा 0 जोड़ यदि is big school, तो 1, अन्यथा 0) जोड़ यदि is big school student, तो 1, अन्यथा 0) जोड़ यदि is building concluded, तो 1, अन्यथा 0) जोड़ यदि is empty building, तो 1, अन्यथा 0) जोड़ यदि is person concluded, तो 1, अन्यथा 0) जोड़ यदि is school concluded, तो 1, अन्यथा 0) जोड़ यदि is student concluded, तो 1, अन्यथा 0) जोड़ यदि is teacher concluded, तो 1, अन्यथा 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "individual का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has age में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है।",
+        "rule": "individual का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated building” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has age में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है।",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -37009,7 +37966,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((यदि is stated bandstand, तो 1, अन्यथा 0 जोड़ यदि is stated person, तो 1, अन्यथा 0) जोड़ यदि is stated school, तो 1, अन्यथा 0) जोड़ यदि is stated student, तो 1, अन्यथा 0) जोड़ यदि is stated teacher, तो 1, अन्यथा 0) जोड़ यदि has address \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has age \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has favorite color \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has grade level \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has role \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि is juggler से जुड़ा हुआ \"\" \"\" नहीं है, तो 1, अन्यथा 0"
+        "plain": "((((((((((यदि is stated bandstand, तो 1, अन्यथा 0 जोड़ यदि is stated building, तो 1, अन्यथा 0) जोड़ यदि is stated person, तो 1, अन्यथा 0) जोड़ यदि is stated school, तो 1, अन्यथा 0) जोड़ यदि is stated student, तो 1, अन्यथा 0) जोड़ यदि is stated teacher, तो 1, अन्यथा 0) जोड़ यदि has address \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has age \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has favorite color \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has grade level \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has role \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि is juggler से जुड़ा हुआ \"\" \"\" नहीं है, तो 1, अन्यथा 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -43438,6 +44395,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jika big school student count lebih dari 0 maka true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, subclass is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Subclass is on dari reasoning yang tertaut"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “building by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “bandstand” aktif atau penanda “school” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “building by subclass” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “subclass is on” aktif"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “bandstand” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “school” aktif"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on dan is bandstand atau is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “building” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated building” aktif atau penanda “building by subclass” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “building” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated building” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “building by subclass” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is stated building atau is building by subclass maka true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -43468,13 +44545,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan empty building count adalah 0.",
+        "rule": "Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -43492,7 +44569,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “school” aktif"
+                  "text": "penanda “building” aktif"
                 },
                 {
                   "kind": "leaf",
@@ -43502,7 +44579,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Jika is school dan empty building count sama dengan 0 maka true()"
+        "plain": "Jika is building dan empty building count sama dengan 0 maka true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -43602,37 +44679,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on dan is sibling of as subject count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Untuk setiap individual, subclass is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “teacher” hanya jika individual tersebut dianggap “stated teacher”.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Subclass is on dari reasoning yang tertaut"
+        "plain": "Jika is stated teacher maka true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “person by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “student” aktif.",
+        "rule": "Setiap individual dianggap “person by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “student” aktif atau penanda “teacher” aktif.",
         "mechanical": false,
         "refs": [
           {
@@ -43644,6 +44711,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -43659,14 +44731,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "penanda “subclass is on” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "penanda “student” aktif"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “student” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “teacher” aktif"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on dan is student"
+        "plain": "Subclass is on dan is student atau is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -43717,22 +44798,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated person, is person by domain, atau is person by subclass maka true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Setiap individual dianggap “teacher” hanya jika individual tersebut dianggap “stated teacher”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Jika is stated teacher maka true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -43772,6 +44837,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Jika is bandstand dan tidak benar bahwa is stated bandstand maka true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “building concluded” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan penanda “stated building” tidak aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “building concluded” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “building” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated building” tidak aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is building dan tidak benar bahwa is stated building maka true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -43937,7 +45042,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Untuk setiap individual, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “bandstand concluded” aktif, penanda “big school” aktif, penanda “big school student” aktif, penanda “empty building” aktif, penanda “person concluded” aktif, penanda “school concluded” aktif, penanda “student concluded” aktif, dan penanda “teacher concluded” aktif.",
+        "rule": "Untuk setiap individual, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “bandstand concluded” aktif, penanda “big school” aktif, penanda “big school student” aktif, penanda “building concluded” aktif, penanda “empty building” aktif, penanda “person concluded” aktif, penanda “school concluded” aktif, penanda “student concluded” aktif, dan penanda “teacher concluded” aktif.",
         "mechanical": false,
         "refs": [
           {
@@ -43954,6 +45059,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -43982,19 +45092,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((jika is bandstand concluded maka 1, selain itu 0 ditambah jika is big school maka 1, selain itu 0) ditambah jika is big school student maka 1, selain itu 0) ditambah jika is empty building maka 1, selain itu 0) ditambah jika is person concluded maka 1, selain itu 0) ditambah jika is school concluded maka 1, selain itu 0) ditambah jika is student concluded maka 1, selain itu 0) ditambah jika is teacher concluded maka 1, selain itu 0"
+        "plain": "(((((((jika is bandstand concluded maka 1, selain itu 0 ditambah jika is big school maka 1, selain itu 0) ditambah jika is big school student maka 1, selain itu 0) ditambah jika is building concluded maka 1, selain itu 0) ditambah jika is empty building maka 1, selain itu 0) ditambah jika is person concluded maka 1, selain itu 0) ditambah jika is school concluded maka 1, selain itu 0) ditambah jika is student concluded maka 1, selain itu 0) ditambah jika is teacher concluded maka 1, selain itu 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has age memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai.",
+        "rule": "Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated building” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has age memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -44048,7 +45163,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((jika is stated bandstand maka 1, selain itu 0 ditambah jika is stated person maka 1, selain itu 0) ditambah jika is stated school maka 1, selain itu 0) ditambah jika is stated student maka 1, selain itu 0) ditambah jika is stated teacher maka 1, selain itu 0) ditambah jika has address tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has age tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has favorite color tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has grade level tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has role tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika is juggler digabung dengan \"\" tidak sama dengan \"\" maka 1, selain itu 0"
+        "plain": "((((((((((jika is stated bandstand maka 1, selain itu 0 ditambah jika is stated building maka 1, selain itu 0) ditambah jika is stated person maka 1, selain itu 0) ditambah jika is stated school maka 1, selain itu 0) ditambah jika is stated student maka 1, selain itu 0) ditambah jika is stated teacher maka 1, selain itu 0) ditambah jika has address tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has age tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has favorite color tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has grade level tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has role tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika is juggler digabung dengan \"\" tidak sama dengan \"\" maka 1, selain itu 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -50477,6 +51592,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Se big school student count è maggiore di 0, allora true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Un individual: subclass is on è vero quando il reasoning collegato è on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il subclass is on del reasoning collegato"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Un individual è considerato un building by subclass se vale tutto quanto segue: l'indicatore “subclass is on” è attivo e vale almeno una delle seguenti: l'indicatore “bandstand” è attivo o l'indicatore “school” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un building by subclass se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “subclass is on” è attivo"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “bandstand” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “school” è attivo"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on e is bandstand o is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Un individual è considerato building se vale almeno una delle seguenti: l'indicatore “stated building” è attivo o l'indicatore “building by subclass” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato building se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated building” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “building by subclass” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated building o is building by subclass, allora true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -50507,13 +51742,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Un individual è considerato empty building se vale tutto quanto segue: l'indicatore “school” è attivo e l'empty building count è 0.",
+        "rule": "Un individual è considerato empty building se vale tutto quanto segue: l'indicatore “building” è attivo e l'empty building count è 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -50531,7 +51766,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “school” è attivo"
+                  "text": "l'indicatore “building” è attivo"
                 },
                 {
                   "kind": "leaf",
@@ -50541,7 +51776,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Se is school e empty building count è uguale a 0, allora true()"
+        "plain": "Se is building e empty building count è uguale a 0, allora true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -50641,37 +51876,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on e is sibling of as subject count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Un individual: subclass is on è vero quando il reasoning collegato è on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Un individual è considerato un teacher solo se l'individual è considerato un stated teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Il subclass is on del reasoning collegato"
+        "plain": "Se is stated teacher, allora true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Un individual è considerato un person by subclass se vale tutto quanto segue: l'indicatore “subclass is on” è attivo e l'indicatore “student” è attivo.",
+        "rule": "Un individual è considerato un person by subclass se vale tutto quanto segue: l'indicatore “subclass is on” è attivo e vale almeno una delle seguenti: l'indicatore “student” è attivo o l'indicatore “teacher” è attivo.",
         "mechanical": false,
         "refs": [
           {
@@ -50683,6 +51908,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -50698,14 +51928,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "l'indicatore “subclass is on” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicatore “student” è attivo"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “student” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “teacher” è attivo"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on e is student"
+        "plain": "Subclass is on e is student o is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -50756,22 +51995,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated person, is person by domain, o is person by subclass, allora true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Un individual è considerato un teacher solo se l'individual è considerato un stated teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Se is stated teacher, allora true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -50811,6 +52034,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Se is bandstand e non is stated bandstand, allora true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Un individual è considerato building concluded se vale tutto quanto segue: l'indicatore “building” è attivo e l'indicatore “stated building” non è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato building concluded se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “building” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated building” non è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is building e non is stated building, allora true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -50976,7 +52239,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Un individual: conclusion count è calcolato come il numero delle seguenti condizioni soddisfatte: l'indicatore “bandstand concluded” è attivo; l'indicatore “big school” è attivo; l'indicatore “big school student” è attivo; l'indicatore “empty building” è attivo; l'indicatore “person concluded” è attivo; l'indicatore “school concluded” è attivo; l'indicatore “student concluded” è attivo; e l'indicatore “teacher concluded” è attivo.",
+        "rule": "Un individual: conclusion count è calcolato come il numero delle seguenti condizioni soddisfatte: l'indicatore “bandstand concluded” è attivo; l'indicatore “big school” è attivo; l'indicatore “big school student” è attivo; l'indicatore “building concluded” è attivo; l'indicatore “empty building” è attivo; l'indicatore “person concluded” è attivo; l'indicatore “school concluded” è attivo; l'indicatore “student concluded” è attivo; e l'indicatore “teacher concluded” è attivo.",
         "mechanical": false,
         "refs": [
           {
@@ -50993,6 +52256,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -51021,19 +52289,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((se is bandstand concluded, allora 1, altrimenti 0 più se is big school, allora 1, altrimenti 0) più se is big school student, allora 1, altrimenti 0) più se is empty building, allora 1, altrimenti 0) più se is person concluded, allora 1, altrimenti 0) più se is school concluded, allora 1, altrimenti 0) più se is student concluded, allora 1, altrimenti 0) più se is teacher concluded, allora 1, altrimenti 0"
+        "plain": "(((((((se is bandstand concluded, allora 1, altrimenti 0 più se is big school, allora 1, altrimenti 0) più se is big school student, allora 1, altrimenti 0) più se is building concluded, allora 1, altrimenti 0) più se is empty building, allora 1, altrimenti 0) più se is person concluded, allora 1, altrimenti 0) più se is school concluded, allora 1, altrimenti 0) più se is student concluded, allora 1, altrimenti 0) più se is teacher concluded, allora 1, altrimenti 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Un individual: stated count è calcolato come il numero delle seguenti condizioni soddisfatte: l'indicatore “stated bandstand” è attivo; l'indicatore “stated person” è attivo; l'indicatore “stated school” è attivo; l'indicatore “stated student” è attivo; l'indicatore “stated teacher” è attivo; il has address ha un valore; il has age ha un valore; il has favorite color ha un valore; il has grade level ha un valore; il has role ha un valore; e l'is juggler, seguito da una stringa vuota ha un valore.",
+        "rule": "Un individual: stated count è calcolato come il numero delle seguenti condizioni soddisfatte: l'indicatore “stated bandstand” è attivo; l'indicatore “stated building” è attivo; l'indicatore “stated person” è attivo; l'indicatore “stated school” è attivo; l'indicatore “stated student” è attivo; l'indicatore “stated teacher” è attivo; il has address ha un valore; il has age ha un valore; il has favorite color ha un valore; il has grade level ha un valore; il has role ha un valore; e l'is juggler, seguito da una stringa vuota ha un valore.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -51087,7 +52360,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((se is stated bandstand, allora 1, altrimenti 0 più se is stated person, allora 1, altrimenti 0) più se is stated school, allora 1, altrimenti 0) più se is stated student, allora 1, altrimenti 0) più se is stated teacher, allora 1, altrimenti 0) più se has address non è \"\", allora 1, altrimenti 0) più se has age non è \"\", allora 1, altrimenti 0) più se has favorite color non è \"\", allora 1, altrimenti 0) più se has grade level non è \"\", allora 1, altrimenti 0) più se has role non è \"\", allora 1, altrimenti 0) più se is juggler unito a \"\" non è \"\", allora 1, altrimenti 0"
+        "plain": "((((((((((se is stated bandstand, allora 1, altrimenti 0 più se is stated building, allora 1, altrimenti 0) più se is stated person, allora 1, altrimenti 0) più se is stated school, allora 1, altrimenti 0) più se is stated student, allora 1, altrimenti 0) più se is stated teacher, allora 1, altrimenti 0) più se has address non è \"\", allora 1, altrimenti 0) più se has age non è \"\", allora 1, altrimenti 0) più se has favorite color non è \"\", allora 1, altrimenti 0) più se has grade level non è \"\", allora 1, altrimenti 0) più se has role non è \"\", allora 1, altrimenti 0) più se is juggler unito a \"\" non è \"\", allora 1, altrimenti 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -57516,6 +58789,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Big school student count が 0 より大きいなら true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "individualの「subclass is on」は、リンクされた「reasoning」が「On」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の subclass is on"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよび次のいずれかが成り立つ: フラグ「bandstand」が設定されているまたはフラグ「school」が設定されている場合、individualは「Building by Subclass」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Building by Subclass」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「subclass is on」が設定されている"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「bandstand」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「school」が設定されている"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is onおよびis bandstandまたはis school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "次のいずれかが成り立つ: フラグ「stated building」が設定されているまたはフラグ「building by subclass」が設定されている場合、individualは「Building」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、individualは「Building」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated building」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「building by subclass」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated buildingまたはis building by subclassなら true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -57546,13 +58939,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「school」が設定されているおよびempty building count が 0 である場合、individualは「Empty Building」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「building」が設定されているおよびempty building count が 0 である場合、individualは「Empty Building」と見なされます。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -57570,7 +58963,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「school」が設定されている"
+                  "text": "フラグ「building」が設定されている"
                 },
                 {
                   "kind": "leaf",
@@ -57580,7 +58973,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Is schoolおよびempty building count が 0 と等しいなら true()"
+        "plain": "Is buildingおよびempty building count が 0 と等しいなら true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -57680,37 +59073,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is onおよびis sibling of as subject count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "individualの「subclass is on」は、リンクされた「reasoning」が「On」であるとき真になります。",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "individualがは「Stated Teacher」と見なされます場合に限り、individualは「Teacher」と見なされます。",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "リンクされた「reasoning」の subclass is on"
+        "plain": "Is stated teacherなら true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよびフラグ「student」が設定されている場合、individualは「Person by Subclass」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよび次のいずれかが成り立つ: フラグ「student」が設定されているまたはフラグ「teacher」が設定されている場合、individualは「Person by Subclass」と見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -57722,6 +59105,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -57737,14 +59125,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "フラグ「subclass is on」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "フラグ「student」が設定されている"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「student」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「teacher」が設定されている"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is onおよびis student"
+        "plain": "Subclass is onおよびis studentまたはis teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -57795,22 +59192,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated person、is person by domain、またはis person by subclassなら true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "individualがは「Stated Teacher」と見なされます場合に限り、individualは「Teacher」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Is stated teacherなら true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -57850,6 +59231,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Is bandstandおよびis stated bandstand でないなら true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「building」が設定されているおよびフラグ「stated building」が設定されていない場合、individualは「Building Concluded」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Building Concluded」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「building」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated building」が設定されていない"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is buildingおよびis stated building でないなら true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -58015,7 +59436,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「empty building」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。",
+        "rule": "individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「building concluded」が設定されている、フラグ「empty building」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。",
         "mechanical": false,
         "refs": [
           {
@@ -58032,6 +59453,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -58060,19 +59486,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((is bandstand concludedなら 1、そうでなければ 0 たす is big schoolなら 1、そうでなければ 0) たす is big school studentなら 1、そうでなければ 0) たす is empty buildingなら 1、そうでなければ 0) たす is person concludedなら 1、そうでなければ 0) たす is school concludedなら 1、そうでなければ 0) たす is student concludedなら 1、そうでなければ 0) たす is teacher concludedなら 1、そうでなければ 0"
+        "plain": "(((((((is bandstand concludedなら 1、そうでなければ 0 たす is big schoolなら 1、そうでなければ 0) たす is big school studentなら 1、そうでなければ 0) たす is building concludedなら 1、そうでなければ 0) たす is empty buildingなら 1、そうでなければ 0) たす is person concludedなら 1、そうでなければ 0) たす is school concludedなら 1、そうでなければ 0) たす is student concludedなら 1、そうでなければ 0) たす is teacher concludedなら 1、そうでなければ 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has age に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。",
+        "rule": "individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated building」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has age に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -58126,7 +59557,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((is stated bandstandなら 1、そうでなければ 0 たす is stated personなら 1、そうでなければ 0) たす is stated schoolなら 1、そうでなければ 0) たす is stated studentなら 1、そうでなければ 0) たす is stated teacherなら 1、そうでなければ 0) たす has address が \"\" でないなら 1、そうでなければ 0) たす has age が \"\" でないなら 1、そうでなければ 0) たす has favorite color が \"\" でないなら 1、そうでなければ 0) たす has grade level が \"\" でないなら 1、そうでなければ 0) たす has role が \"\" でないなら 1、そうでなければ 0) たす is jugglerと連結して\"\" が \"\" でないなら 1、そうでなければ 0"
+        "plain": "((((((((((is stated bandstandなら 1、そうでなければ 0 たす is stated buildingなら 1、そうでなければ 0) たす is stated personなら 1、そうでなければ 0) たす is stated schoolなら 1、そうでなければ 0) たす is stated studentなら 1、そうでなければ 0) たす is stated teacherなら 1、そうでなければ 0) たす has address が \"\" でないなら 1、そうでなければ 0) たす has age が \"\" でないなら 1、そうでなければ 0) たす has favorite color が \"\" でないなら 1、そうでなければ 0) たす has grade level が \"\" でないなら 1、そうでなければ 0) たす has role が \"\" でないなら 1、そうでなければ 0) たす is jugglerと連結して\"\" が \"\" でないなら 1、そうでなければ 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -64555,6 +65986,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(big school student count 값이 0보다 큼)이 성립하면 true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘subclass is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 subclass is on"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘subclass is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘bandstand’ 플래그가 설정된 경우 또는 ‘school’ 플래그가 설정된 경우)), ‘individual’ 레코드는 ‘building by subclass’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘building by subclass’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘subclass is on’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘bandstand’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘school’ 플래그가 설정된 경우"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on 및 is bandstand 또는 is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘stated building’ 플래그가 설정된 경우 또는 ‘building by subclass’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘building’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘individual’ 레코드는 ‘building’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated building’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘building by subclass’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is stated building 또는 is building by subclass)이 성립하면 true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -64585,13 +66136,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘empty building count’ 값이 0인 경우), ‘individual’ 레코드는 ‘empty building’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘building’ 플래그가 설정된 경우 및 ‘empty building count’ 값이 0인 경우), ‘individual’ 레코드는 ‘empty building’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -64609,7 +66160,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘school’ 플래그가 설정된 경우"
+                  "text": "‘building’ 플래그가 설정된 경우"
                 },
                 {
                   "kind": "leaf",
@@ -64619,7 +66170,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "조건(is school 및 empty building count 값이 0 값과 같음)이 성립하면 true()"
+        "plain": "조건(is building 및 empty building count 값이 0 값과 같음)이 성립하면 true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -64719,37 +66270,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on 및 is sibling of as subject count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "‘individual’ 레코드의 ‘subclass is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "‘individual’ 레코드는 ‘stated teacher’에 해당하는 것으로 간주되는 경우에만 ‘teacher’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "연결된 reasoning 레코드의 subclass is on"
+        "plain": "조건(is stated teacher)이 성립하면 true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘subclass is on’ 플래그가 설정된 경우 및 ‘student’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person by subclass’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘subclass is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘student’ 플래그가 설정된 경우 또는 ‘teacher’ 플래그가 설정된 경우)), ‘individual’ 레코드는 ‘person by subclass’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -64761,6 +66302,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -64776,14 +66322,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "‘subclass is on’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘student’ 플래그가 설정된 경우"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘student’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘teacher’ 플래그가 설정된 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on 및 is student"
+        "plain": "Subclass is on 및 is student 또는 is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -64834,22 +66389,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated person, is person by domain 또는 is person by subclass)이 성립하면 true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "‘individual’ 레코드는 ‘stated teacher’에 해당하는 것으로 간주되는 경우에만 ‘teacher’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "조건(is stated teacher)이 성립하면 true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -64889,6 +66428,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "조건(is bandstand 및 조건(is stated bandstand)이 성립하지 않음)이 성립하면 true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘building’ 플래그가 설정된 경우 및 ‘stated building’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘building concluded’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘building concluded’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘building’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘stated building’ 플래그가 설정되지 않은 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is building 및 조건(is stated building)이 성립하지 않음)이 성립하면 true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -65054,7 +66633,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "‘individual’ 레코드의 ‘conclusion count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘bandstand concluded’ 플래그가 설정된 경우, ‘big school’ 플래그가 설정된 경우, ‘big school student’ 플래그가 설정된 경우, ‘empty building’ 플래그가 설정된 경우, ‘person concluded’ 플래그가 설정된 경우, ‘school concluded’ 플래그가 설정된 경우, ‘student concluded’ 플래그가 설정된 경우 및 ‘teacher concluded’ 플래그가 설정된 경우).",
+        "rule": "‘individual’ 레코드의 ‘conclusion count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘bandstand concluded’ 플래그가 설정된 경우, ‘big school’ 플래그가 설정된 경우, ‘big school student’ 플래그가 설정된 경우, ‘building concluded’ 플래그가 설정된 경우, ‘empty building’ 플래그가 설정된 경우, ‘person concluded’ 플래그가 설정된 경우, ‘school concluded’ 플래그가 설정된 경우, ‘student concluded’ 플래그가 설정된 경우 및 ‘teacher concluded’ 플래그가 설정된 경우).",
         "mechanical": false,
         "refs": [
           {
@@ -65071,6 +66650,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -65099,19 +66683,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((조건(is bandstand concluded)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is big school)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is big school student)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is empty building)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is person concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is school concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is student concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is teacher concluded)이 성립하면 1, 그렇지 않으면 0"
+        "plain": "(((((((조건(is bandstand concluded)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is big school)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is big school student)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is building concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is empty building)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is person concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is school concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is student concluded)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is teacher concluded)이 성립하면 1, 그렇지 않으면 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "‘individual’ 레코드의 ‘stated count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘stated bandstand’ 플래그가 설정된 경우, ‘stated person’ 플래그가 설정된 경우, ‘stated school’ 플래그가 설정된 경우, ‘stated student’ 플래그가 설정된 경우, ‘stated teacher’ 플래그가 설정된 경우, ‘has address’ 값이 있는 경우, ‘has age’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우, ‘has grade level’ 값이 있는 경우, ‘has role’ 값이 있는 경우 및 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우).",
+        "rule": "‘individual’ 레코드의 ‘stated count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘stated bandstand’ 플래그가 설정된 경우, ‘stated building’ 플래그가 설정된 경우, ‘stated person’ 플래그가 설정된 경우, ‘stated school’ 플래그가 설정된 경우, ‘stated student’ 플래그가 설정된 경우, ‘stated teacher’ 플래그가 설정된 경우, ‘has address’ 값이 있는 경우, ‘has age’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우, ‘has grade level’ 값이 있는 경우, ‘has role’ 값이 있는 경우 및 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우).",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -65165,7 +66754,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((조건(is stated bandstand)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is stated person)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated school)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated student)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated teacher)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has address 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has age 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has favorite color 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has grade level 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has role 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is juggler 이어서 \"\" 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0"
+        "plain": "((((((((((조건(is stated bandstand)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is stated building)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated person)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated school)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated student)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated teacher)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has address 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has age 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has favorite color 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has grade level 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has role 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is juggler 이어서 \"\" 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -71594,6 +73183,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Als big school student count is groter dan 0, dan true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Een individual: subclass is on geldt wanneer de gekoppelde reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De subclass is on van de gekoppelde reasoning"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Een individual geldt als een building by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘bandstand’ is gezet of de vlag ‘school’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een building by subclass als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘subclass is on’ is gezet"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘bandstand’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘school’ is gezet"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on en is bandstand of is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Een individual geldt als building als ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als building als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated building’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘building by subclass’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is stated building of is building by subclass, dan true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -71624,13 +73333,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Een individual geldt als empty building als al het volgende geldt: de vlag ‘school’ is gezet en de empty building count 0 is.",
+        "rule": "Een individual geldt als empty building als al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -71648,7 +73357,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘school’ is gezet"
+                  "text": "de vlag ‘building’ is gezet"
                 },
                 {
                   "kind": "leaf",
@@ -71658,7 +73367,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Als is school en empty building count is gelijk aan 0, dan true()"
+        "plain": "Als is building en empty building count is gelijk aan 0, dan true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -71758,37 +73467,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on en is sibling of as subject count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Een individual: subclass is on geldt wanneer de gekoppelde reasoning is on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Een individual geldt als een teacher alleen als de individual geldt als een stated teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "De subclass is on van de gekoppelde reasoning"
+        "plain": "Als is stated teacher, dan true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Een individual geldt als een person by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘student’ is gezet.",
+        "rule": "Een individual geldt als een person by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘student’ is gezet of de vlag ‘teacher’ is gezet.",
         "mechanical": false,
         "refs": [
           {
@@ -71800,6 +73499,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -71815,14 +73519,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "de vlag ‘subclass is on’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de vlag ‘student’ is gezet"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘student’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘teacher’ is gezet"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on en is student"
+        "plain": "Subclass is on en is student of is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -71873,22 +73586,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated person, is person by domain, of is person by subclass, dan true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Een individual geldt als een teacher alleen als de individual geldt als een stated teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Als is stated teacher, dan true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -71928,6 +73625,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Als is bandstand en niet is stated bandstand, dan true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Een individual geldt als building concluded als al het volgende geldt: de vlag ‘building’ is gezet en de vlag ‘stated building’ niet is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als building concluded als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘building’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated building’ niet is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is building en niet is stated building, dan true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -72093,7 +73830,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Een individual: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet.",
+        "rule": "Een individual: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet.",
         "mechanical": false,
         "refs": [
           {
@@ -72110,6 +73847,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -72138,19 +73880,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((als is bandstand concluded, dan 1, anders 0 plus als is big school, dan 1, anders 0) plus als is big school student, dan 1, anders 0) plus als is empty building, dan 1, anders 0) plus als is person concluded, dan 1, anders 0) plus als is school concluded, dan 1, anders 0) plus als is student concluded, dan 1, anders 0) plus als is teacher concluded, dan 1, anders 0"
+        "plain": "(((((((als is bandstand concluded, dan 1, anders 0 plus als is big school, dan 1, anders 0) plus als is big school student, dan 1, anders 0) plus als is building concluded, dan 1, anders 0) plus als is empty building, dan 1, anders 0) plus als is person concluded, dan 1, anders 0) plus als is school concluded, dan 1, anders 0) plus als is student concluded, dan 1, anders 0) plus als is teacher concluded, dan 1, anders 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has age een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
+        "rule": "Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated building’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has age een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -72204,7 +73951,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((als is stated bandstand, dan 1, anders 0 plus als is stated person, dan 1, anders 0) plus als is stated school, dan 1, anders 0) plus als is stated student, dan 1, anders 0) plus als is stated teacher, dan 1, anders 0) plus als has address is niet \"\", dan 1, anders 0) plus als has age is niet \"\", dan 1, anders 0) plus als has favorite color is niet \"\", dan 1, anders 0) plus als has grade level is niet \"\", dan 1, anders 0) plus als has role is niet \"\", dan 1, anders 0) plus als is juggler samengevoegd met \"\" is niet \"\", dan 1, anders 0"
+        "plain": "((((((((((als is stated bandstand, dan 1, anders 0 plus als is stated building, dan 1, anders 0) plus als is stated person, dan 1, anders 0) plus als is stated school, dan 1, anders 0) plus als is stated student, dan 1, anders 0) plus als is stated teacher, dan 1, anders 0) plus als has address is niet \"\", dan 1, anders 0) plus als has age is niet \"\", dan 1, anders 0) plus als has favorite color is niet \"\", dan 1, anders 0) plus als has grade level is niet \"\", dan 1, anders 0) plus als has role is niet \"\", dan 1, anders 0) plus als is juggler samengevoegd met \"\" is niet \"\", dan 1, anders 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -78633,6 +80380,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Se big school student count é maior que 0, então true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Um individual: subclass is on é verdadeiro quando o reasoning vinculado é on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O subclass is on do reasoning vinculado"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Um individual é considerado um building by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “bandstand” está ativado ou o indicador “school” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um building by subclass se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “subclass is on” está ativado"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “bandstand” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “school” está ativado"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on e is bandstand ou is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Um individual é considerado building se pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado building se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated building” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “building by subclass” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated building ou is building by subclass, então true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -78663,13 +80530,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “school” está ativado e o empty building count é 0.",
+        "rule": "Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -78687,7 +80554,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “school” está ativado"
+                  "text": "o indicador “building” está ativado"
                 },
                 {
                   "kind": "leaf",
@@ -78697,7 +80564,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Se is school e empty building count é igual a 0, então true()"
+        "plain": "Se is building e empty building count é igual a 0, então true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -78797,37 +80664,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on e is sibling of as subject count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Um individual: subclass is on é verdadeiro quando o reasoning vinculado é on.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Um individual é considerado um teacher somente se o individual é considerado um stated teacher.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "O subclass is on do reasoning vinculado"
+        "plain": "Se is stated teacher, então true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Um individual é considerado um person by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “student” está ativado.",
+        "rule": "Um individual é considerado um person by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “student” está ativado ou o indicador “teacher” está ativado.",
         "mechanical": false,
         "refs": [
           {
@@ -78839,6 +80696,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -78854,14 +80716,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "o indicador “subclass is on” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o indicador “student” está ativado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “student” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “teacher” está ativado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on e is student"
+        "plain": "Subclass is on e is student ou is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -78912,22 +80783,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated person, is person by domain, ou is person by subclass, então true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Um individual é considerado um teacher somente se o individual é considerado um stated teacher.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Se is stated teacher, então true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -78967,6 +80822,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Se is bandstand e não is stated bandstand, então true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Um individual é considerado building concluded se tudo o que segue é verdadeiro: o indicador “building” está ativado e o indicador “stated building” não está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado building concluded se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “building” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated building” não está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is building e não is stated building, então true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -79132,7 +81027,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Um individual: conclusion count é calculado como o número das seguintes condições que se verificam: o indicador “bandstand concluded” está ativado; o indicador “big school” está ativado; o indicador “big school student” está ativado; o indicador “empty building” está ativado; o indicador “person concluded” está ativado; o indicador “school concluded” está ativado; o indicador “student concluded” está ativado; e o indicador “teacher concluded” está ativado.",
+        "rule": "Um individual: conclusion count é calculado como o número das seguintes condições que se verificam: o indicador “bandstand concluded” está ativado; o indicador “big school” está ativado; o indicador “big school student” está ativado; o indicador “building concluded” está ativado; o indicador “empty building” está ativado; o indicador “person concluded” está ativado; o indicador “school concluded” está ativado; o indicador “student concluded” está ativado; e o indicador “teacher concluded” está ativado.",
         "mechanical": false,
         "refs": [
           {
@@ -79149,6 +81044,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -79177,19 +81077,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((se is bandstand concluded, então 1, caso contrário 0 mais se is big school, então 1, caso contrário 0) mais se is big school student, então 1, caso contrário 0) mais se is empty building, então 1, caso contrário 0) mais se is person concluded, então 1, caso contrário 0) mais se is school concluded, então 1, caso contrário 0) mais se is student concluded, então 1, caso contrário 0) mais se is teacher concluded, então 1, caso contrário 0"
+        "plain": "(((((((se is bandstand concluded, então 1, caso contrário 0 mais se is big school, então 1, caso contrário 0) mais se is big school student, então 1, caso contrário 0) mais se is building concluded, então 1, caso contrário 0) mais se is empty building, então 1, caso contrário 0) mais se is person concluded, então 1, caso contrário 0) mais se is school concluded, então 1, caso contrário 0) mais se is student concluded, então 1, caso contrário 0) mais se is teacher concluded, então 1, caso contrário 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Um individual: stated count é calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand” está ativado; o indicador “stated person” está ativado; o indicador “stated school” está ativado; o indicador “stated student” está ativado; o indicador “stated teacher” está ativado; o has address tem valor; o has age tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor.",
+        "rule": "Um individual: stated count é calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand” está ativado; o indicador “stated building” está ativado; o indicador “stated person” está ativado; o indicador “stated school” está ativado; o indicador “stated student” está ativado; o indicador “stated teacher” está ativado; o has address tem valor; o has age tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -79243,7 +81148,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((se is stated bandstand, então 1, caso contrário 0 mais se is stated person, então 1, caso contrário 0) mais se is stated school, então 1, caso contrário 0) mais se is stated student, então 1, caso contrário 0) mais se is stated teacher, então 1, caso contrário 0) mais se has address não é \"\", então 1, caso contrário 0) mais se has age não é \"\", então 1, caso contrário 0) mais se has favorite color não é \"\", então 1, caso contrário 0) mais se has grade level não é \"\", então 1, caso contrário 0) mais se has role não é \"\", então 1, caso contrário 0) mais se is juggler unido a \"\" não é \"\", então 1, caso contrário 0"
+        "plain": "((((((((((se is stated bandstand, então 1, caso contrário 0 mais se is stated building, então 1, caso contrário 0) mais se is stated person, então 1, caso contrário 0) mais se is stated school, então 1, caso contrário 0) mais se is stated student, então 1, caso contrário 0) mais se is stated teacher, então 1, caso contrário 0) mais se has address não é \"\", então 1, caso contrário 0) mais se has age não é \"\", então 1, caso contrário 0) mais se has favorite color não é \"\", então 1, caso contrário 0) mais se has grade level não é \"\", então 1, caso contrário 0) mais se has role não é \"\", então 1, caso contrário 0) mais se is juggler unido a \"\" não é \"\", então 1, caso contrário 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -85672,6 +87577,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Если big school student count больше 0, то true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Individual: «subclass is on» истинно, когда связанный «reasoning» является «on».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Subclass is on связанного «reasoning»"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Individual считается «building by subclass», если выполняется всё следующее: признак «subclass is on» установлен и выполняется хотя бы одно из следующего: признак «bandstand» установлен или признак «school» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «building by subclass», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «subclass is on» установлен"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «bandstand» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «school» установлен"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on и is bandstand или is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Individual считается «building», если выполняется хотя бы одно из следующего: признак «stated building» установлен или признак «building by subclass» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «building», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated building» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «building by subclass» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is stated building или is building by subclass, то true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -85702,13 +87727,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Individual считается «empty building», если выполняется всё следующее: признак «school» установлен и empty building count равно 0.",
+        "rule": "Individual считается «empty building», если выполняется всё следующее: признак «building» установлен и empty building count равно 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -85726,7 +87751,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «school» установлен"
+                  "text": "признак «building» установлен"
                 },
                 {
                   "kind": "leaf",
@@ -85736,7 +87761,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Если is school и empty building count равно 0, то true()"
+        "plain": "Если is building и empty building count равно 0, то true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -85836,37 +87861,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on и is sibling of as subject count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Individual: «subclass is on» истинно, когда связанный «reasoning» является «on».",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Individual считается «teacher» только если individual считается «stated teacher».",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Subclass is on связанного «reasoning»"
+        "plain": "Если is stated teacher, то true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен.",
+        "rule": "Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и выполняется хотя бы одно из следующего: признак «student» установлен или признак «teacher» установлен.",
         "mechanical": false,
         "refs": [
           {
@@ -85878,6 +87893,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -85893,14 +87913,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "признак «subclass is on» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "признак «student» установлен"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «student» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «teacher» установлен"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on и is student"
+        "plain": "Subclass is on и is student или is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -85951,22 +87980,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated person, is person by domain, или is person by subclass, то true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Individual считается «teacher» только если individual считается «stated teacher».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Если is stated teacher, то true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -86006,6 +88019,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Если is bandstand и не is stated bandstand, то true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Individual считается «building concluded», если выполняется всё следующее: признак «building» установлен и признак «stated building» не установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «building concluded», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «building» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated building» не установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is building и не is stated building, то true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -86171,7 +88224,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Individual: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «bandstand concluded» установлен; признак «big school» установлен; признак «big school student» установлен; признак «empty building» установлен; признак «person concluded» установлен; признак «school concluded» установлен; признак «student concluded» установлен; и признак «teacher concluded» установлен.",
+        "rule": "Individual: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «bandstand concluded» установлен; признак «big school» установлен; признак «big school student» установлен; признак «building concluded» установлен; признак «empty building» установлен; признак «person concluded» установлен; признак «school concluded» установлен; признак «student concluded» установлен; и признак «teacher concluded» установлен.",
         "mechanical": false,
         "refs": [
           {
@@ -86188,6 +88241,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -86216,19 +88274,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((если is bandstand concluded, то 1, иначе 0 плюс если is big school, то 1, иначе 0) плюс если is big school student, то 1, иначе 0) плюс если is empty building, то 1, иначе 0) плюс если is person concluded, то 1, иначе 0) плюс если is school concluded, то 1, иначе 0) плюс если is student concluded, то 1, иначе 0) плюс если is teacher concluded, то 1, иначе 0"
+        "plain": "(((((((если is bandstand concluded, то 1, иначе 0 плюс если is big school, то 1, иначе 0) плюс если is big school student, то 1, иначе 0) плюс если is building concluded, то 1, иначе 0) плюс если is empty building, то 1, иначе 0) плюс если is person concluded, то 1, иначе 0) плюс если is school concluded, то 1, иначе 0) плюс если is student concluded, то 1, иначе 0) плюс если is teacher concluded, то 1, иначе 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has age имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение.",
+        "rule": "Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated building» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has age имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -86282,7 +88345,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((если is stated bandstand, то 1, иначе 0 плюс если is stated person, то 1, иначе 0) плюс если is stated school, то 1, иначе 0) плюс если is stated student, то 1, иначе 0) плюс если is stated teacher, то 1, иначе 0) плюс если has address не равно \"\", то 1, иначе 0) плюс если has age не равно \"\", то 1, иначе 0) плюс если has favorite color не равно \"\", то 1, иначе 0) плюс если has grade level не равно \"\", то 1, иначе 0) плюс если has role не равно \"\", то 1, иначе 0) плюс если is juggler соединено с \"\" не равно \"\", то 1, иначе 0"
+        "plain": "((((((((((если is stated bandstand, то 1, иначе 0 плюс если is stated building, то 1, иначе 0) плюс если is stated person, то 1, иначе 0) плюс если is stated school, то 1, иначе 0) плюс если is stated student, то 1, иначе 0) плюс если is stated teacher, то 1, иначе 0) плюс если has address не равно \"\", то 1, иначе 0) плюс если has age не равно \"\", то 1, иначе 0) плюс если has favorite color не равно \"\", то 1, иначе 0) плюс если has grade level не равно \"\", то 1, иначе 0) плюс если has role не равно \"\", то 1, иначе 0) плюс если is juggler соединено с \"\" не равно \"\", то 1, иначе 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -92711,6 +94774,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Big school student count, 0 değerinden büyük ise true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “subclass is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının subclass is on değeri"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “subclass is on” bayrağı etkin ve (“bandstand” bayrağı etkin veya “school” bayrağı etkin) ise “building by subclass” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “building by subclass” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“subclass is on” bayrağı etkin"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“bandstand” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“school” bayrağı etkin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on ve (is bandstand veya is school)"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated building” bayrağı etkin veya “building by subclass” bayrağı etkin ise “building” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdakilerden en az biri sağlanıyor ise “building” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated building” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“building by subclass” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building veya is building by subclass ise true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -92741,13 +94924,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "“individual” kaydı, “school” bayrağı etkin ve “empty building count” alanı 0 değerine eşit ise “empty building” sayılır.",
+        "rule": "“individual” kaydı, “building” bayrağı etkin ve “empty building count” alanı 0 değerine eşit ise “empty building” sayılır.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -92765,7 +94948,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“school” bayrağı etkin"
+                  "text": "“building” bayrağı etkin"
                 },
                 {
                   "kind": "leaf",
@@ -92775,7 +94958,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Is school ve empty building count, 0 değerine eşit ise true()"
+        "plain": "Is building ve empty building count, 0 değerine eşit ise true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -92875,37 +95058,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on ve (is sibling of as subject count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "“individual” kaydının “subclass is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "“individual” kaydı, yalnızca “individual” kaydı “stated teacher” sayılır ise “teacher” sayılır.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Bağlı reasoning kaydının subclass is on değeri"
+        "plain": "Is stated teacher ise true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "“individual” kaydı, “subclass is on” bayrağı etkin ve “student” bayrağı etkin ise “person by subclass” sayılır.",
+        "rule": "“individual” kaydı, “subclass is on” bayrağı etkin ve (“student” bayrağı etkin veya “teacher” bayrağı etkin) ise “person by subclass” sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -92917,6 +95090,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -92932,14 +95110,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "“subclass is on” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“student” bayrağı etkin"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“student” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“teacher” bayrağı etkin"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on ve is student"
+        "plain": "Subclass is on ve (is student veya is teacher)"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -92990,22 +95177,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated person, is person by domain veya is person by subclass ise true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "“individual” kaydı, yalnızca “individual” kaydı “stated teacher” sayılır ise “teacher” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Is stated teacher ise true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -93045,6 +95216,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Is bandstand ve (is stated bandstand) koşulu sağlanmıyor ise true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “building” bayrağı etkin ve “stated building” bayrağı etkin değil ise “building concluded” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “building concluded” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“building” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated building” bayrağı etkin değil"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is building ve (is stated building) koşulu sağlanmıyor ise true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -93210,7 +95421,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "“individual” kaydının “conclusion count” alanı, (“bandstand concluded” bayrağı etkin, “big school” bayrağı etkin, “big school student” bayrağı etkin, “empty building” bayrağı etkin, “person concluded” bayrağı etkin, “school concluded” bayrağı etkin, “student concluded” bayrağı etkin ve “teacher concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır.",
+        "rule": "“individual” kaydının “conclusion count” alanı, (“bandstand concluded” bayrağı etkin, “big school” bayrağı etkin, “big school student” bayrağı etkin, “building concluded” bayrağı etkin, “empty building” bayrağı etkin, “person concluded” bayrağı etkin, “school concluded” bayrağı etkin, “student concluded” bayrağı etkin ve “teacher concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır.",
         "mechanical": false,
         "refs": [
           {
@@ -93227,6 +95438,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -93255,19 +95471,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((is bandstand concluded ise 1, aksi takdirde 0 artı is big school ise 1, aksi takdirde 0) artı is big school student ise 1, aksi takdirde 0) artı is empty building ise 1, aksi takdirde 0) artı is person concluded ise 1, aksi takdirde 0) artı is school concluded ise 1, aksi takdirde 0) artı is student concluded ise 1, aksi takdirde 0) artı is teacher concluded ise 1, aksi takdirde 0"
+        "plain": "(((((((is bandstand concluded ise 1, aksi takdirde 0 artı is big school ise 1, aksi takdirde 0) artı is big school student ise 1, aksi takdirde 0) artı is building concluded ise 1, aksi takdirde 0) artı is empty building ise 1, aksi takdirde 0) artı is person concluded ise 1, aksi takdirde 0) artı is school concluded ise 1, aksi takdirde 0) artı is student concluded ise 1, aksi takdirde 0) artı is teacher concluded ise 1, aksi takdirde 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "“individual” kaydının “stated count” alanı, (“stated bandstand” bayrağı etkin; “stated person” bayrağı etkin; “stated school” bayrağı etkin; “stated student” bayrağı etkin; “stated teacher” bayrağı etkin; “has address” alanı boş değil; “has age” alanı boş değil; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil ve “is juggler” alanı, ardından boş metin boş değil) koşullarından sağlananların sayısı olarak hesaplanır.",
+        "rule": "“individual” kaydının “stated count” alanı, (“stated bandstand” bayrağı etkin; “stated building” bayrağı etkin; “stated person” bayrağı etkin; “stated school” bayrağı etkin; “stated student” bayrağı etkin; “stated teacher” bayrağı etkin; “has address” alanı boş değil; “has age” alanı boş değil; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil ve “is juggler” alanı, ardından boş metin boş değil) koşullarından sağlananların sayısı olarak hesaplanır.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -93321,7 +95542,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((is stated bandstand ise 1, aksi takdirde 0 artı is stated person ise 1, aksi takdirde 0) artı is stated school ise 1, aksi takdirde 0) artı is stated student ise 1, aksi takdirde 0) artı is stated teacher ise 1, aksi takdirde 0) artı has address, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has age, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has favorite color, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has grade level, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has role, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı is juggler ve ardından \"\", \"\" değerine eşit değil ise 1, aksi takdirde 0"
+        "plain": "((((((((((is stated bandstand ise 1, aksi takdirde 0 artı is stated building ise 1, aksi takdirde 0) artı is stated person ise 1, aksi takdirde 0) artı is stated school ise 1, aksi takdirde 0) artı is stated student ise 1, aksi takdirde 0) artı is stated teacher ise 1, aksi takdirde 0) artı has address, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has age, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has favorite color, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has grade level, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has role, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı is juggler ve ardından \"\", \"\" değerine eşit değil ise 1, aksi takdirde 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -99750,6 +101971,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Nếu big school student count lớn hơn 0 thì true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "Trường “subclass is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Subclass is on của bản ghi liên kết qua reasoning"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “building by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và ít nhất một trong các điều kiện sau đúng: cờ “bandstand” được bật hoặc cờ “school” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “building by subclass” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “subclass is on” được bật"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “bandstand” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “school” được bật"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on và is bandstand hoặc is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “building” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated building” được bật hoặc cờ “building by subclass” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “building” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated building” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “building by subclass” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is stated building hoặc is building by subclass thì true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -99780,13 +102121,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và empty building count là 0.",
+        "rule": "Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “building” được bật và empty building count là 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -99804,7 +102145,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “school” được bật"
+                  "text": "cờ “building” được bật"
                 },
                 {
                   "kind": "leaf",
@@ -99814,7 +102155,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Nếu is school và empty building count bằng 0 thì true()"
+        "plain": "Nếu is building và empty building count bằng 0 thì true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -99914,37 +102255,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on và is sibling of as subject count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "Trường “subclass is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”.",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “teacher” chỉ khi individual đó được coi là “stated teacher”.",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "Subclass is on của bản ghi liên kết qua reasoning"
+        "plain": "Nếu is stated teacher thì true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật.",
+        "rule": "Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và ít nhất một trong các điều kiện sau đúng: cờ “student” được bật hoặc cờ “teacher” được bật.",
         "mechanical": false,
         "refs": [
           {
@@ -99956,6 +102287,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -99971,14 +102307,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "cờ “subclass is on” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "cờ “student” được bật"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “student” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “teacher” được bật"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on và is student"
+        "plain": "Subclass is on và is student hoặc is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -100029,22 +102374,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated person, is person by domain hoặc is person by subclass thì true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "Mỗi individual được coi là “teacher” chỉ khi individual đó được coi là “stated teacher”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "Nếu is stated teacher thì true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -100084,6 +102413,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "Nếu is bandstand và không phải is stated bandstand thì true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “building concluded” nếu tất cả các điều kiện sau đều đúng: cờ “building” được bật và cờ “stated building” không được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “building concluded” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “building” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated building” không được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is building và không phải is stated building thì true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -100249,7 +102618,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "Trường “conclusion count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “bandstand concluded” được bật, cờ “big school” được bật, cờ “big school student” được bật, cờ “empty building” được bật, cờ “person concluded” được bật, cờ “school concluded” được bật, cờ “student concluded” được bật và cờ “teacher concluded” được bật.",
+        "rule": "Trường “conclusion count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “bandstand concluded” được bật, cờ “big school” được bật, cờ “big school student” được bật, cờ “building concluded” được bật, cờ “empty building” được bật, cờ “person concluded” được bật, cờ “school concluded” được bật, cờ “student concluded” được bật và cờ “teacher concluded” được bật.",
         "mechanical": false,
         "refs": [
           {
@@ -100266,6 +102635,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -100294,19 +102668,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((nếu is bandstand concluded thì 1, nếu không thì 0 cộng nếu is big school thì 1, nếu không thì 0) cộng nếu is big school student thì 1, nếu không thì 0) cộng nếu is empty building thì 1, nếu không thì 0) cộng nếu is person concluded thì 1, nếu không thì 0) cộng nếu is school concluded thì 1, nếu không thì 0) cộng nếu is student concluded thì 1, nếu không thì 0) cộng nếu is teacher concluded thì 1, nếu không thì 0"
+        "plain": "(((((((nếu is bandstand concluded thì 1, nếu không thì 0 cộng nếu is big school thì 1, nếu không thì 0) cộng nếu is big school student thì 1, nếu không thì 0) cộng nếu is building concluded thì 1, nếu không thì 0) cộng nếu is empty building thì 1, nếu không thì 0) cộng nếu is person concluded thì 1, nếu không thì 0) cộng nếu is school concluded thì 1, nếu không thì 0) cộng nếu is student concluded thì 1, nếu không thì 0) cộng nếu is teacher concluded thì 1, nếu không thì 0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has age có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị.",
+        "rule": "Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated building” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has age có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -100360,7 +102739,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((nếu is stated bandstand thì 1, nếu không thì 0 cộng nếu is stated person thì 1, nếu không thì 0) cộng nếu is stated school thì 1, nếu không thì 0) cộng nếu is stated student thì 1, nếu không thì 0) cộng nếu is stated teacher thì 1, nếu không thì 0) cộng nếu has address khác \"\" thì 1, nếu không thì 0) cộng nếu has age khác \"\" thì 1, nếu không thì 0) cộng nếu has favorite color khác \"\" thì 1, nếu không thì 0) cộng nếu has grade level khác \"\" thì 1, nếu không thì 0) cộng nếu has role khác \"\" thì 1, nếu không thì 0) cộng nếu is juggler nối với \"\" khác \"\" thì 1, nếu không thì 0"
+        "plain": "((((((((((nếu is stated bandstand thì 1, nếu không thì 0 cộng nếu is stated building thì 1, nếu không thì 0) cộng nếu is stated person thì 1, nếu không thì 0) cộng nếu is stated school thì 1, nếu không thì 0) cộng nếu is stated student thì 1, nếu không thì 0) cộng nếu is stated teacher thì 1, nếu không thì 0) cộng nếu has address khác \"\" thì 1, nếu không thì 0) cộng nếu has age khác \"\" thì 1, nếu không thì 0) cộng nếu has favorite color khác \"\" thì 1, nếu không thì 0) cộng nếu has grade level khác \"\" thì 1, nếu không thì 0) cộng nếu has role khác \"\" thì 1, nếu không thì 0) cộng nếu is juggler nối với \"\" khác \"\" thì 1, nếu không thì 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -106789,6 +109168,126 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "若big school student count大于0,则true()"
       },
+      "Individuals.SubclassIsOn": {
+        "table": "Individuals",
+        "field": "SubclassIsOn",
+        "kind": "lookup",
+        "rule": "individual的“subclass is on”在所关联的“reasoning”是“On”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的subclass is on"
+      },
+      "Individuals.IsBuildingBySubclass": {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“subclass is on”已设置且以下至少一项成立:标志“bandstand”已设置或标志“school”已设置时,individual被视为“Building by Subclass”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "SubclassIsOn",
+            "label": "subclass is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Building by Subclass”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“subclass is on”已设置"
+                },
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“bandstand”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“school”已设置"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Subclass is on且is bandstand或is school"
+      },
+      "Individuals.IsBuilding": {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "kind": "formula",
+        "rule": "当以下至少一项成立:标志“stated building”已设置或标志“building by subclass”已设置时,individual被视为“Building”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingBySubclass",
+            "label": "is building by subclass"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,individual被视为“Building”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated building”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“building by subclass”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is stated building或is building by subclass,则true()"
+      },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
         "field": "EmptyBuildingCount",
@@ -106819,13 +109318,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“school”已设置且empty building count为0时,individual被视为“Empty Building”。",
+        "rule": "当以下全部成立:标志“building”已设置且empty building count为0时,individual被视为“Empty Building”。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsSchool",
-            "label": "is school"
+            "field": "IsBuilding",
+            "label": "is building"
           },
           {
             "table": "Individuals",
@@ -106843,7 +109342,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“school”已设置"
+                  "text": "标志“building”已设置"
                 },
                 {
                   "kind": "leaf",
@@ -106853,7 +109352,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "若is school且empty building count等于0,则true()"
+        "plain": "若is building且empty building count等于0,则true()"
       },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
@@ -106953,37 +109452,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on且is sibling of as subject count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
       },
-      "Individuals.SubclassIsOn": {
+      "Individuals.IsTeacher": {
         "table": "Individuals",
-        "field": "SubclassIsOn",
-        "kind": "lookup",
-        "rule": "individual的“subclass is on”在所关联的“reasoning”是“On”时为真。",
+        "field": "IsTeacher",
+        "kind": "formula",
+        "rule": "仅当individual被视为“Stated Teacher”时,individual被视为“Teacher”。",
         "mechanical": false,
         "refs": [
           {
-            "table": "Reasoning",
-            "field": "SubclassIsOn",
-            "label": "subclass is on"
-          },
-          {
             "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
           }
         ],
         "structure": null,
-        "plain": "所关联的“reasoning”的subclass is on"
+        "plain": "若is stated teacher,则true()"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
         "field": "IsPersonBySubclass",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“subclass is on”已设置且标志“student”已设置时,individual被视为“Person by Subclass”。",
+        "rule": "当以下全部成立:标志“subclass is on”已设置且以下至少一项成立:标志“student”已设置或标志“teacher”已设置时,individual被视为“Person by Subclass”。",
         "mechanical": false,
         "refs": [
           {
@@ -106995,6 +109484,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsStudent",
             "label": "is student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": {
@@ -107010,14 +109504,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "text": "标志“subclass is on”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "标志“student”已设置"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“student”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“teacher”已设置"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Subclass is on且is student"
+        "plain": "Subclass is on且is student或is teacher"
       },
       "Individuals.IsPerson": {
         "table": "Individuals",
@@ -107068,22 +109571,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated person、is person by domain,或is person by subclass,则true()"
       },
-      "Individuals.IsTeacher": {
-        "table": "Individuals",
-        "field": "IsTeacher",
-        "kind": "formula",
-        "rule": "仅当individual被视为“Stated Teacher”时,individual被视为“Teacher”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
-          }
-        ],
-        "structure": null,
-        "plain": "若is stated teacher,则true()"
-      },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
         "field": "IsBandstandConcluded",
@@ -107123,6 +109610,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         },
         "plain": "若is bandstand且并非is stated bandstand,则true()"
+      },
+      "Individuals.IsBuildingConcluded": {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“building”已设置且标志“stated building”未设置时,individual被视为“Building Concluded”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Building Concluded”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“building”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated building”未设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is building且并非is stated building,则true()"
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
@@ -107288,7 +109815,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ConclusionCount",
         "kind": "formula",
-        "rule": "individual的“conclusion count”按 以下条件中成立的数量:标志“bandstand concluded”已设置、标志“big school”已设置、标志“big school student”已设置、标志“empty building”已设置、标志“person concluded”已设置、标志“school concluded”已设置、标志“student concluded”已设置,且标志“teacher concluded”已设置 计算。",
+        "rule": "individual的“conclusion count”按 以下条件中成立的数量:标志“bandstand concluded”已设置、标志“big school”已设置、标志“big school student”已设置、标志“building concluded”已设置、标志“empty building”已设置、标志“person concluded”已设置、标志“school concluded”已设置、标志“student concluded”已设置,且标志“teacher concluded”已设置 计算。",
         "mechanical": false,
         "refs": [
           {
@@ -107305,6 +109832,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsBigSchoolStudent",
             "label": "is big school student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuildingConcluded",
+            "label": "is building concluded"
           },
           {
             "table": "Individuals",
@@ -107333,19 +109865,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "((((((若is bandstand concluded,则1,否则0加若is big school,则1,否则0)加若is big school student,则1,否则0)加若is empty building,则1,否则0)加若is person concluded,则1,否则0)加若is school concluded,则1,否则0)加若is student concluded,则1,否则0)加若is teacher concluded,则1,否则0"
+        "plain": "(((((((若is bandstand concluded,则1,否则0加若is big school,则1,否则0)加若is big school student,则1,否则0)加若is building concluded,则1,否则0)加若is empty building,则1,否则0)加若is person concluded,则1,否则0)加若is school concluded,则1,否则0)加若is student concluded,则1,否则0)加若is teacher concluded,则1,否则0"
       },
       "Individuals.StatedCount": {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "individual的“stated count”按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has age有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。",
+        "rule": "individual的“stated count”按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated building”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has age有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
           },
           {
             "table": "Individuals",
@@ -107399,7 +109936,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((若is stated bandstand,则1,否则0加若is stated person,则1,否则0)加若is stated school,则1,否则0)加若is stated student,则1,否则0)加若is stated teacher,则1,否则0)加若has address不为\"\",则1,否则0)加若has age不为\"\",则1,否则0)加若has favorite color不为\"\",则1,否则0)加若has grade level不为\"\",则1,否则0)加若has role不为\"\",则1,否则0)加若is juggler拼接\"\"不为\"\",则1,否则0"
+        "plain": "((((((((((若is stated bandstand,则1,否则0加若is stated building,则1,否则0)加若is stated person,则1,否则0)加若is stated school,则1,否则0)加若is stated student,则1,否则0)加若is stated teacher,则1,否则0)加若has address不为\"\",则1,否则0)加若has age不为\"\",则1,否则0)加若has favorite color不为\"\",则1,否则0)加若has grade level不为\"\",则1,否则0)加若has role不为\"\",则1,否则0)加若is juggler拼接\"\"不为\"\",则1,否则0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -113362,4 +115899,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "2921fefbff0b6768" };
+}, stamp: "be9694156604ddd5" };

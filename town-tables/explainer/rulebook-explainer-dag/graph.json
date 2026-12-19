@@ -93,6 +93,13 @@
         "Description": "Stated to be a Bandstand (rdf:type)."
       },
       {
+        "name": "IsStatedBuilding",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Stated to be a Building (rdf:type)."
+      },
+      {
         "name": "IsStatedPerson",
         "datatype": "boolean",
         "type": "raw",
@@ -282,6 +289,30 @@
         "formula": "=IF({{BigSchoolStudentCount}} > 0, TRUE())"
       },
       {
+        "name": "SubclassIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.",
+        "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
+        "name": "IsBuildingBySubclass",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.",
+        "formula": "=AND({{SubclassIsOn}}, OR({{IsBandstand}}, {{IsSchool}}))"
+      },
+      {
+        "name": "IsBuilding",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this individual is a Building: stated, or concluded.",
+        "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())"
+      },
+      {
         "name": "EmptyBuildingCount",
         "datatype": "integer",
         "type": "aggregation",
@@ -295,7 +326,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).",
-        "formula": "=IF(AND({{IsSchool}}, {{EmptyBuildingCount}} = 0), TRUE())"
+        "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())"
       },
       {
         "name": "IsSiblingOfAsSubjectCount",
@@ -314,12 +345,12 @@
         "formula": "=AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
       },
       {
-        "name": "SubclassIsOn",
+        "name": "IsTeacher",
         "datatype": "boolean",
-        "type": "lookup",
+        "type": "calculated",
         "nullable": true,
-        "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.",
-        "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "Description": "TRUE when this individual is a Teacher: stated, or concluded.",
+        "formula": "=IF({{IsStatedTeacher}}, TRUE())"
       },
       {
         "name": "IsPersonBySubclass",
@@ -327,7 +358,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.",
-        "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"
+        "formula": "=AND({{SubclassIsOn}}, OR({{IsStudent}}, {{IsTeacher}}))"
       },
       {
         "name": "IsPerson",
@@ -338,20 +369,20 @@
         "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())"
       },
       {
-        "name": "IsTeacher",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this individual is a Teacher: stated, or concluded.",
-        "formula": "=IF({{IsStatedTeacher}}, TRUE())"
-      },
-      {
         "name": "IsBandstandConcluded",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Bandstand and nobody stated it: a conclusion.",
         "formula": "=IF(AND({{IsBandstand}}, NOT({{IsStatedBandstand}})), TRUE())"
+      },
+      {
+        "name": "IsBuildingConcluded",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this individual is a Building and nobody stated it: a conclusion.",
+        "formula": "=IF(AND({{IsBuilding}}, NOT({{IsStatedBuilding}})), TRUE())"
       },
       {
         "name": "IsPersonConcluded",
@@ -391,7 +422,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "How many conclusions are counted on this row.",
-        "formula": "=IF({{IsBandstandConcluded}}, 1, 0) + IF({{IsBigSchool}}, 1, 0) + IF({{IsBigSchoolStudent}}, 1, 0) + IF({{IsEmptyBuilding}}, 1, 0) + IF({{IsPersonConcluded}}, 1, 0) + IF({{IsSchoolConcluded}}, 1, 0) + IF({{IsStudentConcluded}}, 1, 0) + IF({{IsTeacherConcluded}}, 1, 0)"
+        "formula": "=IF({{IsBandstandConcluded}}, 1, 0) + IF({{IsBigSchool}}, 1, 0) + IF({{IsBigSchoolStudent}}, 1, 0) + IF({{IsBuildingConcluded}}, 1, 0) + IF({{IsEmptyBuilding}}, 1, 0) + IF({{IsPersonConcluded}}, 1, 0) + IF({{IsSchoolConcluded}}, 1, 0) + IF({{IsStudentConcluded}}, 1, 0) + IF({{IsTeacherConcluded}}, 1, 0)"
       },
       {
         "name": "StatedCount",
@@ -399,7 +430,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "How many facts this row states.",
-        "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasAge}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"
+        "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasAge}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"
       }
     ],
     "data": [
@@ -415,6 +446,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -432,6 +464,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -449,6 +482,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -466,6 +500,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -483,6 +518,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -500,6 +536,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -517,6 +554,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": true,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -534,6 +572,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -551,6 +590,7 @@
         "IsJuggler": true,
         "Reasoning": "world",
         "IsStatedBandstand": null,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -568,6 +608,7 @@
         "IsJuggler": null,
         "Reasoning": "world",
         "IsStatedBandstand": true,
+        "IsStatedBuilding": null,
         "IsStatedPerson": null,
         "IsStatedSchool": null,
         "IsStatedStudent": null,
@@ -3558,6 +3599,33 @@
         "OnClass": null
       },
       {
+        "ERBFieldId": "Individuals.IsStatedBuilding",
+        "ERBTable": "Individuals",
+        "FieldName": "IsStatedBuilding",
+        "OntologyRole": "type",
+        "OntologyLabel": null,
+        "TypeOf": "Building",
+        "RdfsLabel": "Building",
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
         "ERBFieldId": "Individuals.IsStatedPerson",
         "ERBTable": "Individuals",
         "FieldName": "IsStatedPerson",
@@ -6285,6 +6353,87 @@
         "OnClass": null
       },
       {
+        "ERBFieldId": "Individuals.SubclassIsOn",
+        "ERBTable": "Individuals",
+        "FieldName": "SubclassIsOn",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsBuildingBySubclass",
+        "ERBTable": "Individuals",
+        "FieldName": "IsBuildingBySubclass",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsBuilding",
+        "ERBTable": "Individuals",
+        "FieldName": "IsBuilding",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
         "ERBFieldId": "Individuals.EmptyBuildingCount",
         "ERBTable": "Individuals",
         "FieldName": "EmptyBuildingCount",
@@ -6393,9 +6542,9 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "Individuals.SubclassIsOn",
+        "ERBFieldId": "Individuals.IsTeacher",
         "ERBTable": "Individuals",
-        "FieldName": "SubclassIsOn",
+        "FieldName": "IsTeacher",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -6474,9 +6623,9 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "Individuals.IsTeacher",
+        "ERBFieldId": "Individuals.IsBandstandConcluded",
         "ERBTable": "Individuals",
-        "FieldName": "IsTeacher",
+        "FieldName": "IsBandstandConcluded",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -6501,9 +6650,9 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "Individuals.IsBandstandConcluded",
+        "ERBFieldId": "Individuals.IsBuildingConcluded",
         "ERBTable": "Individuals",
-        "FieldName": "IsBandstandConcluded",
+        "FieldName": "IsBuildingConcluded",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -8819,7 +8968,34 @@
     "data": [
       {
         "ERBOntologyAxiomId": "kept-1",
+        "Subject": "{Bandstand}",
+        "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
+        "Object": "{Building}",
+        "ObjectIsLiteral": null,
+        "Datatype": null,
+        "Turtle": null
+      },
+      {
+        "ERBOntologyAxiomId": "kept-2",
+        "Subject": "{School}",
+        "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
+        "Object": "{Building}",
+        "ObjectIsLiteral": null,
+        "Datatype": null,
+        "Turtle": null
+      },
+      {
+        "ERBOntologyAxiomId": "kept-3",
         "Subject": "{Student}",
+        "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
+        "Object": "{Person}",
+        "ObjectIsLiteral": null,
+        "Datatype": null,
+        "Turtle": null
+      },
+      {
+        "ERBOntologyAxiomId": "kept-4",
+        "Subject": "{Teacher}",
         "Predicate": "<http://www.w3.org/2000/01/rdf-schema#subClassOf>",
         "Object": "{Person}",
         "ObjectIsLiteral": null,
@@ -9851,6 +10027,19 @@
         "Rules": "definition"
       },
       {
+        "ERBFactSourceId": "class:Building",
+        "Kind": "class",
+        "Term": "Building",
+        "Words": "Building",
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "ObjectField": null,
+        "HoldsField": "IsBuilding",
+        "StatedField": "IsStatedBuilding",
+        "ConcludedField": "IsBuildingConcluded",
+        "Rules": "subclass"
+      },
+      {
         "ERBFactSourceId": "class:EmptyBuilding",
         "Kind": "class",
         "Term": "EmptyBuilding",
@@ -10129,7 +10318,7 @@
       {
         "ClassDefinitionId": "EmptyBuilding",
         "Label": "Empty building",
-        "IntersectionOf": "School",
+        "IntersectionOf": "Building",
         "OnProperty": "attends",
         "OnInverse": true,
         "HasValue": null,

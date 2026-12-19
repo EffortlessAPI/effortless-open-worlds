@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Определённый атрибут. | _The individual's row in Things._ |
+| Is Asserted | Истинно, когда пустая строка. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Определённый атрибут. | _The individual's row in Things._ |
 | Is Asserted | Истинно, когда пустая строка. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ обозначает вычисляемый столбец._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ обозначает вычисляемый столбец._
 
 - **thing** может ссылаться на один **portrait**
 - **person** ссылается ровно на один **thing**
+- **building** ссылается ровно на один **thing**
 - **school** ссылается ровно на один **thing**
 - **student** ссылается ровно на один **thing**
 - **teacher** ссылается ровно на один **thing**
@@ -331,6 +338,8 @@ _Оперативные правила формулируют, что бизне
 - Thing **обязан** иметь label и sort order.
 - Person **обязан** ссылаться ровно на один «thing».
 - Person **обязан** фиксировать то, он является «asserted» ли.
+- Building **обязан** ссылаться ровно на один «thing».
+- Building **обязан** фиксировать то, он является «asserted» ли.
 - School **обязан** ссылаться ровно на один «thing».
 - School **обязан** фиксировать то, он является «asserted» ли.
 - Student **обязан** ссылаться ровно на один «thing».

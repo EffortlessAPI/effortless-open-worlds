@@ -51,6 +51,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 정의된 속성입니다. | _The individual's row in Things._ |
+| Is Asserted | 빈 문자열에 참입니다. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 정의된 속성입니다. | _The individual's row in Things._ |
 | Is Asserted | 빈 문자열에 참입니다. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -247,7 +253,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -296,6 +302,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 - **thing** 레코드는 **portrait** 레코드를 하나 참조할 수 있습니다
 - **person** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **building** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **school** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **student** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **teacher** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
@@ -330,6 +337,8 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘thing’ 레코드는 ‘label’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘person’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘person’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
+- ‘building’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘building’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘school’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘school’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘student’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.

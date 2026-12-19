@@ -6,8 +6,8 @@
   "source": "The town, its people and its places are invented for this project; nothing is taken from any existing work. The pictures are standard Unicode emoji.",
 
   "classes": [
-    { "id": "Bakery", "label": "Bakery" },
-    { "id": "Baker", "label": "Baker" }
+    { "id": "Bakery", "label": "Bakery", "subClassOf": "Building" },
+    { "id": "Baker", "label": "Baker", "subClassOf": "Person" }
   ],
   "properties": [
     { "id": "worksAt", "label": "works at", "kind": "link" }

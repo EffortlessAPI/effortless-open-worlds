@@ -156,6 +156,11 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     await assert.rejects(() => edit({ op: 'class', label: 'Donny' }), /Donny/);
     const after = (await edit({ op: 'class', label: 'Plumber' }, { op: 'state', subject: 'Dax', property: 'isA', object: 'Plumber' })).view;
     assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a class added from a page, and somebody stated to be one');
+    assert.equal(after.classes.find((c) => c.id === 'Plumber').subClassOf, 'Person', 'a class that is said to be a kind of nothing is a kind of Person (the rulebook says which: __meta__ new-class-kind-of)');
+    // A class of places is a kind of Building, and what is one is concluded to be a building.
+    const library = (await edit({ op: 'class', label: 'Library', subClassOf: 'Building' }, { op: 'join', label: 'Town Library' }, { op: 'state', subject: 'TownLibrary', property: 'isA', object: 'Library' })).view;
+    assert.ok(library.isA.some((m) => m.individual === 'TownLibrary' && m.class === 'Building' && m.concluded && !m.stated), 'the town concludes that the library is a Building');
+    assert.ok(!library.isA.some((m) => m.individual === 'TownLibrary' && m.class === 'Person'), 'and nothing says it is a Person');
     assert.ok(!after.individuals.some((i) => /Plumber|Mechanic/.test(i.label)), 'still nobody by a class\'s name');
   } finally { app.stop(); model.stop(); }
 });

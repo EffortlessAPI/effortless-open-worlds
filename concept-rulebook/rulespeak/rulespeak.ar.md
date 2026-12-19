@@ -51,6 +51,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | سمة معرّفة. | _The individual's row in Things._ |
+| Is Asserted | صحيح إذا تحقق أنّ نص فارغ. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | سمة معرّفة. | _The individual's row in Things._ |
 | Is Asserted | صحيح إذا تحقق أنّ نص فارغ. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -247,7 +253,7 @@ _ƒ تدل على عمود محسوب._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -296,6 +302,7 @@ _ƒ تدل على عمود محسوب._
 
 - كل سجل «**thing**» يجوز أن يشير إلى سجل «**portrait**» واحد
 - كل سجل «**person**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**building**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**school**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**student**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**teacher**» يشير إلى سجل «**thing**» واحد فقط
@@ -330,6 +337,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - في كل سجل «thing»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «sort order».
 - **يجب أن** يشير كل سجل «person» إلى سجل «thing» واحد فقط.
 - في كل سجل «person»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
+- **يجب أن** يشير كل سجل «building» إلى سجل «thing» واحد فقط.
+- في كل سجل «building»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «school» إلى سجل «thing» واحد فقط.
 - في كل سجل «school»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «student» إلى سجل «thing» واحد فقط.

@@ -30,6 +30,7 @@
         "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
         "Label": "https://example.org/effortless-towns-with-a-rulebook-underneath#label",
         "IsStatedBandstand": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedBandstand",
+        "IsStatedBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedBuilding",
         "IsStatedPerson": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedPerson",
         "IsStatedSchool": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedSchool",
         "IsStatedStudent": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedStudent",
@@ -55,15 +56,18 @@
         "IsBigSchool": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBigSchool",
         "BigSchoolStudentCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#bigSchoolStudentCount",
         "IsBigSchoolStudent": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBigSchoolStudent",
+        "SubclassIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#subclassIsOn",
+        "IsBuildingBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuildingBySubclass",
+        "IsBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuilding",
         "EmptyBuildingCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#emptyBuildingCount",
         "IsEmptyBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isEmptyBuilding",
         "IsSiblingOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfAsSubjectCount",
         "IsPersonByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonByDomain",
-        "SubclassIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#subclassIsOn",
+        "IsTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTeacher",
         "IsPersonBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonBySubclass",
         "IsPerson": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPerson",
-        "IsTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTeacher",
         "IsBandstandConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBandstandConcluded",
+        "IsBuildingConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuildingConcluded",
         "IsPersonConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonConcluded",
         "IsSchoolConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSchoolConcluded",
         "IsStudentConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStudentConcluded",
@@ -561,8 +565,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 215,
-    "fromAbsence": 114,
+    "derivedFields": 218,
+    "fromAbsence": 117,
     "neverFromAbsence": 101,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
@@ -681,6 +685,7 @@
         "inherits": [
           "Individuals.IsBigSchool",
           "Individuals.IsBigSchoolStudent",
+          "Individuals.IsBuildingConcluded",
           "Individuals.IsEmptyBuilding",
           "Individuals.IsPersonConcluded",
           "Individuals.IsSchoolConcluded",
@@ -718,11 +723,35 @@
       },
       {
         "table": "Individuals",
+        "field": "IsBuilding",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBuildingBySubclass"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBuilding"
+        ]
+      },
+      {
+        "table": "Individuals",
         "field": "IsEmptyBuilding",
         "restsOn": [],
         "inherits": [
           "Individuals.EmptyBuildingCount",
-          "Individuals.IsSchool"
+          "Individuals.IsBuilding"
         ]
       },
       {

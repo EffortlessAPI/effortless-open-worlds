@@ -27,6 +27,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
       {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings"},
+      {"MetaKey": "new-class-kind-of", "ValueType": "string", "StringValue": "Person", "JsonValue": null, "Name": "new-class-kind-of"},
       {"MetaKey": "ontology-form", "ValueType": "string", "StringValue": "concepts-of-an-ontology", "JsonValue": null, "Name": "ontology-form"}
     ]
   },
@@ -74,6 +75,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PersonId": "Rory", "Thing": "Rory", "IsAsserted": false, "hasFavoriteColor": "crimson", "hasAddress": "3 Market Sq", "isJuggler": true},
       {"PersonId": "MsCarter", "Thing": "MsCarter", "IsAsserted": true, "hasFavoriteColor": null, "hasAddress": "3 Market Sq", "isJuggler": null}
     ]
+  },
+  "Building": {
+    "Description": "The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row.",
+    "schema": [
+      {"name": "BuildingId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The individual (its ThingId)."},
+      {"name": "Thing", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The individual's row in Things.", "RelatedTo": "Things"},
+      {"name": "IsAsserted", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."}
+    ],
+    "data": []
   },
   "School": {
     "Description": "The class School: one row per individual that belongs to it. Its label and place are its ERBTables row.",
@@ -318,10 +328,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"ERBTableId": "Things", "TableName": "Things", "Description": "Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "IsCarried": null, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "Person", "TableName": "Person", "Description": "The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 8, "Label": "Person", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "School", "TableName": "School", "Description": "The class School: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "School", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "Student", "TableName": "Student", "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 10, "Label": "Student", "Portrait": null, "SubClassOf": "Person", "IsCarried": false, "Badge": "student", "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "Teacher", "TableName": "Teacher", "Description": "The class Teacher: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 21, "Label": "Teacher", "Portrait": null, "SubClassOf": null, "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "Bandstand", "TableName": "Bandstand", "Description": "The class Bandstand: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 22, "Label": "Bandstand", "Portrait": null, "SubClassOf": null, "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Building", "TableName": "Building", "Description": "The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "Building", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "School", "TableName": "School", "Description": "The class School: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 10, "Label": "School", "Portrait": null, "SubClassOf": "Building", "IsCarried": false, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Student", "TableName": "Student", "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 11, "Label": "Student", "Portrait": null, "SubClassOf": "Person", "IsCarried": false, "Badge": "student", "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Teacher", "TableName": "Teacher", "Description": "The class Teacher: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 22, "Label": "Teacher", "Portrait": null, "SubClassOf": "Person", "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Bandstand", "TableName": "Bandstand", "Description": "The class Bandstand: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 23, "Label": "Bandstand", "Portrait": null, "SubClassOf": "Building", "IsCarried": true, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isParentOf", "TableName": "isParentOf", "Description": "is parent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 1, "Label": "is parent of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": null, "Lineage": "above", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": "isChildOf", "SubPropertyOf": "isAncestorOf", "ChainFirst": null, "ChainSecond": null, "DisjointWith": "isSpouseOf"},
       {"ERBTableId": "isChildOf", "TableName": "isChildOf", "Description": "is child of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 2, "Label": "is child of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": null, "Lineage": "below", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": "isParentOf", "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isSpouseOf", "TableName": "isSpouseOf", "Description": "is spouse of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 3, "Label": "is spouse of", "Portrait": null, "SubClassOf": null, "IsCarried": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -384,6 +395,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Person.hasFavoriteColor", "ERBTable": "Person", "FieldName": "hasFavoriteColor", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has favorite color", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.hasAddress", "ERBTable": "Person", "FieldName": "hasAddress", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has address", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.isJuggler", "ERBTable": "Person", "FieldName": "isJuggler", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "is juggler", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "IsCarried": false, "PickGroup": "person", "InverseWording": null, "Lineage": null, "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Building.BuildingId", "ERBTable": "Building", "FieldName": "BuildingId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Building.Thing", "ERBTable": "Building", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Building.IsAsserted", "ERBTable": "Building", "FieldName": "IsAsserted", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.SchoolId", "ERBTable": "School", "FieldName": "SchoolId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.Thing", "ERBTable": "School", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.IsAsserted", "ERBTable": "School", "FieldName": "IsAsserted", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -544,6 +558,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A person **must** reference exactly one thing.",
         "A person **must** record whether it is asserted."
       ],
+      "Building": [
+        "A building **must** reference exactly one thing.",
+        "A building **must** record whether it is asserted."
+      ],
       "School": [
         "A school **must** reference exactly one thing.",
         "A school **must** record whether it is asserted."
@@ -622,6 +640,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -670,6 +689,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "**يجب أن** يشير كل سجل «person» إلى سجل «thing» واحد فقط.",
         "في كل سجل «person»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted»."
+      ],
+      "Building": [
+        "**يجب أن** يشير كل سجل «building» إلى سجل «thing» واحد فقط.",
+        "في كل سجل «building»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted»."
       ],
       "School": [
         "**يجب أن** يشير كل سجل «school» إلى سجل «thing» واحد فقط.",
@@ -749,6 +772,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -797,6 +821,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Ein Person **muss** auf genau einen Thing verweisen.",
         "Ein Person **muss** erfassen, ob es ist asserted."
+      ],
+      "Building": [
+        "Ein Building **muss** auf genau einen Thing verweisen.",
+        "Ein Building **muss** erfassen, ob es ist asserted."
       ],
       "School": [
         "Ein School **muss** auf genau einen Thing verweisen.",
@@ -876,6 +904,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "Thing",
       "Person": "Person",
+      "Building": "Building",
       "School": "School",
       "Student": "Student",
       "Teacher": "Teacher",
@@ -924,6 +953,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Un person **debe** referenciar exactamente un thing.",
         "Un person **debe** registrar si es asserted."
+      ],
+      "Building": [
+        "Un building **debe** referenciar exactamente un thing.",
+        "Un building **debe** registrar si es asserted."
       ],
       "School": [
         "Un school **debe** referenciar exactamente un thing.",
@@ -1003,6 +1036,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1051,6 +1085,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Un person **doit** référencer exactement un thing.",
         "Un person **doit** consigner si il est asserted."
+      ],
+      "Building": [
+        "Un building **doit** référencer exactement un thing.",
+        "Un building **doit** consigner si il est asserted."
       ],
       "School": [
         "Un school **doit** référencer exactement un thing.",
@@ -1130,6 +1168,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1178,6 +1217,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "person को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
         "person को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।"
+      ],
+      "Building": [
+        "building को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "building को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "School": [
         "school को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
@@ -1257,6 +1300,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1305,6 +1349,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Setiap person **harus** merujuk pada tepat satu thing.",
         "Setiap person **harus** menyatakan apakah tergolong “asserted”."
+      ],
+      "Building": [
+        "Setiap building **harus** merujuk pada tepat satu thing.",
+        "Setiap building **harus** menyatakan apakah tergolong “asserted”."
       ],
       "School": [
         "Setiap school **harus** merujuk pada tepat satu thing.",
@@ -1384,6 +1432,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1432,6 +1481,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Un person **deve** referenziare esattamente un thing.",
         "Un person **deve** registrare se è asserted."
+      ],
+      "Building": [
+        "Un building **deve** referenziare esattamente un thing.",
+        "Un building **deve** registrare se è asserted."
       ],
       "School": [
         "Un school **deve** referenziare esattamente un thing.",
@@ -1511,6 +1564,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1559,6 +1613,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "personは「thing」をちょうど 1 件参照し**なければなりません**。",
         "personは 「Asserted」であるかどうかを記録し**なければなりません**。"
+      ],
+      "Building": [
+        "buildingは「thing」をちょうど 1 件参照し**なければなりません**。",
+        "buildingは 「Asserted」であるかどうかを記録し**なければなりません**。"
       ],
       "School": [
         "schoolは「thing」をちょうど 1 件参照し**なければなりません**。",
@@ -1638,6 +1696,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1686,6 +1745,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "‘person’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘person’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**."
+      ],
+      "Building": [
+        "‘building’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘building’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "School": [
         "‘school’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -1765,6 +1828,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1813,6 +1877,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Een person **moet** naar precies één thing verwijzen.",
         "Een person **moet** vastleggen of het is asserted."
+      ],
+      "Building": [
+        "Een building **moet** naar precies één thing verwijzen.",
+        "Een building **moet** vastleggen of het is asserted."
       ],
       "School": [
         "Een school **moet** naar precies één thing verwijzen.",
@@ -1892,6 +1960,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -1940,6 +2009,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Um person **deve** referenciar exatamente um thing.",
         "Um person **deve** registrar se é asserted."
+      ],
+      "Building": [
+        "Um building **deve** referenciar exatamente um thing.",
+        "Um building **deve** registrar se é asserted."
       ],
       "School": [
         "Um school **deve** referenciar exatamente um thing.",
@@ -2019,6 +2092,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -2067,6 +2141,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Person **обязан** ссылаться ровно на один «thing».",
         "Person **обязан** фиксировать то, он является «asserted» ли."
+      ],
+      "Building": [
+        "Building **обязан** ссылаться ровно на один «thing».",
+        "Building **обязан** фиксировать то, он является «asserted» ли."
       ],
       "School": [
         "School **обязан** ссылаться ровно на один «thing».",
@@ -2146,6 +2224,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -2194,6 +2273,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "“person” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
         "“person” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**."
+      ],
+      "Building": [
+        "“building” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“building” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "School": [
         "“school” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
@@ -2273,6 +2356,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -2321,6 +2405,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "Mỗi person **phải** tham chiếu đến đúng một thing.",
         "Mỗi person **phải** được ghi nhận rõ là “asserted” hay không."
+      ],
+      "Building": [
+        "Mỗi building **phải** tham chiếu đến đúng một thing.",
+        "Mỗi building **phải** được ghi nhận rõ là “asserted” hay không."
       ],
       "School": [
         "Mỗi school **phải** tham chiếu đến đúng một thing.",
@@ -2400,6 +2488,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -2448,6 +2537,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Person": [
         "person**必须**恰好引用一个“thing”。",
         "person**必须**记录其是“Asserted”与否。"
+      ],
+      "Building": [
+        "building**必须**恰好引用一个“thing”。",
+        "building**必须**记录其是“Asserted”与否。"
       ],
       "School": [
         "school**必须**恰好引用一个“thing”。",
@@ -2527,6 +2620,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Things": "thing",
       "Person": "person",
+      "Building": "building",
       "School": "school",
       "Student": "student",
       "Teacher": "teacher",
@@ -2548,4 +2642,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "81eec39511847b39" };
+}, stamp: "92d3f8f27b6272a0" };

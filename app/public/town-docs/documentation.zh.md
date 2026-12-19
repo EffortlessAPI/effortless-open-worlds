@@ -14,6 +14,7 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Name | 按优先级确定:当label为空时取 individual ID;其余情况取 label。 | _The individual's label, or its id when it has none._ |
 | Label | 一个已定义的属性。 | _Its rdfs:label._ |
 | Is Stated Bandstand | 当空字符串时为真。 | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | 当空字符串时为真。 | _Stated to be a Building (rdf:type)._ |
 | Is Stated Person | 当空字符串时为真。 | _Stated to be a Person (rdf:type)._ |
 | Is Stated School | 当空字符串时为真。 | _Stated to be a School (rdf:type)._ |
 | Is Stated Student | 当空字符串时为真。 | _Stated to be a Student (rdf:type)._ |
@@ -39,30 +40,33 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Big School | 当以下全部成立:标志“school”已设置且big school count不小于big school min size时为真。 | _TRUE when this individual is what BigSchool is defined as._ |
 | Big School Student Count | Individual的“attends links”中满足“Holds”且是“Object is Big School”的数量。 | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
 | Is Big School Student | 当big school student count大于0时为真。 | _TRUE when this individual is what BigSchoolStudent is defined as._ |
+| Subclass is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
+| Is Building by Subclass | 当以下全部成立:标志“subclass is on”已设置且以下至少一项成立:标志“bandstand”已设置或标志“school”已设置时为真。 | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
+| Is Building | 当以下至少一项成立:标志“stated building”已设置或标志“building by subclass”已设置时为真。 | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | Individual的“attends links”中满足“Holds”的数量。 | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
-| Is Empty Building | 当以下全部成立:标志“school”已设置且empty building count为0时为真。 | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Is Empty Building | 当以下全部成立:标志“building”已设置且empty building count为0时为真。 | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Sibling of As Subject Count | Individual的“is sibling of links”中是“Sibling of Holds”的数量。 | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Person by Domain | 当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is sibling of as subject count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时为真。 | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Subclass is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
-| Is Person by Subclass | 当以下全部成立:标志“subclass is on”已设置且标志“student”已设置时为真。 | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
-| Is Person | 当以下至少一项成立:标志“stated person”已设置、标志“person by domain”已设置,或标志“person by subclass”已设置时为真。 | _TRUE when this individual is a Person: stated, or concluded._ |
 | Is Teacher | 当标志“stated teacher”已设置时为真。 | _TRUE when this individual is a Teacher: stated, or concluded._ |
+| Is Person by Subclass | 当以下全部成立:标志“subclass is on”已设置且以下至少一项成立:标志“student”已设置或标志“teacher”已设置时为真。 | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person | 当以下至少一项成立:标志“stated person”已设置、标志“person by domain”已设置,或标志“person by subclass”已设置时为真。 | _TRUE when this individual is a Person: stated, or concluded._ |
 | Is Bandstand Concluded | 当以下全部成立:标志“bandstand”已设置且标志“stated bandstand”未设置时为真。 | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
+| Is Building Concluded | 当以下全部成立:标志“building”已设置且标志“stated building”未设置时为真。 | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | 当以下全部成立:标志“person”已设置且标志“stated person”未设置时为真。 | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
 | Is School Concluded | 当以下全部成立:标志“school”已设置且标志“stated school”未设置时为真。 | _TRUE when this individual is a School and nobody stated it: a conclusion._ |
 | Is Student Concluded | 当以下全部成立:标志“student”已设置且标志“stated student”未设置时为真。 | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | 当以下全部成立:标志“teacher”已设置且标志“stated teacher”未设置时为真。 | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
-| Conclusion Count | 按 以下条件中成立的数量:标志“bandstand concluded”已设置、标志“big school”已设置、标志“big school student”已设置、标志“empty building”已设置、标志“person concluded”已设置、标志“school concluded”已设置、标志“student concluded”已设置,且标志“teacher concluded”已设置 计算。 | _How many conclusions are counted on this row._ |
-| Stated Count | 按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has age有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。 | _How many facts this row states._ |
+| Conclusion Count | 按 以下条件中成立的数量:标志“bandstand concluded”已设置、标志“big school”已设置、标志“big school student”已设置、标志“building concluded”已设置、标志“empty building”已设置、标志“person concluded”已设置、标志“school concluded”已设置、标志“student concluded”已设置,且标志“teacher concluded”已设置 计算。 | _How many conclusions are counted on this row._ |
+| Stated Count | 按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated building”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has age有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。 | _How many facts this row states._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Subclass is on ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | 4 | — | 0 | false | true | false | — | — | — | — | true | — | — | 2 | 0 |
-| Clara | Clara | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | 0 | — | 0 | true | true | false | true | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | 0 | — | 1 | true | true | true | true | — | — | true | — | true | — | 3 | 3 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Age | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Teacher ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | — | false | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | — | false | true | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | orange | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | — | true | true | — | — | true | — | true | — | 3 | 3 |
 
 _ƒ 表示计算列。_
 
@@ -449,7 +453,7 @@ _ƒ 表示计算列。_
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Individuals | IsStatedBandstand | type | — | Bandstand | Bandstand | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Individuals | IsStatedPerson | type | — | Person | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Individuals | IsStatedBuilding | type | — | Building | Building | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -468,6 +472,8 @@ _ƒ 表示计算列。_
 
 | Subject | Predicate | Object | Object is Literal | Datatype | Turtle |
 |---|---|---|---|---|---|
+| {Bandstand} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
+| {School} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Building} | — | — | — |
 | {Student} | <http://www.w3.org/2000/01/rdf-schema#subClassOf> | {Person} | — | — | — |
 
 </details>
@@ -567,7 +573,7 @@ _ƒ 表示计算列。_
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 17 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 32 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | true | true | true | true | false | false | 3 | 0 | 4 | 20 | 21 | 5 | 0 | 0 | 0 | 3 | 3 | 1 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 34 | 35 | 0 | 0 | true |
 
 _ƒ 表示计算列。_
 
@@ -680,7 +686,7 @@ _ƒ 表示计算列。_
 |---|---|---|---|---|---|---|---|---|---|---|
 | Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
 | At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
-| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true |
 
 </details>
 
@@ -741,207 +747,210 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-12 Is Big School** | 当以下全部成立:标志“school”已设置且big school count不小于big school min size时,individual被视为“Big School”。 |
 | **DR-13 Big School Student Count** | individual的“big school student count”为 individual的“attends links”中满足“Holds”且是“Object is Big School”的数量。 |
 | **DR-14 Is Big School Student** | 当big school student count大于0时,individual被视为“Big School Student”。 |
-| **DR-15 Empty Building Count** | individual的“empty building count”为 individual的“attends links”中满足“Holds”的数量。 |
-| **DR-16 Is Empty Building** | 当以下全部成立:标志“school”已设置且empty building count为0时,individual被视为“Empty Building”。 |
-| **DR-17 Is Sibling of As Subject Count** | individual的“is sibling of as subject count”为 individual的“is sibling of links”中是“Sibling of Holds”的数量。 |
-| **DR-18 Is Person by Domain** | 当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is sibling of as subject count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。 |
-| **DR-19 Subclass is on** | individual的“subclass is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-20 Is Person by Subclass** | 当以下全部成立:标志“subclass is on”已设置且标志“student”已设置时,individual被视为“Person by Subclass”。 |
-| **DR-21 Is Person** | 当以下至少一项成立:标志“stated person”已设置、标志“person by domain”已设置,或标志“person by subclass”已设置时,individual被视为“Person”。 |
+| **DR-15 Subclass is on** | individual的“subclass is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-16 Is Building by Subclass** | 当以下全部成立:标志“subclass is on”已设置且以下至少一项成立:标志“bandstand”已设置或标志“school”已设置时,individual被视为“Building by Subclass”。 |
+| **DR-17 Is Building** | 当以下至少一项成立:标志“stated building”已设置或标志“building by subclass”已设置时,individual被视为“Building”。 |
+| **DR-18 Empty Building Count** | individual的“empty building count”为 individual的“attends links”中满足“Holds”的数量。 |
+| **DR-19 Is Empty Building** | 当以下全部成立:标志“building”已设置且empty building count为0时,individual被视为“Empty Building”。 |
+| **DR-20 Is Sibling of As Subject Count** | individual的“is sibling of as subject count”为 individual的“is sibling of links”中是“Sibling of Holds”的数量。 |
+| **DR-21 Is Person by Domain** | 当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is sibling of as subject count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。 |
 | **DR-22 Is Teacher** | 仅当individual被视为“Stated Teacher”时,individual被视为“Teacher”。 |
-| **DR-23 Is Bandstand Concluded** | 当以下全部成立:标志“bandstand”已设置且标志“stated bandstand”未设置时,individual被视为“Bandstand Concluded”。 |
-| **DR-24 Is Person Concluded** | 当以下全部成立:标志“person”已设置且标志“stated person”未设置时,individual被视为“Person Concluded”。 |
-| **DR-25 Is School Concluded** | 当以下全部成立:标志“school”已设置且标志“stated school”未设置时,individual被视为“School Concluded”。 |
-| **DR-26 Is Student Concluded** | 当以下全部成立:标志“student”已设置且标志“stated student”未设置时,individual被视为“Student Concluded”。 |
-| **DR-27 Is Teacher Concluded** | 当以下全部成立:标志“teacher”已设置且标志“stated teacher”未设置时,individual被视为“Teacher Concluded”。 |
-| **DR-28 Conclusion Count** | individual的“conclusion count”按 以下条件中成立的数量:标志“bandstand concluded”已设置、标志“big school”已设置、标志“big school student”已设置、标志“empty building”已设置、标志“person concluded”已设置、标志“school concluded”已设置、标志“student concluded”已设置,且标志“teacher concluded”已设置 计算。 |
-| **DR-29 Stated Count** | individual的“stated count”按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has age有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。 |
-| **DR-30 Name** | is parent of links的“name”按 subject label,接着是“ is parent of ”,接着是object label 计算。 |
-| **DR-31 Is Child of is in** | is parent of links的“is child of is in”在所关联的“reasoning”是“Child of is in”时为真。 |
-| **DR-32 Is Parent of is in** | is parent of links的“is parent of is in”在所关联的“reasoning”是“Parent of is in”时为真。 |
-| **DR-33 Inverse is on** | is parent of links的“inverse is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-34 Is Child of Holds Reversed** | 当以下至少一项成立:以下全部成立:标志“stated”已设置、标志“child of is in”已设置、标志“parent of is in”已设置、标志“inverse is on”已设置,且subject不为object或以下全部成立:标志“stated as inverse”已设置且标志“child of is in”已设置时,is parent of links被视为“Child of Holds Reversed”。 |
-| **DR-35 Is Parent of Holds** | 当以下至少一项成立:以下全部成立:标志“stated”已设置且标志“parent of is in”已设置或以下全部成立:标志“stated as inverse”已设置、标志“child of is in”已设置、标志“parent of is in”已设置、标志“inverse is on”已设置,且subject不为object时,is parent of links被视为“Parent of Holds”。 |
-| **DR-36 Is Ancestor of is in** | is parent of links的“is ancestor of is in”在所关联的“reasoning”是“Ancestor of is in”时为真。 |
-| **DR-37 Subproperty is on** | is parent of links的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-38 Is Ancestor of Holds** | 当以下至少一项成立:以下全部成立:标志“stated”已设置、标志“ancestor of is in”已设置、标志“parent of is in”已设置、标志“subproperty is on”已设置,且subject不为object或以下全部成立:标志“stated as inverse”已设置、标志“ancestor of is in”已设置、标志“child of is in”已设置、标志“parent of is in”已设置、标志“inverse is on”已设置、标志“subproperty is on”已设置,且subject不为object时,is parent of links被视为“Ancestor of Holds”。 |
-| **DR-39 Pair Key** | is parent of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-40 Reverse Pair Key** | is parent of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-41 Is Child of is Concluded Reversed** | 当以下全部成立:标志“child of holds reversed”已设置且标志“stated as inverse”未设置时,is parent of links被视为“Child of is Concluded Reversed”。 |
-| **DR-42 Is Parent of is Concluded** | 当以下全部成立:标志“parent of holds”已设置且标志“stated”未设置时,is parent of links被视为“Parent of is Concluded”。 |
-| **DR-43 Is Parent of Meets is Spouse of Count** | is parent of links的“is parent of meets is spouse of count”为 is parent of links的“is spouse of links”中是“Spouse of Holds”的数量。 |
-| **DR-44 Disjoint is on** | is parent of links的“disjoint is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-45 Is Parent of Clashes is Spouse of** | 当以下全部成立:标志“disjoint is on”已设置、标志“parent of holds”已设置,且is parent of meets is spouse of count大于0时,is parent of links被视为“Parent of Clashes is Spouse of”。 |
-| **DR-46 Subject Label** | is parent of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-47 Object Label** | is parent of links的“object label”是所关联的“object”的“name”。 |
-| **DR-48 Is Child of is Stated and in** | 当以下全部成立:标志“stated as inverse”已设置且标志“child of is in”已设置时,is parent of links被视为“Child of is Stated and in”。 |
-| **DR-49 Is Parent of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“parent of is in”已设置时,is parent of links被视为“Parent of is Stated and in”。 |
-| **DR-50 Conclusion Count** | is parent of links的“conclusion count”按 以下条件中成立的数量:标志“child of is concluded reversed”已设置且标志“parent of is concluded”已设置 计算。 |
-| **DR-51 Contradiction Count** | Is parent of links的“contradiction count”按以下优先级确定:<br>1. 当标志“parent of clashes is spouse of”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-52 Stated Count** | is parent of links的“stated count”按 以下条件中成立的数量:标志“child of is stated and in”已设置且标志“parent of is stated and in”已设置 计算。 |
-| **DR-53 Name** | attends link的“name”按 subject label,接着是“ attends ”,接着是object label 计算。 |
-| **DR-54 Attends is in** | attends link的“attends is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-55 Attends Holds** | 当以下全部成立:标志“stated”已设置且标志“attends is in”已设置时,attends link被视为满足“Holds”。 |
-| **DR-56 Subject is Student** | attends link的“subject is student”在所关联的“subject”是“Student”时为真。 |
-| **DR-57 Object is Big School** | attends link的“object is big school”在所关联的“object”是“Big School”时为真。 |
-| **DR-58 Attends is Concluded** | 当以下全部成立:标志“attends holds”已设置且标志“stated”未设置时,attends link被视为满足“Is Concluded”。 |
-| **DR-59 Subject Label** | attends link的“subject label”是所关联的“subject”的“name”。 |
-| **DR-60 Object Label** | attends link的“object label”是所关联的“object”的“name”。 |
-| **DR-61 Attends is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“attends is in”已设置时,attends link被视为满足“Is Stated and in”。 |
-| **DR-62 Conclusion Count** | Attends link的“conclusion count”按以下优先级确定:<br>1. 当标志“attends is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-63 Stated Count** | Attends link的“stated count”按以下优先级确定:<br>1. 当标志“attends is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-64 Name** | is friend of links的“name”按 subject label,接着是“ is friend of ”,接着是object label 计算。 |
-| **DR-65 Is Friend of is in** | is friend of links的“is friend of is in”在所关联的“reasoning”是“Friend of is in”时为真。 |
-| **DR-66 Is Friend of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of Stated Here”。 |
-| **DR-67 Symmetric is on** | is friend of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-68 Is Friend of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“friend of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is friend of links被视为“Friend of Holds Reversed”。 |
-| **DR-69 Pair Key** | is friend of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-70 Reverse Pair Key** | is friend of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-71 Is Friend of From is Friend of Links Reversed Count** | is friend of links的“is friend of from is friend of links reversed count”为 is friend of links的“is friend of links”中是“Friend of Holds Reversed”的数量。 |
-| **DR-72 Is Friend of Holds** | 当以下至少一项成立:标志“friend of stated here”已设置或is friend of from is friend of links reversed count大于0时,is friend of links被视为“Friend of Holds”。 |
-| **DR-73 Is Friend of is Concluded** | 当以下全部成立:标志“friend of holds”已设置且标志“stated”未设置时,is friend of links被视为“Friend of is Concluded”。 |
-| **DR-74 Subject Label** | is friend of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-75 Object Label** | is friend of links的“object label”是所关联的“object”的“name”。 |
-| **DR-76 Is Friend of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of is Stated and in”。 |
-| **DR-77 Conclusion Count** | Is friend of links的“conclusion count”按以下优先级确定:<br>1. 当标志“friend of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-78 Stated Count** | Is friend of links的“stated count”按以下优先级确定:<br>1. 当标志“friend of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-79 Name** | is spouse of links的“name”按 subject label,接着是“ is spouse of ”,接着是object label 计算。 |
-| **DR-80 Is Spouse of is in** | is spouse of links的“is spouse of is in”在所关联的“reasoning”是“Spouse of is in”时为真。 |
-| **DR-81 Is Spouse of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of Stated Here”。 |
-| **DR-82 Symmetric is on** | is spouse of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-83 Is Spouse of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“spouse of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is spouse of links被视为“Spouse of Holds Reversed”。 |
-| **DR-84 Pair Key** | is spouse of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-85 Reverse Pair Key** | is spouse of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-86 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of links的“is spouse of from is spouse of links reversed count”为 is spouse of links的“is spouse of links”中是“Spouse of Holds Reversed”的数量。 |
-| **DR-87 Is Spouse of Holds** | 当以下至少一项成立:标志“spouse of stated here”已设置或is spouse of from is spouse of links reversed count大于0时,is spouse of links被视为“Spouse of Holds”。 |
-| **DR-88 Is Spouse of is Concluded** | 当以下全部成立:标志“spouse of holds”已设置且标志“stated”未设置时,is spouse of links被视为“Spouse of is Concluded”。 |
-| **DR-89 Subject Label** | is spouse of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-90 Object Label** | is spouse of links的“object label”是所关联的“object”的“name”。 |
-| **DR-91 Is Spouse of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of is Stated and in”。 |
-| **DR-92 Conclusion Count** | Is spouse of links的“conclusion count”按以下优先级确定:<br>1. 当标志“spouse of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-93 Stated Count** | Is spouse of links的“stated count”按以下优先级确定:<br>1. 当标志“spouse of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-94 Name** | is grandparent of links的“name”按 subject label,接着是“ is grandparent of ”,接着是object label 计算。 |
-| **DR-95 Is Grandparent of is in** | is grandparent of links的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
-| **DR-96 Is Grandparent of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“grandparent of is in”已设置时,is grandparent of links被视为“Grandparent of Stated Here”。 |
-| **DR-97 Pair Key** | is grandparent of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-98 Reverse Pair Key** | is grandparent of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-99 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of links的“is grandparent of from is grandparent of paths count”为 is grandparent of links的“is grandparent of paths”中是“Grandparent of Holds”的数量。 |
-| **DR-100 Is Grandparent of Holds** | 当以下至少一项成立:标志“grandparent of stated here”已设置或is grandparent of from is grandparent of paths count大于0时,is grandparent of links被视为“Grandparent of Holds”。 |
-| **DR-101 Is Grandparent of is Concluded** | 当以下全部成立:标志“grandparent of holds”已设置且标志“stated”未设置时,is grandparent of links被视为“Grandparent of is Concluded”。 |
-| **DR-102 Subject Label** | is grandparent of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-103 Object Label** | is grandparent of links的“object label”是所关联的“object”的“name”。 |
-| **DR-104 Is Grandparent of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“grandparent of is in”已设置时,is grandparent of links被视为“Grandparent of is Stated and in”。 |
-| **DR-105 Conclusion Count** | Is grandparent of links的“conclusion count”按以下优先级确定:<br>1. 当标志“grandparent of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-106 Stated Count** | Is grandparent of links的“stated count”按以下优先级确定:<br>1. 当标志“grandparent of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-107 Name** | is sibling of links的“name”按 subject label,接着是“ is sibling of ”,接着是object label 计算。 |
-| **DR-108 Is Sibling of is in** | is sibling of links的“is sibling of is in”在所关联的“reasoning”是“Sibling of is in”时为真。 |
-| **DR-109 Is Sibling of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“sibling of is in”已设置时,is sibling of links被视为“Sibling of Stated Here”。 |
-| **DR-110 Symmetric is on** | is sibling of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-111 Is Sibling of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“sibling of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is sibling of links被视为“Sibling of Holds Reversed”。 |
-| **DR-112 Pair Key** | is sibling of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-113 Reverse Pair Key** | is sibling of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-114 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of links的“is sibling of from is sibling of links reversed count”为 is sibling of links的“is sibling of links”中是“Sibling of Holds Reversed”的数量。 |
-| **DR-115 Is Sibling of Holds** | 当以下至少一项成立:标志“sibling of stated here”已设置或is sibling of from is sibling of links reversed count大于0时,is sibling of links被视为“Sibling of Holds”。 |
-| **DR-116 Is Sibling of is Concluded** | 当以下全部成立:标志“sibling of holds”已设置且标志“stated”未设置时,is sibling of links被视为“Sibling of is Concluded”。 |
-| **DR-117 Subject Label** | is sibling of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-118 Object Label** | is sibling of links的“object label”是所关联的“object”的“name”。 |
-| **DR-119 Is Sibling of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“sibling of is in”已设置时,is sibling of links被视为“Sibling of is Stated and in”。 |
-| **DR-120 Conclusion Count** | Is sibling of links的“conclusion count”按以下优先级确定:<br>1. 当标志“sibling of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-121 Stated Count** | Is sibling of links的“stated count”按以下优先级确定:<br>1. 当标志“sibling of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-122 Name** | is ancestor of links的“name”按 subject label,接着是“ is ancestor of ”,接着是object label 计算。 |
-| **DR-123 Is Ancestor of is in** | is ancestor of links的“is ancestor of is in”在所关联的“reasoning”是“Ancestor of is in”时为真。 |
-| **DR-124 Is Ancestor of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“ancestor of is in”已设置时,is ancestor of links被视为“Ancestor of Stated Here”。 |
-| **DR-125 Pair Key** | is ancestor of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-126 Reverse Pair Key** | is ancestor of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-127 Is Ancestor of From is Parent of Links Count** | is ancestor of links的“is ancestor of from is parent of links count”为 is ancestor of links的“is parent of links”中是“Ancestor of Holds”的数量。 |
-| **DR-128 Holds Directly** | 当以下至少一项成立:标志“ancestor of stated here”已设置或is ancestor of from is parent of links count大于0时,is ancestor of links被视为满足“Directly”。 |
-| **DR-129 Is Ancestor of Reach Count** | is ancestor of links的“is ancestor of reach count”为 与is ancestor of links相关的“vw is ancestor of links closure where holds directly”的数量。 |
-| **DR-130 Transitive is on** | is ancestor of links的“transitive is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-131 Is Ancestor of Holds** | 当以下至少一项成立:标志“holds directly”已设置或以下全部成立:标志“transitive is on”已设置且is ancestor of reach count大于0时,is ancestor of links被视为“Ancestor of Holds”。 |
-| **DR-132 Is Ancestor of is Concluded** | 当以下全部成立:标志“ancestor of holds”已设置且标志“stated”未设置时,is ancestor of links被视为“Ancestor of is Concluded”。 |
-| **DR-133 Subject Label** | is ancestor of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-134 Object Label** | is ancestor of links的“object label”是所关联的“object”的“name”。 |
-| **DR-135 Is Ancestor of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“ancestor of is in”已设置时,is ancestor of links被视为“Ancestor of is Stated and in”。 |
-| **DR-136 Conclusion Count** | Is ancestor of links的“conclusion count”按以下优先级确定:<br>1. 当标志“ancestor of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-137 Stated Count** | Is ancestor of links的“stated count”按以下优先级确定:<br>1. 当标志“ancestor of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-138 Name** | is classmate of links的“name”按 subject label,接着是“ is classmate of ”,接着是object label 计算。 |
-| **DR-139 Is Classmate of is in** | is classmate of links的“is classmate of is in”在所关联的“reasoning”是“Classmate of is in”时为真。 |
-| **DR-140 Is Classmate of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of Stated Here”。 |
-| **DR-141 Symmetric is on** | is classmate of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-142 Is Classmate of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“classmate of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is classmate of links被视为“Classmate of Holds Reversed”。 |
-| **DR-143 Pair Key** | is classmate of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
-| **DR-144 Reverse Pair Key** | is classmate of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
-| **DR-145 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of links的“is classmate of from is classmate of links reversed count”为 is classmate of links的“is classmate of links”中是“Classmate of Holds Reversed”的数量。 |
-| **DR-146 Is Classmate of Holds** | 当以下至少一项成立:标志“classmate of stated here”已设置或is classmate of from is classmate of links reversed count大于0时,is classmate of links被视为“Classmate of Holds”。 |
-| **DR-147 Is Classmate of is Concluded** | 当以下全部成立:标志“classmate of holds”已设置且标志“stated”未设置时,is classmate of links被视为“Classmate of is Concluded”。 |
-| **DR-148 Subject Label** | is classmate of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-149 Object Label** | is classmate of links的“object label”是所关联的“object”的“name”。 |
-| **DR-150 Is Classmate of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of is Stated and in”。 |
-| **DR-151 Conclusion Count** | Is classmate of links的“conclusion count”按以下优先级确定:<br>1. 当标志“classmate of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-152 Stated Count** | Is classmate of links的“stated count”按以下优先级确定:<br>1. 当标志“classmate of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-153 Name** | plays at link的“name”按 subject label,接着是“ plays at ”,接着是object label 计算。 |
-| **DR-154 Plays At is in** | plays at link的“plays at is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-155 Plays At Holds** | 当以下全部成立:标志“stated”已设置且标志“plays at is in”已设置时,plays at link被视为满足“At Holds”。 |
-| **DR-156 Plays At is Concluded** | 当以下全部成立:标志“plays at holds”已设置且标志“stated”未设置时,plays at link被视为满足“At is Concluded”。 |
-| **DR-157 Subject Label** | plays at link的“subject label”是所关联的“subject”的“name”。 |
-| **DR-158 Object Label** | plays at link的“object label”是所关联的“object”的“name”。 |
-| **DR-159 Plays At is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“plays at is in”已设置时,plays at link被视为满足“At is Stated and in”。 |
-| **DR-160 Conclusion Count** | Plays at link的“conclusion count”按以下优先级确定:<br>1. 当标志“plays at is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-161 Stated Count** | Plays at link的“stated count”按以下优先级确定:<br>1. 当标志“plays at is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-162 Name** | teaches link的“name”按 subject label,接着是“ teaches ”,接着是object label 计算。 |
-| **DR-163 Teaches is in** | teaches link的“teaches is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-164 Teaches Holds** | 当以下全部成立:标志“stated”已设置且标志“teaches is in”已设置时,teaches link被视为满足“Holds”。 |
-| **DR-165 Teaches is Concluded** | 当以下全部成立:标志“teaches holds”已设置且标志“stated”未设置时,teaches link被视为满足“Is Concluded”。 |
-| **DR-166 Subject Label** | teaches link的“subject label”是所关联的“subject”的“name”。 |
-| **DR-167 Object Label** | teaches link的“object label”是所关联的“object”的“name”。 |
-| **DR-168 Teaches is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“teaches is in”已设置时,teaches link被视为满足“Is Stated and in”。 |
-| **DR-169 Conclusion Count** | Teaches link的“conclusion count”按以下优先级确定:<br>1. 当标志“teaches is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-170 Stated Count** | Teaches link的“stated count”按以下优先级确定:<br>1. 当标志“teaches is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-171 Attends Links Conclusion Count** | reasoning的“attends links conclusion count”为 与reasoning相关的所有“attends links”的“conclusion count”的总和。 |
-| **DR-172 Attends Links Stated Count** | reasoning的“attends links stated count”为 与reasoning相关的所有“attends links”的“stated count”的总和。 |
-| **DR-173 Individuals Conclusion Count** | reasoning的“individuals conclusion count”为 与reasoning相关的所有“individuals”的“conclusion count”的总和。 |
-| **DR-174 Individuals Stated Count** | reasoning的“individuals stated count”为 与reasoning相关的所有“individuals”的“stated count”的总和。 |
-| **DR-175 Is Ancestor of Links Conclusion Count** | reasoning的“is ancestor of links conclusion count”为 与reasoning相关的所有“is ancestor of links”的“conclusion count”的总和。 |
-| **DR-176 Is Ancestor of Links Stated Count** | reasoning的“is ancestor of links stated count”为 与reasoning相关的所有“is ancestor of links”的“stated count”的总和。 |
-| **DR-177 Is Classmate of Links Conclusion Count** | reasoning的“is classmate of links conclusion count”为 与reasoning相关的所有“is classmate of links”的“conclusion count”的总和。 |
-| **DR-178 Is Classmate of Links Stated Count** | reasoning的“is classmate of links stated count”为 与reasoning相关的所有“is classmate of links”的“stated count”的总和。 |
-| **DR-179 Is Friend of Links Conclusion Count** | reasoning的“is friend of links conclusion count”为 与reasoning相关的所有“is friend of links”的“conclusion count”的总和。 |
-| **DR-180 Is Friend of Links Stated Count** | reasoning的“is friend of links stated count”为 与reasoning相关的所有“is friend of links”的“stated count”的总和。 |
-| **DR-181 Is Grandparent of Links Conclusion Count** | reasoning的“is grandparent of links conclusion count”为 与reasoning相关的所有“is grandparent of links”的“conclusion count”的总和。 |
-| **DR-182 Is Grandparent of Links Stated Count** | reasoning的“is grandparent of links stated count”为 与reasoning相关的所有“is grandparent of links”的“stated count”的总和。 |
-| **DR-183 Is Parent of Links Conclusion Count** | reasoning的“is parent of links conclusion count”为 与reasoning相关的所有“is parent of links”的“conclusion count”的总和。 |
-| **DR-184 Is Parent of Links Contradiction Count** | reasoning的“is parent of links contradiction count”为 与reasoning相关的所有“is parent of links”的“contradiction count”的总和。 |
-| **DR-185 Is Parent of Links Stated Count** | reasoning的“is parent of links stated count”为 与reasoning相关的所有“is parent of links”的“stated count”的总和。 |
-| **DR-186 Is Sibling of Links Conclusion Count** | reasoning的“is sibling of links conclusion count”为 与reasoning相关的所有“is sibling of links”的“conclusion count”的总和。 |
-| **DR-187 Is Sibling of Links Stated Count** | reasoning的“is sibling of links stated count”为 与reasoning相关的所有“is sibling of links”的“stated count”的总和。 |
-| **DR-188 Is Spouse of Links Conclusion Count** | reasoning的“is spouse of links conclusion count”为 与reasoning相关的所有“is spouse of links”的“conclusion count”的总和。 |
-| **DR-189 Is Spouse of Links Stated Count** | reasoning的“is spouse of links stated count”为 与reasoning相关的所有“is spouse of links”的“stated count”的总和。 |
-| **DR-190 Plays At Links Conclusion Count** | reasoning的“plays at links conclusion count”为 与reasoning相关的所有“plays at links”的“conclusion count”的总和。 |
-| **DR-191 Plays At Links Stated Count** | reasoning的“plays at links stated count”为 与reasoning相关的所有“plays at links”的“stated count”的总和。 |
-| **DR-192 Teaches Links Conclusion Count** | reasoning的“teaches links conclusion count”为 与reasoning相关的所有“teaches links”的“conclusion count”的总和。 |
-| **DR-193 Teaches Links Stated Count** | reasoning的“teaches links stated count”为 与reasoning相关的所有“teaches links”的“stated count”的总和。 |
-| **DR-194 Count of Stated Facts** | reasoning的“count of stated facts”按 attends links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加plays at links stated count加teaches links stated count 计算。 |
-| **DR-195 Count of Conclusions** | reasoning的“count of conclusions”按 attends links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加plays at links conclusion count加teaches links conclusion count 计算。 |
-| **DR-196 Count of Contradictions** | reasoning的“count of contradictions”与 is parent of links contradiction count 相同。 |
-| **DR-197 Count of Violations** | reasoning的“count of violations”按 0 计算。 |
-| **DR-198 Is Consistent** | 当以下全部成立:count of contradictions为0且count of violations为0时,reasoning被视为“Consistent”。 |
-| **DR-199 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-200 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
-| **DR-201 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
-| **DR-202 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-203 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
-| **DR-204 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
-| **DR-205 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
-| **DR-206 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
-| **DR-207 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-208 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
-| **DR-209 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
-| **DR-210 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
-| **DR-211 Pair Key** | is grandparent of paths的“pair key”按 path start,接着是“|”,接着是path end 计算。 |
-| **DR-212 Reverse Pair Key** | is grandparent of paths的“reverse pair key”按 path end,接着是“|”,接着是path start 计算。 |
-| **DR-213 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-214 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
-| **DR-215 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
+| **DR-23 Is Person by Subclass** | 当以下全部成立:标志“subclass is on”已设置且以下至少一项成立:标志“student”已设置或标志“teacher”已设置时,individual被视为“Person by Subclass”。 |
+| **DR-24 Is Person** | 当以下至少一项成立:标志“stated person”已设置、标志“person by domain”已设置,或标志“person by subclass”已设置时,individual被视为“Person”。 |
+| **DR-25 Is Bandstand Concluded** | 当以下全部成立:标志“bandstand”已设置且标志“stated bandstand”未设置时,individual被视为“Bandstand Concluded”。 |
+| **DR-26 Is Building Concluded** | 当以下全部成立:标志“building”已设置且标志“stated building”未设置时,individual被视为“Building Concluded”。 |
+| **DR-27 Is Person Concluded** | 当以下全部成立:标志“person”已设置且标志“stated person”未设置时,individual被视为“Person Concluded”。 |
+| **DR-28 Is School Concluded** | 当以下全部成立:标志“school”已设置且标志“stated school”未设置时,individual被视为“School Concluded”。 |
+| **DR-29 Is Student Concluded** | 当以下全部成立:标志“student”已设置且标志“stated student”未设置时,individual被视为“Student Concluded”。 |
+| **DR-30 Is Teacher Concluded** | 当以下全部成立:标志“teacher”已设置且标志“stated teacher”未设置时,individual被视为“Teacher Concluded”。 |
+| **DR-31 Conclusion Count** | individual的“conclusion count”按 以下条件中成立的数量:标志“bandstand concluded”已设置、标志“big school”已设置、标志“big school student”已设置、标志“building concluded”已设置、标志“empty building”已设置、标志“person concluded”已设置、标志“school concluded”已设置、标志“student concluded”已设置,且标志“teacher concluded”已设置 计算。 |
+| **DR-32 Stated Count** | individual的“stated count”按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated building”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has age有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。 |
+| **DR-33 Name** | is parent of links的“name”按 subject label,接着是“ is parent of ”,接着是object label 计算。 |
+| **DR-34 Is Child of is in** | is parent of links的“is child of is in”在所关联的“reasoning”是“Child of is in”时为真。 |
+| **DR-35 Is Parent of is in** | is parent of links的“is parent of is in”在所关联的“reasoning”是“Parent of is in”时为真。 |
+| **DR-36 Inverse is on** | is parent of links的“inverse is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-37 Is Child of Holds Reversed** | 当以下至少一项成立:以下全部成立:标志“stated”已设置、标志“child of is in”已设置、标志“parent of is in”已设置、标志“inverse is on”已设置,且subject不为object或以下全部成立:标志“stated as inverse”已设置且标志“child of is in”已设置时,is parent of links被视为“Child of Holds Reversed”。 |
+| **DR-38 Is Parent of Holds** | 当以下至少一项成立:以下全部成立:标志“stated”已设置且标志“parent of is in”已设置或以下全部成立:标志“stated as inverse”已设置、标志“child of is in”已设置、标志“parent of is in”已设置、标志“inverse is on”已设置,且subject不为object时,is parent of links被视为“Parent of Holds”。 |
+| **DR-39 Is Ancestor of is in** | is parent of links的“is ancestor of is in”在所关联的“reasoning”是“Ancestor of is in”时为真。 |
+| **DR-40 Subproperty is on** | is parent of links的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-41 Is Ancestor of Holds** | 当以下至少一项成立:以下全部成立:标志“stated”已设置、标志“ancestor of is in”已设置、标志“parent of is in”已设置、标志“subproperty is on”已设置,且subject不为object或以下全部成立:标志“stated as inverse”已设置、标志“ancestor of is in”已设置、标志“child of is in”已设置、标志“parent of is in”已设置、标志“inverse is on”已设置、标志“subproperty is on”已设置,且subject不为object时,is parent of links被视为“Ancestor of Holds”。 |
+| **DR-42 Pair Key** | is parent of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-43 Reverse Pair Key** | is parent of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-44 Is Child of is Concluded Reversed** | 当以下全部成立:标志“child of holds reversed”已设置且标志“stated as inverse”未设置时,is parent of links被视为“Child of is Concluded Reversed”。 |
+| **DR-45 Is Parent of is Concluded** | 当以下全部成立:标志“parent of holds”已设置且标志“stated”未设置时,is parent of links被视为“Parent of is Concluded”。 |
+| **DR-46 Is Parent of Meets is Spouse of Count** | is parent of links的“is parent of meets is spouse of count”为 is parent of links的“is spouse of links”中是“Spouse of Holds”的数量。 |
+| **DR-47 Disjoint is on** | is parent of links的“disjoint is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-48 Is Parent of Clashes is Spouse of** | 当以下全部成立:标志“disjoint is on”已设置、标志“parent of holds”已设置,且is parent of meets is spouse of count大于0时,is parent of links被视为“Parent of Clashes is Spouse of”。 |
+| **DR-49 Subject Label** | is parent of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-50 Object Label** | is parent of links的“object label”是所关联的“object”的“name”。 |
+| **DR-51 Is Child of is Stated and in** | 当以下全部成立:标志“stated as inverse”已设置且标志“child of is in”已设置时,is parent of links被视为“Child of is Stated and in”。 |
+| **DR-52 Is Parent of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“parent of is in”已设置时,is parent of links被视为“Parent of is Stated and in”。 |
+| **DR-53 Conclusion Count** | is parent of links的“conclusion count”按 以下条件中成立的数量:标志“child of is concluded reversed”已设置且标志“parent of is concluded”已设置 计算。 |
+| **DR-54 Contradiction Count** | Is parent of links的“contradiction count”按以下优先级确定:<br>1. 当标志“parent of clashes is spouse of”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-55 Stated Count** | is parent of links的“stated count”按 以下条件中成立的数量:标志“child of is stated and in”已设置且标志“parent of is stated and in”已设置 计算。 |
+| **DR-56 Name** | attends link的“name”按 subject label,接着是“ attends ”,接着是object label 计算。 |
+| **DR-57 Attends is in** | attends link的“attends is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-58 Attends Holds** | 当以下全部成立:标志“stated”已设置且标志“attends is in”已设置时,attends link被视为满足“Holds”。 |
+| **DR-59 Subject is Student** | attends link的“subject is student”在所关联的“subject”是“Student”时为真。 |
+| **DR-60 Object is Big School** | attends link的“object is big school”在所关联的“object”是“Big School”时为真。 |
+| **DR-61 Attends is Concluded** | 当以下全部成立:标志“attends holds”已设置且标志“stated”未设置时,attends link被视为满足“Is Concluded”。 |
+| **DR-62 Subject Label** | attends link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-63 Object Label** | attends link的“object label”是所关联的“object”的“name”。 |
+| **DR-64 Attends is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“attends is in”已设置时,attends link被视为满足“Is Stated and in”。 |
+| **DR-65 Conclusion Count** | Attends link的“conclusion count”按以下优先级确定:<br>1. 当标志“attends is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-66 Stated Count** | Attends link的“stated count”按以下优先级确定:<br>1. 当标志“attends is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-67 Name** | is friend of links的“name”按 subject label,接着是“ is friend of ”,接着是object label 计算。 |
+| **DR-68 Is Friend of is in** | is friend of links的“is friend of is in”在所关联的“reasoning”是“Friend of is in”时为真。 |
+| **DR-69 Is Friend of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of Stated Here”。 |
+| **DR-70 Symmetric is on** | is friend of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-71 Is Friend of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“friend of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is friend of links被视为“Friend of Holds Reversed”。 |
+| **DR-72 Pair Key** | is friend of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-73 Reverse Pair Key** | is friend of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-74 Is Friend of From is Friend of Links Reversed Count** | is friend of links的“is friend of from is friend of links reversed count”为 is friend of links的“is friend of links”中是“Friend of Holds Reversed”的数量。 |
+| **DR-75 Is Friend of Holds** | 当以下至少一项成立:标志“friend of stated here”已设置或is friend of from is friend of links reversed count大于0时,is friend of links被视为“Friend of Holds”。 |
+| **DR-76 Is Friend of is Concluded** | 当以下全部成立:标志“friend of holds”已设置且标志“stated”未设置时,is friend of links被视为“Friend of is Concluded”。 |
+| **DR-77 Subject Label** | is friend of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-78 Object Label** | is friend of links的“object label”是所关联的“object”的“name”。 |
+| **DR-79 Is Friend of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of is Stated and in”。 |
+| **DR-80 Conclusion Count** | Is friend of links的“conclusion count”按以下优先级确定:<br>1. 当标志“friend of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-81 Stated Count** | Is friend of links的“stated count”按以下优先级确定:<br>1. 当标志“friend of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-82 Name** | is spouse of links的“name”按 subject label,接着是“ is spouse of ”,接着是object label 计算。 |
+| **DR-83 Is Spouse of is in** | is spouse of links的“is spouse of is in”在所关联的“reasoning”是“Spouse of is in”时为真。 |
+| **DR-84 Is Spouse of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of Stated Here”。 |
+| **DR-85 Symmetric is on** | is spouse of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-86 Is Spouse of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“spouse of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is spouse of links被视为“Spouse of Holds Reversed”。 |
+| **DR-87 Pair Key** | is spouse of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-88 Reverse Pair Key** | is spouse of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-89 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of links的“is spouse of from is spouse of links reversed count”为 is spouse of links的“is spouse of links”中是“Spouse of Holds Reversed”的数量。 |
+| **DR-90 Is Spouse of Holds** | 当以下至少一项成立:标志“spouse of stated here”已设置或is spouse of from is spouse of links reversed count大于0时,is spouse of links被视为“Spouse of Holds”。 |
+| **DR-91 Is Spouse of is Concluded** | 当以下全部成立:标志“spouse of holds”已设置且标志“stated”未设置时,is spouse of links被视为“Spouse of is Concluded”。 |
+| **DR-92 Subject Label** | is spouse of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-93 Object Label** | is spouse of links的“object label”是所关联的“object”的“name”。 |
+| **DR-94 Is Spouse of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of is Stated and in”。 |
+| **DR-95 Conclusion Count** | Is spouse of links的“conclusion count”按以下优先级确定:<br>1. 当标志“spouse of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-96 Stated Count** | Is spouse of links的“stated count”按以下优先级确定:<br>1. 当标志“spouse of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-97 Name** | is grandparent of links的“name”按 subject label,接着是“ is grandparent of ”,接着是object label 计算。 |
+| **DR-98 Is Grandparent of is in** | is grandparent of links的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
+| **DR-99 Is Grandparent of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“grandparent of is in”已设置时,is grandparent of links被视为“Grandparent of Stated Here”。 |
+| **DR-100 Pair Key** | is grandparent of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-101 Reverse Pair Key** | is grandparent of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-102 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of links的“is grandparent of from is grandparent of paths count”为 is grandparent of links的“is grandparent of paths”中是“Grandparent of Holds”的数量。 |
+| **DR-103 Is Grandparent of Holds** | 当以下至少一项成立:标志“grandparent of stated here”已设置或is grandparent of from is grandparent of paths count大于0时,is grandparent of links被视为“Grandparent of Holds”。 |
+| **DR-104 Is Grandparent of is Concluded** | 当以下全部成立:标志“grandparent of holds”已设置且标志“stated”未设置时,is grandparent of links被视为“Grandparent of is Concluded”。 |
+| **DR-105 Subject Label** | is grandparent of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-106 Object Label** | is grandparent of links的“object label”是所关联的“object”的“name”。 |
+| **DR-107 Is Grandparent of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“grandparent of is in”已设置时,is grandparent of links被视为“Grandparent of is Stated and in”。 |
+| **DR-108 Conclusion Count** | Is grandparent of links的“conclusion count”按以下优先级确定:<br>1. 当标志“grandparent of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-109 Stated Count** | Is grandparent of links的“stated count”按以下优先级确定:<br>1. 当标志“grandparent of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-110 Name** | is sibling of links的“name”按 subject label,接着是“ is sibling of ”,接着是object label 计算。 |
+| **DR-111 Is Sibling of is in** | is sibling of links的“is sibling of is in”在所关联的“reasoning”是“Sibling of is in”时为真。 |
+| **DR-112 Is Sibling of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“sibling of is in”已设置时,is sibling of links被视为“Sibling of Stated Here”。 |
+| **DR-113 Symmetric is on** | is sibling of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-114 Is Sibling of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“sibling of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is sibling of links被视为“Sibling of Holds Reversed”。 |
+| **DR-115 Pair Key** | is sibling of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-116 Reverse Pair Key** | is sibling of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-117 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of links的“is sibling of from is sibling of links reversed count”为 is sibling of links的“is sibling of links”中是“Sibling of Holds Reversed”的数量。 |
+| **DR-118 Is Sibling of Holds** | 当以下至少一项成立:标志“sibling of stated here”已设置或is sibling of from is sibling of links reversed count大于0时,is sibling of links被视为“Sibling of Holds”。 |
+| **DR-119 Is Sibling of is Concluded** | 当以下全部成立:标志“sibling of holds”已设置且标志“stated”未设置时,is sibling of links被视为“Sibling of is Concluded”。 |
+| **DR-120 Subject Label** | is sibling of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-121 Object Label** | is sibling of links的“object label”是所关联的“object”的“name”。 |
+| **DR-122 Is Sibling of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“sibling of is in”已设置时,is sibling of links被视为“Sibling of is Stated and in”。 |
+| **DR-123 Conclusion Count** | Is sibling of links的“conclusion count”按以下优先级确定:<br>1. 当标志“sibling of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-124 Stated Count** | Is sibling of links的“stated count”按以下优先级确定:<br>1. 当标志“sibling of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-125 Name** | is ancestor of links的“name”按 subject label,接着是“ is ancestor of ”,接着是object label 计算。 |
+| **DR-126 Is Ancestor of is in** | is ancestor of links的“is ancestor of is in”在所关联的“reasoning”是“Ancestor of is in”时为真。 |
+| **DR-127 Is Ancestor of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“ancestor of is in”已设置时,is ancestor of links被视为“Ancestor of Stated Here”。 |
+| **DR-128 Pair Key** | is ancestor of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-129 Reverse Pair Key** | is ancestor of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-130 Is Ancestor of From is Parent of Links Count** | is ancestor of links的“is ancestor of from is parent of links count”为 is ancestor of links的“is parent of links”中是“Ancestor of Holds”的数量。 |
+| **DR-131 Holds Directly** | 当以下至少一项成立:标志“ancestor of stated here”已设置或is ancestor of from is parent of links count大于0时,is ancestor of links被视为满足“Directly”。 |
+| **DR-132 Is Ancestor of Reach Count** | is ancestor of links的“is ancestor of reach count”为 与is ancestor of links相关的“vw is ancestor of links closure where holds directly”的数量。 |
+| **DR-133 Transitive is on** | is ancestor of links的“transitive is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-134 Is Ancestor of Holds** | 当以下至少一项成立:标志“holds directly”已设置或以下全部成立:标志“transitive is on”已设置且is ancestor of reach count大于0时,is ancestor of links被视为“Ancestor of Holds”。 |
+| **DR-135 Is Ancestor of is Concluded** | 当以下全部成立:标志“ancestor of holds”已设置且标志“stated”未设置时,is ancestor of links被视为“Ancestor of is Concluded”。 |
+| **DR-136 Subject Label** | is ancestor of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-137 Object Label** | is ancestor of links的“object label”是所关联的“object”的“name”。 |
+| **DR-138 Is Ancestor of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“ancestor of is in”已设置时,is ancestor of links被视为“Ancestor of is Stated and in”。 |
+| **DR-139 Conclusion Count** | Is ancestor of links的“conclusion count”按以下优先级确定:<br>1. 当标志“ancestor of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-140 Stated Count** | Is ancestor of links的“stated count”按以下优先级确定:<br>1. 当标志“ancestor of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-141 Name** | is classmate of links的“name”按 subject label,接着是“ is classmate of ”,接着是object label 计算。 |
+| **DR-142 Is Classmate of is in** | is classmate of links的“is classmate of is in”在所关联的“reasoning”是“Classmate of is in”时为真。 |
+| **DR-143 Is Classmate of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of Stated Here”。 |
+| **DR-144 Symmetric is on** | is classmate of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-145 Is Classmate of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“classmate of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is classmate of links被视为“Classmate of Holds Reversed”。 |
+| **DR-146 Pair Key** | is classmate of links的“pair key”按 subject,接着是“|”,接着是object 计算。 |
+| **DR-147 Reverse Pair Key** | is classmate of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。 |
+| **DR-148 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of links的“is classmate of from is classmate of links reversed count”为 is classmate of links的“is classmate of links”中是“Classmate of Holds Reversed”的数量。 |
+| **DR-149 Is Classmate of Holds** | 当以下至少一项成立:标志“classmate of stated here”已设置或is classmate of from is classmate of links reversed count大于0时,is classmate of links被视为“Classmate of Holds”。 |
+| **DR-150 Is Classmate of is Concluded** | 当以下全部成立:标志“classmate of holds”已设置且标志“stated”未设置时,is classmate of links被视为“Classmate of is Concluded”。 |
+| **DR-151 Subject Label** | is classmate of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-152 Object Label** | is classmate of links的“object label”是所关联的“object”的“name”。 |
+| **DR-153 Is Classmate of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of is Stated and in”。 |
+| **DR-154 Conclusion Count** | Is classmate of links的“conclusion count”按以下优先级确定:<br>1. 当标志“classmate of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-155 Stated Count** | Is classmate of links的“stated count”按以下优先级确定:<br>1. 当标志“classmate of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-156 Name** | plays at link的“name”按 subject label,接着是“ plays at ”,接着是object label 计算。 |
+| **DR-157 Plays At is in** | plays at link的“plays at is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-158 Plays At Holds** | 当以下全部成立:标志“stated”已设置且标志“plays at is in”已设置时,plays at link被视为满足“At Holds”。 |
+| **DR-159 Plays At is Concluded** | 当以下全部成立:标志“plays at holds”已设置且标志“stated”未设置时,plays at link被视为满足“At is Concluded”。 |
+| **DR-160 Subject Label** | plays at link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-161 Object Label** | plays at link的“object label”是所关联的“object”的“name”。 |
+| **DR-162 Plays At is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“plays at is in”已设置时,plays at link被视为满足“At is Stated and in”。 |
+| **DR-163 Conclusion Count** | Plays at link的“conclusion count”按以下优先级确定:<br>1. 当标志“plays at is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-164 Stated Count** | Plays at link的“stated count”按以下优先级确定:<br>1. 当标志“plays at is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-165 Name** | teaches link的“name”按 subject label,接着是“ teaches ”,接着是object label 计算。 |
+| **DR-166 Teaches is in** | teaches link的“teaches is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-167 Teaches Holds** | 当以下全部成立:标志“stated”已设置且标志“teaches is in”已设置时,teaches link被视为满足“Holds”。 |
+| **DR-168 Teaches is Concluded** | 当以下全部成立:标志“teaches holds”已设置且标志“stated”未设置时,teaches link被视为满足“Is Concluded”。 |
+| **DR-169 Subject Label** | teaches link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-170 Object Label** | teaches link的“object label”是所关联的“object”的“name”。 |
+| **DR-171 Teaches is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“teaches is in”已设置时,teaches link被视为满足“Is Stated and in”。 |
+| **DR-172 Conclusion Count** | Teaches link的“conclusion count”按以下优先级确定:<br>1. 当标志“teaches is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-173 Stated Count** | Teaches link的“stated count”按以下优先级确定:<br>1. 当标志“teaches is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-174 Attends Links Conclusion Count** | reasoning的“attends links conclusion count”为 与reasoning相关的所有“attends links”的“conclusion count”的总和。 |
+| **DR-175 Attends Links Stated Count** | reasoning的“attends links stated count”为 与reasoning相关的所有“attends links”的“stated count”的总和。 |
+| **DR-176 Individuals Conclusion Count** | reasoning的“individuals conclusion count”为 与reasoning相关的所有“individuals”的“conclusion count”的总和。 |
+| **DR-177 Individuals Stated Count** | reasoning的“individuals stated count”为 与reasoning相关的所有“individuals”的“stated count”的总和。 |
+| **DR-178 Is Ancestor of Links Conclusion Count** | reasoning的“is ancestor of links conclusion count”为 与reasoning相关的所有“is ancestor of links”的“conclusion count”的总和。 |
+| **DR-179 Is Ancestor of Links Stated Count** | reasoning的“is ancestor of links stated count”为 与reasoning相关的所有“is ancestor of links”的“stated count”的总和。 |
+| **DR-180 Is Classmate of Links Conclusion Count** | reasoning的“is classmate of links conclusion count”为 与reasoning相关的所有“is classmate of links”的“conclusion count”的总和。 |
+| **DR-181 Is Classmate of Links Stated Count** | reasoning的“is classmate of links stated count”为 与reasoning相关的所有“is classmate of links”的“stated count”的总和。 |
+| **DR-182 Is Friend of Links Conclusion Count** | reasoning的“is friend of links conclusion count”为 与reasoning相关的所有“is friend of links”的“conclusion count”的总和。 |
+| **DR-183 Is Friend of Links Stated Count** | reasoning的“is friend of links stated count”为 与reasoning相关的所有“is friend of links”的“stated count”的总和。 |
+| **DR-184 Is Grandparent of Links Conclusion Count** | reasoning的“is grandparent of links conclusion count”为 与reasoning相关的所有“is grandparent of links”的“conclusion count”的总和。 |
+| **DR-185 Is Grandparent of Links Stated Count** | reasoning的“is grandparent of links stated count”为 与reasoning相关的所有“is grandparent of links”的“stated count”的总和。 |
+| **DR-186 Is Parent of Links Conclusion Count** | reasoning的“is parent of links conclusion count”为 与reasoning相关的所有“is parent of links”的“conclusion count”的总和。 |
+| **DR-187 Is Parent of Links Contradiction Count** | reasoning的“is parent of links contradiction count”为 与reasoning相关的所有“is parent of links”的“contradiction count”的总和。 |
+| **DR-188 Is Parent of Links Stated Count** | reasoning的“is parent of links stated count”为 与reasoning相关的所有“is parent of links”的“stated count”的总和。 |
+| **DR-189 Is Sibling of Links Conclusion Count** | reasoning的“is sibling of links conclusion count”为 与reasoning相关的所有“is sibling of links”的“conclusion count”的总和。 |
+| **DR-190 Is Sibling of Links Stated Count** | reasoning的“is sibling of links stated count”为 与reasoning相关的所有“is sibling of links”的“stated count”的总和。 |
+| **DR-191 Is Spouse of Links Conclusion Count** | reasoning的“is spouse of links conclusion count”为 与reasoning相关的所有“is spouse of links”的“conclusion count”的总和。 |
+| **DR-192 Is Spouse of Links Stated Count** | reasoning的“is spouse of links stated count”为 与reasoning相关的所有“is spouse of links”的“stated count”的总和。 |
+| **DR-193 Plays At Links Conclusion Count** | reasoning的“plays at links conclusion count”为 与reasoning相关的所有“plays at links”的“conclusion count”的总和。 |
+| **DR-194 Plays At Links Stated Count** | reasoning的“plays at links stated count”为 与reasoning相关的所有“plays at links”的“stated count”的总和。 |
+| **DR-195 Teaches Links Conclusion Count** | reasoning的“teaches links conclusion count”为 与reasoning相关的所有“teaches links”的“conclusion count”的总和。 |
+| **DR-196 Teaches Links Stated Count** | reasoning的“teaches links stated count”为 与reasoning相关的所有“teaches links”的“stated count”的总和。 |
+| **DR-197 Count of Stated Facts** | reasoning的“count of stated facts”按 attends links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加plays at links stated count加teaches links stated count 计算。 |
+| **DR-198 Count of Conclusions** | reasoning的“count of conclusions”按 attends links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加plays at links conclusion count加teaches links conclusion count 计算。 |
+| **DR-199 Count of Contradictions** | reasoning的“count of contradictions”与 is parent of links contradiction count 相同。 |
+| **DR-200 Count of Violations** | reasoning的“count of violations”按 0 计算。 |
+| **DR-201 Is Consistent** | 当以下全部成立:count of contradictions为0且count of violations为0时,reasoning被视为“Consistent”。 |
+| **DR-202 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-203 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
+| **DR-204 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
+| **DR-205 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-206 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
+| **DR-207 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
+| **DR-208 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
+| **DR-209 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
+| **DR-210 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-211 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
+| **DR-212 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
+| **DR-213 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
+| **DR-214 Pair Key** | is grandparent of paths的“pair key”按 path start,接着是“|”,接着是path end 计算。 |
+| **DR-215 Reverse Pair Key** | is grandparent of paths的“reverse pair key”按 path end,接着是“|”,接着是path start 计算。 |
+| **DR-216 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-217 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
+| **DR-218 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
 
 ## 5 到模式的可追溯性
 
@@ -964,21 +973,24 @@ _表达式列是规则在 文档 记法中的定义——
 | **Individuals.IsBigSchool** | 公式 | `If(And(IsSchool, BigSchoolCount >= BigSchoolMinSize), True())` |
 | **Individuals.BigSchoolStudentCount** | 汇总 | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsBigSchoolStudent** | 公式 | `If(BigSchoolStudentCount > 0, True())` |
+| **Individuals.SubclassIsOn** | 查找 | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
+| **Individuals.IsBuildingBySubclass** | 公式 | `And(SubclassIsOn, Or(IsBandstand, IsSchool))` |
+| **Individuals.IsBuilding** | 公式 | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | 汇总 | `Count(AttendsLinks via Object)` |
-| **Individuals.IsEmptyBuilding** | 公式 | `If(And(IsSchool, EmptyBuildingCount = 0), True())` |
+| **Individuals.IsEmptyBuilding** | 公式 | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
 | **Individuals.IsSiblingOfAsSubjectCount** | 汇总 | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsPersonByDomain** | 公式 | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.SubclassIsOn** | 查找 | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
-| **Individuals.IsPersonBySubclass** | 公式 | `And(SubclassIsOn, IsStudent)` |
-| **Individuals.IsPerson** | 公式 | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
 | **Individuals.IsTeacher** | 公式 | `If(IsStatedTeacher, True())` |
+| **Individuals.IsPersonBySubclass** | 公式 | `And(SubclassIsOn, Or(IsStudent, IsTeacher))` |
+| **Individuals.IsPerson** | 公式 | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
 | **Individuals.IsBandstandConcluded** | 公式 | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
+| **Individuals.IsBuildingConcluded** | 公式 | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | 公式 | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
 | **Individuals.IsSchoolConcluded** | 公式 | `If(And(IsSchool, Not(IsStatedSchool)), True())` |
 | **Individuals.IsStudentConcluded** | 公式 | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | 公式 | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
-| **Individuals.ConclusionCount** | 公式 | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | 公式 | `If(IsStatedBandstand, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.ConclusionCount** | 公式 | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
+| **Individuals.StatedCount** | 公式 | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasAge <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | 公式 | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | 查找 | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | 查找 | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

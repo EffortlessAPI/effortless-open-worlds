@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | A defined attribute. | _The individual's row in Things._ |
+| Is Asserted | True when an empty string. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | A defined attribute. | _The individual's row in Things._ |
 | Is Asserted | True when an empty string. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ marks a computed column._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ marks a computed column._
 
 - a **thing** may reference one **portrait**
 - a **person** references exactly one **thing**
+- a **building** references exactly one **thing**
 - a **school** references exactly one **thing**
 - a **student** references exactly one **thing**
 - a **teacher** references exactly one **thing**
@@ -331,6 +338,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A thing **must** have a label and a sort order.
 - A person **must** reference exactly one thing.
 - A person **must** record whether it is asserted.
+- A building **must** reference exactly one thing.
+- A building **must** record whether it is asserted.
 - A school **must** reference exactly one thing.
 - A school **must** record whether it is asserted.
 - A student **must** reference exactly one thing.

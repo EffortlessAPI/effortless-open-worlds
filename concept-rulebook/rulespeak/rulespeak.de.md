@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Ein definiertes Attribut. | _The individual's row in Things._ |
+| Is Asserted | Wahr, wenn eine leere Zeichenkette. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Ein definiertes Attribut. | _The individual's row in Things._ |
 | Is Asserted | Wahr, wenn eine leere Zeichenkette. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 - ein **Thing** kann auf ein **Portrait** verweisen
 - ein **Person** verweist auf genau ein **Thing**
+- ein **Building** verweist auf genau ein **Thing**
 - ein **School** verweist auf genau ein **Thing**
 - ein **Student** verweist auf genau ein **Thing**
 - ein **Teacher** verweist auf genau ein **Thing**
@@ -331,6 +338,8 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Thing **muss** ein Label und ein Sort Order haben.
 - Ein Person **muss** auf genau einen Thing verweisen.
 - Ein Person **muss** erfassen, ob es ist asserted.
+- Ein Building **muss** auf genau einen Thing verweisen.
+- Ein Building **muss** erfassen, ob es ist asserted.
 - Ein School **muss** auf genau einen Thing verweisen.
 - Ein School **muss** erfassen, ob es ist asserted.
 - Ein Student **muss** auf genau einen Thing verweisen.

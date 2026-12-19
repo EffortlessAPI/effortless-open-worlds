@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Tanımlı bir öznitelik. | _The individual's row in Things._ |
+| Is Asserted | Doğru olma koşulu: boş metin. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Tanımlı bir öznitelik. | _The individual's row in Things._ |
 | Is Asserted | Doğru olma koşulu: boş metin. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 - Her **thing** kaydı bir **portrait** kaydına referans verebilir
 - Her **person** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **building** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **school** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **student** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **teacher** kaydı tam olarak bir **thing** kaydına referans verir
@@ -331,6 +338,8 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “thing” kaydı, “label” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “person” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “person” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “building” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “building” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “school” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “school” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “student” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.

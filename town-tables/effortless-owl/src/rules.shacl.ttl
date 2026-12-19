@@ -521,6 +521,64 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsBigSchoolStuden
             }
         """ ;
     ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_SubclassIsOn a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_SubclassIsOn" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:subclassIsOn ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-towns-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-towns-with-a-rulebook-underneath:subclassIsOn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsBuildingBySubclass a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsBuildingBySubclass" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isBuildingBySubclass ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBandstand ?is_bandstand . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSchool ?is_school . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subclassIsOn ?subclass_is_on . }
+                BIND((COALESCE(?subclass_is_on, false) && COALESCE((COALESCE(?is_bandstand, false) || COALESCE(?is_school, false)), false)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsBuilding a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsBuilding" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isBuilding ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBuildingBySubclass ?is_building_by_subclass . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedBuilding ?is_stated_building . }
+                BIND(IF(COALESCE((COALESCE(?is_stated_building, false) || COALESCE(?is_building_by_subclass, false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Individuals_EmptyBuildingCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
     sh:order 3 ;
@@ -550,7 +608,7 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_EmptyBuildingCoun
     ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsEmptyBuilding a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
-    sh:order 6 ;
+    sh:order 8 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsEmptyBuilding" ;
@@ -562,8 +620,8 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsEmptyBuilding a
             WHERE {
     $this a effortless-towns-with-a-rulebook-underneath:Individuals .
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:emptyBuildingCount ?empty_building_count . }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSchool ?is_school . }
-                BIND(IF(COALESCE((COALESCE(?is_school, false) && COALESCE((COALESCE(?empty_building_count, 0) = 0), false)), false), true, "") AS ?_result)
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBuilding ?is_building . }
+                BIND(IF(COALESCE((COALESCE(?is_building, false) && COALESCE((COALESCE(?empty_building_count, 0) = 0), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -617,22 +675,21 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPersonByDomain 
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:Individuals_SubclassIsOn a sh:NodeShape ;
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsTeacher a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_SubclassIsOn" ;
+        rdfs:label "rule_Individuals_IsTeacher" ;
         sh:construct """
             PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:subclassIsOn ?_result .
+                $this effortless-towns-with-a-rulebook-underneath:isTeacher ?_result .
             }
             WHERE {
     $this a effortless-towns-with-a-rulebook-underneath:Individuals .
-                OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-towns-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-towns-with-a-rulebook-underneath:subclassIsOn ?j3 . } }
-                BIND(?j3 AS ?_result)
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedTeacher ?is_stated_teacher . }
+                BIND(IF(COALESCE(?is_stated_teacher, false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -650,8 +707,9 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPersonBySubclas
             WHERE {
     $this a effortless-towns-with-a-rulebook-underneath:Individuals .
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStudent ?is_student . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isTeacher ?is_teacher . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subclassIsOn ?subclass_is_on . }
-                BIND((COALESCE(?subclass_is_on, false) && COALESCE(?is_student, false)) AS ?_result)
+                BIND((COALESCE(?subclass_is_on, false) && COALESCE((COALESCE(?is_student, false) || COALESCE(?is_teacher, false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -675,24 +733,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPerson a sh:Nod
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsTeacher a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_IsTeacher" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:isTeacher ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedTeacher ?is_stated_teacher . }
-                BIND(IF(COALESCE(?is_stated_teacher, false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsBandstandConcluded a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
     sh:order 2 ;
@@ -709,6 +749,25 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsBandstandConclu
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBandstand ?is_bandstand . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedBandstand ?is_stated_bandstand . }
                 BIND(IF(COALESCE((COALESCE(?is_bandstand, false) && COALESCE((!(COALESCE(?is_stated_bandstand, false))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsBuildingConcluded a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 8 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsBuildingConcluded" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isBuildingConcluded ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBuilding ?is_building . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedBuilding ?is_stated_building . }
+                BIND(IF(COALESCE((COALESCE(?is_building, false) && COALESCE((!(COALESCE(?is_stated_building, false))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -804,12 +863,13 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_ConclusionCount a
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBandstandConcluded ?is_bandstand_concluded . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBigSchool ?is_big_school . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBigSchoolStudent ?is_big_school_student . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isBuildingConcluded ?is_building_concluded . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isEmptyBuilding ?is_empty_building . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isPersonConcluded ?is_person_concluded . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSchoolConcluded ?is_school_concluded . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStudentConcluded ?is_student_concluded . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isTeacherConcluded ?is_teacher_concluded . }
-                BIND(ROUND((((((((IF(COALESCE(?is_bandstand_concluded, false), 1, 0) + IF(COALESCE(?is_big_school, false), 1, 0)) + IF(COALESCE(?is_big_school_student, false), 1, 0)) + IF(COALESCE(?is_empty_building, false), 1, 0)) + IF(COALESCE(?is_person_concluded, false), 1, 0)) + IF(COALESCE(?is_school_concluded, false), 1, 0)) + IF(COALESCE(?is_student_concluded, false), 1, 0)) + IF(COALESCE(?is_teacher_concluded, false), 1, 0))) AS ?_result)
+                BIND(ROUND(((((((((IF(COALESCE(?is_bandstand_concluded, false), 1, 0) + IF(COALESCE(?is_big_school, false), 1, 0)) + IF(COALESCE(?is_big_school_student, false), 1, 0)) + IF(COALESCE(?is_building_concluded, false), 1, 0)) + IF(COALESCE(?is_empty_building, false), 1, 0)) + IF(COALESCE(?is_person_concluded, false), 1, 0)) + IF(COALESCE(?is_school_concluded, false), 1, 0)) + IF(COALESCE(?is_student_concluded, false), 1, 0)) + IF(COALESCE(?is_teacher_concluded, false), 1, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -834,11 +894,12 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_StatedCount a sh:
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:hasRole ?has_role . OPTIONAL { ?has_role erb:key ?has_role__key . } }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isJuggler ?is_juggler . OPTIONAL { ?is_juggler erb:key ?is_juggler__key . } }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedBandstand ?is_stated_bandstand . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedBuilding ?is_stated_building . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedPerson ?is_stated_person . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedSchool ?is_stated_school . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedStudent ?is_stated_student . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isStatedTeacher ?is_stated_teacher . }
-                BIND(ROUND(((((((((((IF(COALESCE(?is_stated_bandstand, false), 1, 0) + IF(COALESCE(?is_stated_person, false), 1, 0)) + IF(COALESCE(?is_stated_school, false), 1, 0)) + IF(COALESCE(?is_stated_student, false), 1, 0)) + IF(COALESCE(?is_stated_teacher, false), 1, 0)) + IF(COALESCE((COALESCE(?has_address__key, COALESCE(IF(isIRI(?has_address), REPLACE(STR(?has_address), "^.*[#/]", ""), STR(?has_address)), "")) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(COALESCE(?has_age__key, COALESCE(IF(isIRI(?has_age), REPLACE(STR(?has_age), "^.*[#/]", ""), STR(?has_age)), "")), 0) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(?has_favorite_color__key, COALESCE(IF(isIRI(?has_favorite_color), REPLACE(STR(?has_favorite_color), "^.*[#/]", ""), STR(?has_favorite_color)), "")) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(COALESCE(?has_grade_level__key, COALESCE(IF(isIRI(?has_grade_level), REPLACE(STR(?has_grade_level), "^.*[#/]", ""), STR(?has_grade_level)), "")), 0) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(?has_role__key, COALESCE(IF(isIRI(?has_role), REPLACE(STR(?has_role), "^.*[#/]", ""), STR(?has_role)), "")) != ""), false), 1, 0)) + IF(COALESCE((CONCAT(COALESCE(COALESCE(?is_juggler__key, IF(isIRI(?is_juggler), REPLACE(STR(?is_juggler), "^.*[#/]", ""), STR(?is_juggler))), ""), "") != ""), false), 1, 0))) AS ?_result)
+                BIND(ROUND((((((((((((IF(COALESCE(?is_stated_bandstand, false), 1, 0) + IF(COALESCE(?is_stated_building, false), 1, 0)) + IF(COALESCE(?is_stated_person, false), 1, 0)) + IF(COALESCE(?is_stated_school, false), 1, 0)) + IF(COALESCE(?is_stated_student, false), 1, 0)) + IF(COALESCE(?is_stated_teacher, false), 1, 0)) + IF(COALESCE((COALESCE(?has_address__key, COALESCE(IF(isIRI(?has_address), REPLACE(STR(?has_address), "^.*[#/]", ""), STR(?has_address)), "")) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(COALESCE(?has_age__key, COALESCE(IF(isIRI(?has_age), REPLACE(STR(?has_age), "^.*[#/]", ""), STR(?has_age)), "")), 0) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(?has_favorite_color__key, COALESCE(IF(isIRI(?has_favorite_color), REPLACE(STR(?has_favorite_color), "^.*[#/]", ""), STR(?has_favorite_color)), "")) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(COALESCE(?has_grade_level__key, COALESCE(IF(isIRI(?has_grade_level), REPLACE(STR(?has_grade_level), "^.*[#/]", ""), STR(?has_grade_level)), "")), 0) != ""), false), 1, 0)) + IF(COALESCE((COALESCE(?has_role__key, COALESCE(IF(isIRI(?has_role), REPLACE(STR(?has_role), "^.*[#/]", ""), STR(?has_role)), "")) != ""), false), 1, 0)) + IF(COALESCE((CONCAT(COALESCE(COALESCE(?is_juggler__key, IF(isIRI(?is_juggler), REPLACE(STR(?is_juggler), "^.*[#/]", ""), STR(?is_juggler))), ""), "") != ""), false), 1, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -4639,4 +4700,4 @@ effortless-towns-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:NodeSha
         """ ;
     ] .
 
-# Generated 215 SHACL rules
+# Generated 218 SHACL rules

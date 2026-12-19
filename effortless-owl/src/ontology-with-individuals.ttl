@@ -2905,7 +2905,7 @@ effortless-towns:PickGroups
 effortless-towns:PickLinks
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:rule-domain-produces-Student effortless-towns:rule-domain-produces-School effortless-towns:class-EmptyBuilding-counts-attends effortless-towns:class-EmptyBuilding-needs-rule-domain effortless-towns:class-BigSchool-counts-attends effortless-towns:class-BigSchool-needs-rule-domain effortless-towns:class-BigSchool-reads-setting-BigSchoolMinSize effortless-towns:class-BigSchoolStudent-reads-class-BigSchool effortless-towns:class-BigSchoolStudent-needs-class-BigSchool effortless-towns:isGrandparentOf-needs-rule-chain effortless-towns:isGrandparentOf-reads-isParentOf effortless-towns:isAncestorOf-needs-rule-subproperty effortless-towns:isAncestorOf-needs-rule-transitive ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:rule-domain-produces-Student effortless-towns:rule-domain-produces-School effortless-towns:class-EmptyBuilding-counts-attends effortless-towns:class-EmptyBuilding-needs-rule-domain effortless-towns:class-EmptyBuilding-needs-rule-subclass effortless-towns:class-BigSchool-counts-attends effortless-towns:class-BigSchool-needs-rule-domain effortless-towns:class-BigSchool-reads-setting-BigSchoolMinSize effortless-towns:class-BigSchoolStudent-reads-class-BigSchool effortless-towns:class-BigSchoolStudent-needs-class-BigSchool effortless-towns:isGrandparentOf-needs-rule-chain effortless-towns:isGrandparentOf-reads-isParentOf effortless-towns:isAncestorOf-needs-rule-subproperty effortless-towns:isAncestorOf-needs-rule-transitive ) .
 
 effortless-towns:PortraitAliases
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:someValuesFrom effortless-towns:Portraits ] ;
@@ -3025,7 +3025,7 @@ effortless-towns:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:Things-Otto effortless-towns:Things-Martin effortless-towns:Things-Clara effortless-towns:Things-Donny effortless-towns:Things-Dax effortless-towns:Things-Cleo effortless-towns:Things-Rory effortless-towns:Things-MsCarter effortless-towns:Things-BremenElementary effortless-towns:Things-TownBandstand effortless-towns:Person effortless-towns:School effortless-towns:Student effortless-towns:Teacher effortless-towns:Bandstand ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:Things-Otto effortless-towns:Things-Martin effortless-towns:Things-Clara effortless-towns:Things-Donny effortless-towns:Things-Dax effortless-towns:Things-Cleo effortless-towns:Things-Rory effortless-towns:Things-MsCarter effortless-towns:Things-BremenElementary effortless-towns:Things-TownBandstand effortless-towns:Person effortless-towns:Building effortless-towns:School effortless-towns:Student effortless-towns:Teacher effortless-towns:Bandstand ) .
 
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
@@ -3035,7 +3035,7 @@ effortless-towns:TownTemplates
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:TownTexts-title effortless-towns:lede effortless-towns:TownTexts-engine-label effortless-towns:engine-ms effortless-towns:compare effortless-towns:compare-running effortless-towns:compare-agree effortless-towns:compare-differ effortless-towns:save-clean effortless-towns:save-dirty effortless-towns:saved-model effortless-towns:TownTexts-version-label effortless-towns:world-title effortless-towns:rules-title effortless-towns:TownTexts-rules-hint effortless-towns:inferences-title effortless-towns:inferences-hint effortless-towns:defined-title effortless-towns:stated-title effortless-towns:none-concluded effortless-towns:contradiction effortless-towns:concluded-tag effortless-towns:class-stated effortless-towns:class-concluded effortless-towns:class-off effortless-towns:record-current effortless-towns:record-replaced effortless-towns:record-off effortless-towns:tools-title effortless-towns:tool-editor effortless-towns:tool-docs effortless-towns:tool-explainer effortless-towns:tool-file effortless-towns:tab-people effortless-towns:tab-relationships effortless-towns:tab-model effortless-towns:new-person-label effortless-towns:new-person-button effortless-towns:already-here effortless-towns:name-label effortless-towns:add-fact-what effortless-towns:add-fact-placeholder effortless-towns:add-fact-button effortless-towns:same-person effortless-towns:not-a-number effortless-towns:details-button effortless-towns:details-title effortless-towns:details-hint effortless-towns:detail-raw effortless-towns:detail-relationship effortless-towns:detail-lookup effortless-towns:detail-aggregation effortless-towns:detail-calculated effortless-towns:TownTexts-remove effortless-towns:remove-person effortless-towns:close effortless-towns:add-row effortless-towns:relationships-hint effortless-towns:model-hint effortless-towns:kind-raw effortless-towns:kind-relationship effortless-towns:kind-lookup effortless-towns:kind-aggregation effortless-towns:kind-calculated effortless-towns:kind-closure effortless-towns:value-yes effortless-towns:value-no effortless-towns:export-button effortless-towns:export-running effortless-towns:export-done effortless-towns:import-button effortless-towns:import-running effortless-towns:imported-model effortless-towns:import-stale effortless-towns:import-schema effortless-towns:imported-linkml effortless-towns:import-stale-linkml effortless-towns:aria-views effortless-towns:aria-tabs effortless-towns:aria-town effortless-towns:aria-graph effortless-towns:TownTexts-key-stated effortless-towns:key-concluded effortless-towns:key-contradiction effortless-towns:TownTexts-key-help effortless-towns:stated-tag effortless-towns:concluded-by effortless-towns:rule-effects effortless-towns:show-in-graph effortless-towns:numbers-title effortless-towns:add-fact-title effortless-towns:add-fact-who effortless-towns:add-fact-whom effortless-towns:add-property-title effortless-towns:add-property-name effortless-towns:add-property-text effortless-towns:add-property-number effortless-towns:add-property-person effortless-towns:add-property-button effortless-towns:add-property-done effortless-towns:graph-clear effortless-towns:graph-clear-title effortless-towns:graph-cleared effortless-towns:leave-all effortless-towns:leave-all-title effortless-towns:leave-all-done effortless-towns:leave-all-confirm effortless-towns:leave-all-yes effortless-towns:leave-all-cancel effortless-towns:join-open effortless-towns:join-link-title effortless-towns:join-none effortless-towns:join-title effortless-towns:join-add effortless-towns:join-done effortless-towns:portrait-title effortless-towns:portrait-none effortless-towns:portrait-address effortless-towns:portrait-button effortless-towns:portrait-bad-address effortless-towns:add-fact-value effortless-towns:group-Parenthoods effortless-towns:group-Grandparenthoods effortless-towns:group-Marriages effortless-towns:group-Friendships effortless-towns:group-Enrollments effortless-towns:group-GradeLevelRecords effortless-towns:group-RoleRecords effortless-towns:group-Individuals effortless-towns:stat-ChildCount effortless-towns:stat-ParentCount effortless-towns:stat-GrandchildCount effortless-towns:stat-GrandparentCount effortless-towns:stat-DescendantCount effortless-towns:stat-AncestorCount effortless-towns:stat-SpouseCount effortless-towns:stat-FriendCount effortless-towns:stat-SchoolCount effortless-towns:stat-StudentCount effortless-towns:stat-ChildCount-one effortless-towns:stat-ParentCount-one effortless-towns:stat-GrandchildCount-one effortless-towns:stat-GrandparentCount-one effortless-towns:stat-DescendantCount-one effortless-towns:stat-AncestorCount-one effortless-towns:stat-SpouseCount-one effortless-towns:stat-FriendCount-one effortless-towns:stat-SchoolCount-one effortless-towns:stat-StudentCount-one effortless-towns:count-CountOfPeople effortless-towns:count-CountOfSchools effortless-towns:record-tag-current effortless-towns:record-tag-replaced effortless-towns:record-tag-off effortless-towns:record-on effortless-towns:pairs-none effortless-towns:pair-from effortless-towns:no-rows effortless-towns:model-index effortless-towns:TownTexts-credits-summary effortless-towns:credits-note effortless-towns:reset-button effortless-towns:reset-confirm effortless-towns:detail-other effortless-towns:detail-other-rule effortless-towns:rules-added-title effortless-towns:TownTexts-incomplete-note effortless-towns:group-Ancestries effortless-towns:grid-candidates effortless-towns:ontology-hint effortless-towns:ontology-download-owl effortless-towns:ontology-download-shacl effortless-towns:ontology-terms-title effortless-towns:ontology-terms-hint effortless-towns:ontology-worlds-title effortless-towns:ontology-worlds-hint effortless-towns:cases-title effortless-towns:cases-hint effortless-towns:onto-links effortless-towns:onto-holds effortless-towns:onto-functional effortless-towns:onto-one-current effortless-towns:onto-symmetric effortless-towns:onto-transitive effortless-towns:onto-inverse effortless-towns:onto-subproperty effortless-towns:onto-chain effortless-towns:onto-disjoint effortless-towns:onto-domain effortless-towns:onto-range effortless-towns:onto-from effortless-towns:onto-edit-hint effortless-towns:world-open effortless-towns:world-closed effortless-towns:world-closed-after effortless-towns:world-consistent effortless-towns:world-inconsistent effortless-towns:world-concluded effortless-towns:world-no-violations effortless-towns:case-ask effortless-towns:case-asking effortless-towns:case-nothing effortless-towns:case-edits effortless-towns:case-as-is effortless-towns:case-added effortless-towns:case-gone effortless-towns:case-violations-now effortless-towns:link-menu-title effortless-towns:link-change-title effortless-towns:link-remove effortless-towns:link-cancel effortless-towns:owl-title effortless-towns:owl-lede effortless-towns:owl-files-title effortless-towns:onto-irreflexive effortless-towns:onto-asymmetric effortless-towns:class-name-BigSchool effortless-towns:class-name-BigSchoolStudent effortless-towns:class-name-EmptyBuilding effortless-towns:class-defined effortless-towns:defined-tag effortless-towns:setting-BigSchoolMinSize effortless-towns:settings-title effortless-towns:link-instead effortless-towns:bench-title effortless-towns:key-help-graph effortless-towns:node-edit effortless-towns:link-retarget effortless-towns:tables-rows effortless-towns:tables-hidden effortless-towns:tables-filter effortless-towns:tables-own effortless-towns:tables-other effortless-towns:tables-computed-by effortless-towns:link-from effortless-towns:follows-resize effortless-towns:pop-help effortless-towns:town-open effortless-towns:TownTexts-town-open-title effortless-towns:town-resets-title effortless-towns:town-properties-title effortless-towns:leave-town effortless-towns:leave-town-title effortless-towns:leave-town-done effortless-towns:town-features-note effortless-towns:town-setting-title effortless-towns:town-setting-hint effortless-towns:town-versions-title effortless-towns:town-versions-summary effortless-towns:town-unsaved-row effortless-towns:town-save-hint effortless-towns:town-go-version effortless-towns:town-go-template effortless-towns:town-locked-row effortless-towns:town-current effortless-towns:town-says effortless-towns:town-pull effortless-towns:town-pull-title effortless-towns:town-pull-hint effortless-towns:town-pull-people effortless-towns:town-pull-kind effortless-towns:town-pull-go effortless-towns:town-pull-done effortless-towns:town-pull-none effortless-towns:town-avatars-title effortless-towns:town-avatars-summary effortless-towns:town-avatar-add effortless-towns:town-avatar-in effortless-towns:town-all-leave effortless-towns:town-rules-title effortless-towns:town-rules-summary effortless-towns:town-relationships-title effortless-towns:town-defined-title effortless-towns:town-defined-town-only effortless-towns:town-defined-town-only-hint effortless-towns:town-reads effortless-towns:town-touched-by effortless-towns:town-off-means effortless-towns:town-now effortless-towns:town-street-summary effortless-towns:town-all-versions effortless-towns:TownTexts-town-reset-done effortless-towns:pick-kind-relationship effortless-towns:pick-kind-values effortless-towns:pick-kind-rule effortless-towns:pick-kind-defined effortless-towns:pick-kind-setting effortless-towns:pick-kind-property effortless-towns:axiom-IsSymmetric effortless-towns:axiom-IsTransitive effortless-towns:axiom-IsIrreflexive effortless-towns:axiom-IsAsymmetric effortless-towns:axiom-InverseLabel effortless-towns:axiom-SubPropertyOf effortless-towns:axiom-DisjointWith effortless-towns:axiom-ChainOf effortless-towns:axiom-DomainClass effortless-towns:axiom-RangeClass effortless-towns:town-avatar-add-cap effortless-towns:town-group-other effortless-towns:town-group-carried effortless-towns:town-group-carried-about effortless-towns:town-carried-tag effortless-towns:town-carried-title effortless-towns:town-group-all effortless-towns:town-group-none effortless-towns:town-group-count effortless-towns:town-group-all-title effortless-towns:town-group-none-title effortless-towns:props-all-title effortless-towns:props-none-title effortless-towns:town-needs effortless-towns:town-needs-title effortless-towns:town-also-on effortless-towns:town-also-off effortless-towns:town-in-templates effortless-towns:town-in-no-template effortless-towns:town-needs-hover effortless-towns:street-settings-title effortless-towns:street-settings-open effortless-towns:street-settings-open-partial effortless-towns:street-settings-group-hint effortless-towns:street-settings-all effortless-towns:street-settings-none effortless-towns:street-settings-footer effortless-towns:street-bigsize-before effortless-towns:street-bigsize-after effortless-towns:street-bigsize-fewer effortless-towns:street-bigsize-more effortless-towns:street-settings-from-address effortless-towns:street-settings-other effortless-towns:pick-band-links effortless-towns:pick-band-rules effortless-towns:pick-band-classes effortless-towns:pick-locked effortless-towns:pick-ghost effortless-towns:pick-rule-acts effortless-towns:pick-class-reads effortless-towns:pick-class-setting effortless-towns:pick-sentence-inverse effortless-towns:pick-sentence-symmetric effortless-towns:pick-sentence-subproperty effortless-towns:pick-sentence-chain effortless-towns:pick-sentence-disjoint effortless-towns:pick-sentence-transitive effortless-towns:pick-sentence-domain effortless-towns:pick-sentence-subclass effortless-towns:town-button effortless-towns:town-button-open effortless-towns:street-settings-off-count effortless-towns:street-settings-turn-on effortless-towns:street-settings-off-badge effortless-towns:total-stated effortless-towns:total-concluded effortless-towns:total-contradiction effortless-towns:explain-icon effortless-towns:pick-kind-value effortless-towns:link-add-property effortless-towns:link-add-title effortless-towns:link-back effortless-towns:street-tab-ui effortless-towns:street-tab-ontology effortless-towns:street-picks-mode effortless-towns:street-picks-simple effortless-towns:street-picks-advanced ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:TownTexts-title effortless-towns:lede effortless-towns:TownTexts-engine-label effortless-towns:engine-ms effortless-towns:compare effortless-towns:compare-running effortless-towns:compare-agree effortless-towns:compare-differ effortless-towns:save-clean effortless-towns:save-dirty effortless-towns:saved-model effortless-towns:TownTexts-version-label effortless-towns:world-title effortless-towns:rules-title effortless-towns:TownTexts-rules-hint effortless-towns:inferences-title effortless-towns:inferences-hint effortless-towns:defined-title effortless-towns:stated-title effortless-towns:none-concluded effortless-towns:contradiction effortless-towns:concluded-tag effortless-towns:class-stated effortless-towns:fact-trash effortless-towns:fact-add-title effortless-towns:fact-add-who effortless-towns:fact-add-link effortless-towns:fact-add-whom effortless-towns:fact-add-go effortless-towns:class-concluded effortless-towns:class-off effortless-towns:record-current effortless-towns:record-replaced effortless-towns:record-off effortless-towns:tools-title effortless-towns:tool-editor effortless-towns:tool-docs effortless-towns:tool-explainer effortless-towns:tool-file effortless-towns:tab-people effortless-towns:tab-relationships effortless-towns:tab-model effortless-towns:new-person-label effortless-towns:new-person-button effortless-towns:already-here effortless-towns:name-label effortless-towns:add-fact-what effortless-towns:add-fact-placeholder effortless-towns:add-fact-button effortless-towns:same-person effortless-towns:not-a-number effortless-towns:details-button effortless-towns:details-title effortless-towns:details-hint effortless-towns:detail-raw effortless-towns:detail-relationship effortless-towns:detail-lookup effortless-towns:detail-aggregation effortless-towns:detail-calculated effortless-towns:TownTexts-remove effortless-towns:remove-person effortless-towns:close effortless-towns:add-row effortless-towns:relationships-hint effortless-towns:model-hint effortless-towns:kind-raw effortless-towns:kind-relationship effortless-towns:kind-lookup effortless-towns:kind-aggregation effortless-towns:kind-calculated effortless-towns:kind-closure effortless-towns:value-yes effortless-towns:value-no effortless-towns:export-button effortless-towns:export-running effortless-towns:export-done effortless-towns:import-button effortless-towns:import-running effortless-towns:imported-model effortless-towns:import-stale effortless-towns:import-schema effortless-towns:imported-linkml effortless-towns:import-stale-linkml effortless-towns:aria-views effortless-towns:aria-tabs effortless-towns:aria-town effortless-towns:aria-graph effortless-towns:TownTexts-key-stated effortless-towns:key-concluded effortless-towns:key-contradiction effortless-towns:TownTexts-key-help effortless-towns:stated-tag effortless-towns:concluded-by effortless-towns:rule-effects effortless-towns:show-in-graph effortless-towns:numbers-title effortless-towns:add-fact-title effortless-towns:add-fact-who effortless-towns:add-fact-whom effortless-towns:add-property-title effortless-towns:add-property-name effortless-towns:add-property-text effortless-towns:add-property-number effortless-towns:add-property-person effortless-towns:add-property-button effortless-towns:add-property-done effortless-towns:graph-clear effortless-towns:graph-clear-title effortless-towns:graph-cleared effortless-towns:leave-all effortless-towns:leave-all-title effortless-towns:leave-all-done effortless-towns:leave-all-confirm effortless-towns:leave-all-yes effortless-towns:leave-all-cancel effortless-towns:join-open effortless-towns:join-link-title effortless-towns:join-none effortless-towns:join-title effortless-towns:join-add effortless-towns:join-done effortless-towns:portrait-title effortless-towns:portrait-none effortless-towns:portrait-address effortless-towns:portrait-button effortless-towns:portrait-bad-address effortless-towns:add-fact-value effortless-towns:group-Parenthoods effortless-towns:group-Grandparenthoods effortless-towns:group-Marriages effortless-towns:group-Friendships effortless-towns:group-Enrollments effortless-towns:group-GradeLevelRecords effortless-towns:group-RoleRecords effortless-towns:group-Individuals effortless-towns:stat-ChildCount effortless-towns:stat-ParentCount effortless-towns:stat-GrandchildCount effortless-towns:stat-GrandparentCount effortless-towns:stat-DescendantCount effortless-towns:stat-AncestorCount effortless-towns:stat-SpouseCount effortless-towns:stat-FriendCount effortless-towns:stat-SchoolCount effortless-towns:stat-StudentCount effortless-towns:stat-ChildCount-one effortless-towns:stat-ParentCount-one effortless-towns:stat-GrandchildCount-one effortless-towns:stat-GrandparentCount-one effortless-towns:stat-DescendantCount-one effortless-towns:stat-AncestorCount-one effortless-towns:stat-SpouseCount-one effortless-towns:stat-FriendCount-one effortless-towns:stat-SchoolCount-one effortless-towns:stat-StudentCount-one effortless-towns:count-CountOfPeople effortless-towns:count-CountOfSchools effortless-towns:record-tag-current effortless-towns:record-tag-replaced effortless-towns:record-tag-off effortless-towns:record-on effortless-towns:pairs-none effortless-towns:pair-from effortless-towns:no-rows effortless-towns:model-index effortless-towns:TownTexts-credits-summary effortless-towns:credits-note effortless-towns:reset-button effortless-towns:reset-confirm effortless-towns:detail-other effortless-towns:detail-other-rule effortless-towns:rules-added-title effortless-towns:TownTexts-incomplete-note effortless-towns:group-Ancestries effortless-towns:grid-candidates effortless-towns:ontology-hint effortless-towns:ontology-download-owl effortless-towns:ontology-download-shacl effortless-towns:ontology-terms-title effortless-towns:ontology-terms-hint effortless-towns:ontology-worlds-title effortless-towns:ontology-worlds-hint effortless-towns:cases-title effortless-towns:cases-hint effortless-towns:onto-links effortless-towns:onto-holds effortless-towns:onto-functional effortless-towns:onto-one-current effortless-towns:onto-symmetric effortless-towns:onto-transitive effortless-towns:onto-inverse effortless-towns:onto-subproperty effortless-towns:onto-chain effortless-towns:onto-disjoint effortless-towns:onto-domain effortless-towns:onto-range effortless-towns:onto-from effortless-towns:onto-edit-hint effortless-towns:world-open effortless-towns:world-closed effortless-towns:world-closed-after effortless-towns:world-consistent effortless-towns:world-inconsistent effortless-towns:world-concluded effortless-towns:world-no-violations effortless-towns:case-ask effortless-towns:case-asking effortless-towns:case-nothing effortless-towns:case-edits effortless-towns:case-as-is effortless-towns:case-added effortless-towns:case-gone effortless-towns:case-violations-now effortless-towns:link-menu-title effortless-towns:link-change-title effortless-towns:link-remove effortless-towns:link-cancel effortless-towns:owl-title effortless-towns:owl-lede effortless-towns:owl-files-title effortless-towns:onto-irreflexive effortless-towns:onto-asymmetric effortless-towns:class-name-BigSchool effortless-towns:class-name-BigSchoolStudent effortless-towns:class-name-EmptyBuilding effortless-towns:class-defined effortless-towns:defined-tag effortless-towns:setting-BigSchoolMinSize effortless-towns:settings-title effortless-towns:link-instead effortless-towns:bench-title effortless-towns:key-help-graph effortless-towns:node-edit effortless-towns:link-retarget effortless-towns:tables-rows effortless-towns:tables-hidden effortless-towns:tables-filter effortless-towns:tables-own effortless-towns:tables-other effortless-towns:tables-computed-by effortless-towns:link-from effortless-towns:follows-resize effortless-towns:pop-help effortless-towns:town-open effortless-towns:TownTexts-town-open-title effortless-towns:town-resets-title effortless-towns:town-properties-title effortless-towns:leave-town effortless-towns:leave-town-title effortless-towns:leave-town-done effortless-towns:town-features-note effortless-towns:town-setting-title effortless-towns:town-setting-hint effortless-towns:town-versions-title effortless-towns:town-versions-summary effortless-towns:town-unsaved-row effortless-towns:town-save-hint effortless-towns:town-go-version effortless-towns:town-go-template effortless-towns:town-locked-row effortless-towns:town-current effortless-towns:town-says effortless-towns:town-pull effortless-towns:town-pull-title effortless-towns:town-pull-hint effortless-towns:town-pull-people effortless-towns:town-pull-kind effortless-towns:town-pull-go effortless-towns:town-pull-done effortless-towns:town-pull-none effortless-towns:town-avatars-title effortless-towns:town-avatars-summary effortless-towns:town-avatar-add effortless-towns:town-avatar-in effortless-towns:town-all-leave effortless-towns:town-rules-title effortless-towns:town-rules-summary effortless-towns:town-relationships-title effortless-towns:town-defined-title effortless-towns:town-defined-town-only effortless-towns:town-defined-town-only-hint effortless-towns:town-reads effortless-towns:town-touched-by effortless-towns:town-off-means effortless-towns:town-now effortless-towns:town-street-summary effortless-towns:town-all-versions effortless-towns:TownTexts-town-reset-done effortless-towns:pick-kind-relationship effortless-towns:pick-kind-values effortless-towns:pick-kind-rule effortless-towns:pick-kind-defined effortless-towns:pick-kind-setting effortless-towns:pick-kind-property effortless-towns:axiom-IsSymmetric effortless-towns:axiom-IsTransitive effortless-towns:axiom-IsIrreflexive effortless-towns:axiom-IsAsymmetric effortless-towns:axiom-InverseLabel effortless-towns:axiom-SubPropertyOf effortless-towns:axiom-DisjointWith effortless-towns:axiom-ChainOf effortless-towns:axiom-DomainClass effortless-towns:axiom-RangeClass effortless-towns:town-avatar-add-cap effortless-towns:town-group-other effortless-towns:town-group-carried effortless-towns:town-group-carried-about effortless-towns:town-carried-tag effortless-towns:town-carried-title effortless-towns:town-group-all effortless-towns:town-group-none effortless-towns:town-group-count effortless-towns:town-group-all-title effortless-towns:town-group-none-title effortless-towns:props-all-title effortless-towns:props-none-title effortless-towns:town-needs effortless-towns:town-needs-title effortless-towns:town-also-on effortless-towns:town-also-off effortless-towns:town-in-templates effortless-towns:town-in-no-template effortless-towns:town-needs-hover effortless-towns:street-settings-title effortless-towns:street-settings-open effortless-towns:street-settings-open-partial effortless-towns:street-settings-group-hint effortless-towns:street-settings-all effortless-towns:street-settings-none effortless-towns:street-settings-footer effortless-towns:street-bigsize-before effortless-towns:street-bigsize-after effortless-towns:street-bigsize-fewer effortless-towns:street-bigsize-more effortless-towns:street-settings-from-address effortless-towns:street-settings-other effortless-towns:pick-band-links effortless-towns:pick-band-rules effortless-towns:pick-band-classes effortless-towns:pick-locked effortless-towns:pick-ghost effortless-towns:pick-rule-acts effortless-towns:pick-class-reads effortless-towns:pick-class-setting effortless-towns:pick-sentence-inverse effortless-towns:pick-sentence-symmetric effortless-towns:pick-sentence-subproperty effortless-towns:pick-sentence-chain effortless-towns:pick-sentence-disjoint effortless-towns:pick-sentence-transitive effortless-towns:pick-sentence-domain effortless-towns:pick-sentence-subclass effortless-towns:town-button effortless-towns:town-button-open effortless-towns:street-settings-off-count effortless-towns:street-settings-turn-on effortless-towns:street-settings-off-badge effortless-towns:total-stated effortless-towns:total-concluded effortless-towns:total-contradiction effortless-towns:explain-icon effortless-towns:pick-kind-value effortless-towns:link-add-property effortless-towns:link-add-title effortless-towns:link-back effortless-towns:street-tab-ui effortless-towns:street-tab-ontology effortless-towns:street-picks-mode effortless-towns:street-picks-simple effortless-towns:street-picks-advanced ) .
 
 effortless-towns:Towns
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:appUser ; owl:someValuesFrom effortless-towns:AppUsers ] ;
@@ -3133,8 +3133,8 @@ effortless-towns:EmptyBuilding a owl:NamedIndividual , effortless-towns:ClassDef
     erb:key "EmptyBuilding" ;
     effortless-towns:classDefinitionId "EmptyBuilding" ;
     effortless-towns:label "Empty building" ;
-    effortless-towns:meaning "A school nobody attends, as far as the town's facts say." ;
-    effortless-towns:intersectionOf "School" ;
+    effortless-towns:meaning "A building nobody attends, as far as the town's facts say. A school is a building." ;
+    effortless-towns:intersectionOf "Building" ;
     effortless-towns:onProperty effortless-towns:attends ;
     effortless-towns:onInverse true ;
     effortless-towns:maxCount 0 ;
@@ -25576,6 +25576,246 @@ effortless-towns:domain-Cleo-hasAddress-3-Market-Sq-Cleo-isA-Person a owl:NamedI
     effortless-towns:target effortless-towns:Cleo-isA-Person ;
     effortless-towns:first effortless-towns:Cleo-hasAddress-3-Market-Sq .
 
+effortless-towns:subclass-Otto-isA-School-Otto-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Otto|isA|School>Otto|isA|Building" ;
+    effortless-towns:firingId "subclass:Otto|isA|School>Otto|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Otto-isA-Building ;
+    effortless-towns:first effortless-towns:Otto-isA-School .
+
+effortless-towns:subclass-Otto-isA-Teacher-Otto-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Otto|isA|Teacher>Otto|isA|Person" ;
+    effortless-towns:firingId "subclass:Otto|isA|Teacher>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isA-Teacher .
+
+effortless-towns:subclass-Otto-isA-Bandstand-Otto-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Otto|isA|Bandstand>Otto|isA|Building" ;
+    effortless-towns:firingId "subclass:Otto|isA|Bandstand>Otto|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Otto-isA-Building ;
+    effortless-towns:first effortless-towns:Otto-isA-Bandstand .
+
+effortless-towns:subclass-Martin-isA-School-Martin-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Martin|isA|School>Martin|isA|Building" ;
+    effortless-towns:firingId "subclass:Martin|isA|School>Martin|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Martin-isA-Building ;
+    effortless-towns:first effortless-towns:Martin-isA-School .
+
+effortless-towns:subclass-Martin-isA-Teacher-Martin-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Martin|isA|Teacher>Martin|isA|Person" ;
+    effortless-towns:firingId "subclass:Martin|isA|Teacher>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isA-Teacher .
+
+effortless-towns:subclass-Martin-isA-Bandstand-Martin-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Martin|isA|Bandstand>Martin|isA|Building" ;
+    effortless-towns:firingId "subclass:Martin|isA|Bandstand>Martin|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Martin-isA-Building ;
+    effortless-towns:first effortless-towns:Martin-isA-Bandstand .
+
+effortless-towns:subclass-Clara-isA-School-Clara-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Clara|isA|School>Clara|isA|Building" ;
+    effortless-towns:firingId "subclass:Clara|isA|School>Clara|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Clara-isA-Building ;
+    effortless-towns:first effortless-towns:Clara-isA-School .
+
+effortless-towns:subclass-Clara-isA-Teacher-Clara-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Clara|isA|Teacher>Clara|isA|Person" ;
+    effortless-towns:firingId "subclass:Clara|isA|Teacher>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isA-Teacher .
+
+effortless-towns:subclass-Clara-isA-Bandstand-Clara-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Clara|isA|Bandstand>Clara|isA|Building" ;
+    effortless-towns:firingId "subclass:Clara|isA|Bandstand>Clara|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Clara-isA-Building ;
+    effortless-towns:first effortless-towns:Clara-isA-Bandstand .
+
+effortless-towns:subclass-Donny-isA-School-Donny-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Donny|isA|School>Donny|isA|Building" ;
+    effortless-towns:firingId "subclass:Donny|isA|School>Donny|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Donny-isA-Building ;
+    effortless-towns:first effortless-towns:Donny-isA-School .
+
+effortless-towns:subclass-Donny-isA-Teacher-Donny-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Donny|isA|Teacher>Donny|isA|Person" ;
+    effortless-towns:firingId "subclass:Donny|isA|Teacher>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isA-Teacher .
+
+effortless-towns:subclass-Donny-isA-Bandstand-Donny-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Donny|isA|Bandstand>Donny|isA|Building" ;
+    effortless-towns:firingId "subclass:Donny|isA|Bandstand>Donny|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Donny-isA-Building ;
+    effortless-towns:first effortless-towns:Donny-isA-Bandstand .
+
+effortless-towns:subclass-Dax-isA-School-Dax-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Dax|isA|School>Dax|isA|Building" ;
+    effortless-towns:firingId "subclass:Dax|isA|School>Dax|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Dax-isA-Building ;
+    effortless-towns:first effortless-towns:Dax-isA-School .
+
+effortless-towns:subclass-Dax-isA-Teacher-Dax-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Dax|isA|Teacher>Dax|isA|Person" ;
+    effortless-towns:firingId "subclass:Dax|isA|Teacher>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isA-Teacher .
+
+effortless-towns:subclass-Dax-isA-Bandstand-Dax-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Dax|isA|Bandstand>Dax|isA|Building" ;
+    effortless-towns:firingId "subclass:Dax|isA|Bandstand>Dax|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Dax-isA-Building ;
+    effortless-towns:first effortless-towns:Dax-isA-Bandstand .
+
+effortless-towns:subclass-Cleo-isA-School-Cleo-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Cleo|isA|School>Cleo|isA|Building" ;
+    effortless-towns:firingId "subclass:Cleo|isA|School>Cleo|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Cleo-isA-Building ;
+    effortless-towns:first effortless-towns:Cleo-isA-School .
+
+effortless-towns:subclass-Cleo-isA-Teacher-Cleo-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Cleo|isA|Teacher>Cleo|isA|Person" ;
+    effortless-towns:firingId "subclass:Cleo|isA|Teacher>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isA-Teacher .
+
+effortless-towns:subclass-Cleo-isA-Bandstand-Cleo-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Cleo|isA|Bandstand>Cleo|isA|Building" ;
+    effortless-towns:firingId "subclass:Cleo|isA|Bandstand>Cleo|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Cleo-isA-Building ;
+    effortless-towns:first effortless-towns:Cleo-isA-Bandstand .
+
+effortless-towns:subclass-Rory-isA-School-Rory-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Rory|isA|School>Rory|isA|Building" ;
+    effortless-towns:firingId "subclass:Rory|isA|School>Rory|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Rory-isA-Building ;
+    effortless-towns:first effortless-towns:Rory-isA-School .
+
+effortless-towns:subclass-Rory-isA-Teacher-Rory-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Rory|isA|Teacher>Rory|isA|Person" ;
+    effortless-towns:firingId "subclass:Rory|isA|Teacher>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isA-Teacher .
+
+effortless-towns:subclass-Rory-isA-Bandstand-Rory-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:Rory|isA|Bandstand>Rory|isA|Building" ;
+    effortless-towns:firingId "subclass:Rory|isA|Bandstand>Rory|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:Rory-isA-Building ;
+    effortless-towns:first effortless-towns:Rory-isA-Bandstand .
+
+effortless-towns:subclass-MsCarter-isA-School-MsCarter-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:MsCarter|isA|School>MsCarter|isA|Building" ;
+    effortless-towns:firingId "subclass:MsCarter|isA|School>MsCarter|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Building ;
+    effortless-towns:first effortless-towns:MsCarter-isA-School .
+
+effortless-towns:subclass-MsCarter-isA-Teacher-MsCarter-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:MsCarter|isA|Teacher>MsCarter|isA|Person" ;
+    effortless-towns:firingId "subclass:MsCarter|isA|Teacher>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isA-Teacher .
+
+effortless-towns:subclass-MsCarter-isA-Bandstand-MsCarter-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:MsCarter|isA|Bandstand>MsCarter|isA|Building" ;
+    effortless-towns:firingId "subclass:MsCarter|isA|Bandstand>MsCarter|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Building ;
+    effortless-towns:first effortless-towns:MsCarter-isA-Bandstand .
+
+effortless-towns:subclass-BremenElementary-isA-School-BremenElementary-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:BremenElementary|isA|School>BremenElementary|isA|Building" ;
+    effortless-towns:firingId "subclass:BremenElementary|isA|School>BremenElementary|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Building ;
+    effortless-towns:first effortless-towns:BremenElementary-isA-School .
+
+effortless-towns:subclass-BremenElementary-isA-Teacher-BremenElementary-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:BremenElementary|isA|Teacher>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "subclass:BremenElementary|isA|Teacher>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isA-Teacher .
+
+effortless-towns:subclass-BremenElementary-isA-Bandstand-BremenElementary-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:BremenElementary|isA|Bandstand>BremenElementary|isA|Building" ;
+    effortless-towns:firingId "subclass:BremenElementary|isA|Bandstand>BremenElementary|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Building ;
+    effortless-towns:first effortless-towns:BremenElementary-isA-Bandstand .
+
+effortless-towns:subclass-TownBandstand-isA-School-TownBandstand-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:TownBandstand|isA|School>TownBandstand|isA|Building" ;
+    effortless-towns:firingId "subclass:TownBandstand|isA|School>TownBandstand|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Building ;
+    effortless-towns:first effortless-towns:TownBandstand-isA-School .
+
+effortless-towns:subclass-TownBandstand-isA-Teacher-TownBandstand-isA-Person a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:TownBandstand|isA|Teacher>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "subclass:TownBandstand|isA|Teacher>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isA-Teacher .
+
+effortless-towns:subclass-TownBandstand-isA-Bandstand-TownBandstand-isA-Building a owl:NamedIndividual , effortless-towns:Firings ;
+    erb:key "subclass:TownBandstand|isA|Bandstand>TownBandstand|isA|Building" ;
+    effortless-towns:firingId "subclass:TownBandstand|isA|Bandstand>TownBandstand|isA|Building" ;
+    effortless-towns:kind effortless-towns:FiringKinds-subclass ;
+    effortless-towns:rule effortless-towns:Rules-subclass ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Building ;
+    effortless-towns:first effortless-towns:TownBandstand-isA-Bandstand .
+
 # === Individuals: Graphs ===
 
 effortless-towns:town a owl:NamedIndividual , effortless-towns:Graphs ;
@@ -29316,6 +29556,14 @@ effortless-towns:class-EmptyBuilding-needs-rule-domain a owl:NamedIndividual , e
     effortless-towns:fromPick "class:EmptyBuilding" ;
     effortless-towns:relation "needs" ;
     effortless-towns:toPick "rule:domain" ;
+    effortless-towns:isRequired true .
+
+effortless-towns:class-EmptyBuilding-needs-rule-subclass a owl:NamedIndividual , effortless-towns:PickLinks ;
+    erb:key "class:EmptyBuilding|needs|rule:subclass" ;
+    effortless-towns:pickLinkId "class:EmptyBuilding|needs|rule:subclass" ;
+    effortless-towns:fromPick "class:EmptyBuilding" ;
+    effortless-towns:relation "needs" ;
+    effortless-towns:toPick "rule:subclass" ;
     effortless-towns:isRequired true .
 
 effortless-towns:class-BigSchool-counts-attends a owl:NamedIndividual , effortless-towns:PickLinks ;
@@ -41455,6 +41703,20 @@ effortless-towns:Otto-isA-Person a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:activationSeq 0 ;
     effortless-towns:sortOrder 752 .
 
+effortless-towns:Otto-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Otto|isA|Building" ;
+    effortless-towns:statementId "Otto|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Otto ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 753 .
+
 effortless-towns:Otto-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Otto|isA|School" ;
     effortless-towns:statementId "Otto|isA|School" ;
@@ -41467,7 +41729,7 @@ effortless-towns:Otto-isA-School a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 753 .
+    effortless-towns:sortOrder 754 .
 
 effortless-towns:Otto-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Otto|isA|Student" ;
@@ -41481,7 +41743,7 @@ effortless-towns:Otto-isA-Student a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 754 .
+    effortless-towns:sortOrder 755 .
 
 effortless-towns:Otto-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Otto|isA|Teacher" ;
@@ -41495,7 +41757,7 @@ effortless-towns:Otto-isA-Teacher a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 755 .
+    effortless-towns:sortOrder 756 .
 
 effortless-towns:Otto-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Otto|isA|Bandstand" ;
@@ -41509,7 +41771,7 @@ effortless-towns:Otto-isA-Bandstand a owl:NamedIndividual , effortless-towns:Sta
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 756 .
+    effortless-towns:sortOrder 757 .
 
 effortless-towns:Martin-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Martin|isA|Person" ;
@@ -41523,7 +41785,21 @@ effortless-towns:Martin-isA-Person a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 757 .
+    effortless-towns:sortOrder 758 .
+
+effortless-towns:Martin-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Martin|isA|Building" ;
+    effortless-towns:statementId "Martin|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Martin ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 759 .
 
 effortless-towns:Martin-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Martin|isA|School" ;
@@ -41537,7 +41813,7 @@ effortless-towns:Martin-isA-School a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 758 .
+    effortless-towns:sortOrder 760 .
 
 effortless-towns:Martin-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Martin|isA|Student" ;
@@ -41551,7 +41827,7 @@ effortless-towns:Martin-isA-Student a owl:NamedIndividual , effortless-towns:Sta
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 759 .
+    effortless-towns:sortOrder 761 .
 
 effortless-towns:Martin-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Martin|isA|Teacher" ;
@@ -41565,7 +41841,7 @@ effortless-towns:Martin-isA-Teacher a owl:NamedIndividual , effortless-towns:Sta
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 760 .
+    effortless-towns:sortOrder 762 .
 
 effortless-towns:Martin-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Martin|isA|Bandstand" ;
@@ -41579,7 +41855,7 @@ effortless-towns:Martin-isA-Bandstand a owl:NamedIndividual , effortless-towns:S
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 761 .
+    effortless-towns:sortOrder 763 .
 
 effortless-towns:Clara-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Clara|isA|Person" ;
@@ -41593,7 +41869,21 @@ effortless-towns:Clara-isA-Person a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 762 .
+    effortless-towns:sortOrder 764 .
+
+effortless-towns:Clara-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Clara|isA|Building" ;
+    effortless-towns:statementId "Clara|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Clara ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 765 .
 
 effortless-towns:Clara-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Clara|isA|School" ;
@@ -41607,7 +41897,7 @@ effortless-towns:Clara-isA-School a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 763 .
+    effortless-towns:sortOrder 766 .
 
 effortless-towns:Clara-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Clara|isA|Student" ;
@@ -41621,7 +41911,7 @@ effortless-towns:Clara-isA-Student a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 764 .
+    effortless-towns:sortOrder 767 .
 
 effortless-towns:Clara-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Clara|isA|Teacher" ;
@@ -41635,7 +41925,7 @@ effortless-towns:Clara-isA-Teacher a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 765 .
+    effortless-towns:sortOrder 768 .
 
 effortless-towns:Clara-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Clara|isA|Bandstand" ;
@@ -41649,7 +41939,7 @@ effortless-towns:Clara-isA-Bandstand a owl:NamedIndividual , effortless-towns:St
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 766 .
+    effortless-towns:sortOrder 769 .
 
 effortless-towns:Donny-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Donny|isA|Person" ;
@@ -41663,7 +41953,21 @@ effortless-towns:Donny-isA-Person a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 767 .
+    effortless-towns:sortOrder 770 .
+
+effortless-towns:Donny-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Donny|isA|Building" ;
+    effortless-towns:statementId "Donny|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Donny ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 771 .
 
 effortless-towns:Donny-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Donny|isA|School" ;
@@ -41677,7 +41981,7 @@ effortless-towns:Donny-isA-School a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 768 .
+    effortless-towns:sortOrder 772 .
 
 effortless-towns:Donny-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Donny|isA|Student" ;
@@ -41691,7 +41995,7 @@ effortless-towns:Donny-isA-Student a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 769 .
+    effortless-towns:sortOrder 773 .
 
 effortless-towns:Donny-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Donny|isA|Teacher" ;
@@ -41705,7 +42009,7 @@ effortless-towns:Donny-isA-Teacher a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 770 .
+    effortless-towns:sortOrder 774 .
 
 effortless-towns:Donny-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Donny|isA|Bandstand" ;
@@ -41719,7 +42023,7 @@ effortless-towns:Donny-isA-Bandstand a owl:NamedIndividual , effortless-towns:St
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 771 .
+    effortless-towns:sortOrder 775 .
 
 effortless-towns:Dax-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Dax|isA|Person" ;
@@ -41733,7 +42037,21 @@ effortless-towns:Dax-isA-Person a owl:NamedIndividual , effortless-towns:Stateme
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 772 .
+    effortless-towns:sortOrder 776 .
+
+effortless-towns:Dax-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Dax|isA|Building" ;
+    effortless-towns:statementId "Dax|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Dax ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 777 .
 
 effortless-towns:Dax-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Dax|isA|School" ;
@@ -41747,7 +42065,7 @@ effortless-towns:Dax-isA-School a owl:NamedIndividual , effortless-towns:Stateme
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 773 .
+    effortless-towns:sortOrder 778 .
 
 effortless-towns:Dax-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Dax|isA|Student" ;
@@ -41761,7 +42079,7 @@ effortless-towns:Dax-isA-Student a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 774 .
+    effortless-towns:sortOrder 779 .
 
 effortless-towns:Dax-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Dax|isA|Teacher" ;
@@ -41775,7 +42093,7 @@ effortless-towns:Dax-isA-Teacher a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 775 .
+    effortless-towns:sortOrder 780 .
 
 effortless-towns:Dax-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Dax|isA|Bandstand" ;
@@ -41789,7 +42107,7 @@ effortless-towns:Dax-isA-Bandstand a owl:NamedIndividual , effortless-towns:Stat
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 776 .
+    effortless-towns:sortOrder 781 .
 
 effortless-towns:Cleo-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Cleo|isA|Person" ;
@@ -41803,7 +42121,21 @@ effortless-towns:Cleo-isA-Person a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 777 .
+    effortless-towns:sortOrder 782 .
+
+effortless-towns:Cleo-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Cleo|isA|Building" ;
+    effortless-towns:statementId "Cleo|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Cleo ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 783 .
 
 effortless-towns:Cleo-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Cleo|isA|School" ;
@@ -41817,7 +42149,7 @@ effortless-towns:Cleo-isA-School a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 778 .
+    effortless-towns:sortOrder 784 .
 
 effortless-towns:Cleo-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Cleo|isA|Student" ;
@@ -41831,7 +42163,7 @@ effortless-towns:Cleo-isA-Student a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 779 .
+    effortless-towns:sortOrder 785 .
 
 effortless-towns:Cleo-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Cleo|isA|Teacher" ;
@@ -41845,7 +42177,7 @@ effortless-towns:Cleo-isA-Teacher a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 780 .
+    effortless-towns:sortOrder 786 .
 
 effortless-towns:Cleo-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Cleo|isA|Bandstand" ;
@@ -41859,7 +42191,7 @@ effortless-towns:Cleo-isA-Bandstand a owl:NamedIndividual , effortless-towns:Sta
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 781 .
+    effortless-towns:sortOrder 787 .
 
 effortless-towns:Rory-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Rory|isA|Person" ;
@@ -41873,7 +42205,21 @@ effortless-towns:Rory-isA-Person a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 782 .
+    effortless-towns:sortOrder 788 .
+
+effortless-towns:Rory-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "Rory|isA|Building" ;
+    effortless-towns:statementId "Rory|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-Rory ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 789 .
 
 effortless-towns:Rory-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Rory|isA|School" ;
@@ -41887,7 +42233,7 @@ effortless-towns:Rory-isA-School a owl:NamedIndividual , effortless-towns:Statem
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 783 .
+    effortless-towns:sortOrder 790 .
 
 effortless-towns:Rory-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Rory|isA|Student" ;
@@ -41901,7 +42247,7 @@ effortless-towns:Rory-isA-Student a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 784 .
+    effortless-towns:sortOrder 791 .
 
 effortless-towns:Rory-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Rory|isA|Teacher" ;
@@ -41915,7 +42261,7 @@ effortless-towns:Rory-isA-Teacher a owl:NamedIndividual , effortless-towns:State
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 785 .
+    effortless-towns:sortOrder 792 .
 
 effortless-towns:Rory-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "Rory|isA|Bandstand" ;
@@ -41929,7 +42275,21 @@ effortless-towns:Rory-isA-Bandstand a owl:NamedIndividual , effortless-towns:Sta
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 786 .
+    effortless-towns:sortOrder 793 .
+
+effortless-towns:MsCarter-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "MsCarter|isA|Building" ;
+    effortless-towns:statementId "MsCarter|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-MsCarter ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 794 .
 
 effortless-towns:MsCarter-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "MsCarter|isA|School" ;
@@ -41943,7 +42303,7 @@ effortless-towns:MsCarter-isA-School a owl:NamedIndividual , effortless-towns:St
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 787 .
+    effortless-towns:sortOrder 795 .
 
 effortless-towns:MsCarter-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "MsCarter|isA|Student" ;
@@ -41957,7 +42317,7 @@ effortless-towns:MsCarter-isA-Student a owl:NamedIndividual , effortless-towns:S
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 788 .
+    effortless-towns:sortOrder 796 .
 
 effortless-towns:MsCarter-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "MsCarter|isA|Bandstand" ;
@@ -41971,7 +42331,7 @@ effortless-towns:MsCarter-isA-Bandstand a owl:NamedIndividual , effortless-towns
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 789 .
+    effortless-towns:sortOrder 797 .
 
 effortless-towns:BremenElementary-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "BremenElementary|isA|Person" ;
@@ -41985,7 +42345,21 @@ effortless-towns:BremenElementary-isA-Person a owl:NamedIndividual , effortless-
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 790 .
+    effortless-towns:sortOrder 798 .
+
+effortless-towns:BremenElementary-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "BremenElementary|isA|Building" ;
+    effortless-towns:statementId "BremenElementary|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-BremenElementary ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 799 .
 
 effortless-towns:BremenElementary-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "BremenElementary|isA|School" ;
@@ -41999,7 +42373,7 @@ effortless-towns:BremenElementary-isA-School a owl:NamedIndividual , effortless-
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 791 .
+    effortless-towns:sortOrder 800 .
 
 effortless-towns:BremenElementary-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "BremenElementary|isA|Student" ;
@@ -42013,7 +42387,7 @@ effortless-towns:BremenElementary-isA-Student a owl:NamedIndividual , effortless
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 792 .
+    effortless-towns:sortOrder 801 .
 
 effortless-towns:BremenElementary-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "BremenElementary|isA|Teacher" ;
@@ -42027,7 +42401,7 @@ effortless-towns:BremenElementary-isA-Teacher a owl:NamedIndividual , effortless
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 793 .
+    effortless-towns:sortOrder 802 .
 
 effortless-towns:BremenElementary-isA-Bandstand a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "BremenElementary|isA|Bandstand" ;
@@ -42041,7 +42415,7 @@ effortless-towns:BremenElementary-isA-Bandstand a owl:NamedIndividual , effortle
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 794 .
+    effortless-towns:sortOrder 803 .
 
 effortless-towns:TownBandstand-isA-Person a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "TownBandstand|isA|Person" ;
@@ -42055,7 +42429,21 @@ effortless-towns:TownBandstand-isA-Person a owl:NamedIndividual , effortless-tow
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 795 .
+    effortless-towns:sortOrder 804 .
+
+effortless-towns:TownBandstand-isA-Building a owl:NamedIndividual , effortless-towns:Statements ;
+    erb:key "TownBandstand|isA|Building" ;
+    effortless-towns:statementId "TownBandstand|isA|Building" ;
+    effortless-towns:graph effortless-towns:town ;
+    effortless-towns:subject effortless-towns:Things-TownBandstand ;
+    effortless-towns:property effortless-towns:isA ;
+    effortless-towns:objectThing effortless-towns:Building ;
+    effortless-towns:isListed false ;
+    effortless-towns:isBuiltIn false ;
+    effortless-towns:isDetail false ;
+    effortless-towns:isStated false ;
+    effortless-towns:activationSeq 0 ;
+    effortless-towns:sortOrder 805 .
 
 effortless-towns:TownBandstand-isA-School a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "TownBandstand|isA|School" ;
@@ -42069,7 +42457,7 @@ effortless-towns:TownBandstand-isA-School a owl:NamedIndividual , effortless-tow
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 796 .
+    effortless-towns:sortOrder 806 .
 
 effortless-towns:TownBandstand-isA-Student a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "TownBandstand|isA|Student" ;
@@ -42083,7 +42471,7 @@ effortless-towns:TownBandstand-isA-Student a owl:NamedIndividual , effortless-to
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 797 .
+    effortless-towns:sortOrder 807 .
 
 effortless-towns:TownBandstand-isA-Teacher a owl:NamedIndividual , effortless-towns:Statements ;
     erb:key "TownBandstand|isA|Teacher" ;
@@ -42097,7 +42485,7 @@ effortless-towns:TownBandstand-isA-Teacher a owl:NamedIndividual , effortless-to
     effortless-towns:isDetail false ;
     effortless-towns:isStated false ;
     effortless-towns:activationSeq 0 ;
-    effortless-towns:sortOrder 798 .
+    effortless-towns:sortOrder 808 .
 
 # === Individuals: Stops ===
 
@@ -42333,7 +42721,7 @@ effortless-towns:emptySchool a owl:NamedIndividual , effortless-towns:StreetFeat
     erb:key "emptySchool" ;
     effortless-towns:streetFeatureId "emptySchool" ;
     effortless-towns:label "The EMPTY sign" ;
-    effortless-towns:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
+    effortless-towns:description "A building nobody attends (an empty building; a school is a building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
     effortless-towns:streetFeatureGroup effortless-towns:schools ;
     effortless-towns:switchField "StreetEmptySchoolIsOn" ;
     effortless-towns:requiresProperty "attends" ;
@@ -42439,12 +42827,21 @@ effortless-towns:Person a owl:NamedIndividual , effortless-towns:Things ;
     effortless-towns:sortOrder 8 ;
     effortless-towns:isCarried false .
 
+effortless-towns:Building a owl:NamedIndividual , effortless-towns:Things ;
+    erb:key "Building" ;
+    effortless-towns:thingId "Building" ;
+    effortless-towns:label "Building" ;
+    effortless-towns:kind_Things "class" ;
+    effortless-towns:sortOrder 9 ;
+    effortless-towns:isCarried false .
+
 effortless-towns:School a owl:NamedIndividual , effortless-towns:Things ;
     erb:key "School" ;
     effortless-towns:thingId "School" ;
     effortless-towns:label "School" ;
     effortless-towns:kind_Things "class" ;
-    effortless-towns:sortOrder 9 ;
+    effortless-towns:sortOrder 10 ;
+    effortless-towns:subClassOf "Building" ;
     effortless-towns:isCarried false .
 
 effortless-towns:Student a owl:NamedIndividual , effortless-towns:Things ;
@@ -42452,7 +42849,7 @@ effortless-towns:Student a owl:NamedIndividual , effortless-towns:Things ;
     effortless-towns:thingId "Student" ;
     effortless-towns:label "Student" ;
     effortless-towns:kind_Things "class" ;
-    effortless-towns:sortOrder 10 ;
+    effortless-towns:sortOrder 11 ;
     effortless-towns:subClassOf "Person" ;
     effortless-towns:isCarried false ;
     effortless-towns:badge "student" .
@@ -42462,7 +42859,8 @@ effortless-towns:Teacher a owl:NamedIndividual , effortless-towns:Things ;
     effortless-towns:thingId "Teacher" ;
     effortless-towns:label "Teacher" ;
     effortless-towns:kind_Things "class" ;
-    effortless-towns:sortOrder 21 ;
+    effortless-towns:sortOrder 22 ;
+    effortless-towns:subClassOf "Person" ;
     effortless-towns:isCarried true .
 
 effortless-towns:Bandstand a owl:NamedIndividual , effortless-towns:Things ;
@@ -42470,7 +42868,8 @@ effortless-towns:Bandstand a owl:NamedIndividual , effortless-towns:Things ;
     effortless-towns:thingId "Bandstand" ;
     effortless-towns:label "Bandstand" ;
     effortless-towns:kind_Things "class" ;
-    effortless-towns:sortOrder 22 ;
+    effortless-towns:sortOrder 23 ;
+    effortless-towns:subClassOf "Building" ;
     effortless-towns:isCarried true .
 
 # === Individuals: TownTemplates ===
@@ -42641,6 +43040,36 @@ effortless-towns:class-stated a owl:NamedIndividual , effortless-towns:TownTexts
     erb:key "class-stated" ;
     effortless-towns:townTextId "class-stated" ;
     effortless-towns:text "Stated. Click to take the statement back." .
+
+effortless-towns:fact-trash a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "fact-trash" ;
+    effortless-towns:townTextId "fact-trash" ;
+    effortless-towns:text "Take this fact back" .
+
+effortless-towns:fact-add-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "fact-add-title" ;
+    effortless-towns:townTextId "fact-add-title" ;
+    effortless-towns:text "Add a fact" .
+
+effortless-towns:fact-add-who a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "fact-add-who" ;
+    effortless-towns:townTextId "fact-add-who" ;
+    effortless-towns:text "Who" .
+
+effortless-towns:fact-add-link a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "fact-add-link" ;
+    effortless-towns:townTextId "fact-add-link" ;
+    effortless-towns:text "Is" .
+
+effortless-towns:fact-add-whom a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "fact-add-whom" ;
+    effortless-towns:townTextId "fact-add-whom" ;
+    effortless-towns:text "Whom" .
+
+effortless-towns:fact-add-go a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "fact-add-go" ;
+    effortless-towns:townTextId "fact-add-go" ;
+    effortless-towns:text "Add this fact" .
 
 effortless-towns:class-concluded a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "class-concluded" ;

@@ -51,6 +51,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 定義済みの属性。 | _The individual's row in Things._ |
+| Is Asserted | 空文字列とき真。 | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 定義済みの属性。 | _The individual's row in Things._ |
 | Is Asserted | 空文字列とき真。 | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -247,7 +253,7 @@ _ƒ は計算列を示します。_
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -296,6 +302,7 @@ _ƒ は計算列を示します。_
 
 - **thing**は**portrait**を 1 件参照できます
 - **person**は**thing**をちょうど 1 件参照します
+- **building**は**thing**をちょうど 1 件参照します
 - **school**は**thing**をちょうど 1 件参照します
 - **student**は**thing**をちょうど 1 件参照します
 - **teacher**は**thing**をちょうど 1 件参照します
@@ -330,6 +337,8 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - thingは labelおよびsort order を持た**なければなりません**。
 - personは「thing」をちょうど 1 件参照し**なければなりません**。
 - personは 「Asserted」であるかどうかを記録し**なければなりません**。
+- buildingは「thing」をちょうど 1 件参照し**なければなりません**。
+- buildingは 「Asserted」であるかどうかを記録し**なければなりません**。
 - schoolは「thing」をちょうど 1 件参照し**なければなりません**。
 - schoolは 「Asserted」であるかどうかを記録し**なければなりません**。
 - studentは「thing」をちょうど 1 件参照し**なければなりません**。

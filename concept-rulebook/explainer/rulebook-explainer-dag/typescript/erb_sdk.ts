@@ -235,6 +235,38 @@ export function loadPersonRows(file: string): PersonRow[] {
 }
 
 // =============================================================================
+// BUILDING TABLE
+// The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row.
+// =============================================================================
+
+/** A row in the Building table. */
+export interface BuildingRow {
+  /** The individual (its ThingId). */
+  building_id: string;
+  /** The individual's row in Things. */
+  thing: string;
+  /** True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand. */
+  is_asserted: boolean;
+  _erb_errors?: Record<string, string>;
+}
+
+const buildingFieldTypes: Record<string, FieldType> = {
+  building_id: "string",
+  thing: "string",
+  is_asserted: "bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeBuilding(tc: BuildingRow): BuildingRow {
+  return tc;
+}
+
+/** Reads Building rows from a JSON array file. */
+export function loadBuildingRows(file: string): BuildingRow[] {
+  return loadRows(file, { fields: buildingFieldTypes }) as unknown as BuildingRow[];
+}
+
+// =============================================================================
 // SCHOOL TABLE
 // The class School: one row per individual that belongs to it. Its label and place are its ERBTables row.
 // =============================================================================
@@ -1024,7 +1056,7 @@ export const calculatedFieldCount = 2;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 15, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 16, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -1043,6 +1075,13 @@ export const erbTables: TableSpec[] = [
     columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_favorite_color: "hasFavoriteColor", has_address: "hasAddress", is_juggler: "isJuggler" },
     stored: ["person_id", "thing", "is_asserted", "has_favorite_color", "has_address", "is_juggler"],
     compute: (row: any) => computePerson(row as PersonRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Building", file: "building", rulebookRows: 0, fields: buildingFieldTypes,
+    columns: { building_id: "BuildingId", thing: "Thing", is_asserted: "IsAsserted" },
+    stored: ["building_id", "thing", "is_asserted"],
+    compute: (row: any) => computeBuilding(row as BuildingRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
@@ -1166,14 +1205,14 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 21, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 22, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", badge: "Badge", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "is_carried", "badge", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 126, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 129, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

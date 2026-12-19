@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Un attribut défini. | _The individual's row in Things._ |
+| Is Asserted | Vrai lorsque une chaîne vide. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Un attribut défini. | _The individual's row in Things._ |
 | Is Asserted | Vrai lorsque une chaîne vide. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ signale une colonne calculée._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ signale une colonne calculée._
 
 - un **thing** peut référencer un **portrait**
 - un **person** référence exactement un **thing**
+- un **building** référence exactement un **thing**
 - un **school** référence exactement un **thing**
 - un **student** référence exactement un **thing**
 - un **teacher** référence exactement un **thing**
@@ -331,6 +338,8 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un thing **doit** avoir un label et un sort order.
 - Un person **doit** référencer exactement un thing.
 - Un person **doit** consigner si il est asserted.
+- Un building **doit** référencer exactement un thing.
+- Un building **doit** consigner si il est asserted.
 - Un school **doit** référencer exactement un thing.
 - Un school **doit** consigner si il est asserted.
 - Un student **doit** référencer exactement un thing.

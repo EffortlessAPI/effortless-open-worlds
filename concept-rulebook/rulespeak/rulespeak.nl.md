@@ -52,6 +52,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Een gedefinieerd attribuut. | _The individual's row in Things._ |
+| Is Asserted | Waar wanneer een lege tekenreeks. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Een gedefinieerd attribuut. | _The individual's row in Things._ |
 | Is Asserted | Waar wanneer een lege tekenreeks. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -248,7 +254,7 @@ _ƒ markeert een berekende kolom._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -297,6 +303,7 @@ _ƒ markeert een berekende kolom._
 
 - een **thing** kan naar één **portrait** verwijzen
 - een **person** verwijst naar precies één **thing**
+- een **building** verwijst naar precies één **thing**
 - een **school** verwijst naar precies één **thing**
 - een **student** verwijst naar precies één **thing**
 - een **teacher** verwijst naar precies één **thing**
@@ -331,6 +338,8 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een thing **moet** een label en een sort order hebben.
 - Een person **moet** naar precies één thing verwijzen.
 - Een person **moet** vastleggen of het is asserted.
+- Een building **moet** naar precies één thing verwijzen.
+- Een building **moet** vastleggen of het is asserted.
 - Een school **moet** naar precies één thing verwijzen.
 - Een school **moet** vastleggen of het is asserted.
 - Een student **moet** naar precies één thing verwijzen.

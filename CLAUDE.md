@@ -219,10 +219,25 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   individual, in words, and the write is undone. A class is added with `explainer.classNamed` (`{ op: 'class', label, subClassOf }` of
   `/api/town/edit`; the conversation's `add_class`, with `kind_of`): a `Things` row of `Kind` `class`, `IsCarried` true, exactly the row a
   town file's class is laid as, so it goes out in the town's file again, is a chip on every card, a node on the graph, a class in the OWL and a
-  field of the tables, and the Subclass rule reads its `SubClassOf` on every engine. The street draws nothing for it: somebody who is one and
-  a Person is a person, and a thing that is only one is listed "In town, not drawn". A name typed for the object of "is a" is a class there is
+  field of the tables, and the Subclass rule reads its `SubClassOf` on every engine. What the street does with whoever is one is the next rule but one (a Person, a School, a Building, or unknown). A name typed for the object of "is a" is a class there is
   (by name or id, whatever the case), never a newcomer. `node --test testing/app/discuss.test.mjs` and `testing/tables/tables-engines.test.mjs`
   (the three engines on a town with a class added) hold it.
+- **The street draws a Person, a School and a Building, each only once the town concludes it; everything else is unknown** (owner,
+  2026-12-19: "we should be able to make the person, school, building the main things that the UI can handle. If it is not any of those
+  things - then it's unknown - but as soon as one of those things can be concluded, then it should show that thing in a house, or as a
+  school or building"; asked whether somebody with a spouse and nothing that concludes Person is in a house: "Unknown until concluded").
+  `Building` is a class of the platform (`Things`), `School` is a kind of it (`SubClassOf`), and Empty building is defined over Building
+  (`ClassDefinitions`: "Buildings are what are empty. And schools are buildings"; its pick needs the Subclass rule, a `PickLinks` row).
+  The street reads `isA` from `/api/town` and guesses nothing: `School` is a school, `Building` that is no School a building beside the
+  schools (named for its narrower class: Library), `Person` or `Student` somebody in a house, and anything else waits in the list of
+  unknowns, whatever is said of it. So a class says what it is a kind of: a town file's class has `subClassOf` (Teacher: Person;
+  Bandstand: Building), and a class anybody adds is a kind of the class `__meta__` `new-class-kind-of` names (Person: "If the isA thing
+  is not a building, then it is a person") unless it is said to be a kind of Building. The Subclass rule concludes the rest, on every
+  engine. Never make the street decide what a thing of an unfamiliar class is, and never draw as a person somebody nothing concludes is one.
+- **The platform's own classes are the build's, in every town** (2026-12-19; `layTownInto` in `app/lib/laytown.mjs`): a town laid over
+  the build (a house opened, a copy handed its town, the tests' fixture) gets this build's rows of `Things` for the classes no town
+  brought (`Kind` class, `IsCarried` not true), whatever its own rows say of them and whether or not it has them, as a town file does.
+  A town saved before the platform had Building is laid with it, and with School as a kind of it.
 - **The street is the first page on it** (`app/public/v2/street/`, served at `/v2/street/`; it was a page of the
   hand-written model's folder until this date). `plan.js` asks which links hold and who is of which class; it may name
   a property or a class (it is a page made for this town), never a table.

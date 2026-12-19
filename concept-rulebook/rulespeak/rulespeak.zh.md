@@ -51,6 +51,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 一个已定义的属性。 | _The individual's row in Things._ |
+| Is Asserted | 当空字符串时为真。 | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 一个已定义的属性。 | _The individual's row in Things._ |
 | Is Asserted | 当空字符串时为真。 | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
@@ -247,7 +253,7 @@ _ƒ 表示计算列。_
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -296,6 +302,7 @@ _ƒ 表示计算列。_
 
 - **thing**可引用一个**portrait**
 - **person**恰好引用一个**thing**
+- **building**恰好引用一个**thing**
 - **school**恰好引用一个**thing**
 - **student**恰好引用一个**thing**
 - **teacher**恰好引用一个**thing**
@@ -329,6 +336,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - thing**必须**具有label且sort order。
 - person**必须**恰好引用一个“thing”。
 - person**必须**记录其是“Asserted”与否。
+- building**必须**恰好引用一个“thing”。
+- building**必须**记录其是“Asserted”与否。
 - school**必须**恰好引用一个“thing”。
 - school**必须**记录其是“Asserted”与否。
 - student**必须**恰好引用一个“thing”。

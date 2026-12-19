@@ -227,8 +227,11 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   const notAClass = (text) => new Error(`"${text}" is not a class of this town. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
 
   // A class a reader adds: a row like the ones a town file brings (townfile.mjs: Kind class, carried with the town, and so written into its
-  // file again), optionally a kind of another class (SubClassOf, which the Subclass rule reads). Somebody is stated to be one like any
-  // other class. A name that is taken, by a class or by somebody in town, is refused.
+  // file again), a kind of another class (SubClassOf, which the Subclass rule reads). Somebody is stated to be one like any other class.
+  // A class that is not said to be a kind of anything is a kind of the class the rulebook names for that (__meta__ new-class-kind-of:
+  // Person. Owner, 2026-12-19: "If the isA thing is not a building, then it is a person"): the street draws a person, a school and a
+  // building, each once it is concluded, so a Mechanic is somebody in a house because a Mechanic is a kind of Person, and a Library is a
+  // building because it was said to be a kind of Building. A name that is taken, by a class or by somebody in town, is refused.
   function classNamed(label, { subClassOf = null } = {}) {
     const name = String(label ?? '').trim();
     if (!name) throw new Error('A class needs a name');
@@ -237,10 +240,11 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this town`);
     const taken = ws.rows('Things').find((thing) => thing.Label === name || thing.ThingId === id);
     if (taken) throw new Error(`${taken.Label} is somebody or something in town; a class cannot take the name`);
+    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
     let broader = null;
-    if (subClassOf != null && String(subClassOf).trim() !== '') {
-      broader = classSaid(subClassOf);
-      if (!broader) throw notAClass(subClassOf);
+    if (said != null) {
+      broader = classSaid(said);
+      if (!broader) throw notAClass(said);
     }
     const order = Math.max(0, ...ws.rows('Things').map((thing) => Number(thing.SortOrder) || 0)) + 1;
     return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });

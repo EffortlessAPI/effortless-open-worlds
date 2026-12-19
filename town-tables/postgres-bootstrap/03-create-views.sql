@@ -44,6 +44,7 @@ SELECT
   calc_individuals_name(t.individual_id) AS name,                               -- The individual's label, or its id when it has none.
   t.label,                                                                      -- Its rdfs:label.
   t.is_stated_bandstand,                                                        -- Stated to be a Bandstand (rdf:type).
+  t.is_stated_building,                                                         -- Stated to be a Building (rdf:type).
   t.is_stated_person,                                                           -- Stated to be a Person (rdf:type).
   t.is_stated_school,                                                           -- Stated to be a School (rdf:type).
   t.is_stated_student,                                                          -- Stated to be a Student (rdf:type).
@@ -69,15 +70,18 @@ SELECT
   calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- TRUE when this individual is what BigSchool is defined as.
   calc_individuals_big_school_student_count(t.individual_id) AS big_school_student_count,-- How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.
   calc_individuals_is_big_school_student(t.individual_id) AS is_big_school_student,-- TRUE when this individual is what BigSchoolStudent is defined as.
+  calc_individuals_subclass_is_on(t.individual_id) AS subclass_is_on,           -- Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.
+  calc_individuals_is_building_by_subclass(t.individual_id) AS is_building_by_subclass,-- TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.
+  calc_individuals_is_building(t.individual_id) AS is_building,                 -- TRUE when this individual is a Building: stated, or concluded.
   calc_individuals_empty_building_count(t.individual_id) AS empty_building_count,-- How many attends facts to it hold: what EmptyBuilding is defined by.
   calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
-  calc_individuals_subclass_is_on(t.individual_id) AS subclass_is_on,           -- Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.
+  calc_individuals_is_teacher(t.individual_id) AS is_teacher,                   -- TRUE when this individual is a Teacher: stated, or concluded.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
   calc_individuals_is_person(t.individual_id) AS is_person,                     -- TRUE when this individual is a Person: stated, or concluded.
-  calc_individuals_is_teacher(t.individual_id) AS is_teacher,                   -- TRUE when this individual is a Teacher: stated, or concluded.
   calc_individuals_is_bandstand_concluded(t.individual_id) AS is_bandstand_concluded,-- TRUE when this individual is a Bandstand and nobody stated it: a conclusion.
+  calc_individuals_is_building_concluded(t.individual_id) AS is_building_concluded,-- TRUE when this individual is a Building and nobody stated it: a conclusion.
   calc_individuals_is_person_concluded(t.individual_id) AS is_person_concluded, -- TRUE when this individual is a Person and nobody stated it: a conclusion.
   calc_individuals_is_school_concluded(t.individual_id) AS is_school_concluded, -- TRUE when this individual is a School and nobody stated it: a conclusion.
   calc_individuals_is_student_concluded(t.individual_id) AS is_student_concluded,-- TRUE when this individual is a Student and nobody stated it: a conclusion.
