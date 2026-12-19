@@ -345,3 +345,11 @@ html:not(.in-frame) .street-join-pop { right: 10px; }
 .facts-pop .add-row select:focus { outline: 2px solid #6aa6de; outline-offset: 0; }
 .facts-pop .add-go { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: #17635a; color: #fff; font: 700 16px/22px Figtree, system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
 .facts-pop .add-go:hover { background: #1d7a6f; }
+
+/* The picker under the clock: the speed, and the time of day (owner, 2026-12-19). */
+.clock-pop { position: absolute; top: 100%; right: 0; margin-top: 8px; padding: 6px; display: grid; gap: 5px; background: #fff; border: 1.5px solid #1c2a3a; border-radius: 12px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); z-index: 6; }
+.clock-pop[hidden] { display: none; }
+.cp-row { display: flex; gap: 4px; }
+.cp-row button { flex: 1; padding: 4px 8px; border: 1px solid #c9cfda; border-radius: 8px; background: #f6f7fb; color: #1c2a3a; font: 700 12px/16px Figtree, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.cp-row button:hover { background: #e9e6fb; }
+.cp-row button[aria-pressed="true"] { background: #4b32c3; border-color: #4b32c3; color: #fff; }

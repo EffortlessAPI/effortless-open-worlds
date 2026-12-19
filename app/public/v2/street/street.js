@@ -51,9 +51,9 @@
   let wordsClosed = true;             // the note starts closed (its ? in the corner opens it), and a town that says nothing about it has it closed (owner, 2026-12-16)
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
   let townPace = null;               // the speed the town last said (Reasoning.StreetSpeed): the day follows it when it changes
-  let plan = null, L = null, playing = true, level = 1, speed = 2, u = 0.05, day = 1, last = 0;
+  let plan = null, L = null, playing = true, paused = false, level = 2, speed = 2, u = 0.05, day = 1, last = 0;
   const DEFAULT_PACE = 2;          // the day starts at 2x, and a town that says no speed runs at it (owner, 2026-12-16: "the speed should be 2x by default")
-  const SPEEDS = [1, 2, 4, 10];    // the day starts at DEFAULT_PACE; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
+  const SPEEDS = [0.5, 1, 2, 5, 10];    // the day starts at DEFAULT_PACE; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   const fightClouds = new Map();     // 'a|b' -> the cloud over two siblings who are fighting
   let buses = [];                    // one per big school
@@ -1317,7 +1317,7 @@
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
-    if (playing && plan) {
+    if (playing && !paused && plan) {
       u = advance(u, dt, speed);
       // A new day: the children whose parents live apart are at one house or the other again, by chance.
       if (u >= 1) { u -= 1; day++; if (L && Object.keys(plan.shared).length) { layout(); drawStatic(); } }
@@ -1534,7 +1534,7 @@
       if (!fromAddress) { const next = townOff(); if (next.size !== off.size || [...next].some((id) => !off.has(id))) { off = next; renderSettings(); } }
       const closed = w.row.StreetNoteIsClosed !== false; if (closed !== wordsClosed) { wordsClosed = closed; seen = ''; }
       const pace = w.row.StreetSpeed;
-      if (pace !== townPace) { townPace = pace; level = pace == null ? SPEEDS.indexOf(DEFAULT_PACE) : Math.max(0, SPEEDS.indexOf(pace)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
+      if (pace !== townPace) { townPace = pace; level = pace == null ? SPEEDS.indexOf(DEFAULT_PACE) : (SPEEDS.includes(pace) ? SPEEDS.indexOf(pace) : SPEEDS.indexOf(1)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
     }
     const sig = JSON.stringify([view.individuals, view.links, view.isA, view.values, view.world]);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
@@ -1896,12 +1896,24 @@
     const b = $('wall-clock'), badge = $('clock-speed');
     b.dataset.level = String(level);
     b.dataset.speed = String(speed);
-    badge.hidden = speed === 1;
-    badge.textContent = `${speed}x`;
-    b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. Press for ${SPEEDS[(level + 1) % SPEEDS.length]}x.`);
+    b.dataset.paused = String(paused);
+    badge.hidden = speed === 1 && !paused;
+    badge.textContent = paused ? 'paused' : speed === 0.5 ? '½x' : `${speed}x`;
+    b.setAttribute('aria-label', `The time of day: ${paused ? 'paused' : `the day runs at ${speed}x`}. Press to pick the speed or the time of day.`);
+    for (const x of document.querySelectorAll('#clock-pop [data-speed]')) x.setAttribute('aria-pressed', String(x.dataset.speed === 'pause' ? paused : !paused && Number(x.dataset.speed) === speed));
   };
+  // The picker under the clock (owner, 2026-12-19): Pause, 0.5x, 1x, 2x, 5x, 10x, and Morning, Day, Evening, Night. A film pauses the day to talk about this
+  // moment, lets the night go by at half speed, and goes to a time of day; it never loops the town to cover a cut. Only a speed is the town's; a pause is not.
+  const WHEN = { morning: 0.05, day: 0.4, evening: 0.64, night: 0.86 };
+  const goTo = (at) => { u = at; paused = true; for (const p of people.values()) p.cur = null; setSpeed(); };
+  $('wall-clock').addEventListener('click', () => { $('clock-pop').hidden = !$('clock-pop').hidden; });
+  document.addEventListener('pointerdown', (e) => { if (!$('clock-pop').hidden && !e.target.closest('#clock-pop, #wall-clock')) $('clock-pop').hidden = true; });
+  for (const b of document.querySelectorAll('#clock-pop [data-speed]')) b.addEventListener('click', () => {
+    if (b.dataset.speed === 'pause') { paused = !paused; setSpeed(); return; }
+    paused = false; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed(); townPace = speed; patchWorld({ StreetSpeed: speed });
+  });
+  for (const b of document.querySelectorAll('#clock-pop [data-when]')) b.addEventListener('click', () => goTo(WHEN[b.dataset.when]));
   $('words-open').addEventListener('click', () => toggleWords(false));
-  $('wall-clock').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); townPace = speed; patchWorld({ StreetSpeed: speed }); });
   setSpeed();
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);
@@ -1910,10 +1922,12 @@
     setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
     asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
     speed: () => speed,
+    paused: () => paused,
+    pause(on = true) { paused = on; setSpeed(); },
     time: () => u,
-    setPace(x) { level = Math.max(0, SPEEDS.indexOf(x)); setSpeed(); },
+    setPace(x) { level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
     jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
-    resume() { playing = true; },
+    resume() { playing = true; paused = false; setSpeed(); },
     advance: (at, dt, sp = speed) => advance(at, dt, sp),
     where: (id, at = u) => where(id, at),
     fights: () => [...fightClouds.keys()],

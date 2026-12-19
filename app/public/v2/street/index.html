@@ -54,6 +54,10 @@
       </svg>
         <span id="clock-speed" class="clock-speed" hidden></span>
     </button>
+    <div id="clock-pop" class="clock-pop" role="group" aria-label="The speed and the time of day" hidden>
+      <div class="cp-row"><button type="button" data-speed="pause" title="Pause the day">⏸</button><button type="button" data-speed="0.5">½x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="2">2x</button><button type="button" data-speed="5">5x</button><button type="button" data-speed="10">10x</button></div>
+      <div class="cp-row"><button type="button" data-when="morning">Morning</button><button type="button" data-when="day">Day</button><button type="button" data-when="evening">Evening</button><button type="button" data-when="night">Night</button></div>
+    </div>
     </div>
     <!-- Whoever nothing is known about: no house, a list at the right side of the street (plan.unknowns), each opening their card. -->
     <aside id="unknowns" class="unknowns" aria-label="Unknowns" hidden></aside>

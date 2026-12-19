@@ -317,18 +317,18 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // The day has no line of controls over it (owner, 2026-12-13): a small clock in the corner tells the time, and pressing it slows the day down.
     assert.equal(await page.run(`document.querySelectorAll('.controls, #play, #ff, #clock, #when').length`), 0, 'no line of controls');
     const speedOf = () => page.run(`[street.speed(), document.getElementById('wall-clock').dataset.speed].join()`);
-    const press = () => page.run(`document.getElementById('wall-clock').click()`);
+    const pick = (x) => page.run(`document.querySelector('#clock-pop [data-speed="${x}"]').click()`);
     const badge = () => page.run(`(() => { const e = document.getElementById('clock-speed'); return e.hidden ? '' : e.textContent; })()`);
     assert.equal(await speedOf(), '2,2', 'it starts at 2x (owner, 2026-12-16: "the speed should be 2x by default")');
     assert.equal(await badge(), '2x', 'and says so beside the clock');
-    await press();
-    assert.equal(await speedOf(), '4,4', 'a press goes faster: 4x');
-    await press();
+    await pick(5);
+    assert.equal(await speedOf(), '5,5', 'the picker under the clock: 5x');
+    await pick(10);
     assert.equal(await speedOf(), '10,10', 'then 10x');
-    await press();
-    assert.equal(await speedOf(), '1,1', 'after the fastest it is back to 1x');
+    await pick(1);
+    assert.equal(await speedOf(), '1,1', '1x');
     assert.equal(await badge(), '', 'with nothing shown');
-    await press();
+    await pick(2);
     assert.equal(await speedOf(), '2,2', 'and then 2x again');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no other speed to choose');
     // The hands are the time of the day, and the pace is the town's (Reasoning.StreetSpeed): another visit runs at the speed the town says.
@@ -337,12 +337,12 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     await page.run(`street.setTime(0.3)`);                                      // 8:30
     await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
     assert.deepEqual(await page.run(`['hour-hand', 'minute-hand'].map((id) => document.getElementById(id).getAttribute('transform'))`), ['rotate(255)', 'rotate(180)'], 'the hour hand between eight and nine, the minute hand at the half hour');
-    await press();                                                              // 4x
+    await pick(5);
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
-    await townSpeed(4);
-    await page.until(`street.speed() === 4`, 'another visit runs at 4x: the town says so');
-    await press(); await press(); await press();                                // 10x, 1x and back to 2x
+    await townSpeed(5);
+    await page.until(`street.speed() === 5`, 'another visit runs at 5x: the town says so');
+    await pick(2);
     assert.equal(await speedOf(), '2,2');
     await townSpeed(2);
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');

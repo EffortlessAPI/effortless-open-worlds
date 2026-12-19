@@ -75,12 +75,12 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
 
     // the speed of the day is the town's too: it starts at 2x (owner, 2026-12-16), a press of the clock is 4x, and a browser that remembers nothing still runs at 4x
     await page.until(`window.street.speed() === 2`, 'the day starts at 2x');
-    await page.run(`document.getElementById('wall-clock').click()`);
-    await page.until(`window.street.speed() === 4`, '4x');
+    await page.run(`document.querySelector('#clock-pop [data-speed="5"]').click()`);
+    await page.until(`window.street.speed() === 5`, '5x');
     const until = async (f, what) => { for (let i = 0; i < 50; i++) { if (await f()) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(what); };
-    await until(async () => (await world(app)).StreetSpeed === 4, 'the town says the day goes by at 4x');
+    await until(async () => (await world(app)).StreetSpeed === 5, 'the town says the day goes by at 5x');
     await page.run(`localStorage.clear(); location.reload()`);
-    await page.until(`window.street && window.street.plan() && window.street.speed() === 4`, 'reloaded at 4x');
+    await page.until(`window.street && window.street.plan() && window.street.speed() === 5`, 'reloaded at 5x');
     // and a town that says no speed at all runs at 2x
     await set(app, { StreetSpeed: null });
     await page.until(`window.street.speed() === 2`, 'no speed said: 2x');
