@@ -699,11 +699,12 @@
     // left of the house (between the houses), its sign on a post. A house with no address, and every building (a building has none in the town), is on the main street.
     const streetOf = (address) => (address ? String(address).replace(/^\s*\d+[\w-]*\s+/, '').trim() : '');
     const mainStreet = streetOf((L.houses.find((h) => streetOf(h.address)) || {}).address) || 'Main St';
+    // The signs only explain the cross streets, so they are small and quiet (owner, 2026-12-19): 10 px, regular, no outline, a slim border.
     const sign = (px, dy, name, who, what) => {
-      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(40, Math.min(110, name.length * 6.2 + 12));
-      mk('rect', { class: 'lane-post', x: px - 1.5, y: 276 + dy, width: 3, height: 22, fill: '#6b5b4b' }, g);
-      mk('rect', { x: px - w / 2, y: 262 + dy, width: w, height: 15, rx: 3, fill: '#2f7d4f', stroke: '#fff', 'stroke-width': 1 }, g);
-      const t = mk('text', { x: px, y: 273 + dy, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#fff', 'font-weight': 700 }, g); t.textContent = trim(name, Math.floor(w / 6.2));
+      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(30, Math.min(90, name.length * 5.2 + 8));
+      mk('rect', { class: 'lane-post', x: px - 1, y: 274 + dy, width: 2, height: 20, fill: '#6b5b4b' }, g);
+      mk('rect', { x: px - w / 2, y: 264 + dy, width: w, height: 11, rx: 2, fill: '#4f8a68', stroke: '#e8efe9', 'stroke-width': 0.5 }, g);
+      const t = mk('text', { x: px, y: 272.4 + dy, 'text-anchor': 'middle', 'font-size': 7.5, fill: '#fff', 'font-weight': 400, 'stroke': 'none' }, g); t.textContent = trim(name, Math.floor(w / 5.2));
       mk('title', {}, g).textContent = `${name}: ${what}`;
     };
     sign(60, 0, mainStreet, 'main', 'the main street');
