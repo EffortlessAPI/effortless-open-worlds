@@ -135,10 +135,16 @@ town as tables is written by the platform") is how to work on it.
    the town through `/api/town`. No page of the app asks the hand-written model any more. Still its own: about thirty
    tests that set a town up through `/api/sdlaf/edit`, and the OWL that says the defined classes: both done the same
    day (items 2 and 3), and the model is deleted.
-   Known limits of what is done: on a published stage the tables have no Postgres (the app cannot make a database
-   there); a kind of fact added while the app runs costs one call to the catalog per engine, and has no page in the
-   explainer until the next build; each change to the town costs one run of the platform's Python (about 0.2 s) to
-   write the tables again; the panel no longer says how many conclusions each rule drew (the tables count by table).
+   Known limits of what is done: a kind of fact added while the app runs costs one call to the catalog per engine,
+   and has no page in the explainer until the next build; each change to the town costs one run of the platform's
+   Python (about 0.2 s) to write the tables again; the panel no longer says how many conclusions each rule drew (the
+   tables count by table: a count by rule is new fields of the tool's, and first a decision of what it counts when
+   two rules draw one conclusion together).
+   **The tables on Postgres on a published stage** (2026-12-18): they are a schema of the app's own database
+   (`town_tables`), so no database has to be made; held by a test with a role that may not make one, and seen in a
+   copy's container on all three engines. Not yet seen on a real stage (that needs a publish).
+   **Checked the same night**: every test file of the project, each alone (71 files); the stored rulebook graded on
+   five engines, 140,304 values each, all 100 (`run-talismans-towns-20261218-225900` in the platform's rulebook).
 2. **The defined classes in the OWL.** Done 2026-12-18 (`rulebook-to-ontology` v2026.12.18.2217): the stored
    rulebook's OWL says them (the OWL stop, the download, the build's `ontology/` file, the published namespace), the
    file read back is the same rows, a number edited in it is the town's setting, and HermiT holds the tables to the
