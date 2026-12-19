@@ -1274,7 +1274,8 @@
   async function explain() {
     const X = window.EffortlessExplainer;
     if (!X) return;                                 // the page was opened without the explainer's script: the marks stay, unopened
-    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right' }); explainerReady = true; } else X.enhanceCells(document);
+    // (a table link in the explainer's card opens its window: its own routing, left alone, leaves THIS page, and the profile with it)
+    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
     X.setRows((await api('GET', '/api/tables/rows')).rows);
   }
 
@@ -1592,7 +1593,7 @@
   // It goes with its Close, with Escape, or with a click anywhere outside it.
   document.addEventListener('pointerdown', (e) => {
     const pop = document.getElementById('person-pop');
-    if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail')) pop.close();
+    if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail, .dag-hovercard-shell, #effortless-explainer-modal')) pop.close();   // (the explainer's own card and window are drawn on the page, outside the profile: a press in them is theirs)
   }, true);
   document.addEventListener('keydown', (e) => { const pop = document.getElementById('person-pop'); if (e.key === 'Escape' && pop && pop.open) pop.close(); });
   function fillPop() {

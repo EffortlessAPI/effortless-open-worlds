@@ -79,3 +79,25 @@ test('on a card in a frame as small as the street\'s, a class that is worked out
     assert.match(stated, /stated/i, 'a stated class says it is stated');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "The help popups in the profile pages go away when we try to expand any explanation, because the profile goes away and the whole thing disappears."
+// The explainer's card is drawn on the page, outside the profile; a press inside it is the explainer's, and the profile stays.
+test('pressing inside the explainer\'s card, opened from a profile, does not close the profile', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 3 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}${CARD}`);
+  try {
+    await page.size(380, 520);
+    await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });
+    await showCard(page, 'BremenElementary');
+    const sel = `#person-pop .chip.defined[data-defined="BigSchool"] .why-icon`;
+    await page.until(`document.querySelector(${JSON.stringify(sel)}) && window.EffortlessExplainer`, 'the Big school chip');
+    const at = await page.run(centreOf(sel));
+    await page.hover(2, 2); await page.hover(at[0] - 12, at[1]); await page.hover(at[0], at[1]);
+    await page.until(cardShown, 'the explainer card');
+    const inCard = await page.run(`(() => { const r = document.querySelector('.dag-hovercard-shell .dag-hovercard').getBoundingClientRect(); return [r.left + r.width / 2, r.top + 20]; })()`);
+    await page.click(inCard[0], inCard[1]);
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(await page.run(`!!document.getElementById('person-pop')?.open`), true, 'the profile is still there after a press in the explainer');
+    assert.ok(await page.run(`!!document.querySelector('.dag-hovercard-shell, #effortless-explainer-modal:not(.hidden)')`), 'and so is the explanation');
+  } finally { await page.close(); app.stop(); }
+});
