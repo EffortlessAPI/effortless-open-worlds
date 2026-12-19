@@ -17,8 +17,8 @@ Three things to know:
 - **`unset DATABASE_URL` before loading a database.** The generated `reset-rulebook-db.sh` takes the address in
   `DATABASE_URL` in place of the one it is given as an argument. With that variable set in your shell, the script
   loads that database and not the one you named.
-- **The database is named for the folder**, `erb_<folder>` with hyphens as underscores. The app makes a second one
-  beside it for the town's tables (`erb_<folder>_tables`) the first time they are asked of Postgres.
+- **The database is named for the folder**, `erb_<folder>` with hyphens as underscores. The town's tables are in a
+  schema of it, `town_tables`, which the app makes the first time they are asked of Postgres.
 - **`./start.sh` takes port 43210** and stops whatever was listening there.
 
 **Tests that run from a clone** use databases of their own (`erb_<folder>_test`, made on first use) and temporary

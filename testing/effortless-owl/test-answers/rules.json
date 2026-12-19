@@ -6,6 +6,10 @@
     "is_enabled": true,
     "sort_order": 1,
     "is_addition": false,
+    "glyph": "\u21c4",
+    "pick_group": "family",
+    "axiom_column": "InverseLabel",
+    "is_required": true,
     "name": "Inverse"
   },
   {
@@ -15,6 +19,10 @@
     "is_enabled": true,
     "sort_order": 2,
     "is_addition": false,
+    "glyph": "\u2194",
+    "pick_group": "friends",
+    "axiom_column": "IsSymmetric",
+    "is_required": true,
     "name": "Symmetric"
   },
   {
@@ -24,6 +32,10 @@
     "is_enabled": true,
     "sort_order": 4,
     "is_addition": false,
+    "glyph": "\u2218",
+    "pick_group": "family",
+    "axiom_column": "ChainOf",
+    "is_required": false,
     "name": "Property chain"
   },
   {
@@ -33,6 +45,10 @@
     "is_enabled": true,
     "sort_order": 3,
     "is_addition": false,
+    "glyph": "\u21e5",
+    "pick_group": "school",
+    "axiom_column": "DomainClass, RangeClass",
+    "is_required": true,
     "name": "Domain and range"
   },
   {
@@ -42,6 +58,10 @@
     "is_enabled": true,
     "sort_order": 5,
     "is_addition": false,
+    "glyph": "\u22a5",
+    "pick_group": "family",
+    "axiom_column": "DisjointWith",
+    "is_required": false,
     "name": "Disjoint"
   },
   {
@@ -51,6 +71,10 @@
     "is_enabled": true,
     "sort_order": 6,
     "is_addition": true,
+    "glyph": "\u2282",
+    "pick_group": "family",
+    "axiom_column": "SubPropertyOf",
+    "is_required": false,
     "name": "Subproperty"
   },
   {
@@ -60,6 +84,10 @@
     "is_enabled": true,
     "sort_order": 7,
     "is_addition": true,
+    "glyph": "\u207a",
+    "pick_group": "family",
+    "axiom_column": "IsTransitive",
+    "is_required": false,
     "name": "Transitive"
   },
   {
@@ -69,6 +97,10 @@
     "is_enabled": true,
     "sort_order": 8,
     "is_addition": true,
+    "glyph": "\u2291",
+    "pick_group": "school",
+    "axiom_column": "SubClassOf",
+    "is_required": false,
     "name": "Subclass"
   }
 ]

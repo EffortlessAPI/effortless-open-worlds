@@ -310,7 +310,7 @@ class PostgresEngine {
 
   async status() {
     try {
-      const r = await this.pool.query("SELECT count(*)::int AS n FROM information_schema.views WHERE table_schema = 'public' AND table_name LIKE 'vw\\_%'");
+      const r = await this.pool.query("SELECT count(*)::int AS n FROM information_schema.views WHERE table_schema = current_schema() AND table_name LIKE 'vw\\_%'");
       if (r.rows[0].n === 0) return { ok: false, reason: `the database at ${this.databaseUrl} has no vw_* views; load it by building the project ${this.slug} (effortless build there)` };
       return { ok: true };
     } catch (e) {
@@ -322,7 +322,7 @@ class PostgresEngine {
   // from the database itself (never rebuilt from a naming rule).
   async mapping() {
     if (this.names) return this.names;
-    const cols = await this.pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'");
+    const cols = await this.pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = current_schema()");
     const byRelation = {};
     for (const { table_name, column_name } of cols.rows) (byRelation[table_name] ||= []).push(column_name);
     const relations = Object.keys(byRelation);
@@ -350,7 +350,7 @@ class PostgresEngine {
   // there, everything is mirrored again and the names are read again.
   sync() {
     this.queue = this.queue.catch(() => {}).then(async () => {
-      const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace");
+      const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = current_schema()::regnamespace");
       const ids = Object.fromEntries(there.rows.map((r) => [r.relname, r.id]));
       if (Object.entries(this.filled).some(([base, id]) => ids[base] !== id)) this.forget();
       const names = await this.mapping();
@@ -362,7 +362,7 @@ class PostgresEngine {
       // This is the cascade, made here because the rows are all this engine's: it can never fail on a key.
       const fks = (await this.pool.query(`SELECT c.relname AS child, p.relname AS parent FROM pg_constraint k
         JOIN pg_class c ON c.oid = k.conrelid JOIN pg_class p ON p.oid = k.confrelid
-        WHERE k.contype = 'f' AND c.relnamespace = 'public'::regnamespace AND c.oid <> p.oid`)).rows;
+        WHERE k.contype = 'f' AND c.relnamespace = current_schema()::regnamespace AND c.oid <> p.oid`)).rows;
       const tableOf = Object.fromEntries(Object.entries(names).filter(([, n]) => n).map(([t, n]) => [n.base, t]));
       const inSet = new Set(changed);
       for (let grew = true; grew;) {

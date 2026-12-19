@@ -137,8 +137,10 @@ test('a rulebook editor is launched where the app\'s own effortless command is o
   const app = await startApp({ engine: 'typescript', port: 43284, env: { RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, PATH: `${path.join(dir, 'bin')}:/usr/bin:/bin` } });
   try {
     await app.api('POST', '/api/editor/start?form=concept');
-    for (let i = 0; i < 40 && !fs.existsSync(path.join(dir, 'found')); i++) await sleep(100);
-    const found = fs.readFileSync(path.join(dir, 'found'), 'utf8').trim();
+    // (the shell makes the file before the command writes into it: wait for what it says, not for the file)
+    const said = () => (fs.existsSync(path.join(dir, 'found')) ? fs.readFileSync(path.join(dir, 'found'), 'utf8').trim() : '');
+    for (let i = 0; i < 40 && !said(); i++) await sleep(100);
+    const found = said();
     assert.match(found, /effortless$/, `the launcher finds the command (it found: ${found})`);
   } finally { app.stop(); }
 });

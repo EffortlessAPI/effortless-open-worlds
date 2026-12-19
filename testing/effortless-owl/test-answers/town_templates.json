@@ -32,7 +32,7 @@
   {
     "town_template_id": "ascii-town",
     "label": "ASCII Town",
-    "description": "A small town whose every face and building is a few lines of typewriter characters.",
+    "description": "A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.",
     "file": "ascii-town.town.json",
     "is_default": false,
     "is_random": false,

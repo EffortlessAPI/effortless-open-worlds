@@ -4,17 +4,17 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Fields Tested | 139914 |
-| Passed | 139914 |
+| Total Fields Tested | 140304 |
+| Passed | 140304 |
 | Failed | 0 |
 | Score | 100.0% |
-| Duration | 55s |
+| Duration | 54s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 54056 | 54056 | 100.0% |
+| Scalar (calculated) | 54446 | 54446 | 100.0% |
 | Lookup (INDEX/MATCH) | 78577 | 78577 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 7281 | 7281 | 100.0% |
 
@@ -63,6 +63,16 @@
 ### class_definitions
 
 - Fields: 3/3 (100.0%)
+- Computed columns: name
+
+### pick_groups
+
+- Fields: 4/4 (100.0%)
+- Computed columns: name
+
+### pick_links
+
+- Fields: 13/13 (100.0%)
 - Computed columns: name
 
 ### statements
@@ -127,7 +137,12 @@
 
 ### page_texts
 
-- Fields: 674/674 (100.0%)
+- Fields: 672/672 (100.0%)
+- Computed columns: name
+
+### town_texts
+
+- Fields: 365/365 (100.0%)
 - Computed columns: name
 
 ### engines
@@ -137,10 +152,20 @@
 
 ### rulebook_tools
 
-- Fields: 31/31 (100.0%)
+- Fields: 28/28 (100.0%)
 - Computed columns: name
 
 ### stops
+
+- Fields: 10/10 (100.0%)
+- Computed columns: name
+
+### street_feature_groups
+
+- Fields: 3/3 (100.0%)
+- Computed columns: name
+
+### street_features
 
 - Fields: 10/10 (100.0%)
 - Computed columns: name

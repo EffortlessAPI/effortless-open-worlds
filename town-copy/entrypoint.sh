@@ -4,10 +4,10 @@
 #   1. starts a Postgres of its own inside the container, a fresh cluster every time (a copy keeps nothing);
 #   2. makes and loads the database the app uses, from the image's own generated SQL, the way the project's
 #      build loads them (scripts/erb_project.py reset_db: `bash postgres-bootstrap/reset-rulebook-db.sh <url>`);
-#   3. if TOWN_FILE names a town (a rulebook JSON inside the container), lays it over the image's two rulebook files
+#   3. if TOWN_FILE names a town (a rulebook JSON inside the container), lays it over the image's rulebook file
 #      with the app's own function (tools/lay-town.mjs over app/lib/laytown.mjs), before the app starts;
-#   4. becomes the app: `node server.js` on 0.0.0.0:8080, on the database of step 2 (the app makes the one for the
-#      town's tables beside it, the first time they are asked of Postgres).
+#   4. becomes the app: `node server.js` on 0.0.0.0:8080, on the database of step 2 (the app makes a schema in it
+#      for the town's tables, the first time they are asked of Postgres).
 #
 # Every wait has an end, and anything that fails says what was expected and stops the container (exit 1): a copy that
 # is not whole does not start.

@@ -13,8 +13,10 @@
 // kept: it is a pure function of the fields. A part is made beside its place and moved there whole, so nobody ever
 // reads half of one.
 //
-// Postgres needs a database holding those tables. It is this app's own, beside the app's database and named for it
-// (<the app's database>_tables), copied from one loaded once for the fields (erb_town_tables_<name of the fields>).
+// Postgres needs those tables somewhere. They are in a schema of the app's own database (town_tables), loaded by the
+// tables' generated reset script the first time Postgres is asked for these fields, and again when the fields change
+// or the database was made again under the app. The schema says which fields it holds (its comment). The app makes no
+// database: a published stage's role has its one database and may make no other.
 //
 // What the engines say is read through the tables' own ERBFactSources and ERBCheckSources rows (which table and field
 // hold each kind of fact) and their Schema rows (which column is which property): no table of the tables is named here.
@@ -34,14 +36,23 @@ const isTable = (t) => t && typeof t === 'object' && Array.isArray(t.schema);
 // What the tables' fields say, as one name: every table's fields with their formulas, and nothing of the rows.
 const fieldsHash = (model) => crypto.createHash('sha256')
   .update(JSON.stringify(Object.entries(model).filter(([, t]) => isTable(t)).map(([name, t]) => [name, t.schema]))).digest('hex');
-// A database beside another on the same server.
-const beside = (url, name) => { const u = new URL(url); u.pathname = `/${name}`; return u.toString(); };
 const nameOf = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
+// The schema of the app's database that holds the town's tables, and the same database with that schema the only one a
+// statement finds (what the URL asked of its connections already, a role, is kept). Written with %20, which psql reads too.
+const SCHEMA = 'town_tables';
+const inSchema = (url) => {
+  const u = new URL(url), had = u.searchParams.get('options');
+  const rest = [...u.searchParams].filter(([k]) => k !== 'options').map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
+  u.search = [...rest, `options=${encodeURIComponent(`${had ? `${had} ` : ''}-c search_path=${SCHEMA}`)}`].join('&');
+  return u.toString();
+};
 
 export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, effortless, databaseUrl, engineRows }) {
   const built = path.join(projectDir, 'town-tables');
   const compilerHome = path.join(projectDir, 'effortless-typescript');
-  const myDatabase = beside(databaseUrl, `${nameOf(databaseUrl)}_tables`);
+  const myDatabase = inSchema(databaseUrl);
+  let own = null;                 // the app's own database, for making the schema: one pool, opened when Postgres is first asked
+  let lookingAtSchema = null;     // the schema being looked at or made now
   let builtHash = null;
   const hashOfBuild = () => (builtHash ??= fieldsHash(JSON.parse(fs.readFileSync(path.join(built, RULEBOOK), 'utf8'))));
   let written = null;             // the tables as the platform wrote them for the rows as they are: { version, engine, promise }
@@ -106,57 +117,52 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
     return place;
   }
 
-  // The database of this app's tables: a copy of one loaded once for these fields by the generated reset script.
-  // A database server that does not let this app make a database (a published stage's: its role has its own database and no more) is said
-  // in words: the tables are computed there by the engines that need no database. Postgres's own codes: 42501 the role may not, 28000 and
-  // 28P01 it may not sign in to the server's own database, 3D000 there is no such database to sign in to.
-  const REFUSED = new Set(['42501', '28000', '28P01', '3D000']);
+  // The schema of this app's tables, holding the tables of these fields. Looked at every time Postgres is asked (one small
+  // question): a build's database step makes the app's database again under a running app, and the schema goes with it.
+  // Two apps on one database: the second waits for the first and finds what it made.
+  // A database that does not let this app make a schema says so (Postgres's code 42501), and that is said in words: the
+  // tables are computed there by the engines that need no database, and nothing is used in Postgres's place.
   async function database(h, sql) {
-    try { return await makeDatabase(h, sql); } catch (e) {
-      if (!REFUSED.has(e.code)) throw e;
-      throw new Error(`The town's tables cannot be computed by Postgres here: this site's database server does not let this app make the database they live in (${nameOf(myDatabase)}; it answered "${e.message}"). TypeScript and the rules compute the same tables.`);
-    }
+    while (lookingAtSchema) await lookingAtSchema.catch(() => {});
+    lookingAtSchema = schemaFor(h, sql);
+    try { await lookingAtSchema; } finally { lookingAtSchema = null; }
   }
-  async function makeDatabase(h, sql) {
-    const template = `erb_town_tables_${h.key.slice(0, 16)}`, mine = nameOf(myDatabase);
-    const admin = openPool({ connectionString: beside(databaseUrl, 'postgres'), max: 1, connectionTimeoutMillis: 8000 });
-    const there = async (name) => (await admin.query('SELECT 1 FROM pg_database WHERE datname = $1', [name])).rows.length > 0;
+  async function schemaFor(h, sql) {
+    const fields = h.key.slice(0, 16);
+    own ??= openPool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 8000 });
+    const holds = async () => (await own.query("SELECT obj_description(oid, 'pg_namespace') AS said FROM pg_namespace WHERE nspname = $1", [SCHEMA])).rows[0]?.said === fields;
+    if (await holds()) return;
+    const one = await own.connect();
     try {
-      if (!(await there(template))) {
-        // Loaded under a name of this process's own and given its name when whole: of two apps that load it at once, the second finds the first's.
-        const making = `${template}_making_${process.pid}`;
-        await admin.query(`DROP DATABASE IF EXISTS ${making} WITH (FORCE)`);
-        await admin.query(`CREATE DATABASE ${making}`);
-        try {
-          // The script loads the database its environment names before the one it is handed, and this app's environment names the app's own: it is told twice.
-          const target = beside(databaseUrl, making);
-          await run('bash', [path.join(sql, 'reset-rulebook-db.sh'), target], { cwd: sql, env: { ...process.env, DATABASE_URL: target }, timeout: 240000, maxBuffer: 64 * 1024 * 1024 });
-          if (!(await there(template))) await admin.query(`ALTER DATABASE ${making} RENAME TO ${template}`);
-        } catch (e) {
-          throw new Error(`the database of the town's tables could not be loaded: ${String(e.stderr || e.message).trim().split('\n').slice(-4).join(' ')}`);
-        } finally { await admin.query(`DROP DATABASE IF EXISTS ${making} WITH (FORCE)`); }
-      }
-      await admin.query(`DROP DATABASE IF EXISTS ${mine} WITH (FORCE)`);
-      // Two apps copying the same loaded database at one moment: the second waits its turn.
-      for (let tries = 1; ; tries++) {
-        try { await admin.query(`CREATE DATABASE ${mine} TEMPLATE ${template}`); break; }
-        catch (e) { if (e.code !== '55006' || tries >= 40) throw e; await new Promise((r) => setTimeout(r, 250)); }
-      }
-    } finally { await admin.end(); }
+      await one.query("SELECT pg_advisory_lock(hashtext('town_tables'))");
+      try {
+        if (await holds()) return;
+        await one.query(`DROP SCHEMA IF EXISTS ${SCHEMA} CASCADE`);
+        await one.query(`CREATE SCHEMA ${SCHEMA}`);
+        // The script loads the database its environment names before the one it is handed, and this app's environment names the app's own
+        // database with no schema: it is told twice.
+        try { await run('bash', [path.join(sql, 'reset-rulebook-db.sh'), myDatabase], { cwd: sql, env: { ...process.env, DATABASE_URL: myDatabase }, timeout: 240000, maxBuffer: 64 * 1024 * 1024 }); }
+        catch (e) { throw new Error(`the town's tables could not be loaded into the schema ${SCHEMA} of ${nameOf(databaseUrl)}: ${String(e.stderr || e.message).trim().split('\n').slice(-4).join(' ')}`); }
+        await one.query(`COMMENT ON SCHEMA ${SCHEMA} IS '${fields}'`);        // said last: a schema half loaded is never taken for a whole one
+      } finally { await one.query("SELECT pg_advisory_unlock(hashtext('town_tables'))").catch(() => {}); }
+    } catch (e) {
+      if (e.code !== '42501') throw e;
+      throw new Error(`The town's tables cannot be computed by Postgres here: this site's database does not let this app make the schema they live in (${SCHEMA} in ${nameOf(databaseUrl)}; it answered "${e.message}"). TypeScript and the rules compute the same tables.`);
+    } finally { one.release(); }
   }
 
   // What an engine needs before it can run the folder: its generated part, and for Postgres the database.
   function prepare(h, id) {
     if (!h.parts.has(id)) {
-      const making = (async () => {
-        if (id === 'typescript') await generate(h, 'effortless-typescript', path.join('dist', 'erb_sdk.js'), ['rulebook-to-typescript'], async (folder) => { compileEngine(folder, compilerHome); });
-        else if (id === 'owl') await generate(h, 'effortless-owl', path.join('src', 'manifest.json'), ['rulebook-to-owl']);
-        else if (id === 'postgres') await database(h, await generate(h, 'postgres-bootstrap', 'reset-rulebook-db.sh', ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(myDatabase)}`]));
+      const part = (async () => {
+        if (id === 'typescript') return generate(h, 'effortless-typescript', path.join('dist', 'erb_sdk.js'), ['rulebook-to-typescript'], async (folder) => { compileEngine(folder, compilerHome); });
+        if (id === 'owl') return generate(h, 'effortless-owl', path.join('src', 'manifest.json'), ['rulebook-to-owl']);
+        return generate(h, 'postgres-bootstrap', 'reset-rulebook-db.sh', ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`]);
       })();
-      h.parts.set(id, making);
-      making.catch(() => h.parts.delete(id));          // a making that failed is tried again by the next asker
+      h.parts.set(id, part);
+      part.catch(() => h.parts.delete(id));            // a making that failed is tried again by the next asker
     }
-    return h.parts.get(id);
+    return id === 'postgres' ? h.parts.get(id).then((sql) => database(h, sql)) : h.parts.get(id);
   }
 
   // The folder of the tables as they are now, with their rows laid for its engines.

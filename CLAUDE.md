@@ -153,21 +153,25 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   build's the folder is `town-tables/`; a kind of fact somebody adds is a new table, so any other set of fields gets
   `.run/tables-engine/<a name for what the fields say>/`, shared by every app started from this project, where each
   engine's part is made by the catalog the first time that engine is asked (it needs the `effortless` command and
-  the network) and moved into place whole. Postgres has a database of the app's own, `<the app's database>_tables`,
-  copied from one loaded once for the fields (`erb_town_tables_<name>`); the app makes it, no build step does. The
+  the network) and moved into place whole. Postgres holds them in a schema of the app's own database, `town_tables`,
+  loaded by the tables' generated reset script for the fields in use (the schema's comment says which); the app makes
+  it, no build step does. The
   engine is the request's (`X-ERB-Backend`), as for the stored rulebook. `GET /api/tables/facts`, `/rows` and `/view`
   answer from it; `POST /api/tables/conformance` compares the engines cell for cell by the harness's own rule.
   `node --test testing/tables/tables-engines.test.mjs` holds the three engines to each other after every kind of
   change; `testing/tables/tables-engine.test.mjs` holds the tables to the stored rulebook's own engine.
-- **Where the app may not make a database, Postgres says so and the other two engines carry the tables** (2026-12-18).
-  The tables' Postgres engine needs a database of its own beside the app's (`<the app's database>_tables`), which the
-  app makes. A published stage's role has its one database on a shared server and may make no other; asked for the
-  tables there, Postgres answered the bare `permission denied to create database`. `database()` in
-  `app/lib/tables-engine.mjs` now says which database it could not make and that TypeScript and the rules compute the
-  same tables; no other engine is ever used in its place. `node --test testing/tables/tables-need-a-database.test.mjs`
-  (a role that may not create a database). Still to do, and the platform's to decide: the tables' Postgres inside the
-  stage's own database (the generated SQL is written for a database of its own: its tables and views have the stored
-  rulebook's schema names beside them only by being elsewhere).
+- **The tables on Postgres are a schema of the app's own database, never a database of their own** (2026-12-18).
+  Until this date the app made a database beside its own (`<the app's database>_tables`, copied from a template per set
+  of fields). A published stage's role has its one database on a shared server and may make no other: asked for the
+  tables there, Postgres answered the bare `permission denied to create database`. Now `database()` in
+  `app/lib/tables-engine.mjs` makes the schema `town_tables` in the app's database and runs the tables' reset script
+  with that schema the only one a statement finds (`options=-c search_path=town_tables` on the address; the generated
+  SQL names no schema). It looks at the schema every time Postgres is asked: a build's database step makes the app's
+  database again under a running app, and the schema with it. The Postgres engine (`lib/engines.mjs`) asks about
+  `current_schema()`, never `public`. Where the app may not even make a schema, Postgres says so in words and names
+  TypeScript and the rules; no engine is ever used in another's place. The reset script and the catalog still need
+  `psql` and, for fields the build did not write, the `effortless` command: on a real stage that is not yet seen.
+  `node --test testing/tables/tables-need-a-database.test.mjs` (a role that may not create a database).
 - **Two things the three engines taught the tool, both fixed in `rulebook-to-ontology` (v2026.12.18.1236)**: the
   tables' `ERBTables` was keyed by `TableName`, so Postgres made up a key nothing could fill when rows were laid in
   (it is keyed by `ERBTableId` now, as every table it writes is keyed by an `...Id`); and "this value column says
@@ -303,7 +307,7 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   stored rulebook's rounds only (the tables' transitive rule is a closure).
 - **The copy's image carries the town's tables** (`town-copy/Dockerfile`, `Dockerfile.dockerignore`, `entrypoint.sh`):
   `town-tables/` is let in, its TypeScript is compiled while the image is built, ONE database is loaded (the app makes
-  the tables' own beside it), and the TypeScript compiler stays in the image (`effortless-typescript/node_modules`),
+  the tables' schema in it), and the TypeScript compiler stays in the image (`effortless-typescript/node_modules`),
   because a town handed to a copy may have kinds of fact the build's town has not: its tables then have other fields,
   and the app compiles the engine the catalog writes for them.
 - **The classes the stored rulebook defines are in its OWL, and held to HermiT** (`ClassDefinitions` rows; the tool's

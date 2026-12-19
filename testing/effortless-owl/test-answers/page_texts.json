@@ -1080,16 +1080,6 @@
     "name": "step-3-hint"
   },
   {
-    "page_text_id": "editor-heading-sdlaf",
-    "text": "The rulebook editor, on the model's rulebook",
-    "name": "editor-heading-sdlaf"
-  },
-  {
-    "page_text_id": "form-switch-sdlaf",
-    "text": "The town as a model",
-    "name": "form-switch-sdlaf"
-  },
-  {
     "page_text_id": "form-switch-tables",
     "text": "The town as tables",
     "name": "form-switch-tables"
@@ -1500,11 +1490,6 @@
     "name": "bar-nothing-unsaved"
   },
   {
-    "page_text_id": "bar-model-rows",
-    "text": "Save also writes the model's rulebook file: {count} of its rows follow these changes.",
-    "name": "bar-model-rows"
-  },
-  {
     "page_text_id": "bar-versions-link",
     "text": "All versions of the rulebook",
     "name": "bar-versions-link"
@@ -1540,19 +1525,9 @@
     "name": "bar-close"
   },
   {
-    "page_text_id": "jsonfile-heading-sdlaf",
-    "text": "The model's rulebook file",
-    "name": "jsonfile-heading-sdlaf"
-  },
-  {
     "page_text_id": "jsonfile-heading-ontology-live",
     "text": "The rulebook of the rows here",
     "name": "jsonfile-heading-ontology-live"
-  },
-  {
-    "page_text_id": "jsonfile-heading-sdlaf-live",
-    "text": "The model's rulebook of the rows here",
-    "name": "jsonfile-heading-sdlaf-live"
   },
   {
     "page_text_id": "jsonfile-show-saved",
@@ -1693,31 +1668,6 @@
     "page_text_id": "editor-unavailable-page",
     "text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.",
     "name": "editor-unavailable-page"
-  },
-  {
-    "page_text_id": "file-taken-model",
-    "text": "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.",
-    "name": "file-taken-model"
-  },
-  {
-    "page_text_id": "file-model-waiting-unsaved",
-    "text": "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.",
-    "name": "file-model-waiting-unsaved"
-  },
-  {
-    "page_text_id": "file-taken-model-unsaved",
-    "text": "{file} was saved from the model's rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save.",
-    "name": "file-taken-model-unsaved"
-  },
-  {
-    "page_text_id": "file-model-held-base",
-    "text": "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.",
-    "name": "file-model-held-base"
-  },
-  {
-    "page_text_id": "file-model-refused",
-    "text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}",
-    "name": "file-model-refused"
   },
   {
     "page_text_id": "hood-complete",
@@ -3368,5 +3318,45 @@
     "page_text_id": "home-house-deleted",
     "text": "House v{number} of {label} is deleted.",
     "name": "home-house-deleted"
+  },
+  {
+    "page_text_id": "editor-heading-tables",
+    "text": "The rulebook editor, on the town's tables",
+    "name": "editor-heading-tables"
+  },
+  {
+    "page_text_id": "file-taken-tables",
+    "text": "Rulebook v{number}: the town's tables were saved from their rulebook editor ({file}) and what they say was taken into the rulebook: {rows} of its rows changed.",
+    "name": "file-taken-tables"
+  },
+  {
+    "page_text_id": "file-tables-waiting-unsaved",
+    "text": "The town's tables were saved from their rulebook editor ({file}), but the town has changed here since the editor was handed it and there are unsaved changes, so the Save was not loaded by itself. Save or discard the changes here and it is taken in.",
+    "name": "file-tables-waiting-unsaved"
+  },
+  {
+    "page_text_id": "file-taken-tables-unsaved",
+    "text": "The town's tables were saved from their rulebook editor, which held the town as it is here, unsaved changes and all. Rows of the rulebook it changed: {rows}. Review them, then save.",
+    "name": "file-taken-tables-unsaved"
+  },
+  {
+    "page_text_id": "file-tables-held-base",
+    "text": "The town's tables were saved from their rulebook editor ({file}), but the editor was not handed rulebook v{number}, so loading its Save would undo what was saved since. Open the Rulebook stop again (the editor is handed the town as it is now) and make the change there.",
+    "name": "file-tables-held-base"
+  },
+  {
+    "page_text_id": "file-tables-refused",
+    "text": "The town's tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}",
+    "name": "file-tables-refused"
+  },
+  {
+    "page_text_id": "jsonfile-heading-tables",
+    "text": "The town's tables, as the build wrote them from version 1",
+    "name": "jsonfile-heading-tables"
+  },
+  {
+    "page_text_id": "jsonfile-heading-tables-live",
+    "text": "The town's tables, written from the rows here",
+    "name": "jsonfile-heading-tables-live"
   }
 ]

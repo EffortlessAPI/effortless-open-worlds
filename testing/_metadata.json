@@ -91,6 +91,20 @@
     ],
     "record_count": 3
   },
+  "pick_groups": {
+    "primary_key": "pick_group_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 4
+  },
+  "pick_links": {
+    "primary_key": "pick_link_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 13
+  },
   "statements": {
     "primary_key": "statement_id",
     "computed_columns": [
@@ -287,7 +301,14 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 674
+    "record_count": 672
+  },
+  "town_texts": {
+    "primary_key": "town_text_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 365
   },
   "engines": {
     "primary_key": "engine_id",
@@ -301,10 +322,24 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 31
+    "record_count": 28
   },
   "stops": {
     "primary_key": "stop_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 10
+  },
+  "street_feature_groups": {
+    "primary_key": "street_feature_group_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 3
+  },
+  "street_features": {
+    "primary_key": "street_feature_id",
     "computed_columns": [
       "name"
     ],
