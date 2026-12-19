@@ -193,6 +193,15 @@
     // A teacher goes to the school of the students they teach (owner, 2026-12-19: "Teachers always walk to school"): on foot, whatever the school's bus does.
     const teaches = new Map();
     if (draws('goToSchool')) for (const l of holds('teaches')) if (person.has(l.subject) && !attends.has(l.subject) && !teaches.has(l.subject) && attends.has(l.object)) teaches.set(l.subject, attends.get(l.object));
+    // Whoever is linked to a school or a building by any link at all (works at, plays at, ...) goes there by day, on foot, as a teacher goes to school (owner, 2026-12-19:
+    // "People linked to any building should walk there during the day"; "Why are you working on the streets before asterisk is walking to work?"). A person with a school
+    // of their own (attends, teaches) keeps it; the first link is the one that counts. The street names no property: a link whose other end is a school or a building is enough.
+    const works = new Map();
+    if (draws('goToSchool')) for (const l of town.links) {
+      if (!person.has(l.subject) || attends.has(l.subject) || teaches.has(l.subject) || works.has(l.subject)) continue;
+      if (schoolIds.has(l.object)) teaches.set(l.subject, l.object);
+      else if (buildingIds.has(l.object)) works.set(l.subject, l.object);
+    }
     const sizeField = String(definitions.find((d) => d.ClassDefinitionId === 'BigSchool')?.MinCountFrom || '').split('.').pop();
     const minSize = sizeField && world[sizeField] != null ? world[sizeField] : null;
     const schools = individuals.filter((p) => schoolIds.has(p.id)).map((s) => {
@@ -212,7 +221,7 @@
     const kindOf = new Map(individuals.filter((p) => buildingIds.has(p.id)).map((p) => [p.id, town.isA.filter((m) => m.individual === p.id && m.class !== 'Building' && m.class !== 'School').map((m) => classLabel.get(m.class) || m.class)]));
     const structures = individuals.filter((p) => schoolIds.has(p.id) || places.has(p.id)).map((p) => (schoolIds.has(p.id)
       ? { id: p.id, kind: 'school', label: p.label }
-      : { id: p.id, kind: 'building', label: p.label, types: kindOf.get(p.id) || [],
+      : { id: p.id, kind: 'building', label: p.label, types: kindOf.get(p.id) || [], workers: people.filter((q) => works.get(q.id) === p.id).map((q) => q.id),
         // Empty is the town's to say (`isA EmptyBuilding`: a building nobody attends), as it is for a school.
         empty: isEmpty.has(p.id) && shows('EmptyBuilding') && draws('emptySchool') }));
     const grades = valuesOf('hasGradeLevel');
