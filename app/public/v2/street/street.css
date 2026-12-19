@@ -88,6 +88,7 @@ text.address { font: 700 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; te
 /* At night the dark bar and flagpole of a school keep their edge against the dark lawn. */
 #street.night .school > rect:nth-of-type(2) { stroke: #7088b4; }
 #street.night .school > line { stroke: #9fb3d6; }
+#street.night .school .student-count { fill: #fff; }       /* the count over a school is dark ink: white on the dark sky */
 /* The links the town's graph beside the street asks for (a name or a predicate pointed at there, or lines marked with Ctrl-click),
    drawn as the graph draws them (style.css and sdlaf.css, the graph's own: .edge): a stated link a thin solid line, a concluded one dashed, a
    contradiction red, the words beside it in small type with a halo. A faint white halo keeps a line seen over the houses. */

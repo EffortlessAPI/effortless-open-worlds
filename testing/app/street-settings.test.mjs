@@ -421,3 +421,20 @@ test('the follows list has its rules as icons in the header: pointing at one lig
     await page.until(`document.querySelectorAll('#facts-pop .fact.follows').length === ${total}`, 'a click again lets them all back');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "The student counts over the schools need to be white at night." (dark ink on the dark sky was unreadable)
+test('the student count over a school is dark by day and white at night', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 12 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 12}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && window.street.plan()?.schools.length && document.querySelector('.student-count')`, 'a school with its count');
+    const fill = () => page.run(`getComputedStyle(document.querySelector('.student-count')).fill`);
+    await page.run(`street.setTime(0.4)`);
+    await page.until(`!document.getElementById('street').classList.contains('night')`, 'day');
+    assert.notEqual(await fill(), 'rgb(255, 255, 255)', 'dark by day');
+    await page.run(`street.setTime(0.95)`);
+    await page.until(`document.getElementById('street').classList.contains('night')`, 'night');
+    assert.equal(await fill(), 'rgb(255, 255, 255)', 'white at night');
+  } finally { await page.close(); app.stop(); }
+});
