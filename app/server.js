@@ -1195,9 +1195,20 @@ const discuss = createDiscuss({
       addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
       // A class the town did not have, optionally a kind of another class: the pages' own change (changeTown, op class).
       addClass: ({ name, kind_of }) => write(async () => {
-        await changeTown(req, [{ op: 'class', label: name, subClassOf: kind_of }]);
+        const was = explainer.classSaid(name);
+        // (a class there is already, with a kind named: that is the change the reader asked for, not a second class)
+        await changeTown(req, [was && kind_of != null ? { op: 'class', class: was.ThingId, subClassOf: kind_of } : { op: 'class', label: name, subClassOf: kind_of }]);
+        await townNow(req);          // the town is computed with the change in it: one it cannot be computed with is refused, and undone
         const made = explainer.classSaid(name), isA = ws.rows('Properties').find((p) => p.PropertyKind === 'type');
-        return `Added the class ${made.Label}${made.SubClassOf ? ` (a kind of ${ws.need('Things', made.SubClassOf).Label})` : ''}: say somebody is one with state_fact, property ${isA.PropertyId}, object ${made.Label}`;
+        const kind = made.SubClassOf ? ` a kind of ${ws.need('Things', made.SubClassOf).Label}` : ' a kind of nothing';
+        return was ? `${made.Label} is${kind} now` : `Added the class ${made.Label},${kind}: say somebody is one with state_fact, property ${isA.PropertyId}, object ${made.Label}`;
+      }),
+      // A class there is, changed: what it is a kind of (none: a kind of nothing), or its name in words.
+      changeClass: ({ class: cls, kind_of, label }) => write(async () => {
+        await changeTown(req, [{ op: 'class', class: cls, ...(kind_of !== undefined ? { subClassOf: /^(none|nothing)$/i.test(String(kind_of).trim()) ? null : kind_of } : {}), ...(label !== undefined ? { newLabel: label } : {}) }]);
+        await townNow(req);
+        const now = explainer.classSaid(label ?? cls);
+        return `${now.Label} is ${now.SubClassOf ? `a kind of ${ws.need('Things', now.SubClassOf).Label}` : 'a kind of nothing'} now`;
       }),
       addProperty: ({ label, type, applies_to, symmetric, transitive }) => write(async () => {
         const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
@@ -1433,7 +1444,11 @@ async function changeTown(req, ops) {
     } else if (op.op === 'class') {
       // A class the town did not have (explainer.classNamed: a row like the ones a town file brings, optionally a kind of another class);
       // somebody is then stated to be one like any other class.
-      explainer.classNamed(op.label, { subClassOf: op.subClassOf });
+      // A class there is already is changed (what it is a kind of, its name in words: explainer.changeClass), when the change says which.
+      const there = explainer.classSaid(op.class ?? op.label);
+      if (there && (op.subClassOf !== undefined || op.newLabel !== undefined)) explainer.changeClass(there.ThingId, { subClassOf: op.subClassOf, label: op.newLabel });
+      else if (op.class != null && !there) throw new Error(`"${op.class}" is not a class of this town`);
+      else explainer.classNamed(op.label, { subClassOf: op.subClassOf });
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
     } else if (op.op === 'rename') {
       const label = String(op.label ?? '').trim();

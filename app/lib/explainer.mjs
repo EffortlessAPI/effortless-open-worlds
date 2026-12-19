@@ -250,6 +250,37 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });
   }
 
+  // A class there is, changed: what it is a kind of (SubClassOf: another class, or none), and its name in words. Owner, 2026-12-19, three
+  // times in one evening: "I want to make Library a subclass of Building ... Why can't we do this?" (the conversation could only add a class).
+  // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no town
+  // brought) keep the place the build gives them: a town is laid with the build's rows for them, so a change here would be gone at the next
+  // opening, and it is refused in words in place of that.
+  function changeClass(said, { subClassOf, label } = {}) {
+    const cls = classSaid(said);
+    if (!cls) throw notAClass(said);
+    const changes = {};
+    if (subClassOf !== undefined) {
+      const none = subClassOf === null || String(subClassOf).trim() === '';
+      const broader = none ? null : classSaid(subClassOf);
+      if (!none && !broader) throw notAClass(subClassOf);
+      if (cls.IsCarried !== true) throw new Error(`${cls.Label} is one of the platform's own classes: what it is a kind of is the build's to say, and is the same in every town`);
+      for (let up = broader, steps = 0; up; up = up.SubClassOf ? ws.get('Things', up.SubClassOf) : null) {
+        if (up.ThingId === cls.ThingId) throw new Error(`${broader.Label} is already a kind of ${cls.Label}: ${cls.Label} cannot be a kind of it too`);
+        if (++steps > 100) throw new Error(`The classes above ${broader.Label} go round in a circle`);
+      }
+      changes.SubClassOf = broader ? broader.ThingId : null;
+    }
+    if (label !== undefined) {
+      const name = String(label ?? '').trim();
+      if (!name) throw new Error('A class needs a name');
+      const taken = ws.rows('Things').find((thing) => thing.Label === name && thing.ThingId !== cls.ThingId);
+      if (taken) throw new Error(`${name} is taken: ${taken.Kind === 'class' ? 'another class' : 'somebody or something in town'} has that name`);
+      changes.Label = name;
+    }
+    if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
+    return ws.patch('Things', cls.ThingId, changes);
+  }
+
   // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook
   // has no row for yet gets its rows, the fact joins the list and is switched on. next is
   // nextNumbers(), read before anything changed; it is moved on, so several facts can follow.
@@ -319,5 +350,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, classSaid, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, changeClass, classSaid, stateFact, nextNumbers, text };
 }

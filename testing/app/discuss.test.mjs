@@ -61,7 +61,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
       'what was done is listed, the one that failed as a failure, and the reading of the town is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 8 && /one town/.test(model.seen[0].body.system));
+    assert.ok(model.seen[0].body.tools.length === 9 && /one town/.test(model.seen[0].body.system));
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
@@ -112,6 +112,11 @@ test('what somebody is, is a class: a name that is no class is refused in words 
   const model = await fakeModel((req) => {
     const results = lastResults(req), ids = results.map((r) => r.tool_use_id);
     const said = req.messages[0].content;
+    if (/^CHANGE:/.test(said)) {
+      if (!results.length) return calls(use('k1', 'add_class', { name: 'Plumber', kind_of: 'Building' }));
+      if (ids.includes('k1')) return calls(use('k2', 'change_class', { class: 'Plumber', kind_of: 'none' }));
+      return says('Plumber is a kind of nothing.');
+    }
     if (/^Mr\. Carter is a mechanic/.test(said)) {
       if (!results.length) return calls(use('c1', 'state_fact', { subject: 'Mr. Carter', property: 'isA', object: 'Mechanic' }));
       refusal = results[0];
@@ -157,6 +162,21 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     const after = (await edit({ op: 'class', label: 'Plumber' }, { op: 'state', subject: 'Dax', property: 'isA', object: 'Plumber' })).view;
     assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a class added from a page, and somebody stated to be one');
     assert.equal(after.classes.find((c) => c.id === 'Plumber').subClassOf, 'Person', 'a class that is said to be a kind of nothing is a kind of Person (the rulebook says which: __meta__ new-class-kind-of)');
+    // A class there is already is CHANGED, not added again under another name (owner, 2026-12-19: "I want to make Library a subclass of
+    // Building ... Why can't we do this?"): from a page, and by the conversation, whose add_class with a kind named does the same.
+    const moved = (await edit({ op: 'class', class: 'Plumber', subClassOf: 'Building' })).view;
+    assert.equal(moved.classes.find((c) => c.id === 'Plumber').subClassOf, 'Building', 'what a class is a kind of is changed');
+    assert.ok(moved.isA.some((m) => m.individual === 'Dax' && m.class === 'Building' && m.concluded), 'and whoever is one is concluded to be of the other');
+    await assert.rejects(() => edit({ op: 'class', class: 'Mechanic', subClassOf: 'Mechanic' }), /cannot be a kind of it too/);
+    await assert.rejects(() => edit({ op: 'class', class: 'Mechanic', subClassOf: 'Nowhere' }), /Nowhere.*not a class/s);
+    await assert.rejects(() => edit({ op: 'class', class: 'School', subClassOf: 'Person' }), /platform's own/);
+    await assert.rejects(() => edit({ op: 'class', class: 'Gardener', subClassOf: 'Person' }), /Gardener.*not a class/s);
+    await edit({ op: 'class', class: 'Plumber', subClassOf: 'Person' });
+    const again = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'CHANGE: make Plumber a kind of Building, then of nothing' }] });
+    assert.deepEqual(again.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['change_class', false]], JSON.stringify(again.actions));
+    assert.match(again.actions[0].result, /Plumber is a kind of Building now/);
+    assert.match(again.actions[1].result, /Plumber is a kind of nothing now/);
+    assert.equal((await app.api('GET', '/api/town')).classes.find((c) => c.id === 'Plumber').subClassOf, null);
     // A class of places is a kind of Building, and what is one is concluded to be a building.
     const library = (await edit({ op: 'class', label: 'Library', subClassOf: 'Building' }, { op: 'join', label: 'Town Library' }, { op: 'state', subject: 'TownLibrary', property: 'isA', object: 'Library' })).view;
     assert.ok(library.isA.some((m) => m.individual === 'TownLibrary' && m.class === 'Building' && m.concluded && !m.stated), 'the town concludes that the library is a Building');
