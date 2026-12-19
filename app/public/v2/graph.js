@@ -75,7 +75,7 @@
   // out class:<id>, a setting setting:<the field of the world row>.
   const KINDS = {
     link: () => V.properties.filter((p) => p.PropertyKind === 'object').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'link', Property: p.PropertyId, Wording: p.Label, InverseWording: p.InverseWording ?? null, lineage: p.Lineage ?? null })),
-    value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer' })),
+    value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean' })),
     class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id)).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
     defined: () => V.definitions.map((d) => ({ FactPatternId: `class:${d.ClassDefinitionId}`, Kind: 'defined', Property: typeProperty().PropertyId, ObjectClass: d.ClassDefinitionId, Wording: typeProperty().Label, SwitchField: d.SwitchField ?? null, Badge: d.Badge ?? null, PickGroup: d.PickGroup ?? null, row: d })),
     switch: () => V.rules.map((r) => ({ FactPatternId: `rule:${r.RuleId}`, Kind: 'switch', Property: r.RuleId, Wording: r.Label, description: r.Explanation ?? '', on: r.IsEnabled === true, IsAddition: r.IsAddition === true, RuleGlyph: r.Glyph ?? null, PickGroup: r.PickGroup ?? null, AxiomColumn: r.AxiomColumn ?? null, IsRequired: r.IsRequired === true })),
@@ -1186,7 +1186,12 @@
         : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.at, f.at.concluded, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     // What they say of themselves: a box for each kind of value the town has, holding the current one. Typed in, it is stated; emptied, taken back.
-    for (const { p, value } of valuesOf(id)) lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${esc(`${row.label} ${p.Wording}`)}">`);
+    for (const { p, value } of valuesOf(id)) {
+      const label = esc(`${row.label} ${p.Wording}`);
+      // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.
+      if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
+      else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">`);
+    }
     const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([, chips]) => chips.length)]).filter(([, lines]) => lines.length)
       .map(([name, lines]) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">` +
         lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}</li>`).join('') + '</ul></section>').join('');
@@ -1293,7 +1298,7 @@
     const personCard = el.closest('.person');
     if (personCard && el.dataset.name !== undefined) return el.value.trim() ? edit([{ op: 'rename', id: personCard.dataset.id, label: el.value.trim() }]) : load();
     if (personCard && el.dataset.value) {
-      const text = el.value.trim(), was = el.dataset.was;
+      const text = el.type === 'checkbox' ? (el.checked ? 'true' : '') : el.value.trim(), was = el.dataset.was;
       if (text === was) return null;
       return edit(text === '' ? [{ op: 'unstate', subject: personCard.dataset.id, property: el.dataset.value, value: was }] : [{ op: 'state', subject: personCard.dataset.id, property: el.dataset.value, value: text }]);
     }

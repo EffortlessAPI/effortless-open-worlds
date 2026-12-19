@@ -57,3 +57,30 @@ test('the Town panel\'s header does not cover what is scrolled to the top of it'
     assert.ok(hits.length > 0 && hits.every(Boolean), `each pick scrolled to the top is what a click lands on (${hits})`);
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "The textboxes need to be better aligned - and boolean values need to be checkboxes." On a profile, every value a person says of themselves is a box in one column
+// (the same left edge, the same width), and a yes/no value (is juggler) is a tick box that states it when ticked and takes it back when cleared.
+test('a profile\'s values line up in one column, and a yes/no value is a tick box', async () => {
+  const { startApp } = await import('../her-app/lib.mjs');
+  const { openPage } = await import('./browser.mjs');
+  const { CARD, showCard, townOf, valueOf } = await import('./town.mjs');
+  const port = 43905, app = await startApp({ engine: 'typescript', port });
+  const page = await openPage(`http://127.0.0.1:${port}${CARD}`);
+  try {
+    await page.size(380, 700);
+    await showCard(page, 'Otto');
+    const boxes = await page.run(`[...document.querySelectorAll('#person-pop .person [data-value]')].map((i) => { const r = i.getBoundingClientRect(); return { p: i.dataset.value, type: i.type, left: Math.round(r.left), width: Math.round(r.width) }; })`);
+    assert.ok(boxes.length >= 4, `a box for each kind of value: ${JSON.stringify(boxes)}`);
+    assert.equal(boxes.find((b) => b.p === 'isJuggler')?.type, 'checkbox', 'is juggler is a tick box');
+    const texts = boxes.filter((b) => b.type !== 'checkbox');
+    assert.equal(new Set(boxes.map((b) => b.left)).size, 1, `every box starts at one left edge: ${JSON.stringify(boxes)}`);
+    assert.equal(new Set(texts.map((b) => b.width)).size, 1, `and the text boxes are one width: ${JSON.stringify(texts)}`);
+    await page.click(...(await page.run(`(() => { const r = document.querySelector('#person-pop [data-value="isJuggler"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`)));
+    for (let i = 0; i < 40 && valueOf(await townOf(app), 'Otto', 'isJuggler') !== true; i++) await new Promise((r) => setTimeout(r, 150));
+    assert.equal(valueOf(await townOf(app), 'Otto', 'isJuggler'), true, 'ticked, it is stated');
+    await page.until(`document.querySelector('#person-pop [data-value="isJuggler"]')?.checked === true`, 'and shown ticked');
+    await page.click(...(await page.run(`(() => { const r = document.querySelector('#person-pop [data-value="isJuggler"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`)));
+    for (let i = 0; i < 40 && valueOf(await townOf(app), 'Otto', 'isJuggler') !== null; i++) await new Promise((r) => setTimeout(r, 150));
+    assert.equal(valueOf(await townOf(app), 'Otto', 'isJuggler'), null, 'cleared, it is taken back');
+  } finally { await page.close(); app.stop(); }
+});
