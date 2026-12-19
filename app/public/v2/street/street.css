@@ -250,6 +250,12 @@ html.in-frame .unknowns { right: 54px; }
 .facts-head { position: sticky; top: -8px; display: flex; align-items: baseline; gap: 8px; margin: -8px -10px 4px; padding: 8px 10px 6px; background: #fff; border-bottom: 1px solid #e3e9ee; }
 .facts-head b { font-size: 14px; }
 .facts-head .ss-count { flex: 1; color: #62707d; font-size: 12px; }
+.facts-head .rule-chips { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+.facts-pop .rule-chip { min-width: 21px; height: 21px; padding: 0 5px; border: 1px solid #b6d4f2; border-radius: 6px; background: #eaf3fc; color: #1d4f82; font: 700 11px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.facts-pop .rule-chip:hover { border-color: #6aa6de; }
+.facts-pop .rule-chip.on { border-color: #6aa6de; background: #d6e8fa; color: #123f6e; box-shadow: inset 0 0 0 1px #6aa6de; }
+.facts-pop.lighting .fact { opacity: 0.4; }
+.facts-pop.lighting .fact.lit { opacity: 1; background: #e6f1fc; box-shadow: inset 0 0 0 1.5px #6aa6de; }
 .facts-pop .x { flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: #62707d; font: 700 15px/18px Figtree, system-ui, sans-serif; cursor: pointer; }
 .facts-pop .x:hover { background: #fbe4e0; color: #a8201a; }
 .facts-pop ul { list-style: none; margin: 0; padding: 0; }

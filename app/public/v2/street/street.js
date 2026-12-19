@@ -1689,6 +1689,7 @@
   // that takes the statement back; a line that follows says which rules conclude a fact of its kind, and a defined one what the class is.
   const FACTS = [['stated', 'stated-title', 'stated-tag'], ['follows', 'inferences-title', 'concluded-tag'], ['defined', 'defined-title', 'defined-tag']];
   let factsOpen = null, factsNow = null, hoverFact = null, factsByHover = false, factsTimer = null;
+  const ruleFilter = new Set();      // rules whose conclusions the follows list is kept to (their icons in its header)
   const pinned = new Set();
   const factOf = (key) => { for (const [kind] of FACTS) { const f = factsNow?.[kind].find((x) => x.key === key); if (f) return { ...f, list: kind }; } return null; };
   function drawFacts() {
@@ -1708,12 +1709,16 @@
     put(bar, FACTS.map(([kind, title, tag]) => `<button type="button" class="fact-count ${kind}${factsOpen === kind ? ' open' : ''}" data-facts="${kind}" aria-expanded="${factsOpen === kind}" title="${esc(words(title))}"><b>${factsNow[kind].length}</b> ${esc(words(tag))}</button>`).join(''));
     box.hidden = !factsOpen;
     if (factsOpen) {
-      const [kind, title] = FACTS.find((x) => x[0] === factsOpen), rows = factsNow[kind];
+      const [kind, title] = FACTS.find((x) => x[0] === factsOpen), all = factsNow[kind];
+      const used = kind === 'follows' ? [...new Map(all.flatMap((f) => f.rules).map((r) => [r.id, r])).values()] : [];
+      for (const id of [...ruleFilter]) if (!used.some((r) => r.id === id)) ruleFilter.delete(id);
+      const rows = kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all;
+      const chips = used.length > 1 ? `<span class="rule-chips">${used.map((r) => `<button type="button" class="rule-chip${ruleFilter.has(r.id) ? ' on' : ''}" data-rule-filter="${esc(r.id)}" aria-pressed="${ruleFilter.has(r.id)}" title="${esc(`${r.label}: ${r.explanation}`)}">${esc(r.glyph || r.label)}</button>`).join('')}</span>` : '';
       const by = (f) => (kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
-      put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span><button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
-        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
+      put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
+        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
           `${kind === 'stated' ? `<button type="button" class="x" data-unstate="${esc(f.key)}" title="${esc(words('class-stated'))}" aria-label="${esc(words('class-stated'))}">×</button>` : ''}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
           : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
     }
@@ -1734,12 +1739,18 @@
   $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
   $('facts-pop').addEventListener('click', (e) => {
     if (e.target.closest('[data-facts-close]')) { factsOpen = null; factsByHover = false; hoverFact = null; return renderFacts(); }
+    const rc = e.target.closest('[data-rule-filter]');
+    if (rc) { const id = rc.dataset.ruleFilter; if (ruleFilter.has(id)) ruleFilter.delete(id); else ruleFilter.add(id); return renderFacts(); }
     const un = e.target.closest('[data-unstate]');
     if (un) { const f = factOf(un.dataset.unstate); return f ? act([Tools.unstateOp(f)]) : undefined; }
     const li = e.target.closest('[data-fact]'); if (!li) return undefined;
     if (pinned.has(li.dataset.fact)) pinned.delete(li.dataset.fact); else pinned.add(li.dataset.fact);
     return renderFacts();
   });
+  // A rule's icon pointed at lights the conclusions it drew (a class on the lines, so the list is not drawn again under the pointer).
+  const lightRule = (id) => { const box = $('facts-pop'); box.classList.toggle('lighting', !!id); for (const li of box.querySelectorAll('.fact')) li.classList.toggle('lit', !!id && (li.dataset.rules || '').split(' ').includes(id)); };
+  $('facts-pop').addEventListener('pointerover', (e) => lightRule(e.target.closest?.('[data-rule-filter]')?.dataset.ruleFilter ?? null));
+  $('facts-pop').addEventListener('pointerleave', () => lightRule(null));
   $('facts-pop').addEventListener('pointerover', (e) => { const key = e.target.closest?.('[data-fact]')?.dataset.fact ?? null; if (key !== hoverFact) { hoverFact = key; drawFacts(); } });
   $('facts-pop').addEventListener('pointerleave', () => { if (hoverFact) { hoverFact = null; drawFacts(); } });
   // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the town keeps are

@@ -392,3 +392,32 @@ test('the follows list does not move when its lines are pointed at; a click open
     assert.equal(await page.run(`getComputedStyle(document.querySelector('#facts-pop .fact.pinned .f-why')).display`), 'block', 'its explanation is shown');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: the rules' icons in the concluded list's header, light blue as in the settings, filter it; pointed at, one lights the conclusions it drew.
+test('the follows list has its rules as icons in the header: pointing at one lights its conclusions, a click filters the list to them', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 11 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 11}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && window.street.plan() && document.querySelector('#town-facts [data-facts="follows"]')`, 'the counts');
+    const at = (sel, i = 0) => page.run(`(() => { const r = document.querySelectorAll(${JSON.stringify(sel)})[${i}].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    const [cx, cy] = await at('#town-facts [data-facts="follows"]');
+    await page.click(cx, cy);
+    await page.until(`document.querySelectorAll('#facts-pop .fact.follows').length > 3 && document.querySelectorAll('#facts-pop .facts-head [data-rule-filter]').length > 1`, 'the list and its rule icons');
+    const total = await page.run(`document.querySelectorAll('#facts-pop .fact.follows').length`);
+    const colour = await page.run(`getComputedStyle(document.querySelector('#facts-pop .facts-head [data-rule-filter]')).backgroundColor`);
+    assert.equal(colour, 'rgb(234, 243, 252)', 'light blue, as the rules in the settings');
+    const rule = await page.run(`document.querySelector('#facts-pop .facts-head [data-rule-filter]').dataset.ruleFilter`);
+    const mine = await page.run(`[...document.querySelectorAll('#facts-pop .fact.follows')].filter((l) => (l.dataset.rules || '').split(' ').includes(${JSON.stringify(rule)})).length`);
+    assert.ok(mine > 0 && mine <= total, `some conclusions are that rule's: ${mine} of ${total}`);
+    const [x, y] = await at('#facts-pop .facts-head [data-rule-filter]');
+    await page.hover(x, y);
+    await page.until(`document.querySelectorAll('#facts-pop .fact.lit').length === ${mine}`, 'its conclusions are lit');
+    assert.equal(await page.run(`document.querySelectorAll('#facts-pop .fact.follows').length`), total, 'and nothing was filtered out by pointing');
+    await page.click(x, y);
+    await page.until(`document.querySelectorAll('#facts-pop .fact.follows').length === ${mine}`, 'a click keeps only its conclusions');
+    const [x2, y2] = await at('#facts-pop .facts-head [data-rule-filter]');
+    await page.click(x2, y2);
+    await page.until(`document.querySelectorAll('#facts-pop .fact.follows').length === ${total}`, 'a click again lets them all back');
+  } finally { await page.close(); app.stop(); }
+});
