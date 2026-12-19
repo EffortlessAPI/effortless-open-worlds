@@ -4794,6 +4794,7 @@
       {"TownTextId": "add-property-name", "Text": "name it, like favorite color", "Name": "add-property-name"},
       {"TownTextId": "add-property-text", "Text": "text", "Name": "add-property-text"},
       {"TownTextId": "add-property-number", "Text": "number", "Name": "add-property-number"},
+      {"TownTextId": "add-property-yesno", "Text": "yes / no", "Name": "add-property-yesno"},
       {"TownTextId": "add-property-person", "Text": "another person or place", "Name": "add-property-person"},
       {"TownTextId": "add-property-button", "Text": "Add property", "Name": "add-property-button"},
       {"TownTextId": "add-property-done", "Text": "{name} is a property of the town now: every card can state it", "Name": "add-property-done"},

@@ -22,12 +22,14 @@ const townNow = (app) => app.api('GET', '/api/town');
 const SPE = 'BremenElementary';
 // The street's day is told with one school, Bremen Elementary, the seed also has Bremen High, an empty school, which these tests take out of the town first
 // (the street's own rules for an empty school are held in 'a school nobody attends' below, on rows made for the purpose).
-async function startOneSchool(options) {
+async function startOneSchool(options, { notPeople = [] } = {}) {
   const app = await startApp(options);
   // ... and with a school that is big from three students: these days are told with that setting (the seed's own is 2).
   // ... and with physical addresses and juggling out of the town's ontology (version 1 says both; the facts are kept, none in effect): the houses
   // and the afternoons are the street's own. A test that is about one of them puts it back.
   await change(app, { op: 'leave', id: 'BremenHigh' }, { op: 'set', values: { BigSchoolMinSize: 3 } }, ...['hasAddress', 'isJuggler'].map((property) => ({ op: 'property', property, on: false })));
+  // ... and the cast stated to be people: with the addresses out nothing concludes it, and the street draws somebody as a person only when the town says they are one.
+  await change(app, ...['Otto', 'Martin', 'Clara', 'Donny', 'Tessa', 'Dax'].filter((who) => !notPeople.includes(who)).map((subject) => ({ op: 'state', subject, property: 'isA', object: 'Person' })));
   return app;
 }
 
@@ -38,13 +40,17 @@ function town({ people, schools = [], parents = [], spouses = [], attends = [], 
   const ids = [...people, ...schools];
   const link = (property, subject, object) => ({ property, subject, object, stated: true });
   const isA = (cls, individual) => ({ class: cls, individual });
+  const links = [...parents.map((p) => ({ subject: p[0], object: p[1] })), ...spouses.map((p) => ({ subject: p[0], object: p[1] })), ...friends.map((p) => ({ subject: p[0], object: p[1] })), ...attends.map((p) => ({ subject: p[0], object: p[1] }))];
   return {
     individuals: ids.map((id) => ({ id, label: id, image: null })),
     links: [...parents.map(([parent, child]) => link('isParentOf', parent, child)), ...spouses.map(([a, b]) => link('isSpouseOf', a, b)),
       ...friends.flatMap(([a, b, mirrored = false]) => (mirrored ? [link('isFriendOf', a, b), { ...link('isFriendOf', b, a), stated: false }] : [link('isFriendOf', a, b)])),
       ...attends.map(([student, school]) => link('attends', student, school)),
       ...said.filter(([, property, what]) => property !== 'isA' && ids.includes(what)).map(([who, property, what]) => link(property, who, what))],
-    isA: [...schools.map((id) => isA('School', id)), ...big.map((id) => isA('BigSchool', id)), ...[...new Set(attends.map(([student]) => student))].map((id) => isA('Student', id)),
+    // Somebody is a person when the town says so: the fixture states Person for everybody the real model's rules would conclude it of (anyone not `bare`, and anyone a link or a
+    // value names), and for nobody else.
+    isA: [...people.filter((id) => !bare.includes(id) || links.some((l) => l.subject === id || l.object === id) || said.some(([who, property]) => who === id && property !== 'isA')).map((id) => isA('Person', id)),
+      ...schools.map((id) => isA('School', id)), ...big.map((id) => isA('BigSchool', id)), ...[...new Set(attends.map(([student]) => student))].map((id) => isA('Student', id)),
       ...attends.filter(([, school]) => big.includes(school)).map(([student]) => isA('BigSchoolStudent', student)),
       ...said.filter(([, property]) => property === 'isA').map(([who, , cls]) => isA(cls, who))],
     values: [...people.filter((id) => !bare.includes(id)).map((id) => ({ property: 'isKnown', individual: id, value: true })),
@@ -551,7 +557,7 @@ test('nobody walks a child to school: a parent stays at home all day, and a scho
   } finally { await page.close(); app.stop(); }
 });
 
-test('a spouse dragged out of the house is no longer married, and with nothing else known about her waits in the list of unknowns; dragged from it onto her husband\'s house, they are spouses again', async () => {
+test('a spouse dragged out of the house is no longer married and lives in a house of her own; dragged onto her husband\'s house, they are spouses again', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43298 });
   const page = await openPage('http://127.0.0.1:43298/v2/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -567,21 +573,20 @@ test('a spouse dragged out of the house is no longer married, and with nothing e
     await new Promise((r) => setTimeout(r, 900));
     assert.deepEqual(await homes(), ['Clara+Donny+Martin+Tessa', 'Dax', 'Otto'], 'a grandparent lives alone, the married couple with their children');
     assert.deepEqual(await married(), ['Clara+Martin']);
-    // Out of the house, into the sky: the marriage is gone, and nothing else is known about Clara (owner, 2026-12-17: somebody nothing is known about is in
-    // no house), so she waits in the list of unknowns at the right side.
+    // Out of the house, into the sky: the marriage is gone, and Clara, who the town says is a person, lives in a house of her own.
     const [sx, sy] = await centre('.person[data-person="Clara"] .ring');
     const sky = await page.run(`(() => { const r = document.getElementById('street').getBoundingClientRect(); return [r.x + 30, r.y + 30]; })()`);
     await page.drag(sx, sy, sky[0], sky[1]);
-    await page.until(`street.plan().unknowns.some((p) => p.id === 'Clara') && document.querySelector('#unknowns [data-unknown="Clara"]')`, 'Clara in the list of unknowns');
-    assert.deepEqual(await homes(), ['Dax', 'Donny+Martin+Tessa', 'Otto']);
+    await page.until(`street.plan().households.some((h) => [...h.members].join('+') === 'Clara')`, 'Clara in a house of her own');
+    assert.deepEqual(await homes(), ['Clara', 'Dax', 'Donny+Martin+Tessa', 'Otto']);
     assert.deepEqual(await married(), [], 'the town says they are not married: it is a fact, not a mark of the street');
     // It is the town's: loaded again, she is still in her own house.
     await page.run(`window.__before = true; location.reload()`);
-    await page.until(`!window.__before && typeof window.street?.plan === 'function' && street.plan()?.unknowns.some((p) => p.id === 'Clara')`, 'still unknown after a reload');
-    // Dragged from the list onto Martin's house, they are married again and live together.
+    await page.until(`!window.__before && typeof window.street?.plan === 'function' && street.plan()?.households.some((h) => [...h.members].join('+') === 'Clara')`, 'still in her own house after a reload');
+    // Dragged onto Martin's house, they are married again and live together.
     await page.run(`street.setTime(0.05)`);
     await new Promise((r) => setTimeout(r, 900));
-    const [ax, ay] = await centre('#unknowns [data-unknown="Clara"]');
+    const [ax, ay] = await centre('.person[data-person="Clara"] .ring');
     const martin = await page.run(`street.layout().home.get('Martin').i`);
     const [hx, hy] = await centre(`.house[data-house="${martin}"] > rect`);
     await page.drag(ax, ay, hx, hy);
@@ -864,7 +869,7 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
 // what it is (plan.others); it is no person, lives in no house, is no school and no empty building. Somebody stated to be of such a class who is also a
 // person (a Judge, a Teacher) is a person like any other.
 test('a building is what the town says is one (isA Building), named by its narrower class; a thing of a kind the street cannot draw is unknown; a school is a school', () => {
-  const view = town({ people: ['Judge', 'Clerk', 'Court', 'Jail', 'Band'], schools: ['Elementary'], spouses: [['Judge', 'Clerk']], attends: [],
+  const view = town({ people: ['Judge', 'Clerk', 'Court', 'Jail', 'Band'], bare: ['Court', 'Jail', 'Band'], schools: ['Elementary'], spouses: [['Judge', 'Clerk']], attends: [],
     said: [['Court', 'isA', 'Courthouse'], ['Court', 'isA', 'Building'], ['Jail', 'isA', 'Jail'], ['Jail', 'isA', 'Building'], ['Band', 'isA', 'Bandstand'], ['Judge', 'isA', 'Judge'], ['Judge', 'presidesAt', 'Court']] });
   view.isA.push({ class: 'Person', individual: 'Judge' });          // stated a Person too
   view.classes = [...(view.classes || []), { id: 'Courthouse', label: 'Court house' }];
@@ -874,10 +879,10 @@ test('a building is what the town says is one (isA Building), named by its narro
   assert.deepEqual(p.people.map((x) => x.id).sort(), ['Clerk', 'Judge'], 'a judge is a person; a courthouse is not');
   assert.deepEqual(homes(p), ['Clerk+Judge'], 'and nobody lives in a house with the courthouse, nor it in one of its own');
   assert.deepEqual(p.structures.map((x) => [x.id, x.kind]).sort(), [['Court', 'building'], ['Elementary', 'school'], ['Jail', 'building']], 'the school is a school, and they are buildings beside it');
-  // Only a school does more than stand there. A building with no purpose (no narrower class, nothing linked to it) is empty (owner, 2026-12-19).
-  assert.deepEqual(p.structures.filter((x) => x.kind === 'building').map((x) => [x.id, x.empty]), [['Court', false], ['Jail', false]], 'a courthouse and a jail say what they are for');
-  const shed = plan(town({ people: ['Shed'], said: [['Shed', 'isA', 'Building']] }));
-  assert.deepEqual(shed.structures.map((x) => [x.id, x.kind, x.empty]), [['Shed', 'building', true]], 'a building nothing says anything more of is empty');
+  // Empty is the town's to say: a building it says is an EmptyBuilding (nobody attends it) is drawn empty.
+  assert.deepEqual(p.structures.filter((x) => x.kind === 'building').map((x) => [x.id, x.empty]), [['Court', false], ['Jail', false]], 'a building the town does not call empty is in use');
+  const shed = plan(town({ people: ['Shed'], bare: ['Shed'], said: [['Shed', 'isA', 'Building'], ['Shed', 'isA', 'EmptyBuilding']] }));
+  assert.deepEqual(shed.structures.map((x) => [x.id, x.kind, x.empty]), [['Shed', 'building', true]], 'a building the town says is an EmptyBuilding is empty');
   // Once somebody attends it, it is a place the street knows (a building, or a school when the rule concludes it): the street draws that.
   const attended = town({ people: ['Kid', 'Court'], attends: [['Kid', 'Court']], said: [['Court', 'isA', 'Courthouse']] });
   assert.deepEqual(plan(attended).structures.map((x) => [x.id, x.kind]), [['Court', 'building']]);

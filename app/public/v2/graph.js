@@ -1235,7 +1235,7 @@
             <form class="chip-panel composer" data-add-property>
               <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
               <span class="seg" role="radiogroup" aria-label="${esc(T('add-property-title'))}">
-                ${[['string', 'add-property-text'], ['integer', 'add-property-number'], ['link', 'add-property-person']].map(([v, k], i) => `<label><input type="radio" name="ptype-${esc(id)}" value="${v}"${i ? '' : ' checked'}><span>${esc(T(k))}</span></label>`).join('')}
+                ${[['string', 'add-property-text'], ['integer', 'add-property-number'], ['boolean', 'add-property-yesno'], ['link', 'add-property-person']].map(([v, k], i) => `<label><input type="radio" name="ptype-${esc(id)}" value="${v}"${i ? '' : ' checked'}><span>${esc(T(k))}</span></label>`).join('')}
               </span>
               <button type="submit" class="go" title="${esc(T('add-property-button'))}" aria-label="${esc(T('add-property-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
             </form>

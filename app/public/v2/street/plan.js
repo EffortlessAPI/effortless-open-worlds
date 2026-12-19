@@ -52,10 +52,7 @@
     // A place somebody attends that nothing says is a school yet (a rule concludes it) is no house and no person: it is said so.
     const attending = holds('attends');
     const attended = new Set(attending.map((l) => l.object));
-    // A thing stated to be of a class the street has no drawing for (a Courthouse, a Bandstand: a class the town brought) is in town and is not drawn: it
-    // is listed as what it is (`others`), never taken for a person, a house or a school (owner, 2026-12-17: "the UI does not assume they are a person or
-    // a school"; a court "does not show up in the middle of the street view until the UI/UX can support other kinds of buildings"). Somebody who is also
-    // a person or a student (a Judge, a Teacher) is drawn as the person they are, and a place somebody attends is a building the street knows.
+    // What the street draws is a person, a school or a building; a class it has no drawing for (a Bandstand) is shown by the kind it is: a Building, or unknown.
     const drawn = new Set([...DRAWN, ...definitions.map((d) => d.ClassDefinitionId)]);
     const classLabel = new Map((town.classes || []).map((c) => [c.id, c.label]));
     const typesOf = new Map();
@@ -64,15 +61,12 @@
     // owner, 2026-12-19, "If something isA building - then it should put it at the bottom next to schools"; the street never decides it of a class it does not know).
     // A school is a building too, and is drawn as the school it is.
     const buildingIds = new Set([...is('Building')].filter((id) => !schoolIds.has(id)));
-    // A thing of a kind the street cannot draw (not a person, a school or a building) is unknown, whatever else is said of it ("If it is not any of those things - then it's unknown").
-    const others = individuals.filter((p) => typesOf.has(p.id) && !schoolIds.has(p.id) && !attended.has(p.id) && !isPerson.has(p.id) && !isStudent.has(p.id) && !buildingIds.has(p.id));
     const unknown = individuals.filter((p) => attended.has(p.id) && !schoolIds.has(p.id) && !buildingIds.has(p.id));
-    // An individual nothing is said about (no class, no link that names it from either end, no value) is not known to be anything either.
-    const mentioned = new Set([...town.links.flatMap((l) => [l.subject, l.object]), ...town.isA.map((m) => m.individual), ...town.values.map((v) => v.individual)]);
     const places = new Set([...unknown, ...individuals.filter((p) => buildingIds.has(p.id))].map((p) => p.id));
-    // They wait beside the street, in `unknowns`, until something is said (owner, 2026-12-17: no house for them).
-    const otherIds = new Set(others.map((p) => p.id));
-    const unknowns = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && (!mentioned.has(p.id) || otherIds.has(p.id)));
+    // Somebody is a person on the street only when the town says `isA Person` or `isA Student` holds (stated, or concluded by a rule: the Domain and range rule, the Subclass rule,
+    // so a Teacher, a kind of Person, is one). Whatever else is in town (nothing known, an unfamiliar kind, a link and no class) waits beside the street, in `unknowns`, until
+    // something concludes what it is (owner, 2026-12-19: "If it is not any of those things - then it's unknown"). No house for them (owner, 2026-12-17).
+    const unknowns = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && !isPerson.has(p.id) && !isStudent.has(p.id));
     const unknownIds = new Set(unknowns.map((p) => p.id));
     const people = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && !unknownIds.has(p.id));
     const person = new Map(people.map((p) => [p.id, p]));
@@ -219,8 +213,8 @@
     const structures = individuals.filter((p) => schoolIds.has(p.id) || places.has(p.id)).map((p) => (schoolIds.has(p.id)
       ? { id: p.id, kind: 'school', label: p.label }
       : { id: p.id, kind: 'building', label: p.label, types: kindOf.get(p.id) || [],
-        // A building with no purpose is empty: nothing says what it is for (no narrower class, no link that names it). Only a school does more than stand there.
-        empty: !(kindOf.get(p.id) || []).length && !town.links.some((l) => l.subject === p.id || l.object === p.id) && draws('emptySchool') }));
+        // Empty is the town's to say (`isA EmptyBuilding`: a building nobody attends), as it is for a school.
+        empty: isEmpty.has(p.id) && shows('EmptyBuilding') && draws('emptySchool') }));
     const grades = valuesOf('hasGradeLevel');
     const gradeOf = (id) => { const g = grades.get(id); return g !== undefined && g !== null && g !== '' && Number.isFinite(Number(g)) ? Number(g) : null; };
     return { toSchool: draws('goToSchool'),
