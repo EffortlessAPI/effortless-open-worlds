@@ -173,7 +173,7 @@
     for (const st of structures) { st.x = x; st.cx = x + st.w / 2; st.zx = st.x - 24; x += st.w + (st.play ? st.play + 10 : 0) + 56; }
     const schools = structures.filter((st) => st.kind === 'school'), buildings = structures.filter((st) => st.kind !== 'school');
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
-    schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
+    schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries([...s.students, ...s.teachers].map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
     const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
     L = { pads: [], W, RX, DY, words, park, players: new Map(), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
@@ -190,10 +190,11 @@
     }
     houses.forEach((h) => h.members.forEach((m) => L.home.set(m, h)));
     for (const [child, idx] of Object.entries(plan.shared)) L.home.set(child, houses[idx[Math.floor(Math.random() * idx.length)]]);
-    schools.forEach((s) => s.students.forEach((m) => L.school.set(m, s)));
+    L.teachers = new Set(schools.flatMap((s) => s.teachers));      // teachers go to school too, always on foot
+    schools.forEach((s) => [...s.students, ...s.teachers].forEach((m) => L.school.set(m, s)));
     // Who walks and who rides
     const longest = [];
-    for (const s of schools) for (const m of s.students) {
+    for (const s of schools) for (const m of [...s.students, ...s.teachers]) {
       // Out of the house, along the sidewalk to the zebra crossing at the side of the school, across the street, down the alley beside the
       // building to the front, and along it to where they stand.
       const a = L.home.get(m).spots[m], b = s.spots[m];
@@ -281,7 +282,7 @@
     if (!g || at < BELL) return routine(id, at);
     // A child of a big school goes to the park on the school bus (owner, 2026-12-18: "The kids all go to the park after school, but they currently ALL WALK, even those that go to a big
     // school"): they walk to the bus as they always do, ride it to its stop at the park, step off and walk the few steps to where they play, and walk home from it.
-    const sch = L.school.get(id), bus = sch && L.buses.get(sch.id), pd = bus?.parkStop ? bus.afternoon.dwells.get('park') : null;
+    const sch = L.school.get(id), bus = sch && !L.teachers.has(id) && L.buses.get(sch.id), pd = bus?.parkStop ? bus.afternoon.dwells.get('park') : null;
     if (pd) {
       const [sa, sb] = bus.afternoon.dwells.get('school'), [pa, pb] = pd, b = sch.spots[id];
       const toBus = sa + (sb - sa) * 0.6, off = Math.min(g.tOff, (pb - pa) * 0.9), start = pa + off, back = Math.max(start, PARK_HOME_BY - g.t2);
@@ -302,7 +303,7 @@
     const home = L.home.get(id), a = home.spots[id], s = L.school.get(id);
     if (!s) return { ...a, mode: 'home', s: 1 };
     const b = s.spots[id], bus = L.buses.get(s.id);
-    if (!bus) {
+    if (!bus || L.teachers.has(id)) {
       const path = L.paths.get(id), time = polyLength(path) / L.pace;
       if (at < ARRIVE - time) return { ...a, mode: 'home', s: 1 };
       if (at < ARRIVE) return { ...along(path, (at - (ARRIVE - time)) / time), mode: 'walk', s: 1 };
@@ -400,15 +401,30 @@
       neon(g, s, s.big ? top + 44 : top + 12);
       emptyNeon(g, s, DOOR_Y - 34);
     },
+    // A building is neither a small nor a big school: a stone hall with a pediment and four columns, its name on a plaque of its own over the pediment. A building with no purpose
+    // (nothing says what it is for) is empty: shuttered, with a CLOSED board.
     building(b) {
-      const g = mk('g', { class: 'building', 'data-building': b.id }, layers.row2);
-      mk('rect', { x: b.x, y: 178, width: b.w, height: 74, fill: '#cdbf9f', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('rect', { x: b.x - 5, y: 170, width: b.w + 10, height: 10, fill: '#7c7566', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('rect', { x: b.cx - 11, y: DOOR_Y - 32, width: 22, height: 32, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      for (const wx of [b.x + 16, b.x + b.w - 40]) mk('rect', { class: 'window', x: wx, y: 192, width: 24, height: 22 }, g);
-      const sign = mk('text', { class: 'sign', x: b.cx, y: 164 }, g); sign.textContent = trim(b.label, 26);
-      mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. Nothing is known about it yet: say something about it and it becomes more.` : `${b.label}: a building. Nothing says it is a school yet.`;
-      structurePencil(g, b.id, b.label, b.x + b.w + 2, 168);
+      const g = mk('g', { class: `building${b.empty ? ' empty' : ''}`, 'data-building': b.id }, layers.row2);
+      const left = b.x - 4, right = b.x + b.w + 4, top = 196, base = 252;
+      mk('polygon', { class: 'pediment', points: `${left - 6},${top} ${b.cx},${top - 40} ${right + 6},${top}`, fill: '#bdb6a6', stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+      mk('circle', { cx: b.cx, cy: top - 16, r: 7, fill: '#e9e4d6', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      mk('rect', { x: left, y: top, width: right - left, height: 10, fill: '#a39b88', stroke: '#1c2a3a', 'stroke-width': 2 }, g);                 // the entablature
+      mk('rect', { x: b.x, y: top + 10, width: b.w, height: base - top - 10, fill: '#ece7d9', stroke: '#1c2a3a', 'stroke-width': 2 }, g);          // the hall
+      const cols = 4, gap = (b.w - 20) / (cols - 1);
+      for (let k = 0; k < cols; k++) mk('rect', { class: 'column', x: b.x + 10 - 4 + k * gap, y: top + 10, width: 8, height: base - top - 10, fill: '#f8f5ec', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      mk('rect', { x: b.cx - 12, y: DOOR_Y - 34, width: 24, height: 34, rx: 2, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      for (const wx of [b.x + b.w * 0.25, b.x + b.w * 0.75]) mk('rect', { class: 'window', x: wx - 10, y: top + 22, width: 20, height: 24 }, g);
+      mk('rect', { x: left - 10, y: base, width: right - left + 20, height: 6, fill: '#a39b88', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);               // the steps
+      // The name on a plaque of its own (a background and a border), standing over the pediment.
+      const name = trim(b.label, 26), pw = Math.min(b.w + 40, name.length * 8 + 22), py = top - 74;
+      mk('rect', { class: 'plaque', x: b.cx - pw / 2, y: py, width: pw, height: 24, rx: 6, fill: '#fffdf6', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      const sign = mk('text', { class: 'sign', x: b.cx, y: py + 16 }, g); sign.textContent = name;
+      if (b.empty) {
+        mk('rect', { class: 'closed', x: b.cx - 26, y: top + 52, width: 52, height: 14, rx: 3, fill: '#b3261e', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+        const closed = mk('text', { class: 'lot-sign', x: b.cx, y: top + 62 }, g); closed.textContent = 'EMPTY';
+      }
+      mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. Nothing says what it is for yet.` : `${b.label}: ${b.types?.length ? `a ${b.types.join(' and a ')}, ` : ''}a building.`;
+      structurePencil(g, b.id, b.label, b.x + b.w + 2, top - 70);
     },
   };
   // A school's playground, beside the building: a fence round a yard with swings, a slide and a seesaw. A small school's is a smaller one
@@ -1194,16 +1210,11 @@
   // their card to say something about them (then they move in).
   function unknownsList() {
     const box = $('unknowns');
-    box.hidden = !plan.unknowns.length && !plan.others.length;
+    box.hidden = !plan.unknowns.length;
     const face = (p, blank) => (p.image ? `<img src="${esc(p.image)}" alt="">` : `<span class="face">${blank}</span>`);
     box.innerHTML = (plan.unknowns.length ? `<h3 title="Nothing is known about them yet: no link, no school, no address. Say something about one of them and they move into the street.">Unknown</h3>`
-      + plan.unknowns.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="Nothing is known about ${esc(p.label)} yet. Click to say something about them.">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '')
-      // What is in town and is of a kind this street has no drawing for (plan.others: a Courthouse, a Bandstand): listed as what it is, never drawn as
-      // something it is not. The town says it, the rulebook carries it, and this street does not draw it yet: the three layers, in one list.
-      + (plan.others.length ? `<h3 class="not-drawn" title="In town, and of a kind this street cannot draw yet. The town says what each one is and the rulebook keeps it; the street shows only what it was built to show, and never draws a thing as something it is not.">In town, not drawn</h3>`
-        + plan.others.map((p) => `<button type="button" class="unknown other" data-other="${esc(p.id)}" title="${esc(p.label)} is a ${esc(p.types.join(' and a '))}. This street has no drawing for that yet, so it is listed here. Click for its card.">${face(p, '·')}<span>${esc(p.label)}<small>${esc(p.types.join(', '))}</small></span></button>`).join('') : '');
+      + plan.unknowns.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="Nothing is known about ${esc(p.label)} yet. Click to say something about them.">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '');
     for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => fromList(b, e));
-    for (const b of box.querySelectorAll('[data-other]')) b.addEventListener('click', () => showCard(b.dataset.other, b));
   }
   // Somebody in the list is dragged out of it the way a person on the street is: onto a school or a building they attend it, onto a house with a grown-up
   // who has no spouse they marry them; either is something known, so they move in. A press that does not move opens their card.
@@ -1246,8 +1257,7 @@
     $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${!plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty'}">${!plan.toSchool ? 'nobody goes' : !s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot'}</span>
       <small>${!plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
       + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
-      + plan.empty.map((p) => `<li><b>${esc(p.label)}</b><span class="tag empty">empty building</span><small>Nothing is known about it: it is no person and nobody goes there. Say something about it (a student attends it, a fact is stated) and it becomes more.</small></li>`).join('')
-      + plan.others.map((p) => `<li><b>${esc(p.label)}</b><span class="tag">not drawn</span><small>A ${esc(p.types.join(' and a '))}. The town says so and the rulebook keeps it; this street has no drawing for it yet.</small></li>`).join('')
+      + plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => `<li><b>${esc(p.label)}</b><span class="tag">${esc(p.types.join(', '))}</span><small>A ${esc(p.types.join(' and a '))}, drawn as a building: the town says it is one.</small></li>`).join('')
       || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
   }
 

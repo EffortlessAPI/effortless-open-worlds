@@ -94,11 +94,12 @@ test('the rules of the street: spouses live together, every child lives with the
   // Grandparents live alone: somebody who is a child and a parent lives with their own family.
   const g = plan(town({ people: ['G', 'P', 'Q', 'C'], parents: [['G', 'P'], ['P', 'C']], spouses: [['P', 'Q']] }));
   assert.deepEqual(homes(g), ['C+P+Q', 'G']);
-  // An individual with nothing about it is no person: it is an empty building, drawn and listed as one (a thing typed in is one).
+  // An individual with nothing about it is not known to be anything: it waits in the list of unknowns, with a face or without (owner, 2026-12-19: only a thing that IS a
+  // building is shown as one).
   const e = plan(town({ people: ['A', 'Annex'], bare: ['Annex'] }));
   assert.deepEqual(e.people.map((x) => x.id), ['A']);
-  assert.deepEqual(e.empty.map((x) => x.id), ['Annex']);
-  assert.deepEqual(e.structures.map((x) => [x.id, x.kind, x.empty]), [['Annex', 'building', true]]);
+  assert.deepEqual(e.unknowns.map((x) => x.id), ['Annex']);
+  assert.deepEqual(e.structures, [], 'and is no building');
   // A child at a big school carries the badge (the model's own AttendsBigSchool); a child at a small one, or at none, does not.
   const b = plan(town({ people: ['A', 'B', 'C'], schools: ['Big', 'Small'], attends: [['A', 'Big'], ['B', 'Small']], big: ['Big'] }));
   assert.deepEqual(b.people.map((x) => [x.id, x.bigSchool]), [['A', true], ['B', false], ['C', false]]);
@@ -116,14 +117,14 @@ test('the rules of the street: spouses live together, every child lives with the
 
 // Somebody nothing is known about is in no house (owner, 2026-12-17: "When we know nothing about an individual there should be list of unknowns over on the
 // right side. don't put them in a house."): a person added from the avatars, with a face and nothing said about them, waits in the list of unknowns until
-// something is said (a link, a school, an address, a color, an age). Without a face it is still the empty building (above).
+// something is said (a link, a school, an address, a color, an age). Without a face it is the same (above).
 test('somebody nothing is known about is in the list of unknowns, not in a house; anything said about them moves them in', () => {
   const v = town({ people: ['Martin', 'Donny', 'Liam', 'Wendy'], parents: [['Martin', 'Donny']], bare: ['Liam', 'Wendy'], said: [['Wendy', 'hasFavoriteColor', 'red']] });
   for (const r of v.individuals) if (r.id === 'Liam' || r.id === 'Wendy') r.image = `https://example.org/${r.id}.png`;
   const p = plan(v);
   assert.deepEqual(p.unknowns.map((x) => [x.id, x.label, x.image]), [['Liam', 'Liam', 'https://example.org/Liam.png']], 'Liam: a face and nothing else');
   assert.deepEqual(homes(p), ['Donny+Martin', 'Wendy'], 'nobody nothing is known about has a house; a favorite color is something known');
-  assert.ok(!p.people.some((x) => x.id === 'Liam') && !p.structures.some((x) => x.id === 'Liam') && !p.empty.some((x) => x.id === 'Liam'), 'and is neither a person on the street nor a building');
+  assert.ok(!p.people.some((x) => x.id === 'Liam') && !p.structures.some((x) => x.id === 'Liam') , 'and is neither a person on the street nor a building');
   // A link is something known: Liam, a friend of Donny's, moves in.
   const f = town({ people: ['Martin', 'Donny', 'Liam'], parents: [['Martin', 'Donny']], bare: ['Liam'], friends: [['Liam', 'Donny', true]] });
   f.individuals.find((r) => r.id === 'Liam').image = 'x.png';
@@ -282,10 +283,12 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground:not(.park)').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 60; })()`), 'beside the building');
     const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground:not(.park)').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
     const small = await page.run(yard);
-    // A thing with nothing about it is an empty building, drawn and listed; a school is listed with how many students it has.
+    // A thing with nothing about it is an unknown, no building; once it is said to be a Library it is drawn as one; a school is listed with how many students it has.
     await change(app, { op: 'join', label: 'Annex' });
-    await page.until(`document.querySelector('.building[data-building="Annex"]')`, 'the new thing, as a building');
-    assert.match(await page.run(`document.getElementById('schools').textContent`), /Annex\s*empty building/);
+    await page.until(`document.querySelector('#unknowns [data-unknown="Annex"]')`, 'the new thing, among the unknowns');
+    assert.equal(await page.run(`!!document.querySelector('.building[data-building="Annex"]')`), false, 'and no building');
+    // (said to be a Building it is drawn as a hall with a plaque: tested on the real model once the build has the class Building, in street-buildings.test.mjs)
+    
     assert.match(await page.run(`document.getElementById('schools').textContent`), /Bremen Elementary\s*on foot\s*1 student: Donny/);
     assert.ok(!(await page.run(`document.getElementById('lives').textContent`)).includes('Annex'), 'and it is no household');
     await change(app, { op: 'leave', id: 'Annex' });
@@ -860,19 +863,24 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
 // they are a person or a school". A thing stated to be of a class the street has no drawing for (a Courthouse, a Bandstand) is in town and is LISTED as
 // what it is (plan.others); it is no person, lives in no house, is no school and no empty building. Somebody stated to be of such a class who is also a
 // person (a Judge, a Teacher) is a person like any other.
-test('a thing of a class the street does not draw is listed as in town, and is never drawn as a person, a house, a school or an empty building', () => {
-  const view = town({ people: ['Judge', 'Clerk', 'Court', 'Jail'], schools: ['Elementary'], spouses: [['Judge', 'Clerk']], attends: [],
-    said: [['Court', 'isA', 'Courthouse'], ['Jail', 'isA', 'Jail'], ['Jail', 'isA', 'Building'], ['Judge', 'isA', 'Judge'], ['Judge', 'presidesAt', 'Court']] });
+test('a building is what the town says is one (isA Building), named by its narrower class; a thing of a kind the street cannot draw is unknown; a school is a school', () => {
+  const view = town({ people: ['Judge', 'Clerk', 'Court', 'Jail', 'Band'], schools: ['Elementary'], spouses: [['Judge', 'Clerk']], attends: [],
+    said: [['Court', 'isA', 'Courthouse'], ['Court', 'isA', 'Building'], ['Jail', 'isA', 'Jail'], ['Jail', 'isA', 'Building'], ['Band', 'isA', 'Bandstand'], ['Judge', 'isA', 'Judge'], ['Judge', 'presidesAt', 'Court']] });
   view.isA.push({ class: 'Person', individual: 'Judge' });          // stated a Person too
+  view.classes = [...(view.classes || []), { id: 'Courthouse', label: 'Court house' }];
   const p = plan(view);
-  assert.deepEqual(p.others, [{ id: 'Court', label: 'Court', image: null, types: ['Courthouse'] }, { id: 'Jail', label: 'Jail', image: null, types: ['Jail', 'Building'] }], 'the courthouse and the jail are in town, as what they are');
+  assert.deepEqual(p.structures.filter((x) => x.kind === 'building').map((x) => [x.id, x.types]), [['Court', ['Court house']], ['Jail', ['Jail']]], 'a courthouse and a jail are buildings, named for what they are');
+  assert.deepEqual(p.unknowns.map((x) => x.id), ['Band'], 'a bandstand the town does not say is a building is unknown, whatever else is said of it');
   assert.deepEqual(p.people.map((x) => x.id).sort(), ['Clerk', 'Judge'], 'a judge is a person; a courthouse is not');
   assert.deepEqual(homes(p), ['Clerk+Judge'], 'and nobody lives in a house with the courthouse, nor it in one of its own');
-  assert.deepEqual(p.structures.map((x) => x.id), ['Elementary'], 'it is no school and no building of the street');
-  assert.deepEqual([p.empty, p.unknowns], [[], []], 'and neither an empty building nor an unknown person');
+  assert.deepEqual(p.structures.map((x) => [x.id, x.kind]).sort(), [['Court', 'building'], ['Elementary', 'school'], ['Jail', 'building']], 'the school is a school, and they are buildings beside it');
+  // Only a school does more than stand there. A building with no purpose (no narrower class, nothing linked to it) is empty (owner, 2026-12-19).
+  assert.deepEqual(p.structures.filter((x) => x.kind === 'building').map((x) => [x.id, x.empty]), [['Court', false], ['Jail', false]], 'a courthouse and a jail say what they are for');
+  const shed = plan(town({ people: ['Shed'], said: [['Shed', 'isA', 'Building']] }));
+  assert.deepEqual(shed.structures.map((x) => [x.id, x.kind, x.empty]), [['Shed', 'building', true]], 'a building nothing says anything more of is empty');
   // Once somebody attends it, it is a place the street knows (a building, or a school when the rule concludes it): the street draws that.
   const attended = town({ people: ['Kid', 'Court'], attends: [['Kid', 'Court']], said: [['Court', 'isA', 'Courthouse']] });
-  assert.deepEqual([plan(attended).others, plan(attended).structures.map((x) => [x.id, x.kind])], [[], [['Court', 'building']]]);
+  assert.deepEqual(plan(attended).structures.map((x) => [x.id, x.kind]), [['Court', 'building']]);
 });
 
 // What the street can draw (owner, 2026-12-13): "The UI just shows what it is given ... But has no understanding of what gives someone a sibling, or what makes someone
@@ -994,4 +1002,12 @@ test('a child of a big school who goes to the park rides the school bus there, s
     // Tessa has no friend: the bus takes her home, as before, and she never stands in the park.
     assert.notEqual((await at('Tessa', (pb + 0.65) / 2)).mode, 'park');
   } finally { await page.close(); app.stop(); }
+});
+
+// Owner, 2026-12-19: "Teachers always walk to school." A teacher is at the school of the students they teach, on foot, whether or not that school's bus runs.
+test('a teacher goes to the school of their students: on the school, not among its riders', () => {
+  const p = plan(town({ people: ['Ms', 'Kid', 'Pal', 'Dad'], schools: ['Big'], attends: [['Kid', 'Big'], ['Pal', 'Big']], big: ['Big'], parents: [['Dad', 'Kid']], said: [['Ms', 'teaches', 'Kid'], ['Ms', 'teaches', 'Pal']] }));
+  const big = p.schools.find((s) => s.id === 'Big');
+  assert.deepEqual([big.students, big.teachers, big.bus], [['Kid', 'Pal'], ['Ms'], true], 'the school has its two students, its teacher, and a bus');
+  assert.equal(plan(town({ people: ['Ms'], schools: ['Big'], said: [] })).schools[0].teachers.length, 0, 'nobody teaches without a student to teach');
 });

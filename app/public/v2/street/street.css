@@ -40,7 +40,9 @@ text.address { font: 700 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; te
 .person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
 .sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .lot-sign { font: 700 9px Figtree, system-ui, sans-serif; fill: #f4f8fb; text-anchor: middle; letter-spacing: 2px; }
-.building .sign { fill: #3a3f4a; }
+.building .sign { fill: #1c2a3a; font-size: 13px; }
+.building.empty .window { fill: #6b5a48; }
+.building.empty .sign { opacity: 1; }
 .school .school-name { font: 800 13px Figtree, system-ui, sans-serif; fill: #fff; }
 .window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
 .empty .window { fill: #6b5a48; }
