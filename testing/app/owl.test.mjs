@@ -111,6 +111,44 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
   } finally { app.stop(); }
 });
 
+// The classes the rulebook defines (its ClassDefinitions rows: a big school, somebody at one) are in the file an ontologist opens, as the
+// equivalences they are, since 2026-12-18 (until then only the model written by hand said them, in a file nobody was shown). The number a
+// definition takes from the town's setting is pinned at its value; the individuals are declared distinct, because a least number counts
+// them; a definition that counts over the facts in hand (an empty building) is no OWL and is left out. Read back, the file is the same
+// rows; a number edited in it is the town's setting; and the file a reasoner is asked to hold the RULES against says no definition.
+test('the file says the classes the rulebook defines, and a number edited in it is the town\'s setting', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const world = async () => (await app.api('GET', '/api/town')).world;
+    const definitions = async () => (await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows;
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 2 } }] });
+    await app.api('POST', '/api/town-admin/save', { name: 'Two make a big school' });
+    const before = await definitions();
+    const { text } = await turtleOf(app);
+    assert.match(text, /towns:BigSchool owl:equivalentClass \[ a owl:Class ; owl:intersectionOf \( towns:School \[ a owl:Restriction ; owl:onProperty \[ owl:inverseOf towns:attends \] ; owl:minQualifiedCardinality "2"\^\^xsd:nonNegativeInteger ; owl:onClass towns:Student \] \) \] \./, 'Big school, as OWL says it');
+    assert.match(text, /towns:BigSchoolStudent owl:equivalentClass \[ a owl:Restriction ; owl:onProperty towns:attends ; owl:someValuesFrom towns:BigSchool \] \./);
+    assert.match(text, /a owl:AllDifferent/, 'the individuals are declared distinct: the definition counts them');
+    assert.doesNotMatch(text, /EmptyBuilding/, 'a count over the facts in hand is no OWL');
+    assert.doesNotMatch((await turtleOf(app, '?switched=1')).text, /BigSchool|AllDifferent/, 'the file a reasoner holds the rules against says no definition');
+
+    const same = await importTurtle(text);
+    assert.ok(same.ok, same.error);
+    assert.equal(same.rows, 0, 'read back, the file says what the rows say');
+    assert.deepEqual(await definitions(), before);
+
+    const edited = text.replace('owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger', 'owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger');
+    assert.notEqual(edited, text);
+    const taken = await importTurtle(edited);
+    assert.ok(taken.ok, taken.error);
+    assert.equal((await world()).BigSchoolMinSize, 4, 'the number edited in the file is the town\'s setting');
+    assert.deepEqual(await definitions(), before, 'and the definition still takes its number from the setting');
+    assert.ok(taken.changes.total > 0, 'an unsaved change, to review');
+    assert.match((await turtleOf(app)).text, /owl:minQualifiedCardinality "4"\^\^xsd:nonNegativeInteger/, 'and the file written now says 4');
+  } finally {
+    app.stop();
+  }
+});
+
 test('a file that says what this ontology cannot hold is refused whole, in words, and nothing changes', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {

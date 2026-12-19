@@ -139,14 +139,11 @@ town as tables is written by the platform") is how to work on it.
    there); a kind of fact added while the app runs costs one call to the catalog per engine, and has no page in the
    explainer until the next build; each change to the town costs one run of the platform's Python (about 0.2 s) to
    write the tables again; the panel no longer says how many conclusions each rule drew (the tables count by table).
-2. **The defined classes in the OWL.** Held to HermiT on the stored rulebook's own rows since 2026-12-18: the tool
-   writes the definitions as OWL when asked (`ontology_owl.to_owl(definitions=True)`, `export --definitions`;
-   `rulebook-to-ontology` v2026.12.18.1959: the number a definition takes from a setting pinned at its value, the
-   individuals declared distinct, a closed-world count left out), and `testing/tables/town-tables.test.mjs` asks HermiT
-   who is of each defined class, on the committed town at four settings and on every built-in town, against the
-   tables. So the hand-written model is no longer the answer key of anything. Still open, and no longer in the way:
-   the definitions are not in the file the OWL stop shows or the build writes (`from_owl` does not read one back, and
-   an unasked export says none), and the tables written back as OWL do not say them either.
+2. **The defined classes in the OWL.** Done 2026-12-18 (`rulebook-to-ontology` v2026.12.18.2217): the stored
+   rulebook's OWL says them (the OWL stop, the download, the build's `ontology/` file, the published namespace), the
+   file read back is the same rows, a number edited in it is the town's setting, and HermiT holds the tables to the
+   definitions on the committed town at four settings and on every built-in town. Still open: the tables written
+   back as OWL do not say them.
 3. **The hand-written model is deleted** (2026-12-18): `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`,
    the model's plumbing in `app/server.js` (its workspace, engines, file taking, editor, `FORMS.model`, every
    `/api/sdlaf` route), `laytown.mjs`'s second file, the fifth tab's page and the model's own tests. The copy's image

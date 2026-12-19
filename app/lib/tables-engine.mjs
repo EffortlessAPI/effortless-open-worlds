@@ -107,7 +107,17 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   }
 
   // The database of this app's tables: a copy of one loaded once for these fields by the generated reset script.
+  // A database server that does not let this app make a database (a published stage's: its role has its own database and no more) is said
+  // in words: the tables are computed there by the engines that need no database. Postgres's own codes: 42501 the role may not, 28000 and
+  // 28P01 it may not sign in to the server's own database, 3D000 there is no such database to sign in to.
+  const REFUSED = new Set(['42501', '28000', '28P01', '3D000']);
   async function database(h, sql) {
+    try { return await makeDatabase(h, sql); } catch (e) {
+      if (!REFUSED.has(e.code)) throw e;
+      throw new Error(`The town's tables cannot be computed by Postgres here: this site's database server does not let this app make the database they live in (${nameOf(myDatabase)}; it answered "${e.message}"). TypeScript and the rules compute the same tables.`);
+    }
+  }
+  async function makeDatabase(h, sql) {
     const template = `erb_town_tables_${h.key.slice(0, 16)}`, mine = nameOf(myDatabase);
     const admin = openPool({ connectionString: beside(databaseUrl, 'postgres'), max: 1, connectionTimeoutMillis: 8000 });
     const there = async (name) => (await admin.query('SELECT 1 FROM pg_database WHERE datname = $1', [name])).rows.length > 0;

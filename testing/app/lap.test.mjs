@@ -85,9 +85,9 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
       assert.ok(back.ok, `LinkML data taken back in: ${back.error}`);
     },
     async 'the town as a workbook'() {
-      const out = await job('model-export');
+      const out = await job('tables-export');
       assert.ok(out.ok, `Excel out: ${out.error}`);
-      const back = await job('model-import', await download('model-export'));
+      const back = await job('tables-import', await download('tables-export'));
       assert.ok(back.ok, `the workbook taken back in: ${back.error}`);
     },
   };

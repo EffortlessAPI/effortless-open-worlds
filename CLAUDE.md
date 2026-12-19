@@ -159,6 +159,15 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   answer from it; `POST /api/tables/conformance` compares the engines cell for cell by the harness's own rule.
   `node --test testing/tables/tables-engines.test.mjs` holds the three engines to each other after every kind of
   change; `testing/tables/tables-engine.test.mjs` holds the tables to the stored rulebook's own engine.
+- **Where the app may not make a database, Postgres says so and the other two engines carry the tables** (2026-12-18).
+  The tables' Postgres engine needs a database of its own beside the app's (`<the app's database>_tables`), which the
+  app makes. A published stage's role has its one database on a shared server and may make no other; asked for the
+  tables there, Postgres answered the bare `permission denied to create database`. `database()` in
+  `app/lib/tables-engine.mjs` now says which database it could not make and that TypeScript and the rules compute the
+  same tables; no other engine is ever used in its place. `node --test testing/tables/tables-need-a-database.test.mjs`
+  (a role that may not create a database). Still to do, and the platform's to decide: the tables' Postgres inside the
+  stage's own database (the generated SQL is written for a database of its own: its tables and views have the stored
+  rulebook's schema names beside them only by being elsewhere).
 - **Two things the three engines taught the tool, both fixed in `rulebook-to-ontology` (v2026.12.18.1236)**: the
   tables' `ERBTables` was keyed by `TableName`, so Postgres made up a key nothing could fill when rows were laid in
   (it is keyed by `ERBTableId` now, as every table it writes is keyed by an `...Id`); and "this value column says
@@ -297,14 +306,23 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   the tables' own beside it), and the TypeScript compiler stays in the image (`effortless-typescript/node_modules`),
   because a town handed to a copy may have kinds of fact the build's town has not: its tables then have other fields,
   and the app compiles the engine the catalog writes for them.
-- **The classes the stored rulebook defines are held to HermiT** (`ClassDefinitions` rows). The tool writes them as OWL
-  when asked (`ontology_owl.to_owl(definitions=True)`, `defined_by_rows`: `owl:equivalentClass`; the number a
-  definition takes from a setting, `MinCountFrom`, pinned at its value; the individuals declared `owl:AllDifferent`
-  because a least number counts them; a closed-world count, Empty building, left out, since OWL cannot conclude
-  absence). `testing/tables/platform.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the
-  tables to that on the committed town at settings 1, 2, 3 and 5 and on every built-in town; without the individuals
-  declared distinct HermiT finds no big school, which is why they are. An export nobody asked the definitions of says
-  none (the OWL stop's file and the build's are as they were), and `from_owl` does not read a definition back.
+- **The classes the stored rulebook defines are in its OWL, and held to HermiT** (`ClassDefinitions` rows; the tool's
+  `ontology_owl.to_owl`, `defined_by_rows`). Each is written as the `owl:equivalentClass` it is; the number a
+  definition takes from a setting (`MinCountFrom`) is pinned at the setting's value; the individuals are declared
+  `owl:AllDifferent`, because a least number counts them (without it HermiT finds no big school); a closed-world
+  count (Empty building) is left out, since OWL cannot conclude absence.
+  - **The file the OWL stop shows, the download, the build's `ontology/` file and the published namespace all say
+    them** (since `rulebook-to-ontology` v2026.12.18.2217). The one file that does not is the one HermiT is asked to
+    hold the RULES against (`switched`: Ask HermiT): a definition is no rule with a switch.
+  - **Read back, the file is the same rows** (`from_owl`, `_definitions_of_the_file`, `_lay_definitions`). A number
+    edited in the file is the town's SETTING changed (`Graphs.BigSchoolMinSize`): the row goes on taking its number
+    from the setting. A definition taken out of the file is its row removed; one changed is its row changed; a
+    closed-world row, which the file never held, stays; a file that names no definition says nothing about them.
+  - `testing/tables/platform.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the tables
+    to that on the committed town at settings 1, 2, 3 and 5 and on every built-in town. `owl.test.mjs` holds the file
+    and the way back in the running app.
+  - Not yet: the tables written back as OWL (`rulebook_to_ontology.forms` on the generated tables) do not say the
+    definitions; their defined fields are marked as no part of the ontology.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
   engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the

@@ -700,7 +700,7 @@ app.post('/api/town-admin/discard', route(() => write(async () => {
 // starts it and answers at once, GET /api/town-admin/jobs/<kind> says how it is going, and the
 // page polls that, so the page (and every other request) stays usable while it runs. One
 // job of each kind at a time; the last one's outcome stays readable until the next starts.
-const JOB_KINDS = new Set(['rebuild', ...['', 'concept-', 'model-', 'tables-'].flatMap((form) => ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => form + job))]);
+const JOB_KINDS = new Set(['rebuild', ...['', 'concept-', 'tables-'].flatMap((form) => ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => form + job))]);
 const jobs = {};
 function startJob(kind, run) {
   if (jobs[kind]?.running) throw new Error(`An ${kind} is already running`);
