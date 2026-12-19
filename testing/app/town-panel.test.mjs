@@ -23,7 +23,7 @@ test('every property is a switch, the three defined classes too, and a class tha
   try {
     const t = await town(app);
     const ids = t.properties.map((r) => r.PropertyId);
-    for (const id of ['isParentOf', 'isFriendOf', 'isGrandparentOf', 'isAncestorOf', 'isA', 'isSiblingOf', 'hasAge']) assert.ok(ids.includes(id), `${id} is a switch`);
+    for (const id of ['isParentOf', 'isFriendOf', 'isGrandparentOf', 'isAncestorOf', 'isA', 'isSiblingOf', 'hasGradeLevel']) assert.ok(ids.includes(id), `${id} is a switch`);
     assert.equal(ids.length, (await rowsOf(app, 'Properties')).length, 'one switch per property of her ontology: no special pleading');
     await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });
     assert.deepEqual(are(await town(app), 'BigSchool'), ['BremenElementary'], 'Bremen Elementary is big at one student');
@@ -99,7 +99,7 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     await page.until(`document.querySelector('#town-pop .pick-group') && document.querySelector('#town-pop .town-num')`, 'the graph');
         await page.until(`document.querySelectorAll('#town-pop .avatar-cell').length > 5 && document.querySelector('#town-pop .vrow')`, 'the pop-up, with its avatars and versions');
     assert.equal(await page.run(`!!document.querySelector('#town-pop input[data-feature]')`), false, 'what the street draws is not here');
-    assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-define]').length`), 15, 'every relationship is a switch');
+    assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-define]').length`), 14, 'every relationship is a switch');
     assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-rule]').length`), 8, 'her rules and ours');
     assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-world]').length`), 3, 'and the three classes the town works out');
     assert.ok(await page.run(`[...document.querySelectorAll('#town-pop input[data-define], #town-pop input[data-rule], #town-pop input[data-world]')].every((i) => i.closest('label').title.length > 30)`), 'each says how it is defined, on hover');
@@ -154,13 +154,12 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person']], 'the groups are the PickGroups rows, in their order');
     const friends = await page.run(`[...document.querySelectorAll('#town-pop .pick-group[data-group="friends"] input')].map((i) => i.dataset.define || i.dataset.rule)`);
     assert.deepEqual(friends, ['isFriendOf', 'isSiblingOf', 'symmetric'], 'friend, sibling and the Symmetric rule are one story');
-    assert.equal(groups.reduce((n, g) => n + g[2], 0), 15 + 8 + 3, 'every pick is in a group: nothing falls into Other');
+    assert.equal(groups.reduce((n, g) => n + g[2], 0), 14 + 8 + 3, 'every pick is in a group: nothing falls into Other');
     // What a relationship needs is read from rows: a friend link needs Symmetric, a child link Inverse
     await change(app, { op: 'rule', rule: 'symmetric', on: false });
     await page.until(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs')`, 'friend of says it needs Symmetric');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs').textContent`), /needs Symmetric/);
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] label').title`), /incomplete without Symmetric/);
-    assert.equal(await page.run(`!!document.querySelector('#town-pop li[data-light="rel:hasAge"] small.needs')`), false, 'has age needs nothing');
     // attends (and has grade level, has role) need Domain and range: it is what makes the one who attends a Student and the place a School
     // attends is held on by the classes that count the ones who attend (Big school, Empty building): they are switched off first, or it is locked
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-define="attends"]').disabled`), true, 'attends is locked while Big school and Empty building read it');
@@ -271,10 +270,9 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     assert.equal(await line('rule:disjoint'), 'is parent of ⊥ is spouse of');
     assert.match(await line('rule:symmetric'), /is spouse of ↔.*is friend of ↔.*is sibling of ↔/, 'Symmetric acts on spouse, friend and sibling');
     assert.match(await line('rule:domain'), /attends ⇥ Student → School/);
-    assert.equal(await line('rule:subclass'), 'Student ⊑ Person', 'a rule on a class reads the OWL rows');
+    assert.equal(await line('rule:subclass'), 'School ⊑ Building; Student ⊑ Person', 'a rule on a class reads the OWL rows');
     // a link carries a badge per rule that acts on it
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop li[data-pick="rel:isParentOf"] .rule-badge')].map((b) => b.dataset.badge).sort()`), ['rule:chain', 'rule:disjoint', 'rule:inverse', 'rule:subproperty']);
-    assert.equal(await page.run(`document.querySelectorAll('#town-pop li[data-pick="rel:hasAge"] .rule-badge').length`), 0, 'has age has no rule on it');
     // a rule is ticked in one place: Symmetric also acts on is spouse of (Family), where it is a ghost line, and the ghost jumps to it
     assert.equal(await page.run(`document.querySelectorAll('#town-pop .pick-group[data-group="family"] li.rule-tab.ghost').length`), 1);
     assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-rule="symmetric"]').length`), 1, 'one switch, never ticked twice');
@@ -315,10 +313,10 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden && document.querySelectorAll('#props-pop input[data-prop]').length > 5`, 'the thumbnail');
     const props = await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop)`);
-    assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasAge'), 'the relationships and values that can be used');
+    assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasGradeLevel'), 'the relationships and values that can be used');
     // what the town works out is in it too, and all of About a person
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop-pick]')].map((i) => i.dataset.propPick).sort()`), ['class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding']);
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop).filter((id) => ['hasAge', 'hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasAge', 'hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop).filter((id) => ['hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
     // the gear is in the graph's bar, in the top right corner, right beside the plus that adds people (owner, 2026-12-15), and its pop-up opens under it
     const place = await page.run(`(() => { const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
       return { gear: box('props-open'), plus: box('join-open'), pop: box('props-pop'), inBar: !!document.getElementById('props-open').closest('#graph-bar'), w: innerWidth, h: innerHeight }; })()`);

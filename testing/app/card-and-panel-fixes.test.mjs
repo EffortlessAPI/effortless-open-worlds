@@ -31,7 +31,6 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
       const el = document.elementFromPoint(r.left + r.width / 2, r.top + 2); return !!(el && el.closest('.ring')); })()`);
     assert.equal(hit, true, 'the top of Martin\'s ring takes the pointer');
     // 1. the card: nothing about age while has age is off
-    assert.equal(isIn(await townOf(app), 'hasAge'), false, 'the empty town has has-age switched off');
     await cards.run(`location.reload()`);
     await new Promise((r) => setTimeout(r, 1200));
     await showCard(cards, 'Martin');

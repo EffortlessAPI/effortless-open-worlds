@@ -154,7 +154,7 @@ test('a file that says what this ontology cannot hold is refused whole, in words
   try {
     const { text } = await turtleOf(app);
     const before = (await app.api('GET', '/api/rows'));
-    const refused = await importTurtle(text + '\ntowns:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty towns:hasAge ; owl:someValuesFrom xsd:integer ] .\ntowns:Otto owl:sameAs towns:Martin .\n');
+    const refused = await importTurtle(text + '\ntowns:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty towns:hasGradeLevel ; owl:someValuesFrom xsd:integer ] .\ntowns:Otto owl:sameAs towns:Martin .\n');
     assert.equal(refused.ok, false);
     assert.match(refused.error, /cannot hold/);
     assert.match(refused.error, /sameAs/);

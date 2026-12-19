@@ -72,8 +72,7 @@ test('what the platform does not model is carried: a row marked so, its facts st
   }
   // The platform's own kinds are not marked, and are in unless the file says no.
   const own = rows.Properties.filter((p) => p.IsCarried !== true);
-  assert.equal(own.find((p) => p.PropertyId === 'hasAge').IsOutOfOntology, true, 'the file says it does not use ages');
-  assert.ok(own.filter((p) => p.PropertyId !== 'hasAge').every((p) => p.IsOutOfOntology === false), 'every other kind the platform has is in');
+  assert.ok(own.every((p) => p.IsOutOfOntology === false), 'every kind the platform has is in');
   // A carried kind the file says it uses arrives in.
   const using = townRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
   assert.equal(using.Properties.find((p) => p.PropertyId === 'teaches').IsOutOfOntology, false);

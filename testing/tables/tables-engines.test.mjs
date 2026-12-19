@@ -60,9 +60,9 @@ test('the town\'s tables say the same on TypeScript, on Postgres and on the OWL 
 
     const town = await ask('typescript', 'GET', '/api/town');
     const [a, b] = town.individuals.filter((i) => town.isA.some((m) => m.individual === i.id && m.class === 'Person')).map((i) => i.id);
-    await ask('postgres', 'POST', '/api/town/edit', { ops: [{ op: 'state', subject: a, property: 'isSpouseOf', object: b }, { op: 'state', subject: a, property: 'hasAge', value: 77 }] });
-    const stated = await same('a marriage and an age stated');
-    assert.ok(stated.links.some((l) => l === JSON.stringify([a, 'isSpouseOf', b, true, false])) && stated.values.some((v) => v === JSON.stringify([a, 'hasAge', '77'])), 'the fact and the value are in every engine\'s answer');
+    await ask('postgres', 'POST', '/api/town/edit', { ops: [{ op: 'state', subject: a, property: 'isSpouseOf', object: b }, { op: 'state', subject: a, property: 'hasFavoriteColor', value: 'teal' }] });
+    const stated = await same('a marriage and a color stated');
+    assert.ok(stated.links.some((l) => l === JSON.stringify([a, 'isSpouseOf', b, true, false])) && stated.values.some((v) => v === JSON.stringify([a, 'hasFavoriteColor', 'teal'])), 'the fact and the value are in every engine\'s answer');
 
     const size = town.world.BigSchoolMinSize;
     await ask('owl', 'POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });

@@ -452,7 +452,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/i);
     await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]') && true`));
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
-    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'hasAge', ObjectValue: '10', IsStated: true });
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'hasGradeLevel', ObjectValue: '10', IsStated: true });
     await page.until(town(`d.querySelector('#graph [data-node="Donny"] title').textContent.includes('10')`), 'Donny has an age');
     assert.equal(await page.run(town(`d.querySelector('#graph .node-values')`)), null, 'nobody is picked: no values are drawn');
     const stanNow = await page.run(centre('Donny'));

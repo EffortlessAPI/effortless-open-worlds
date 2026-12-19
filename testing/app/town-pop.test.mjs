@@ -71,7 +71,7 @@ test('What is stated lists every stated fact, not only the links: as many lines 
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelectorAll('#stated li').length`, 'the graph and what is stated');
     const lines = () => page.run(`[...document.querySelectorAll('#stated li')].map((li) => [...li.querySelectorAll('.triple > *')].map((e) => e.textContent.trim()).join(' '))`);
     const said = await lines();
-    for (const line of ['Donny is a Person', 'Donny has age 10', 'Donny has grade level 4', 'Donny has role Student', 'Donny has favorite color royalblue', 'Tessa is juggler true', 'Bremen High is a School']) assert.ok(said.includes(line), `${line}, in ${JSON.stringify(said)}`);
+    for (const line of ['Donny is a Person', 'Donny has grade level 4', 'Donny has role Student', 'Donny has favorite color royalblue', 'Tessa is juggler true', 'Bremen High is a School']) assert.ok(said.includes(line), `${line}, in ${JSON.stringify(said)}`);
     const count = Number((await townOf(app)).totals.CountOfStatedFacts);
     assert.equal(said.length, count, 'as many lines as the count of stated facts');
     // Stated on Donny's card, Student is listed at once.

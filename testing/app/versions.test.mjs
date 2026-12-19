@@ -21,10 +21,10 @@ const HUB_NAME = 'effortless-rulebook.json';
 const CONCEPT_NAME = 'talismans-towns-concepts.json';
 // Version 1 is the file, and its name is the file's own (a row of its __meta__): whatever the build's file is named, never a name kept here.
 const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'version-name')?.StringValue ?? null;
-// The tests' own town (testing/fixtures/full-town.json): 22 stated facts, every rule on. So a change to a rule is the rule switched OFF, and
+// The tests' own town (testing/fixtures/full-town.json): 21 stated facts, every rule on. So a change to a rule is the rule switched OFF, and
 // what brings version 1 back is the town's own reset, the full town (version 1 with everything on, which this town is). Until 2026-12-13
 // version 1 was her page as it opens (ten facts, every rule off), and this file still switched rules on and pressed her Reset button.
-const TOWN = '22 stated facts, 21 conclusions, 0 contradictions';       // (as the town's tables count them: every rule's conclusions, the ones about a class included)
+const TOWN = '21 stated facts, 23 conclusions, 0 contradictions';       // (as the town's tables count them: every rule's conclusions, the ones about a class included)
 const PORT = 43299;
 
 // An app on the two files of the tests' own town (lib.mjs townHub, townConcepts), in a folder of its own: never one file of the
@@ -94,7 +94,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     assert.deepEqual(kept(a), ['2|Milo moves in|f', '3|A test|f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
     // Milo's friendship is one fact more, and one conclusion more (Donny is his friend too); the three child links are no longer concluded.
-    assert.equal(third.town, '23 stated facts, 19 conclusions, 0 contradictions');
+    assert.equal(third.town, '22 stated facts, 21 conclusions, 0 contradictions');
 
     // Switching is refused over unsaved changes, and changes nothing.
     await a.api('POST', '/api/rules/chain/switch', { on: false });
