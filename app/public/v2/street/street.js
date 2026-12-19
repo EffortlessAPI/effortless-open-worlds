@@ -172,8 +172,11 @@
       : { ...st, w: 190, play: 0 }));
     for (const st of structures) { st.x = x; st.cx = x + st.w / 2; st.zx = st.x - 24; x += st.w + (st.play ? st.play + 10 : 0) + 56; }
     const schools = structures.filter((st) => st.kind === 'school'), buildings = structures.filter((st) => st.kind !== 'school');
+    // A building people work at (or are linked to) is a place they walk to by day, like a school without a playground: nobody attends it and nobody rides to it.
+    for (const b of buildings) { b.students = []; b.teachers = b.workers || []; }
+    const workplaces = [...schools, ...buildings.filter((b) => b.teachers.length)];
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
-    schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries([...s.students, ...s.teachers].map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
+    workplaces.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries([...s.students, ...s.teachers].map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
     const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
     L = { pads: [], W, RX, DY, words, park, players: new Map(), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
@@ -190,11 +193,11 @@
     }
     houses.forEach((h) => h.members.forEach((m) => L.home.set(m, h)));
     for (const [child, idx] of Object.entries(plan.shared)) L.home.set(child, houses[idx[Math.floor(Math.random() * idx.length)]]);
-    L.teachers = new Set(schools.flatMap((s) => s.teachers));      // teachers go to school too, always on foot
-    schools.forEach((s) => [...s.students, ...s.teachers].forEach((m) => L.school.set(m, s)));
+    L.teachers = new Set(workplaces.flatMap((s) => s.teachers));      // teachers go to school too, always on foot (and so does whoever works at a building)
+    workplaces.forEach((s) => [...s.students, ...s.teachers].forEach((m) => L.school.set(m, s)));
     // Who walks and who rides
     const longest = [];
-    for (const s of schools) for (const m of [...s.students, ...s.teachers]) {
+    for (const s of workplaces) for (const m of [...s.students, ...s.teachers]) {
       // Out of the house, along the sidewalk to the zebra crossing at the side of the school, across the street, down the alley beside the
       // building to the front, and along it to where they stand.
       const a = L.home.get(m).spots[m], b = s.spots[m];
@@ -419,7 +422,8 @@
       const cols = 4, gap = (b.w - 20) / (cols - 1);
       for (let k = 0; k < cols; k++) mk('rect', { class: 'column', x: b.x + 10 - 4 + k * gap, y: top + 10, width: 8, height: base - top - 10, fill: '#f8f5ec', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       mk('rect', { x: b.cx - 12, y: DOOR_Y - 34, width: 24, height: 34, rx: 2, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      for (const wx of [b.x + b.w * 0.25, b.x + b.w * 0.75]) { mk('rect', { class: 'window', x: wx - 10, y: top + 22, width: 20, height: 24 }, g); if (b.empty) boardUp(g, wx - 10, top + 22, 20, 24); }
+      b.windowRects = [{ x: b.cx - 12, y: DOOR_Y - 34, width: 24, height: 34 }];          // whoever works here is inside the wall, and shows at the windows and the open door
+      for (const wx of [b.x + b.w * 0.25, b.x + b.w * 0.75]) { mk('rect', { class: 'window', x: wx - 10, y: top + 22, width: 20, height: 24 }, g); b.windowRects.push({ x: wx - 10, y: top + 22, width: 20, height: 24 }); if (b.empty) boardUp(g, wx - 10, top + 22, 20, 24); }
       mk('rect', { x: left - 10, y: base, width: right - left + 20, height: 6, fill: '#a39b88', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);               // the steps
       // The name on a plaque of its own (a background and a border), standing over the pediment.
       const name = trim(b.label, 26), pw = Math.min(b.w + 40, name.length * 8 + 22), py = top - 74;
@@ -679,16 +683,19 @@
     // the one main street"; "a lane per building"). A house's street is what its address says after the number (14 Old Mill Rd: Old Mill Rd); a building has no
     // address in the town, so its lane is on Main St.
     const streetOf = (address) => (address ? String(address).replace(/^\s*\d+[\w-]*\s+/, '').trim() || 'Main St' : 'Main St');
+    // The lane is BETWEEN the houses, to the left of each (owner, 2026-12-19: "The streets need to BETWEEN the houses. Let's do it to the left of each house. And let's give the
+    // sign a post"), and its sign stands on a post at the lane's edge.
     const lane = (cx, dy, name, who) => {
-      mk('rect', { class: 'road lane', x: cx - 15, y: 252 + dy, width: 30, height: 48, fill: '#4a5562' }, layers.ground);
+      mk('rect', { class: 'road lane', x: cx - 12, y: 252 + dy, width: 24, height: 48, fill: '#4a5562' }, layers.ground);
       mk('line', { class: 'lane-line', x1: cx, x2: cx, y1: 256 + dy, y2: 296 + dy, stroke: '#f4d35e', 'stroke-width': 2, 'stroke-dasharray': '8 8' }, layers.ground);
-      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(40, Math.min(110, name.length * 6.2 + 12));
-      mk('rect', { x: cx + 20, y: 262 + dy, width: w, height: 15, rx: 3, fill: '#2f7d4f', stroke: '#fff', 'stroke-width': 1 }, g);
-      const t = mk('text', { x: cx + 20 + w / 2, y: 273 + dy, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#fff', 'font-weight': 700 }, g); t.textContent = trim(name, Math.floor(w / 6.2));
+      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(40, Math.min(110, name.length * 6.2 + 12)), px = cx - 17;
+      mk('rect', { class: 'lane-post', x: px - 1.5, y: 276 + dy, width: 3, height: 22, fill: '#6b5b4b' }, g);
+      mk('rect', { x: px - w / 2, y: 262 + dy, width: w, height: 15, rx: 3, fill: '#2f7d4f', stroke: '#fff', 'stroke-width': 1 }, g);
+      const t = mk('text', { x: px, y: 273 + dy, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#fff', 'font-weight': 700 }, g); t.textContent = trim(name, Math.floor(w / 6.2));
       mk('title', {}, g).textContent = `${name}: the street ${who} is on`;
     };
-    for (const h of L.houses) lane(h.cx, 0, streetOf(h.address), `house ${h.i}`);
-    for (const st of [...L.schools, ...L.buildings]) lane(st.cx, DY, streetOf(null), st.id);
+    for (const h of L.houses) lane(h.x - 15, 0, streetOf(h.address), `house ${h.i}`);
+    for (const st of [...L.schools, ...L.buildings]) lane(st.x - 20, DY, streetOf(null), st.id);
     drawPlants();
     drawTrees();
     lit = -1;          // the ground is coloured for the hour again
@@ -735,7 +742,7 @@
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
     for (const old of [...defs.querySelectorAll('clipPath[id^="in-"], clipPath[id^="bus-clip-"]')]) old.remove();
-    L.schools.forEach((st, i) => {
+    [...L.schools, ...L.buildings].forEach((st, i) => {
       st.clipId = `in-${i}`;
       const c = mk('clipPath', { id: st.clipId }, defs);
       for (const r of st.windowRects || []) mk('rect', { ...r, y: r.y + DY }, c);
@@ -1414,6 +1421,8 @@
       // windows) and out at the side to the playground; play; and back the same way to stand at the front again.
       const sch = t.mode === 'school' ? L.school.get(id) : null;
       let phase = 0;
+      // Whoever works at a building goes inside for the day, as a student goes into school: to a window of the hall, small, behind the wall (the clip below shows them only there).
+      if (sch && sch.kind === 'building') { const k = Math.max(0, sch.teachers.indexOf(id)); goal = { x: sch.x + sch.w * (k % 2 ? 0.75 : 0.25) + ((Math.floor(k / 2) % 3) - 1) * 6, y: 230 + DY, s: 0.5 }; }
       if (sch?.play) { const { t1, t2, t3, t4 } = schoolTimes(); phase = u < t1 ? 0 : u < t2 ? 1 : u < t3 ? 2 : u < t4 ? 3 : 4; }
       const playing = phase === 2;
       if (sch?.play && phase >= 1 && phase <= 3) {
@@ -1434,7 +1443,7 @@
       const grown = drag?.id === id || sch || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
-      for (const s2 of L.schools) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
+      for (const s2 of [...L.schools, ...L.buildings]) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.kind === 'building' ? 196 : s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
       if (clipId) p.wrap.setAttribute('clip-path', `url(#${clipId})`); else p.wrap.removeAttribute('clip-path');
       const yard = sch?.play && p.cur.x > sch.x + sch.w;
       // (the play spot's own size only for somebody who is at one: a child still inside the house when the day is moved into

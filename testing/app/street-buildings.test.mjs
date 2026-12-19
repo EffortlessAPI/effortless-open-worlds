@@ -72,3 +72,24 @@ test('every house and every building has a lane from the road, named for the str
     await page.shot('/private/tmp/claude-502/s/320288506669/scratchpad/g4/lanes.png', { width: 1300, height: 900 });
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "People linked to any building should walk there during the day" ("Why are you working on the streets before asterisk is walking to work?").
+test('somebody linked to a building walks there by day, on foot, and is home at night', { timeout: 5 * 60 * 1000 }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 2 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 2}/v2/street/`);
+  try {
+    await page.size(1500, 1100);
+    await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' }, { op: 'state', subject: 'Otto', property: 'isFriendOf', object: 'Annex' });
+    await page.until(`street.plan().structures.find((s) => s.id === 'Annex')?.workers?.includes('Otto')`, 'Otto is linked to the Annex');
+    const at = (t) => page.run(`(() => { street.jump(${t}); const w = street.where('Otto', ${t}); return [w.mode, Math.round(w.x), Math.round(w.y)]; })()`);
+    assert.equal((await at(0.02))[0], 'home', 'at night he is at home');
+    const day = await page.run(`(() => { const out = []; for (let t = 0.2; t < 0.7; t += 0.02) out.push(street.where('Otto', t).mode); return out; })()`);
+    assert.ok(day.includes('walk') && day.includes('school'), 'by day he walks, and is at the building: ' + day.join());
+    assert.ok(!day.includes('ride'), 'on foot, never on a bus');
+    const there = await page.run(`(() => { for (let t = 0.2; t < 0.7; t += 0.02) { const w = street.where('Otto', t); if (w.mode === 'school') return [w.x, street.layout().buildings.find((b) => b.id === 'Annex').cx]; } })()`);
+    assert.ok(Math.abs(there[0] - there[1]) < 120, 'at the Annex: ' + JSON.stringify(there));
+    // ... and goes INSIDE for the day, as a student goes into school (owner, 2026-12-19: "People who go to the building need to go inside during the day"): behind the wall, shown at a window.
+    const clip = await page.run(`(async () => { let at = 0.45; for (let t = 0.2; t < 0.7; t += 0.01) if (street.where('Otto', t).mode === 'school') { at = t; break; } street.setTime(at + 0.01); await new Promise((r) => setTimeout(r, 3000)); const g = document.querySelector('[data-person="Otto"]'); const wrap = g && g.parentElement; return wrap ? wrap.getAttribute('clip-path') : null; })()`);
+    assert.match(String(clip), /url\(#in-/, 'he is inside the building, clipped to its windows and door: ' + clip);
+  } finally { await page.close(); app.stop(); }
+});
