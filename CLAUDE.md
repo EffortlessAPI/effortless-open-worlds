@@ -364,9 +364,8 @@ on him. This is about this machine only: a published stage is production and nee
 - `node --test testing/app/admin-page.test.mjs` drives the admin page itself in headless Chrome
   (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
   A page behaviour that broke goes there.
-- `node --test testing/app/two-rulebooks.test.mjs` holds the SDLAF model to this rulebook (see
-  "Four tabs, four sides of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
-  page in headless Chrome.
+- (`two-rulebooks.test.mjs` held the hand-written model to this rulebook until the model was deleted on 2026-12-18; what holds the
+  town's tables to this rulebook is `testing/tables/town-tables.test.mjs`.)
 - The app tests use databases of their own and a temporary copy of the rulebook
   (`RULEBOOK_PATH`). `erb_talismans_towns_test` is loaded from the build, and each
   app a test starts runs on a copy of it named for its port (`freshDatabase` in

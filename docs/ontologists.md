@@ -82,7 +82,7 @@ library, and generated OWL with SHACL rules. **That third engine is not the file
 own tables as classes (`Things`, `Statements`, `Firings`...) and its formulas as SHACL-AF SPARQL rules: an execution
 substrate for the rulebook, where `isParentOf` is a row. The file above is the ontology itself, where `isParentOf` is
 an `owl:ObjectProperty`. Compare checks every computed value on all three engines for the current facts,
-for the ontology and for the town model.
+for the stored rulebook; the town's tables are compared the same way (`POST /api/tables/conformance`).
 
 Every conclusion explains itself: hover a dotted value and the explainer shows the rule, then the values it came
 from, down to the facts somebody stated.
@@ -212,8 +212,8 @@ things were added, each marked as an addition wherever it shows, and each switch
 - Whether keeping her reasoner's rule (no conclusion links a thing to itself) is the right call for a rebuild of her
   page, or whether such links should be concluded, as OWL does, and only left out of her panels.
 - Whether "TRUE or not known" captures the open world her page teaches, and where you would expect FALSE.
-- What the town model's relationships-as-things give up compared with properties, for instance when a symmetric property
-  becomes one undirected row.
+- What a property's table gives up compared with a property, for instance when a link and its inverse are one row
+  read from either end.
 - Which OWL 2 constructs to add next as rule kinds (functional and inverse-functional properties, `rdfs:subClassOf`,
   `owl:sameAs`), and whether a candidate row per conclusion still works for them.
 - Whether the links to schema.org, FOAF and RELATIONSHIP are the ones you would have drawn.

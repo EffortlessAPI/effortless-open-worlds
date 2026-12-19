@@ -133,8 +133,8 @@ town as tables is written by the platform") is how to work on it.
    every concluded fact; the Rulebook stop is the generated editor on the tables (handed the town when it is opened,
    its Save taken in); the SHACL on the OWL stop is written from the tables; the conversation describes and changes
    the town through `/api/town`. No page of the app asks the hand-written model any more. Still its own: about thirty
-   tests that set a town up through `/api/sdlaf/edit` (the page tests moved to `testing/app/town.mjs`), and the OWL
-   that says the defined classes (next item). The model is deleted after both.
+   tests that set a town up through `/api/sdlaf/edit`, and the OWL that says the defined classes: both done the same
+   day (items 2 and 3), and the model is deleted.
    Known limits of what is done: on a published stage the tables have no Postgres (the app cannot make a database
    there); a kind of fact added while the app runs costs one call to the catalog per engine, and has no page in the
    explainer until the next build; each change to the town costs one run of the platform's Python (about 0.2 s) to
@@ -147,9 +147,12 @@ town as tables is written by the platform") is how to work on it.
    tables. So the hand-written model is no longer the answer key of anything. Still open, and no longer in the way:
    the definitions are not in the file the OWL stop shows or the build writes (`from_owl` does not read one back, and
    an unasked export says none), and the tables written back as OWL do not say them either.
-3. **Then delete** `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`, the model's plumbing in
-   `app/server.js` (its workspace, engines, file taking, editor, `FORMS.model`), `laytown.mjs`'s second file, and
-   `two-rulebooks.test.mjs`; reword the README and `docs/`.
+3. **The hand-written model is deleted** (2026-12-18): `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`,
+   the model's plumbing in `app/server.js` (its workspace, engines, file taking, editor, `FORMS.model`, every
+   `/api/sdlaf` route), `laytown.mjs`'s second file, the fifth tab's page and the model's own tests. The copy's image
+   carries `town-tables/` in its place. Still to do here: the README and `docs/` say what is true and link to nothing
+   that is gone, and no more (the owner: align the README with the product once the product is done); the older
+   sections of `CLAUDE.md` that describe the model are marked as history, not rewritten.
 4. **The stored rulebook's own rule machinery** (candidate rows, rule applications in rounds: nine tenths of the
    file) is then a second computation of what the tables compute. Whether it stays as the explainer's own engine or
    goes is the owner's decision.

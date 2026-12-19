@@ -503,7 +503,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.deepEqual(sent.take.kinds, keyOf('Second town').data.kinds.map((k) => k.id).filter((k) => k !== left), 'all its kinds of facts but the one unticked');
     assert.deepEqual(sent.take.people, keyOf('Second town').data.people.map((p) => p.id));
     await page.run(`location.reload()`);
-    await page.until(`document.querySelectorAll('.town').length === 2`, 'home again');
+    await page.until(`document.querySelectorAll('.town').length === 2 && document.querySelector('.town .house-card [data-open]')`, 'home again, its houses drawn');
     // open the first house: the town, in a frame, in a copy of its own
     await page.run(`document.querySelector('.town .house-card [data-open]').click()`);
     await page.until(`location.pathname === '/v2/town.html' && !document.getElementById('town').hidden`, 'the opened house, in its frame');

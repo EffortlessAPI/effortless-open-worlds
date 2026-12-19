@@ -12,8 +12,8 @@ states no fact. It reads what the model says and draws the answer.
 
 ## It asks; the model answers
 
-A school on the street is drawn big, with a neon BIG sign and a bus, when the model's `IsBigSchool` says it is
-big. That is the whole of the street's part. What makes a school big is the model's: a setting (a big school has
+A school on the street is drawn big, with a neon BIG sign and a bus, when the town's tables say it is a Big
+school (a class the rulebook defines). That is the whole of the street's part. What makes a school big is the model's: a setting (a big school has
 at least this many students) and a count of who attends. Move a child to another school by dragging them there,
 and it is the model that works out again which schools are big. The street redraws.
 
@@ -32,7 +32,7 @@ The same holds for everything else it draws:
 | The school bus, and a bus badge on its riders | A school is big |
 | The EMPTY sign and a bare playground | A school that nobody attends |
 
-These ten are rows of the town model's `StreetFeatures` table. A new drawing is a row there, a switch field, and
+These ten are rows of the rulebook's `StreetFeatures` table. A new drawing is a row there, a switch field, and
 its way of being drawn. The page is never taught what a sibling or a juggler *is*.
 
 ## Three places a fact can be filtered
