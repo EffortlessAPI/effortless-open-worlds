@@ -1032,6 +1032,7 @@
     for (const [id, p] of people) p.g.classList.toggle('picked', id === picked);
     for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('picked', !!picked && placeIdOf(el) === picked);
     whyRefresh();
+    drawFacts();
   }
   // ---- the popup that says WHY (hover on an indicator). It is a small card of the scene's own with an arrow pointing at the indicator; it stays while the pointer is on the
   // indicator or in it, so what it holds can be used: a school's carries the size that makes a school big, and changing that makes the school big or small there and then.
@@ -1758,7 +1759,10 @@
   const pinned = new Set();
   const factOf = (key) => { for (const [kind] of FACTS) { const f = factsNow?.[kind].find((x) => x.key === key); if (f) return { ...f, list: kind }; } return null; };
   function drawFacts() {
-    const chosen = [...new Set([...pinned, ...(hoverFact ? [hoverFact] : [])])].map(factOf).filter(Boolean);
+    // Somebody picked on the street has every link they have drawn (owner, 2026-12-19: "click them individually so that their friend group is shown"), with the
+    // lines of the lists pointed at or clicked.
+    const ofPicked = picked && factsNow && people.has(picked) ? [...factsNow.stated, ...factsNow.follows].filter((f) => f.kind === 'link' && (f.subject === picked || f.object === picked)).map((f) => f.key) : [];
+    const chosen = [...new Set([...pinned, ...(hoverFact ? [hoverFact] : []), ...ofPicked])].map(factOf).filter(Boolean);
     if (!chosen.length && !drawFacts.drew) return;                // nothing of the street's own to draw or to clear: what the graph beside it asked for stays
     drawFacts.drew = chosen.length > 0;
     showRelated(chosen.filter((f) => f.kind === 'link').map((f) => ({ s: f.subject, o: f.object, words: f.words, state: f.list === 'stated' ? 'stated' : 'concluded' })),
