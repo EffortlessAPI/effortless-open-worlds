@@ -8,7 +8,8 @@
 // - the tables of the running app are what the platform writes from its rows, and name the places their facts hold;
 // - Excel, both ways: the workbook unedited comes back as no change, and one cell edited as that one change;
 // - LinkML data, both ways: a rule switched off, a property taken out of the ontology and a setting changed in the
-//   tables' one row are the stored rulebook's rule switch, property and setting afterwards.
+//   tables' one row are the stored rulebook's rule switch, property and setting afterwards;
+// - a definition (a row of the tables' ClassDefinitions) edited there is the stored rulebook's definition afterwards.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -108,5 +109,24 @@ test('the tables of the running app: written from its rows, out to Excel and Lin
     assert.deepEqual(now.rules.filter((r) => r.RuleId !== 'symmetric').map((r) => [r.RuleId, r.IsEnabled]), before.rules.filter((r) => r.RuleId !== 'symmetric').map((r) => [r.RuleId, r.IsEnabled]), 'no other rule moved');
     assert.equal(now.properties.find((p) => p.PropertyId === 'isFriendOf').IsOutOfOntology, true, 'the property taken out in the tables is out of the ontology');
     assert.equal(now.world.BigSchoolMinSize, before.world.BigSchoolMinSize + 1, 'the setting changed in the tables is the town\'s setting');
+    await app.api('POST', '/api/town-admin/discard');
+
+    // ---- a definition: the tables hold the classes the stored rulebook defines as rows, and a row edited there is the stored row changed
+    const definitions = async () => (await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows;
+    const stored = await definitions();
+    assert.deepEqual(tables.ClassDefinitions.data.map((d) => d.ClassDefinitionId).sort(), stored.map((d) => d.ClassDefinitionId).sort(), 'the tables hold every definition as a row');
+    const held = Object.values(data).find((rows) => Array.isArray(rows) && rows.some((r) => r.ClassDefinitionId === 'BigSchoolStudent'));
+    assert.ok(held, 'the LinkML data holds the definitions');
+    const rider = held.find((r) => r.ClassDefinitionId === 'BigSchoolStudent');
+    assert.equal(rider.SomeValuesFrom, 'BigSchool', 'At a big school: attends some Big school');
+    world.SymmetricIsOn = true; delete world.IsFriendOfIsIn; world.IsFriendOfIsIn = true; world.BigSchoolMinSize = before.world.BigSchoolMinSize;
+    rider.SomeValuesFrom = 'School';
+    const redefined = await job(base, 'tables-linkml-import?name=data.json', Buffer.from(JSON.stringify(data)));
+    assert.equal(redefined.ok, true, redefined.error);
+    const after2 = await definitions();
+    assert.equal(after2.find((d) => d.ClassDefinitionId === 'BigSchoolStudent').SomeValuesFrom, 'School', 'the definition edited in the tables is the stored rulebook\'s definition');
+    const others = (rows) => rows.filter((d) => d.ClassDefinitionId !== 'BigSchoolStudent');
+    assert.deepEqual(others(after2), others(stored), 'and no other definition moved, the closed-world one among them');
+    assert.deepEqual(Object.keys(redefined.result.changes.tables), ['ClassDefinitions'], `one definition edited is one change of the town: ${JSON.stringify(redefined.result.changes.tables)}`);
   } finally { app.stop(); }
 });

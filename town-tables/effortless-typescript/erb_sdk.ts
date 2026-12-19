@@ -2704,6 +2704,65 @@ export function loadERBReasoningGapsRows(file: string): ERBReasoningGapsRow[] {
   return loadRows(file, { fields: eRBReasoningGapsFieldTypes }) as unknown as ERBReasoningGapsRow[];
 }
 
+// =============================================================================
+// CLASSDEFINITIONS TABLE
+// The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them.
+// =============================================================================
+
+/** A row in the ClassDefinitions table. */
+export interface ClassDefinitionsRow {
+  /** The class that is defined. */
+  class_definition_id: string | null;
+  /** The class in words. */
+  label: string | null;
+  /** The classes a member is of, all of them (comma-separated). */
+  intersection_of: string | null;
+  /** The property the definition asks about. */
+  on_property: string | null;
+  /** TRUE when the property is read backwards. */
+  on_inverse: boolean | null;
+  /** The value, or the individual, the property must have. */
+  has_value: string | null;
+  /** The class at least one of the property's values must be of. */
+  some_values_from: string | null;
+  /** The least number of the property's values. */
+  min_count: number | null;
+  /** Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning). */
+  min_count_from: string | null;
+  /** The class the counted values must be of. */
+  on_class: string | null;
+  /** The greatest number of the property's values (closed world only). */
+  max_count: number | null;
+  /** TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it. */
+  is_closed_world: boolean | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const classDefinitionsFieldTypes: Record<string, FieldType> = {
+  class_definition_id: "*string",
+  label: "*string",
+  intersection_of: "*string",
+  on_property: "*string",
+  on_inverse: "*bool",
+  has_value: "*string",
+  some_values_from: "*string",
+  min_count: "*int",
+  min_count_from: "*string",
+  on_class: "*string",
+  max_count: "*int",
+  is_closed_world: "*bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeClassDefinitions(tc: ClassDefinitionsRow): ClassDefinitionsRow {
+  return tc;
+}
+
+/** Reads ClassDefinitions rows from a JSON array file. */
+export function loadClassDefinitionsRows(file: string): ClassDefinitionsRow[] {
+  return loadRows(file, { fields: classDefinitionsFieldTypes }) as unknown as ClassDefinitionsRow[];
+}
+
 /** Bounds the runner's passes over the dataset. */
 export const calculatedFieldCount = 122;
 
@@ -2963,7 +3022,7 @@ export const erbTables: TableSpec[] = [
       { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
       { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 13, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 14, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", rdfs_label: "RdfsLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", inverse_label: "InverseLabel", inverse_rdfs_label: "InverseRdfsLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_functional: "IsFunctional", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass" },
     stored: ["erb_table_id", "table_name", "ontology_role", "ontology_label", "rdfs_label", "subject_field", "object_field", "value_field", "stated_field", "inverse_label", "inverse_rdfs_label", "inverse_stated_field", "is_symmetric", "is_transitive", "is_functional", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
@@ -3075,6 +3134,13 @@ export const erbTables: TableSpec[] = [
     columns: { erb_reasoning_gap_id: "ERBReasoningGapId", axiom: "Axiom", why: "Why" },
     stored: ["erb_reasoning_gap_id", "axiom", "why"],
     compute: (row: any) => computeERBReasoningGaps(row as ERBReasoningGapsRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
+    columns: { class_definition_id: "ClassDefinitionId", label: "Label", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld" },
+    stored: ["class_definition_id", "label", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world"],
+    compute: (row: any) => computeClassDefinitions(row as ClassDefinitionsRow),
     calcs: [],
     lookups: [],
     aggregations: [] },

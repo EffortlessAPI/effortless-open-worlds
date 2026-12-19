@@ -659,6 +659,32 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Axiom | एक परिभाषित विशेषता। | _What it says._ |
 | Why | एक परिभाषित विशेषता। | _Why no formula reads it._ |
 
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | एक परिभाषित विशेषता। | _The class in words._ |
+| Intersection of | एक परिभाषित विशेषता। | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | एक परिभाषित विशेषता। | _The property the definition asks about._ |
+| On Inverse | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the property is read backwards._ |
+| Has Value | एक परिभाषित विशेषता। | _The value, or the individual, the property must have._ |
+| Some Values From | एक परिभाषित विशेषता। | _The class at least one of the property's values must be of._ |
+| Min Count | एक परिभाषित विशेषता। | _The least number of the property's values._ |
+| Min Count From | एक परिभाषित विशेषता। | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | एक परिभाषित विशेषता। | _The class the counted values must be of._ |
+| Max Count | एक परिभाषित विशेषता। | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 तथ्य-प्रकार
 
 - **is parent of links** एक **individual** का संदर्भ दे सकता है

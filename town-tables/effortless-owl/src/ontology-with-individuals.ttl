@@ -27,6 +27,11 @@ effortless-towns-with-a-rulebook-underneath:AttendsLinks a owl:Class ;
     rdfs:label "AttendsLinks" ;
     rdfs:comment "attends: one row per pair it links." .
 
+# === Class: ClassDefinitions ===
+effortless-towns-with-a-rulebook-underneath:ClassDefinitions a owl:Class ;
+    rdfs:label "ClassDefinitions" ;
+    rdfs:comment "The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them." .
+
 # === Class: ERBCheckSources ===
 effortless-towns-with-a-rulebook-underneath:ERBCheckSources a owl:Class ;
     rdfs:label "ERBCheckSources" ;
@@ -205,6 +210,12 @@ effortless-towns-with-a-rulebook-underneath:chainOf a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ChainOf" .
 
+effortless-towns-with-a-rulebook-underneath:classDefinitionId a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "ClassDefinitionId" ;
+    rdfs:comment "The class that is defined." .
+
 effortless-towns-with-a-rulebook-underneath:concludedField a owl:DatatypeProperty ;
     rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFactSources ;
     rdfs:range xsd:string ;
@@ -357,7 +368,6 @@ effortless-towns-with-a-rulebook-underneath:hasRole a owl:DatatypeProperty ;
     rdfs:comment "hasRole." .
 
 effortless-towns-with-a-rulebook-underneath:hasValue a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:string ;
     rdfs:label "HasValue" .
 
@@ -398,7 +408,6 @@ effortless-towns-with-a-rulebook-underneath:individualsStatedCount a owl:Datatyp
     rdfs:comment "How many facts this row states, over every row of Individuals." .
 
 effortless-towns-with-a-rulebook-underneath:intersectionOf a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:string ;
     rdfs:label "IntersectionOf" .
 
@@ -586,6 +595,12 @@ effortless-towns-with-a-rulebook-underneath:isClassmateOfStatedHere a owl:Dataty
     rdfs:range xsd:boolean ;
     rdfs:label "IsClassmateOfStatedHere" ;
     rdfs:comment "TRUE when this row states isClassmateOf from Subject to Object." .
+
+effortless-towns-with-a-rulebook-underneath:isClosedWorld a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsClosedWorld" ;
+    rdfs:comment "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it." .
 
 effortless-towns-with-a-rulebook-underneath:isConsistent a owl:DatatypeProperty ;
     rdfs:domain effortless-towns-with-a-rulebook-underneath:Reasoning ;
@@ -1052,6 +1067,12 @@ effortless-towns-with-a-rulebook-underneath:lowerStart a owl:DatatypeProperty ;
     rdfs:label "LowerStart" ;
     rdfs:comment "Where the isParentOf fact begins." .
 
+effortless-towns-with-a-rulebook-underneath:maxCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MaxCount" ;
+    rdfs:comment "The greatest number of the property's values (closed world only)." .
+
 effortless-towns-with-a-rulebook-underneath:meets a owl:DatatypeProperty ;
     rdfs:domain effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:boolean ;
@@ -1071,9 +1092,14 @@ effortless-towns-with-a-rulebook-underneath:middleLabel a owl:DatatypeProperty ;
     rdfs:comment "The name of the individual the path passes through." .
 
 effortless-towns-with-a-rulebook-underneath:minCount a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:integer ;
     rdfs:label "MinCount" .
+
+effortless-towns-with-a-rulebook-underneath:minCountFrom a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "MinCountFrom" ;
+    rdfs:comment "Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)." .
 
 effortless-towns-with-a-rulebook-underneath:name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -1113,17 +1139,14 @@ effortless-towns-with-a-rulebook-underneath:object_ERBOntologyAxioms a owl:Datat
     rdfs:label "Object" .
 
 effortless-towns-with-a-rulebook-underneath:onClass a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:string ;
     rdfs:label "OnClass" .
 
 effortless-towns-with-a-rulebook-underneath:onInverse a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:boolean ;
     rdfs:label "OnInverse" .
 
 effortless-towns-with-a-rulebook-underneath:onProperty a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:string ;
     rdfs:label "OnProperty" .
 
@@ -1262,7 +1285,6 @@ effortless-towns-with-a-rulebook-underneath:seeAlso a owl:DatatypeProperty ;
     rdfs:comment "A page about it (rdfs:seeAlso)." .
 
 effortless-towns-with-a-rulebook-underneath:someValuesFrom a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:string ;
     rdfs:label "SomeValuesFrom" .
 
@@ -1439,6 +1461,11 @@ effortless-towns-with-a-rulebook-underneath:AttendsLinks
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns-with-a-rulebook-underneath:Cleo-attends-BremenElementary effortless-towns-with-a-rulebook-underneath:Dax-attends-BremenElementary effortless-towns-with-a-rulebook-underneath:Donny-attends-BremenElementary effortless-towns-with-a-rulebook-underneath:Rory-attends-BremenElementary ) .
 
+effortless-towns-with-a-rulebook-underneath:ClassDefinitions
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns-with-a-rulebook-underneath:BigSchool effortless-towns-with-a-rulebook-underneath:BigSchoolStudent effortless-towns-with-a-rulebook-underneath:EmptyBuilding ) .
+
 effortless-towns-with-a-rulebook-underneath:ERBCheckSources
     owl:hasKey ( erb:key ) .
 
@@ -1461,7 +1488,7 @@ effortless-towns-with-a-rulebook-underneath:ERBReasoningGaps
 effortless-towns-with-a-rulebook-underneath:ERBTables
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns-with-a-rulebook-underneath:Individuals effortless-towns-with-a-rulebook-underneath:IsParentOfLinks effortless-towns-with-a-rulebook-underneath:AttendsLinks effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks effortless-towns-with-a-rulebook-underneath:PlaysAtLinks effortless-towns-with-a-rulebook-underneath:TeachesLinks effortless-towns-with-a-rulebook-underneath:Reasoning effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns-with-a-rulebook-underneath:Individuals effortless-towns-with-a-rulebook-underneath:IsParentOfLinks effortless-towns-with-a-rulebook-underneath:AttendsLinks effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks effortless-towns-with-a-rulebook-underneath:PlaysAtLinks effortless-towns-with-a-rulebook-underneath:TeachesLinks effortless-towns-with-a-rulebook-underneath:Reasoning effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths effortless-towns-with-a-rulebook-underneath:ClassDefinitions ) .
 
 effortless-towns-with-a-rulebook-underneath:Individuals
     owl:hasKey ( erb:key ) .
@@ -1578,6 +1605,35 @@ effortless-towns-with-a-rulebook-underneath:Rory-attends-BremenElementary a owl:
     effortless-towns-with-a-rulebook-underneath:object effortless-towns-with-a-rulebook-underneath:BremenElementary ;
     effortless-towns-with-a-rulebook-underneath:isStated true ;
     effortless-towns-with-a-rulebook-underneath:reasoning effortless-towns-with-a-rulebook-underneath:world .
+
+# === Individuals: ClassDefinitions ===
+
+effortless-towns-with-a-rulebook-underneath:BigSchool a owl:NamedIndividual , effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    erb:key "BigSchool" ;
+    effortless-towns-with-a-rulebook-underneath:classDefinitionId "BigSchool" ;
+    effortless-towns-with-a-rulebook-underneath:label "Big school" ;
+    effortless-towns-with-a-rulebook-underneath:intersectionOf "School" ;
+    effortless-towns-with-a-rulebook-underneath:onProperty "attends" ;
+    effortless-towns-with-a-rulebook-underneath:onInverse true ;
+    effortless-towns-with-a-rulebook-underneath:minCountFrom "Reasoning.BigSchoolMinSize" ;
+    effortless-towns-with-a-rulebook-underneath:onClass "Student" .
+
+effortless-towns-with-a-rulebook-underneath:BigSchoolStudent a owl:NamedIndividual , effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    erb:key "BigSchoolStudent" ;
+    effortless-towns-with-a-rulebook-underneath:classDefinitionId "BigSchoolStudent" ;
+    effortless-towns-with-a-rulebook-underneath:label "At a big school" ;
+    effortless-towns-with-a-rulebook-underneath:onProperty "attends" ;
+    effortless-towns-with-a-rulebook-underneath:someValuesFrom "BigSchool" .
+
+effortless-towns-with-a-rulebook-underneath:EmptyBuilding a owl:NamedIndividual , effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    erb:key "EmptyBuilding" ;
+    effortless-towns-with-a-rulebook-underneath:classDefinitionId "EmptyBuilding" ;
+    effortless-towns-with-a-rulebook-underneath:label "Empty building" ;
+    effortless-towns-with-a-rulebook-underneath:intersectionOf "School" ;
+    effortless-towns-with-a-rulebook-underneath:onProperty "attends" ;
+    effortless-towns-with-a-rulebook-underneath:onInverse true ;
+    effortless-towns-with-a-rulebook-underneath:maxCount 0 ;
+    effortless-towns-with-a-rulebook-underneath:isClosedWorld true .
 
 # === Individuals: ERBCheckSources ===
 
@@ -3394,6 +3450,12 @@ effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths a owl:NamedIndi
     erb:key "IsGrandparentOfPaths" ;
     effortless-towns-with-a-rulebook-underneath:eRBTableId "IsGrandparentOfPaths" ;
     effortless-towns-with-a-rulebook-underneath:tableName "IsGrandparentOfPaths" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:ClassDefinitions a owl:NamedIndividual , effortless-towns-with-a-rulebook-underneath:ERBTables ;
+    erb:key "ClassDefinitions" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTableId "ClassDefinitions" ;
+    effortless-towns-with-a-rulebook-underneath:tableName "ClassDefinitions" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 # === Individuals: Individuals ===

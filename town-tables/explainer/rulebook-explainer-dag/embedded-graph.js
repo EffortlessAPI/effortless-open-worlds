@@ -486,7 +486,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBTableId": "PlaysAtLinks", "TableName": "PlaysAtLinks", "OntologyRole": "relationship", "OntologyLabel": "playsAt", "RdfsLabel": "plays at", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
       {"ERBTableId": "TeachesLinks", "TableName": "TeachesLinks", "OntologyRole": "relationship", "OntologyLabel": "teaches", "RdfsLabel": "teaches", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
       {"ERBTableId": "Reasoning", "TableName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "RdfsLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
-      {"ERBTableId": "IsGrandparentOfPaths", "TableName": "IsGrandparentOfPaths", "OntologyRole": "none", "OntologyLabel": null, "RdfsLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null}
+      {"ERBTableId": "IsGrandparentOfPaths", "TableName": "IsGrandparentOfPaths", "OntologyRole": "none", "OntologyLabel": null, "RdfsLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "ClassDefinitions", "TableName": "ClassDefinitions", "OntologyRole": "none", "OntologyLabel": null, "RdfsLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null}
     ]
   },
   "ERBFields": {
@@ -911,6 +912,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Why", "datatype": "string", "type": "raw", "nullable": true, "Description": "Why no formula reads it."}
     ],
     "data": []
+  },
+  "ClassDefinitions": {
+    "Description": "The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them.",
+    "schema": [
+      {"name": "ClassDefinitionId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class that is defined."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class in words."},
+      {"name": "IntersectionOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member is of, all of them (comma-separated)."},
+      {"name": "OnProperty", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property the definition asks about."},
+      {"name": "OnInverse", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the property is read backwards."},
+      {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "The value, or the individual, the property must have."},
+      {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class at least one of the property's values must be of."},
+      {"name": "MinCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The least number of the property's values."},
+      {"name": "MinCountFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)."},
+      {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class the counted values must be of."},
+      {"name": "MaxCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The greatest number of the property's values (closed world only)."},
+      {"name": "IsClosedWorld", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it."}
+    ],
+    "data": [
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Reasoning.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true}
+    ]
   }
 }, languages: [
   "en",
@@ -7750,7 +7773,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "ar": {
@@ -14788,7 +14812,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "de": {
@@ -21826,7 +21851,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "Is Grandparent of Paths",
       "ERBFactSources": "ERB Fact Source",
       "ERBCheckSources": "ERB Check Source",
-      "ERBReasoningGaps": "ERB Reasoning Gap"
+      "ERBReasoningGaps": "ERB Reasoning Gap",
+      "ClassDefinitions": "Class Definition"
     }
   },
   "es": {
@@ -28864,7 +28890,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "fr": {
@@ -35902,7 +35929,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "hi": {
@@ -42940,7 +42968,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "id": {
@@ -49978,7 +50007,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "it": {
@@ -57016,7 +57046,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "ja": {
@@ -64054,7 +64085,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "ko": {
@@ -71092,7 +71124,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "nl": {
@@ -78130,7 +78163,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "pt": {
@@ -85168,7 +85202,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "ru": {
@@ -92206,7 +92241,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "tr": {
@@ -99244,7 +99280,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "vi": {
@@ -106282,7 +106319,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   },
   "zh": {
@@ -113320,7 +113358,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "IsGrandparentOfPaths": "is grandparent of paths",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
-      "ERBReasoningGaps": "ERB reasoning gap"
+      "ERBReasoningGaps": "ERB reasoning gap",
+      "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "e5ceaff3277245f0" };
+}, stamp: "2921fefbff0b6768" };

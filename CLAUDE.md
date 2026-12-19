@@ -325,8 +325,14 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   - `testing/tables/platform.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the tables
     to that on the committed town at settings 1, 2, 3 and 5 and on every built-in town. `owl.test.mjs` holds the file
     and the way back in the running app.
-  - Not yet: the tables written back as OWL (`rulebook_to_ontology.forms` on the generated tables) do not say the
-    definitions; their defined fields are marked as no part of the ontology.
+  - **The tables hold the definitions as rows too, and written back as OWL they say them** (since
+    `rulebook-to-ontology` v2026.12.18.2326): the generated tables have a `ClassDefinitions` table, the rows the
+    stored rulebook has (a number from a setting is `Reasoning.<setting>` there), and `rulebook_to_ontology.forms` on
+    the tables writes the same file as on the stored rulebook: the same ontology, triple for triple, definitions
+    included (`town-tables.test.mjs`). The fields that compute a defined class are written from those rows when the
+    tables are written; a definition edited in the tables (a workbook, the editor) comes back as the stored
+    rulebook's row changed, and the tables are then written again. The way to the tables itself asks for the file
+    without them (`forms(definitions=False)`): the definitions are handed over as rows, never as OWL to read again.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
   engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the

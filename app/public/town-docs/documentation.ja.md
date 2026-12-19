@@ -658,6 +658,32 @@ _ƒ は計算列を示します。_
 | Axiom | 定義済みの属性。 | _What it says._ |
 | Why | 定義済みの属性。 | _Why no formula reads it._ |
 
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | 定義済みの属性。 | _The class in words._ |
+| Intersection of | 定義済みの属性。 | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | 定義済みの属性。 | _The property the definition asks about._ |
+| On Inverse | 空文字列とき真。 | _TRUE when the property is read backwards._ |
+| Has Value | 定義済みの属性。 | _The value, or the individual, the property must have._ |
+| Some Values From | 定義済みの属性。 | _The class at least one of the property's values must be of._ |
+| Min Count | 定義済みの属性。 | _The least number of the property's values._ |
+| Min Count From | 定義済みの属性。 | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | 定義済みの属性。 | _The class the counted values must be of._ |
+| Max Count | 定義済みの属性。 | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | 空文字列とき真。 | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 ファクトタイプ
 
 - **is parent of links**は**individual**を 1 件参照できます

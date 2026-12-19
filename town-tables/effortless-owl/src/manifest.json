@@ -539,6 +539,24 @@
         "Axiom": "https://example.org/effortless-towns-with-a-rulebook-underneath#axiom",
         "Why": "https://example.org/effortless-towns-with-a-rulebook-underneath#why"
       }
+    },
+    "ClassDefinitions": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ClassDefinitions",
+      "keyField": "ClassDefinitionId",
+      "fields": {
+        "ClassDefinitionId": "https://example.org/effortless-towns-with-a-rulebook-underneath#classDefinitionId",
+        "Label": "https://example.org/effortless-towns-with-a-rulebook-underneath#label",
+        "IntersectionOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#intersectionOf",
+        "OnProperty": "https://example.org/effortless-towns-with-a-rulebook-underneath#onProperty",
+        "OnInverse": "https://example.org/effortless-towns-with-a-rulebook-underneath#onInverse",
+        "HasValue": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasValue",
+        "SomeValuesFrom": "https://example.org/effortless-towns-with-a-rulebook-underneath#someValuesFrom",
+        "MinCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#minCount",
+        "MinCountFrom": "https://example.org/effortless-towns-with-a-rulebook-underneath#minCountFrom",
+        "OnClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#onClass",
+        "MaxCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#maxCount",
+        "IsClosedWorld": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClosedWorld"
+      }
     }
   },
   "junctions": {},

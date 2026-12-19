@@ -36,6 +36,35 @@ effortless-towns-with-a-rulebook-underneath:Rory-attends-BremenElementary a effo
     effortless-towns-with-a-rulebook-underneath:isStated true ;
     effortless-towns-with-a-rulebook-underneath:reasoning effortless-towns-with-a-rulebook-underneath:world .
 
+# === Individuals: ClassDefinitions ===
+
+effortless-towns-with-a-rulebook-underneath:BigSchool a effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    erb:key "BigSchool" ;
+    effortless-towns-with-a-rulebook-underneath:classDefinitionId "BigSchool" ;
+    effortless-towns-with-a-rulebook-underneath:label "Big school" ;
+    effortless-towns-with-a-rulebook-underneath:intersectionOf "School" ;
+    effortless-towns-with-a-rulebook-underneath:onProperty "attends" ;
+    effortless-towns-with-a-rulebook-underneath:onInverse true ;
+    effortless-towns-with-a-rulebook-underneath:minCountFrom "Reasoning.BigSchoolMinSize" ;
+    effortless-towns-with-a-rulebook-underneath:onClass "Student" .
+
+effortless-towns-with-a-rulebook-underneath:BigSchoolStudent a effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    erb:key "BigSchoolStudent" ;
+    effortless-towns-with-a-rulebook-underneath:classDefinitionId "BigSchoolStudent" ;
+    effortless-towns-with-a-rulebook-underneath:label "At a big school" ;
+    effortless-towns-with-a-rulebook-underneath:onProperty "attends" ;
+    effortless-towns-with-a-rulebook-underneath:someValuesFrom "BigSchool" .
+
+effortless-towns-with-a-rulebook-underneath:EmptyBuilding a effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    erb:key "EmptyBuilding" ;
+    effortless-towns-with-a-rulebook-underneath:classDefinitionId "EmptyBuilding" ;
+    effortless-towns-with-a-rulebook-underneath:label "Empty building" ;
+    effortless-towns-with-a-rulebook-underneath:intersectionOf "School" ;
+    effortless-towns-with-a-rulebook-underneath:onProperty "attends" ;
+    effortless-towns-with-a-rulebook-underneath:onInverse true ;
+    effortless-towns-with-a-rulebook-underneath:maxCount 0 ;
+    effortless-towns-with-a-rulebook-underneath:isClosedWorld true .
+
 # === Individuals: ERBCheckSources ===
 
 effortless-towns-with-a-rulebook-underneath:disjoint-isParentOf--isSpouseOf-IsParentOfLinks-IsParentOfClashesIsSpouseOf a effortless-towns-with-a-rulebook-underneath:ERBCheckSources ;
@@ -1851,6 +1880,12 @@ effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths a effortless-to
     erb:key "IsGrandparentOfPaths" ;
     effortless-towns-with-a-rulebook-underneath:eRBTableId "IsGrandparentOfPaths" ;
     effortless-towns-with-a-rulebook-underneath:tableName "IsGrandparentOfPaths" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:ClassDefinitions a effortless-towns-with-a-rulebook-underneath:ERBTables ;
+    erb:key "ClassDefinitions" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTableId "ClassDefinitions" ;
+    effortless-towns-with-a-rulebook-underneath:tableName "ClassDefinitions" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 # === Individuals: Individuals ===

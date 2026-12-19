@@ -659,6 +659,32 @@ _ƒ marks a computed column._
 | Axiom | A defined attribute. | _What it says._ |
 | Why | A defined attribute. | _Why no formula reads it._ |
 
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | A defined attribute. | _The class in words._ |
+| Intersection of | A defined attribute. | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | A defined attribute. | _The property the definition asks about._ |
+| On Inverse | True when an empty string. | _TRUE when the property is read backwards._ |
+| Has Value | A defined attribute. | _The value, or the individual, the property must have._ |
+| Some Values From | A defined attribute. | _The class at least one of the property's values must be of._ |
+| Min Count | A defined attribute. | _The least number of the property's values._ |
+| Min Count From | A defined attribute. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | A defined attribute. | _The class the counted values must be of._ |
+| Max Count | A defined attribute. | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | True when an empty string. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 Fact Types
 
 - an **is parent of links** may reference one **individual**

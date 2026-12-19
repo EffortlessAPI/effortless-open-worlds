@@ -658,6 +658,32 @@ _ƒ 表示计算列。_
 | Axiom | 一个已定义的属性。 | _What it says._ |
 | Why | 一个已定义的属性。 | _Why no formula reads it._ |
 
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | 一个已定义的属性。 | _The class in words._ |
+| Intersection of | 一个已定义的属性。 | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | 一个已定义的属性。 | _The property the definition asks about._ |
+| On Inverse | 当空字符串时为真。 | _TRUE when the property is read backwards._ |
+| Has Value | 一个已定义的属性。 | _The value, or the individual, the property must have._ |
+| Some Values From | 一个已定义的属性。 | _The class at least one of the property's values must be of._ |
+| Min Count | 一个已定义的属性。 | _The least number of the property's values._ |
+| Min Count From | 一个已定义的属性。 | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | 一个已定义的属性。 | _The class the counted values must be of._ |
+| Max Count | 一个已定义的属性。 | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | 当空字符串时为真。 | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 事实类型
 
 - **is parent of links**可引用一个**individual**

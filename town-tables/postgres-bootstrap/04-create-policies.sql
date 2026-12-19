@@ -28,6 +28,7 @@ ALTER TABLE is_grandparent_of_paths ENABLE ROW LEVEL SECURITY;
 ALTER TABLE erb_fact_sources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE erb_check_sources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE erb_reasoning_gaps ENABLE ROW LEVEL SECURITY;
+ALTER TABLE class_definitions ENABLE ROW LEVEL SECURITY;
 
 -- TODO: Add specific RLS policies based on your security requirements
 -- Example:

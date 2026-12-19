@@ -1529,6 +1529,28 @@ export function computeERBReasoningGaps(tc) {
 export function loadERBReasoningGapsRows(file) {
     return loadRows(file, { fields: eRBReasoningGapsFieldTypes });
 }
+const classDefinitionsFieldTypes = {
+    class_definition_id: "*string",
+    label: "*string",
+    intersection_of: "*string",
+    on_property: "*string",
+    on_inverse: "*bool",
+    has_value: "*string",
+    some_values_from: "*string",
+    min_count: "*int",
+    min_count_from: "*string",
+    on_class: "*string",
+    max_count: "*int",
+    is_closed_world: "*bool",
+};
+/** Computes every calculated field of the row in dependency order. */
+export function computeClassDefinitions(tc) {
+    return tc;
+}
+/** Reads ClassDefinitions rows from a JSON array file. */
+export function loadClassDefinitionsRows(file) {
+    return loadRows(file, { fields: classDefinitionsFieldTypes });
+}
 /** Bounds the runner's passes over the dataset. */
 export const calculatedFieldCount = 122;
 /** Every table, in rulebook order. */
@@ -1817,7 +1839,7 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [] },
-    { name: "ERBTables", file: "erb_tables", rulebookRows: 13, fields: eRBTablesFieldTypes,
+    { name: "ERBTables", file: "erb_tables", rulebookRows: 14, fields: eRBTablesFieldTypes,
         columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", rdfs_label: "RdfsLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", inverse_label: "InverseLabel", inverse_rdfs_label: "InverseRdfsLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_functional: "IsFunctional", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass" },
         stored: ["erb_table_id", "table_name", "ontology_role", "ontology_label", "rdfs_label", "subject_field", "object_field", "value_field", "stated_field", "inverse_label", "inverse_rdfs_label", "inverse_stated_field", "is_symmetric", "is_transitive", "is_functional", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class"],
         compute: (row) => computeERBTables(row),
@@ -1933,6 +1955,13 @@ export const erbTables = [
         columns: { erb_reasoning_gap_id: "ERBReasoningGapId", axiom: "Axiom", why: "Why" },
         stored: ["erb_reasoning_gap_id", "axiom", "why"],
         compute: (row) => computeERBReasoningGaps(row),
+        calcs: [],
+        lookups: [],
+        aggregations: [] },
+    { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
+        columns: { class_definition_id: "ClassDefinitionId", label: "Label", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld" },
+        stored: ["class_definition_id", "label", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world"],
+        compute: (row) => computeClassDefinitions(row),
         calcs: [],
         lookups: [],
         aggregations: [] },

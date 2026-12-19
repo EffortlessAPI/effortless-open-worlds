@@ -58,7 +58,7 @@ def without_notes(turtle: str):
 
 def reasoner(stored: Path, tables: Path) -> dict:
     import owlrl
-    from rdflib import Graph, RDF, URIRef
+    from rdflib import Graph, OWL, RDF, URIRef
     from rdflib.compare import graph_diff, isomorphic, to_isomorphic
     first = rto.forms(json.loads(stored.read_text(encoding="utf-8")), "town")["town.ttl"]
     model = json.loads(tables.read_text(encoding="utf-8"))
@@ -79,7 +79,9 @@ def reasoner(stored: Path, tables: Path) -> dict:
     links = sorted({(local(p), local(s), local(o)) for s, p, o in g
                     if isinstance(o, URIRef) and p != RDF.type and local(p) in props and local(s) in ids and local(o) in ids})
     members = sorted({(local(c), local(i)) for i, c in g.subject_objects(RDF.type) if local(c) in classes and local(i) in ids})
-    return {"links": links, "classes": members, "sameOntology": same, "differences": differences, "triples": len(a)}
+    # (how many classes the tables' file defines: the comparison above is of two files that say the definitions)
+    defined_in_the_tables = sorted({local(c) for c in b.subjects(OWL.equivalentClass, None) if isinstance(c, URIRef)})
+    return {"links": links, "classes": members, "sameOntology": same, "differences": differences, "triples": len(a), "defined": defined_in_the_tables}
 
 
 def defined(stored: Path, without_distinct: bool) -> dict:

@@ -659,6 +659,32 @@ _ƒ menandai kolom terhitung._
 | Axiom | Atribut terdefinisi. | _What it says._ |
 | Why | Atribut terdefinisi. | _Why no formula reads it._ |
 
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | Atribut terdefinisi. | _The class in words._ |
+| Intersection of | Atribut terdefinisi. | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | Atribut terdefinisi. | _The property the definition asks about._ |
+| On Inverse | Bernilai benar jika teks kosong. | _TRUE when the property is read backwards._ |
+| Has Value | Atribut terdefinisi. | _The value, or the individual, the property must have._ |
+| Some Values From | Atribut terdefinisi. | _The class at least one of the property's values must be of._ |
+| Min Count | Atribut terdefinisi. | _The least number of the property's values._ |
+| Min Count From | Atribut terdefinisi. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | Atribut terdefinisi. | _The class the counted values must be of._ |
+| Max Count | Atribut terdefinisi. | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | Bernilai benar jika teks kosong. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 Jenis Fakta
 
 - Setiap **is parent of links** dapat merujuk pada satu **individual**

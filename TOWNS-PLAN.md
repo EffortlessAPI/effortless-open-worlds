@@ -148,8 +148,8 @@ town as tables is written by the platform") is how to work on it.
 2. **The defined classes in the OWL.** Done 2026-12-18 (`rulebook-to-ontology` v2026.12.18.2217): the stored
    rulebook's OWL says them (the OWL stop, the download, the build's `ontology/` file, the published namespace), the
    file read back is the same rows, a number edited in it is the town's setting, and HermiT holds the tables to the
-   definitions on the committed town at four settings and on every built-in town. Still open: the tables written
-   back as OWL do not say them.
+   definitions on the committed town at four settings and on every built-in town. The tables hold the definitions
+   as rows too and, written back as OWL, are the stored rulebook's own file, definitions included (v2026.12.18.2326).
 3. **The hand-written model is deleted** (2026-12-18): `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`,
    the model's plumbing in `app/server.js` (its workspace, engines, file taking, editor, `FORMS.model`, every
    `/api/sdlaf` route), `laytown.mjs`'s second file, the fifth tab's page and the model's own tests. The copy's image

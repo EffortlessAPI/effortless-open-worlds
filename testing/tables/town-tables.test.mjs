@@ -140,6 +140,11 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
   const reasoner = JSON.parse(await python('reasoner', from, to));
   assert.ok(reasoner.sameOntology, `the tables, written back as OWL, are not the stored rulebook's ontology: ${reasoner.differences.join('; ')}`);
   assert.ok(reasoner.triples > 100, `the ontology compared has ${reasoner.triples} triples`);
+  // The classes the stored rulebook defines are rows of the tables too, and the tables' file says them (a closed-world one is never OWL).
+  const inOwl = ws.data.ClassDefinitions.filter((d) => d.IsClosedWorld !== true).map((d) => d.ClassDefinitionId).sort();
+  assert.ok(inOwl.length > 0, 'the committed rulebook defines classes');
+  assert.deepEqual(reasoner.defined, inOwl, 'the tables, written back as OWL, say the definitions');
+  assert.deepEqual(model.ClassDefinitions.data.map((d) => d.ClassDefinitionId).sort(), ws.data.ClassDefinitions.map((d) => d.ClassDefinitionId).sort(), 'and hold every definition as a row');
   // No rule here concludes that a thing is linked to itself; OWL does (docs/ontologists.md), so such links are the reasoner's alone.
   const links = new Set(reasoner.links.filter(([, s, o]) => s !== o).map((l) => l.join('|')));
   assert.deepEqual(differ(tables.links, links, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), []);

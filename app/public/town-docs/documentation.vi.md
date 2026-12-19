@@ -659,6 +659,32 @@ _ƒ đánh dấu cột được tính._
 | Axiom | Thuộc tính đã được định nghĩa. | _What it says._ |
 | Why | Thuộc tính đã được định nghĩa. | _Why no formula reads it._ |
 
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | Thuộc tính đã được định nghĩa. | _The class in words._ |
+| Intersection of | Thuộc tính đã được định nghĩa. | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | Thuộc tính đã được định nghĩa. | _The property the definition asks about._ |
+| On Inverse | Đúng khi chuỗi rỗng. | _TRUE when the property is read backwards._ |
+| Has Value | Thuộc tính đã được định nghĩa. | _The value, or the individual, the property must have._ |
+| Some Values From | Thuộc tính đã được định nghĩa. | _The class at least one of the property's values must be of._ |
+| Min Count | Thuộc tính đã được định nghĩa. | _The least number of the property's values._ |
+| Min Count From | Thuộc tính đã được định nghĩa. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | Thuộc tính đã được định nghĩa. | _The class the counted values must be of._ |
+| Max Count | Thuộc tính đã được định nghĩa. | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | Đúng khi chuỗi rỗng. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 Kiểu dữ kiện
 
 - Mỗi **is parent of links** có thể tham chiếu đến một **individual**

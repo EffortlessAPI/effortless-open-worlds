@@ -659,6 +659,32 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Axiom | Tanımlı bir öznitelik. | _What it says._ |
 | Why | Tanımlı bir öznitelik. | _Why no formula reads it._ |
 
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Class Definition** | The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that compute them are written from these rows, and the ontology is written back from them. | — |
+| Label | Tanımlı bir öznitelik. | _The class in words._ |
+| Intersection of | Tanımlı bir öznitelik. | _The classes a member is of, all of them (comma-separated)._ |
+| On Property | Tanımlı bir öznitelik. | _The property the definition asks about._ |
+| On Inverse | Doğru olma koşulu: boş metin. | _TRUE when the property is read backwards._ |
+| Has Value | Tanımlı bir öznitelik. | _The value, or the individual, the property must have._ |
+| Some Values From | Tanımlı bir öznitelik. | _The class at least one of the property's values must be of._ |
+| Min Count | Tanımlı bir öznitelik. | _The least number of the property's values._ |
+| Min Count From | Tanımlı bir öznitelik. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
+| On Class | Tanımlı bir öznitelik. | _The class the counted values must be of._ |
+| Max Count | Tanımlı bir öznitelik. | _The greatest number of the property's values (closed world only)._ |
+| Is Closed World | Doğru olma koşulu: boş metin. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — |
+| Empty building | School | attends | true | — | — | — | — | — | 0 | true |
+
+</details>
+
 ## 2 Olgu Türleri
 
 - Her **is parent of links** kaydı bir **individual** kaydına referans verebilir
