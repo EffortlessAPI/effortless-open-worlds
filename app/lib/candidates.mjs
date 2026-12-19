@@ -41,7 +41,7 @@ export function keyFor(table, values) {
 // candidates grow with the cube of the world's size (65 individuals: 600,000 rows, a file of 128 MB), the tables with what holds
 // (testing/scale/scale.test.mjs).
 export function stepByStepUpTo(ws) {
-  const row = ws.get('__meta__', 'step-by-step-reasoning-up-to');
+  const row = ws.rows('__meta__').find((r) => r.MetaKey === 'step-by-step-reasoning-up-to');        // (rows: whatever hands the generator a rulebook has them)
   const n = Number(row?.StringValue);
   if (!row || !Number.isInteger(n) || n < 0) throw new Error('The rulebook says nothing of how big a world is reasoned step by step: __meta__ step-by-step-reasoning-up-to (a whole number) is missing or not a number');
   return n;
