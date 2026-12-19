@@ -4490,11 +4490,11 @@ effortless-towns-with-a-rulebook-underneath:world a owl:NamedIndividual , effort
     effortless-towns-with-a-rulebook-underneath:subclassIsOn true ;
     effortless-towns-with-a-rulebook-underneath:disjointIsOn true ;
     effortless-towns-with-a-rulebook-underneath:attendsIsIn true ;
-    effortless-towns-with-a-rulebook-underneath:isAncestorOfIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:isAncestorOfIsIn false ;
     effortless-towns-with-a-rulebook-underneath:isChildOfIsIn true ;
     effortless-towns-with-a-rulebook-underneath:isClassmateOfIsIn false ;
     effortless-towns-with-a-rulebook-underneath:isFriendOfIsIn true ;
-    effortless-towns-with-a-rulebook-underneath:isGrandparentOfIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:isGrandparentOfIsIn false ;
     effortless-towns-with-a-rulebook-underneath:isParentOfIsIn true ;
     effortless-towns-with-a-rulebook-underneath:isSiblingOfIsIn true ;
     effortless-towns-with-a-rulebook-underneath:isSpouseOfIsIn true ;

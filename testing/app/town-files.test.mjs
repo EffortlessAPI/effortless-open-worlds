@@ -70,9 +70,15 @@ test('what the platform does not model is carried: a row marked so, its facts st
   for (const id of ['MsCarter|teaches|Donny', 'Donny|isClassmateOf|Dax', 'Donny|playsAt|TownBandstand', 'MsCarter|isA|Teacher', 'TownBandstand|isA|Bandstand']) {
     assert.equal(rows.Statements.find((r) => r.StatementId === id)?.IsStated, true, `${id} is stated, like any fact`);
   }
-  // The platform's own kinds are not marked, and are in unless the file says no.
+  // The platform's own kinds are not marked, and are in unless the file says no: the built-in towns say no to grandparent and ancestor (owner, 2026-12-19:
+  // "that is too many relationships by default").
   const own = rows.Properties.filter((p) => p.IsCarried !== true);
-  assert.ok(own.every((p) => p.IsOutOfOntology === false), 'every kind the platform has is in');
+  const off = ['isGrandparentOf', 'isAncestorOf'];
+  assert.ok(own.every((p) => p.IsOutOfOntology === off.includes(p.PropertyId)), 'every kind the platform has is in, but the two a town says no to');
+  for (const id of ['bremen-musician-town', 'ascii-town', 'emoji-town', 'plainville', 'st-petersburg']) {
+    const file = JSON.parse(fs.readFileSync(path.join(PROJECT, `towns/${id}.town.json`), 'utf8'));
+    assert.deepEqual([file.uses.isGrandparentOf, file.uses.isAncestorOf], [false, false], `${id} starts with grandparent and ancestor off`);
+  }
   // A carried kind the file says it uses arrives in.
   const using = townRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
   assert.equal(using.Properties.find((p) => p.PropertyId === 'teaches').IsOutOfOntology, false);

@@ -826,7 +826,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when nothing that must not hold does.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"}
     ],
     "data": [
-      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "IsAncestorOfIsIn": true, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": true, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "PlaysAtIsIn": false, "TeachesIsIn": false, "BigSchoolMinSize": 3}
+      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "PlaysAtIsIn": false, "TeachesIsIn": false, "BigSchoolMinSize": 3}
     ]
   },
   "IsGrandparentOfPaths": {
@@ -115366,4 +115366,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "1f900ff1650dbc4f" };
+}, stamp: "0b3710c38aede4ae" };

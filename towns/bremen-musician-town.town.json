@@ -507,6 +507,10 @@
     "transitive": true,
     "subclass": true
   },
+  "uses": {
+    "isGrandparentOf": false,
+    "isAncestorOf": false
+  },
   "settings": {
     "BigSchoolMinSize": 3
   },

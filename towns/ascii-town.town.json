@@ -385,8 +385,8 @@
     "isSiblingOf": true,
     "hasAddress": true,
     "hasFavoriteColor": true,
-    "isGrandparentOf": true,
-    "isAncestorOf": true
+    "isGrandparentOf": false,
+    "isAncestorOf": false
   },
   "settings": {
     "BigSchoolMinSize": 3

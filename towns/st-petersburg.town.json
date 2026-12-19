@@ -77,6 +77,6 @@
   ],
 
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
-  "uses": { "isSiblingOf": true, "hasAddress": true, "hasFavoriteColor": true, "isGrandparentOf": true, "isAncestorOf": true },
+  "uses": { "isSiblingOf": true, "hasAddress": true, "hasFavoriteColor": true, "isGrandparentOf": false, "isAncestorOf": false },
   "settings": { "BigSchoolMinSize": 3 }
 }

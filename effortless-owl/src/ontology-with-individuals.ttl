@@ -29940,7 +29940,7 @@ effortless-towns:isGrandparentOf a owl:NamedIndividual , effortless-towns:Proper
     effortless-towns:hasOneCurrentValue false ;
     effortless-towns:isSymmetric false ;
     effortless-towns:isTransitive false ;
-    effortless-towns:isOutOfOntology false ;
+    effortless-towns:isOutOfOntology true ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "family" ;
     effortless-towns:inverseWording "is grandchild of" ;
@@ -29969,7 +29969,7 @@ effortless-towns:isAncestorOf a owl:NamedIndividual , effortless-towns:Propertie
     effortless-towns:hasOneCurrentValue false ;
     effortless-towns:isSymmetric false ;
     effortless-towns:isTransitive true ;
-    effortless-towns:isOutOfOntology false ;
+    effortless-towns:isOutOfOntology true ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "family" ;
     effortless-towns:inverseWording "is descendant of" ;
