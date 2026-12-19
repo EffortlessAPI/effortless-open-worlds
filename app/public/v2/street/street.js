@@ -357,6 +357,11 @@
     pencil.addEventListener('pointerleave', () => clearTimeout(wait));
     pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
   }
+  // An empty school or building (the town's EmptyBuilding) has its windows boarded up: two planks across each (owner, 2026-12-19).
+  const boardUp = (g, x, y, w, h) => {
+    mk('line', { class: 'board', x1: x - 3, y1: y + h * 0.3, x2: x + w + 3, y2: y + h * 0.45, stroke: '#8a5a2b', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
+    mk('line', { class: 'board', x1: x - 3, y1: y + h * 0.75, x2: x + w + 3, y2: y + h * 0.6, stroke: '#7a4c22', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
+  };
   // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
   const STRUCTURES = {
     school(s) {
@@ -379,6 +384,7 @@
       const lower = [];
       for (const wy of rows) for (let wx = s.x + 14; wx < s.x + s.w - 32; wx += 44) if (Math.abs(wx + WW / 2 - s.cx) > clearOf) {
         mk('rect', { class: 'window', x: wx, y: wy, width: WW, height: WH }, g); s.windowRects.push({ x: wx, y: wy, width: WW, height: WH });
+        if (s.empty) boardUp(g, wx, wy, WW, WH);
         if (wy === lowY) lower.push(wx + WW / 2);
       }
       s.windowRects.push({ x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36 });          // the front door is a place to be seen too
@@ -413,7 +419,7 @@
       const cols = 4, gap = (b.w - 20) / (cols - 1);
       for (let k = 0; k < cols; k++) mk('rect', { class: 'column', x: b.x + 10 - 4 + k * gap, y: top + 10, width: 8, height: base - top - 10, fill: '#f8f5ec', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       mk('rect', { x: b.cx - 12, y: DOOR_Y - 34, width: 24, height: 34, rx: 2, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      for (const wx of [b.x + b.w * 0.25, b.x + b.w * 0.75]) mk('rect', { class: 'window', x: wx - 10, y: top + 22, width: 20, height: 24 }, g);
+      for (const wx of [b.x + b.w * 0.25, b.x + b.w * 0.75]) { mk('rect', { class: 'window', x: wx - 10, y: top + 22, width: 20, height: 24 }, g); if (b.empty) boardUp(g, wx - 10, top + 22, 20, 24); }
       mk('rect', { x: left - 10, y: base, width: right - left + 20, height: 6, fill: '#a39b88', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);               // the steps
       // The name on a plaque of its own (a background and a border), standing over the pediment.
       const name = trim(b.label, 26), pw = Math.min(b.w + 40, name.length * 8 + 22), py = top - 74;

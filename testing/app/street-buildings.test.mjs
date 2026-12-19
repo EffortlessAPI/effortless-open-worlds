@@ -25,3 +25,21 @@ test('a Building is drawn as a hall with a plaque and no school things; EMPTY fo
     assert.equal(await page.run(`!!document.querySelector('${b} .closed')`), true, 'and the sign is drawn');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "Let's make empty board up the windows too." A school or a building the town says is an EmptyBuilding has planks across every window; one in use has none.
+test('an empty school or building has its windows boarded up; one in use has none', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 1 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/`);
+  try {
+    await page.size(1500, 1100);
+    await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' });
+    await page.until(`document.querySelector('.building[data-building="Annex"] .plaque') && street.plan().schools.some((s) => s.empty)`, 'an empty school and an empty building');
+    const boarded = (sel) => page.run(`(() => { const g = document.querySelector(${JSON.stringify(sel)}); return g ? [g.querySelectorAll('.window').length, g.querySelectorAll('.board').length] : null; })()`);
+    const emptySchool = await page.run(`street.plan().schools.find((s) => s.empty).id`), used = await page.run(`street.plan().schools.find((s) => !s.empty).id`);
+    for (const sel of [`.school[data-school="${emptySchool}"]`, `.building[data-building="Annex"]`]) {
+      const [windows, boards] = await boarded(sel);
+      assert.ok(windows > 0 && boards >= windows * 2, `${sel}: every window boarded (${boards} planks over ${windows} windows)`);
+    }
+    assert.equal((await boarded(`.school[data-school="${used}"]`))[1], 0, 'a school in use has its windows open');
+  } finally { await page.close(); app.stop(); }
+});
