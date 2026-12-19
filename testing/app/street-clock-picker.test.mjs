@@ -44,6 +44,8 @@ test('the clock picks a speed, pauses the day, and goes to a time of day', async
     // half speed really is half
     const rate = async (sp) => { await page.run(`(() => { street.setPace(${sp}); street.jump(0.4); street.resume(); window.__t0 = performance.now(); })()`); await new Promise((r) => setTimeout(r, 1500)); return page.run(`(street.time() - 0.4) / ((performance.now() - window.__t0) / 1000)`); };
     const one = await rate(1), half = await rate(0.5);
+    const odd = await rate(0.8);
+    assert.ok(odd / one > 0.7 && odd / one < 0.9, `a pace the clock does not offer, set by hand (a film timing the day to its words): ${odd / one}`);
     assert.ok(half / one > 0.4 && half / one < 0.6, `half speed: ${half / one}`);
   } finally { await page.close(); app.stop(); }
 });

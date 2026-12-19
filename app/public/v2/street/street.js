@@ -1893,8 +1893,9 @@
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
   // is back to 1x, with nothing shown. The speed is the town's (Reasoning.StreetSpeed): part of a version, never the browser's.
+  let handPace = null;             // a pace set by hand through window.street (a film, a test): kept until a pace the clock offers is picked
   const setSpeed = () => {
-    speed = SPEEDS[level];
+    speed = handPace ?? SPEEDS[level];
     const b = $('wall-clock'), badge = $('clock-speed');
     b.dataset.level = String(level);
     b.dataset.speed = String(speed);
@@ -1912,7 +1913,7 @@
   document.addEventListener('pointerdown', (e) => { if (!$('clock-pop').hidden && !e.target.closest('#clock-pop, #wall-clock')) $('clock-pop').hidden = true; });
   for (const b of document.querySelectorAll('#clock-pop [data-speed]')) b.addEventListener('click', () => {
     if (b.dataset.speed === 'pause') { paused = !paused; setSpeed(); return; }
-    paused = false; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed();
+    paused = false; handPace = null; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed();
     // (the town's StreetSpeed is a whole number: half speed is a way of watching, like a pause, and is not saved)
     if (Number.isInteger(speed)) { townPace = speed; patchWorld({ StreetSpeed: speed }); }
   });
@@ -1929,7 +1930,8 @@
     paused: () => paused,
     pause(on = true) { paused = on; setSpeed(); },
     time: () => u,
-    setPace(x) { level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
+    // a pace the clock offers, or (for a film timing the day to its words, or a test) any other: then the day goes at exactly that, and nothing is saved
+    setPace(x) { handPace = SPEEDS.includes(x) || !(x > 0) ? null : x; level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
     jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
     resume() { playing = true; paused = false; setSpeed(); },
     advance: (at, dt, sp = speed) => advance(at, dt, sp),
