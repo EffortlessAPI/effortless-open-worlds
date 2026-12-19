@@ -1,8 +1,8 @@
 // The reasoning, beyond what her page wires. Every rule is applied to everything known, three times over
 // (Statements.HoldsAfterRound1, HoldsAfterRound2 and Holds; Graphs.Rounds), the way her page's own reasoner loops, and
 // Graphs.IsComplete counts the rule applications whose premises hold and whose conclusion does not. Three rounds since
-// 2026-12-08 (owner: "we're only ever using 3"; her five rules never conclude anything after the second), set with the
-// town's by tools/set-rounds.py. Until 2026-12-01 the rules ran in three
+// 2026-12-08 (owner: "we're only ever using 3"; her five rules never conclude anything after the second), set by
+// tools/set-rounds.py. Until 2026-12-01 the rules ran in three
 // fixed strata (inverse and symmetric, then the chain, then domain and range), and wiring that fed an earlier
 // stratum gave a wrong answer without a word: each test below is one such wiring, on every engine.
 //
@@ -29,12 +29,11 @@ const rules = async (app, ...ids) => { for (const id of ids) await app.api('POST
 const statements = async (app) => Object.fromEntries((await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows.map((r) => [r.StatementId, r]));
 const graph = async (app) => (await app.api('GET', '/api/page')).graph;
 
-// The town applies its Transitive rule in rounds too, and the two always have the same number: with it the town reaches
-// at least as far as her ontology, so whenever her ontology finishes the two say the same (two-rulebooks.test.mjs).
-test('her ontology and the town have the same number of rounds', () => {
+// The rounds are fields the tool writes, and it says how many there are (the town's tables need none: their transitive rule is a closure).
+test('the rulebook applies every rule three times over, as its tool says', () => {
   const run = spawnSync('python3', [path.join(PROJECT, 'tools', 'set-rounds.py')], { encoding: 'utf8' });
   assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
-  assert.match(run.stdout, /applies every rule 3 times; .* applies its Transitive rule 3 times\./);
+  assert.match(run.stdout, /applies every rule 3 times\./);
 });
 
 for (const engine of ENGINES) {

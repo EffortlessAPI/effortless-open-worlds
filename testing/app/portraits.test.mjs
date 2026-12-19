@@ -9,15 +9,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committed, committedHub, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, committedHub, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 import { townOf, CARD, showCard } from './town.mjs';
 
-const MODEL = 'town-model/effortless-rulebook/town-model-rulebook.json';
 const PORT = 43284;
 
-test('neither rulebook carries a crop of its own for a picture', () => {
-  for (const file of [committedHub(), committed(MODEL)]) {
+test('the rulebook carries no crop of its own for a picture', () => {
+  for (const file of [committedHub()]) {
     const rulebook = JSON.parse(fs.readFileSync(file, 'utf8'));
     for (const [table, value] of Object.entries(rulebook)) {
       if (!value?.schema) continue;
@@ -34,7 +33,7 @@ test('her graph and the town\'s draw every picture with the one crop', async () 
   const dir = tempDir('towns-portraits-');
   const hub = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), hub);
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   try {
     for (const [address, where] of [['/index.html?frame=editor&backend=typescript', '#graph'], ['/v2/graph.html?frame=graph&backend=typescript', '#graph']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}${address}`);
@@ -63,7 +62,7 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
   const dir = tempDir('towns-portrait-card-');
   const hub = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), hub);
-  const app = await startApp({ engine: 'typescript', port: PORT + 100, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
+  const app = await startApp({ engine: 'typescript', port: PORT + 100, env: { RULEBOOK_PATH: hub } });
   const base = `http://127.0.0.1:${PORT + 100}`;
   const image = (who) => townOf(app).then((v) => v.individuals.find((r) => r.id === who).image);
   try {

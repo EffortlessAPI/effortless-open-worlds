@@ -10960,12 +10960,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-3-hint', 'Ordinary tables: one per class, one per relationship, a column per value.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('editor-heading-sdlaf', 'The rulebook editor, on the model''s rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('form-switch-sdlaf', 'The town as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('form-switch-tables', 'The town as tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -11212,9 +11206,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-nothing-unsaved', 'Nothing is unsaved: every page shows the version as it was saved.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('bar-model-rows', 'Save also writes the model''s rulebook file: {count} of its rows follow these changes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-versions-link', 'All versions of the rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -11236,13 +11227,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-close', 'Close') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('jsonfile-heading-sdlaf', 'The model''s rulebook file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-heading-ontology-live', 'The rulebook of the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('jsonfile-heading-sdlaf-live', 'The model''s rulebook of the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-show-saved', 'Show the file as it is saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12335,6 +12320,12 @@ VALUES ('file-tables-held-base', 'The town''s tables were saved from their ruleb
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('file-tables-refused', 'The town''s tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-heading-tables', 'The town''s tables, as the build wrote them from version 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-heading-tables-live', 'The town''s tables, written from the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- TownTexts: The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
@@ -13516,24 +13507,6 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('concept-rulebook', 'The rulebook', 'One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.', '/file.html?form=concept', 'Open the file', 11, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-explainer', 'Explainer', 'The model''s own explainer: its tables and fields as a graph, with each one''s rule in plain words and the values it comes from.', '/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html', 'Open the explainer', 3, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
-
-INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-docs', 'Documentation in 16 languages', 'Every table, field and rule of the model''s rulebook in plain language, generated from it.', '/sdlaf-model/rulespeak/rulespeak.html', 'Read the documentation', 4, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
-
-INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-xlsx', 'Excel, both ways', 'Export the model''s tables as a workbook, edit it, and import it again: the edits come back as her facts.', NULL, NULL, 7, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
-
-INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-linkml', 'LinkML, both ways', 'The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts.', NULL, NULL, 8, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
-
-INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the model''s rulebook, with its own database and API.', 'editor', 'Open the model''s rulebook editor', 9, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
-
-INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 10, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
-
-INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('tables-explainer', 'Explainer', 'The tables'' own explainer: every table and field as a graph, with each one''s rule in plain words and the values it comes from. It is what opens behind a concluded fact on the graph and the cards.', '/town-tables/explainer/rulebook-explainer-dag/pages/index.html', 'Open the explainer', 3, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
@@ -13549,7 +13522,7 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('tables-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the town''s tables as they are now, with its own database and API. What it saves comes back as the town''s facts, rule switches and settings.', 'editor', 'Open the tables'' rulebook editor', 9, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('tables-rulebook', 'The rulebook', 'The town''s tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology''s axioms state. Nothing in it is written by hand.', '/api/tables/rulebook.json', 'Open the file', 10, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('tables-rulebook', 'The rulebook', 'The town''s tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology''s axioms state. Nothing in it is written by hand.', '/file.html?form=tables', 'Open the file', 10, 'tables') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 -- ----------------------------------------------------------------------------
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.

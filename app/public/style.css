@@ -577,7 +577,7 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .pop-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--quiet); }
 .pop-field input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--snow); color: var(--ink); }
 #change-list { margin: 0; padding-left: 18px; font-size: 0.85rem; max-height: 30vh; overflow: auto; }
-#change-list:empty, #model-rows:empty { display: none; }
+#change-list:empty { display: none; }
 
 /* The tray: what there is to say, under the header's rows. Each part shows only when it has something. */
 .tray { display: flex; flex-direction: column; gap: 6px; padding: 6px 16px; }

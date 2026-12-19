@@ -10,13 +10,12 @@ import { execFileSync } from 'node:child_process';
 import { startApp } from '../her-app/lib.mjs';
 
 const PORT = 43251;
-const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_town_model_never';
 const rowsOf = async (app, table) => (await app.api('GET', `/api/town-admin/tables/${table}`)).rows;
 const facts = async (app) => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id).sort();
 const sql = (app, query) => execFileSync('psql', ['-d', app.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', query], { encoding: 'utf8' }).trim();
 
 test('a triple stated is taken back and done again, and every row comes back as it was', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { SDLAF_DATABASE_URL: SDLAF_NEVER } });
+  const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     assert.deepEqual(await app.api('GET', '/api/edits'), { undo: null, redo: null, undoCount: 0, redoCount: 0 }, 'nothing has been changed');
     await assert.rejects(app.api('POST', '/api/edits/undo'), /nothing to undo/i);
@@ -44,7 +43,7 @@ test('a triple stated is taken back and done again, and every row comes back as 
 });
 
 test('a row removed comes back where it stood; changes go back one at a time, newest first; a new change drops what was taken back', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { SDLAF_DATABASE_URL: SDLAF_NEVER } });
+  const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const vocab = await rowsOf(app, 'Vocabularies');
     const middle = vocab[1][Object.keys(vocab[1])[0]];
@@ -69,7 +68,7 @@ test('a row removed comes back where it stood; changes go back one at a time, ne
 });
 
 test('what was taken back is the same through a new name: its thing, its candidates and its facts all come back out', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { SDLAF_DATABASE_URL: SDLAF_NEVER } });
+  const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const sizes = async () => Object.fromEntries(await Promise.all(['Things', 'Statements', 'Firings', 'DisjointChecks'].map(async (t) => [t, (await rowsOf(app, t)).length])));
     const before = await sizes();
@@ -86,7 +85,7 @@ test('what was taken back is the same through a new name: its thing, its candida
 });
 
 test('a Save, a Discard and a switch start the record over; the record is a table of the app\'s database', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { SDLAF_DATABASE_URL: SDLAF_NEVER } });
+  const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
     assert.ok(Number(sql(app, 'SELECT count(*) FROM vw_rulebook_edits')) > 0, 'the edit is rows of RulebookEdits');

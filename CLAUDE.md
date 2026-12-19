@@ -280,11 +280,23 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
     from a template database: the mirror knows a rebuilt table by its new id, and a copy keeps the old ids.
   - `node --test testing/app/editors.test.mjs` (a stand-in editor and database); the real editor was run end to end by
     hand on 2026-12-18 (handed the town, a cell and a new row changed in it, saved, taken in over an unsaved change).
-- **Nothing asks the hand-written model any more, and it is about to be deleted** (`town-model/`, `app/lib/sdlaf.mjs`,
-  `FactPatterns`, `/api/sdlaf`; 2026-12-18). No page asks it; the behaviour tests ask `/api/town` (`testing/app/town.mjs`);
-  and the classes the stored rulebook defines are held to HermiT on its own rows (next item), where the model's OWL was
-  the answer key. What still reads it is its own tests (`two-rulebooks`, `office`, `town-ontology`, the model form's
-  LinkML) and the server's plumbing for it, which go with it. Never add anything to it.
+- **The hand-written model is gone (2026-12-18)**: `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`,
+  `FactPatterns`, every `/api/sdlaf` route, the model's workspace, engines, file and database in `server.js`
+  (`SDLAF_*`), the fifth tab's page (`owl.html`), the school office page, and the tests of the model itself
+  (`two-rulebooks`, `office`, `town-ontology`, `rule-order`, `stored-rulebook-is-the-town`, the model form's LinkML,
+  `testing/ontology/test_town_*.py`). There is ONE rulebook that is written by hand, the stored one; the town as tables
+  is written from it by the platform. The sections further down that describe the model ("The town model is the whole
+  truth", "Four tabs, four sides of one town, and the SDLAF model", and every mention of `FactPatterns`, `sdlaf.js`,
+  `/api/sdlaf`, `Reasoning`/`Individuals` as the model's tables, `town.level()`) are history: they say how a thing
+  came to be, never how it is. How it is: a page asks `GET /api/town` and writes `POST /api/town/edit`; a test uses
+  `testing/app/town.mjs`; a town is laid over ONE file (`layTown({ hubPath, town })`); Save, Make v1 and a version
+  concern the stored rulebook's rows alone (`unsavedTotal` is its changed rows); `tools/set-rounds.py` writes the
+  stored rulebook's rounds only (the tables' transitive rule is a closure).
+- **The copy's image carries the town's tables** (`town-copy/Dockerfile`, `Dockerfile.dockerignore`, `entrypoint.sh`):
+  `town-tables/` is let in, its TypeScript is compiled while the image is built, ONE database is loaded (the app makes
+  the tables' own beside it), and the TypeScript compiler stays in the image (`effortless-typescript/node_modules`),
+  because a town handed to a copy may have kinds of fact the build's town has not: its tables then have other fields,
+  and the app compiles the engine the catalog writes for them.
 - **The classes the stored rulebook defines are held to HermiT** (`ClassDefinitions` rows). The tool writes them as OWL
   when asked (`ontology_owl.to_owl(definitions=True)`, `defined_by_rows`: `owl:equivalentClass`; the number a
   definition takes from a setting, `MinCountFrom`, pinned at its value; the individuals declared `owl:AllDifferent`
@@ -1008,6 +1020,8 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 
 ## Four tabs, four sides of one town, and the SDLAF model: `town-model/` (2026-11-29)
 
+> **2026-12-18.** History: the model this section describes was deleted on this date (see "The hand-written model is gone").
+
 The app is four tabs, ordered from her page to the model, with the same header on every page
 (`header` in `admin-shared.js`; see "One header on every page" below). Owner, 2026-11-29: "We are
 looking at 4 different sides of the same coin ... we can change anything, and then switch to
@@ -1301,7 +1315,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 
 ## Folders
 
-- `town-model/` the SDLAF model, a project of its own (see above).
+- (`town-model/`, the SDLAF model, was a project of its own here until 2026-12-18.)
   Its `office/` is the school office page (2026-12-06), served at `/sdlaf-model/office/`: a page of the model's own, made
   from one sentence, that reads `/api/sdlaf`, holds no rules and names this model's tables (the one page that may: the
   app's tabs are drawn from `FactPatterns`). `node --test testing/app/office.test.mjs` holds it to the engine.

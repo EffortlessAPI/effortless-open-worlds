@@ -29,12 +29,7 @@ const HELD_ELSEWHERE = [
   ['migrations/', 'what was run on the live stage\'s database: a record, changed only with that database'],
   ['town-copy/', 'the engine\'s image: its own folders and names, published with the owner\'s yes'],
   ['app/platform/', 'the platform\'s own files, copied here: changed in the platform'],
-  ['town-model/ontology/runtime/', 'the catalog tool\'s runtime, written by the build'],
   ['server/magic-links/', 'the sign-in seed: never edited here'],
-  // Written by a catalog tool from words of the tool's own (found 2026-12-17): fixed in the tool, then taken off this list. (The editor's
-  // comment was fixed in effortless-rulebook-editor v2026.12.18.1917; the model's folder goes with the model.)
-  ['town-model/effortless-rulebook/docker/container-entrypoint.sh', 'the editor tool\'s own comment'],
-  ['town-model/ontology/town-model-rulebook.ontology.json', 'rulebook-to-ontology\'s own copy of the ontology form, with its old descriptions'],
 ];
 const NAMES = /south[ _-]?park|fandom|wikia\.|broflovski|cartman|mccormick|stotch/i;
 const NOT_TEXT = /\.(png|jpe?g|gif|ico|xlsx|woff2?|mp4|zip|pdf)$/i;

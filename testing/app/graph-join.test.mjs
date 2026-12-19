@@ -1,6 +1,6 @@
 // The graph beside a stop has three buttons (owner, 2026-12-13): Clear graph (her page's own button: every fact off), Everyone leaves town, and Move to town, which
 // opens the list of the portraits nobody wears yet (big, and not there until it is asked for); one click on a portrait adds a new individual wearing it. The
-// portraits are rows of the portraits table (FactPatterns kind portraits) and the person a row of the individuals', stated back as her fact.
+// portraits are rows of the rulebook's Portraits table, and the person is somebody new in town, stated as the facts they are.
 //
 // Run: node --test testing/app/graph-join.test.mjs
 import test from 'node:test';

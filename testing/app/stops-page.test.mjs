@@ -32,8 +32,8 @@ function launcher() {
   fs.writeFileSync(file, `#!/usr/bin/env bash\nexec node -e "require('http').createServer((q, s) => s.end('the rulebook editor, standing in')).listen(${EDITOR_PORT})"\n`);
   return file;
 }
-const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never',
-  START_SCRIPT: launcher(), SDLAF_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
+const env = () => ({ RULEBOOK_PATH: copyOfHub(),
+  START_SCRIPT: launcher(), TABLES_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
 const stopsOf = () => JSON.parse(fs.readFileSync(HUB, 'utf8')).Stops.data;
 // Something in one of the stop's two frames: an expression over `d`, the frame's document.
 const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
@@ -53,7 +53,7 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
     }
     const framed = await fetch(`${BASE}/v1/sdlaf.html?frame=graph&backend=typescript`, { redirect: 'manual' });
     assert.deepEqual([framed.status, framed.headers.get('location')], [302, '/v2/graph.html?frame=graph&backend=typescript'], 'the town\'s graph was a mode of the fourth tab\'s page: its address goes to the page it is now');
-    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/v2/graph.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=sdlaf']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
+    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/v2/graph.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
     const { stops } = await app.api('GET', '/api/stops');
     assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
     assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
@@ -476,7 +476,7 @@ test('the line of stops looks the same on a page that is no stop (the versions, 
     await page.until(`document.body.dataset.stop === 'owl' && ${looks}`, 'the OWL stop');
     const onAStop = await page.run(looks);
     assert.equal(onAStop.iconWidth, '16px', 'on a stop the chat button is a small picture');
-    for (const other of ['/versions.html', '/file.html?form=sdlaf']) {
+    for (const other of ['/versions.html', '/file.html?form=tables']) {
       await page.run(`location.href = '${other}'`);
       await page.until(`location.pathname === '${other.split('?')[0]}' && document.getElementById('back')?.textContent && ${looks} && getComputedStyle(document.querySelector('#steps.line .chat-open svg')).width === '16px'`, `${other} wearing the line of stops as a stop does`);
       assert.deepEqual(await page.run(looks), onAStop, `${other}: the line of stops is drawn as on a stop`);

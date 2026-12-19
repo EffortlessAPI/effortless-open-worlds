@@ -26,7 +26,6 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { PROJECT, startApp, tempDir, townConcepts, townHub } from '../her-app/lib.mjs';
 
-const SDLAF_FILE = 'town-model/effortless-rulebook/town-model-rulebook.json';
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('towns-editors-');
@@ -349,12 +348,11 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
 test('a rulebook saved from its editor is taken in as version 1, and no file is written for it', async () => {
   const hub = copyOfHub(), conceptFile = conceptFileOf(hub);
   fs.copyFileSync(await townConcepts(), conceptFile);
-  const modelFile = path.join(path.dirname(hub), 'town-model-rulebook.json');
   const app = await startApp({ engine: 'typescript', port: 43289, env: { RULEBOOK_PATH: hub } });
   try {
     const { api } = app;
     await api('GET', '/api/town-admin/changes');
-    const others = () => [fs.readFileSync(conceptFile, 'utf8'), fs.readFileSync(modelFile, 'utf8')];
+    const others = () => [fs.readFileSync(conceptFile, 'utf8')];
     const untouched = others();
 
     // 1. Saved from the editor with a label changed and a new thing.
@@ -371,8 +369,8 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     //    The candidate facts the new thing implies were made, and are part of version 1.
     assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Liam|isFriendOf|Donny'), 'the new thing has its candidate facts');
     //    Nothing is left to save (found 2026-11-28, when every page's header began counting the model's
-    //    rows), and no file was written: not the rulebook file, not the concept file, not the model's.
-    assert.deepEqual([state.model.changes, state.unsavedTotal], [0, 0], 'nothing is left to save');
+    //    rows), and no file was written: not the rulebook file, not the concept file.
+    assert.equal(state.unsavedTotal, 0, 'nothing is left to save');
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved);
     assert.deepEqual(others(), untouched);
     assert.ok((await api('GET', '/api/town')).individuals.some((r) => r.id === 'Liam'), 'the town\'s tables follow');

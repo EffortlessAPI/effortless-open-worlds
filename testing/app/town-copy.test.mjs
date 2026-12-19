@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { startApp, PROJECT, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, PROJECT, committedHub, tempDir } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43865, FRONT_PORT = 43869;
@@ -66,9 +66,8 @@ test('RUN_AS=town refuses to start without the three things the front makes for 
 
 test('the front hands a copy its town; what is saved in the copy is the front\'s to pull; handed another town, the copy is that town and nothing else', async () => {
   // this copy starts on the committed version 1 (six individuals), as a container of the build does
-  const dir = tempDir('towns-copy-'), hub = path.join(dir, path.basename(committedHub())), MODEL = 'town-model-rulebook.json';
+  const dir = tempDir('towns-copy-'), hub = path.join(dir, path.basename(committedHub()));
   fs.copyFileSync(committedHub(), hub);
-  fs.copyFileSync(committed(`town-model/effortless-rulebook/${MODEL}`), path.join(dir, MODEL));
   const app = await startApp({ engine: 'typescript', port: PORT + 2, env: { ...env, RULEBOOK_PATH: hub } });
   try {
     const before = await peopleOf(PORT + 2);

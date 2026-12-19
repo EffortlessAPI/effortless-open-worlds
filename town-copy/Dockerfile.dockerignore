@@ -17,7 +17,7 @@
 !linkml
 !ontology
 !postgres-bootstrap
-!town-model
+!town-tables
 !tools
 !start.sh
 !effortless.json

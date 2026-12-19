@@ -23,7 +23,7 @@ import path from 'node:path';
 import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const SLUG = 'talismans-towns', MODEL = 'town-model';
+const SLUG = 'talismans-towns';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
   fs.copyFileSync(townHub(), file);
@@ -133,45 +133,6 @@ test('the concept form as LinkML: a class per class of the ontology, and a role 
   }
 });
 
-test('the town\'s model as LinkML: its lookups and aggregations are carried, and a role changed in the data is a fact changed on her page', async () => {
-  const port = 43276, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-model-'), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
-  try {
-    // A fact whose words are nowhere else in the data, so that changing it is one value.
-    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'hasRole', object: 'Goalkeeper' });
-    const { schema, data } = await exported(base, 'model-linkml-export', MODEL);
-    const model = JSON.parse(fs.readFileSync(committed(`${MODEL}/effortless-rulebook/${MODEL}-rulebook.json`), 'utf8'));
-    for (const kind of ['lookup', 'aggregation', 'calculated']) {
-      const field = Object.values(model).flatMap((t) => t?.schema || []).find((f) => f.type === kind && f.formula);
-      assert.match(schema, new RegExp(`erb:fieldType: ${kind}$`, 'm'), `a ${kind} field says what it is`);
-      assert.ok(schema.includes(field.formula.replaceAll("'", "''")), `and ${field.name} carries its formula as the model writes it`);
-    }
-    assert.match(schema, /^  Parenthoods:$/m);
-    assert.equal(data.split('Goalkeeper').length - 1, 1, 'the role is stated once in the data');
-    const rolesOnHerPage = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.property === 'hasRole' && f.is_in_effect).map((f) => f.statement_id).sort();
-
-    const imported = await job(base, 'model-linkml-import?name=model.data.json', bytes(data.replace('Goalkeeper', 'Striker')));
-    assert.equal(imported.ok, true, imported.error);
-    assert.deepEqual(imported.result.schemaDiffers, []);
-    assert.ok(imported.result.wrote > 0);
-    assert.match(imported.result.message, /^The LinkML data was read\. Rows of Talisman's ontology changed to match it: \d+\.$/);
-    const town = await app.api('GET', '/api/sdlaf');
-    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Dax').Role, 'Striker');
-    assert.deepEqual(await rolesOnHerPage(), ['Dax|hasRole|Striker', 'Donny|hasRole|Student'], 'her page states the role the data gave');
-
-    // The data as it was exported puts the first role back; read a second time it changes nothing.
-    const back = await job(base, 'model-linkml-import?name=model.data.json', bytes(data));
-    assert.equal(back.ok, true, back.error);
-    assert.deepEqual(await rolesOnHerPage(), ['Dax|hasRole|Goalkeeper', 'Donny|hasRole|Student']);
-    const same = await job(base, 'model-linkml-import?name=model.data.json', bytes(data));
-    assert.equal(same.ok, true, same.error);
-    assert.equal(same.result.wrote, 0);
-  } finally {
-    app.stop();
-  }
-});
-
-// The header every page wears (admin-shared.js): More has LinkML beside Excel and OWL, on every form.
 test('the header\'s More menu: LinkML schema and data to download, LinkML data to read back, each control saying what kind it is', async () => {
   const port = 43277;
   const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-page-') } });

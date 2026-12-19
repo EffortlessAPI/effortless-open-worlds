@@ -191,20 +191,3 @@ test('a Python that has the packages of its own uses them, whatever another Pyth
   } finally { await app.stop(); }
 });
 
-// Two downloads were both labelled "OWL" (SLICE-PLAN.md, step 5): the ontology's own, from the header's More on tabs 1
-// to 3, which Import OWL beside it takes back; and the town's model, on the OWL and SHACL page, which nothing imports
-// yet. A reader could not tell which file was which. Each now says what it is.
-test('the two OWL downloads say which is which: the ontology (it comes back) and the town\'s model (read only)', () => {
-  const words = (file, id) => {
-    const rb = JSON.parse(fs.readFileSync(path.join(PROJECT, file), 'utf8'));
-    const row = rb.PageTexts.data.find((r) => r.PageTextId === id);
-    assert.ok(row, `${file} has no PageTexts row ${id}`);
-    return row.Text;
-  };
-  const ontology = words('effortless-rulebook/effortless-rulebook.json', 'owl-download');
-  const town = words('town-model/effortless-rulebook/town-model-rulebook.json', 'ontology-download-owl');
-  assert.notEqual(ontology, town);
-  assert.match(ontology, /ontology/i, `the header's download names the ontology: "${ontology}"`);
-  assert.match(town, /town/i, `the OWL and SHACL page's download names the town: "${town}"`);
-  assert.match(town, /read only/i, `the town's file says it does not come back: "${town}"`);
-});

@@ -15,12 +15,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { startApp, loadDatabase, tempDir, townConcepts, townHub, townModel } from '../her-app/lib.mjs';
+import { startApp, loadDatabase, tempDir, townConcepts, townHub } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
-const MODEL_NAME = 'town-model-rulebook.json';
 const CONCEPT_NAME = 'talismans-towns-concepts.json';
-const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_town_model_never';
 // Version 1 is the file, and its name is the file's own (a row of its __meta__): whatever the build's file is named, never a name kept here.
 const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'version-name')?.StringValue ?? null;
 // The tests' own town (testing/fixtures/full-town.json): 22 stated facts, every rule on. So a change to a rule is the rule switched OFF, and
@@ -29,19 +27,18 @@ const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.fin
 const TOWN = '22 stated facts, 21 conclusions, 0 contradictions';       // (as the town's tables count them: every rule's conclusions, the ones about a class included)
 const PORT = 43299;
 
-// An app on the three files of the tests' own town (lib.mjs townHub, townModel, townConcepts), in a folder of its own: never one file of the
-// tests' town beside two of the committed version 1, which is another town. hubText and modelText: the ontology's and the town's
+// An app on the two files of the tests' own town (lib.mjs townHub, townConcepts), in a folder of its own: never one file of the
+// tests' town beside one of the committed version 1, which is another town. hubText: the rulebook's
 // file as a test writes them. env: more settings (DATABASE_URL to start again on the database of an app before).
-async function app({ dir, hubText, modelText, env = {} } = {}) {
+async function app({ dir, hubText, env = {} } = {}) {
   dir ??= tempDir('towns-versions-');
   const hub = path.join(dir, HUB_NAME);
   if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(townHub(), 'utf8'));
-  if (modelText && !fs.existsSync(path.join(dir, MODEL_NAME))) fs.writeFileSync(path.join(dir, MODEL_NAME), modelText);
-  for (const [name, source] of [[MODEL_NAME, townModel], [CONCEPT_NAME, townConcepts]]) {
+  for (const [name, source] of [[CONCEPT_NAME, townConcepts]]) {
     if (!fs.existsSync(path.join(dir, name))) fs.copyFileSync(await source(), path.join(dir, name));
   }
-  const running = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: NO_MODEL_DATABASE, ...env } });
-  const files = [hub, path.join(dir, MODEL_NAME), path.join(dir, CONCEPT_NAME)];
+  const running = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: hub, ...env } });
+  const files = [hub, path.join(dir, CONCEPT_NAME)];
   const sql = (query) => execFileSync('psql', ['-d', running.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAt', '-F', '|', '-c', query], { encoding: 'utf8' }).trim();
   return { ...running, dir, hub, files, sql };
 }
@@ -61,7 +58,7 @@ test('Save writes none of the three rulebook files: the version is a row of the 
     await a.api('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' });
     const saved = await a.api('POST', '/api/town-admin/save', { name: 'Milo moves in' });
     assert.equal(saved.version, 2);
-    assert.deepEqual(look(a.files), before, 'the rulebook file, the model file and the concept file are as they were, text and time');
+    assert.deepEqual(look(a.files), before, 'the rulebook file and the concept file are as they were, text and time');
     assert.deepEqual(kept(a), ['2|Milo moves in|f'], 'version 2 is a row of the database');
     assert.equal(a.sql('SELECT hash FROM vw_rulebook_versions'), (await a.api('GET', '/api/versions')).hash, 'with the hash of what it says');
     assert.equal(a.sql('SELECT base_number FROM vw_rulebook_versions'), '1', 'saved from version 1');
@@ -203,16 +200,14 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     assert.deepEqual(await listed(a), stable);
     assert.deepEqual(kept(a), ['2|Milo moves in|t', '3|A test|t'], 'the earlier versions are set aside, not deleted');
 
-    // The three files say it, each as version 1.
-    const [hub, model, concepts] = a.files;
-    assert.deepEqual([versionIn(hub), versionIn(model), versionIn(concepts)], ['1', '1', '1']);
+    // The two files say it, each as version 1.
+    const [hub, concepts] = a.files;
+    assert.deepEqual([versionIn(hub), versionIn(concepts)], ['1', '1']);
     assert.ok(JSON.parse(fs.readFileSync(hub, 'utf8')).Statements.data.some((s) => s.Subject === 'Milo'), 'the rulebook file holds Milo');
     assert.equal(JSON.parse(fs.readFileSync(hub, 'utf8')).Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'and the Inverse rule off');
-    assert.equal(JSON.parse(fs.readFileSync(model, 'utf8')).Reasoning.data[0].InverseIsOn, false, 'in the model file too');
-    assert.ok(JSON.parse(fs.readFileSync(model, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Milo'), 'the model file too');
     assert.ok(JSON.parse(fs.readFileSync(concepts, 'utf8')).Things.data.some((r) => r.ThingId === 'Milo'), 'and the concept file');
     const state = await a.api('GET', '/api/town-admin/changes');
-    assert.deepEqual([state.unsavedTotal, state.hubChangedOnDisk, state.conflict, state.file.changedOnDisk, state.model.changedOnDisk], [0, false, null, false, false], 'the app wrote them: no conflict, nothing to take in');
+    assert.deepEqual([state.unsavedTotal, state.hubChangedOnDisk, state.conflict, state.file.changedOnDisk], [0, false, null, false], 'the app wrote them: no conflict, nothing to take in');
 
     // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
     const files = look(a.files);
@@ -337,17 +332,13 @@ test('a cell changed a to b to c and back to a is version 1 again; the next chan
 // Version 1 is the file as the app finds it, whatever number its __meta__ carries (on 2026-11-29 the
 // project's file said 9, from the days when Save wrote it). Found 2026-11-28: Reset as the first thing
 // done kept the file the app had found as a version, so version 1 was not the only one left.
-// Version 1 is the files the app finds, the town's with the ontology's: the town's file is where the facts and the rule
-// switches come from (its first look lays them over the ontology's rows), so the switch is the same in both, as Make v1 writes it
-// (here the chain rule off, where the tests' town has it on).
+// Version 1 is the rulebook file the app finds (here with the chain rule off, where the tests' town has it on).
 test('the file the app finds is version 1, whatever number it carries; reset as the first thing leaves only version 1', async () => {
   const doc = JSON.parse(fs.readFileSync(townHub(), 'utf8'));
   doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '7';
   assert.equal(doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled, true, 'the tests\' town has the chain rule on');
   doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = false;
-  const model = JSON.parse(fs.readFileSync(townModel(), 'utf8'));
-  model.Reasoning.data[0].ChainIsOn = false;
-  const a = await app({ hubText: JSON.stringify(doc), modelText: JSON.stringify(model) });
+  const a = await app({ hubText: JSON.stringify(doc) });
   try {
     let v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);

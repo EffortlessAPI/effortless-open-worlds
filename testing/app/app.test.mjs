@@ -254,7 +254,7 @@ test('Compare the engines reports each engine\'s computation time, not a cache r
 // computations had taken 6 and 165 ms, and the owner asked whether those engines ran at all.
 test('the time beside the engine is its computation time, not the time to read a kept answer', async () => {
   const port = 43291;
-  const app = await startApp({ port, env: { RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' } });
+  const app = await startApp({ port, env: { RULEBOOK_PATH: copyOfHub() } });
   try {
     const get = async (url) => {
       const r = await fetch(`http://127.0.0.1:${port}${url}`);

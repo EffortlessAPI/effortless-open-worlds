@@ -2944,7 +2944,7 @@ effortless-towns:RulebookEdits
 effortless-towns:RulebookTools
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:engines effortless-towns:conformance effortless-towns:explainer effortless-towns:RulebookTools-docs effortless-towns:RulebookTools-admin effortless-towns:RulebookTools-concepts effortless-towns:xlsx effortless-towns:RulebookTools-owl effortless-towns:RulebookTools-linkml effortless-towns:editor effortless-towns:RulebookTools-rulebook effortless-towns:concept-engines effortless-towns:concept-conformance effortless-towns:concept-explainer effortless-towns:concept-docs effortless-towns:concept-ontology effortless-towns:concept-admin effortless-towns:concept-xlsx effortless-towns:concept-owl effortless-towns:concept-linkml effortless-towns:concept-editor effortless-towns:concept-rulebook effortless-towns:sdlaf-explainer effortless-towns:sdlaf-docs effortless-towns:sdlaf-xlsx effortless-towns:sdlaf-linkml effortless-towns:sdlaf-editor effortless-towns:sdlaf-rulebook effortless-towns:tables-explainer effortless-towns:tables-docs effortless-towns:tables-xlsx effortless-towns:tables-linkml effortless-towns:tables-editor effortless-towns:tables-rulebook ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:engines effortless-towns:conformance effortless-towns:explainer effortless-towns:RulebookTools-docs effortless-towns:RulebookTools-admin effortless-towns:RulebookTools-concepts effortless-towns:xlsx effortless-towns:RulebookTools-owl effortless-towns:RulebookTools-linkml effortless-towns:editor effortless-towns:RulebookTools-rulebook effortless-towns:concept-engines effortless-towns:concept-conformance effortless-towns:concept-explainer effortless-towns:concept-docs effortless-towns:concept-ontology effortless-towns:concept-admin effortless-towns:concept-xlsx effortless-towns:concept-owl effortless-towns:concept-linkml effortless-towns:concept-editor effortless-towns:concept-rulebook effortless-towns:tables-explainer effortless-towns:tables-docs effortless-towns:tables-xlsx effortless-towns:tables-linkml effortless-towns:tables-editor effortless-towns:tables-rulebook ) .
 
 effortless-towns:RulebookVersions
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-towns:engine ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -26974,16 +26974,6 @@ effortless-towns:step-3-hint a owl:NamedIndividual , effortless-towns:PageTexts 
     effortless-towns:pageTextId "step-3-hint" ;
     effortless-towns:text "Ordinary tables: one per class, one per relationship, a column per value." .
 
-effortless-towns:editor-heading-sdlaf a owl:NamedIndividual , effortless-towns:PageTexts ;
-    erb:key "editor-heading-sdlaf" ;
-    effortless-towns:pageTextId "editor-heading-sdlaf" ;
-    effortless-towns:text "The rulebook editor, on the model's rulebook" .
-
-effortless-towns:form-switch-sdlaf a owl:NamedIndividual , effortless-towns:PageTexts ;
-    erb:key "form-switch-sdlaf" ;
-    effortless-towns:pageTextId "form-switch-sdlaf" ;
-    effortless-towns:text "The town as a model" .
-
 effortless-towns:form-switch-tables a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "form-switch-tables" ;
     effortless-towns:pageTextId "form-switch-tables" ;
@@ -27394,11 +27384,6 @@ effortless-towns:bar-nothing-unsaved a owl:NamedIndividual , effortless-towns:Pa
     effortless-towns:pageTextId "bar-nothing-unsaved" ;
     effortless-towns:text "Nothing is unsaved: every page shows the version as it was saved." .
 
-effortless-towns:bar-model-rows a owl:NamedIndividual , effortless-towns:PageTexts ;
-    erb:key "bar-model-rows" ;
-    effortless-towns:pageTextId "bar-model-rows" ;
-    effortless-towns:text "Save also writes the model's rulebook file: {count} of its rows follow these changes." .
-
 effortless-towns:bar-versions-link a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "bar-versions-link" ;
     effortless-towns:pageTextId "bar-versions-link" ;
@@ -27434,20 +27419,10 @@ effortless-towns:bar-close a owl:NamedIndividual , effortless-towns:PageTexts ;
     effortless-towns:pageTextId "bar-close" ;
     effortless-towns:text "Close" .
 
-effortless-towns:jsonfile-heading-sdlaf a owl:NamedIndividual , effortless-towns:PageTexts ;
-    erb:key "jsonfile-heading-sdlaf" ;
-    effortless-towns:pageTextId "jsonfile-heading-sdlaf" ;
-    effortless-towns:text "The model's rulebook file" .
-
 effortless-towns:jsonfile-heading-ontology-live a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "jsonfile-heading-ontology-live" ;
     effortless-towns:pageTextId "jsonfile-heading-ontology-live" ;
     effortless-towns:text "The rulebook of the rows here" .
-
-effortless-towns:jsonfile-heading-sdlaf-live a owl:NamedIndividual , effortless-towns:PageTexts ;
-    erb:key "jsonfile-heading-sdlaf-live" ;
-    effortless-towns:pageTextId "jsonfile-heading-sdlaf-live" ;
-    effortless-towns:text "The model's rulebook of the rows here" .
 
 effortless-towns:jsonfile-show-saved a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "jsonfile-show-saved" ;
@@ -29269,6 +29244,16 @@ effortless-towns:file-tables-refused a owl:NamedIndividual , effortless-towns:Pa
     effortless-towns:pageTextId "file-tables-refused" ;
     effortless-towns:text "The town's tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}" .
 
+effortless-towns:jsonfile-heading-tables a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "jsonfile-heading-tables" ;
+    effortless-towns:pageTextId "jsonfile-heading-tables" ;
+    effortless-towns:text "The town's tables, as the build wrote them from version 1" .
+
+effortless-towns:jsonfile-heading-tables-live a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "jsonfile-heading-tables-live" ;
+    effortless-towns:pageTextId "jsonfile-heading-tables-live" ;
+    effortless-towns:text "The town's tables, written from the rows here" .
+
 # === Individuals: PickGroups ===
 
 effortless-towns:family a owl:NamedIndividual , effortless-towns:PickGroups ;
@@ -30261,62 +30246,6 @@ effortless-towns:concept-rulebook a owl:NamedIndividual , effortless-towns:Ruleb
     effortless-towns:sortOrder 11 ;
     effortless-towns:form "concept" .
 
-effortless-towns:sdlaf-explainer a owl:NamedIndividual , effortless-towns:RulebookTools ;
-    erb:key "sdlaf-explainer" ;
-    effortless-towns:rulebookToolId "sdlaf-explainer" ;
-    effortless-towns:label "Explainer" ;
-    effortless-towns:adds "The model's own explainer: its tables and fields as a graph, with each one's rule in plain words and the values it comes from." ;
-    effortless-towns:href "/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html" ;
-    effortless-towns:linkText "Open the explainer" ;
-    effortless-towns:sortOrder 3 ;
-    effortless-towns:form "sdlaf" .
-
-effortless-towns:sdlaf-docs a owl:NamedIndividual , effortless-towns:RulebookTools ;
-    erb:key "sdlaf-docs" ;
-    effortless-towns:rulebookToolId "sdlaf-docs" ;
-    effortless-towns:label "Documentation in 16 languages" ;
-    effortless-towns:adds "Every table, field and rule of the model's rulebook in plain language, generated from it." ;
-    effortless-towns:href "/sdlaf-model/rulespeak/rulespeak.html" ;
-    effortless-towns:linkText "Read the documentation" ;
-    effortless-towns:sortOrder 4 ;
-    effortless-towns:form "sdlaf" .
-
-effortless-towns:sdlaf-xlsx a owl:NamedIndividual , effortless-towns:RulebookTools ;
-    erb:key "sdlaf-xlsx" ;
-    effortless-towns:rulebookToolId "sdlaf-xlsx" ;
-    effortless-towns:label "Excel, both ways" ;
-    effortless-towns:adds "Export the model's tables as a workbook, edit it, and import it again: the edits come back as her facts." ;
-    effortless-towns:sortOrder 7 ;
-    effortless-towns:form "sdlaf" .
-
-effortless-towns:sdlaf-linkml a owl:NamedIndividual , effortless-towns:RulebookTools ;
-    erb:key "sdlaf-linkml" ;
-    effortless-towns:rulebookToolId "sdlaf-linkml" ;
-    effortless-towns:label "LinkML, both ways" ;
-    effortless-towns:adds "The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts." ;
-    effortless-towns:sortOrder 8 ;
-    effortless-towns:form "sdlaf" .
-
-effortless-towns:sdlaf-editor a owl:NamedIndividual , effortless-towns:RulebookTools ;
-    erb:key "sdlaf-editor" ;
-    effortless-towns:rulebookToolId "sdlaf-editor" ;
-    effortless-towns:label "Rulebook editor" ;
-    effortless-towns:adds "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API." ;
-    effortless-towns:href "editor" ;
-    effortless-towns:linkText "Open the model's rulebook editor" ;
-    effortless-towns:sortOrder 9 ;
-    effortless-towns:form "sdlaf" .
-
-effortless-towns:sdlaf-rulebook a owl:NamedIndividual , effortless-towns:RulebookTools ;
-    erb:key "sdlaf-rulebook" ;
-    effortless-towns:rulebookToolId "sdlaf-rulebook" ;
-    effortless-towns:label "The rulebook" ;
-    effortless-towns:adds "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's." ;
-    effortless-towns:href "/file.html?form=sdlaf" ;
-    effortless-towns:linkText "Open the file" ;
-    effortless-towns:sortOrder 10 ;
-    effortless-towns:form "sdlaf" .
-
 effortless-towns:tables-explainer a owl:NamedIndividual , effortless-towns:RulebookTools ;
     erb:key "tables-explainer" ;
     effortless-towns:rulebookToolId "tables-explainer" ;
@@ -30368,7 +30297,7 @@ effortless-towns:tables-rulebook a owl:NamedIndividual , effortless-towns:Rulebo
     effortless-towns:rulebookToolId "tables-rulebook" ;
     effortless-towns:label "The rulebook" ;
     effortless-towns:adds "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand." ;
-    effortless-towns:href "/api/tables/rulebook.json" ;
+    effortless-towns:href "/file.html?form=tables" ;
     effortless-towns:linkText "Open the file" ;
     effortless-towns:sortOrder 10 ;
     effortless-towns:form "tables" .

@@ -175443,16 +175443,6 @@
         "Name": "step-3-hint"
       },
       {
-        "PageTextId": "editor-heading-sdlaf",
-        "Text": "The rulebook editor, on the model's rulebook",
-        "Name": "editor-heading-sdlaf"
-      },
-      {
-        "PageTextId": "form-switch-sdlaf",
-        "Text": "The town as a model",
-        "Name": "form-switch-sdlaf"
-      },
-      {
         "PageTextId": "form-switch-tables",
         "Text": "The town as tables",
         "Name": "form-switch-tables"
@@ -175863,11 +175853,6 @@
         "Name": "bar-nothing-unsaved"
       },
       {
-        "PageTextId": "bar-model-rows",
-        "Text": "Save also writes the model's rulebook file: {count} of its rows follow these changes.",
-        "Name": "bar-model-rows"
-      },
-      {
         "PageTextId": "bar-versions-link",
         "Text": "All versions of the rulebook",
         "Name": "bar-versions-link"
@@ -175903,19 +175888,9 @@
         "Name": "bar-close"
       },
       {
-        "PageTextId": "jsonfile-heading-sdlaf",
-        "Text": "The model's rulebook file",
-        "Name": "jsonfile-heading-sdlaf"
-      },
-      {
         "PageTextId": "jsonfile-heading-ontology-live",
         "Text": "The rulebook of the rows here",
         "Name": "jsonfile-heading-ontology-live"
-      },
-      {
-        "PageTextId": "jsonfile-heading-sdlaf-live",
-        "Text": "The model's rulebook of the rows here",
-        "Name": "jsonfile-heading-sdlaf-live"
       },
       {
         "PageTextId": "jsonfile-show-saved",
@@ -177736,6 +177711,16 @@
         "PageTextId": "file-tables-refused",
         "Text": "The town's tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}",
         "Name": "file-tables-refused"
+      },
+      {
+        "PageTextId": "jsonfile-heading-tables",
+        "Text": "The town's tables, as the build wrote them from version 1",
+        "Name": "jsonfile-heading-tables"
+      },
+      {
+        "PageTextId": "jsonfile-heading-tables-live",
+        "Text": "The town's tables, written from the rows here",
+        "Name": "jsonfile-heading-tables-live"
       }
     ]
   },
@@ -179960,66 +179945,6 @@
         "Name": "The rulebook"
       },
       {
-        "RulebookToolId": "sdlaf-explainer",
-        "Label": "Explainer",
-        "Adds": "The model's own explainer: its tables and fields as a graph, with each one's rule in plain words and the values it comes from.",
-        "Href": "/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html",
-        "LinkText": "Open the explainer",
-        "SortOrder": 3,
-        "Form": "sdlaf",
-        "Name": "Explainer"
-      },
-      {
-        "RulebookToolId": "sdlaf-docs",
-        "Label": "Documentation in 16 languages",
-        "Adds": "Every table, field and rule of the model's rulebook in plain language, generated from it.",
-        "Href": "/sdlaf-model/rulespeak/rulespeak.html",
-        "LinkText": "Read the documentation",
-        "SortOrder": 4,
-        "Form": "sdlaf",
-        "Name": "Documentation in 16 languages"
-      },
-      {
-        "RulebookToolId": "sdlaf-xlsx",
-        "Label": "Excel, both ways",
-        "Adds": "Export the model's tables as a workbook, edit it, and import it again: the edits come back as her facts.",
-        "Href": null,
-        "LinkText": null,
-        "SortOrder": 7,
-        "Form": "sdlaf",
-        "Name": "Excel, both ways"
-      },
-      {
-        "RulebookToolId": "sdlaf-linkml",
-        "Label": "LinkML, both ways",
-        "Adds": "The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts.",
-        "Href": null,
-        "LinkText": null,
-        "SortOrder": 8,
-        "Form": "sdlaf",
-        "Name": "LinkML, both ways"
-      },
-      {
-        "RulebookToolId": "sdlaf-editor",
-        "Label": "Rulebook editor",
-        "Adds": "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API.",
-        "Href": "editor",
-        "LinkText": "Open the model's rulebook editor",
-        "SortOrder": 9,
-        "Form": "sdlaf",
-        "Name": "Rulebook editor"
-      },
-      {
-        "RulebookToolId": "sdlaf-rulebook",
-        "Label": "The rulebook",
-        "Adds": "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's.",
-        "Href": "/file.html?form=sdlaf",
-        "LinkText": "Open the file",
-        "SortOrder": 10,
-        "Form": "sdlaf",
-        "Name": "The rulebook"
-      },
-      {
         "RulebookToolId": "tables-explainer",
         "Label": "Explainer",
         "Adds": "The tables' own explainer: every table and field as a graph, with each one's rule in plain words and the values it comes from. It is what opens behind a concluded fact on the graph and the cards.",
@@ -180073,7 +179998,7 @@
         "RulebookToolId": "tables-rulebook",
         "Label": "The rulebook",
         "Adds": "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand.",
-        "Href": "/api/tables/rulebook.json",
+        "Href": "/file.html?form=tables",
         "LinkText": "Open the file",
         "SortOrder": 10,
         "Form": "tables",

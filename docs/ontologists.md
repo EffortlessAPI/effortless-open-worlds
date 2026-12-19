@@ -178,15 +178,14 @@ things were added, each marked as an addition wherever it shows, and each switch
   axioms) is rows of `ERBTables` and `ERBFields`. The mapping is
   [`orchestration/ontology_form.py`](../../../orchestration/ontology_form.py). It works for any rulebook, both ways, and
   `python3 ../../scripts/tests/test_ontology_form.py` round-trips the whole corpus.
-- **The town model (the Postgres and Rulebook stops, [`town-model/`](../town-model/README.md))** makes each relationship a
-  thing of its own, the way an n-ary relation is modelled. A `Parenthoods` row has a parent and a child, so "is parent
-  of" and "is child of" are one row read from either end, not two statements and an inverse rule. Marriages,
-  friendships and enrollments work the same way, a grandparenthood is two parenthoods that meet, and an ancestry is a pair of people that holds when it is stated,
-  when a parenthood makes it so, or when two ancestries meet, applied in rounds with the same count of what is left.
-  What passes between the model and the ontology is only the fact pattern: who there is, what is stated, which rules
-  are on (`FactPatterns`, [`app/lib/sdlaf.mjs`](../app/lib/sdlaf.mjs)).
-  [`testing/app/two-rulebooks.test.mjs`](../testing/app/two-rulebooks.test.mjs) walks both through hundreds of states and
-  requires the same facts in effect, conclusions and contradictions.
+- **The town as tables (the Postgres, Rulebook and Excel stops, [`town-tables/`](../town-tables/effortless-rulebook.rulebook.json))**
+  is written by the platform from the stored rulebook, never by hand: a table for each property, where a fact is one
+  row read from either end ("is parent of" and "is child of" are one row of the parent links, not two statements and
+  an inverse rule), a formula for each axiom, the transitive rule as a closure at any depth, and a table of the
+  individuals with a field for each class. Which table and field hold each kind of fact is rows of the tables
+  themselves (`ERBFactSources`).
+  [`testing/tables/town-tables.test.mjs`](../testing/tables/town-tables.test.mjs) holds the tables to the stored
+  rulebook's own engine, to an OWL 2 RL reasoner, and, for the classes the rulebook defines, to HermiT.
 
 ## What it does not do
 

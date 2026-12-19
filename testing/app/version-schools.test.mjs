@@ -17,7 +17,7 @@ const SCHOOL = 'BremenElementary';
 const env = () => {
   const dir = tempDir('towns-version-schools-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
-  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_town_model_never' };
+  return { RULEBOOK_PATH: file };
 };
 // What a row of the versions answer says: [the setting, [school, students]...].
 const says = (v) => [v.rules.bigSchoolMinSize, ...v.data.schools.map((s) => [s.id, s.students])];

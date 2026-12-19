@@ -44,11 +44,10 @@ out as a sub-repo and everything below works. On its own:
   network.
 - **These tests read the larger repository** and so cannot pass without it:
   [`owl.test.mjs`](../testing/app/owl.test.mjs), [`owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs),
-  [`two-rulebooks.test.mjs`](../testing/app/two-rulebooks.test.mjs),
+  [`town-tables.test.mjs`](../testing/tables/town-tables.test.mjs),
   [`rulebook-files.test.mjs`](../testing/app/rulebook-files.test.mjs),
   [`readme.test.mjs`](../testing/app/readme.test.mjs),
-  [`testing/ontology/test_town_big_school_hermit.py`](../testing/ontology/test_town_big_school_hermit.py), the town
-  model's [`test_sdlaf.py`](../town-model/testing/test_sdlaf.py) and the scripts under
+  [`tables-engines.test.mjs`](../testing/tables/tables-engines.test.mjs) and the scripts under
   [`session-tests/`](../session-tests/README.md).
 - Links on these pages that begin `../../../` point into the larger repository.
 

@@ -59,23 +59,6 @@ export function freshDatabase(name, { keep = false } = {}) {
   execFileSync('createdb', ['-T', TEST_DB, name]);
   return `postgresql://postgres@localhost:5432/${name}`;
 }
-// The town model computes for itself, and its Postgres engine mirrors the live rows into a database of the model's own. The project's is
-// erb_town_model, which the owner's running app keeps level with its rows, and it is what the server takes when it is told nothing.
-// So a test app is never left to that default (startApp). An app whose requests go to Postgres gets freshModelDatabase(port): a copy of the model's
-// build, as freshDatabase is of the ontology's. Any other app gets SDLAF_NEVER, a database that is not there, so reading the model on Postgres
-// fails by name until the test names a database. (Until 2026-12-14 answers-are-for-the-rows, empty-building and graph-badges read the model on
-// Postgres with no database named, and so mirrored their towns into the project's own.)
-export const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_town_model_never';
-const SDLAF_DIR = path.join(PROJECT, 'town-model');
-const MODEL_BUILD_DB = 'erb_town_model_test_build';
-export function freshModelDatabase(port) {
-  if (!Number.isInteger(port)) throw new Error(`A test's model database is named for its app's port, and ${port} is no port`);
-  const name = made(`erb_town_model_test_${port}`, false);
-  ensureBuildDatabase(MODEL_BUILD_DB, SDLAF_DIR);
-  psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
-  execFileSync('createdb', ['-T', MODEL_BUILD_DB, name]);
-  return `postgresql://postgres@localhost:5432/${name}`;
-}
 // The same database made again the slow way, as a build's database step does it (scripts/erb_project.py
 // reset_db): dropped, created and loaded by the build's reset script. Its tables are new tables (a copy of
 // the test database keeps the test database's table ids, which is how the Postgres engine tells a reload).
@@ -112,15 +95,7 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   const base = `http://127.0.0.1:${port}`;
   // The app runs on a copy of the tests' own town (townHub) unless the test names a rulebook: never on the project's own file.
   const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(townHub()) };
-  // And on the committed model beside it. The server copies the project's own model file beside a hub
-  // named by RULEBOOK_PATH when none is there, and that file holds whatever the running app last saved
-  // (2026-11-28: version 8 of the owner's town, so a fresh test app opened with 3 rows to save).
-  const besideHub = path.join(path.dirname(env.RULEBOOK_PATH || rulebook.RULEBOOK_PATH), path.basename(SDLAF_RULEBOOK));
-  // The model beside it is the tests' town too: the town's file is where the facts come from, so the committed one would lay version 1's facts over the hub's.
-  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(fullTown().sdlaf, besideHub);
-  // The model's database is never the project's own (see SDLAF_NEVER): the one the test names, one of this app's own when its requests go to Postgres, or one that is not there.
-  const modelDatabaseUrl = env.SDLAF_DATABASE_URL || (engine === 'postgres' ? freshModelDatabase(port) : SDLAF_NEVER);
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), SDLAF_EDITOR_PG_PORT: '1', TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1', SDLAF_EDITOR_API_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.TOWN_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl, SDLAF_DATABASE_URL: modelDatabaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.TOWN_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -196,26 +171,23 @@ const HUB_RULEBOOK = 'effortless-rulebook/effortless-rulebook.json';
 // The committed rulebook file itself: version 1 as it is today. Only for a test that is ABOUT the committed files (the README's counts, the files being
 // level, what is published). A test of how the app behaves starts from townHub().
 export const committedHub = () => committed(HUB_RULEBOOK);
-const SDLAF_RULEBOOK = 'town-model/effortless-rulebook/town-model-rulebook.json';
 // The town the tests start from (owner, 2026-12-14, after making a six-person town the new version 1: thirty tests that expected Otto failed). Version 1
 // is whatever town was last made the starting point, and it will change again; what a test checks is how the app behaves on a town it knows. So the tests
 // have a town of their own, testing/fixtures/full-town.json (her eight individuals and two schools' worth of facts, every rule on: version 1 as it was
 // until that day), laid over the COMMITTED build's rulebook files by the app's own layTown (the fields, the words and the pages are today's; a field added
-// since keeps the build's value). Made once for a test's process: the two files, the ontology's and the model's beside it.
+// since keeps the build's value). Made once for a test's process.
 let town = null;
 export function fullTown() {
   if (!town) {
     const dir = tempDir('towns-town-');
-    const hub = path.join(dir, path.basename(HUB_RULEBOOK)), sdlaf = path.join(dir, path.basename(SDLAF_RULEBOOK));
+    const hub = path.join(dir, path.basename(HUB_RULEBOOK));
     fs.copyFileSync(committed(HUB_RULEBOOK), hub);
-    fs.copyFileSync(committed(SDLAF_RULEBOOK), sdlaf);
-    layTown({ hubPath: hub, sdlafPath: sdlaf, town: JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8')) });
-    town = { hub, sdlaf };
+    layTown({ hubPath: hub, town: JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8')) });
+    town = { hub };
   }
   return town;
 }
 export const townHub = () => fullTown().hub;
-export const townModel = () => fullTown().sdlaf;
 // The concept form of the tests' town, as the file the app writes for it (Make v1, and "write the concept file"). There is no committed one: the
 // committed concept file is the concept form of the committed version 1, and beside the tests' town it is a file that "already said something other
 // than the rulebook when this app started". The concept form is made from computed values, so the app itself makes it: an app on the tests' town is
@@ -237,15 +209,14 @@ export async function townConcepts() {
   }
   return townConceptFile;
 }
-// The committed files themselves, for an app to run on: a copy of the committed rulebook (version 1 as the build left it, every computed value
-// baked in) with the committed model beside it, so that the town's file lays version 1's own facts and nothing of the tests' town. Only for a test
+// The committed file itself, for an app to run on: a copy of the committed rulebook (version 1 as the build left it, every computed value
+// baked in). Only for a test
 // that is ABOUT the files as the build writes them (the download that must be the build's ontology/ file, the file page's view of a built file):
 // the tests' town is written by the app's own writer, which stores no computed value. Returns the rulebook's path, for RULEBOOK_PATH.
 export function committedTown() {
   const dir = tempDir('towns-committed-town-');
   const hub = path.join(dir, path.basename(HUB_RULEBOOK));
   fs.copyFileSync(committed(HUB_RULEBOOK), hub);
-  fs.copyFileSync(committed(SDLAF_RULEBOOK), path.join(dir, path.basename(SDLAF_RULEBOOK)));
   return hub;
 }
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).

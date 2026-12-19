@@ -54,7 +54,7 @@
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1959",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-18-1236-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-18-1959-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
@@ -132,7 +132,7 @@
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.rulebook.json -p rulebookPath=effortless-rulebook.rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1917",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-18-1917-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor for the town's tables (the Rulebook stop). It is run on a copy of the tables in a folder of the running app's own (.run/tables-editor/), never on the build's file here."
     },
     {
@@ -242,7 +242,7 @@
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.json -p rulebookPath=effortless-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1917",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-18-1917-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor: its own Postgres, API and admin UI in a container (the admin's Rulebook editor link, or ./start.sh --editor). Its Save rewrites the rulebook file; the app takes it in as the next version."
     },
     {
@@ -260,7 +260,7 @@
       "CommandLine": "effortless-rulebook-editor -i talismans-towns-concepts.json -p rulebookPath=talismans-towns-concepts.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1917",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-18-1917-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor on the concept rulebook: its own Postgres, API and admin UI in a second container (the concept form's Rulebook editor link, or ./start.sh --concept-editor). Its Save rewrites the concept rulebook file; the app takes that file into the ontology as the rulebook's next version."
     },
     {

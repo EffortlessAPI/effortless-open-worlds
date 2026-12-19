@@ -123,7 +123,7 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
 
 1. **The street's settings are the town's.** *Done 2026-12-14.* What the street draws, the speed of its day and its
    note are fields of the one world row of both rulebooks (`Reasoning` in the town, `Graphs` in the ontology), carried
-   by `app/lib/sdlaf.mjs`. They are unsaved changes, in every version, undone by Undo. `towns.street` and
+   by the town's own edit (`POST /api/town/edit`). They are unsaved changes, in every version, undone by Undo. `towns.street` and
    `towns.street.words` are gone from the browser. `testing/app/street-settings.test.mjs`.
 2. **Home: the town's saved versions as houses.** *Done 2026-12-14, for the one town the site has today.* The bare
    address opens `/v2/towns.html`: every saved version is a house ("v2 · saved just now"), newest first, with who was

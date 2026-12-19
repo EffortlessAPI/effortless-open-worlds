@@ -6,15 +6,13 @@
 // build's. So a town saved under one build opens under another: its rows are laid over this build's fields, and a
 // field the town's rows do not have (it was added since) keeps what this build's own row says.
 //
-// It is done to the FILES, the ontology's and the town model's beside it, because the files are what everything
-// reads: the app at its start, its three engines, its rulebook editors. The candidate rows the rules read are made by
-// the app's one generator (candidates.mjs), and the model's rows by the one mapping (sdlaf.mjs project).
+// It is done to the rulebook FILE, because the file is what everything reads: the app at its start, its three
+// engines, its rulebook editors. The candidate rows the rules read are made by the app's one generator (candidates.mjs).
 //
 // Two callers: a copy of the site that is handed the town it is to run (SAAS-PLAN.md), and the tests, which start
 // from a town of their own (testing/fixtures/) and never from whatever version 1 was last made.
 import { Workspace } from './workspace.mjs';
 import { syncCandidates } from './candidates.mjs';
-import { project } from './sdlaf.mjs';
 
 const LISTS = ['version-fact-tables', 'version-rule-tables'];
 
@@ -69,14 +67,11 @@ export function layTownInto(ws, town) {
   return { tables, individuals: ws.rows('Things').length, statements: ws.rows('Statements').length, candidates, dropped };
 }
 
-// town: a rulebook (each table { data: [rows] }), whole or only its town tables. hubPath and sdlafPath: this build's
-// two files, written in place. Returns what was laid.
-export function layTown({ hubPath, sdlafPath, town }) {
+// town: a rulebook (each table { data: [rows] }), whole or only its town tables. hubPath: this build's rulebook file,
+// written in place. Returns what was laid.
+export function layTown({ hubPath, town }) {
   const ws = new Workspace(hubPath);
   const laid = layTownInto(ws, town);
   ws.writeFile();
-  const model = new Workspace(sdlafPath);
-  model.replaceAll(project(ws, model));
-  model.writeFile();
   return laid;
 }
