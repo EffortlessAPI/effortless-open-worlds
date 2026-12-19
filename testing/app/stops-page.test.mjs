@@ -670,7 +670,7 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
     assert.equal(await page.run(left(`Math.round(d.querySelector('.gridwrap').scrollLeft)`)), 0, 'which was not scrolled');
     // The ontology form's grid (its key column is hidden inside a stop: the next one is pinned) and the concept form's.
     await page.run(`location.href = '/v2/?stop=ontology'`);
-    await page.until(left(`d.querySelector('#grid tbody tr td')`), 'the ontology form\'s grid');
+    await page.until(left(`d.querySelector('#grid tbody td.pin') && d.querySelector('#grid tbody td.pin-next')`), 'the ontology form\'s grid, drawn with its pinned columns');
     await page.run(left(`(d.documentElement.classList.add('show-id'), true)`));
     assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin')).position`)), 'sticky', 'with its key column shown, the key is pinned');
     await page.run(left(`(d.documentElement.classList.remove('show-id'), true)`));

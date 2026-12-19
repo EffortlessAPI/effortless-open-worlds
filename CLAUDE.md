@@ -257,11 +257,35 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
 - **A name typed where an individual is wanted** (`objectNamed` on a `state`, a `join`) is somebody in town by that
   name; else, whatever its case, the portrait nobody wears that answers to it, as that individual wearing it (owner,
   2026-12-13); else a newcomer by that name. The server decides it (`unwornPortrait` in `server.js`), never a page.
-- **The hand-written model is still what the Rulebook stop's editor, the OWL stop's SHACL, the conversation's
-  description of the town and about thirty tests read** (`town-model/`, `app/lib/sdlaf.mjs`, `FactPatterns`,
-  `/api/sdlaf`). Its rows were always re-made from the stored rulebook; its schema and formulas are the rules a
-  second time, and they go once those ask `/api/town` and the generated tables too. Until then never add a rule to
-  it that the stored rulebook does not say as a row: add the row, and let the test below hold the two together.
+- **The Rulebook stop is the generated editor on the town's tables** (2026-12-18; `Stops` row `rulebook`, `Form`
+  `tables`; it was the hand-written model's editor). The tables are written from the stored rulebook, so their editor
+  runs on a COPY of them in a folder of the running app's own (`TABLES_EDITOR_DIR`, `.run/<port>/tables-editor`): the
+  generated editor's files (`town-tables/docker`, `town-tables/edit-rulebook.sh`, the build step `towntableseditor`) and
+  the tables as they were when it was last handed them. `./start.sh --tables-editor` starts it (the app does, when the
+  stop or More opens it: `prepareTablesEditor` in `server.js`), on ports 43661 (API), 43662 (UI), 43663 (Postgres), 43664.
+  - **Opened, it is handed the town as it is** (`followTablesEditor`; owner, 2026-12-10: only when somebody goes to
+    it, never after every change). While the tables' fields are the ones it was built from (`.fields-handed` in its
+    folder), its database gets the rows: the Postgres engine's own mirror (`tablesEngine.follower`), in a few
+    milliseconds. When they are not (a kind of fact somebody added is a new table), the tables are written into its
+    folder and it is asked to build again (`POST <its page>/__boot/rebuild`: about 25 s; Docker Desktop does not pass
+    on that the file changed, so it is asked). The look every page makes (`keepEditorLevel`) puts the town back after
+    the editor's own Rebuild. Never hand rows to an editor that was asked to build and has not yet (`building`).
+  - **Its Save rewrites its file, and what that says is taken in** by `takeFiles`, the way a workbook of the tables is
+    (`tables.take`, `saidByTables`): as the next version when nothing is unsaved here; joining the unsaved changes when
+    the editor held those very rows (`editorLevelled.version === ws.version` and it has not built since); and not at
+    all when the town changed here since it was handed it (the reader is told: `file-tables-*` in `PageTexts`). A fact
+    is a row of its property's table (`IsStated`), so a new fact in the editor is a NEW ROW; a rule's switch, a
+    property's place in the ontology and a setting are cells of the one `Reasoning` row.
+  - A stand-in for the editor's rebuilt database must be loaded by the tables' generated reset script, never copied
+    from a template database: the mirror knows a rebuilt table by its new id, and a copy keeps the old ids.
+  - `node --test testing/app/editors.test.mjs` (a stand-in editor and database); the real editor was run end to end by
+    hand on 2026-12-18 (handed the town, a cell and a new row changed in it, saved, taken in over an unsaved change).
+- **The hand-written model is still what about thirty tests set a town up through, and its OWL is the only one that
+  says the defined classes** (`town-model/`, `app/lib/sdlaf.mjs`, `FactPatterns`, `/api/sdlaf`; no page of the app asks
+  it any more). Its rows were always re-made from the stored rulebook; its schema and formulas are the rules a second
+  time. It goes when (1) the stored rulebook's OWL and the tables' OWL say the defined classes (Big school, held to
+  HermiT by `testing/ontology/test_town_big_school_hermit.py` on the model's file today: `TOWNS-PLAN.md`), and (2) the
+  tests ask `/api/town`. Until then never add a rule to it that the stored rulebook does not say as a row.
 - **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
   committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
   engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the
@@ -941,7 +965,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
   `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
   the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
-- **The model's rulebook editor is made level with the town when it is opened, and again whenever it builds again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/town-admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
+- **(Until 2026-12-18; the editor on the Rulebook stop is the town's tables' now, see "The Rulebook stop is the generated editor on the town's tables".)** The model's rulebook editor was made level with the town when it was opened, and again whenever it built again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/town-admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
   editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
   and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
   mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
@@ -1256,7 +1280,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Several sessions and Effortless Loops work in this one checkout** (it sits on the Loops line, `effortless-loops-talismans-southpark-ontology`; the owner
   publishes to Production from the Loops editor). Commit only your own files, by name; never `git add -A`, a stash or a checkout of the folder. Loops rebuilds
   the generated files inside `app/` within seconds of a change to the rulebook, so they change under you.
-- **The town model's rulebook file changes under you while the owner uses the app**: the model's rulebook editor (the
+- **The town model's rulebook file changed under you while the owner used the app, until 2026-12-18** (nothing saves into it any more; a diff of it in the working tree is his town of before, never to be committed): the model's rulebook editor (the
   Rulebook stop) saves `town-model/effortless-rulebook/...-rulebook.json` with the town he is working
   on, computed values baked in. That is his work in progress, never the project's version 1. Commit that file only when
   you changed it yourself, and look at its diff first: on 2026-12-17 a commit made from the list of changed files took

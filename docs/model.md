@@ -20,10 +20,10 @@ The tables of the ontology rulebook, [`effortless-rulebook/effortless-rulebook.j
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 14, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 670 | Every string the pages show |
-| `TownTexts` | about 350 | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards) |
+| `TownTexts` | about 365 | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards) |
 | `PickGroups`, `PickLinks` | 4, 13 | The groups of the town's panel, and how its picks are connected where no axiom says it (a defined class counts a relationship, reads a setting, needs a rule) |
 | `StreetFeatures`, `StreetFeatureGroups` | 10, 3 | What the street can draw, a row each; its switch is a field of the one `Graphs` row, so which drawings are on is the town's |
-| `Engines`, `RulebookTools` | 3, 31 | The engine switcher and each form's tools |
+| `Engines`, `RulebookTools` | 3, 34 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 

@@ -24,7 +24,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { startApp, tempDir, townConcepts, townHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, townConcepts, townHub } from '../her-app/lib.mjs';
 
 const SDLAF_FILE = 'town-model/effortless-rulebook/town-model-rulebook.json';
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
@@ -594,9 +594,15 @@ test('the tables\' rulebook editor is handed the town when it is opened, not aft
   const editor = await standIn(43299);
   const app = await startApp({ port: 43296, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub(), TABLES_EDITOR_DIR: dir, TABLES_EDITOR_DATABASE_URL: url, TABLES_EDITOR_UI_PORT: '43299' } });
   const { api } = app;
-  // The editor's database as a build of it makes it: a copy of the one the app loads once for these fields (its Postgres engine's own).
-  const fields = (await (await fetch('http://127.0.0.1:43296/api/tables/view', { headers: { 'X-ERB-Backend': 'postgres' } })).json()).fields;
-  const build = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name} template erb_town_tables_${fields}`); editor.builtAt = new Date(Date.parse(editor.builtAt) + 60000).toISOString(); };
+  // The editor's database as a build of it makes it: dropped, made again and loaded by the tables' own generated script (the one the app's
+  // Postgres engine loads its own with: it is in the folder the app keeps for these fields).
+  const { fields, madeBy } = await (await fetch('http://127.0.0.1:43296/api/tables/facts', { headers: { 'X-ERB-Backend': 'postgres' } })).json();
+  const script = path.join(PROJECT, madeBy === 'the build' ? 'town-tables' : `.run/tables-engine/${fields}`, 'postgres-bootstrap', 'reset-rulebook-db.sh');
+  const build = () => {
+    psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`);
+    execFileSync('bash', [script, url], { stdio: 'ignore', env: { ...process.env, DATABASE_URL: url } });      // (the script loads the database its environment names before the one it is handed)
+    editor.builtAt = new Date(Date.parse(editor.builtAt) + 60000).toISOString();
+  };
   const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
   const friends = () => inEditor("select count(*) from is_friend_of_links where subject = 'Martin' and object = 'Clara' and is_stated");
   const stand = async () => (await api('GET', '/api/town-admin/changes'));

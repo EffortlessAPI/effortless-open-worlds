@@ -131,7 +131,7 @@
       "RelativePath": "/town-tables",
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.rulebook.json -p rulebookPath=effortless-rulebook.rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.11.1716",
+      "LastVersionUsed": "v2026.12.18.1917",
       "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor for the town's tables (the Rulebook stop). It is run on a copy of the tables in a folder of the running app's own (.run/tables-editor/), never on the build's file here."
     },
@@ -241,7 +241,7 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.json -p rulebookPath=effortless-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.11.1716",
+      "LastVersionUsed": "v2026.12.18.1917",
       "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor: its own Postgres, API and admin UI in a container (the admin's Rulebook editor link, or ./start.sh --editor). Its Save rewrites the rulebook file; the app takes it in as the next version."
     },
@@ -259,7 +259,7 @@
       "RelativePath": "/concept-rulebook",
       "CommandLine": "effortless-rulebook-editor -i talismans-towns-concepts.json -p rulebookPath=talismans-towns-concepts.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.11.1716",
+      "LastVersionUsed": "v2026.12.18.1917",
       "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-11-1716-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor on the concept rulebook: its own Postgres, API and admin UI in a second container (the concept form's Rulebook editor link, or ./start.sh --concept-editor). Its Save rewrites the concept rulebook file; the app takes that file into the ontology as the rulebook's next version."
     },
@@ -304,6 +304,6 @@
   ],
   "ShowHidden": false,
   "ShowAllFiles": false,
-  "CurrentPath": "/.run/tables-editor-trial",
+  "CurrentPath": "/town-tables",
   "SSoTmeProjectFiles": null
 }
