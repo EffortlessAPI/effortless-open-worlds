@@ -365,3 +365,30 @@ test('the gear toggles between UI/UX and Ontology, and the Ontology half has Eve
     await page.until(`document.querySelector('[data-ss-tab][aria-selected="true"]')?.dataset.ssTab === 'ontology'`, 'Ontology is remembered');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19: "The concluded list in the street view pops up and down as you try to explore it." A line's explanation used to appear when the pointer was on it, which made
+// the line taller and moved every line under the pointer: it flickered. Pointed at, a line changes colour and nothing else; a click opens its explanation and keeps it.
+test('the follows list does not move when its lines are pointed at; a click opens a line\'s explanation', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 10 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 10}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && window.street.plan() && document.querySelector('#town-facts [data-facts="follows"]')`, 'the counts');
+    const at = (sel, i = 0) => page.run(`(() => { const r = document.querySelectorAll(${JSON.stringify(sel)})[${i}].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    const [cx, cy] = await at('#town-facts [data-facts="follows"]');
+    await page.click(cx, cy);
+    await page.until(`document.querySelectorAll('#facts-pop .fact.follows').length > 3`, 'the list');
+    const tops = () => page.run(`[...document.querySelectorAll('#facts-pop .fact.follows')].map((l) => Math.round(l.getBoundingClientRect().top))`);
+    const before = await tops();
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = await at('#facts-pop .fact.follows', i);
+      await page.hover(x, y);
+      await new Promise((r) => setTimeout(r, 150));
+      assert.deepEqual(await tops(), before, `pointing at line ${i} moves no line`);
+    }
+    const [x, y] = await at('#facts-pop .fact.follows', 1);
+    await page.click(x, y);
+    await page.until(`document.querySelectorAll('#facts-pop .fact.follows')[1]?.classList.contains('pinned')`, 'the line is open');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('#facts-pop .fact.pinned .f-why')).display`), 'block', 'its explanation is shown');
+  } finally { await page.close(); app.stop(); }
+});
