@@ -91,10 +91,10 @@ function tablesSay(sdk, model) {
 }
 
 const differ = (a, b, what) => [...[...a].filter((x) => !b.has(x)).map((x) => `only the tables: ${what} ${x}`), ...[...b].filter((x) => !a.has(x)).map((x) => `only the stored rulebook: ${what} ${x}`)];
-function same(tables, hub, where) {
+function same(tables, hub, where, defs = DEFINED) {
   // The stored rulebook holds facts of every kind; the tables' fact sources are the links and the classes. Of a class
   // the stored rulebook defines, its own engine concludes nothing (the tables do: held to HermiT below).
-  const rest = withoutDefined(tables), defined = tables.classes.size - rest.classes.size;
+  const rest = withoutDefined(tables, defs), defined = tables.classes.size - rest.classes.size;
   const problems = [...differ(rest.links, hub.links, 'link'), ...differ(rest.classes, hub.classes, 'class')];
   assert.deepEqual(problems, [], `${where}: ${problems.slice(0, 12).join('; ')}`);
   assert.equal(tables.conclusions - defined, hub.conclusions, `${where}: the conclusions counted (${defined} of the tables' are members of defined classes)`);
@@ -105,10 +105,34 @@ const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables'
 // The classes the stored rulebook DEFINES: its ClassDefinitions rows.
 const DEFINED = Object.fromEntries(ws.rows('ClassDefinitions').map((d) => [d.ClassDefinitionId, d]));
 const CLOSED = Object.values(DEFINED).filter((d) => d.IsClosedWorld === true).map((d) => d.ClassDefinitionId);
-const definedBy = (classes) => Object.fromEntries(Object.keys(DEFINED).map((name) => [name, new Set([...classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)))]));
+// (A town may define classes of its own, and define one of the platform's again: ASCII Town's Empty building is a building no student attends AND
+// nobody works at. So each of these takes the definitions of the town in hand; unsaid, the committed rulebook's.)
+const definitionsOf = (rows) => Object.fromEntries(rows.ClassDefinitions.map((d) => [d.ClassDefinitionId, d]));
+const namesIn = (d) => String(d.IntersectionOf || '').split(',').map((part) => part.trim()).filter(Boolean);
+// A definition is closed-world when it says so, or when it is made of one that is: neither is OWL.
+const closedIn = (defs) => { const closed = (name, seen = new Set()) => !!defs[name] && !seen.has(name) && (defs[name].IsClosedWorld === true || namesIn(defs[name]).some((n) => closed(n, new Set([...seen, name])))); return Object.keys(defs).filter((name) => closed(name)); };
+const definedBy = (classes, defs = DEFINED) => Object.fromEntries(Object.keys(defs).map((name) => [name, new Set([...classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)))]));
+// What a closed-world definition says, read off the stored rulebook's own answer: the members of every class it is made of, less whoever its property names
+// (a count of none). The stored rulebook's engine concludes nothing of a defined class, so this is the definition applied by hand to what that engine holds.
+function closedWorldSays(defs, hub) {
+  const said = {};
+  const of = (name) => {
+    if (said[name]) return said[name];
+    const d = defs[name];
+    if (!d) return new Set([...hub.classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)));
+    const parts = namesIn(d).map(of);
+    let members = parts.length ? [...parts[0]].filter((x) => parts.every((part) => part.has(x))) : [];
+    if (d.OnProperty && d.MaxCount === 0) {
+      const named = new Set([...hub.links].filter((l) => l.startsWith(`${d.OnProperty}|`)).map((l) => l.split('|')[d.OnInverse === true ? 2 : 1]));
+      members = members.filter((x) => !named.has(x));
+    }
+    return (said[name] = new Set(members));
+  };
+  return of;
+}
 const withSize = (rows, size) => ({ ...rows, Graphs: rows.Graphs.map((g) => ({ ...g, BigSchoolMinSize: size })) });
 // The stored rulebook's own engine concludes nothing of a defined class: what it and the tables must share is everything else.
-const withoutDefined = (said) => ({ ...said, classes: new Set([...said.classes].filter((c) => !(c.split('|')[0] in DEFINED))) });
+const withoutDefined = (said, defs = DEFINED) => ({ ...said, classes: new Set([...said.classes].filter((c) => !(c.split('|')[0] in defs))) });
 const withRules = (rows, change) => ({ ...rows, Rules: rows.Rules.map((r) => ({ ...r, IsEnabled: change(r) })) });
 
 test('town-tables/ is what the platform writes from the committed stored rulebook', async () => {
@@ -162,19 +186,20 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
 // open world. It is held to what it says, read from the stored rulebook's own answer.
 // (Until 2026-12-18 the answer key was the model written by hand, whose OWL said the definitions; they are the stored rulebook's rows now.)
 // Gives how many members the tables found, or null when HermiT cannot be asked here (the reason is the skip's).
-async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false } = {}) {
+async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false, defs = DEFINED } = {}) {
   const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
-  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]), CLOSED, `${where}: only the closed-world definition is left out of the OWL`);
+  const closed = closedIn(defs);
+  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...closed].sort(), `${where}: only the closed-world definitions are left out of the OWL`);
   let members = 0;
-  for (const name of Object.keys(DEFINED).filter((n) => !CLOSED.includes(n))) {
+  for (const name of Object.keys(defs).filter((n) => !closed.includes(n))) {
     assert.deepEqual([...tables[name]].sort(), hermit.classes[name], `${where}: ${name}, the tables against HermiT`);
     members += tables[name].size;
   }
-  // Empty building, by what it says: a Building (as the rulebook concludes: a school is one, by the Subclass rule) that no attends link names.
-  const buildings = [...hub.classes].filter((c) => c.startsWith('Building|')).map((c) => c.slice('Building|'.length));
-  const attended = new Set([...hub.links].filter((l) => l.startsWith('attends|')).map((l) => l.split('|')[2]));
-  assert.deepEqual([...tables.EmptyBuilding].sort(), buildings.filter((x) => !attended.has(x)).sort(), `${where}: Empty building is the buildings nobody attends`);
+  // A closed-world definition, by what it says (Empty building: a Building, which a school is by the Subclass rule, that no attends link names; in a town
+  // that defines it again, whatever that town's definition says).
+  const says = closedWorldSays(defs, hub);
+  for (const name of closed) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
   return { members, hermit };
 }
 
@@ -214,17 +239,18 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     fs.symlinkSync(path.join(PROJECT, 'effortless-typescript', 'node_modules'), path.join(dir, 'node_modules'));
     execFileSync(tsc, ['-p', '.'], { cwd: dir, encoding: 'utf8' });
     const sdk = await import(pathToFileURL(path.join(dir, 'dist', 'erb_sdk.js')).href);
-    same(tablesSay(sdk, model), everyRule, `${id}, every rule on`);
+    const defs = definitionsOf(rows);          // the town's own, with the platform's where it defines none again
+    same(tablesSay(sdk, model), everyRule, `${id}, every rule on`, defs);
     // The town's own switches, and one rule off: the same engine, the tables' switches being rows.
     for (const [where, with_] of [[`${id}, the rules as its file has them`, rows], [`${id}, symmetric off`, withRules(rows, (r) => r.RuleId !== 'symmetric')]]) {
       const hub = await stored(with_);
-      same(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where);
+      same(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs);
     }
     const reasoner = JSON.parse(await python('reasoner', from, to));
     assert.ok(reasoner.sameOntology, `${id}: the tables, written back as OWL, are not the stored rulebook's ontology: ${reasoner.differences.join('; ')}`);
     // The defined classes, when two students make a big school (the number is a row of the tables): what HermiT concludes from the definitions.
     const sized = await stored(withSize(withRules(rows, () => true), 2));
     const of = await tablesOf(sized.doc, `${id}-sized`);
-    if (!(await definedAsHermitSays(t, definedBy(tablesSay(sdk, of.model).classes), sized, of.from, `${id}, when a big school has at least 2 students`))) return;
+    if (!(await definedAsHermitSays(t, definedBy(tablesSay(sdk, of.model).classes, defs), sized, of.from, `${id}, when a big school has at least 2 students`, { defs }))) return;
   }
 });

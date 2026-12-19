@@ -2342,7 +2342,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "TownTemplates", file: "town_templates", rulebookRows: 5, fields: townTemplatesFieldTypes,
+    { name: "TownTemplates", file: "town_templates", rulebookRows: 6, fields: townTemplatesFieldTypes,
         columns: { town_template_id: "TownTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", name: "Name" },
         stored: ["town_template_id", "label", "description", "file", "is_default", "is_random", "sort_order"],
         compute: (row) => computeTownTemplates(row),

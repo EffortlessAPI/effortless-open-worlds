@@ -69,7 +69,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual(home.towns.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first town', [[1, 'The starter town']]]], 'a starter town with a first house');
     assert.ok(home.towns[0].houses[0].data.people.some((p) => p.label === 'Donny'), 'the house says who is in town');
     assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['town:bremen-musician-town', 'Bremen Musician Town'], ['town:st-petersburg', 'St. Petersburg'], ['town:plainville', 'Plainville'], ['town:ascii-town', 'ASCII Town'], ['town:emoji-town', 'Emoji Town'], ['town:transitive-town', 'Transitive Town']], 'the towns the platform ships with (the rulebook\'s TownTemplates rows)');
-    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[true, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
+    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[true, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
     assert.equal(home.towns[0].houses[0].hash, (await wendy.ok('GET', '/api/home')).towns[0].houses[0].hash);
     assert.equal((await wendy.ok('GET', '/api/home')).towns.length, 1, 'asked again, she still has one town');
     // the front runs no town of its own: the site's other routes answer nobody
@@ -514,7 +514,8 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.run(`location.reload()`);
     await page.until(`document.querySelectorAll('.town').length === 2 && document.querySelector('.town .house-card [data-open]')`, 'home again, its houses drawn');
     // open the first house: the town, in a frame, in a copy of its own
-    await page.run(`document.querySelector('.town .house-card [data-open]').click()`);
+    // (home draws its houses again whenever it looks, so the house is found and clicked in one step)
+    await page.until(`(() => { const b = document.querySelector('.town .house-card [data-open]'); if (!b) return false; b.click(); return true; })()`, 'a house to click');
     await page.until(`/^\\/towns\\/[a-z0-9-]+\\/v\\d+$/.test(location.pathname) && !document.getElementById('town').hidden`, 'the opened house, at its own address, in its frame');
     assert.ok(!(await page.run(`location.href`)).includes('ticket'), 'the ticket is not left in the address');
     const shown = { copy: (await page.run(`fetch('/api/copies/mine').then((r) => r.json())`)).engine.id };
