@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { startApp, PROJECT } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
+import { townSays } from './town.mjs';
 
 const PORT = 43647;
 // town-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
@@ -149,12 +150,17 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
     assert.equal(await text('#link-menu b'), 'What is Otto to Martin?');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#link-menu [data-link]')].map((b) => b.dataset.link)`), ['isParentOf', 'isChildOf'], 'only the kinds of link the town keeps');
     await page.click(...await centre(page, '#link-menu [data-link="isParentOf"]'));
-    await page.until(`window.street.plan().households.length === 1 && document.getElementById('link-menu').hidden`, 'a house');
+    await page.until(`document.getElementById('link-menu').hidden`, 'the link is stated');
+    // (owner, 2026-12-19: "Unknown until concluded": nothing says either is a Person yet, so there is no house: the street guesses nothing)
+    assert.equal(await page.run(`window.street.plan().households.length`), 0, 'nothing concludes that either is a Person: no house yet');
+    await edit(app, [{ op: 'property', property: 'isA', on: true }, { op: 'state', subject: 'Otto', property: 'isA', object: 'Person' }, { op: 'state', subject: 'Martin', property: 'isA', object: 'Person' }]);
+    await townSays(app, (t) => t.isA.some((m) => m.individual === 'Otto' && m.class === 'Person') && t.isA.some((m) => m.individual === 'Martin' && m.class === 'Person'), 'both are Persons');
+    await page.until(`window.street.plan().households.length === 1`, 'a house, once both are Persons');
     assert.deepEqual(await page.run(`window.street.plan().households.map((h) => [...h.members].sort().join('+'))`), ['Martin+Otto'], 'the child lives with the parent');
     const now = await townNow(app);
     assert.deepEqual(now.links.filter((l) => l.stated).map((l) => [l.subject, l.property, l.object]), [['Otto', 'isParentOf', 'Martin']]);
     await page.until(`document.querySelector('#town-facts [data-facts="follows"]').textContent.trim().startsWith('1 ')`, 'one conclusion');
-    assert.deepEqual(await counts(), ['1 stated', '1 concluded', '0 defined']);
+    assert.deepEqual(await counts(), ['3 stated', '1 concluded', '0 defined']);
 
     // what follows: the child link, with the rule that concluded it; pointed at, it is drawn on the street between the two, and a click keeps it there
     await page.click(...await centre(page, '#town-facts [data-facts="follows"]'));
@@ -179,15 +185,19 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
     await page.hover(fx + 600, fy + 300);
     await page.until(`window.street.related().length === 0`, 'clicked again, it lets go');
 
-    // what is stated: the one fact, with an x that takes the statement back; both are unknown again, and Undo states it again
+    // what is stated: the link and the two Persons, each with an x that takes the statement back; with the link gone each lives in a house of their own (they are still
+    // Persons), and Undo states it again
     await page.click(...await centre(page, '#town-facts [data-facts="stated"]'));
     await page.until(`document.querySelector('#facts-pop .fact.stated')`, 'the list of what is stated');
-    assert.equal(await text('#facts-pop .fact .f-text'), 'Otto is parent of Martin');
-    await page.hover(...await centre(page, '#facts-pop .fact .f-text'));
-    await page.click(...await centre(page, '#facts-pop .fact [data-unstate]'));
-    await page.until(`window.street.plan().households.length === 0 && window.street.plan().unknowns.length === 2`, 'nothing is known about either again');
+    const linkLine = `[...document.querySelectorAll('#facts-pop .fact')].find((f) => f.querySelector('.f-text').textContent === 'Otto is parent of Martin')`;
+    assert.ok(await page.run(`!!${linkLine}`), 'the link is in the list of what is stated');
+    const [lx, ly] = await page.run(`(() => { const r = ${linkLine}.querySelector('.f-text').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.hover(lx, ly);
+    const [ux, uy] = await page.run(`(() => { const r = ${linkLine}.querySelector('[data-unstate]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.click(ux, uy);
+    await page.until(`window.street.plan().households.length === 2 && window.street.plan().unknowns.length === 0`, 'each is a Person with a house of their own');
     assert.deepEqual((await townNow(app)).links, []);
-    assert.deepEqual(await counts(), ['0 stated', '0 concluded', '0 defined']);
+    assert.deepEqual(await counts(), ['2 stated', '0 concluded', '0 defined']);
     await app.api('POST', '/api/edits/undo');
     await page.until(`window.street.plan().households.length === 1`, 'Undo states it again');
     // Escape closes the list
