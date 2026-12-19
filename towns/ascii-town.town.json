@@ -11,13 +11,19 @@
     },
     {
       "id": "Library",
-      "label": "Library"
+      "label": "Library",
+      "subClassOf": "Building"
     }
   ],
   "properties": [
     {
       "id": "borrowsFrom",
       "label": "borrows from",
+      "kind": "link"
+    },
+    {
+      "id": "worksAt",
+      "label": "works at",
       "kind": "link"
     }
   ],
@@ -369,6 +375,11 @@
       "Tilde",
       "borrowsFrom",
       "BracketLibrary"
+    ],
+    [
+      "Asterisk",
+      "worksAt",
+      "BracketLibrary"
     ]
   ],
   "rules": {
@@ -388,9 +399,44 @@
     "isGrandparentOf": false,
     "isAncestorOf": false,
     "hasRole": false,
-    "isJuggler": false
+    "isJuggler": false,
+    "worksAt": true
   },
   "settings": {
     "BigSchoolMinSize": 3
-  }
+  },
+  "definitions": [
+    {
+      "ClassDefinitionId": "NoStudents",
+      "Label": "Nobody attends",
+      "Meaning": "A building no student attends, as far as the town's facts say.",
+      "IntersectionOf": "Building",
+      "OnProperty": "attends",
+      "OnInverse": true,
+      "MaxCount": 0,
+      "IsClosedWorld": true,
+      "SortOrder": 20
+    },
+    {
+      "ClassDefinitionId": "NoEmployees",
+      "Label": "Nobody works here",
+      "Meaning": "A building nobody works at, as far as the town's facts say.",
+      "IntersectionOf": "Building",
+      "OnProperty": "worksAt",
+      "OnInverse": true,
+      "MaxCount": 0,
+      "IsClosedWorld": true,
+      "SortOrder": 21
+    },
+    {
+      "ClassDefinitionId": "EmptyBuilding",
+      "Label": "Empty building",
+      "Meaning": "A building no student attends and nobody works at. This town counts its employees; a town that does not says only that no student attends.",
+      "IntersectionOf": "NoStudents, NoEmployees",
+      "SwitchField": "EmptyBuildingIsOn",
+      "Badge": "empty",
+      "PickGroup": "school",
+      "SortOrder": 3
+    }
+  ]
 }
