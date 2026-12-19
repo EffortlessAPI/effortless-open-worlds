@@ -1,6 +1,6 @@
 # For ontologists
 
-This is a small ontology (ten individuals, five classes, 18 properties) held as data in one rulebook. Every
+This is a small ontology (ten individuals, six classes, 17 properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -200,7 +200,7 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Ten individuals are 798 candidate facts and 2278 rule applications; an
+- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2288 rule applications; an
   eleventh adds 165 and 721. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.

@@ -9,7 +9,7 @@ The tables of the ontology rulebook, [`effortless-rulebook/effortless-rulebook.j
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
-| `Things` | 15 | The individuals and classes; a new name becomes a row here |
+| `Things` | 16 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 18, 37 | The pictures of the town's people and places, drawn from the town's description of each, and the names each answers to |
 | `Properties`, `PropertyAxioms` | 18, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `ClassDefinitions` | 3 | The classes that are defined, never stated: a big school (a school that at least so many students attend, the number being the setting `Graphs.BigSchoolMinSize`), somebody at one, and an empty building (a school nobody attends, counted over the facts in hand). The platform writes each row as a formula of the town's tables |
