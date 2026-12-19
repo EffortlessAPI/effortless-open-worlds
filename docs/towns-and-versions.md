@@ -8,7 +8,7 @@ A town is one JSON file, `<id>.town.json`: who and what is in it, the facts in t
 rules are on, its settings, and its portraits as descriptions (an emoji, a few typewriter characters, the parts of
 a face). It holds no rule of its own. [towns/README.md](../towns/README.md) is the format.
 
-Five towns come with the platform, listed by the rulebook's `TownTemplates` table:
+Six towns come with the platform, listed by the rulebook's `TownTemplates` table:
 
 | Town | What it is |
 |---|---|
@@ -17,6 +17,7 @@ Five towns come with the platform, listed by the rulebook's `TownTemplates` tabl
 | **Plainville** | Ordinary people, drawn by chance each time it is started. |
 | **ASCII Town** | Every face and building is a few lines of typewriter characters. |
 | **Emoji Town** | Every face and building is one emoji. |
+| **Transitive Town** | Five generations of one family with only the parent links stated: every ancestor is concluded, and goes when a link in the middle is pulled out. |
 
 On the home page, "Design a new town" offers them. Any other town file can be dropped anywhere on that page, and
 every saved version downloads as a town file again.

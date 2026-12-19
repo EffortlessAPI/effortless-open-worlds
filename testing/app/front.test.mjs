@@ -68,7 +68,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual([home.who.email, home.who.admin], ['wendy@example.org', false]);
     assert.deepEqual(home.towns.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first town', [[1, 'The starter town']]]], 'a starter town with a first house');
     assert.ok(home.towns[0].houses[0].data.people.some((p) => p.label === 'Donny'), 'the house says who is in town');
-    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['town:bremen-musician-town', 'Bremen Musician Town'], ['town:st-petersburg', 'St. Petersburg'], ['town:plainville', 'Plainville'], ['town:ascii-town', 'ASCII Town'], ['town:emoji-town', 'Emoji Town']], 'the towns the platform ships with (the rulebook\'s TownTemplates rows)');
+    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['town:bremen-musician-town', 'Bremen Musician Town'], ['town:st-petersburg', 'St. Petersburg'], ['town:plainville', 'Plainville'], ['town:ascii-town', 'ASCII Town'], ['town:emoji-town', 'Emoji Town'], ['town:transitive-town', 'Transitive Town']], 'the towns the platform ships with (the rulebook\'s TownTemplates rows)');
     assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[true, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
     assert.equal(home.towns[0].houses[0].hash, (await wendy.ok('GET', '/api/home')).towns[0].houses[0].hash);
     assert.equal((await wendy.ok('GET', '/api/home')).towns.length, 1, 'asked again, she still has one town');
@@ -467,7 +467,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new town from a template
     await page.run(`document.getElementById('add-town').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 5 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 6 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
     // a click anywhere on a template's card (here its picture) starts the town AND goes right into it, not back to home (owner, 2026-12-19)
     await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start] .house-open').click(); })()`);
     await page.until(`/^\\/towns\\/second-town\\/v1$/.test(location.pathname)`, 'straight into the new town, at its own address');

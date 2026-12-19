@@ -61,7 +61,8 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
 - **The built-in towns are rows**: the rulebook's `TownTemplates` (id, label, what it is, its file, `IsDefault`,
   `IsRandom`). Bremen Musician Town is the default: it is version 1 of the rulebook files (`node tools/lay-town.mjs`,
   then build) and what a new person starts with. The others: St. Petersburg (Tom Sawyer, public domain), Plainville
-  (drawn by chance each time), ASCII Town, Emoji Town. Home offers them under "Design a new town" (`GET /api/home`
+  (drawn by chance each time), ASCII Town, Emoji Town, and Transitive Town (2026-12-19: five generations with only the parent links stated, so every
+  ancestor is the Transitive rule's; four parent links from top to bottom is as far as three rounds reach, `transitive-town.test.mjs`). Home offers them under "Design a new town" (`GET /api/home`
   `templates`, `POST /api/towns {from: 'town:<id>'}`), takes any other town file dropped on the page
   (`POST /api/towns/import`), and gives each house back as a town file (`GET /api/houses/:key/town-file`). The admins'
   towns are offered after the built-in ones, as before. A new built-in town is its file and a row; never a name typed
