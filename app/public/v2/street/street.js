@@ -1699,6 +1699,20 @@
     showRelated(chosen.filter((f) => f.kind === 'link').map((f) => ({ s: f.subject, o: f.object, words: f.words, state: f.list === 'stated' ? 'stated' : 'concluded' })),
       chosen.length ? [...new Set(chosen.flatMap((f) => (f.kind === 'link' ? [f.subject, f.object] : [f.subject])))] : null);
   }
+  // A small trash can takes a stated fact back at once (no question asked: Undo brings it back), and the form at the foot of the list states a new link between two
+  // individuals: who, how, whom. The kinds of link are the ones the town offers (Tools.linkable), never a list typed here.
+  const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const addDraft = { s: '', p: '', o: '' };
+  function addFactForm() {
+    const kinds = Tools.linkable(lastView), people = lastView.individuals;
+    if (!kinds.length || people.length < 2) return '';
+    const pick = (key, list, label) => `<select data-add="${key}" aria-label="${esc(words(label))}">${list.map(([v, l]) => `<option value="${esc(v)}"${addDraft[key] === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+    const who = people.map((i) => [i.id, i.label]);
+    if (!who.some(([v]) => v === addDraft.s)) addDraft.s = who[0][0];
+    if (!who.some(([v]) => v === addDraft.o)) addDraft.o = who[Math.min(1, who.length - 1)][0];
+    if (!kinds.some((k) => k.id === addDraft.p)) addDraft.p = kinds[0].id;
+    return `<form class="add-fact" data-add-fact><b>${esc(words('fact-add-title'))}</b><span class="add-row">${pick('s', who, 'fact-add-who')}${pick('p', kinds.map((k) => [k.id, k.label]), 'fact-add-link')}${pick('o', who, 'fact-add-whom')}<button type="submit" class="add-go" title="${esc(words('fact-add-go'))}" aria-label="${esc(words('fact-add-go'))}">+</button></span></form>`;
+  }
   function renderFacts() {
     const bar = $('town-facts'), box = $('facts-pop');
     if (!lastView?.texts || !Array.isArray(lastView.links)) { bar.hidden = true; box.hidden = true; return; }
@@ -1719,8 +1733,8 @@
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
       put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
         (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
-          `${kind === 'stated' ? `<button type="button" class="x" data-unstate="${esc(f.key)}" title="${esc(words('class-stated'))}" aria-label="${esc(words('class-stated'))}">×</button>` : ''}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
-          : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
+          `${kind === 'stated' ? `<button type="button" class="trash" data-unstate="${esc(f.key)}" title="${esc(words('fact-trash'))}" aria-label="${esc(words('fact-trash'))}">${TRASH}</button>` : ''}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
+          : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : '') + (kind === 'stated' ? addFactForm() : ''));
     }
     drawFacts();
   }
@@ -1737,6 +1751,12 @@
     if (!near($('facts-pop')) && !near($('town-facts'))) { factsOpen = null; factsByHover = false; hoverFact = null; renderFacts(); }
   });
   $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
+  $('facts-pop').addEventListener('change', (e) => { const k = e.target.closest?.('[data-add]')?.dataset.add; if (k) addDraft[k] = e.target.value; });
+  $('facts-pop').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!addDraft.s || !addDraft.p || !addDraft.o || addDraft.s === addDraft.o) return undefined;
+    return act([{ op: 'state', subject: addDraft.s, property: addDraft.p, object: addDraft.o }]);
+  });
   $('facts-pop').addEventListener('click', (e) => {
     if (e.target.closest('[data-facts-close]')) { factsOpen = null; factsByHover = false; hoverFact = null; return renderFacts(); }
     const rc = e.target.closest('[data-rule-filter]');

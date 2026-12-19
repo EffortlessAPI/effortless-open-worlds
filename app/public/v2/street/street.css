@@ -332,3 +332,14 @@ html:not(.in-frame) .street-join-pop { right: 10px; }
 .street-settings .ss-leave button.danger { border-color: #a8201a; background: #a8201a; color: #fff; }
 .street-settings .ss-leave button.linkish { border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; font-weight: 400; }
 .street-settings .ss-leave button.linkish:hover { color: #a8201a; }
+
+/* the stated list: a small trash can takes a fact back at once, and a slim form at the foot states a new link (who, how, whom) */
+.facts-pop .trash { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 7px; background: none; color: #8895a2; cursor: pointer; transition: background 0.12s, color 0.12s; }
+.facts-pop .trash:hover { background: #fbe4e0; color: #b3261e; }
+.facts-pop .add-fact { display: grid; gap: 5px; margin: 8px -2px 0; padding: 8px 8px 7px; border-radius: 11px; background: linear-gradient(180deg, #f3f7fb, #eaf0f6); border: 1px solid #d3dde7; }
+.facts-pop .add-fact > b { font: 700 10.5px/1 Figtree, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #5a6a7a; }
+.facts-pop .add-row { display: grid; grid-template-columns: 1fr 1.1fr 1fr 24px; gap: 4px; align-items: center; }
+.facts-pop .add-row select { min-width: 0; height: 24px; padding: 0 4px; border: 1px solid #c4d0dc; border-radius: 7px; background: #fff; color: #1c2a3a; font: 600 11.5px/1 Figtree, system-ui, sans-serif; }
+.facts-pop .add-row select:focus { outline: 2px solid #6aa6de; outline-offset: 0; }
+.facts-pop .add-go { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: #17635a; color: #fff; font: 700 16px/22px Figtree, system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+.facts-pop .add-go:hover { background: #1d7a6f; }
