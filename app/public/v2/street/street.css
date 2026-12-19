@@ -314,3 +314,14 @@ html:not(.in-frame) .street-join-pop { right: 10px; }
 .link-menu button:hover, .link-menu button:focus-visible { border-color: #17635a; background: #e3f3ef; }
 .link-menu button.linkish { align-self: flex-end; border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; }
 @media (max-width: 480px) { .street-join-pop { left: 10px; right: 10px; width: auto; } .scene-head { max-width: calc(100% - 24px); top: 50px; } }
+
+/* The gear's two halves: what the street draws (UI/UX) and what the town keeps (Ontology). */
+.street-settings .ss-tabs { display: flex; margin: 0 0 8px; padding: 3px; gap: 3px; border-radius: 999px; background: #eef3f8; }
+.street-settings .ss-tabs button { flex: 1; padding: 5px 10px; border: 0; border-radius: 999px; background: none; color: #33475b; font: 700 12.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-tabs button[aria-selected="true"] { background: #1c2a3a; color: #fff; }
+.street-settings .ss-leave { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #e3e9ee; font-size: 12px; }
+.street-settings .ss-leave.armed span { flex: 1; color: #7c2d12; }
+.street-settings .ss-leave button { padding: 4px 10px; border-radius: 999px; border: 1px solid #c9d3dc; background: #fff; font: 600 12px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-leave button.danger { border-color: #a8201a; background: #a8201a; color: #fff; }
+.street-settings .ss-leave button.linkish { border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; font-weight: 400; }
+.street-settings .ss-leave button.linkish:hover { color: #a8201a; }

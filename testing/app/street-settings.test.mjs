@@ -270,6 +270,7 @@ test('the gear lists links alone in simple and adds the small blue rules in adva
     await page.size(1300, 1500);
     await page.until(`window.street && window.street.plan()`, 'the street');
     await page.run(`document.getElementById('street-gear').click()`);
+    await page.run(`document.querySelector('#street-settings [data-ss-tab="ontology"]').click()`);
     await page.until(`document.querySelector('#street-settings .pk-group')`, 'the relationships');
     assert.equal(await page.run(`document.querySelector('[data-picks-mode][aria-pressed="true"]').dataset.picksMode`), 'simple', 'simple to begin with');
     assert.equal(await page.run(`document.querySelectorAll('#street-settings .pk-rule, #street-settings .pk-class').length`), 0, 'no rule and no class is listed');
@@ -322,5 +323,45 @@ test('the stated and the follows counts open their lists on hover, close when th
     await page.hover(5, 890);
     await new Promise((r) => setTimeout(r, 400));
     assert.equal(await open(), true, 'a click keeps it open however far the pointer goes');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The gear has two halves (owner, 2026-12-18: "the toggle between UI/UX and Ontology. It also needs the everyone leaves town option"): UI/UX is what the street draws, Ontology is what the
+// town keeps, with Everyone leaves town (asked twice, as in the plus). The half open is kept in the browser.
+test('the gear toggles between UI/UX and Ontology, and the Ontology half has Everyone leaves town', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 9 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 9}/v2/street/`);
+  try {
+    await page.size(1300, 1500);
+    await page.until(`window.street && window.street.plan() && window.street.plan().people.length`, 'the street');
+    await page.run(`document.getElementById('street-gear').click()`);
+    await page.until(`document.querySelector('#street-settings [data-ss-tab]')`, 'the tabs');
+    const shows = (sel) => page.run(`document.querySelector(${JSON.stringify(sel)}) !== null`);
+    assert.equal(await page.run(`document.querySelector('[data-ss-tab][aria-selected="true"]').dataset.ssTab`), 'ui', 'UI/UX to begin with');
+    assert.ok(await shows('#street-settings input[data-feature]'), 'the street\'s features are on the UI/UX half');
+    assert.equal(await shows('#street-settings .ss-picks'), false, 'and the town\'s kinds of fact are not');
+    assert.equal(await shows('#street-settings [data-gleave-all]'), false, 'nor is Everyone leaves town');
+    await page.run(`document.querySelector('[data-ss-tab="ontology"]').click()`);
+    await page.until(`document.querySelector('#street-settings .ss-picks')`, 'the Ontology half');
+    assert.equal(await shows('#street-settings input[data-feature]'), false, 'the features are not on it');
+    assert.ok(await shows('#street-settings [data-gleave-all]'), 'Everyone leaves town is');
+    const people = () => page.run(`window.street.plan().people.length`);
+    const before = await people();
+    assert.ok(before > 0);
+    await page.run(`document.querySelector('[data-gleave-all]').click()`);
+    await page.until(`document.querySelector('[data-gleave-yes]')`, 'asked once');
+    assert.equal(await people(), before, 'asking changes nothing');
+    await page.run(`document.querySelector('[data-gleave-no]').click()`);
+    await page.until(`document.querySelector('[data-gleave-all]')`, 'cancelled');
+    assert.equal(await people(), before, 'cancelling keeps everybody');
+    await page.run(`document.querySelector('[data-gleave-all]').click()`);
+    await page.until(`document.querySelector('[data-gleave-yes]')`, 'asked again');
+    await page.run(`document.querySelector('[data-gleave-yes]').click()`);
+    await page.until(`window.street.plan().people.length === 0`, 'everybody has left');
+    // the half is kept
+    await page.run(`location.reload()`);
+    await page.until(`window.street && window.street.plan()`, 'the street again');
+    await page.run(`document.getElementById('street-gear').click()`);
+    await page.until(`document.querySelector('[data-ss-tab][aria-selected="true"]')?.dataset.ssTab === 'ontology'`, 'Ontology is remembered');
   } finally { await page.close(); app.stop(); }
 });

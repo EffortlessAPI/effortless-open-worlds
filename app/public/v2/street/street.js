@@ -1531,11 +1531,12 @@
     const sections = [...groups.map((g) => ({ id: g.StreetFeatureGroupId, label: g.Label, about: g.Description })), ...(features.some((f) => !known.has(f.StreetFeatureGroup)) ? [{ id: '', label: words('street-settings-other'), about: '' }] : [])]
       .map((g) => ({ ...g, items: features.filter((f) => (g.id === '' ? !known.has(f.StreetFeatureGroup) : f.StreetFeatureGroup === g.id)) })).filter((g) => g.items.length);
     const offBar = switchedOff && !fromAddress ? `<div class="ss-off"><span>${esc(words('street-settings-off-count', { count: switchedOff }))}</span><button type="button" class="ss-on" data-all>${esc(words('street-settings-turn-on'))}</button></div>` : '';
-    panel.innerHTML = offBar + `<div class="ss-head"><b>${esc(words('street-settings-title'))} <span class="ss-count">${on} of ${count}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-all title="${esc(words('street-settings-all'))}">All</button><button type="button" class="linkish" data-none title="${esc(words('street-settings-none'))}">None</button></span></div>` +
+    const uiHtml = offBar + `<div class="ss-head"><b>${esc(words('street-settings-title'))} <span class="ss-count">${on} of ${count}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-all title="${esc(words('street-settings-all'))}">All</button><button type="button" class="linkish" data-none title="${esc(words('street-settings-none'))}">None</button></span></div>` +
       sections.map((g) => { const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length;
         return `<section data-group="${esc(g.id)}"><div class="ss-group"><label title="${esc(words('street-settings-group-hint', { description: g.about }))}"><input type="checkbox" data-group-box="${esc(g.id)}" ${n === g.items.length ? 'checked' : ''}>${esc(g.label)} <span class="ss-count">${n} of ${g.items.length}</span></label><span class="ss-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}">All</button><button type="button" class="linkish" data-group-none="${esc(g.id)}">None</button></span></div>` +
           `<ul>${g.items.map((f) => `<li><label title="${esc(f.Description)}"><input type="checkbox" data-feature="${esc(f.StreetFeatureId)}" ${off.has(f.StreetFeatureId) ? '' : 'checked'}>${esc(f.Label)}</label></li>`).join('')}</ul></section>`; }).join('') +
-      sizeRow() + picksHtml() +
+      sizeRow();
+    panel.innerHTML = tabsHtml() + (settingsTab() === 'ontology' ? picksHtml() + leaveHtml() : uiHtml) +
       `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<span>${esc(words('street-settings-footer'))}</span>`}</div>`;
     for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
     for (const b of panel.querySelectorAll('input[data-feature], input[data-group-box]')) b.disabled = fromAddress;
@@ -1551,6 +1552,18 @@
     return [about, needs.length && p.kind !== 'rule' ? words('town-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
   };
   let lastPicks = null;
+  // The gear has two halves (owner, 2026-12-18: "the toggle between UI/UX and Ontology"): UI/UX is what the street draws (its features and how big a big school is), Ontology is what the
+  // town keeps (the kinds of fact, the rules, the classes) with Everyone leaves town. Which half is open is the person's own way of looking, kept in this browser.
+  const settingsTab = () => { try { return localStorage.getItem('towns.street.tab') === 'ontology' ? 'ontology' : 'ui'; } catch { return 'ui'; } };
+  const tabsHtml = () => `<div class="ss-tabs" role="tablist"><button type="button" role="tab" data-ss-tab="ui" aria-selected="${settingsTab() === 'ui'}">${esc(wordsOr('street-tab-ui', 'UI/UX'))}</button><button type="button" role="tab" data-ss-tab="ontology" aria-selected="${settingsTab() === 'ontology'}">${esc(wordsOr('street-tab-ontology', 'Ontology'))}</button></div>`;
+  let gearLeaveArmed = false;
+  const leaveHtml = () => {
+    const here = lastView?.individuals?.length ?? 0;
+    if (!here) return '';
+    return gearLeaveArmed
+      ? `<div class="ss-leave armed"><span>${esc(words('leave-all-confirm', { count: here }))}</span><button type="button" class="danger" data-gleave-yes>${esc(words('leave-all-yes'))}</button><button type="button" data-gleave-no>${esc(words('leave-all-cancel'))}</button></div>`
+      : `<div class="ss-leave"><button type="button" class="linkish" data-gleave-all title="${esc(words('leave-all-title'))}">${esc(words('leave-all'))}</button></div>`;
+  };
   const wordsOr = (key, fallback) => lastView?.texts?.[key] ?? fallback;
   // Simple or advanced is the person's own way of looking at the box, so it stays in this browser (it is not the town's).
   const pickMode = () => { try { return localStorage.getItem('towns.street.picks') === 'advanced' ? 'advanced' : 'simple'; } catch { return 'simple'; } };
@@ -1591,6 +1604,10 @@
   $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
   $('street-settings').addEventListener('click', (e) => {
     const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
+    const tab = t.closest('[data-ss-tab]'); if (tab) { try { localStorage.setItem('towns.street.tab', tab.dataset.ssTab); } catch { /* not kept */ } gearLeaveArmed = false; return renderSettings(); }
+    if (t.closest('[data-gleave-all]')) { gearLeaveArmed = true; return renderSettings(); }
+    if (t.closest('[data-gleave-no]')) { gearLeaveArmed = false; return renderSettings(); }
+    if (t.closest('[data-gleave-yes]')) { gearLeaveArmed = false; settingsOpen = false; renderSettings(); return everyoneLeaves(); }
     const mode = t.closest('[data-picks-mode]'); if (mode) { try { localStorage.setItem('towns.street.picks', mode.dataset.picksMode); } catch { /* not kept */ } return renderSettings(); }
     const pk = t.closest('input[data-pick]'); if (pk) return pk.disabled ? undefined : togglePicks([pk.dataset.pick], pk.checked);
     if (t.closest('[data-picks-all], [data-picks-none]')) return togglePicks(lastPicks.all.filter((p) => p.kind !== 'rule').map((p) => p.id), !!t.closest('[data-picks-all]'));
