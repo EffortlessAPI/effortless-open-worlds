@@ -357,10 +357,10 @@
     pencil.addEventListener('pointerleave', () => clearTimeout(wait));
     pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
   }
-  // An empty school or building (the town's EmptyBuilding) has its windows boarded up: two planks across each (owner, 2026-12-19).
-  const boardUp = (g, x, y, w, h) => {
-    mk('line', { class: 'board', x1: x - 3, y1: y + h * 0.3, x2: x + w + 3, y2: y + h * 0.45, stroke: '#8a5a2b', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
-    mk('line', { class: 'board', x1: x - 3, y1: y + h * 0.75, x2: x + w + 3, y2: y + h * 0.6, stroke: '#7a4c22', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
+  // An empty school or building (the town's EmptyBuilding) has its windows boarded up: two planks of light wood across each (owner, 2026-12-19: "The boards should be a lighter color").
+  const boardUp = (g, x, y, w, h) => {          // crossed: an X of two planks over the window (owner: "And crossed")
+    mk('line', { class: 'board', x1: x - 2, y1: y - 1, x2: x + w + 2, y2: y + h + 1, stroke: '#e2bd84', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
+    mk('line', { class: 'board', x1: x + w + 2, y1: y - 1, x2: x - 2, y2: y + h + 1, stroke: '#d3a96a', 'stroke-width': 5, 'stroke-linecap': 'square' }, g);
   };
   // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
   const STRUCTURES = {

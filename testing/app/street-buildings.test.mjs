@@ -41,5 +41,11 @@ test('an empty school or building has its windows boarded up; one in use has non
       assert.ok(windows > 0 && boards >= windows * 2, `${sel}: every window boarded (${boards} planks over ${windows} windows)`);
     }
     assert.equal((await boarded(`.school[data-school="${used}"]`))[1], 0, 'a school in use has its windows open');
+    // Light wood (owner: "The boards should be a lighter color"): every plank is lighter than mid grey.
+    const dark = await page.run(`[...document.querySelectorAll('.board')].map((l) => getComputedStyle(l).stroke).filter((c) => { const [r, g, b] = c.match(/\\d+/g).map(Number); return 0.299 * r + 0.587 * g + 0.114 * b < 160; })`);
+    assert.deepEqual(dark, [], 'the planks are light');
+    // Crossed (owner: "And crossed"): each window's two planks slope opposite ways, an X.
+    const crossed = await page.run(`[...document.querySelectorAll('.board')].map((l) => Math.sign((l.y2.baseVal.value - l.y1.baseVal.value) * (l.x2.baseVal.value - l.x1.baseVal.value)))`);
+    assert.ok(crossed.length >= 2 && crossed.filter((v) => v > 0).length === crossed.filter((v) => v < 0).length, `half slope one way, half the other: ${crossed}`);
   } finally { await page.close(); app.stop(); }
 });
