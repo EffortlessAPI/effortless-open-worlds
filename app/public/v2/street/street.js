@@ -674,6 +674,21 @@
       const z = mk('g', { class: 'zebra' }, layers.ground);
       for (let yy = 304; yy < 350; yy += 9) mk('rect', { x: st.zx - 15, y: yy, width: 30, height: 5, fill: '#fff', opacity: 0.92 }, z);
     }
+    // A lane from the main road up to each house and each building, named for the street in its address (owner, 2026-12-19: "add a street from the main street up
+    // through each building so that this could be the street that is named on the house. Right now they often have different street names - which is weird with just
+    // the one main street"; "a lane per building"). A house's street is what its address says after the number (14 Old Mill Rd: Old Mill Rd); a building has no
+    // address in the town, so its lane is on Main St.
+    const streetOf = (address) => (address ? String(address).replace(/^\s*\d+[\w-]*\s+/, '').trim() || 'Main St' : 'Main St');
+    const lane = (cx, dy, name, who) => {
+      mk('rect', { class: 'road lane', x: cx - 15, y: 252 + dy, width: 30, height: 48, fill: '#4a5562' }, layers.ground);
+      mk('line', { class: 'lane-line', x1: cx, x2: cx, y1: 256 + dy, y2: 296 + dy, stroke: '#f4d35e', 'stroke-width': 2, 'stroke-dasharray': '8 8' }, layers.ground);
+      const g = mk('g', { class: 'lane-sign', 'data-lane': who }, layers.ground), w = Math.max(40, Math.min(110, name.length * 6.2 + 12));
+      mk('rect', { x: cx + 20, y: 262 + dy, width: w, height: 15, rx: 3, fill: '#2f7d4f', stroke: '#fff', 'stroke-width': 1 }, g);
+      const t = mk('text', { x: cx + 20 + w / 2, y: 273 + dy, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#fff', 'font-weight': 700 }, g); t.textContent = trim(name, Math.floor(w / 6.2));
+      mk('title', {}, g).textContent = `${name}: the street ${who} is on`;
+    };
+    for (const h of L.houses) lane(h.cx, 0, streetOf(h.address), `house ${h.i}`);
+    for (const st of [...L.schools, ...L.buildings]) lane(st.cx, DY, streetOf(null), st.id);
     drawPlants();
     drawTrees();
     lit = -1;          // the ground is coloured for the hour again
