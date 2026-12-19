@@ -36,7 +36,7 @@ are in this namespace now, like every other term, and nothing here is coined in 
 **Links to wider vocabularies are rows**, each read against the outside term's own definition: Person is a subclass
 of `schema:Person` and `foaf:Person`, School of `schema:School`; `isParentOf` is a subproperty of `schema:children`,
 `isChildOf` of `schema:parent`, `isSpouseOf` of `schema:spouse` and `rel:spouseOf`, `isFriendOf` of `foaf:knows` and
-`rel:friendOf`, `hasAge` of `foaf:age`. RELATIONSHIP's family terms (`parentOf`, `childOf`, `grandparentOf`,
+`rel:friendOf`. RELATIONSHIP's family terms (`parentOf`, `childOf`, `grandparentOf`,
 `ancestorOf`) are left out on purpose: the vocabulary words them from opposite sides (`ancestorOf`: "A person who is a
 descendant of this person"; `parentOf`: "A person who has given birth to or nurtured and raised this person"), so
 whichever way one is read, another of them points the other way, and a link to a term whose own source cannot settle
