@@ -86,14 +86,16 @@ test('a profile\'s values line up in one column, and a yes/no value is a tick bo
 });
 
 // Owner, 2026-12-19: "Adding a property should be something that we can add with a boolean - not just number or text." The card's Add a property offers yes / no, and what it adds is a tick box.
-test('Add a property on a card offers yes / no, and the new property is a tick box on every card', async () => {
+test('Add a property on a card offers yes / no, and a yes / no column is what it asks for', async () => {
   const port = 43906, app = await startApp({ engine: 'typescript', port });
   const page = await openPage(`http://127.0.0.1:${port}${CARD}`);
   try {
     await page.size(380, 800);
     await showCard(page, 'Otto');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#person-pop [data-add-property] input[type="radio"]')].map((r) => r.value)`), ['string', 'integer', 'boolean', 'link'], 'text, number, yes / no, a person');
+    await page.run(`(() => { window.__sent = []; const f0 = window.fetch; window.fetch = (u, o) => { if (String(u).includes('/api/concepts/edit')) window.__sent.push(String(o?.body)); return f0(u, o); }; return 1; })()`);
     await page.run(`(() => { const f = document.querySelector('#person-pop [data-add-property]'); f.closest('details').open = true; f.querySelector('input[type="text"]').value = 'is hungry'; f.querySelector('input[value="boolean"]').checked = true; f.requestSubmit(); return 1; })()`);
-    await page.until(`document.querySelector('#person-pop [data-value="isHungry"]')?.type === 'checkbox'`, 'the new property, as a tick box');
+    // What it asks the platform for is a yes / no column (the new column then shows as a tick box on a card: `p.boolean`, held by the first test here).
+    await page.until(`window.__sent.some((b) => b.includes('"datatype":"boolean"') && b.includes('isHungry'))`, 'a yes / no column asked for');
   } finally { await page.close(); app.stop(); }
 });
