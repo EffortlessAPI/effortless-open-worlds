@@ -1650,7 +1650,7 @@
   // link between its two ends, as the graph draws it; everybody else steps back), and a click keeps it drawn until it is clicked again. A stated line has an x
   // that takes the statement back; a line that follows says which rules conclude a fact of its kind, and a defined one what the class is.
   const FACTS = [['stated', 'stated-title', 'stated-tag'], ['follows', 'inferences-title', 'concluded-tag'], ['defined', 'defined-title', 'defined-tag']];
-  let factsOpen = null, factsNow = null, hoverFact = null;
+  let factsOpen = null, factsNow = null, hoverFact = null, factsByHover = false, factsTimer = null;
   const pinned = new Set();
   const factOf = (key) => { for (const [kind] of FACTS) { const f = factsNow?.[kind].find((x) => x.key === key); if (f) return { ...f, list: kind }; } return null; };
   function drawFacts() {
@@ -1681,9 +1681,21 @@
     }
     drawFacts();
   }
-  $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; hoverFact = null; renderFacts(); });
+  // Pointed at, a count opens its list (owner, 2026-12-18: "a popup or hover where we can see the facts stated, and another one for the inferences ... as 2 hovers in the street"); it
+  // goes when the pointer is more than half an inch (48 px) from the count and the list, as the reasons do. A click keeps it open, and a click again closes it.
+  $('town-facts').addEventListener('pointerover', (e) => {
+    const b = e.target.closest?.('[data-facts]'); if (!b || factsOpen === b.dataset.facts) return;
+    clearTimeout(factsTimer); factsTimer = setTimeout(() => { if (factsOpen && !factsByHover) return; factsOpen = b.dataset.facts; factsByHover = true; hoverFact = null; renderFacts(); }, 120);
+  });
+  $('town-facts').addEventListener('pointerout', (e) => { if (e.target.closest?.('[data-facts]')) clearTimeout(factsTimer); });
+  document.addEventListener('pointermove', (e) => {
+    if (!factsOpen || !factsByHover) return;
+    const near = (el) => { const r = el.getBoundingClientRect(); return e.clientX > r.left - 48 && e.clientX < r.right + 48 && e.clientY > r.top - 48 && e.clientY < r.bottom + 48; };
+    if (!near($('facts-pop')) && !near($('town-facts'))) { factsOpen = null; factsByHover = false; hoverFact = null; renderFacts(); }
+  });
+  $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
   $('facts-pop').addEventListener('click', (e) => {
-    if (e.target.closest('[data-facts-close]')) { factsOpen = null; hoverFact = null; return renderFacts(); }
+    if (e.target.closest('[data-facts-close]')) { factsOpen = null; factsByHover = false; hoverFact = null; return renderFacts(); }
     const un = e.target.closest('[data-unstate]');
     if (un) { const f = factOf(un.dataset.unstate); return f ? act([Tools.unstateOp(f)]) : undefined; }
     const li = e.target.closest('[data-fact]'); if (!li) return undefined;

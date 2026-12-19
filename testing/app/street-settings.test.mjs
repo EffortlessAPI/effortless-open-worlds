@@ -290,3 +290,37 @@ test('the gear lists links alone in simple and adds the small blue rules in adva
     await page.until(`document.querySelector('[data-picks-mode][aria-pressed="true"]')?.dataset.picksMode === 'advanced'`, 'advanced is remembered');
   } finally { await page.close(); app.stop(); }
 });
+
+// What is stated and what follows are two hovers on the street (owner, 2026-12-18: "a popup or hover where we can see the facts stated, and another one for the inferences ... let's
+// integrate it as 2 hovers in the street"): pointed at, a count opens its list; the pointer more than half an inch from both closes it; a click keeps it open.
+test('the stated and the follows counts open their lists on hover, close when the pointer leaves, and stay when clicked', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 8 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 8}/v2/street/`);
+  try {
+    await page.size(1300, 900);
+    await page.until(`window.street && window.street.plan() && document.querySelector('#town-facts [data-facts="stated"]')`, 'the counts');
+    const at = (sel) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    const open = () => page.run(`!document.getElementById('facts-pop').hidden`);
+    assert.equal(await open(), false, 'closed to begin with');
+    const [sx, sy] = await at('#town-facts [data-facts="stated"]');
+    await page.hover(sx, sy);
+    await page.until(`!document.getElementById('facts-pop').hidden && document.querySelector('#facts-pop .facts-head b')`, 'the stated list on hover');
+    assert.equal(await page.run(`document.querySelector('#facts-pop .fact.stated') !== null`), true, 'it lists stated facts');
+    const [fx, fy] = await at('#town-facts [data-facts="follows"]');
+    await page.hover(fx, fy);
+    await page.until(`document.querySelector('#facts-pop .fact.follows')`, 'the follows list takes its place on hover');
+    assert.equal(await page.run(`document.querySelectorAll('#facts-pop .fact.stated').length`), 0, 'and the stated one is gone');
+    const [lx, ly] = await at('#facts-pop .fact');
+    await page.hover(lx, ly);
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(await open(), true, 'the pointer on the list keeps it');
+    await page.hover(5, 890);
+    await page.until(`document.getElementById('facts-pop').hidden`, 'it closes when the pointer is far away');
+    // a click keeps it open
+    await page.click(sx, sy);
+    await page.until(`!document.getElementById('facts-pop').hidden`, 'opened');
+    await page.hover(5, 890);
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(await open(), true, 'a click keeps it open however far the pointer goes');
+  } finally { await page.close(); app.stop(); }
+});
