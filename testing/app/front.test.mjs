@@ -462,7 +462,10 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     // the last card: a new town from a template
     await page.run(`document.getElementById('add-town').click()`);
     await page.until(`document.querySelectorAll('#model-list [data-start]').length === 5 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
-    await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start]').click(); })()`);
+    // a click anywhere on a template's card (here its picture) starts the town AND goes right into it, not back to home (owner, 2026-12-19)
+    await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start] .house-open').click(); })()`);
+    await page.until(`location.pathname === '/v2/town.html' || document.querySelector('.opening-veil')`, 'straight into the new town');
+    await page.run(`location.href = '/v2/towns.html'`);
     await page.until(`document.querySelectorAll('.town').length === 2`, 'two towns');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('.town-name')].map((h) => h.firstChild.textContent)`), ['Second town', 'My first town'], 'the town saved last is first (owner, 2026-12-15)');
     // the engine a house runs on is one line; a house has no Open button and no buttons for a mix: it is opened by a click on the house, and dragged onto another

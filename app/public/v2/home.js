@@ -182,12 +182,12 @@
   }
   // A template: a house nobody lives in yet, with the name the new town will have and the button that makes it.
   function templateCard(t, i) {
-    return `<article class="model-card" data-house="${esc(t.key)}"><div class="house-open still">${draw.houseSvg({ ...t, number: 0 }, { model: true })}</div>
+    return `<article class="model-card template-card" data-house="${esc(t.key)}" data-start="${esc(t.key)}"><div class="house-open still">${draw.houseSvg({ ...t, number: 0 }, { model: true })}</div>
       <h3>${esc(t.name || T('towns-unnamed'))}${t.isDefault ? `<span class="template-mark" title="${esc(T('home-template-default'))}">★</span>` : ''}${t.isRandom ? `<span class="template-mark" title="${esc(T('home-template-random'))}">⚄</span>` : ''}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
       ${t.description ? `<p class="says template-about">${esc(t.description)}</p>` : ''}
       <div class="template-says">${t.data ? draw.saysLines(t) : `<p class="says">${esc(T('home-template-random'))}</p>`}</div>
       <input type="text" class="new-town-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.name || T('home-town-new-name', { name: HOME.who.name, number: HOME.towns.length + 1 }))}" aria-label="${esc(T('home-new-town'))}">
-      <div class="house-actions"><button type="button" class="primary small" data-start="${esc(t.key)}">${esc(T('towns-model-go'))}</button></div></article>`;
+      <div class="house-actions"><button type="button" class="primary small">${esc(T('towns-model-go'))}</button></div></article>`;
   }
   // A town somebody brought: a town file (.town.json) dropped anywhere on this page, or picked here, becomes a new town (POST /api/towns/import). What
   // the file says that the platform does not model comes with it (owner, 2026-12-17: the towns are files; the platform ships a few and reads any other).
@@ -362,18 +362,20 @@
       const opened = t.closest('[data-open]');
       if (opened) { const h = find(opened.dataset.open); return await open({ facts: h.key, engine: picked.get(h.key) }, T('towns-opening', { number: h.number })); }
       if (t.closest('#add-town')) { adding = !adding; render(); if (adding) $('models').scrollIntoView({ behavior: 'smooth', block: 'center' }); return undefined; }
+      // A click anywhere on a template's card starts the town (the name box is for typing in), and goes right into it, not to home (owner, 2026-12-19).
       const start = t.closest('[data-start]');
-      if (start) {
+      if (start && !t.closest('input')) {
         const name = document.querySelector(`[data-name-for="${CSS.escape(start.dataset.start)}"]`).value.trim();
-        start.disabled = true;
+        if (start.dataset.starting) return undefined;
+        start.dataset.starting = '1';
+        start.classList.add('starting');
         const { town } = await api('POST', '/api/towns', { from: start.dataset.start, label: name });
         adding = false;
         await load();
         const made = HOME.towns.find((x) => x.id === town);
-        fresh = made.houses[0]?.key ?? null;
-        render();
-        document.querySelector(`.town[data-town="${CSS.escape(town)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return say(T('home-town-made', { label: made.label }));
+        const first = made.houses[0];
+        if (!first) { render(); return say(T('home-town-made', { label: made.label })); }
+        return await open({ facts: first.key, engine: picked.get(first.key) }, T('towns-opening', { number: first.number }));
       }
     } catch (err) { console.error(err); say(err.message, true); await load().catch(() => {}); }
     return undefined;
