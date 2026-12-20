@@ -26,7 +26,8 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // The fields of the world row that are the page's own wording, the number of rounds the build was made with, and the
 // town's name and file: every other stored field of it is a setting a town may say.
 const NOT_SETTINGS = ['Label', 'TownId', 'TownDescription', 'TownSource', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
-const KNOWN = ['format', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random'];
+export const WORLD_TYPES = ['Town', 'Administration'];
+const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random'];
 
 const fail = (what) => { throw new Error(`The town file ${what}`); };
 const list = (v, name) => { if (v === undefined) return []; if (!Array.isArray(v)) fail(`says "${name}" is something other than a list`); return v; };
@@ -40,6 +41,7 @@ export function readTownFile(given) {
   if (file.format !== FORMAT) fail(`says its format is ${JSON.stringify(file.format)}; this build reads ${JSON.stringify(FORMAT)}`);
   const extra = Object.keys(file).filter((k) => !KNOWN.includes(k));
   if (extra.length) fail(`has ${extra.map((k) => JSON.stringify(k)).join(', ')}, which a town file does not have (it has ${KNOWN.join(', ')})`);
+  if (file.type !== undefined && !WORLD_TYPES.includes(file.type)) fail(`says its type is ${JSON.stringify(file.type)}: a world is of type ${WORLD_TYPES.join(' or ')} (none says Town)`);
   if (!TOWN_ID.test(String(file.id ?? ''))) fail(`needs an "id" of lower case words joined by hyphens, not ${JSON.stringify(file.id)}`);
   if (typeof file.name !== 'string' || !file.name.trim()) fail('needs a "name"');
   const seen = new Set();
@@ -215,7 +217,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   return structuredClone(ws.data);
 }
 
-// The town a workspace holds, as its file. `as`: an id, name, description or source to say in place of the town's own.
+// The town a workspace holds, as its file. `as`: a type (a world of type Town says none), an id, name, description or source to say in place of the town's own.
 export function townFile(ws, as = {}) {
   const world = ws.rows('Graphs')[0], things = ws.rows('Things'), properties = ws.rows('Properties');
   const bySort = (a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0);
@@ -238,6 +240,7 @@ export function townFile(ws, as = {}) {
   const own = (p) => p.IsCarried === true || (p.IsCarried !== false && !platforms.has(p.PropertyId) && p.PropertyKind !== 'type');
   const file = {
     format: FORMAT,
+    ...(as.type && as.type !== 'Town' ? { type: as.type } : {}),
     id: as.id ?? world.TownId ?? (String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'town'),
     name,
     description: as.description ?? world.TownDescription ?? undefined,
@@ -271,6 +274,6 @@ export function builtInTowns(ws, townsDir) {
   return ws.rows('TownTemplates').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => {
     const path = `${townsDir}/${t.File}`;
     if (!fs.existsSync(path)) throw new Error(`The rulebook's TownTemplates row ${t.TownTemplateId} names ${t.File}, and there is no ${path}`);
-    return { id: t.TownTemplateId, label: t.Label, description: t.Description, isDefault: t.IsDefault === true, isRandom: t.IsRandom === true, path, read: () => readTownFile(fs.readFileSync(path, 'utf8')) };
+    return { id: t.TownTemplateId, worldType: t.WorldType ?? 'Town', label: t.Label, description: t.Description, isDefault: t.IsDefault === true, isRandom: t.IsRandom === true, path, read: () => readTownFile(fs.readFileSync(path, 'utf8')) };
   });
 }

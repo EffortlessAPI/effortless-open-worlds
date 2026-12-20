@@ -22,6 +22,7 @@ a courthouse, who teaches whom).
 ```json
 {
   "format": "effortless-town/1",
+  "type": "Town",
   "id": "bremen-musician-town",
   "name": "Bremen Musician Town",
   "description": "One or two sentences a person reads before picking this town.",
@@ -49,6 +50,12 @@ a courthouse, who teaches whom).
 }
 ```
 
+- **`type`**: the type of the open world the file holds, `"Town"` or `"Administration"`; a file that says none is a
+  Town. A town is a world of people and places. An Administration world holds the platform's own catalog (which
+  visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
+  which engines compute them: `administration.town.json`) as facts like any other, reasoned over by the same rules and
+  shown by the same pages. The type is the file's and the rulebook's `TownTemplates.WorldType`; it is read and written in
+  `app/lib/townfile.mjs` only.
 - **`id`**: lower case words joined by hyphens. **`individuals[].id`**, class ids and property ids: letters and digits
   only, starting with a letter (`BremenElementary`, `MsCarter`). Ids are what facts name; labels are what people read.
 - **`individuals`**: every person, school and other thing, in the order they are shown. `label` is the short name
@@ -132,7 +139,8 @@ One of:
 
 A town is a teaching tool: each rule should have something to show, and nothing should be there by accident.
 
-- **Small.** At most 10 individuals in all, people and places together. Every pair of individuals is a row for each
+- **Small.** (A world of type Town; an Administration world may be larger, because past 12 individuals a world is
+  reasoned by its tables, which scale.) At most 10 individuals in all, people and places together. Every pair of individuals is a row for each
   kind of link the platform has, and every three of them a row for each two-step rule, so a town half as big again
   is several times the work (at 15 the build's own tools give up). A kind of link the town brings costs only its
   facts, so carry as many as the story wants.

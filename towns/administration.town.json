@@ -1,0 +1,891 @@
+{
+  "format": "effortless-town/1",
+  "type": "Administration",
+  "id": "administration",
+  "name": "The Platform",
+  "description": "The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.",
+  "source": "Invented for this project: it states what the platform is today, as facts of an open world.",
+  "classes": [
+    {
+      "id": "WorldType",
+      "label": "WorldType"
+    },
+    {
+      "id": "Visualizer",
+      "label": "Visualizer"
+    },
+    {
+      "id": "Widget",
+      "label": "Widget"
+    },
+    {
+      "id": "Story",
+      "label": "Story"
+    },
+    {
+      "id": "Engine",
+      "label": "Engine"
+    }
+  ],
+  "properties": [
+    {
+      "id": "implements",
+      "label": "implements",
+      "kind": "link",
+      "domain": "Visualizer",
+      "range": "Widget"
+    },
+    {
+      "id": "implementedBy",
+      "label": "is implemented by",
+      "kind": "link",
+      "domain": "Widget",
+      "range": "Visualizer"
+    },
+    {
+      "id": "shows",
+      "label": "shows",
+      "kind": "link",
+      "domain": "Visualizer",
+      "range": "WorldType"
+    },
+    {
+      "id": "uses",
+      "label": "uses",
+      "kind": "link",
+      "domain": "Story",
+      "range": "Widget"
+    },
+    {
+      "id": "usedBy",
+      "label": "is used by",
+      "kind": "link",
+      "domain": "Widget",
+      "range": "Story"
+    },
+    {
+      "id": "isStoryOf",
+      "label": "is a story of",
+      "kind": "link",
+      "domain": "Story",
+      "range": "WorldType"
+    },
+    {
+      "id": "computes",
+      "label": "computes",
+      "kind": "link",
+      "domain": "Engine",
+      "range": "WorldType"
+    },
+    {
+      "id": "canPartlyShow",
+      "label": "can partly show",
+      "kind": "link",
+      "domain": "Visualizer",
+      "range": "Story"
+    },
+    {
+      "id": "hasPage",
+      "label": "has page",
+      "kind": "value",
+      "datatype": "string",
+      "single": true,
+      "domain": "Visualizer"
+    },
+    {
+      "id": "hosting",
+      "label": "is hosted",
+      "kind": "value",
+      "datatype": "string",
+      "single": true,
+      "domain": "Visualizer"
+    },
+    {
+      "id": "requiresTerm",
+      "label": "requires term",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Widget"
+    },
+    {
+      "id": "supportsTerm",
+      "label": "supports term",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Widget"
+    }
+  ],
+  "axioms": [
+    {
+      "id": "inverse:implements",
+      "kind": "inverse",
+      "property": "implements",
+      "first": "implementedBy"
+    },
+    {
+      "id": "inverse:implementedBy",
+      "kind": "inverse",
+      "property": "implementedBy",
+      "first": "implements"
+    },
+    {
+      "id": "inverse:uses",
+      "kind": "inverse",
+      "property": "uses",
+      "first": "usedBy"
+    },
+    {
+      "id": "inverse:usedBy",
+      "kind": "inverse",
+      "property": "usedBy",
+      "first": "uses"
+    },
+    {
+      "id": "chain:canPartlyShow",
+      "kind": "chain",
+      "property": "canPartlyShow",
+      "first": "implements",
+      "second": "usedBy"
+    }
+  ],
+  "definitions": [
+    {
+      "ClassDefinitionId": "UnusedWidget",
+      "Label": "Unused widget",
+      "Meaning": "A widget no story uses, as far as the catalog says.",
+      "IntersectionOf": "Widget",
+      "OnProperty": "uses",
+      "OnInverse": true,
+      "MaxCount": 0,
+      "IsClosedWorld": true,
+      "SortOrder": 30
+    }
+  ],
+  "individuals": [
+    {
+      "id": "Town",
+      "label": "Town",
+      "name": "Town",
+      "portrait": {
+        "emoji": "🏘️"
+      }
+    },
+    {
+      "id": "Administration",
+      "label": "Administration",
+      "name": "Administration",
+      "portrait": {
+        "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "Street",
+      "label": "Street",
+      "name": "Street",
+      "portrait": {
+        "emoji": "🛤️"
+      }
+    },
+    {
+      "id": "Board",
+      "label": "Board",
+      "name": "Board",
+      "portrait": {
+        "emoji": "📋"
+      }
+    },
+    {
+      "id": "HostedApp",
+      "label": "Hosted app",
+      "name": "Hosted app",
+      "portrait": {
+        "emoji": "🌐"
+      }
+    },
+    {
+      "id": "Dwelling",
+      "label": "Dwelling",
+      "name": "Dwelling",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Place",
+      "label": "Place",
+      "name": "Place",
+      "portrait": {
+        "emoji": "🏫"
+      }
+    },
+    {
+      "id": "Lane",
+      "label": "Lane",
+      "name": "Lane",
+      "portrait": {
+        "emoji": "🛣️"
+      }
+    },
+    {
+      "id": "LinksOnHover",
+      "label": "LinksOnHover",
+      "name": "LinksOnHover",
+      "portrait": {
+        "emoji": "🔗"
+      }
+    },
+    {
+      "id": "Unknowns",
+      "label": "Unknowns",
+      "name": "Unknowns",
+      "portrait": {
+        "emoji": "❓"
+      }
+    },
+    {
+      "id": "DailyTrip",
+      "label": "DailyTrip",
+      "name": "DailyTrip",
+      "portrait": {
+        "emoji": "🚶"
+      }
+    },
+    {
+      "id": "Ride",
+      "label": "Ride",
+      "name": "Ride",
+      "portrait": {
+        "emoji": "🚌"
+      }
+    },
+    {
+      "id": "Gathering",
+      "label": "Gathering",
+      "name": "Gathering",
+      "portrait": {
+        "emoji": "🛝"
+      }
+    },
+    {
+      "id": "Quarrel",
+      "label": "Quarrel",
+      "name": "Quarrel",
+      "portrait": {
+        "emoji": "💢"
+      }
+    },
+    {
+      "id": "Sign",
+      "label": "Sign",
+      "name": "Sign",
+      "portrait": {
+        "emoji": "🪧"
+      }
+    },
+    {
+      "id": "Badge",
+      "label": "Badge",
+      "name": "Badge",
+      "portrait": {
+        "emoji": "🎓"
+      }
+    },
+    {
+      "id": "Ring",
+      "label": "Ring",
+      "name": "Ring",
+      "portrait": {
+        "emoji": "⭕"
+      }
+    },
+    {
+      "id": "Act",
+      "label": "Act",
+      "name": "Act",
+      "portrait": {
+        "emoji": "🤹"
+      }
+    },
+    {
+      "id": "BoxesAndArrows",
+      "label": "BoxesAndArrows",
+      "name": "BoxesAndArrows",
+      "portrait": {
+        "emoji": "🔀"
+      }
+    },
+    {
+      "id": "Families",
+      "label": "Families",
+      "name": "Families",
+      "portrait": {
+        "emoji": "👪"
+      }
+    },
+    {
+      "id": "Schooling",
+      "label": "Schooling",
+      "name": "Schooling",
+      "portrait": {
+        "emoji": "📚"
+      }
+    },
+    {
+      "id": "BuildingsAndWork",
+      "label": "BuildingsAndWork",
+      "name": "BuildingsAndWork",
+      "portrait": {
+        "emoji": "🏗️"
+      }
+    },
+    {
+      "id": "ParksAndPlay",
+      "label": "ParksAndPlay",
+      "name": "ParksAndPlay",
+      "portrait": {
+        "emoji": "🌳"
+      }
+    },
+    {
+      "id": "Catalog",
+      "label": "Catalog",
+      "name": "Catalog",
+      "portrait": {
+        "emoji": "📒"
+      }
+    },
+    {
+      "id": "TypeScript",
+      "label": "TypeScript",
+      "name": "TypeScript",
+      "portrait": {
+        "emoji": "🟦"
+      }
+    },
+    {
+      "id": "Postgres",
+      "label": "Postgres",
+      "name": "Postgres",
+      "portrait": {
+        "emoji": "🐘"
+      }
+    },
+    {
+      "id": "OWL",
+      "label": "OWL",
+      "name": "OWL",
+      "portrait": {
+        "emoji": "🦉"
+      }
+    }
+  ],
+  "facts": [
+    [
+      "Town",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Administration",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Street",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Board",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "HostedApp",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Street",
+      "hasPage",
+      "/v2/street/"
+    ],
+    [
+      "Board",
+      "hasPage",
+      "/v2/board/"
+    ],
+    [
+      "Street",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Board",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "HostedApp",
+      "hosting",
+      "external"
+    ],
+    [
+      "Street",
+      "shows",
+      "Town"
+    ],
+    [
+      "Board",
+      "shows",
+      "Town"
+    ],
+    [
+      "Board",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Street",
+      "implements",
+      "Dwelling"
+    ],
+    [
+      "Street",
+      "implements",
+      "Place"
+    ],
+    [
+      "Street",
+      "implements",
+      "Lane"
+    ],
+    [
+      "Street",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "Street",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Street",
+      "implements",
+      "DailyTrip"
+    ],
+    [
+      "Street",
+      "implements",
+      "Ride"
+    ],
+    [
+      "Street",
+      "implements",
+      "Gathering"
+    ],
+    [
+      "Street",
+      "implements",
+      "Quarrel"
+    ],
+    [
+      "Street",
+      "implements",
+      "Sign"
+    ],
+    [
+      "Street",
+      "implements",
+      "Badge"
+    ],
+    [
+      "Street",
+      "implements",
+      "Ring"
+    ],
+    [
+      "Street",
+      "implements",
+      "Act"
+    ],
+    [
+      "Board",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Board",
+      "implements",
+      "BoxesAndArrows"
+    ],
+    [
+      "Dwelling",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Dwelling",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Person"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSpouseOf"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParentOf"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"
+    ],
+    [
+      "Place",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Place",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Building"
+    ],
+    [
+      "Place",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#School"
+    ],
+    [
+      "Lane",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Lane",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"
+    ],
+    [
+      "LinksOnHover",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Unknowns",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DailyTrip",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DailyTrip",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#attends"
+    ],
+    [
+      "DailyTrip",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#teaches"
+    ],
+    [
+      "Ride",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Ride",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"
+    ],
+    [
+      "Gathering",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Gathering",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isFriendOf"
+    ],
+    [
+      "Quarrel",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Quarrel",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSiblingOf"
+    ],
+    [
+      "Sign",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Sign",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchool"
+    ],
+    [
+      "Sign",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#EmptyBuilding"
+    ],
+    [
+      "Badge",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Badge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"
+    ],
+    [
+      "Badge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"
+    ],
+    [
+      "Ring",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Ring",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasFavoriteColor"
+    ],
+    [
+      "Act",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Act",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isJuggler"
+    ],
+    [
+      "BoxesAndArrows",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Families",
+      "isA",
+      "Story"
+    ],
+    [
+      "Families",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "Families",
+      "uses",
+      "Dwelling"
+    ],
+    [
+      "Families",
+      "uses",
+      "Lane"
+    ],
+    [
+      "Families",
+      "uses",
+      "Quarrel"
+    ],
+    [
+      "Schooling",
+      "isA",
+      "Story"
+    ],
+    [
+      "Schooling",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Place"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "DailyTrip"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Badge"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Sign"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Ride"
+    ],
+    [
+      "BuildingsAndWork",
+      "isA",
+      "Story"
+    ],
+    [
+      "BuildingsAndWork",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "BuildingsAndWork",
+      "uses",
+      "Place"
+    ],
+    [
+      "BuildingsAndWork",
+      "uses",
+      "DailyTrip"
+    ],
+    [
+      "BuildingsAndWork",
+      "uses",
+      "Sign"
+    ],
+    [
+      "ParksAndPlay",
+      "isA",
+      "Story"
+    ],
+    [
+      "ParksAndPlay",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "ParksAndPlay",
+      "uses",
+      "Gathering"
+    ],
+    [
+      "ParksAndPlay",
+      "uses",
+      "Act"
+    ],
+    [
+      "ParksAndPlay",
+      "uses",
+      "Ring"
+    ],
+    [
+      "Catalog",
+      "isA",
+      "Story"
+    ],
+    [
+      "Catalog",
+      "isStoryOf",
+      "Administration"
+    ],
+    [
+      "Catalog",
+      "uses",
+      "BoxesAndArrows"
+    ],
+    [
+      "Catalog",
+      "uses",
+      "Unknowns"
+    ],
+    [
+      "TypeScript",
+      "isA",
+      "Engine"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Town"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Administration"
+    ],
+    [
+      "Postgres",
+      "isA",
+      "Engine"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Town"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Administration"
+    ],
+    [
+      "OWL",
+      "isA",
+      "Engine"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Town"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Administration"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "hasFavoriteColor": false,
+    "isGrandparentOf": false,
+    "isAncestorOf": false,
+    "hasRole": false,
+    "isJuggler": false,
+    "implements": true,
+    "implementedBy": true,
+    "shows": true,
+    "uses": true,
+    "usedBy": true,
+    "isStoryOf": true,
+    "computes": true,
+    "canPartlyShow": true,
+    "hasPage": true,
+    "hosting": true,
+    "requiresTerm": true,
+    "supportsTerm": true
+  },
+  "settings": {
+    "BigSchoolMinSize": 3
+  }
+}

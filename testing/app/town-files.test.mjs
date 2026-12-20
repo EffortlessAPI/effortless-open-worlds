@@ -29,7 +29,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in towns: each TownTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town', 'transitive-town']);
+  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town', 'transitive-town', 'administration']);
   assert.deepEqual(TOWNS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default town');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json')).map((f) => f.replace('.town.json', '')).sort();
   assert.deepEqual(onDisk, TOWNS.map((t) => t.id).sort(), 'every town file of towns/ is a row of TownTemplates, and the other way round');
@@ -37,6 +37,7 @@ test('the platform ships its built-in towns: each TownTemplates row has its file
     const file = t.read();
     assert.equal(file.id, t.id, `${t.id}: the file says the id its row has`);
     assert.equal(file.format, FORMAT);
+    assert.equal(t.worldType, file.type ?? 'Town', `${t.id}: the row says the type the file says (a file that says none is a Town)`);
     const pictures = [...(file.individuals || []), ...(file.portraits || [])].map((i) => i.portrait).filter(Boolean);
     assert.deepEqual(pictures.filter((p) => 'url' in p), [], `${t.id}: a built-in town draws its own pictures`);
     assert.equal(Boolean(file.random), t.isRandom, `${t.id}: the row says whether the town begins by chance`);
@@ -49,7 +50,10 @@ test('every built-in town lays over this build: small enough to reason about, ev
     const rows = townRows(file, HUB, { random: seeded(7) });
     const individuals = rows.Things.filter((x) => x.Kind === 'individual');
     assert.equal(individuals.length, file.individuals.length, t.id);
-    assert.ok(individuals.length <= 10, `${t.id}: ${individuals.length} individuals; a built-in town is at most 10, people and places together (the rules' work grows about as the fifth power of that)`);
+    // A world of type Town is reasoned step by step while it is small: at most 10 individuals, people and places together (the rules' work grows about
+    // as the fifth power of that). A world of type Administration (the platform's own catalog; 2026-12-19) may be larger: past 12 individuals a world
+    // is reasoned by its tables (app/lib/candidates.mjs, __meta__ step-by-step-reasoning-up-to), which scale (testing/scale/scale.test.mjs: 257 is fine).
+    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= 10, `${t.id}: ${individuals.length} individuals; a built-in town is at most 10, people and places together (the rules' work grows about as the fifth power of that)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);
