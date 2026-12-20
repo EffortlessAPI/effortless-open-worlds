@@ -25,6 +25,7 @@
       { "MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables" },
       { "MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables" },
       { "MetaKey": "version-view-fields", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "version-view-fields" },
+      { "MetaKey": "version-view-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"WorldViews\"]", "Name": "version-view-tables" },
       { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version" },
       { "MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name" },
       { "MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings" },
@@ -4655,6 +4656,19 @@
       { "PageTextId": "stop-graph-label", "Text": "The world's graph, always in view", "Name": "stop-graph-label" },
       { "PageTextId": "visualizer-external", "Text": "This visualizer is hosted outside the platform, and the catalog states no address of its page (has page) yet, so there is nothing to show.", "Name": "visualizer-external" },
       { "PageTextId": "visualizer-hosted-hint", "Text": "Hosted outside the platform, at {origin}: shown in a frame of this page, which is its only connection to the town (the facts come to it, and its changes go through this page).", "Name": "visualizer-hosted-hint" },
+      { "PageTextId": "line-views-label", "Text": "The views of this world:", "Name": "line-views-label" },
+      { "PageTextId": "line-add", "Text": "Add a view", "Name": "line-add" },
+      { "PageTextId": "line-add-hint", "Text": "Add a view to this world: every visualizer of the platform's catalog this world does not show yet", "Name": "line-add-hint" },
+      { "PageTextId": "line-add-title", "Text": "Views this world does not show yet", "Name": "line-add-title" },
+      { "PageTextId": "line-add-none", "Text": "This world shows every visualizer of the catalog.", "Name": "line-add-none" },
+      { "PageTextId": "line-add-reads", "Text": "reads {reads}; writes {writes}", "Name": "line-add-reads" },
+      { "PageTextId": "line-add-unsaid", "Text": "says nothing of what it reads", "Name": "line-add-unsaid" },
+      { "PageTextId": "line-view-menu", "Text": "Move or remove this view", "Name": "line-view-menu" },
+      { "PageTextId": "line-view-left", "Text": "Move left", "Name": "line-view-left" },
+      { "PageTextId": "line-view-right", "Text": "Move right", "Name": "line-view-right" },
+      { "PageTextId": "line-view-remove", "Text": "Remove from this world", "Name": "line-view-remove" },
+      { "PageTextId": "line-view-last", "Text": "A world is shown in at least one view.", "Name": "line-view-last" },
+      { "PageTextId": "view-missing", "Text": "This world names the view {id}, and the platform's catalog has no visualizer of that name: it is carried with the world, and shown once the catalog has one.", "Name": "view-missing" },
       { "PageTextId": "bar-administration", "Text": "Administration", "Name": "bar-administration" },
       { "PageTextId": "bar-administration-hint", "Text": "The Platform: the platform's own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.", "Name": "bar-administration-hint" },
       { "PageTextId": "administration-admins-only", "Text": "Administration is for administrators.", "Name": "administration-admins-only" },
@@ -5619,6 +5633,15 @@
       { "StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "tables", "FileKind": "excel", "OpensAlone": null, "Name": "Excel" },
       { "StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Docs" }
     ]
+  },
+  "WorldViews": {
+    "Description": "The views this world is shown in, in order: one row for each visualizer of the platform's catalog it shows (a tab of the line). A world with no rows is shown in the views the catalog suggests for its type. The view part of a saved world (__meta__ version-view-tables): saved with a version, undone, carried out in its file as views.",
+    "schema": [
+      { "name": "WorldViewId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The id of a visualizer of the platform's catalog (an individual of class Visualizer of the world of type Administration): the address of its tab names it (/towns/<town>/v<n>/<WorldViewId>)." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The view's place in the line, from 1." },
+      { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The view's name.", "formula": "={{WorldViewId}}" }
+    ],
+    "data": []
   },
   "StreetFeatureGroups": {
     "Description": "The groups the street's settings list its drawings under.",
