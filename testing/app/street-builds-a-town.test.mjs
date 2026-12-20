@@ -133,9 +133,12 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
     await page.run(`document.querySelector('#street-settings input[data-pick="isParentOf"]').click()`);
     await page.until(`document.querySelector('#street-settings input[data-pick="isParentOf"]').checked`, 'parents are kept');
     assert.equal((await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'None takes no rule with it (owner, 2026-12-19)');
+    await new Promise((r) => setTimeout(r, 1500));              // (the page has the answer before the next click)
     await page.run(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').click()`);           // switched off by its own tick
     await page.until(`!document.querySelector('#street-settings input[data-pick="rule:inverse"]').checked`, 'Inverse off');
-    assert.equal((await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'a parent link needs no rule');
+    let inverse = true;
+    for (let i = 0; i < 40 && inverse; i++) { inverse = (await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled; if (inverse) await new Promise((r) => setTimeout(r, 250)); }
+    assert.equal(inverse, false, 'a parent link needs no rule');
     await page.run(`document.querySelector('#street-settings input[data-pick="isChildOf"]').click()`);
     await page.until(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').checked && document.querySelector('#street-settings input[data-pick="rule:inverse"]').disabled`, 'Inverse came with the child link, and is held by it');
     assert.match(await page.run(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').closest('label').title`), /is child of/);
