@@ -1,14 +1,23 @@
 // The left side of the Discuss stop (stop-discuss.html): a conversation with the model that changes the town. The words kept
-// between messages are this browser tab's (sessionStorage), so another stop and back is the same conversation. What the model
+// between messages are the town's, in this browser (localStorage, by the town's name), so another stop and back, or the town opened again, is the
+// same conversation, and another town has its own. What the model
 // did is the server's list of what it changed (POST /api/discuss answers it), shown under each reply; the town's graph beside this
 // page shows the town itself, and is told to look when something changed.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const KEPT = 'towns.discuss';
+  // Each town has a conversation of its own (owner, 2026-12-19: "The discussions are per town - not global"), kept in this browser by the town's name
+  // in the address: the page the town is shown in (v2/town.js) says which town it is. A town shown with no such page (a test, an engine on its own)
+  // has the one conversation of this browser.
+  let KEPT = 'towns.discuss';
   let turns = [];             // { role: 'user' | 'assistant', content, actions? }
-  try { turns = JSON.parse(sessionStorage.getItem(KEPT) || '[]'); } catch { /* not kept */ }
+  const whichTown = () => (window.top === window ? Promise.resolve(null) : new Promise((resolve) => {
+    const heard = (e) => { if (e.source === window.top && e.data?.type === 'town-which') { removeEventListener('message', heard); resolve(e.data.town ?? null); } };
+    addEventListener('message', heard);
+    window.top.postMessage({ type: 'town-which?' }, '*');
+    setTimeout(() => { removeEventListener('message', heard); resolve(null); }, 600);
+  }));
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', onEngine: () => null, reload: () => null, quiet: () => true });
-  const save = () => { try { sessionStorage.setItem(KEPT, JSON.stringify(turns)); } catch { /* not kept */ } };
+  const save = () => { try { localStorage.setItem(KEPT, JSON.stringify(turns)); } catch { /* not kept */ } };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let busy = false;
   // In the panel under the header's chat button (admin-shared.js): the button hears when a request is running, and Escape here closes
@@ -57,6 +66,9 @@
   $('said').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('ask').requestSubmit(); } });
   $('clear').addEventListener('click', () => { turns = []; save(); draw(); });
   (async () => {
+    const town = await whichTown();
+    if (town) KEPT = `towns.discuss.${town}`;
+    try { turns = JSON.parse(localStorage.getItem(KEPT) || '[]'); } catch { /* not kept */ }
     await H.ready;
     $('send').textContent = H.T('stop-discuss-send');
     $('clear').textContent = H.T('stop-discuss-clear');

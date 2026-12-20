@@ -81,6 +81,8 @@ window.townDoor = true;        // the town's own pages stop here when they look 
     try { const { open: still } = await post(`/api/copies/${open.copy}/touch`, { active }); if (!still) location.href = '/towns'; } catch (err) { console.error(err); }
   };
   window.addEventListener('message', (e) => { if (e.origin === origin && e.data?.type === 'town-active') touch(true); });
+  // A page of the town that keeps something of its own per town (the conversation, in a frame of a stop) asks which town this is: its name in the address.
+  window.addEventListener('message', (e) => { if (e.origin === origin && e.data?.type === 'town-which?') e.source.postMessage({ type: 'town-which', town: at.town }, e.origin); });
   for (const kind of ['pointerdown', 'keydown', 'wheel', 'touchstart']) document.addEventListener(kind, () => touch(true), { capture: true, passive: true });
   await touch(true);
   setInterval(() => touch(false), 60000); // effortless: not-a-schedule (the open page asks whether its engine is still there)
