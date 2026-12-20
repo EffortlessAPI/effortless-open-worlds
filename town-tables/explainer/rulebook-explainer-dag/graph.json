@@ -8374,6 +8374,42 @@
         "Description": "Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."
       },
       {
+        "name": "ClockInstant",
+        "datatype": "datetime",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)."
+      },
+      {
+        "name": "ClockSetAt",
+        "datatype": "datetime",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The time outside the world (the engine's NOW()) when the clock was last set."
+      },
+      {
+        "name": "ClockIsRunning",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the world's clock runs. Stopped, the world's now stays at ClockInstant."
+      },
+      {
+        "name": "ClockSpeed",
+        "datatype": "number",
+        "type": "raw",
+        "nullable": true,
+        "Description": "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)."
+      },
+      {
+        "name": "WorldNow",
+        "datatype": "datetime",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it.",
+        "formula": "=IF({{ClockInstant}} <> \"\", IF(AND({{ClockIsRunning}}, {{ClockSetAt}} <> \"\"), DATEADD({{ClockInstant}}, ROUND(DATETIME_DIFF(NOW(), {{ClockSetAt}}, \"seconds\") * {{ClockSpeed}}, 0), \"seconds\"), {{ClockInstant}}))"
+      },
+      {
         "name": "BigSchoolMinSize",
         "datatype": "integer",
         "type": "raw",
@@ -8650,6 +8686,10 @@
         "IsSpouseOfIsIn": true,
         "PlaysAtIsIn": false,
         "TeachesIsIn": false,
+        "ClockInstant": "2026-12-20T12:00:00Z",
+        "ClockSetAt": "2026-12-20T12:00:00Z",
+        "ClockIsRunning": true,
+        "ClockSpeed": 1,
         "BigSchoolMinSize": 3
       }
     ]

@@ -154,6 +154,16 @@ window.RulebookAdmin = (function () {
         : `<a class="step" href="/v2/?stop=${encodeURIComponent(s.StopId)}" data-stop="${esc(s.StopId)}" title="${hover}" aria-label="${esc(s.Label)}">${words}</a>`;
     }).join('');
     if (!FRAME && !el.querySelector('.chat-wrap')) chatButton(el, S);
+    if (!FRAME && !el.querySelector('.world-clock')) worldClockOn(el, S);
+  }
+
+  // The world's own clock, before the chat button (v2/world-clock.js, loaded once by whoever draws the line).
+  function worldClockOn(el, S) {
+    const attach = () => { if (!el.querySelector('.world-clock')) window.WorldClock.attach(el, S); };
+    if (window.WorldClock) return attach();
+    let script = document.querySelector('script[src="/v2/world-clock.js"]');
+    if (!script) { script = document.createElement('script'); script.src = '/v2/world-clock.js'; document.head.appendChild(script); }
+    script.addEventListener('load', attach, { once: true });
   }
 
   // The chat button at the end of the line of stops opens Discuss as a window of its own over the page (owner, 2026-12-19:

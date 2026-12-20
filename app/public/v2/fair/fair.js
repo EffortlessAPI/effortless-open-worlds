@@ -4,10 +4,12 @@
 // stored here and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
 // Heights are the world's: whoever it concludes is too short or too tall to ride (classes defined by comparing their height with the ride's limits)
-// waits in a line beside the ride under its sign, never in a seat. A ride is timed: put on a ride by a drag, a rider is stated to have started riding
-// then (startedAt), a ring counts down the ride's own rideSeconds over them, and when it runs out the ride is completed: hasRidden is stated, riding and
-// the start are taken back, and the rider steps off. Only one open page completes a ride: it reads the world again first and completes it only while
-// the same start is still stated. A rider with no start in the world (one the world file states riding) rides with no countdown.
+// waits in a line beside the ride under its sign, never in a seat. A ride is timed by the world: put on a ride by a drag, a rider is stated to have
+// started riding at the world's now (startedAt, read off the world's own clock), and the world works out when the ride ends and how many seconds are
+// left at its clock (derived values), and concludes who is still riding and who has finished. A ring counts the world's seconds left down over a
+// rider (drawn smoothly between two looks, at the clock's speed: drawing only); a rider the world concludes has finished steps off onto the green
+// with "Rode the Comet" over them. The page writes nothing when a ride ends: stop the world's clock and every ride stands still, speed it up and
+// they run faster, wind it back and the riders are back on. A rider with no start in the world (one the world file states riding) has no countdown.
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
 // (../street/scene/card.js) and its edit pencil (../street/scene/pencil.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
@@ -64,7 +66,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '';
+let view = null, plan = null, L = null, seen = '', lookedAt = 0;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -665,13 +667,26 @@ async function moveTo(id, { ride, vendor, green }) {
   } else if (green) {
     for (const l of [...mine(T.rides), ...mine(T.queuesFor)]) ops.push({ op: 'unstate', subject: id, property: l.property, object: l.object });
   }
-  const boarding = ride && ops.some((o) => o.op === 'state' && o.property === T.rides);
-  if (boarding || green) for (const v of started()) ops.push({ op: 'unstate', subject: id, property: T.startedAt, value: v.value });      // (a ride left, or another begun)
+  // (a rider who has finished a ride and is dragged on has ridden it: the world said so, and it is stated before they leave it)
+  const was = plan.people.find((x) => x.id === id);
+  if (was?.rode && (green || (ride && ride !== was.rode) || vendor) && !view.links.some((l) => l.property === T.hasRidden && l.subject === id && l.object === was.rode && l.stated))
+    ops.push({ op: 'state', subject: id, property: T.hasRidden, object: was.rode });
+  if (vendor && was?.rode) ops.push({ op: 'unstate', subject: id, property: T.rides, object: was.rode });
+  const boarding = ride && (ops.some((o) => o.op === 'state' && o.property === T.rides) || was?.rode === ride);     // (onto a ride, or the same one again)
+  if (boarding || green || (vendor && was?.rode)) for (const v of started()) ops.push({ op: 'unstate', subject: id, property: T.startedAt, value: v.value });      // (a ride left, or another begun)
   if (!ops.length) return;
   await edit(ops);
-  // On the ride, the ride begins now: its start is stated once the world has them in a seat (one it concludes is too short or too tall gets none).
-  const q = plan.people.find((x) => x.id === id);
-  if (boarding && q?.where === 'riding' && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: new Date().toISOString() }]);
+  // On the ride, the ride begins now, at the world's own clock: its start is stated once the world has them in a seat (one it concludes is too short
+  // or too tall gets none). A world with no clock has no now, and its rides are not timed.
+  const q = plan.people.find((x) => x.id === id), now = worldNow();
+  if (boarding && now && q?.where === 'riding' && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: now }]);
+}
+// The world's now, to the second: the engine's reading of its clock (the town's WorldNow), moved on at the clock's speed since the page looked (drawing).
+function worldNow() {
+  const c = view?.clock;
+  if (!c?.now) return null;
+  const t = Date.parse(c.now) + (c.running ? (Date.now() - lookedAt) * (Number(c.speed) || 0) : 0);
+  return new Date(Math.floor(t / 1000) * 1000).toISOString().replace('.000Z', 'Z');
 }
 async function edit(ops) {
   const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
@@ -682,34 +697,20 @@ async function edit(ops) {
 }
 
 // ------------------------------------------------------------------------------------------------ the timed ride
-// A rider the world says started riding at some time, on a ride that says how long it lasts, is counted down; at zero the ride is completed. Before it
-// writes, the page reads the world again and completes the ride only while the same start is still stated and the rider still rides it, so two pages
-// open on one world complete it once.
-const completing = new Set();
+// The world's seconds left on a rider's ride (its derived secondsLeft), counted down between two looks at the clock's speed while the clock runs, and
+// standing still while it is stopped. When it reaches zero the page looks again (a reading, never a write): the world then concludes they finished.
 const countdownOf = (p) => {
-  if (p.where !== 'riding' || !p.startedAt) return null;
-  const r = plan.rides.find((x) => x.id === p.at), start = Date.parse(p.startedAt);
-  if (!r?.rideSeconds || !Number.isFinite(start)) return null;
-  return { ride: r, total: r.rideSeconds, left: (start + r.rideSeconds * 1000 - Date.now()) / 1000 };
+  if (p.where !== 'riding' || p.secondsLeft == null || !p.stillRiding) return null;
+  const r = plan.rides.find((x) => x.id === p.at), c = view?.clock;
+  if (!r?.rideSeconds) return null;
+  const passed = c?.running ? ((Date.now() - lookedAt) / 1000) * (Number(c.speed) || 0) : 0;
+  return { ride: r, total: r.rideSeconds, left: p.secondsLeft - passed };
 };
-async function complete(p, ride) {
-  const key = `${p.id}|${p.startedAt}`;
-  if (completing.has(key)) return;
-  completing.add(key);
-  try {
-    const T = plan.terms, res = await fetch('/api/town', { headers: headers() }), now = await res.json();
-    if (!res.ok) throw new Error(now.error || `/api/town answered ${res.status}`);
-    const still = now.values.some((v) => v.property === T.startedAt && v.individual === p.id && String(v.value) === String(p.startedAt))
-      && now.links.some((l) => l.property === T.rides && l.subject === p.id && l.object === ride.id && l.stated);
-    if (!still) { await look(); return; }           // another page completed it, or the world changed
-    const ops = [];
-    if (!now.links.some((l) => l.property === T.hasRidden && l.subject === p.id && l.object === ride.id)) ops.push({ op: 'state', subject: p.id, property: T.hasRidden, object: ride.id });
-    ops.push({ op: 'unstate', subject: p.id, property: T.rides, object: ride.id }, { op: 'unstate', subject: p.id, property: T.startedAt, value: p.startedAt });
-    await edit(ops);
-  } catch (err) { completing.delete(key); throw err; }
-}
+let lookingAtTheEnd = 0;
+const atTheEnd = () => { if (performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); } };
 
-// "Rode the Comet ✓": a moment over a rider who has just ridden something (a hasRidden the world did not say at the last look), wherever it was stated.
+// "Rode the Comet ✓": a moment over a rider who has just ridden something (a ride the world did not say they had ridden at the last look: finished,
+// as the world concludes, or a hasRidden stated anywhere).
 const moments = new Map();        // person id -> { text, until, g }
 let riddenBefore = null;
 function noteRidden() {
@@ -742,7 +743,7 @@ function paintCountdowns() {
     ring.t.setAttribute('y', (-r - 6).toFixed(1)); ring.t.textContent = String(left);
     ring.g.dataset.left = String(left);
     ring.g.querySelector('title').textContent = words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left });
-    if (c.left <= 0) complete(p, c.ride).catch((err) => { console.error(err); say(err.message); });
+    if (c.left <= 0) atTheEnd();
   }
   for (const [id, m] of moments) {
     const th = things.get(id), left = m.until - performance.now();
@@ -771,7 +772,7 @@ async function look() {
   const res = await fetch('/api/town', { headers: headers() });
   const next = await res.json();
   if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
-  view = next;
+  view = next; lookedAt = Date.now();
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
   Card.lookAgain();
   if (key === seen) return;

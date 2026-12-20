@@ -24791,7 +24791,11 @@ effortless-towns:town a effortless-towns:Graphs ;
     effortless-towns:streetSchoolBusIsOn true ;
     effortless-towns:streetEmptySchoolIsOn true ;
     effortless-towns:streetSpeed 2 ;
-    effortless-towns:streetNoteIsClosed true .
+    effortless-towns:streetNoteIsClosed true ;
+    effortless-towns:clockInstant "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
+    effortless-towns:clockSetAt "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
+    effortless-towns:clockIsRunning true ;
+    effortless-towns:clockSpeed 1 .
 
 # === Individuals: LayoutSlots ===
 
@@ -28493,6 +28497,81 @@ effortless-towns:jsonfile-heading-tables-live a effortless-towns:PageTexts ;
     erb:key "jsonfile-heading-tables-live" ;
     effortless-towns:pageTextId "jsonfile-heading-tables-live" ;
     effortless-towns:text "The town's tables, written from the rows here" .
+
+effortless-towns:clock-title a effortless-towns:PageTexts ;
+    erb:key "clock-title" ;
+    effortless-towns:pageTextId "clock-title" ;
+    effortless-towns:text "The world's clock" .
+
+effortless-towns:clock-hint a effortless-towns:PageTexts ;
+    erb:key "clock-hint" ;
+    effortless-towns:pageTextId "clock-hint" ;
+    effortless-towns:text "What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it." .
+
+effortless-towns:clock-none a effortless-towns:PageTexts ;
+    erb:key "clock-none" ;
+    effortless-towns:pageTextId "clock-none" ;
+    effortless-towns:text "no clock" .
+
+effortless-towns:clock-stopped a effortless-towns:PageTexts ;
+    erb:key "clock-stopped" ;
+    effortless-towns:pageTextId "clock-stopped" ;
+    effortless-towns:text "stopped" .
+
+effortless-towns:clock-speed a effortless-towns:PageTexts ;
+    erb:key "clock-speed" ;
+    effortless-towns:pageTextId "clock-speed" ;
+    effortless-towns:text "Speed" .
+
+effortless-towns:clock-speed-n a effortless-towns:PageTexts ;
+    erb:key "clock-speed-n" ;
+    effortless-towns:pageTextId "clock-speed-n" ;
+    effortless-towns:text "{n}×" .
+
+effortless-towns:clock-wind a effortless-towns:PageTexts ;
+    erb:key "clock-wind" ;
+    effortless-towns:pageTextId "clock-wind" ;
+    effortless-towns:text "Wind" .
+
+effortless-towns:clock-step-s a effortless-towns:PageTexts ;
+    erb:key "clock-step-s" ;
+    effortless-towns:pageTextId "clock-step-s" ;
+    effortless-towns:text "{sign}{n} s" .
+
+effortless-towns:clock-step-min a effortless-towns:PageTexts ;
+    erb:key "clock-step-min" ;
+    effortless-towns:pageTextId "clock-step-min" ;
+    effortless-towns:text "{sign}{n} min" .
+
+effortless-towns:clock-set a effortless-towns:PageTexts ;
+    erb:key "clock-set" ;
+    effortless-towns:pageTextId "clock-set" ;
+    effortless-towns:text "Set to" .
+
+effortless-towns:clock-set-go a effortless-towns:PageTexts ;
+    erb:key "clock-set-go" ;
+    effortless-towns:pageTextId "clock-set-go" ;
+    effortless-towns:text "Set" .
+
+effortless-towns:clock-run a effortless-towns:PageTexts ;
+    erb:key "clock-run" ;
+    effortless-towns:pageTextId "clock-run" ;
+    effortless-towns:text "Run" .
+
+effortless-towns:clock-stop a effortless-towns:PageTexts ;
+    erb:key "clock-stop" ;
+    effortless-towns:pageTextId "clock-stop" ;
+    effortless-towns:text "Stop" .
+
+effortless-towns:clock-runs a effortless-towns:PageTexts ;
+    erb:key "clock-runs" ;
+    effortless-towns:pageTextId "clock-runs" ;
+    effortless-towns:text "Running, {n}× as fast as outside the world." .
+
+effortless-towns:clock-is-stopped a effortless-towns:PageTexts ;
+    erb:key "clock-is-stopped" ;
+    effortless-towns:pageTextId "clock-is-stopped" ;
+    effortless-towns:text "Stopped: the world's time stands still, and everything worked out from it." .
 
 # === Individuals: PickGroups ===
 

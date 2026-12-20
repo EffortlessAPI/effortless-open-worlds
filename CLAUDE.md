@@ -834,6 +834,34 @@ runtime - so that we can reclaim that whole top computed by section".
   row: the switch, Compare and Ask HermiT are in More, with the same ids. A request may still name an engine (`X-ERB-Backend`, `?backend=`): tests, Compare.
 - `node --test testing/app/towns-page.test.mjs` holds all of it.
 
+## Values worked out by a formula, and the world's own clock (2026-12-20)
+
+Owner, 2026-12-20: "I want to be able to have time based computations and conclusions", and "the full rulebook capabilities in the UI". Decided:
+derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the wall clock; a finished ride is CONCLUDED, never written by a page.
+
+- **A derived value is a Properties row with a `ValueFormula`** (the stored rulebook's column; `formula` of a value property in a town file;
+  `erb:valueFormula` in OWL; `ERBFields.ValueFormula` on the town's tables). The formula is in the ontology's own names (`{{heightCm}}`,
+  `{{isRiding.rideSeconds}}`, `SUM`/`MIN`/`MAX({{link.value}})`, `COUNT({{link}})`, `NOW()`): towns/README.md, "A value worked out by a formula".
+  The platform writes it as the tables' formulas (rulebook-to-ontology `reasoning.derive`), so every engine computes it; the app computes nothing.
+  Nobody states one (`explainer.stateFact` and `townRows` refuse). `{ op: 'derive', label, formula, datatype, of }` of `/api/town/edit` adds one
+  (through the rails' `rowAdd`); a formula the platform cannot compute is refused by name with the whole change. Discuss: `add_derived_value`.
+  A class defined on one (`ClassDefinitions` `OnProperty` + `HasValue`) is concluded and is never OWL (a reasoner computes no value).
+- **The world's clock is four fields of the one world row** (`Graphs` `ClockInstant`, `ClockSetAt`, `ClockIsRunning`, `ClockSpeed`; the tables'
+  `Reasoning` has them, and `WorldNow`, the one line of clock arithmetic, as a formula). A setting like any other: unsaved, in every version, in a
+  town file's `settings`. `{ op: 'clock', running, speed, at, by }` changes it, keeping the time where the engine computed it (`WorldNow` at that
+  look's instant): never work the world's now out in the app or a page. `GET /api/town` `clock` and `GET /api/town/clock` say it; the clock on
+  every page's band is `v2/world-clock.js` (words `clock-*` in PageTexts); Discuss: `set_clock`.
+- **Each engine's NOW() is pinned to the instant of the look** while the clock runs (`instantOf` in `lib/tables-engine.mjs` sets the tables' sheet
+  `now`; `lib/engines.mjs` hands it over the platform's way: `FORMULA_NOW` for TypeScript and the OWL rules' runner, `erb.now` for one Postgres
+  reading), and what an engine keeps is kept for the rows AND that instant. Stopped, nothing depends on the time outside. Never cache a value that
+  reads the clock: the tables never mark one `Cache` (a write refills a cache; time passing writes nothing).
+- **The Fair is timed by conclusions**: `rideEndsAt`, `secondsLeft`, `rideIsOn` (towns/family-fair.town.json), `StillRiding` and `FinishedRide`.
+  A drag states `startedRidingAt` at the world's now; a finished rider steps off with "Rode the Comet"; the page writes nothing when a ride ends.
+- Not yet: the explainer's witness in the browser computes `NOW()` with the browser's clock (a second or so from the look's); a derived value
+  is offered nowhere on the graph's own forms yet (state one and it is refused in words).
+- `node --test testing/app/world-clock.test.mjs` (three engines at one clock, stopped, wound, sped; `derive`; the town file; Discuss),
+  `testing/app/fair-heights.test.mjs` (the timed ride).
+
 ## Every place has an address, and F5 comes back to it (2026-12-19)
 
 Owner, 2026-12-19: "the entire app needs to use /urls/like/this/{with_town_names for example}/and/other urls. F5 should always take us back to the same

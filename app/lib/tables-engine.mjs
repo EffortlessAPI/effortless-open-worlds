@@ -223,16 +223,29 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
     return { model, h };
   }
 
+  // The instant every engine's NOW() is pinned to for one look at the tables: while the world's clock runs, the time of the look,
+  // to the second (the world's now, Reasoning.WorldNow, is the tables' own formula over it and the clock's fields, on every engine
+  // alike); while it is stopped, none, since the world's now is then the clock's instant whatever the time outside it. A world
+  // with no clock reads no time. Nothing here works out the world's now: that is the one line of WorldNow's formula.
+  const instantOf = (model) => {
+    const world = model.Reasoning?.data?.[0];
+    if (!world || !model.Reasoning.schema.some((f) => f.name === 'WorldNow') || world.ClockIsRunning !== true) return null;
+    return new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
+  };
+
   // The tables for the rows as they are, and every value the engine `id` computes for them. engine: the stored rulebook's
   // engine of the request (the platform writes the tables from the facts it says are in effect).
   async function answer(engine, id) {
     for (let asked = 1; ; asked++) {
       const version = ws.version, kept = answers.get(id);
-      if (kept && kept.version === version && kept.engine === engine) return kept.promise;
+      // (an answer still being computed is shared; a finished one is kept while the rows stand and, the clock running, within the second)
+      if (kept && kept.version === version && kept.engine === engine && (!kept.model || kept.now === instantOf(kept.model))) return kept.promise;
       const promise = (async () => {
         const { model, h } = await ready(engine);
         await prepare(h, id);
         const runner = h.engines.get(id), started = Date.now();
+        const at = instantOf(model);
+        h.sheet.now = at;
         const raw = await runner.answers();
         const ms = runner.tookMs(started);
         // Every row with its stored values as they are and its computed ones as the engine says them, each engine's own spelling of a value made one.
@@ -246,9 +259,11 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
             return Object.fromEntries(t.fields.map((f) => [f.name, f.stored ? row[f.name] ?? null : display(c[f.name], f.datatype)]));
           });
         }
-        return { version, model, tables: h.sheet.tables, computed, ms, by: id, fields: h.key.slice(0, 16), madeBy: h.isBuild ? 'the build' : 'this app' };
+        return { version, model, tables: h.sheet.tables, computed, ms, by: id, fields: h.key.slice(0, 16), madeBy: h.isBuild ? 'the build' : 'this app', at };
       })();
-      answers.set(id, { version, engine, promise });
+      const entry = { version, engine, promise, model: null, now: undefined };
+      answers.set(id, entry);
+      promise.then((a) => { entry.model = a.model; entry.now = a.at; }, () => {});
       promise.catch(() => { if (answers.get(id)?.promise === promise) answers.delete(id); });
       const mine = await promise;
       // The rows moved while the tables were written and computed: this answer is for rows that are gone, and is asked for again.
@@ -282,7 +297,7 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
     // a page can mark it for the explainer. A value is what an individual says of itself in a property whose values are not individuals:
     // a column of the individuals' table (the Schema rows say which column is which property), or a row of a table of values.
     async facts(engine, id) {
-      const { model, computed, ms, fields, madeBy, version, by } = await answer(engine, id);
+      const { model, computed, ms, fields, madeBy, version, by, at } = await answer(engine, id);
       const keyOf = (name) => model[name].schema[0].name;
       const said = (v) => v !== null && v !== undefined && v !== '';
       const links = [], classes = [], values = [], checks = [];
@@ -301,7 +316,10 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
         if (t.OntologyRole === 'individuals') {
           const key = keyOf(t.TableName);
           for (const f of model.ERBFields.data.filter((x) => x.ERBTable === t.TableName && x.OntologyRole === 'property')) {
-            for (const row of computed[t.TableName]) if (said(row[f.FieldName])) values.push({ property: f.OntologyLabel, words: f.RdfsLabel, individual: row[key], value: row[f.FieldName] });
+            // (a derived value says so, with where it is held, for the explainer's mark: its formula is the tables' computation of it)
+            const derived = said(f.ValueFormula);
+            for (const row of computed[t.TableName]) if (said(row[f.FieldName])) values.push({ property: f.OntologyLabel, words: f.RdfsLabel, individual: row[key], value: row[f.FieldName],
+              ...(derived ? { derived: true, at: { table: t.TableName, key: row[key], field: f.FieldName } } : {}) });
           }
         } else if (said(t.ValueField)) {
           for (const row of computed[t.TableName]) if ((!said(t.StatedField) || row[t.StatedField] === true) && said(row[t.ValueField])) values.push({ property: t.OntologyLabel, words: t.RdfsLabel, individual: row[t.SubjectField], value: row[t.ValueField] });
@@ -319,7 +337,11 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
       const kinds = model.ERBFactSources.data.map((s) => ({ kind: s.Kind, term: s.Term, words: s.Words, rules: s.Rules ? s.Rules.split(', ') : [] }));
       const checkKinds = model.ERBCheckSources.data.map((c) => ({ kind: c.Kind, terms: c.Terms }));
       const totalsAt = { table: 'Reasoning', key: world[keyOf('Reasoning')] };
-      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, totalsAt, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
+      // (the world's clock as the engine computed it: its now, and the instant outside it that now was computed at, with the clock's own
+      // fields, so a page can show the time moving between looks; null in a world with no clock)
+      const clock = 'WorldNow' in world ? { now: world.WorldNow ?? null, at: at ?? null, instant: world.ClockInstant ?? null, setAt: world.ClockSetAt ?? null,
+        running: world.ClockIsRunning === true, speed: world.ClockSpeed ?? null, nowAt: { table: 'Reasoning', key: world[keyOf('Reasoning')], field: 'WorldNow' } } : null;
+      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, totalsAt, clock, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
     },
     // Every table of the tables with every computed value, for a page that lists them (rows), with its fields too (view).
     async rows(engine, id) { const { computed, ms, by } = await answer(engine, id); return { ms, by, tables: Object.keys(computed), rows: computed }; },

@@ -7,7 +7,7 @@
 // in-process. Formulas compute through erb_runtime.ts; nothing here parses a
 // formula, reads the rulebook, or calls a database.
 /* eslint-disable */
-import { Null, vB, vS, vI, vStr, vBool, vInt, toStringPtr, toBoolPtr, toIntPtr, erbText, erbConcat, erbConfigure, erbAdd, erbInteger, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbIsNotBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
+import { Null, vB, vS, vI, vStr, vBool, vInt, vNum, toStringPtr, toBoolPtr, toIntPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbRound, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbIsNotBlank, erbNullif, erbEq, erbNe, erbCmp, erbDatetimeDiff, erbDateadd, erbNow, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
 /** The ERB build parameters this SDK was generated under
  *  (docs/ERB-BUILD-PARAMETERS.md). The runtime refuses to run unconfigured. */
 export const erbBuildParameters = { "erbDateDiff": "calendar", "erbTimezone": "UTC", "erbDateTimeText": "iso8601", "erbBlankLogic": "coerce", "erbWholeNumber": "by-field-type" };
@@ -1242,6 +1242,11 @@ const reasoningFieldTypes = {
     is_spouse_of_is_in: "*bool",
     plays_at_is_in: "*bool",
     teaches_is_in: "*bool",
+    clock_instant: "*string",
+    clock_set_at: "*string",
+    clock_is_running: "*bool",
+    clock_speed: "*float64",
+    world_now: "*string",
     big_school_min_size: "*int",
     attends_links_conclusion_count: "*int",
     attends_links_stated_count: "*int",
@@ -1272,6 +1277,12 @@ const reasoningFieldTypes = {
     count_of_violations: "*int",
     is_consistent: "*bool",
 };
+/** Computes the WorldNow calculated field.
+ *  The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it.
+ *  Formula: =IF({{ClockInstant}} <> "", IF(AND({{ClockIsRunning}}, {{ClockSetAt}} <> ""), DATEADD({{ClockInstant}}, ROUND(DATETIME_DIFF(NOW(), {{ClockSetAt}}, "seconds") * {{ClockSpeed}}, 0), "seconds"), {{ClockInstant}})) */
+export function calcReasoningWorldNow(tc) {
+    return toStringPtr(erbIf(erbBool3(erbIsNotBlank(vStr(tc.clock_instant))), () => erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.clock_is_running)), erbBool3(erbIsNotBlank(vStr(tc.clock_set_at))))), () => erbDateadd(vStr(tc.clock_instant), erbRound(erbMul(erbDatetimeDiff(erbNow(), vStr(tc.clock_set_at), vS("seconds")), vNum(tc.clock_speed)), vI(0)), vS("seconds")), () => vStr(tc.clock_instant)), () => Null));
+}
 /** Computes the CountOfStatedFacts calculated field.
  *  How many facts are stated.
  *  Formula: ={{AttendsLinksStatedCount}} + {{IndividualsStatedCount}} + {{IsAncestorOfLinksStatedCount}} + {{IsClassmateOfLinksStatedCount}} + {{IsFriendOfLinksStatedCount}} + {{IsGrandparentOfLinksStatedCount}} + {{IsParentOfLinksStatedCount}} + {{IsSiblingOfLinksStatedCount}} + {{IsSpouseOfLinksStatedCount}} + {{PlaysAtLinksStatedCount}} + {{TeachesLinksStatedCount}} */
@@ -1305,6 +1316,7 @@ export function calcReasoningIsConsistent(tc) {
 /** Computes every calculated field of the row in dependency order. */
 export function computeReasoning(tc) {
     // Level 1
+    calcGuard(tc, reasoningFieldTypes, "world_now", () => { tc.world_now = calcReasoningWorldNow(tc); });
     calcGuard(tc, reasoningFieldTypes, "count_of_stated_facts", () => { tc.count_of_stated_facts = calcReasoningCountOfStatedFacts(tc); });
     calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc); });
     calcGuard(tc, reasoningFieldTypes, "count_of_contradictions", () => { tc.count_of_contradictions = calcReasoningCountOfContradictions(tc); });
@@ -1454,7 +1466,7 @@ export function loadClassDefinitionsRows(file) {
     return loadRows(file, { fields: classDefinitionsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 109;
+export const calculatedFieldCount = 110;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 7, fields: __meta__FieldTypes,
@@ -1769,10 +1781,11 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Reasoning", file: "reasoning", rulebookRows: 1, fields: reasoningFieldTypes,
-        columns: { reasoning_id: "ReasoningId", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", subproperty_is_on: "SubpropertyIsOn", chain_is_on: "ChainIsOn", transitive_is_on: "TransitiveIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", disjoint_is_on: "DisjointIsOn", attends_is_in: "AttendsIsIn", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_child_of_is_in: "IsChildOfIsIn", is_classmate_of_is_in: "IsClassmateOfIsIn", is_friend_of_is_in: "IsFriendOfIsIn", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", is_sibling_of_is_in: "IsSiblingOfIsIn", is_spouse_of_is_in: "IsSpouseOfIsIn", plays_at_is_in: "PlaysAtIsIn", teaches_is_in: "TeachesIsIn", big_school_min_size: "BigSchoolMinSize", attends_links_conclusion_count: "AttendsLinksConclusionCount", attends_links_stated_count: "AttendsLinksStatedCount", individuals_conclusion_count: "IndividualsConclusionCount", individuals_stated_count: "IndividualsStatedCount", is_ancestor_of_links_conclusion_count: "IsAncestorOfLinksConclusionCount", is_ancestor_of_links_stated_count: "IsAncestorOfLinksStatedCount", is_classmate_of_links_conclusion_count: "IsClassmateOfLinksConclusionCount", is_classmate_of_links_stated_count: "IsClassmateOfLinksStatedCount", is_friend_of_links_conclusion_count: "IsFriendOfLinksConclusionCount", is_friend_of_links_stated_count: "IsFriendOfLinksStatedCount", is_grandparent_of_links_conclusion_count: "IsGrandparentOfLinksConclusionCount", is_grandparent_of_links_stated_count: "IsGrandparentOfLinksStatedCount", is_parent_of_links_conclusion_count: "IsParentOfLinksConclusionCount", is_parent_of_links_contradiction_count: "IsParentOfLinksContradictionCount", is_parent_of_links_stated_count: "IsParentOfLinksStatedCount", is_sibling_of_links_conclusion_count: "IsSiblingOfLinksConclusionCount", is_sibling_of_links_stated_count: "IsSiblingOfLinksStatedCount", is_spouse_of_links_conclusion_count: "IsSpouseOfLinksConclusionCount", is_spouse_of_links_stated_count: "IsSpouseOfLinksStatedCount", plays_at_links_conclusion_count: "PlaysAtLinksConclusionCount", plays_at_links_stated_count: "PlaysAtLinksStatedCount", teaches_links_conclusion_count: "TeachesLinksConclusionCount", teaches_links_stated_count: "TeachesLinksStatedCount", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent" },
-        stored: ["reasoning_id", "inverse_is_on", "symmetric_is_on", "subproperty_is_on", "chain_is_on", "transitive_is_on", "domain_range_is_on", "subclass_is_on", "disjoint_is_on", "attends_is_in", "is_ancestor_of_is_in", "is_child_of_is_in", "is_classmate_of_is_in", "is_friend_of_is_in", "is_grandparent_of_is_in", "is_parent_of_is_in", "is_sibling_of_is_in", "is_spouse_of_is_in", "plays_at_is_in", "teaches_is_in", "big_school_min_size"],
+        columns: { reasoning_id: "ReasoningId", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", subproperty_is_on: "SubpropertyIsOn", chain_is_on: "ChainIsOn", transitive_is_on: "TransitiveIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", disjoint_is_on: "DisjointIsOn", attends_is_in: "AttendsIsIn", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_child_of_is_in: "IsChildOfIsIn", is_classmate_of_is_in: "IsClassmateOfIsIn", is_friend_of_is_in: "IsFriendOfIsIn", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", is_sibling_of_is_in: "IsSiblingOfIsIn", is_spouse_of_is_in: "IsSpouseOfIsIn", plays_at_is_in: "PlaysAtIsIn", teaches_is_in: "TeachesIsIn", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", world_now: "WorldNow", big_school_min_size: "BigSchoolMinSize", attends_links_conclusion_count: "AttendsLinksConclusionCount", attends_links_stated_count: "AttendsLinksStatedCount", individuals_conclusion_count: "IndividualsConclusionCount", individuals_stated_count: "IndividualsStatedCount", is_ancestor_of_links_conclusion_count: "IsAncestorOfLinksConclusionCount", is_ancestor_of_links_stated_count: "IsAncestorOfLinksStatedCount", is_classmate_of_links_conclusion_count: "IsClassmateOfLinksConclusionCount", is_classmate_of_links_stated_count: "IsClassmateOfLinksStatedCount", is_friend_of_links_conclusion_count: "IsFriendOfLinksConclusionCount", is_friend_of_links_stated_count: "IsFriendOfLinksStatedCount", is_grandparent_of_links_conclusion_count: "IsGrandparentOfLinksConclusionCount", is_grandparent_of_links_stated_count: "IsGrandparentOfLinksStatedCount", is_parent_of_links_conclusion_count: "IsParentOfLinksConclusionCount", is_parent_of_links_contradiction_count: "IsParentOfLinksContradictionCount", is_parent_of_links_stated_count: "IsParentOfLinksStatedCount", is_sibling_of_links_conclusion_count: "IsSiblingOfLinksConclusionCount", is_sibling_of_links_stated_count: "IsSiblingOfLinksStatedCount", is_spouse_of_links_conclusion_count: "IsSpouseOfLinksConclusionCount", is_spouse_of_links_stated_count: "IsSpouseOfLinksStatedCount", plays_at_links_conclusion_count: "PlaysAtLinksConclusionCount", plays_at_links_stated_count: "PlaysAtLinksStatedCount", teaches_links_conclusion_count: "TeachesLinksConclusionCount", teaches_links_stated_count: "TeachesLinksStatedCount", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent" },
+        stored: ["reasoning_id", "inverse_is_on", "symmetric_is_on", "subproperty_is_on", "chain_is_on", "transitive_is_on", "domain_range_is_on", "subclass_is_on", "disjoint_is_on", "attends_is_in", "is_ancestor_of_is_in", "is_child_of_is_in", "is_classmate_of_is_in", "is_friend_of_is_in", "is_grandparent_of_is_in", "is_parent_of_is_in", "is_sibling_of_is_in", "is_spouse_of_is_in", "plays_at_is_in", "teaches_is_in", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed", "big_school_min_size"],
         compute: (row) => computeReasoning(row),
         calcs: [
+            { field: "world_now", deps: ["clock_instant", "clock_is_running", "clock_set_at", "clock_speed"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "world_now", () => { tc.world_now = calcReasoningWorldNow(tc); }) },
             { field: "count_of_stated_facts", deps: ["attends_links_stated_count", "individuals_stated_count", "is_ancestor_of_links_stated_count", "is_classmate_of_links_stated_count", "is_friend_of_links_stated_count", "is_grandparent_of_links_stated_count", "is_parent_of_links_stated_count", "is_sibling_of_links_stated_count", "is_spouse_of_links_stated_count", "plays_at_links_stated_count", "teaches_links_stated_count"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_stated_facts", () => { tc.count_of_stated_facts = calcReasoningCountOfStatedFacts(tc); }) },
             { field: "count_of_conclusions", deps: ["attends_links_conclusion_count", "individuals_conclusion_count", "is_ancestor_of_links_conclusion_count", "is_classmate_of_links_conclusion_count", "is_friend_of_links_conclusion_count", "is_grandparent_of_links_conclusion_count", "is_parent_of_links_conclusion_count", "is_sibling_of_links_conclusion_count", "is_spouse_of_links_conclusion_count", "plays_at_links_conclusion_count", "teaches_links_conclusion_count"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc); }) },
             { field: "count_of_contradictions", deps: ["is_parent_of_links_contradiction_count"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_contradictions", () => { tc.count_of_contradictions = calcReasoningCountOfContradictions(tc); }) },

@@ -704,7 +704,7 @@
       html: `<li data-light="fact:${esc(factId(sid, property, oid ?? value))}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : String(value), sid, oid)}</li>` });
     const stated = [...F.facts.filter((f) => f.state === 'stated').map((f) => said(f.s, f.p.Wording, null, f.p.Property, f.o)),
       ...V.isA.filter((m) => m.stated).map((m) => said(String(m.individual), isA.Label, classLabel(m.class), isA.PropertyId)),
-      ...V.values.filter((v) => isDefined(v.property)).map((v) => said(String(v.individual), v.words, v.value, v.property))].sort(alpha).map((x) => x.html);
+      ...V.values.filter((v) => isDefined(v.property) && !v.derived).map((v) => said(String(v.individual), v.words, v.value, v.property))].sort(alpha).map((x) => x.html);   // (a derived value is worked out, never stated)
     $('stated-title').hidden = $('stated').hidden = !stated.length;
     $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;

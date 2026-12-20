@@ -777,7 +777,7 @@ def _jdn_sparql(d: str) -> str:
             f'+ FLOOR({y} / 400) - 32045)')
 
 
-_DATE_FUNCS = {'TODAY', 'NOW', 'DATE', 'DATEVALUE'}
+_DATE_FUNCS = {'TODAY', 'NOW', 'DATE', 'DATEVALUE', 'DATEADD'}
 
 
 def _is_date_expr(node: ExprNode, field_types: Optional[Dict[str, str]]) -> bool:
@@ -1088,6 +1088,48 @@ def compile_to_sparql(expr: ExprNode, field_bindings: Dict[str, str] = None,
                 raise ValueError("ISBLANK requires 1 argument")
             arg = compile_to_sparql(expr.args[0], field_bindings, field_types)
             return f'(!BOUND({arg}) || STR({arg}) = "")'
+
+        if expr.name == 'DATEADD':
+            # DATEADD(x, n, unit): (x)::timestamptz + n * INTERVAL '1 unit', as the oracle computes it (and erb_dateadd).
+            # Seconds to weeks are an xsd:dayTimeDuration of n times the unit's seconds moving the instant (the zone
+            # is fixed, so the wall clock moves the same); months and years an xsd:yearMonthDuration of whole months,
+            # which SPARQL adds on the calendar, a day past a month's end landing on its last day. A blank date or count
+            # is an unbound value: blank. (Until 2026-12-20 DATEADD was "Unknown function" here, and every field that
+            # read one, a ride's end time and the world's own clock, was left with no rule.)
+            if len(expr.args) != 3:
+                raise ValueError("DATEADD requires 3 arguments (date, count, unit)")
+            unit_node = expr.args[2]
+            if not isinstance(unit_node, LiteralString):
+                raise ValueError("DATEADD unit must be a string literal")
+            unit = unit_node.value.strip().lower()
+            if unit.endswith('s') and unit[:-1] in ('second', 'minute', 'hour', 'day', 'week', 'month', 'year'):
+                unit = unit[:-1]
+            date = compile_to_sparql(expr.args[0], field_bindings, field_types)
+            count = compile_to_sparql(expr.args[1], field_bindings, field_types)
+            if unit in ('month', 'year'):
+                months = f'xsd:integer(xsd:decimal(STR(({count}) * {12 if unit == "year" else 1})))'      # (through its text: see below)
+                back = (f'STRDT(CONCAT(IF({months} > 0, "-", ""), "P", STR(ABS({months})), "M"), '
+                        f'xsd:yearMonthDuration)')
+                return f'({date} - {back})'
+            seconds = {'second': 1, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800}.get(unit)
+            if seconds is None:
+                raise ValueError(f"DATEADD unit not supported: {unit_node.value} (second, minute, hour, day, week, month or year)")
+            # The duration's seconds are written as text from WHOLE MICROSECONDS (the precision of an xsd:dayTimeDuration
+            # here, and of Postgres's interval), and the count is read through its own text: pyoxigraph 0.5.13 casts a double
+            # to a decimal or an integer inexactly (xsd:decimal(-3735.0e0) is -3735.000000000000262144, xsd:integer(1000000.0e0)
+            # is 999999) and divides decimals inexactly (1500000 / 1000000 is 1.499999), so the world's clock, whose count is a
+            # whole number of the double type (ROUND(x, 0) scales by a double), landed a microsecond off at some instants
+            # (10:57:44.999999 where the other engines said 10:57:45; 2026-12-20). STR of a number is its plain digits, which
+            # xsd:decimal reads exactly, and decimal arithmetic is exact. The integer's digits get a point six from the end:
+            # 1500000 is "1.500000", 7 is "0.000007".
+            micro = f'STR(xsd:integer(ROUND(xsd:decimal(STR(ABS({count}))) * {seconds * 1000000})))'
+            padded = f'IF(STRLEN({micro}) < 7, CONCAT(SUBSTR("0000000", 1, 7 - STRLEN({micro})), {micro}), {micro})'
+            text = f'CONCAT(SUBSTR({padded}, 1, STRLEN({padded}) - 6), ".", SUBSTR({padded}, STRLEN({padded}) - 5))'
+            # (taken off as its negative: pyoxigraph 0.5.13 answers no value for some date + duration it folds as
+            # constants, and answers every subtraction; _date_sparql does the same)
+            back = (f'STRDT(CONCAT(IF(({count}) > 0, "-", ""), "PT", {text}, "S"), '
+                    f'xsd:dayTimeDuration)')
+            return f'({date} - {back})'
 
         if expr.name == 'DATETIME_DIFF':
             # DATETIME_DIFF(end, start, unit) -> whole units between two dates.
@@ -1468,13 +1510,18 @@ def compile_to_sparql(expr: ExprNode, field_bindings: Dict[str, str] = None,
             if len(expr.args) not in (1, 2):
                 raise ValueError("ROUND requires 1 or 2 arguments")
             num = compile_to_sparql(expr.args[0], field_bindings, field_types)
+            # Half away from zero, as Postgres, the compiler and every other engine round (-1867.5 is -1868): SPARQL's
+            # ROUND takes a half toward positive infinity (-1867), so a negative half is rounded as its positive and
+            # negated. (Until 2026-12-20 a world clock set ahead of the time outside it, running at half speed, read a
+            # second later on the rules than on every other engine.)
+            away = lambda x: f'IF(({x}) < 0, -ROUND(-({x})), ROUND({x}))'   # noqa: E731
             if len(expr.args) == 1:
-                return f'ROUND({num})'
+                return away(num)
             digits = compile_to_sparql(expr.args[1], field_bindings, field_types)
             # Scale by 10^digits, round, unscale. CONCAT("1e", d) -> "1e2" etc.,
             # typed as xsd:double so SPARQL treats it as a number.
             scale = f'STRDT(CONCAT("1e", STR({digits})), xsd:double)'
-            return f'(ROUND({num} * {scale}) / {scale})'
+            return f'({away(f"{num} * {scale}")} / {scale})'
 
         if expr.name == 'ROUNDUP':
             # ROUNDUP(x, d) as the oracle's CEIL(x * 10^d) / 10^d.
@@ -5247,6 +5294,12 @@ def main():
     # Which triples are a closure's edges. They are no field's own property, so without this
     # a consumer that writes individuals from rows has no way to write them.
     manifest['closures'] = closures_for_manifest(tables)
+    # How NOW() reads the clock: pinned when the rules were built (-p formula_now), or the runner's own now, which a
+    # runner pins at run time (FORMULA_NOW, as every other engine reads it) by writing that instant, in this zone, for
+    # each NOW() of the rules. Until 2026-12-20 a run could not pin the rules, so a value that reads the clock agreed
+    # with the other engines only on the day it was built with the pin.
+    manifest['now'] = {'pinnedAt': normalize_datetime_text(DEMO_NOW_DATETIME) if DEMO_NOW_DATETIME else None,
+                       'timezone': ERB_PARAMS['erbTimezone']}
     absence = manifest['conclusionsFromAbsence']
     print(f"Conclusions from absence: {absence['fromAbsence']} of {absence['derivedFields']} derived fields "
           f"rest on a count, a rollup or a blank test"

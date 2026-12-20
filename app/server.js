@@ -1215,7 +1215,9 @@ const discuss = createDiscuss({
           rules: [...page.rules, ...page.addedRules].map((r) => ({ id: r.rule_id, name: r.label, on: r.is_enabled, says: r.explanation })),
           concluded: [...t.links.filter((l) => l.concluded && !l.stated).map((l) => `${l.subject}|${l.property}|${l.object}`), ...t.isA.filter((m) => m.concluded && !m.stated).map((m) => `${m.individual}|isA|${m.class}`)],
           contradictions: t.checks.map((c) => `${c.kind}: ${c.subject} ${c.terms}${c.object == null ? '' : ` ${c.object}`}`),
-          properties: ws.rows('Properties').map((p) => ({ id: p.PropertyId, label: p.Label, holds: p.PropertyKind === 'datatype' ? 'a value' : 'a link to another individual' })),
+          properties: ws.rows('Properties').map((p) => ({ id: p.PropertyId, label: p.Label, holds: p.PropertyKind === 'datatype' ? 'a value' : 'a link to another individual', ...(p.ValueFormula ? { worked_out_by: p.ValueFormula } : {}) })),
+          derived_values: t.values.filter((v) => v.derived).map((v) => ({ individual: v.individual, property: v.property, value: v.value })),
+          clock: t.clock ? { now: t.clock.now, running: t.clock.running, speed: t.clock.speed } : null,
           settings: townSettings().map((x) => ({ name: x.field, says: x.says, value: t.world[x.field] })),
         });
       },
@@ -1262,6 +1264,19 @@ const discuss = createDiscuss({
           IsUserAddable: true, HasOneCurrentValue: type !== 'link', IsSymmetric: symmetric === true, IsTransitive: transitive === true, IsOutOfOntology: false, IsCarried: false,
           DomainClass: domain ? domain.ThingId : null, RangeClass: ended ? ended.ThingId : null, InputName: label } }]);
         return `Added the property ${id} ("${label}")${domain ? `, said of a ${domain.Label}` : ''}: state facts with it using the id ${id}${symmetric || transitive ? ', and switch its rule on to see what it concludes' : ''}`;
+      }),
+      // A value worked out by a formula, the pages' own change (changeTown, op derive): refused with the platform's reason when the town's tables
+      // cannot compute it (a name that is no value or link, a value along a link that is no number, values that read each other).
+      addDerivedValue: ({ label, formula, type, applies_to }) => write(async () => {
+        await changeTown(req, [{ op: 'derive', label, formula, datatype: type, of: applies_to }]);
+        const made = ws.rows('Properties').find((p) => p.Label === String(label).trim() && p.ValueFormula);
+        return `Added the derived value ${made.PropertyId} ("${made.Label}") = ${made.ValueFormula}: the town works it out for everybody it applies to; read it with describe_town, and define a class with it (ClassDefinitions, OnProperty ${made.PropertyId}, HasValue) to conclude who has it`;
+      }),
+      // The world's own clock, the clock's own change (changeTown, op clock).
+      setClock: ({ running, speed, at, by }) => write(async () => {
+        await changeTown(req, [{ op: 'clock', running, speed, at, by }]);
+        const c = (await townNow(req)).clock;
+        return `The world's clock reads ${c.now}, ${c.running ? `running at ${c.speed} times as fast as outside` : 'stopped'}`;
       }),
       setSetting: ({ name, value }) => write(async () => {
         const setting = townSettings().find((x) => x.field === name);
@@ -1406,6 +1421,8 @@ async function townNow(req) {
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
     picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
     texts: townTexts(),
+    // (the world's own clock, as the engine computed it: its now (WorldNow) at the instant `at` outside it, and its fields)
+    clock: facts.clock,
     engine: facts.by, ms: facts.ms,
     // (each engine's name as the pages show it: what a page says while one of them computes the town, v2/computing.js)
     engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
@@ -1413,6 +1430,8 @@ async function townNow(req) {
   };
 }
 app.get('/api/town', route(async (req) => { await takeFiles(engineOf(req)); return townNow(req); }));
+// The world's clock alone (what the clock on every page's band reads every few seconds): the engine's WorldNow at the instant `at`, and the clock's fields.
+app.get('/api/town/clock', route(async (req) => ({ clock: (await tablesEngine.facts(engineOf(req), engineIdOf(req))).clock })));
 // A change to the town, said as what it is: a fact stated or taken back, a rule or a kind of fact switched, a value of the one
 // world row set. Each is the stored rulebook's own operation (the ones her page's Add fact form and rule switches use), all of
 // a request in one write, so it is undone and saved like any other change.
@@ -1420,6 +1439,8 @@ app.get('/api/town', route(async (req) => { await takeFiles(engineOf(req)); retu
 //   { op: 'state' | 'unstate', subject, property, value }       a value
 //   { op: 'rule', rule, on }    { op: 'property', property, on }    { op: 'set', values: { <a field of the world row>: value } }
 //   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
+//   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
+//   { op: 'derive', label, formula, datatype?, of? }    a value worked out by a formula in the ontology's own names (towns/README.md)
 // What a page may set on the world row is what rows say it may: a street feature's switch, a defined class's switch and the
 // setting it reads, and the street's own settings (__meta__ street-settings).
 const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
@@ -1537,11 +1558,55 @@ async function changeTown(req, ops) {
       if (ws.get('Portraits', key)) ws.patch('Portraits', key, { Image: image });
       else ws.insert('Portraits', { PortraitId: key, DisplayName: ws.need('Things', id).Label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
       ws.patch('Things', id, { Portrait: key });
+    } else if (op.op === 'clock') {
+      // The world's clock (Graphs ClockInstant, ClockSetAt, ClockIsRunning, ClockSpeed): its time now is what the engine computed it to be
+      // (the tables' WorldNow, at the instant `at` of that look), so stopping it, running it or changing its speed keeps the time where it
+      // is, from that same instant on. `at` sets it to another time of the world's (winding it back puts riders back on their rides).
+      // Nothing here works the world's now out: it is WorldNow's formula, computed by every engine alike.
+      const clock = (await tablesEngine.facts(engine, engineIdOf(req))).clock;
+      if (!clock) throw new Error("This town has no clock: its world row (Graphs) has no ClockInstant, ClockSetAt, ClockIsRunning and ClockSpeed");
+      const values = { ClockInstant: clock.now ?? clock.instant, ClockSetAt: clock.at ?? new Date(Math.floor(Date.now() / 1000) * 1000).toISOString() };
+      if (op.at != null) {
+        const at = new Date(String(op.at));
+        if (Number.isNaN(at.getTime())) throw new Error(`${JSON.stringify(op.at)} is no time to set the clock to (an ISO-8601 instant, such as 2026-12-20T15:30:00Z)`);
+        values.ClockInstant = new Date(Math.floor(at.getTime() / 1000) * 1000).toISOString();
+      }
+      if (op.by != null) {
+        const by = Number(op.by);
+        if (!Number.isFinite(by)) throw new Error(`The clock is wound on or back by a number of seconds, not ${JSON.stringify(op.by)}`);
+        values.ClockInstant = new Date(Date.parse(values.ClockInstant) + Math.round(by) * 1000).toISOString();
+      }
+      if (op.running != null) values.ClockIsRunning = op.running === true;
+      if (op.speed != null) {
+        const speed = Number(op.speed);
+        if (!Number.isFinite(speed) || speed <= 0 || speed > 1000) throw new Error(`The clock's speed is a number above 0 (1: as fast as outside; 10: ten times as fast), not ${JSON.stringify(op.speed)}`);
+        values.ClockSpeed = speed;
+      }
+      ws.patch('Graphs', worldRow()[ws.table('Graphs').key], values);
+    } else if (op.op === 'derive') {
+      // A value worked out by a formula (Properties.ValueFormula), a kind of fact like any other: a Properties row the ontology form holds as it
+      // holds every value property, added through the rails' own rowAdd, and the town's own (IsCarried), so it goes out with the town's file.
+      // The formula names the ontology's values and links ({{heightCm}}, {{isRiding.rideSeconds}}, SUM/MIN/MAX/COUNT, NOW()); the platform writes
+      // it as the tables' formulas, and a formula it cannot compute is refused in words with the whole change (the write computes the town).
+      const label = String(op.label ?? '').trim(), formula = String(op.formula ?? '').trim();
+      if (!label || !formula) throw new Error('A derived value needs a name (label) and a formula');
+      const datatypes = { number: 'xsd:decimal', integer: 'xsd:integer', text: 'xsd:string', string: 'xsd:string', boolean: 'xsd:boolean', datetime: 'xsd:dateTime', time: 'xsd:dateTime' };
+      const datatype = datatypes[String(op.datatype ?? 'number').toLowerCase()];
+      if (!datatype) throw new Error(`A derived value is ${Object.keys(datatypes).join(', ')}, not ${JSON.stringify(op.datatype)}`);
+      const id = op.id ? String(op.id) : label.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toLowerCase());
+      if (!/^[A-Za-z][A-Za-z0-9]*$/.test(id)) throw new Error(`"${label}" gives no name a property can have: use letters and digits`);
+      if (ws.get('Properties', id)) throw new Error(`The town has a kind of fact ${id} already`);
+      const domain = op.of == null ? null : (explainer.classSaid(op.of)?.ThingId ?? (() => { throw new Error(`"${op.of}" is not a class of this town`); })());
+      const blank = Object.fromEntries(ws.table('Properties').stored.map((f) => [f, null]));
+      await rowAdd(engine, 'Properties', { ...blank, PropertyId: id, Label: label, PropertyKind: 'datatype', Datatype: datatype, IsUserAddable: false, HasOneCurrentValue: true,
+        IsSymmetric: false, IsTransitive: false, IsOutOfOntology: false, IsCarried: true, DomainClass: domain, ValueFormula: formula.startsWith('=') ? formula : `=${formula}`,
+        SortOrder: Math.max(0, ...ws.rows('Properties').map((r) => Number(r.SortOrder) || 0)) + 1 }, next);
+      next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
     } else if (op.op === 'leave') {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, join, class, rename, portrait, picture, leave, or add, change, remove (a row of one of the ontology's tables)`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, clock, derive, join, class, rename, portrait, picture, leave, or add, change, remove (a row of one of the ontology's tables)`);
   }
 }
 app.post('/api/town/edit', route((req) => write(async () => { await changeTown(req, req.body?.ops); return { view: await townNow(req) }; })));

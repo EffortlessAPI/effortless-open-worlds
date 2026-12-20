@@ -523,6 +523,30 @@ effortless-towns:clientVisible a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "ClientVisible" .
 
+effortless-towns:clockInstant a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Graphs ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "ClockInstant" ;
+    rdfs:comment "The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it." .
+
+effortless-towns:clockIsRunning a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Graphs ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "ClockIsRunning" ;
+    rdfs:comment "Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it." .
+
+effortless-towns:clockSetAt a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Graphs ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "ClockSetAt" ;
+    rdfs:comment "The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)." .
+
+effortless-towns:clockSpeed a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Graphs ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "ClockSpeed" ;
+    rdfs:comment "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)." .
+
 effortless-towns:compareOp a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:ClassDefinitions ;
     rdfs:range xsd:string ;
@@ -2666,6 +2690,12 @@ effortless-towns:unitsTotal a owl:DatatypeProperty ;
 effortless-towns:userSourceText a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "UserSourceText" .
+
+effortless-towns:valueFormula a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:Properties ;
+    rdfs:range xsd:string ;
+    rdfs:label "ValueFormula" ;
+    rdfs:comment "A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it." .
 
 effortless-towns:valueNodeLabel a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Properties ;
@@ -27867,7 +27897,11 @@ effortless-towns:town a owl:NamedIndividual , effortless-towns:Graphs ;
     effortless-towns:streetSchoolBusIsOn true ;
     effortless-towns:streetEmptySchoolIsOn true ;
     effortless-towns:streetSpeed 2 ;
-    effortless-towns:streetNoteIsClosed true .
+    effortless-towns:streetNoteIsClosed true ;
+    effortless-towns:clockInstant "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
+    effortless-towns:clockSetAt "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
+    effortless-towns:clockIsRunning true ;
+    effortless-towns:clockSpeed 1 .
 
 # === Individuals: LayoutSlots ===
 
@@ -31569,6 +31603,81 @@ effortless-towns:jsonfile-heading-tables-live a owl:NamedIndividual , effortless
     erb:key "jsonfile-heading-tables-live" ;
     effortless-towns:pageTextId "jsonfile-heading-tables-live" ;
     effortless-towns:text "The town's tables, written from the rows here" .
+
+effortless-towns:clock-title a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-title" ;
+    effortless-towns:pageTextId "clock-title" ;
+    effortless-towns:text "The world's clock" .
+
+effortless-towns:clock-hint a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-hint" ;
+    effortless-towns:pageTextId "clock-hint" ;
+    effortless-towns:text "What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it." .
+
+effortless-towns:clock-none a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-none" ;
+    effortless-towns:pageTextId "clock-none" ;
+    effortless-towns:text "no clock" .
+
+effortless-towns:clock-stopped a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-stopped" ;
+    effortless-towns:pageTextId "clock-stopped" ;
+    effortless-towns:text "stopped" .
+
+effortless-towns:clock-speed a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-speed" ;
+    effortless-towns:pageTextId "clock-speed" ;
+    effortless-towns:text "Speed" .
+
+effortless-towns:clock-speed-n a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-speed-n" ;
+    effortless-towns:pageTextId "clock-speed-n" ;
+    effortless-towns:text "{n}×" .
+
+effortless-towns:clock-wind a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-wind" ;
+    effortless-towns:pageTextId "clock-wind" ;
+    effortless-towns:text "Wind" .
+
+effortless-towns:clock-step-s a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-step-s" ;
+    effortless-towns:pageTextId "clock-step-s" ;
+    effortless-towns:text "{sign}{n} s" .
+
+effortless-towns:clock-step-min a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-step-min" ;
+    effortless-towns:pageTextId "clock-step-min" ;
+    effortless-towns:text "{sign}{n} min" .
+
+effortless-towns:clock-set a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-set" ;
+    effortless-towns:pageTextId "clock-set" ;
+    effortless-towns:text "Set to" .
+
+effortless-towns:clock-set-go a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-set-go" ;
+    effortless-towns:pageTextId "clock-set-go" ;
+    effortless-towns:text "Set" .
+
+effortless-towns:clock-run a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-run" ;
+    effortless-towns:pageTextId "clock-run" ;
+    effortless-towns:text "Run" .
+
+effortless-towns:clock-stop a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-stop" ;
+    effortless-towns:pageTextId "clock-stop" ;
+    effortless-towns:text "Stop" .
+
+effortless-towns:clock-runs a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-runs" ;
+    effortless-towns:pageTextId "clock-runs" ;
+    effortless-towns:text "Running, {n}× as fast as outside the world." .
+
+effortless-towns:clock-is-stopped a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "clock-is-stopped" ;
+    effortless-towns:pageTextId "clock-is-stopped" ;
+    effortless-towns:text "Stopped: the world's time stands still, and everything worked out from it." .
 
 # === Individuals: PickGroups ===
 

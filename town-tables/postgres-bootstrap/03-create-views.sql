@@ -496,6 +496,11 @@ SELECT
   t.is_spouse_of_is_in,                                                         -- Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.plays_at_is_in,                                                             -- Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.teaches_is_in,                                                              -- Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.clock_instant,                                                              -- The world's clock: the time it showed when it was last set (paused, run, sped up or wound back).
+  t.clock_set_at,                                                               -- The time outside the world (the engine's NOW()) when the clock was last set.
+  t.clock_is_running,                                                           -- Whether the world's clock runs. Stopped, the world's now stays at ClockInstant.
+  t.clock_speed,                                                                -- How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times).
+  calc_reasoning_world_now(t.reasoning_id) AS world_now,                        -- The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it.
   t.big_school_min_size,                                                        -- A setting: the least number that makes a BigSchool.
   calc_reasoning_attends_links_conclusion_count(t.reasoning_id) AS attends_links_conclusion_count,-- How many conclusions are counted on this row, over every row of AttendsLinks.
   calc_reasoning_attends_links_stated_count(t.reasoning_id) AS attends_links_stated_count,-- How many facts this row states, over every row of AttendsLinks.

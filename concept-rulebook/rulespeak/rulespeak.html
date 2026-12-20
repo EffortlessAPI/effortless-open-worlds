@@ -1526,6 +1526,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1598,6 +1607,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -1609,6 +1619,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1662,6 +1673,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -1673,6 +1685,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1894,6 +1907,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1964,6 +1986,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -1977,6 +2000,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -2024,6 +2048,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -2031,6 +2056,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3264,6 +3290,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -3336,6 +3371,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -3347,6 +3383,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3400,6 +3437,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -3411,6 +3449,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3632,6 +3671,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -3702,6 +3750,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -3715,6 +3764,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3762,6 +3812,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -3769,6 +3820,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5002,6 +5054,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -5074,6 +5135,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -5085,6 +5147,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5138,6 +5201,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -5149,6 +5213,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5370,6 +5435,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -5440,6 +5514,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -5453,6 +5528,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5500,6 +5576,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -5507,6 +5584,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -6740,6 +6818,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -6812,6 +6899,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -6823,6 +6911,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -6876,6 +6965,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -6887,6 +6977,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7108,6 +7199,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -7178,6 +7278,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -7191,6 +7292,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7238,6 +7340,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -7245,6 +7348,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8478,6 +8582,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -8550,6 +8663,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -8561,6 +8675,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8614,6 +8729,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -8625,6 +8741,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8846,6 +8963,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -8916,6 +9042,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -8929,6 +9056,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8976,6 +9104,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -8983,6 +9112,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10216,6 +10346,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -10288,6 +10427,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -10299,6 +10439,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10352,6 +10493,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -10363,6 +10505,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10584,6 +10727,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -10654,6 +10806,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -10667,6 +10820,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10714,6 +10868,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -10721,6 +10876,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -11954,6 +12110,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -12026,6 +12191,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -12037,6 +12203,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12090,6 +12257,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -12101,6 +12269,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12322,6 +12491,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -12392,6 +12570,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -12405,6 +12584,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12452,6 +12632,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -12459,6 +12640,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -13692,6 +13874,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -13764,6 +13955,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -13775,6 +13967,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -13828,6 +14021,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -13839,6 +14033,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14060,6 +14255,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -14130,6 +14334,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -14143,6 +14348,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14190,6 +14396,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -14197,6 +14404,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15430,6 +15638,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -15502,6 +15719,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -15513,6 +15731,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15566,6 +15785,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -15577,6 +15797,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15798,6 +16019,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -15868,6 +16098,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -15881,6 +16112,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15928,6 +16160,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -15935,6 +16168,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17168,6 +17402,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -17240,6 +17483,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -17251,6 +17495,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17304,6 +17549,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -17315,6 +17561,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17536,6 +17783,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -17606,6 +17862,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -17619,6 +17876,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17666,6 +17924,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -17673,6 +17932,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18906,6 +19166,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -18978,6 +19247,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -18989,6 +19259,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19042,6 +19313,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -19053,6 +19325,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19274,6 +19547,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -19344,6 +19626,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -19357,6 +19640,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19404,6 +19688,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -19411,6 +19696,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -20644,6 +20930,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -20716,6 +21011,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -20727,6 +21023,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -20780,6 +21077,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -20791,6 +21089,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -21012,6 +21311,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -21082,6 +21390,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -21095,6 +21404,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -21142,6 +21452,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -21149,6 +21460,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -22382,6 +22694,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -22454,6 +22775,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -22465,6 +22787,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -22518,6 +22841,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -22529,6 +22853,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -22750,6 +23075,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -22820,6 +23154,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -22833,6 +23168,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -22880,6 +23216,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -22887,6 +23224,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -24120,6 +24458,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -24192,6 +24539,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -24203,6 +24551,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -24256,6 +24605,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -24267,6 +24617,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -24488,6 +24839,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -24558,6 +24918,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -24571,6 +24932,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -24618,6 +24980,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -24625,6 +24988,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -25858,6 +26222,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -25930,6 +26303,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -25941,6 +26315,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -25994,6 +26369,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -26005,6 +26381,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -26226,6 +26603,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -26296,6 +26682,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -26309,6 +26696,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -26356,6 +26744,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -26363,6 +26752,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -27596,6 +27986,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbtables-valueformula" data-entity="ERB Table" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbtables-inverseof" data-entity="ERB Table" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -27668,6 +28067,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -27679,6 +28079,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -27732,6 +28133,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Building</td>
@@ -27743,6 +28145,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Building</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -27964,6 +28367,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: Position of this property in the current-record summary.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbfields-valueformula" data-entity="ERB Field" data-field="Value Formula">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Value Formula</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbfields-inverseof" data-entity="ERB Field" data-field="Inverse of">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -28034,6 +28446,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
+        <th>Value Formula</th>
         <th>Inverse of</th>
         <th>Sub Property of</th>
         <th>Chain First</th>
@@ -28047,6 +28460,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -28094,6 +28508,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -28101,6 +28516,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>

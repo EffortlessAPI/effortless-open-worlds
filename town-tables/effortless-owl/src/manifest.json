@@ -435,6 +435,11 @@
         "IsSpouseOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfIsIn",
         "PlaysAtIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtIsIn",
         "TeachesIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesIsIn",
+        "ClockInstant": "https://example.org/effortless-towns-with-a-rulebook-underneath#clockInstant",
+        "ClockSetAt": "https://example.org/effortless-towns-with-a-rulebook-underneath#clockSetAt",
+        "ClockIsRunning": "https://example.org/effortless-towns-with-a-rulebook-underneath#clockIsRunning",
+        "ClockSpeed": "https://example.org/effortless-towns-with-a-rulebook-underneath#clockSpeed",
+        "WorldNow": "https://example.org/effortless-towns-with-a-rulebook-underneath#worldNow",
         "BigSchoolMinSize": "https://example.org/effortless-towns-with-a-rulebook-underneath#bigSchoolMinSize",
         "AttendsLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsLinksConclusionCount",
         "AttendsLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsLinksStatedCount",
@@ -554,8 +559,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 205,
-    "fromAbsence": 120,
+    "derivedFields": 206,
+    "fromAbsence": 121,
     "neverFromAbsence": 85,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
@@ -1779,6 +1784,21 @@
         "inherits": []
       },
       {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "Reasoning.ClockInstant"
+          },
+          {
+            "kind": "blank",
+            "of": "Reasoning.ClockSetAt"
+          }
+        ],
+        "inherits": []
+      },
+      {
         "table": "TeachesLinks",
         "field": "Name",
         "restsOn": [],
@@ -1805,5 +1825,9 @@
       }
     ]
   },
-  "closures": []
+  "closures": [],
+  "now": {
+    "pinnedAt": null,
+    "timezone": "UTC"
+  }
 }

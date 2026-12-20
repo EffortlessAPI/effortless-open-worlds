@@ -90,6 +90,18 @@ export function ensurePythonPackages() {
   return packages;
 }
 
+// The instant an engine's NOW() reads, when whoever holds the rows pins it (ws.now: an ISO-8601 instant; the town's tables,
+// whose world clock reads it), by the platform's own way of handing engines a now: FORMULA_NOW for the generated runtimes and
+// the OWL rules' runner, erb.now for Postgres (orchestration/test-orchestrator.py clock_environment). Unpinned (null), an
+// engine reads its own clock. What an engine keeps between askings is kept for the rows AND the instant.
+const nowOf = (ws) => ws.now ?? null;
+function withNow(now, compute) {
+  if (now == null) return compute();
+  const was = process.env.FORMULA_NOW;
+  process.env.FORMULA_NOW = now;
+  try { return compute(); } finally { if (was === undefined) delete process.env.FORMULA_NOW; else process.env.FORMULA_NOW = was; }
+}
+
 function select(table, rows, fields, where) {
   let out = rows;
   if (where) out = out.filter((row) => Object.entries(where).every(([f, v]) => normalize(row[f], table.byName[f].datatype) === v));
@@ -179,13 +191,14 @@ class TypeScriptSdkEngine {
   }
 
   async evaluate() {
-    if (this.cache && this.cache.version === this.ws.version) return this.cache.tables;
+    const now = nowOf(this.ws);
+    if (this.cache && this.cache.version === this.ws.version && this.cache.now === now) return this.cache.tables;
     const sdk = await this.load();
     const version = this.ws.version;
     const started = performance.now();
-    const tables = this.run(sdk, this.ws.data);
+    const tables = withNow(now, () => this.run(sdk, this.ws.data));       // (evaluate() is synchronous: nothing else reads FORMULA_NOW meanwhile)
     this.lastMs = Math.round(performance.now() - started);
-    this.cache = { version, tables };
+    this.cache = { version, now, tables };
     return tables;
   }
 
@@ -240,8 +253,8 @@ class LiveSubstrateEngine {
   }
 
   evaluate() {
-    const version = this.ws.version;
-    if (this.cache && this.cache.version === version) return this.cache.promise;
+    const version = this.ws.version, now = nowOf(this.ws);
+    if (this.cache && this.cache.version === version && this.cache.now === now) return this.cache.promise;
     const promise = (async () => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-live-'));
       try {
@@ -258,7 +271,8 @@ class LiveSubstrateEngine {
         fs.writeFileSync(rowsFile, JSON.stringify(rows));
         await ensurePythonPackages();
         await runPython([path.join(liveRoot(this.repoRoot), 'orchestration/live_substrates.py'), 'evaluate',
-          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])]);
+          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])],
+          now == null ? undefined : { env: { ...pythonEnv(), FORMULA_NOW: now } });
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
         this.lastMs = result.elapsedMs;
         return result.tables;
@@ -266,7 +280,7 @@ class LiveSubstrateEngine {
         fs.rmSync(dir, { recursive: true, force: true });
       }
     })();
-    this.cache = { version, promise };
+    this.cache = { version, now, promise };
     promise.catch(() => { if (this.cache && this.cache.promise === promise) this.cache = null; });
     return promise;
   }
@@ -425,22 +439,35 @@ class PostgresEngine {
   // readings took longer than the pages wait between asking, so they piled up and a page showed a change a quarter of a minute late
   // (2026-12-13). Nothing is kept: when the reading ends it is gone, and the next asking reads the views again.
   async answers() {
-    const at = this.ws.version;
-    if (this.reading && this.reading.at === at) return this.reading.rows;
-    const rows = this.readViews();
-    this.reading = { at, rows };
+    const at = this.ws.version, now = nowOf(this.ws);
+    if (this.reading && this.reading.at === at && this.reading.now === now) return this.reading.rows;
+    const rows = this.readViews(now);
+    this.reading = { at, now, rows };
     try { return await rows; } finally { if (this.reading && this.reading.rows === rows) this.reading = null; }
   }
 
-  async readViews() {
+  async readViews(now = null) {
     await this.sync();
     const names = await this.mapping();
     const started = Date.now();
     const out = {};
-    for (const [name, table] of Object.entries(this.ws.tables)) {
-      if (!names[name]) { out[name] = null; continue; }
-      const cols = table.fields.filter(inView).map((f) => `${names[name].viewCols[f.name]} AS "${f.name}"`).join(', ');
-      out[name] = (await this.pool.query(`SELECT ${cols} FROM ${names[name].view}`)).rows;
+    const read = async (query) => {
+      for (const [name, table] of Object.entries(this.ws.tables)) {
+        if (!names[name]) { out[name] = null; continue; }
+        const cols = table.fields.filter(inView).map((f) => `${names[name].viewCols[f.name]} AS "${f.name}"`).join(', ');
+        out[name] = (await query(`SELECT ${cols} FROM ${names[name].view}`)).rows;
+      }
+    };
+    if (now == null) await read((sql) => this.pool.query(sql));
+    else {
+      // Every view of one reading at the one instant: erb.now for this transaction only (the generated SQL reads it first).
+      const client = await this.pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query("SELECT set_config('erb.now', $1, true)", [now]);
+        await read((sql) => client.query(sql));
+        await client.query('COMMIT');
+      } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e; } finally { client.release(); }
     }
     this.lastMs = Date.now() - started;
     return out;

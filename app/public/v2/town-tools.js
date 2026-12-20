@@ -42,7 +42,7 @@
     // A class the town works out is shown only while its switch (a field of the world row, named by the class's own row) is on: the pages check what is on.
     const shown = (m) => { const d = definitions.get(m.class); return !d || !d.SwitchField || world[d.SwitchField] !== false; };
     return {
-      stated: inOrder([...need(view, 'links').filter((l) => l.stated).map(link), ...need(view, 'isA').filter((m) => m.stated).map(isA), ...need(view, 'values').map(value)]),
+      stated: inOrder([...need(view, 'links').filter((l) => l.stated).map(link), ...need(view, 'isA').filter((m) => m.stated).map(isA), ...need(view, 'values').filter((v) => !v.derived).map(value)]),     // (a derived value is worked out, never stated)
       follows: inOrder([...view.links.filter((l) => !l.stated && l.concluded).map(link), ...view.isA.filter((m) => !m.stated && m.concluded && !defined(m)).map(isA)]),
       defined: inOrder(view.isA.filter((m) => !m.stated && defined(m) && shown(m)).map(isA)),
     };
