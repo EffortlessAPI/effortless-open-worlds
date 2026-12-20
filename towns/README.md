@@ -56,6 +56,10 @@ a courthouse, who teaches whom).
   which engines compute them: `administration.town.json`) as facts like any other, reasoned over by the same rules and
   shown by the same pages. The type is the file's and the rulebook's `TownTemplates.WorldType`; it is read and written in
   `app/lib/townfile.mjs` only.
+  **Every term of a world has an address in the namespace of its type**: the rulebook's `__meta__` row `type-namespaces`
+  says `Town` is `.../ns/towns#` (`towns:`) and `Administration` is `.../ns/administration#` (`admin:`); laying a world
+  (`layNamespace` in `app/lib/laytown.mjs`) sets the OWL export's namespace from it, and `tools/publish-namespace.py`
+  publishes each type's page and Turtle under `docs/ns/` of the platform repository.
 - **`id`**: lower case words joined by hyphens. **`individuals[].id`**, class ids and property ids: letters and digits
   only, starting with a letter (`BremenElementary`, `MsCarter`). Ids are what facts name; labels are what people read.
 - **`individuals`**: every person, school and other thing, in the order they are shown. `label` is the short name

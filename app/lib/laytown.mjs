@@ -45,6 +45,18 @@ export function dropOrphans(ws, tables) {
   return dropped;
 }
 
+// Every term of a world has an address in the namespace of the world's TYPE: __meta__ `type-namespaces` is { <WorldType>: { iri, prefix } }, and the
+// world row (Graphs.WorldType) says which. The three rows the OWL export reads (model_namespace, model_iri, model_prefix) are set from it each time a
+// world is laid, so a Town keeps towns: and an Administration world is exported as admin: (2026-12-19). __meta__ is no town table (townTables), so it is set here.
+export function layNamespace(ws) {
+  const row = ws.get('__meta__', 'type-namespaces');
+  if (!row) throw new Error(`${ws.hubPath}: its __meta__ has no row type-namespaces, which says the namespace of each type of world`);
+  const type = ws.rows('Graphs')[0]?.WorldType || 'Town', namespaces = JSON.parse(row.JsonValue), ns = namespaces[type];
+  if (!ns?.iri || !ns?.prefix) throw new Error(`__meta__ type-namespaces has no namespace for the world type ${type} (it has ${Object.keys(namespaces).join(', ')})`);
+  const wanted = { model_namespace: ns.iri, model_iri: ns.iri.replace(/#$/, ''), model_prefix: ns.prefix };
+  for (const [key, value] of Object.entries(wanted)) if (ws.get('__meta__', key)?.StringValue !== value) ws.patch('__meta__', key, { StringValue: value });
+}
+
 // A town laid over the rows of a workspace (ws), in memory: the same as layTown below without the files. The front lays an admin's house into its own
 // running rows this way (server.js: an admin's towns run in the site itself, and its files stay the build's). Returns what was laid.
 export function layTownInto(ws, town) {
@@ -70,6 +82,19 @@ export function layTownInto(ws, town) {
     const has = new Set(rows.Things.map((thing) => thing[t.key]));
     for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : c[f] ?? null])));
   }
+  // What a kind of fact of the platform's own says its subject and its object are (Properties.DomainClass, RangeClass) is this BUILD's wherever the
+  // town's own row names no class (owner, 2026-12-19: "Parent of should be a subclass of person", and the spouse link the same): a town saved before
+  // the platform said that whoever is a parent or a spouse is a Person is laid with it, as a town file is (townfile.mjs takes the platform's kinds of
+  // fact from the build). A class the town's row does name is the town's own say and stands; a kind of fact the town brought (IsCarried) is the town's.
+  {
+    const t = ws.table('Properties'), none = (v) => v === null || v === undefined || v === '';
+    const mine = new Map((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried !== true).map((p) => [p[t.key], p]));
+    rows.Properties = rows.Properties.map((p) => {
+      const ours = mine.get(p[t.key]);
+      if (!ours || p.IsCarried === true) return p;
+      return { ...p, DomainClass: none(p.DomainClass) ? ours.DomainClass ?? null : p.DomainClass, RangeClass: none(p.RangeClass) ? ours.RangeClass ?? null : p.RangeClass };
+    });
+  }
   // The classes a town works out (ClassDefinitions) are the platform's, as this build's file has them, with the town's OWN laid over them: a
   // definition the town wrote or changed is marked IsCarried and wins; one it did not touch is this build's, whatever the build the town was
   // saved under said (a town saved when Empty building was "a school nobody attends" is laid with today's). A copy's file may hold the last
@@ -84,6 +109,7 @@ export function layTownInto(ws, town) {
     rows.ClassDefinitions = [...laid.values()].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
   }
   ws.replaceAll(rows);
+  layNamespace(ws);
   const dropped = dropOrphans(ws, tables);
   for (const name of tables) for (const row of ws.rows(name)) ws.checkLinks(name, row);
   const candidates = syncCandidates(ws, Math.max(0, ...ws.rows('Statements').map((r) => r.SortOrder)) + 1);
