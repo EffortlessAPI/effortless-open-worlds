@@ -5453,7 +5453,21 @@
       { "TownTextId": "fair-green", "Text": "The green", "Name": "fair-green" },
       { "TownTextId": "fair-drop-ride", "Text": "Let go to put {person} on {ride}", "Name": "fair-drop-ride" },
       { "TownTextId": "fair-drop-vendor", "Text": "Let go for {person} to buy from {vendor}", "Name": "fair-drop-vendor" },
-      { "TownTextId": "fair-drop-green", "Text": "Let go to take {person} off every ride and out of every line", "Name": "fair-drop-green" }
+      { "TownTextId": "fair-drop-green", "Text": "Let go to take {person} off every ride and out of every line", "Name": "fair-drop-green" },
+      { "TownTextId": "fair-too-short", "Text": "Too short to ride", "Name": "fair-too-short" },
+      { "TownTextId": "fair-too-tall", "Text": "Too tall to ride", "Name": "fair-too-tall" },
+      { "TownTextId": "fair-too-short-title", "Text": "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride.", "Name": "fair-too-short-title" },
+      { "TownTextId": "fair-too-tall-title", "Text": "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride.", "Name": "fair-too-tall-title" },
+      { "TownTextId": "fair-max", "Text": "max {n} cm", "Name": "fair-max" },
+      { "TownTextId": "fair-ride-seconds", "Text": "{n} s", "Name": "fair-ride-seconds" },
+      { "TownTextId": "fair-ride-seconds-none", "Text": "no timer", "Name": "fair-ride-seconds-none" },
+      { "TownTextId": "fair-ride-seconds-title", "Text": "A ride on {ride} lasts {n} seconds: the ride's own setting. − and + change it.", "Name": "fair-ride-seconds-title" },
+      { "TownTextId": "fair-ride-seconds-less", "Text": "A shorter ride", "Name": "fair-ride-seconds-less" },
+      { "TownTextId": "fair-ride-seconds-more", "Text": "A longer ride", "Name": "fair-ride-seconds-more" },
+      { "TownTextId": "fair-countdown-title", "Text": "{person} is riding {ride}: {n} s to go", "Name": "fair-countdown-title" },
+      { "TownTextId": "fair-rode", "Text": "Rode {ride} ✓", "Name": "fair-rode" },
+      { "TownTextId": "fair-ridden", "Text": "Has ridden", "Name": "fair-ridden" },
+      { "TownTextId": "fair-ridden-title", "Text": "Who has ridden what: stated by the fair when a ride's time is up.", "Name": "fair-ridden-title" }
     ]
   },
   "Engines": {
