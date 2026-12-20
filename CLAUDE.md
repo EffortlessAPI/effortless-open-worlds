@@ -1,7 +1,14 @@
-# talismans-towns
+# talismans-towns (public name: effortless-open-worlds)
 
 This project follows the Effortless Rulebook (ERB) methodology. Load the
 `effortless-orchestrator` skill first, and read the repo root's `CLAUDE.md`.
+
+## The public name is effortless-open-worlds (2026-12-19)
+
+Owner, 2026-12-19: "Don't rename the repository locally or on git - but make a note of it and update the full repo to frame it as that name - not the previous one." The project is **Effortless Open Worlds**: every world is open (facts stated, rules that conclude, views that show them, engines that compute them: TypeScript, Postgres, OWL rules), and a world has a *type*. **Town** is the first type (families, schools, the street), **Administration** the second (the platform's own visualizers, widgets, stories and engines as a world, `towns/administration.town.json`). Two visualizers so far: the Street (`/v2/street/`) and the Board (`/v2/board/`, any world).
+
+- **Not renamed, on purpose**: the folder `talismans-towns`, GitHub `EffortlessAPI/talismans-towns`, the database `erb_talismans_towns`, the namespace IRI (`.../ns/towns#`, prefix `towns`), the Loops branch `effortless-loops-talismans-towns`. Paths, links and commands keep working; rename them only when the owner says so (`TOWNS-PLAN.md`, "Still carrying an old name").
+- New text, titles and docs say Effortless Open Worlds. "Town" is the word for a world of type Town, never for the platform.
 
 ## Nothing here names somebody else's town (2026-12-17)
 

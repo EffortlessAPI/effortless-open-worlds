@@ -41,6 +41,7 @@ files or in its history.
 | `talismans-southpark-ontology` | The Control Plane GVC, the effortlessapi.com project, the project's folder inside the engine's image | Control Plane and the platform; then `effortless-app.json` and `town-copy/` |
 | `southpark-town-copy`, `southpark-town-copies` | The engine's image and the service account that starts engines | Publish a renamed image (`town-copy/publish-image.sh`), a new service account and Secret |
 | `talismans-southpark` | The sign-in tenant | magiclink.effortlessapi.com |
+| `talismans-towns` (folder, GitHub repository, database `erb_talismans_towns`, namespace `.../ns/towns#`, Loops branch) | The repository's public name is `effortless-open-worlds` (owner, 2026-12-19): documents say that; nothing is renamed on disk or on GitHub yet | The owner's yes; then the repository, the folder, the database, the namespace (with `docs/ns/`) and the Loops branch together |
 | `migrations/0001` to `0004` | What was run on the live stage's database (rows of the first town among them) | With that database: a new stage would run them again |
 
 **Not done**

@@ -1,6 +1,12 @@
-# Effortless Towns
+# Effortless Open Worlds
 
-A small town kept as **one model** and shown in **ten forms**: a street where its people live their day, a graph,
+**Effortless Open Worlds** keeps a world as **one model**: facts stated, rules that draw conclusions, views that show them, and engines that compute them (TypeScript, Postgres, OWL rules), any of which can be mixed. Every world has a *type*. **Town** is the first type, and what this repository was first built around: families, schools, a street. **Administration** is the second: the platform's own catalog of visualizers, widgets, stories and engines, held as a world (`towns/administration.town.json`).
+
+> The repository's public name is `effortless-open-worlds`. Its folder, its GitHub repository, its database
+> (`erb_talismans_towns`) and its namespace still say `talismans-towns` / `towns`, and stay so until the owner says to
+> rename them. "Town" is the word for a world of type Town.
+
+The rest of this page follows the first type. A small town is kept as **one model** and shown in **ten forms**: a street where its people live their day, a graph,
 OWL, LinkML, three kinds of table, a rulebook editor, an Excel workbook and its documentation. Change anything in
 any one of them and the other nine follow.
 
@@ -53,8 +59,8 @@ Every layer is open on its own, and none of them has to know what the next one d
   a person, a place is a school or a building once it concludes that, and everything else waits in a list of
   unknowns. No fact is dropped because nothing draws it.
 
-What is not open yet: there is one visualizer, the street, and the list of things it can draw is its own. The next
-step is to make a visualizer a row too, with the kinds of fact each of its drawings needs, so the same town can be
+There are two visualizers so far: the street (`/v2/street/`) and the board (`/v2/board/`, any world, stop 2). The list of things the street can draw is its own. The next
+step is to make every visualizer a row too, with the kinds of fact each of its drawings needs, so the same town can be
 shown by several, each drawing its own part and carrying the rest.
 
 ## What else is here

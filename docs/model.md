@@ -25,7 +25,7 @@ The tables of the ontology rulebook, [`effortless-rulebook/effortless-rulebook.j
 | `StreetFeatures`, `StreetFeatureGroups` | 10, 3 | What the street can draw, a row each; its switch is a field of the one `Graphs` row, so which drawings are on is the town's |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
-| `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
+| `Stops` | 11 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
 The seed data (version 1) is a town of ten: 44 facts stated, with the Inverse, Symmetric, Property chain, Domain and range, Disjoint, Subproperty, Transitive and Subclass rules on. A
 value the page keeps one of per person (grade, role) is current when it was switched on
