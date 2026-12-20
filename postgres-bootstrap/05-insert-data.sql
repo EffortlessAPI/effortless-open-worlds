@@ -12871,6 +12871,33 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-settings-hint', 'Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view', 'How it is shown') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-take', 'Use v{from}''s street settings instead of v{into}''s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-hint', 'Which street features are drawn, how fast the day goes and whether the note is open. Left off, they stay those of v{into}, the house dropped on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-same', 'The two houses show the street the same way.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-differ', 'Different: {features}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-on', '{label} (v{number}: {state})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-part-view', 'street settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-speed', 'speed of the day') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-view-note', 'the street note') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-settings-line', 'v{number}: {rules} · relationships: {properties} · big school from {big} students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)

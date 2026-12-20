@@ -25,6 +25,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"ClassDefinitions\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
+      {"MetaKey": "version-view-fields", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "version-view-fields"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
       {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings"},
@@ -4826,6 +4827,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-drop-settings", "Text": "Settings", "Name": "home-drop-settings"},
       {"PageTextId": "home-drop-settings-take", "Text": "Use v{from}'s settings instead of v{into}'s", "Name": "home-drop-settings-take"},
       {"PageTextId": "home-drop-settings-hint", "Text": "Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on.", "Name": "home-drop-settings-hint"},
+      {"PageTextId": "home-drop-view", "Text": "How it is shown", "Name": "home-drop-view"},
+      {"PageTextId": "home-drop-view-take", "Text": "Use v{from}'s street settings instead of v{into}'s", "Name": "home-drop-view-take"},
+      {"PageTextId": "home-drop-view-hint", "Text": "Which street features are drawn, how fast the day goes and whether the note is open. Left off, they stay those of v{into}, the house dropped on.", "Name": "home-drop-view-hint"},
+      {"PageTextId": "home-drop-view-same", "Text": "The two houses show the street the same way.", "Name": "home-drop-view-same"},
+      {"PageTextId": "home-drop-view-differ", "Text": "Different: {features}", "Name": "home-drop-view-differ"},
+      {"PageTextId": "home-drop-view-on", "Text": "{label} (v{number}: {state})", "Name": "home-drop-view-on"},
+      {"PageTextId": "versions-part-view", "Text": "street settings", "Name": "versions-part-view"},
+      {"PageTextId": "home-drop-view-speed", "Text": "speed of the day", "Name": "home-drop-view-speed"},
+      {"PageTextId": "home-drop-view-note", "Text": "the street note", "Name": "home-drop-view-note"},
       {"PageTextId": "home-drop-settings-line", "Text": "v{number}: {rules} · relationships: {properties} · big school from {big} students", "Name": "home-drop-settings-line"},
       {"PageTextId": "home-drop-all", "Text": "All", "Name": "home-drop-all"},
       {"PageTextId": "home-drop-none", "Text": "None", "Name": "home-drop-none"},
@@ -88617,4 +88627,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "8e90e277506eadf1" };
+}, stamp: "d63111f6fe8097da" };

@@ -30689,6 +30689,51 @@ effortless-towns:home-drop-settings-hint a owl:NamedIndividual , effortless-town
     effortless-towns:pageTextId "home-drop-settings-hint" ;
     effortless-towns:text "Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on." .
 
+effortless-towns:home-drop-view a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view" ;
+    effortless-towns:pageTextId "home-drop-view" ;
+    effortless-towns:text "How it is shown" .
+
+effortless-towns:home-drop-view-take a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-take" ;
+    effortless-towns:pageTextId "home-drop-view-take" ;
+    effortless-towns:text "Use v{from}'s street settings instead of v{into}'s" .
+
+effortless-towns:home-drop-view-hint a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-hint" ;
+    effortless-towns:pageTextId "home-drop-view-hint" ;
+    effortless-towns:text "Which street features are drawn, how fast the day goes and whether the note is open. Left off, they stay those of v{into}, the house dropped on." .
+
+effortless-towns:home-drop-view-same a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-same" ;
+    effortless-towns:pageTextId "home-drop-view-same" ;
+    effortless-towns:text "The two houses show the street the same way." .
+
+effortless-towns:home-drop-view-differ a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-differ" ;
+    effortless-towns:pageTextId "home-drop-view-differ" ;
+    effortless-towns:text "Different: {features}" .
+
+effortless-towns:home-drop-view-on a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-on" ;
+    effortless-towns:pageTextId "home-drop-view-on" ;
+    effortless-towns:text "{label} (v{number}: {state})" .
+
+effortless-towns:versions-part-view a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "versions-part-view" ;
+    effortless-towns:pageTextId "versions-part-view" ;
+    effortless-towns:text "street settings" .
+
+effortless-towns:home-drop-view-speed a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-speed" ;
+    effortless-towns:pageTextId "home-drop-view-speed" ;
+    effortless-towns:text "speed of the day" .
+
+effortless-towns:home-drop-view-note a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "home-drop-view-note" ;
+    effortless-towns:pageTextId "home-drop-view-note" ;
+    effortless-towns:text "the street note" .
+
 effortless-towns:home-drop-settings-line a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "home-drop-settings-line" ;
     effortless-towns:pageTextId "home-drop-settings-line" ;
