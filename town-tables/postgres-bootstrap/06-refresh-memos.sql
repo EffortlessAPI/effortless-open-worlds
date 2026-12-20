@@ -8,6 +8,7 @@
 
 CREATE OR REPLACE FUNCTION erb_refresh_memos() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
+  DELETE FROM erb_memo_pending;
   DELETE FROM erb_memo_individuals_is_bandstand;
   DELETE FROM erb_memo_individuals_is_school;
   DELETE FROM erb_memo_individuals_is_student;
@@ -90,6 +91,133 @@ BEGIN
   INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_reach_count__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
   INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_holds(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_holds__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
   INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_concluded__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+END $$;
+
+CREATE OR REPLACE FUNCTION erb_refresh_memos_missing() RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_bandstand') THEN
+    INSERT INTO erb_memo_individuals_is_bandstand(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_teacher') THEN
+    INSERT INTO erb_memo_individuals_is_teacher(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_bandstand_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_bandstand_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_teacher_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_teacher_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_child_of_holds_reversed') THEN
+    INSERT INTO erb_memo_is_parent_of_links_is_child_of_holds_reversed(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_holds_reversed__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed m WHERE m.id = c.is_parent_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_parent_of_holds') THEN
+    INSERT INTO erb_memo_is_parent_of_links_is_parent_of_holds(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_holds__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_holds m WHERE m.id = c.is_parent_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_child_of_is_concluded_reversed') THEN
+    INSERT INTO erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_is_concluded_reversed__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed m WHERE m.id = c.is_parent_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_parent_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_parent_of_links_is_parent_of_is_concluded(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_is_concluded__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded m WHERE m.id = c.is_parent_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_of_links.is_spouse_of_holds') THEN
+    INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_holds(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_holds__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds m WHERE m.id = c.is_spouse_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_of_links.is_spouse_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_concluded(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded m WHERE m.id = c.is_spouse_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'attends_links.attends_holds') THEN
+    INSERT INTO erb_memo_attends_links_attends_holds(id, val) SELECT c.attends_links_id::text, calc_attends_links_attends_holds__compute(c.attends_links_id) FROM attends_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_holds m WHERE m.id = c.attends_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_school') THEN
+    INSERT INTO erb_memo_individuals_is_school(id, val) SELECT c.individual_id::text, calc_individuals_is_school__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_school m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_student') THEN
+    INSERT INTO erb_memo_individuals_is_student(id, val) SELECT c.individual_id::text, calc_individuals_is_student__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_student m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_big_school') THEN
+    INSERT INTO erb_memo_individuals_is_big_school(id, val) SELECT c.individual_id::text, calc_individuals_is_big_school__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_big_school m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_big_school_student') THEN
+    INSERT INTO erb_memo_individuals_is_big_school_student(id, val) SELECT c.individual_id::text, calc_individuals_is_big_school_student__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_big_school_student m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_building') THEN
+    INSERT INTO erb_memo_individuals_is_building(id, val) SELECT c.individual_id::text, calc_individuals_is_building__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_building m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_empty_building') THEN
+    INSERT INTO erb_memo_individuals_is_empty_building(id, val) SELECT c.individual_id::text, calc_individuals_is_empty_building__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_empty_building m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_building_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_building_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_building_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_building_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_school_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_school_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_school_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_school_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_student_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_student_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_student_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_student_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'attends_links.attends_is_concluded') THEN
+    INSERT INTO erb_memo_attends_links_attends_is_concluded(id, val) SELECT c.attends_links_id::text, calc_attends_links_attends_is_concluded__compute(c.attends_links_id) FROM attends_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_is_concluded m WHERE m.id = c.attends_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_holds') THEN
+    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_holds(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_holds__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_links.is_grandparent_of_holds') THEN
+    INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_holds(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_holds__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds m WHERE m.id = c.is_grandparent_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_links.is_grandparent_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_is_concluded__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded m WHERE m.id = c.is_grandparent_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_sibling_of_links.is_sibling_of_holds') THEN
+    INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_holds(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_holds__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_holds m WHERE m.id = c.is_sibling_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_person') THEN
+    INSERT INTO erb_memo_individuals_is_person(id, val) SELECT c.individual_id::text, calc_individuals_is_person__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_person m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_person_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_person_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_person_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_person_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_sibling_of_links.is_sibling_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_is_concluded(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_is_concluded__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded m WHERE m.id = c.is_sibling_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.holds_directly') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_holds_directly(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_holds_directly__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_classmate_of_links.is_classmate_of_holds') THEN
+    INSERT INTO erb_memo_is_classmate_of_links_is_classmate_of_holds(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_is_classmate_of_holds__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_holds m WHERE m.id = c.is_classmate_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_classmate_of_links.is_classmate_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_classmate_of_links_is_classmate_of_is_concluded(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_is_classmate_of_is_concluded__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded m WHERE m.id = c.is_classmate_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'plays_at_links.plays_at_holds') THEN
+    INSERT INTO erb_memo_plays_at_links_plays_at_holds(id, val) SELECT c.plays_at_links_id::text, calc_plays_at_links_plays_at_holds__compute(c.plays_at_links_id) FROM plays_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_holds m WHERE m.id = c.plays_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'plays_at_links.plays_at_is_concluded') THEN
+    INSERT INTO erb_memo_plays_at_links_plays_at_is_concluded(id, val) SELECT c.plays_at_links_id::text, calc_plays_at_links_plays_at_is_concluded__compute(c.plays_at_links_id) FROM plays_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_is_concluded m WHERE m.id = c.plays_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_links.teaches_holds') THEN
+    INSERT INTO erb_memo_teaches_links_teaches_holds(id, val) SELECT c.teaches_links_id::text, calc_teaches_links_teaches_holds__compute(c.teaches_links_id) FROM teaches_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_links_teaches_holds m WHERE m.id = c.teaches_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_links.teaches_is_concluded') THEN
+    INSERT INTO erb_memo_teaches_links_teaches_is_concluded(id, val) SELECT c.teaches_links_id::text, calc_teaches_links_teaches_is_concluded__compute(c.teaches_links_id) FROM teaches_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_links_teaches_is_concluded m WHERE m.id = c.teaches_links_id::text);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_is_ancestor_of_links_closure_where_holds_directly') THEN
+    DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly;
+    INSERT INTO erb_closure_is_ancestor_of_links_closure_where_holds_directly(from_id, to_id, hop_distance, is_inferred) SELECT from_id, to_id, hop_distance, is_inferred FROM vw_is_ancestor_of_links_closure_where_holds_directly__compute;
+    INSERT INTO erb_memo_filled(name) VALUES ('vw_is_ancestor_of_links_closure_where_holds_directly') ON CONFLICT DO NOTHING;
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_reach_count') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_reach_count__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_holds') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_holds(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_holds__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_concluded__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  DELETE FROM erb_memo_pending;
 END $$;
 
 SELECT erb_refresh_memos();

@@ -81,8 +81,8 @@
       "RelativePath": "/town-tables/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook.rulebook.json -p stage=dev -p database=erb_town_tables -p memo_closures=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.19.1808",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-19-1808-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.19.1935",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-19-1935-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables as a Postgres database: its tables, the vw_* views that compute every formula, and the script that loads them. The running app loads it into a database of its own when the town's tables are asked of Postgres (lib/tables-engine.mjs); no build step loads one."
     },
     {
@@ -151,8 +151,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_towns -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.19.1808",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-19-1808-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.19.1935",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-19-1935-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Postgres schema, vw_* views and seed data from the rulebook."
     },
     {

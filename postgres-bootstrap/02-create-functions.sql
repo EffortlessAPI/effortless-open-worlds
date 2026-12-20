@@ -3607,7 +3607,17 @@ RETURNS INTEGER AS $$
               ELSE calc_graphs_max_sort_order__compute(p_graph_id) END;
 $$ LANGUAGE sql STABLE;
 
-CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsql AS $$
+
+-- ============================================================================
+-- CACHED FIELDS — a write empties only the cached rows it can change.
+-- erb_memo_touch holds the keys a statement touched; erb_memo_apply() deletes, field by field in
+-- dependency order, the cached rows those keys can reach (a read in the same transaction computes a
+-- missing row); the deferred erb_refresh_memos_missing() fills the missing rows at commit.
+-- ============================================================================
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_touch (tbl TEXT NOT NULL, col TEXT NOT NULL, val TEXT NOT NULL);
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_pending (tag TEXT PRIMARY KEY);
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_dirty (id INTEGER PRIMARY KEY);
+CREATE OR REPLACE FUNCTION erb_memo_empty() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_firings_rule_enabled) THEN DELETE FROM erb_memo_firings_rule_enabled; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_statements_is_in_effect) THEN DELETE FROM erb_memo_statements_is_in_effect; END IF;
@@ -3632,81 +3642,1657 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_max_activation_seq) THEN DELETE FROM erb_memo_graphs_max_activation_seq; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_max_listed_sort_order) THEN DELETE FROM erb_memo_graphs_max_listed_sort_order; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_max_sort_order) THEN DELETE FROM erb_memo_graphs_max_sort_order; END IF;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_apply() RETURNS void LANGUAGE plpgsql AS $$
+DECLARE scan_0 boolean := false; scan_1 boolean := false; scan_2 boolean := false; scan_3 boolean := false; scan_4 boolean := false; scan_5 boolean := false; scan_6 boolean := false; scan_7 boolean := false; scan_8 boolean := false; scan_9 boolean := false; scan_10 boolean := false; scan_11 boolean := false; scan_12 boolean := false; scan_13 boolean := false; scan_14 boolean := false; scan_15 boolean := false; scan_16 boolean := false; scan_17 boolean := false; scan_18 boolean := false; scan_19 boolean := false; scan_20 boolean := false; scan_21 boolean := false; scan_22 boolean := false; scan_23 boolean := false; scan_24 boolean := false; scan_25 boolean := false; scan_26 boolean := false; scan_27 boolean := false; scan_28 boolean := false; scan_29 boolean := false; scan_30 boolean := false; scan_31 boolean := false; scan_32 boolean := false; scan_33 boolean := false; scan_34 boolean := false; scan_35 boolean := false; scan_36 boolean := false; scan_37 boolean := false; scan_38 boolean := false; scan_39 boolean := false; scan_40 boolean := false; scan_41 boolean := false; scan_42 boolean := false; scan_43 boolean := false; scan_44 boolean := false; scan_45 boolean := false; scan_46 boolean := false; scan_47 boolean := false; scan_48 boolean := false; scan_49 boolean := false; scan_50 boolean := false; scan_51 boolean := false; scan_52 boolean := false; scan_53 boolean := false; scan_54 boolean := false; scan_55 boolean := false; scan_56 boolean := false; scan_57 boolean := false; scan_58 boolean := false; scan_59 boolean := false; scan_60 boolean := false; scan_61 boolean := false; scan_62 boolean := false; scan_63 boolean := false; scan_64 boolean := false; scan_65 boolean := false; scan_66 boolean := false; scan_67 boolean := false; scan_68 boolean := false; scan_69 boolean := false; scan_70 boolean := false; scan_71 boolean := false; scan_72 boolean := false; scan_73 boolean := false; scan_74 boolean := false; scan_75 boolean := false; scan_76 boolean := false;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM erb_memo_touch) THEN RETURN; END IF;
+  -- firings.rule_enabled: narrowed to its own rows and the rows that reach a touched row: firings.(rule) -> rules
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'rules')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('firings.rule_enabled') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('firings', 'rules')) THEN
+      DELETE FROM erb_memo_firings_rule_enabled;
+    ELSE
+      IF NOT scan_0 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_0 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_0;
+        INSERT INTO erb_memo_scan_0 SELECT t.firing_id::text FROM firings t WHERE t.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id');
+        scan_0 := true;
+      END IF;
+      DELETE FROM erb_memo_firings_rule_enabled WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'firing_id');
+      DELETE FROM erb_memo_firings_rule_enabled WHERE id IN (SELECT id FROM erb_memo_scan_0);
+    END IF;
+  END IF;
+  -- statements.is_in_effect: narrowed to its own rows and the rows that reach a touched row: statements.(property) -> properties; statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('properties', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.is_in_effect') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('properties', 'statements')) THEN
+      DELETE FROM erb_memo_statements_is_in_effect;
+    ELSE
+      IF NOT scan_1 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_1 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_1;
+        INSERT INTO erb_memo_scan_1 SELECT t.statement_id::text FROM statements t WHERE t.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id');
+        scan_1 := true;
+      END IF;
+      IF NOT scan_2 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_2 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_2;
+        INSERT INTO erb_memo_scan_2 SELECT t.statement_id::text FROM statements t WHERE calc_statements_subject_property_key(t.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key');
+        scan_2 := true;
+      END IF;
+      DELETE FROM erb_memo_statements_is_in_effect WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id');
+      DELETE FROM erb_memo_statements_is_in_effect WHERE id IN (SELECT id FROM erb_memo_scan_1);
+      DELETE FROM erb_memo_statements_is_in_effect WHERE id IN (SELECT id FROM erb_memo_scan_2);
+    END IF;
+  END IF;
+  -- statements.count_of_firings_in_round1: narrowed to its own rows and the rows that reach a touched row: statements.(statement_id) -> firings; statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.count_of_firings_in_round1') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1;
+    ELSE
+      IF NOT scan_3 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_3 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_3;
+        INSERT INTO erb_memo_scan_3 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target');
+        scan_3 := true;
+      END IF;
+      IF NOT scan_4 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_4 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_4;
+        INSERT INTO erb_memo_scan_4 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'));
+        scan_4 := true;
+      END IF;
+      IF NOT scan_5 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_5 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_5;
+        INSERT INTO erb_memo_scan_5 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_5 := true;
+      END IF;
+      IF NOT scan_6 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_6 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_6;
+        INSERT INTO erb_memo_scan_6 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_6 := true;
+      END IF;
+      IF NOT scan_7 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_7 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_7;
+        INSERT INTO erb_memo_scan_7 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_7 := true;
+      END IF;
+      IF NOT scan_8 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_8 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_8;
+        INSERT INTO erb_memo_scan_8 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_8 := true;
+      END IF;
+      IF NOT scan_9 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_9 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_9;
+        INSERT INTO erb_memo_scan_9 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_9 := true;
+      END IF;
+      IF NOT scan_10 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_10 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_10;
+        INSERT INTO erb_memo_scan_10 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_10 := true;
+      END IF;
+      IF NOT scan_11 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_11 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_11;
+        INSERT INTO erb_memo_scan_11 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_11 := true;
+      END IF;
+      IF NOT scan_12 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_12 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_12;
+        INSERT INTO erb_memo_scan_12 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_12 := true;
+      END IF;
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id');
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_3);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_4);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_5);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_6);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_7);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_8);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_9);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_10);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_11);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round1 WHERE id IN (SELECT id FROM erb_memo_scan_12);
+    END IF;
+  END IF;
+  -- statements.count_of_firings_in_round2: narrowed to its own rows and the rows that reach a touched row: statements.(statement_id) -> firings; statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.count_of_firings_in_round2') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2;
+    ELSE
+      IF NOT scan_3 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_3 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_3;
+        INSERT INTO erb_memo_scan_3 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target');
+        scan_3 := true;
+      END IF;
+      IF NOT scan_4 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_4 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_4;
+        INSERT INTO erb_memo_scan_4 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'));
+        scan_4 := true;
+      END IF;
+      IF NOT scan_5 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_5 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_5;
+        INSERT INTO erb_memo_scan_5 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_5 := true;
+      END IF;
+      IF NOT scan_6 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_6 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_6;
+        INSERT INTO erb_memo_scan_6 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_6 := true;
+      END IF;
+      IF NOT scan_7 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_7 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_7;
+        INSERT INTO erb_memo_scan_7 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_7 := true;
+      END IF;
+      IF NOT scan_8 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_8 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_8;
+        INSERT INTO erb_memo_scan_8 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_8 := true;
+      END IF;
+      IF NOT scan_9 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_9 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_9;
+        INSERT INTO erb_memo_scan_9 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_9 := true;
+      END IF;
+      IF NOT scan_13 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_13 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_13;
+        INSERT INTO erb_memo_scan_13 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')));
+        scan_13 := true;
+      END IF;
+      IF NOT scan_14 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_14 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_14;
+        INSERT INTO erb_memo_scan_14 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))));
+        scan_14 := true;
+      END IF;
+      IF NOT scan_15 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_15 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_15;
+        INSERT INTO erb_memo_scan_15 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_15 := true;
+      END IF;
+      IF NOT scan_16 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_16 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_16;
+        INSERT INTO erb_memo_scan_16 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_16 := true;
+      END IF;
+      IF NOT scan_17 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_17 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_17;
+        INSERT INTO erb_memo_scan_17 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_17 := true;
+      END IF;
+      IF NOT scan_18 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_18 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_18;
+        INSERT INTO erb_memo_scan_18 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_18 := true;
+      END IF;
+      IF NOT scan_19 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_19 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_19;
+        INSERT INTO erb_memo_scan_19 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_19 := true;
+      END IF;
+      IF NOT scan_20 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_20 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_20;
+        INSERT INTO erb_memo_scan_20 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_20 := true;
+      END IF;
+      IF NOT scan_21 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_21 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_21;
+        INSERT INTO erb_memo_scan_21 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_21 := true;
+      END IF;
+      IF NOT scan_22 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_22 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_22;
+        INSERT INTO erb_memo_scan_22 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_22 := true;
+      END IF;
+      IF NOT scan_10 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_10 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_10;
+        INSERT INTO erb_memo_scan_10 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_10 := true;
+      END IF;
+      IF NOT scan_11 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_11 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_11;
+        INSERT INTO erb_memo_scan_11 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_11 := true;
+      END IF;
+      IF NOT scan_12 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_12 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_12;
+        INSERT INTO erb_memo_scan_12 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_12 := true;
+      END IF;
+      IF NOT scan_23 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_23 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_23;
+        INSERT INTO erb_memo_scan_23 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')));
+        scan_23 := true;
+      END IF;
+      IF NOT scan_24 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_24 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_24;
+        INSERT INTO erb_memo_scan_24 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))));
+        scan_24 := true;
+      END IF;
+      IF NOT scan_25 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_25 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_25;
+        INSERT INTO erb_memo_scan_25 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_25 := true;
+      END IF;
+      IF NOT scan_26 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_26 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_26;
+        INSERT INTO erb_memo_scan_26 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_26 := true;
+      END IF;
+      IF NOT scan_27 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_27 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_27;
+        INSERT INTO erb_memo_scan_27 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_27 := true;
+      END IF;
+      IF NOT scan_28 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_28 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_28;
+        INSERT INTO erb_memo_scan_28 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_28 := true;
+      END IF;
+      IF NOT scan_29 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_29;
+        INSERT INTO erb_memo_scan_29 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_29 := true;
+      END IF;
+      IF NOT scan_30 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_30 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_30;
+        INSERT INTO erb_memo_scan_30 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_30 := true;
+      END IF;
+      IF NOT scan_31 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_31 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_31;
+        INSERT INTO erb_memo_scan_31 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_31 := true;
+      END IF;
+      IF NOT scan_32 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_32 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_32;
+        INSERT INTO erb_memo_scan_32 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_32 := true;
+      END IF;
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id');
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_3);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_4);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_5);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_6);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_7);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_8);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_9);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_13);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_14);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_15);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_16);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_17);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_18);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_19);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_20);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_21);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_22);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_10);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_11);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_12);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_23);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_24);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_25);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_26);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_27);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_28);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_30);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_31);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round2 WHERE id IN (SELECT id FROM erb_memo_scan_32);
+    END IF;
+  END IF;
+  -- statements.count_of_firings_in_round3: narrowed to its own rows and the rows that reach a touched row: statements.(statement_id) -> firings; statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.count_of_firings_in_round3') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3;
+    ELSE
+      IF NOT scan_3 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_3 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_3;
+        INSERT INTO erb_memo_scan_3 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target');
+        scan_3 := true;
+      END IF;
+      IF NOT scan_4 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_4 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_4;
+        INSERT INTO erb_memo_scan_4 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'));
+        scan_4 := true;
+      END IF;
+      IF NOT scan_5 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_5 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_5;
+        INSERT INTO erb_memo_scan_5 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_5 := true;
+      END IF;
+      IF NOT scan_6 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_6 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_6;
+        INSERT INTO erb_memo_scan_6 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_6 := true;
+      END IF;
+      IF NOT scan_7 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_7 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_7;
+        INSERT INTO erb_memo_scan_7 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_7 := true;
+      END IF;
+      IF NOT scan_8 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_8 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_8;
+        INSERT INTO erb_memo_scan_8 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_8 := true;
+      END IF;
+      IF NOT scan_9 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_9 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_9;
+        INSERT INTO erb_memo_scan_9 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_9 := true;
+      END IF;
+      IF NOT scan_13 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_13 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_13;
+        INSERT INTO erb_memo_scan_13 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')));
+        scan_13 := true;
+      END IF;
+      IF NOT scan_14 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_14 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_14;
+        INSERT INTO erb_memo_scan_14 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))));
+        scan_14 := true;
+      END IF;
+      IF NOT scan_15 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_15 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_15;
+        INSERT INTO erb_memo_scan_15 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_15 := true;
+      END IF;
+      IF NOT scan_16 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_16 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_16;
+        INSERT INTO erb_memo_scan_16 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_16 := true;
+      END IF;
+      IF NOT scan_17 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_17 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_17;
+        INSERT INTO erb_memo_scan_17 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_17 := true;
+      END IF;
+      IF NOT scan_18 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_18 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_18;
+        INSERT INTO erb_memo_scan_18 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_18 := true;
+      END IF;
+      IF NOT scan_19 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_19 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_19;
+        INSERT INTO erb_memo_scan_19 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_19 := true;
+      END IF;
+      IF NOT scan_33 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_33 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_33;
+        INSERT INTO erb_memo_scan_33 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')))));
+        scan_33 := true;
+      END IF;
+      IF NOT scan_34 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_34 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_34;
+        INSERT INTO erb_memo_scan_34 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))))));
+        scan_34 := true;
+      END IF;
+      IF NOT scan_35 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_35 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_35;
+        INSERT INTO erb_memo_scan_35 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_35 := true;
+      END IF;
+      IF NOT scan_36 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_36;
+        INSERT INTO erb_memo_scan_36 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_36 := true;
+      END IF;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_37 := true;
+      END IF;
+      IF NOT scan_38 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_38 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_38;
+        INSERT INTO erb_memo_scan_38 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_38 := true;
+      END IF;
+      IF NOT scan_39 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_39 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_39;
+        INSERT INTO erb_memo_scan_39 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_39 := true;
+      END IF;
+      IF NOT scan_40 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_40 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_40;
+        INSERT INTO erb_memo_scan_40 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_40 := true;
+      END IF;
+      IF NOT scan_41 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_41 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_41;
+        INSERT INTO erb_memo_scan_41 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_41 := true;
+      END IF;
+      IF NOT scan_42 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_42 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_42;
+        INSERT INTO erb_memo_scan_42 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_42 := true;
+      END IF;
+      IF NOT scan_20 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_20 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_20;
+        INSERT INTO erb_memo_scan_20 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_20 := true;
+      END IF;
+      IF NOT scan_21 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_21 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_21;
+        INSERT INTO erb_memo_scan_21 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_21 := true;
+      END IF;
+      IF NOT scan_22 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_22 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_22;
+        INSERT INTO erb_memo_scan_22 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_22 := true;
+      END IF;
+      IF NOT scan_43 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_43 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_43;
+        INSERT INTO erb_memo_scan_43 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')))));
+        scan_43 := true;
+      END IF;
+      IF NOT scan_44 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_44;
+        INSERT INTO erb_memo_scan_44 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))))));
+        scan_44 := true;
+      END IF;
+      IF NOT scan_45 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_45 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_45;
+        INSERT INTO erb_memo_scan_45 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_45 := true;
+      END IF;
+      IF NOT scan_46 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_46 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_46;
+        INSERT INTO erb_memo_scan_46 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_46 := true;
+      END IF;
+      IF NOT scan_47 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_47 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_47;
+        INSERT INTO erb_memo_scan_47 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_47 := true;
+      END IF;
+      IF NOT scan_48 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_48 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_48;
+        INSERT INTO erb_memo_scan_48 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_48 := true;
+      END IF;
+      IF NOT scan_49 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_49;
+        INSERT INTO erb_memo_scan_49 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_49 := true;
+      END IF;
+      IF NOT scan_50 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_50 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_50;
+        INSERT INTO erb_memo_scan_50 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_50 := true;
+      END IF;
+      IF NOT scan_51 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_51 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_51;
+        INSERT INTO erb_memo_scan_51 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_51 := true;
+      END IF;
+      IF NOT scan_52 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_52 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_52;
+        INSERT INTO erb_memo_scan_52 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_52 := true;
+      END IF;
+      IF NOT scan_10 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_10 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_10;
+        INSERT INTO erb_memo_scan_10 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_10 := true;
+      END IF;
+      IF NOT scan_11 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_11 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_11;
+        INSERT INTO erb_memo_scan_11 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_11 := true;
+      END IF;
+      IF NOT scan_12 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_12 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_12;
+        INSERT INTO erb_memo_scan_12 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_12 := true;
+      END IF;
+      IF NOT scan_23 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_23 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_23;
+        INSERT INTO erb_memo_scan_23 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')));
+        scan_23 := true;
+      END IF;
+      IF NOT scan_24 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_24 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_24;
+        INSERT INTO erb_memo_scan_24 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))));
+        scan_24 := true;
+      END IF;
+      IF NOT scan_25 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_25 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_25;
+        INSERT INTO erb_memo_scan_25 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_25 := true;
+      END IF;
+      IF NOT scan_26 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_26 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_26;
+        INSERT INTO erb_memo_scan_26 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.target::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_26 := true;
+      END IF;
+      IF NOT scan_27 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_27 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_27;
+        INSERT INTO erb_memo_scan_27 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_27 := true;
+      END IF;
+      IF NOT scan_28 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_28 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_28;
+        INSERT INTO erb_memo_scan_28 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_28 := true;
+      END IF;
+      IF NOT scan_29 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_29;
+        INSERT INTO erb_memo_scan_29 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_29 := true;
+      END IF;
+      IF NOT scan_53 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_53 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_53;
+        INSERT INTO erb_memo_scan_53 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')))));
+        scan_53 := true;
+      END IF;
+      IF NOT scan_54 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_54;
+        INSERT INTO erb_memo_scan_54 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))))));
+        scan_54 := true;
+      END IF;
+      IF NOT scan_55 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_55 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_55;
+        INSERT INTO erb_memo_scan_55 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_55 := true;
+      END IF;
+      IF NOT scan_56 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_56 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_56;
+        INSERT INTO erb_memo_scan_56 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_56 := true;
+      END IF;
+      IF NOT scan_57 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_57 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_57;
+        INSERT INTO erb_memo_scan_57 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_57 := true;
+      END IF;
+      IF NOT scan_58 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_58 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_58;
+        INSERT INTO erb_memo_scan_58 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_58 := true;
+      END IF;
+      IF NOT scan_59 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_59 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_59;
+        INSERT INTO erb_memo_scan_59 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_59 := true;
+      END IF;
+      IF NOT scan_60 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_60 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_60;
+        INSERT INTO erb_memo_scan_60 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_60 := true;
+      END IF;
+      IF NOT scan_61 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_61 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_61;
+        INSERT INTO erb_memo_scan_61 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_61 := true;
+      END IF;
+      IF NOT scan_62 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_62 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_62;
+        INSERT INTO erb_memo_scan_62 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.first::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_62 := true;
+      END IF;
+      IF NOT scan_30 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_30 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_30;
+        INSERT INTO erb_memo_scan_30 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))));
+        scan_30 := true;
+      END IF;
+      IF NOT scan_31 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_31 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_31;
+        INSERT INTO erb_memo_scan_31 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))));
+        scan_31 := true;
+      END IF;
+      IF NOT scan_32 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_32 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_32;
+        INSERT INTO erb_memo_scan_32 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE calc_statements_subject_property_key(g3.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))));
+        scan_32 := true;
+      END IF;
+      IF NOT scan_63 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_63 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_63;
+        INSERT INTO erb_memo_scan_63 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target')))));
+        scan_63 := true;
+      END IF;
+      IF NOT scan_64 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_64 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_64;
+        INSERT INTO erb_memo_scan_64 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'))))));
+        scan_64 := true;
+      END IF;
+      IF NOT scan_65 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_65 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_65;
+        INSERT INTO erb_memo_scan_65 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_65 := true;
+      END IF;
+      IF NOT scan_66 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_66 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_66;
+        INSERT INTO erb_memo_scan_66 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.target::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_66 := true;
+      END IF;
+      IF NOT scan_67 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_67 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_67;
+        INSERT INTO erb_memo_scan_67 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_67 := true;
+      END IF;
+      IF NOT scan_68 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_68;
+        INSERT INTO erb_memo_scan_68 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_68 := true;
+      END IF;
+      IF NOT scan_69 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_69;
+        INSERT INTO erb_memo_scan_69 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.first::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_69 := true;
+      END IF;
+      IF NOT scan_70 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_70;
+        INSERT INTO erb_memo_scan_70 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'))))));
+        scan_70 := true;
+      END IF;
+      IF NOT scan_71 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_71 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_71;
+        INSERT INTO erb_memo_scan_71 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE g5.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')))))));
+        scan_71 := true;
+      END IF;
+      IF NOT scan_72 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_72 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_72;
+        INSERT INTO erb_memo_scan_72 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.statement_id::text IN (SELECT g2.target::text FROM firings g2 WHERE g2.second::text IN (SELECT g3.statement_id::text FROM statements g3 WHERE g3.statement_id::text IN (SELECT g4.target::text FROM firings g4 WHERE g4.second::text IN (SELECT g5.statement_id::text FROM statements g5 WHERE calc_statements_subject_property_key(g5.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')))))));
+        scan_72 := true;
+      END IF;
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id');
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_3);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_4);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_5);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_6);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_7);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_8);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_9);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_13);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_14);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_15);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_16);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_17);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_18);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_19);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_33);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_34);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_35);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_36);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_37);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_38);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_39);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_40);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_41);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_42);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_20);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_21);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_22);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_43);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_44);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_45);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_46);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_47);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_48);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_49);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_50);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_51);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_52);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_10);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_11);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_12);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_23);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_24);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_25);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_26);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_27);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_28);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_53);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_54);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_55);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_56);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_57);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_58);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_59);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_60);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_61);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_62);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_30);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_31);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_32);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_63);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_64);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_65);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_66);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_67);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_69);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_70);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_71);
+      DELETE FROM erb_memo_statements_count_of_firings_in_round3 WHERE id IN (SELECT id FROM erb_memo_scan_72);
+    END IF;
+  END IF;
+  -- statements.count_of_pending_firings: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.count_of_pending_firings') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_statements_count_of_pending_firings;
+  END IF;
+  -- statements.first_round_one_order_key: narrowed to its own rows and the rows that reach a touched row: statements.(statement_id) -> firings; statements.(statement_id) -> firings.(first) -> statements; statements.(statement_id) -> firings.(kind) -> firing_kinds; statements.(statement_id) -> firings.(rule) -> rules; statements.(statement_id) -> firings.(target) -> statements; statements.(statement_id) -> firings.(target) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(property) -> properties; statements.(statement_id) -> firings.(first) -> statements.(subject_property_key) -> statements; statements.(statement_id) -> firings.(second) -> statements; statements.(statement_id) -> firings.(second) -> statements.(property) -> properties; statements.(statement_id) -> firings.(second) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firing_kinds', 'firings', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.first_round_one_order_key') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('firing_kinds', 'firings', 'properties', 'rules', 'statements')) THEN
+      DELETE FROM erb_memo_statements_first_round_one_order_key;
+    ELSE
+      IF NOT scan_3 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_3 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_3;
+        INSERT INTO erb_memo_scan_3 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firings' AND col = 'target');
+        scan_3 := true;
+      END IF;
+      IF NOT scan_7 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_7 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_7;
+        INSERT INTO erb_memo_scan_7 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_7 := true;
+      END IF;
+      IF NOT scan_73 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_73;
+        INSERT INTO erb_memo_scan_73 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.kind::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'firing_kinds' AND col = 'firing_kind_id'));
+        scan_73 := true;
+      END IF;
+      IF NOT scan_4 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_4 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_4;
+        INSERT INTO erb_memo_scan_4 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.rule::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'rules' AND col = 'rule_id'));
+        scan_4 := true;
+      END IF;
+      IF NOT scan_5 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_5 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_5;
+        INSERT INTO erb_memo_scan_5 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_5 := true;
+      END IF;
+      IF NOT scan_6 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_6 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_6;
+        INSERT INTO erb_memo_scan_6 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.target::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_6 := true;
+      END IF;
+      IF NOT scan_8 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_8 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_8;
+        INSERT INTO erb_memo_scan_8 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_8 := true;
+      END IF;
+      IF NOT scan_9 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_9 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_9;
+        INSERT INTO erb_memo_scan_9 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.first::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_9 := true;
+      END IF;
+      IF NOT scan_10 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_10 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_10;
+        INSERT INTO erb_memo_scan_10 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id'));
+        scan_10 := true;
+      END IF;
+      IF NOT scan_11 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_11 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_11;
+        INSERT INTO erb_memo_scan_11 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE g1.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id')));
+        scan_11 := true;
+      END IF;
+      IF NOT scan_12 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_12 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_12;
+        INSERT INTO erb_memo_scan_12 SELECT t.statement_id::text FROM statements t WHERE t.statement_id::text IN (SELECT g0.target::text FROM firings g0 WHERE g0.second::text IN (SELECT g1.statement_id::text FROM statements g1 WHERE calc_statements_subject_property_key(g1.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key')));
+        scan_12 := true;
+      END IF;
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'statement_id');
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_3);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_7);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_73);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_4);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_5);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_6);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_8);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_9);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_10);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_11);
+      DELETE FROM erb_memo_statements_first_round_one_order_key WHERE id IN (SELECT id FROM erb_memo_scan_12);
+    END IF;
+  END IF;
+  -- statements.first_fired_order_key: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firing_kinds', 'firings', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('statements.first_fired_order_key') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_statements_first_fired_order_key;
+  END IF;
+  -- things.count_as_place: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements', 'things')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('things.count_as_place') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_things_count_as_place;
+  END IF;
+  -- things.count_of_children: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements', 'things')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('things.count_of_children') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_things_count_of_children;
+  END IF;
+  -- things.count_of_grandchildren: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements', 'things')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('things.count_of_grandchildren') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_things_count_of_grandchildren;
+  END IF;
+  -- things.count_of_descendants: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements', 'things')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('things.count_of_descendants') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_things_count_of_descendants;
+  END IF;
+  -- things.count_as_subject: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements', 'things')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('things.count_as_subject') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_things_count_as_subject;
+  END IF;
+  -- things.count_as_object: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'properties', 'rules', 'statements', 'things')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('things.count_as_object') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_things_count_as_object;
+  END IF;
+  -- graphs.count_of_stated_facts: narrowed to its own rows and the rows that reach a touched row: graphs.(graph_id) -> statements; graphs.(graph_id) -> statements.(property) -> properties; graphs.(graph_id) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('graphs', 'properties', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.count_of_stated_facts') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('graphs', 'properties', 'statements')) THEN
+      DELETE FROM erb_memo_graphs_count_of_stated_facts;
+    ELSE
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'graph');
+        scan_74 := true;
+      END IF;
+      IF NOT scan_75 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_75;
+        INSERT INTO erb_memo_scan_75 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT g0.graph::text FROM statements g0 WHERE g0.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id'));
+        scan_75 := true;
+      END IF;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT g0.graph::text FROM statements g0 WHERE calc_statements_subject_property_key(g0.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key'));
+        scan_76 := true;
+      END IF;
+      DELETE FROM erb_memo_graphs_count_of_stated_facts WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'graphs' AND col = 'graph_id');
+      DELETE FROM erb_memo_graphs_count_of_stated_facts WHERE id IN (SELECT id FROM erb_memo_scan_74);
+      DELETE FROM erb_memo_graphs_count_of_stated_facts WHERE id IN (SELECT id FROM erb_memo_scan_75);
+      DELETE FROM erb_memo_graphs_count_of_stated_facts WHERE id IN (SELECT id FROM erb_memo_scan_76);
+    END IF;
+  END IF;
+  -- graphs.count_of_conclusions: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'graphs', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.count_of_conclusions') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_graphs_count_of_conclusions;
+  END IF;
+  -- graphs.count_of_violations: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('disjoint_checks', 'firings', 'graphs', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.count_of_violations') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_graphs_count_of_violations;
+  END IF;
+  -- graphs.count_of_pending_conclusions: NOT narrowed (it reaches a table through more than eight hops); emptied whole when a table it reaches is written.
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('firings', 'graphs', 'properties', 'rules', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.count_of_pending_conclusions') ON CONFLICT DO NOTHING;
+    DELETE FROM erb_memo_graphs_count_of_pending_conclusions;
+  END IF;
+  -- graphs.count_of_facts_to_add: narrowed to its own rows and the rows that reach a touched row: graphs.(graph_id) -> statements; graphs.(graph_id) -> statements.(property) -> properties; graphs.(graph_id) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('graphs', 'properties', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.count_of_facts_to_add') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('graphs', 'properties', 'statements')) THEN
+      DELETE FROM erb_memo_graphs_count_of_facts_to_add;
+    ELSE
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'graph');
+        scan_74 := true;
+      END IF;
+      IF NOT scan_75 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_75;
+        INSERT INTO erb_memo_scan_75 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT g0.graph::text FROM statements g0 WHERE g0.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id'));
+        scan_75 := true;
+      END IF;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT g0.graph::text FROM statements g0 WHERE calc_statements_subject_property_key(g0.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key'));
+        scan_76 := true;
+      END IF;
+      DELETE FROM erb_memo_graphs_count_of_facts_to_add WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'graphs' AND col = 'graph_id');
+      DELETE FROM erb_memo_graphs_count_of_facts_to_add WHERE id IN (SELECT id FROM erb_memo_scan_74);
+      DELETE FROM erb_memo_graphs_count_of_facts_to_add WHERE id IN (SELECT id FROM erb_memo_scan_75);
+      DELETE FROM erb_memo_graphs_count_of_facts_to_add WHERE id IN (SELECT id FROM erb_memo_scan_76);
+    END IF;
+  END IF;
+  -- graphs.next_fact_sort_order: narrowed to its own rows and the rows that reach a touched row: graphs.(graph_id) -> statements; graphs.(graph_id) -> statements.(property) -> properties; graphs.(graph_id) -> statements.(subject_property_key) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('graphs', 'properties', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.next_fact_sort_order') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('graphs', 'properties', 'statements')) THEN
+      DELETE FROM erb_memo_graphs_next_fact_sort_order;
+    ELSE
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'graph');
+        scan_74 := true;
+      END IF;
+      IF NOT scan_75 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_75;
+        INSERT INTO erb_memo_scan_75 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT g0.graph::text FROM statements g0 WHERE g0.property::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'properties' AND col = 'property_id'));
+        scan_75 := true;
+      END IF;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT g0.graph::text FROM statements g0 WHERE calc_statements_subject_property_key(g0.statement_id)::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'subject_property_key'));
+        scan_76 := true;
+      END IF;
+      DELETE FROM erb_memo_graphs_next_fact_sort_order WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'graphs' AND col = 'graph_id');
+      DELETE FROM erb_memo_graphs_next_fact_sort_order WHERE id IN (SELECT id FROM erb_memo_scan_74);
+      DELETE FROM erb_memo_graphs_next_fact_sort_order WHERE id IN (SELECT id FROM erb_memo_scan_75);
+      DELETE FROM erb_memo_graphs_next_fact_sort_order WHERE id IN (SELECT id FROM erb_memo_scan_76);
+    END IF;
+  END IF;
+  -- graphs.max_activation_seq: narrowed to its own rows and the rows that reach a touched row: graphs.(graph_id) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('graphs', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.max_activation_seq') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('graphs', 'statements')) THEN
+      DELETE FROM erb_memo_graphs_max_activation_seq;
+    ELSE
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'graph');
+        scan_74 := true;
+      END IF;
+      DELETE FROM erb_memo_graphs_max_activation_seq WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'graphs' AND col = 'graph_id');
+      DELETE FROM erb_memo_graphs_max_activation_seq WHERE id IN (SELECT id FROM erb_memo_scan_74);
+    END IF;
+  END IF;
+  -- graphs.max_listed_sort_order: narrowed to its own rows and the rows that reach a touched row: graphs.(graph_id) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('graphs', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.max_listed_sort_order') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('graphs', 'statements')) THEN
+      DELETE FROM erb_memo_graphs_max_listed_sort_order;
+    ELSE
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'graph');
+        scan_74 := true;
+      END IF;
+      DELETE FROM erb_memo_graphs_max_listed_sort_order WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'graphs' AND col = 'graph_id');
+      DELETE FROM erb_memo_graphs_max_listed_sort_order WHERE id IN (SELECT id FROM erb_memo_scan_74);
+    END IF;
+  END IF;
+  -- graphs.max_sort_order: narrowed to its own rows and the rows that reach a touched row: graphs.(graph_id) -> statements
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('graphs', 'statements')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('graphs.max_sort_order') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('graphs', 'statements')) THEN
+      DELETE FROM erb_memo_graphs_max_sort_order;
+    ELSE
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.graph_id::text FROM graphs t WHERE t.graph_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'statements' AND col = 'graph');
+        scan_74 := true;
+      END IF;
+      DELETE FROM erb_memo_graphs_max_sort_order WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'graphs' AND col = 'graph_id');
+      DELETE FROM erb_memo_graphs_max_sort_order WHERE id IN (SELECT id FROM erb_memo_scan_74);
+    END IF;
+  END IF;
+  DELETE FROM erb_memo_touch;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_disjoint_checks() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('disjoint_checks', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'disjoint_checks', 'disjoint_check_id', disjoint_check_id::text FROM erb_old WHERE disjoint_check_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'disjoint_checks', 'disjoint_check_id', disjoint_check_id::text FROM erb_new WHERE disjoint_check_id IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
   INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
   RETURN NULL;
 END $$;
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_dirty (id INTEGER PRIMARY KEY);
+CREATE OR REPLACE FUNCTION erb_memo_after_firing_kinds() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('firing_kinds', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'firing_kinds', 'firing_kind_id', firing_kind_id::text FROM erb_old WHERE firing_kind_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'firing_kinds', 'firing_kind_id', firing_kind_id::text FROM erb_new WHERE firing_kind_id IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_firings() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('firings', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'firings', 'firing_id', firing_id::text FROM erb_old WHERE firing_id IS NOT NULL;
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'firings', 'target', target::text FROM erb_old WHERE target IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'firings', 'firing_id', firing_id::text FROM erb_new WHERE firing_id IS NOT NULL;
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'firings', 'target', target::text FROM erb_new WHERE target IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_graphs() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('graphs', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'graphs', 'graph_id', graph_id::text FROM erb_old WHERE graph_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'graphs', 'graph_id', graph_id::text FROM erb_new WHERE graph_id IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_properties() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('properties', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'properties', 'property_id', property_id::text FROM erb_old WHERE property_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'properties', 'property_id', property_id::text FROM erb_new WHERE property_id IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_rules() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('rules', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'rules', 'rule_id', rule_id::text FROM erb_old WHERE rule_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'rules', 'rule_id', rule_id::text FROM erb_new WHERE rule_id IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_statements() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('statements', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'statements', 'graph', graph::text FROM erb_old WHERE graph IS NOT NULL;
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'statements', 'statement_id', statement_id::text FROM erb_old WHERE statement_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'statements', 'graph', graph::text FROM erb_new WHERE graph IS NOT NULL;
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'statements', 'statement_id', statement_id::text FROM erb_new WHERE statement_id IS NOT NULL;
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'statements', 'subject_property_key', calc_statements_subject_property_key(statement_id)::text FROM erb_new WHERE calc_statements_subject_property_key(statement_id) IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_before_statements() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'statements', 'subject_property_key', v FROM (SELECT calc_statements_subject_property_key(OLD.statement_id)::text AS v) x WHERE v IS NOT NULL;
+  END IF;
+  IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
+  RETURN NEW;
+END $$;
+CREATE OR REPLACE FUNCTION erb_memo_after_things() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT (current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on') THEN PERFORM erb_memo_empty(); RETURN NULL; END IF;
+  IF TG_OP = 'TRUNCATE' THEN
+    INSERT INTO erb_memo_touch(tbl, col, val) VALUES ('things', '*', '*');
+  ELSE
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'things', 'thing_id', thing_id::text FROM erb_old WHERE thing_id IS NOT NULL;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+      INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'things', 'thing_id', thing_id::text FROM erb_new WHERE thing_id IS NOT NULL;
+    END IF;
+  END IF;
+  PERFORM erb_memo_apply();
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
 CREATE OR REPLACE FUNCTION erb_memo_refill() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   DELETE FROM erb_memo_dirty;
-  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' AND to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
+  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' AND to_regproc('erb_refresh_memos_missing') IS NOT NULL THEN PERFORM erb_refresh_memos_missing(); END IF;
   RETURN NULL;
 END $$;
 DROP TRIGGER IF EXISTS erb_memo_refill ON erb_memo_dirty;
 CREATE CONSTRAINT TRIGGER erb_memo_refill AFTER INSERT ON erb_memo_dirty DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION erb_memo_refill();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON graphs;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON graphs FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON graphs;
+DROP TRIGGER IF EXISTS erb_memo_upd ON graphs;
+DROP TRIGGER IF EXISTS erb_memo_del ON graphs;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON graphs;
+DROP TRIGGER IF EXISTS erb_memo_old ON graphs;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON graphs REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_graphs();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON graphs REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_graphs();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON graphs REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_graphs();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON graphs FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_graphs();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rules;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON rules FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON rules;
+DROP TRIGGER IF EXISTS erb_memo_upd ON rules;
+DROP TRIGGER IF EXISTS erb_memo_del ON rules;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON rules;
+DROP TRIGGER IF EXISTS erb_memo_old ON rules;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON rules REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_rules();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON rules REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_rules();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON rules REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_rules();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON rules FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_rules();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON firing_kinds;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON firing_kinds FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON firing_kinds;
+DROP TRIGGER IF EXISTS erb_memo_upd ON firing_kinds;
+DROP TRIGGER IF EXISTS erb_memo_del ON firing_kinds;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON firing_kinds;
+DROP TRIGGER IF EXISTS erb_memo_old ON firing_kinds;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON firing_kinds REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firing_kinds();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON firing_kinds REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firing_kinds();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON firing_kinds REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firing_kinds();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON firing_kinds FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firing_kinds();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON things;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON things FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON things;
+DROP TRIGGER IF EXISTS erb_memo_upd ON things;
+DROP TRIGGER IF EXISTS erb_memo_del ON things;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON things;
+DROP TRIGGER IF EXISTS erb_memo_old ON things;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON things REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_things();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON things REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_things();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON things REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_things();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON things FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_things();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON portraits;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON portraits FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON portraits;
+DROP TRIGGER IF EXISTS erb_memo_upd ON portraits;
+DROP TRIGGER IF EXISTS erb_memo_del ON portraits;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON portraits;
+DROP TRIGGER IF EXISTS erb_memo_old ON portraits;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON portrait_aliases;
+DROP TRIGGER IF EXISTS erb_memo_ins ON portrait_aliases;
+DROP TRIGGER IF EXISTS erb_memo_upd ON portrait_aliases;
+DROP TRIGGER IF EXISTS erb_memo_del ON portrait_aliases;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON portrait_aliases;
+DROP TRIGGER IF EXISTS erb_memo_old ON portrait_aliases;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON properties;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON properties FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON properties;
+DROP TRIGGER IF EXISTS erb_memo_upd ON properties;
+DROP TRIGGER IF EXISTS erb_memo_del ON properties;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON properties;
+DROP TRIGGER IF EXISTS erb_memo_old ON properties;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON properties REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_properties();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON properties REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_properties();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON properties REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_properties();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON properties FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_properties();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_ins ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_upd ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_del ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_old ON property_axioms;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON class_definitions;
+DROP TRIGGER IF EXISTS erb_memo_ins ON class_definitions;
+DROP TRIGGER IF EXISTS erb_memo_upd ON class_definitions;
+DROP TRIGGER IF EXISTS erb_memo_del ON class_definitions;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON class_definitions;
+DROP TRIGGER IF EXISTS erb_memo_old ON class_definitions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_ins ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_upd ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_del ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_old ON pick_groups;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_links;
+DROP TRIGGER IF EXISTS erb_memo_ins ON pick_links;
+DROP TRIGGER IF EXISTS erb_memo_upd ON pick_links;
+DROP TRIGGER IF EXISTS erb_memo_del ON pick_links;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON pick_links;
+DROP TRIGGER IF EXISTS erb_memo_old ON pick_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON statements;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON statements FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON statements;
+DROP TRIGGER IF EXISTS erb_memo_upd ON statements;
+DROP TRIGGER IF EXISTS erb_memo_del ON statements;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON statements;
+DROP TRIGGER IF EXISTS erb_memo_old ON statements;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON statements REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_statements();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON statements REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_statements();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON statements REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_statements();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON statements FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_statements();
+CREATE TRIGGER erb_memo_old BEFORE UPDATE OR DELETE ON statements FOR EACH ROW EXECUTE FUNCTION erb_memo_before_statements();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON firings;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON firings FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON firings;
+DROP TRIGGER IF EXISTS erb_memo_upd ON firings;
+DROP TRIGGER IF EXISTS erb_memo_del ON firings;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON firings;
+DROP TRIGGER IF EXISTS erb_memo_old ON firings;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON firings REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firings();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON firings REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firings();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON firings REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firings();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON firings FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_firings();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON disjoint_checks;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON disjoint_checks FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_ins ON disjoint_checks;
+DROP TRIGGER IF EXISTS erb_memo_upd ON disjoint_checks;
+DROP TRIGGER IF EXISTS erb_memo_del ON disjoint_checks;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON disjoint_checks;
+DROP TRIGGER IF EXISTS erb_memo_old ON disjoint_checks;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON disjoint_checks REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_disjoint_checks();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON disjoint_checks REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_disjoint_checks();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON disjoint_checks REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_disjoint_checks();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON disjoint_checks FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_disjoint_checks();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_ins ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_upd ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_del ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_old ON vocabularies;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_ins ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_upd ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_del ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_old ON vocabulary_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON competency_questions;
+DROP TRIGGER IF EXISTS erb_memo_ins ON competency_questions;
+DROP TRIGGER IF EXISTS erb_memo_upd ON competency_questions;
+DROP TRIGGER IF EXISTS erb_memo_del ON competency_questions;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON competency_questions;
+DROP TRIGGER IF EXISTS erb_memo_old ON competency_questions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenarios;
+DROP TRIGGER IF EXISTS erb_memo_ins ON scenarios;
+DROP TRIGGER IF EXISTS erb_memo_upd ON scenarios;
+DROP TRIGGER IF EXISTS erb_memo_del ON scenarios;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON scenarios;
+DROP TRIGGER IF EXISTS erb_memo_old ON scenarios;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_fact_changes;
+DROP TRIGGER IF EXISTS erb_memo_ins ON scenario_fact_changes;
+DROP TRIGGER IF EXISTS erb_memo_upd ON scenario_fact_changes;
+DROP TRIGGER IF EXISTS erb_memo_del ON scenario_fact_changes;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON scenario_fact_changes;
+DROP TRIGGER IF EXISTS erb_memo_old ON scenario_fact_changes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_ins ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_upd ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_del ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_old ON scenario_rule_settings;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_picks;
+DROP TRIGGER IF EXISTS erb_memo_ins ON scenario_picks;
+DROP TRIGGER IF EXISTS erb_memo_upd ON scenario_picks;
+DROP TRIGGER IF EXISTS erb_memo_del ON scenario_picks;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON scenario_picks;
+DROP TRIGGER IF EXISTS erb_memo_old ON scenario_picks;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_departures;
+DROP TRIGGER IF EXISTS erb_memo_ins ON scenario_departures;
+DROP TRIGGER IF EXISTS erb_memo_upd ON scenario_departures;
+DROP TRIGGER IF EXISTS erb_memo_del ON scenario_departures;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON scenario_departures;
+DROP TRIGGER IF EXISTS erb_memo_old ON scenario_departures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON node_layouts;
+DROP TRIGGER IF EXISTS erb_memo_ins ON node_layouts;
+DROP TRIGGER IF EXISTS erb_memo_upd ON node_layouts;
+DROP TRIGGER IF EXISTS erb_memo_del ON node_layouts;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON node_layouts;
+DROP TRIGGER IF EXISTS erb_memo_old ON node_layouts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;
+DROP TRIGGER IF EXISTS erb_memo_ins ON layout_slots;
+DROP TRIGGER IF EXISTS erb_memo_upd ON layout_slots;
+DROP TRIGGER IF EXISTS erb_memo_del ON layout_slots;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON layout_slots;
+DROP TRIGGER IF EXISTS erb_memo_old ON layout_slots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_ins ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_upd ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_del ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_old ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_texts;
+DROP TRIGGER IF EXISTS erb_memo_ins ON town_texts;
+DROP TRIGGER IF EXISTS erb_memo_upd ON town_texts;
+DROP TRIGGER IF EXISTS erb_memo_del ON town_texts;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON town_texts;
+DROP TRIGGER IF EXISTS erb_memo_old ON town_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
+DROP TRIGGER IF EXISTS erb_memo_ins ON engines;
+DROP TRIGGER IF EXISTS erb_memo_upd ON engines;
+DROP TRIGGER IF EXISTS erb_memo_del ON engines;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON engines;
+DROP TRIGGER IF EXISTS erb_memo_old ON engines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_ins ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_upd ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_del ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_old ON rulebook_tools;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON stops;
+DROP TRIGGER IF EXISTS erb_memo_ins ON stops;
+DROP TRIGGER IF EXISTS erb_memo_upd ON stops;
+DROP TRIGGER IF EXISTS erb_memo_del ON stops;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON stops;
+DROP TRIGGER IF EXISTS erb_memo_old ON stops;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_feature_groups;
+DROP TRIGGER IF EXISTS erb_memo_ins ON street_feature_groups;
+DROP TRIGGER IF EXISTS erb_memo_upd ON street_feature_groups;
+DROP TRIGGER IF EXISTS erb_memo_del ON street_feature_groups;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON street_feature_groups;
+DROP TRIGGER IF EXISTS erb_memo_old ON street_feature_groups;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_ins ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_upd ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_del ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_old ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_templates;
+DROP TRIGGER IF EXISTS erb_memo_ins ON town_templates;
+DROP TRIGGER IF EXISTS erb_memo_upd ON town_templates;
+DROP TRIGGER IF EXISTS erb_memo_del ON town_templates;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON town_templates;
+DROP TRIGGER IF EXISTS erb_memo_old ON town_templates;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_versions;
+DROP TRIGGER IF EXISTS erb_memo_ins ON rulebook_versions;
+DROP TRIGGER IF EXISTS erb_memo_upd ON rulebook_versions;
+DROP TRIGGER IF EXISTS erb_memo_del ON rulebook_versions;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON rulebook_versions;
+DROP TRIGGER IF EXISTS erb_memo_old ON rulebook_versions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_edits;
+DROP TRIGGER IF EXISTS erb_memo_ins ON rulebook_edits;
+DROP TRIGGER IF EXISTS erb_memo_upd ON rulebook_edits;
+DROP TRIGGER IF EXISTS erb_memo_del ON rulebook_edits;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON rulebook_edits;
+DROP TRIGGER IF EXISTS erb_memo_old ON rulebook_edits;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_tables;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_fields;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_roles;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_roles;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_roles;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_roles;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_roles;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_roles;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_users;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_users;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_users;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_users;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_users;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_users;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_role_table_permissions;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_role_table_permissions;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_role_table_permissions;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_role_table_permissions;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_role_table_permissions;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_role_table_permissions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_role_field_permissions;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_role_field_permissions;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_role_field_permissions;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_role_field_permissions;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_role_field_permissions;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_role_field_permissions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_context_variables;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_context_variables;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_context_variables;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_context_variables;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_context_variables;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_context_variables;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_packages;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_packages;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_packages;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_packages;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_packages;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_packages;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_epics;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_epics;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_epics;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_epics;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_epics;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_epics;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_features;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_features;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_features;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_features;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_features;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_features;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_effort_classes;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_effort_classes;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_effort_classes;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_effort_classes;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_effort_classes;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_effort_classes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_delivery_disciplines;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_delivery_disciplines;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_delivery_disciplines;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_delivery_disciplines;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_delivery_disciplines;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_delivery_disciplines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_build_phases;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_build_phases;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_build_phases;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_build_phases;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_build_phases;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_build_phases;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_user_stories;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_user_stories;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_user_stories;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_user_stories;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_user_stories;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_user_stories;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_acceptance_criteria;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_acceptance_criteria;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_acceptance_criteria;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_acceptance_criteria;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_acceptance_criteria;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_acceptance_criteria;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_proposal_sections;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_proposal_sections;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_proposal_sections;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_proposal_sections;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_proposal_sections;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_proposal_sections;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_status_snapshots;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_status_snapshots;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_status_snapshots;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_status_snapshots;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_status_snapshots;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_status_snapshots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_story_dependencies;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_story_dependencies;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_story_dependencies;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_story_dependencies;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_story_dependencies;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_story_dependencies;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_proposal_lines;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_proposal_lines;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_proposal_lines;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_proposal_lines;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_proposal_lines;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_proposal_lines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_discount_tiers;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_ins ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_upd ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_del ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_old ON app_users;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_ins ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_upd ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_del ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_old ON app_roles;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON towns;
+DROP TRIGGER IF EXISTS erb_memo_ins ON towns;
+DROP TRIGGER IF EXISTS erb_memo_upd ON towns;
+DROP TRIGGER IF EXISTS erb_memo_del ON towns;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON towns;
+DROP TRIGGER IF EXISTS erb_memo_old ON towns;

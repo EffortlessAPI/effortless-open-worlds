@@ -8,6 +8,7 @@
 
 CREATE OR REPLACE FUNCTION erb_refresh_memos() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
+  DELETE FROM erb_memo_pending;
   DELETE FROM erb_memo_firings_rule_enabled;
   DELETE FROM erb_memo_statements_is_in_effect;
   DELETE FROM erb_memo_statements_count_of_firings_in_round1;
@@ -54,6 +55,80 @@ BEGIN
   INSERT INTO erb_memo_graphs_max_activation_seq(id, val) SELECT c.graph_id::text, calc_graphs_max_activation_seq__compute(c.graph_id) FROM graphs c;
   INSERT INTO erb_memo_graphs_max_listed_sort_order(id, val) SELECT c.graph_id::text, calc_graphs_max_listed_sort_order__compute(c.graph_id) FROM graphs c;
   INSERT INTO erb_memo_graphs_max_sort_order(id, val) SELECT c.graph_id::text, calc_graphs_max_sort_order__compute(c.graph_id) FROM graphs c;
+END $$;
+
+CREATE OR REPLACE FUNCTION erb_refresh_memos_missing() RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'firings.rule_enabled') THEN
+    INSERT INTO erb_memo_firings_rule_enabled(id, val) SELECT c.firing_id::text, calc_firings_rule_enabled__compute(c.firing_id) FROM firings c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_firings_rule_enabled m WHERE m.id = c.firing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.is_in_effect') THEN
+    INSERT INTO erb_memo_statements_is_in_effect(id, val) SELECT c.statement_id::text, calc_statements_is_in_effect__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_is_in_effect m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.count_of_firings_in_round1') THEN
+    INSERT INTO erb_memo_statements_count_of_firings_in_round1(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round1__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round1 m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.count_of_firings_in_round2') THEN
+    INSERT INTO erb_memo_statements_count_of_firings_in_round2(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round2__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round2 m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.count_of_firings_in_round3') THEN
+    INSERT INTO erb_memo_statements_count_of_firings_in_round3(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round3__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round3 m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.count_of_pending_firings') THEN
+    INSERT INTO erb_memo_statements_count_of_pending_firings(id, val) SELECT c.statement_id::text, calc_statements_count_of_pending_firings__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_count_of_pending_firings m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.first_round_one_order_key') THEN
+    INSERT INTO erb_memo_statements_first_round_one_order_key(id, val) SELECT c.statement_id::text, calc_statements_first_round_one_order_key__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_first_round_one_order_key m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'statements.first_fired_order_key') THEN
+    INSERT INTO erb_memo_statements_first_fired_order_key(id, val) SELECT c.statement_id::text, calc_statements_first_fired_order_key__compute(c.statement_id) FROM statements c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_statements_first_fired_order_key m WHERE m.id = c.statement_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'things.count_as_place') THEN
+    INSERT INTO erb_memo_things_count_as_place(id, val) SELECT c.thing_id::text, calc_things_count_as_place__compute(c.thing_id) FROM things c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_things_count_as_place m WHERE m.id = c.thing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'things.count_of_children') THEN
+    INSERT INTO erb_memo_things_count_of_children(id, val) SELECT c.thing_id::text, calc_things_count_of_children__compute(c.thing_id) FROM things c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_things_count_of_children m WHERE m.id = c.thing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'things.count_of_grandchildren') THEN
+    INSERT INTO erb_memo_things_count_of_grandchildren(id, val) SELECT c.thing_id::text, calc_things_count_of_grandchildren__compute(c.thing_id) FROM things c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_things_count_of_grandchildren m WHERE m.id = c.thing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'things.count_of_descendants') THEN
+    INSERT INTO erb_memo_things_count_of_descendants(id, val) SELECT c.thing_id::text, calc_things_count_of_descendants__compute(c.thing_id) FROM things c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_things_count_of_descendants m WHERE m.id = c.thing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'things.count_as_subject') THEN
+    INSERT INTO erb_memo_things_count_as_subject(id, val) SELECT c.thing_id::text, calc_things_count_as_subject__compute(c.thing_id) FROM things c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_things_count_as_subject m WHERE m.id = c.thing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'things.count_as_object') THEN
+    INSERT INTO erb_memo_things_count_as_object(id, val) SELECT c.thing_id::text, calc_things_count_as_object__compute(c.thing_id) FROM things c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_things_count_as_object m WHERE m.id = c.thing_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.count_of_stated_facts') THEN
+    INSERT INTO erb_memo_graphs_count_of_stated_facts(id, val) SELECT c.graph_id::text, calc_graphs_count_of_stated_facts__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_stated_facts m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.count_of_conclusions') THEN
+    INSERT INTO erb_memo_graphs_count_of_conclusions(id, val) SELECT c.graph_id::text, calc_graphs_count_of_conclusions__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_conclusions m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.count_of_violations') THEN
+    INSERT INTO erb_memo_graphs_count_of_violations(id, val) SELECT c.graph_id::text, calc_graphs_count_of_violations__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_violations m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.count_of_pending_conclusions') THEN
+    INSERT INTO erb_memo_graphs_count_of_pending_conclusions(id, val) SELECT c.graph_id::text, calc_graphs_count_of_pending_conclusions__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_pending_conclusions m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.count_of_facts_to_add') THEN
+    INSERT INTO erb_memo_graphs_count_of_facts_to_add(id, val) SELECT c.graph_id::text, calc_graphs_count_of_facts_to_add__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_facts_to_add m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.next_fact_sort_order') THEN
+    INSERT INTO erb_memo_graphs_next_fact_sort_order(id, val) SELECT c.graph_id::text, calc_graphs_next_fact_sort_order__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_next_fact_sort_order m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.max_activation_seq') THEN
+    INSERT INTO erb_memo_graphs_max_activation_seq(id, val) SELECT c.graph_id::text, calc_graphs_max_activation_seq__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_max_activation_seq m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.max_listed_sort_order') THEN
+    INSERT INTO erb_memo_graphs_max_listed_sort_order(id, val) SELECT c.graph_id::text, calc_graphs_max_listed_sort_order__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_max_listed_sort_order m WHERE m.id = c.graph_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'graphs.max_sort_order') THEN
+    INSERT INTO erb_memo_graphs_max_sort_order(id, val) SELECT c.graph_id::text, calc_graphs_max_sort_order__compute(c.graph_id) FROM graphs c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_graphs_max_sort_order m WHERE m.id = c.graph_id::text);
+  END IF;
+  DELETE FROM erb_memo_pending;
 END $$;
 
 SELECT erb_refresh_memos();
