@@ -77,6 +77,7 @@ SELECT
   calc_individuals_is_parent_of_as_subject_count(t.individual_id) AS is_parent_of_as_subject_count,-- How many isParentOf facts hold with this individual as their subject.
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
   calc_individuals_is_spouse_of_as_subject_count(t.individual_id) AS is_spouse_of_as_subject_count,-- How many isSpouseOf facts hold with this individual as their subject.
+  calc_individuals_is_parent_of_as_object_count(t.individual_id) AS is_parent_of_as_object_count,-- How many isParentOf facts hold with this individual as their object.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
   calc_individuals_is_person(t.individual_id) AS is_person,                     -- TRUE when this individual is a Person: stated, or concluded.

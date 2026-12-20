@@ -47,7 +47,8 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Parent of As Subject Count | Individualの「is parent of links」のうち、「Parent of Holds」であるものの件数。 | _How many isParentOf facts hold with this individual as their subject._ |
 | Is Sibling of As Subject Count | Individualの「is sibling of links」のうち、「Sibling of Holds」であるものの件数。 | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Spouse of As Subject Count | Individualの「is spouse of links」のうち、「Spouse of Holds」であるものの件数。 | _How many isSpouseOf facts hold with this individual as their subject._ |
-| Is Person by Domain | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値があるとき真。 | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Parent of As Object Count | Individualの「is parent of links」のうち、「Parent of Holds」であるものの件数。 | _How many isParentOf facts hold with this individual as their object._ |
+| Is Person by Domain | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is parent of as object count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値があるとき真。 | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Is Person by Subclass | 次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよびフラグ「student」が設定されているとき真。 | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | 次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されているとき真。 | _TRUE when this individual is a Person: stated, or concluded._ |
 | Is Teacher | フラグ「stated teacher」が設定されているとき真。 | _TRUE when this individual is a Teacher: stated, or concluded._ |
@@ -63,11 +64,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | 0 | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | 0 | 1 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 0 | 1 | 0 | true | true | true | — | — | — | true | — | true | — | 3 | 2 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | 0 | 0 | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | 0 | 1 | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 0 | 1 | 0 | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 2 |
 
 _ƒ は計算列を示します。_
 
@@ -400,7 +401,7 @@ _ƒ は計算列を示します。_
 | Table Name | Ontology Role | Ontology Label | Rdfs Label | Subject Field | Object Field | Value Field | Stated Field | Inverse Label | Inverse Rdfs Label | Inverse Stated Field | Is Symmetric | Is Transitive | Is Functional | Is Irreflexive | Is Asymmetric | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | Person | — |
+| IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | Person | Person |
 | IsSpouseOfLinks | relationship | isSpouseOf | is spouse of | Subject | Object | — | IsStated | — | — | — | true | — | — | — | — | — | — | — | Person | — |
 
 </details>
@@ -740,188 +741,189 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-20 Is Parent of As Subject Count** | individualの「is parent of as subject count」は individualの「is parent of links」のうち、「Parent of Holds」であるものの件数 です。 |
 | **DR-21 Is Sibling of As Subject Count** | individualの「is sibling of as subject count」は individualの「is sibling of links」のうち、「Sibling of Holds」であるものの件数 です。 |
 | **DR-22 Is Spouse of As Subject Count** | individualの「is spouse of as subject count」は individualの「is spouse of links」のうち、「Spouse of Holds」であるものの件数 です。 |
-| **DR-23 Is Person by Domain** | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。 |
-| **DR-24 Is Person by Subclass** | 次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよびフラグ「student」が設定されている場合、individualは「Person by Subclass」と見なされます。 |
-| **DR-25 Is Person** | 次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されている場合、individualは「Person」と見なされます。 |
-| **DR-26 Is Teacher** | individualがは「Stated Teacher」と見なされます場合に限り、individualは「Teacher」と見なされます。 |
-| **DR-27 Is Bandstand Concluded** | 次のすべてが成り立つ: フラグ「bandstand」が設定されているおよびフラグ「stated bandstand」が設定されていない場合、individualは「Bandstand Concluded」と見なされます。 |
-| **DR-28 Is Building Concluded** | 次のすべてが成り立つ: フラグ「building」が設定されているおよびフラグ「stated building」が設定されていない場合、individualは「Building Concluded」と見なされます。 |
-| **DR-29 Is Person Concluded** | 次のすべてが成り立つ: フラグ「person」が設定されているおよびフラグ「stated person」が設定されていない場合、individualは「Person Concluded」と見なされます。 |
-| **DR-30 Is School Concluded** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびフラグ「stated school」が設定されていない場合、individualは「School Concluded」と見なされます。 |
-| **DR-31 Is Student Concluded** | 次のすべてが成り立つ: フラグ「student」が設定されているおよびフラグ「stated student」が設定されていない場合、individualは「Student Concluded」と見なされます。 |
-| **DR-32 Is Teacher Concluded** | 次のすべてが成り立つ: フラグ「teacher」が設定されているおよびフラグ「stated teacher」が設定されていない場合、individualは「Teacher Concluded」と見なされます。 |
-| **DR-33 Conclusion Count** | individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「building concluded」が設定されている、フラグ「empty building」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。 |
-| **DR-34 Stated Count** | individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated building」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。 |
-| **DR-35 Name** | is parent of linksの「name」は subject label、続いて 「 is parent of 」、続いて object label として計算されます。 |
-| **DR-36 Is Child of is in** | is parent of linksの「is child of is in」は、リンクされた「reasoning」が「Child of is in」であるとき真になります。 |
-| **DR-37 Is Parent of is in** | is parent of linksの「is parent of is in」は、リンクされた「reasoning」が「Parent of is in」であるとき真になります。 |
-| **DR-38 Inverse is on** | is parent of linksの「inverse is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-39 Is Child of Holds Reversed** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of Holds Reversed」と見なされます。 |
-| **DR-40 Is Parent of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されているまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Parent of Holds」と見なされます。 |
-| **DR-41 Is Ancestor of is in** | is parent of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
-| **DR-42 Subproperty is on** | is parent of linksの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-43 Is Ancestor of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Ancestor of Holds」と見なされます。 |
-| **DR-44 Is Child of is Concluded Reversed** | 次のすべてが成り立つ: フラグ「child of holds reversed」が設定されているおよびフラグ「stated as inverse」が設定されていない場合、is parent of linksは「Child of is Concluded Reversed」と見なされます。 |
-| **DR-45 Is Parent of is Concluded** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is parent of linksは「Parent of is Concluded」と見なされます。 |
-| **DR-46 Is Parent of Meets is Spouse of Count** | is parent of linksの「is parent of meets is spouse of count」は is parent of linksに関連する「is spouse of links」の件数 です。 |
-| **DR-47 Disjoint is on** | is parent of linksの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-48 Is Parent of Clashes is Spouse of** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「parent of holds」が設定されている、およびis parent of meets is spouse of count が 0 より大きい場合、is parent of linksは「Parent of Clashes is Spouse of」と見なされます。 |
-| **DR-49 Subject Label** | is parent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-50 Object Label** | is parent of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-51 Is Child of is Stated and in** | 次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of is Stated and in」と見なされます。 |
-| **DR-52 Is Parent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されている場合、is parent of linksは「Parent of is Stated and in」と見なされます。 |
-| **DR-53 Conclusion Count** | is parent of linksの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「child of is concluded reversed」が設定されているおよびフラグ「parent of is concluded」が設定されている として計算されます。 |
-| **DR-54 Contradiction Count** | Is parent of linksの「contradiction count」は、次の優先順位で決まります:<br>1. フラグ「parent of clashes is spouse of」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-55 Stated Count** | is parent of linksの「stated count」は 次の条件のうち成り立つものの数: フラグ「child of is stated and in」が設定されているおよびフラグ「parent of is stated and in」が設定されている として計算されます。 |
-| **DR-56 Name** | is spouse of linksの「name」は subject label、続いて 「 is spouse of 」、続いて object label として計算されます。 |
-| **DR-57 Is Spouse of is in** | is spouse of linksの「is spouse of is in」は、リンクされた「reasoning」が「Spouse of is in」であるとき真になります。 |
-| **DR-58 Is Spouse of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of Stated Here」と見なされます。 |
-| **DR-59 Symmetric is on** | is spouse of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-60 Is Spouse of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「spouse of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます。 |
-| **DR-61 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksに関連する「is spouse of links」の件数 です。 |
-| **DR-62 Is Spouse of Holds** | 次のいずれかが成り立つ: フラグ「spouse of stated here」が設定されているまたはis spouse of from is spouse of links reversed count が 0 より大きい場合、is spouse of linksは「Spouse of Holds」と見なされます。 |
-| **DR-63 Is Spouse of is Concluded** | 次のすべてが成り立つ: フラグ「spouse of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is spouse of linksは「Spouse of is Concluded」と見なされます。 |
-| **DR-64 Subject Label** | is spouse of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-65 Object Label** | is spouse of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-66 Is Spouse of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of is Stated and in」と見なされます。 |
-| **DR-67 Conclusion Count** | Is spouse of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-68 Stated Count** | Is spouse of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-69 Name** | attends linkの「name」は subject label、続いて 「 attends 」、続いて object label として計算されます。 |
-| **DR-70 Attends is in** | attends linkの「attends is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-71 Attends Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Holds」を満たすと見なされます。 |
-| **DR-72 Subject is Student** | attends linkの「subject is student」は、リンクされた「subject」が「Student」であるとき真になります。 |
-| **DR-73 Object is Big School** | attends linkの「object is big school」は、リンクされた「object」が「Big School」であるとき真になります。 |
-| **DR-74 Attends is Concluded** | 次のすべてが成り立つ: フラグ「attends holds」が設定されているおよびフラグ「stated」が設定されていない場合、attends linkは「Is Concluded」を満たすと見なされます。 |
-| **DR-75 Subject Label** | attends linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-76 Object Label** | attends linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-77 Attends is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Is Stated and in」を満たすと見なされます。 |
-| **DR-78 Conclusion Count** | Attends linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「attends is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-79 Stated Count** | Attends linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「attends is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-80 Name** | is friend of linksの「name」は subject label、続いて 「 is friend of 」、続いて object label として計算されます。 |
-| **DR-81 Is Friend of is in** | is friend of linksの「is friend of is in」は、リンクされた「reasoning」が「Friend of is in」であるとき真になります。 |
-| **DR-82 Is Friend of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of Stated Here」と見なされます。 |
-| **DR-83 Symmetric is on** | is friend of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-84 Is Friend of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「friend of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is friend of linksは「Friend of Holds Reversed」と見なされます。 |
-| **DR-85 Is Friend of From is Friend of Links Reversed Count** | is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。 |
-| **DR-86 Is Friend of Holds** | 次のいずれかが成り立つ: フラグ「friend of stated here」が設定されているまたはis friend of from is friend of links reversed count が 0 より大きい場合、is friend of linksは「Friend of Holds」と見なされます。 |
-| **DR-87 Is Friend of is Concluded** | 次のすべてが成り立つ: フラグ「friend of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is friend of linksは「Friend of is Concluded」と見なされます。 |
-| **DR-88 Subject Label** | is friend of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-89 Object Label** | is friend of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-90 Is Friend of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of is Stated and in」と見なされます。 |
-| **DR-91 Conclusion Count** | Is friend of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「friend of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-92 Stated Count** | Is friend of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「friend of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-93 Name** | is grandparent of linksの「name」は subject label、続いて 「 is grandparent of 」、続いて object label として計算されます。 |
-| **DR-94 Is Grandparent of is in** | is grandparent of linksの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
-| **DR-95 Is Grandparent of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of Stated Here」と見なされます。 |
-| **DR-96 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of linksの「is grandparent of from is grandparent of paths count」は is grandparent of linksに関連する「is grandparent of paths」の件数 です。 |
-| **DR-97 Is Grandparent of Holds** | 次のいずれかが成り立つ: フラグ「grandparent of stated here」が設定されているまたはis grandparent of from is grandparent of paths count が 0 より大きい場合、is grandparent of linksは「Grandparent of Holds」と見なされます。 |
-| **DR-98 Is Grandparent of is Concluded** | 次のすべてが成り立つ: フラグ「grandparent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is grandparent of linksは「Grandparent of is Concluded」と見なされます。 |
-| **DR-99 Subject Label** | is grandparent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-100 Object Label** | is grandparent of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-101 Is Grandparent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of is Stated and in」と見なされます。 |
-| **DR-102 Conclusion Count** | Is grandparent of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-103 Stated Count** | Is grandparent of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-104 Name** | is sibling of linksの「name」は subject label、続いて 「 is sibling of 」、続いて object label として計算されます。 |
-| **DR-105 Is Sibling of is in** | is sibling of linksの「is sibling of is in」は、リンクされた「reasoning」が「Sibling of is in」であるとき真になります。 |
-| **DR-106 Is Sibling of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of Stated Here」と見なされます。 |
-| **DR-107 Symmetric is on** | is sibling of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-108 Is Sibling of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「sibling of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is sibling of linksは「Sibling of Holds Reversed」と見なされます。 |
-| **DR-109 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of linksの「is sibling of from is sibling of links reversed count」は is sibling of linksに関連する「is sibling of links」の件数 です。 |
-| **DR-110 Is Sibling of Holds** | 次のいずれかが成り立つ: フラグ「sibling of stated here」が設定されているまたはis sibling of from is sibling of links reversed count が 0 より大きい場合、is sibling of linksは「Sibling of Holds」と見なされます。 |
-| **DR-111 Is Sibling of is Concluded** | 次のすべてが成り立つ: フラグ「sibling of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is sibling of linksは「Sibling of is Concluded」と見なされます。 |
-| **DR-112 Subject Label** | is sibling of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-113 Object Label** | is sibling of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-114 Is Sibling of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of is Stated and in」と見なされます。 |
-| **DR-115 Conclusion Count** | Is sibling of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-116 Stated Count** | Is sibling of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-117 Name** | is ancestor of linksの「name」は subject label、続いて 「 is ancestor of 」、続いて object label として計算されます。 |
-| **DR-118 Is Ancestor of is in** | is ancestor of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
-| **DR-119 Is Ancestor of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of Stated Here」と見なされます。 |
-| **DR-120 Is Ancestor of From is Parent of Links Count** | is ancestor of linksの「is ancestor of from is parent of links count」は is ancestor of linksに関連する「is parent of links」の件数 です。 |
-| **DR-121 Holds Directly** | 次のいずれかが成り立つ: フラグ「ancestor of stated here」が設定されているまたはis ancestor of from is parent of links count が 0 より大きい場合、is ancestor of linksは「Directly」を満たすと見なされます。 |
-| **DR-122 Is Ancestor of Reach Count** | is ancestor of linksの「is ancestor of reach count」は is ancestor of linksに関連する「vw is ancestor of links closure where holds directly」の件数 です。 |
-| **DR-123 Transitive is on** | is ancestor of linksの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-124 Is Ancestor of Holds** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたは次のすべてが成り立つ: フラグ「transitive is on」が設定されているおよびis ancestor of reach count が 0 より大きい場合、is ancestor of linksは「Ancestor of Holds」と見なされます。 |
-| **DR-125 Is Ancestor of is Concluded** | 次のすべてが成り立つ: フラグ「ancestor of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is ancestor of linksは「Ancestor of is Concluded」と見なされます。 |
-| **DR-126 Subject Label** | is ancestor of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-127 Object Label** | is ancestor of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-128 Is Ancestor of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of is Stated and in」と見なされます。 |
-| **DR-129 Conclusion Count** | Is ancestor of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-130 Stated Count** | Is ancestor of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-131 Name** | is classmate of linksの「name」は subject label、続いて 「 is classmate of 」、続いて object label として計算されます。 |
-| **DR-132 Is Classmate of is in** | is classmate of linksの「is classmate of is in」は、リンクされた「reasoning」が「Classmate of is in」であるとき真になります。 |
-| **DR-133 Is Classmate of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of Stated Here」と見なされます。 |
-| **DR-134 Symmetric is on** | is classmate of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-135 Is Classmate of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「classmate of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is classmate of linksは「Classmate of Holds Reversed」と見なされます。 |
-| **DR-136 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of linksの「is classmate of from is classmate of links reversed count」は is classmate of linksに関連する「is classmate of links」の件数 です。 |
-| **DR-137 Is Classmate of Holds** | 次のいずれかが成り立つ: フラグ「classmate of stated here」が設定されているまたはis classmate of from is classmate of links reversed count が 0 より大きい場合、is classmate of linksは「Classmate of Holds」と見なされます。 |
-| **DR-138 Is Classmate of is Concluded** | 次のすべてが成り立つ: フラグ「classmate of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is classmate of linksは「Classmate of is Concluded」と見なされます。 |
-| **DR-139 Subject Label** | is classmate of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-140 Object Label** | is classmate of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-141 Is Classmate of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of is Stated and in」と見なされます。 |
-| **DR-142 Conclusion Count** | Is classmate of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-143 Stated Count** | Is classmate of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-144 Name** | plays at linkの「name」は subject label、続いて 「 plays at 」、続いて object label として計算されます。 |
-| **DR-145 Plays At is in** | plays at linkの「plays at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-146 Plays At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At Holds」を満たすと見なされます。 |
-| **DR-147 Plays At is Concluded** | 次のすべてが成り立つ: フラグ「plays at holds」が設定されているおよびフラグ「stated」が設定されていない場合、plays at linkは「At is Concluded」を満たすと見なされます。 |
-| **DR-148 Subject Label** | plays at linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-149 Object Label** | plays at linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-150 Plays At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At is Stated and in」を満たすと見なされます。 |
-| **DR-151 Conclusion Count** | Plays at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「plays at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-152 Stated Count** | Plays at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「plays at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-153 Name** | teaches linkの「name」は subject label、続いて 「 teaches 」、続いて object label として計算されます。 |
-| **DR-154 Teaches is in** | teaches linkの「teaches is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-155 Teaches Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Holds」を満たすと見なされます。 |
-| **DR-156 Teaches is Concluded** | 次のすべてが成り立つ: フラグ「teaches holds」が設定されているおよびフラグ「stated」が設定されていない場合、teaches linkは「Is Concluded」を満たすと見なされます。 |
-| **DR-157 Subject Label** | teaches linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-158 Object Label** | teaches linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-159 Teaches is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Is Stated and in」を満たすと見なされます。 |
-| **DR-160 Conclusion Count** | Teaches linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「teaches is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-161 Stated Count** | Teaches linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「teaches is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-162 Attends Links Conclusion Count** | reasoningの「attends links conclusion count」は reasoningに関連する「attends links」全体での「conclusion count」の合計 です。 |
-| **DR-163 Attends Links Stated Count** | reasoningの「attends links stated count」は reasoningに関連する「attends links」全体での「stated count」の合計 です。 |
-| **DR-164 Individuals Conclusion Count** | reasoningの「individuals conclusion count」は reasoningに関連する「individuals」全体での「conclusion count」の合計 です。 |
-| **DR-165 Individuals Stated Count** | reasoningの「individuals stated count」は reasoningに関連する「individuals」全体での「stated count」の合計 です。 |
-| **DR-166 Is Ancestor of Links Conclusion Count** | reasoningの「is ancestor of links conclusion count」は reasoningに関連する「is ancestor of links」全体での「conclusion count」の合計 です。 |
-| **DR-167 Is Ancestor of Links Stated Count** | reasoningの「is ancestor of links stated count」は reasoningに関連する「is ancestor of links」全体での「stated count」の合計 です。 |
-| **DR-168 Is Classmate of Links Conclusion Count** | reasoningの「is classmate of links conclusion count」は reasoningに関連する「is classmate of links」全体での「conclusion count」の合計 です。 |
-| **DR-169 Is Classmate of Links Stated Count** | reasoningの「is classmate of links stated count」は reasoningに関連する「is classmate of links」全体での「stated count」の合計 です。 |
-| **DR-170 Is Friend of Links Conclusion Count** | reasoningの「is friend of links conclusion count」は reasoningに関連する「is friend of links」全体での「conclusion count」の合計 です。 |
-| **DR-171 Is Friend of Links Stated Count** | reasoningの「is friend of links stated count」は reasoningに関連する「is friend of links」全体での「stated count」の合計 です。 |
-| **DR-172 Is Grandparent of Links Conclusion Count** | reasoningの「is grandparent of links conclusion count」は reasoningに関連する「is grandparent of links」全体での「conclusion count」の合計 です。 |
-| **DR-173 Is Grandparent of Links Stated Count** | reasoningの「is grandparent of links stated count」は reasoningに関連する「is grandparent of links」全体での「stated count」の合計 です。 |
-| **DR-174 Is Parent of Links Conclusion Count** | reasoningの「is parent of links conclusion count」は reasoningに関連する「is parent of links」全体での「conclusion count」の合計 です。 |
-| **DR-175 Is Parent of Links Contradiction Count** | reasoningの「is parent of links contradiction count」は reasoningに関連する「is parent of links」全体での「contradiction count」の合計 です。 |
-| **DR-176 Is Parent of Links Stated Count** | reasoningの「is parent of links stated count」は reasoningに関連する「is parent of links」全体での「stated count」の合計 です。 |
-| **DR-177 Is Sibling of Links Conclusion Count** | reasoningの「is sibling of links conclusion count」は reasoningに関連する「is sibling of links」全体での「conclusion count」の合計 です。 |
-| **DR-178 Is Sibling of Links Stated Count** | reasoningの「is sibling of links stated count」は reasoningに関連する「is sibling of links」全体での「stated count」の合計 です。 |
-| **DR-179 Is Spouse of Links Conclusion Count** | reasoningの「is spouse of links conclusion count」は reasoningに関連する「is spouse of links」全体での「conclusion count」の合計 です。 |
-| **DR-180 Is Spouse of Links Stated Count** | reasoningの「is spouse of links stated count」は reasoningに関連する「is spouse of links」全体での「stated count」の合計 です。 |
-| **DR-181 Plays At Links Conclusion Count** | reasoningの「plays at links conclusion count」は reasoningに関連する「plays at links」全体での「conclusion count」の合計 です。 |
-| **DR-182 Plays At Links Stated Count** | reasoningの「plays at links stated count」は reasoningに関連する「plays at links」全体での「stated count」の合計 です。 |
-| **DR-183 Teaches Links Conclusion Count** | reasoningの「teaches links conclusion count」は reasoningに関連する「teaches links」全体での「conclusion count」の合計 です。 |
-| **DR-184 Teaches Links Stated Count** | reasoningの「teaches links stated count」は reasoningに関連する「teaches links」全体での「stated count」の合計 です。 |
-| **DR-185 Count of Stated Facts** | reasoningの「count of stated facts」は attends links stated count たす individuals stated count たす is ancestor of links stated count たす is classmate of links stated count たす is friend of links stated count たす is grandparent of links stated count たす is parent of links stated count たす is sibling of links stated count たす is spouse of links stated count たす plays at links stated count たす teaches links stated count として計算されます。 |
-| **DR-186 Count of Conclusions** | reasoningの「count of conclusions」は attends links conclusion count たす individuals conclusion count たす is ancestor of links conclusion count たす is classmate of links conclusion count たす is friend of links conclusion count たす is grandparent of links conclusion count たす is parent of links conclusion count たす is sibling of links conclusion count たす is spouse of links conclusion count たす plays at links conclusion count たす teaches links conclusion count として計算されます。 |
-| **DR-187 Count of Contradictions** | reasoningの「count of contradictions」は is parent of links contradiction count と同じです。 |
-| **DR-188 Count of Violations** | reasoningの「count of violations」は 0 として計算されます。 |
-| **DR-189 Is Consistent** | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 である場合、reasoningは「Consistent」と見なされます。 |
-| **DR-190 Name** | is grandparent of pathsの「name」は path start label、続いて 「 is grandparent of 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-191 Path Start** | is grandparent of pathsの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-192 Middle** | is grandparent of pathsの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-193 Lower Start** | is grandparent of pathsの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-194 Path End** | is grandparent of pathsの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-195 Upper Holds** | is grandparent of pathsの「upper holds」は、リンクされた「upper」が「Parent of Holds」であるとき真になります。 |
-| **DR-196 Lower Holds** | is grandparent of pathsの「lower holds」は、リンクされた「lower」が「Parent of Holds」であるとき真になります。 |
-| **DR-197 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、is grandparent of pathsは「」を満たすと見なされます。 |
-| **DR-198 Chain is on** | is grandparent of pathsの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-199 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、is grandparent of pathsは「」を満たすと見なされます。 |
-| **DR-200 Is Grandparent of is in** | is grandparent of pathsの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
-| **DR-201 Is Grandparent of Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of pathsは「Grandparent of Holds」と見なされます。 |
-| **DR-202 Path Start Label** | is grandparent of pathsの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-203 Middle Label** | is grandparent of pathsの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-204 Path End Label** | is grandparent of pathsの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-23 Is Parent of As Object Count** | individualの「is parent of as object count」は individualの「is parent of links」のうち、「Parent of Holds」であるものの件数 です。 |
+| **DR-24 Is Person by Domain** | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is parent of as object count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。 |
+| **DR-25 Is Person by Subclass** | 次のすべてが成り立つ: フラグ「subclass is on」が設定されているおよびフラグ「student」が設定されている場合、individualは「Person by Subclass」と見なされます。 |
+| **DR-26 Is Person** | 次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されている場合、individualは「Person」と見なされます。 |
+| **DR-27 Is Teacher** | individualがは「Stated Teacher」と見なされます場合に限り、individualは「Teacher」と見なされます。 |
+| **DR-28 Is Bandstand Concluded** | 次のすべてが成り立つ: フラグ「bandstand」が設定されているおよびフラグ「stated bandstand」が設定されていない場合、individualは「Bandstand Concluded」と見なされます。 |
+| **DR-29 Is Building Concluded** | 次のすべてが成り立つ: フラグ「building」が設定されているおよびフラグ「stated building」が設定されていない場合、individualは「Building Concluded」と見なされます。 |
+| **DR-30 Is Person Concluded** | 次のすべてが成り立つ: フラグ「person」が設定されているおよびフラグ「stated person」が設定されていない場合、individualは「Person Concluded」と見なされます。 |
+| **DR-31 Is School Concluded** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびフラグ「stated school」が設定されていない場合、individualは「School Concluded」と見なされます。 |
+| **DR-32 Is Student Concluded** | 次のすべてが成り立つ: フラグ「student」が設定されているおよびフラグ「stated student」が設定されていない場合、individualは「Student Concluded」と見なされます。 |
+| **DR-33 Is Teacher Concluded** | 次のすべてが成り立つ: フラグ「teacher」が設定されているおよびフラグ「stated teacher」が設定されていない場合、individualは「Teacher Concluded」と見なされます。 |
+| **DR-34 Conclusion Count** | individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「building concluded」が設定されている、フラグ「empty building」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。 |
+| **DR-35 Stated Count** | individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated building」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。 |
+| **DR-36 Name** | is parent of linksの「name」は subject label、続いて 「 is parent of 」、続いて object label として計算されます。 |
+| **DR-37 Is Child of is in** | is parent of linksの「is child of is in」は、リンクされた「reasoning」が「Child of is in」であるとき真になります。 |
+| **DR-38 Is Parent of is in** | is parent of linksの「is parent of is in」は、リンクされた「reasoning」が「Parent of is in」であるとき真になります。 |
+| **DR-39 Inverse is on** | is parent of linksの「inverse is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-40 Is Child of Holds Reversed** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of Holds Reversed」と見なされます。 |
+| **DR-41 Is Parent of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されているまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Parent of Holds」と見なされます。 |
+| **DR-42 Is Ancestor of is in** | is parent of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
+| **DR-43 Subproperty is on** | is parent of linksの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-44 Is Ancestor of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Ancestor of Holds」と見なされます。 |
+| **DR-45 Is Child of is Concluded Reversed** | 次のすべてが成り立つ: フラグ「child of holds reversed」が設定されているおよびフラグ「stated as inverse」が設定されていない場合、is parent of linksは「Child of is Concluded Reversed」と見なされます。 |
+| **DR-46 Is Parent of is Concluded** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is parent of linksは「Parent of is Concluded」と見なされます。 |
+| **DR-47 Is Parent of Meets is Spouse of Count** | is parent of linksの「is parent of meets is spouse of count」は is parent of linksに関連する「is spouse of links」の件数 です。 |
+| **DR-48 Disjoint is on** | is parent of linksの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-49 Is Parent of Clashes is Spouse of** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「parent of holds」が設定されている、およびis parent of meets is spouse of count が 0 より大きい場合、is parent of linksは「Parent of Clashes is Spouse of」と見なされます。 |
+| **DR-50 Subject Label** | is parent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-51 Object Label** | is parent of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-52 Is Child of is Stated and in** | 次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of is Stated and in」と見なされます。 |
+| **DR-53 Is Parent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されている場合、is parent of linksは「Parent of is Stated and in」と見なされます。 |
+| **DR-54 Conclusion Count** | is parent of linksの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「child of is concluded reversed」が設定されているおよびフラグ「parent of is concluded」が設定されている として計算されます。 |
+| **DR-55 Contradiction Count** | Is parent of linksの「contradiction count」は、次の優先順位で決まります:<br>1. フラグ「parent of clashes is spouse of」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-56 Stated Count** | is parent of linksの「stated count」は 次の条件のうち成り立つものの数: フラグ「child of is stated and in」が設定されているおよびフラグ「parent of is stated and in」が設定されている として計算されます。 |
+| **DR-57 Name** | is spouse of linksの「name」は subject label、続いて 「 is spouse of 」、続いて object label として計算されます。 |
+| **DR-58 Is Spouse of is in** | is spouse of linksの「is spouse of is in」は、リンクされた「reasoning」が「Spouse of is in」であるとき真になります。 |
+| **DR-59 Is Spouse of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of Stated Here」と見なされます。 |
+| **DR-60 Symmetric is on** | is spouse of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-61 Is Spouse of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「spouse of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます。 |
+| **DR-62 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksに関連する「is spouse of links」の件数 です。 |
+| **DR-63 Is Spouse of Holds** | 次のいずれかが成り立つ: フラグ「spouse of stated here」が設定されているまたはis spouse of from is spouse of links reversed count が 0 より大きい場合、is spouse of linksは「Spouse of Holds」と見なされます。 |
+| **DR-64 Is Spouse of is Concluded** | 次のすべてが成り立つ: フラグ「spouse of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is spouse of linksは「Spouse of is Concluded」と見なされます。 |
+| **DR-65 Subject Label** | is spouse of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-66 Object Label** | is spouse of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-67 Is Spouse of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of is Stated and in」と見なされます。 |
+| **DR-68 Conclusion Count** | Is spouse of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-69 Stated Count** | Is spouse of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-70 Name** | attends linkの「name」は subject label、続いて 「 attends 」、続いて object label として計算されます。 |
+| **DR-71 Attends is in** | attends linkの「attends is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-72 Attends Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Holds」を満たすと見なされます。 |
+| **DR-73 Subject is Student** | attends linkの「subject is student」は、リンクされた「subject」が「Student」であるとき真になります。 |
+| **DR-74 Object is Big School** | attends linkの「object is big school」は、リンクされた「object」が「Big School」であるとき真になります。 |
+| **DR-75 Attends is Concluded** | 次のすべてが成り立つ: フラグ「attends holds」が設定されているおよびフラグ「stated」が設定されていない場合、attends linkは「Is Concluded」を満たすと見なされます。 |
+| **DR-76 Subject Label** | attends linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-77 Object Label** | attends linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-78 Attends is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Is Stated and in」を満たすと見なされます。 |
+| **DR-79 Conclusion Count** | Attends linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「attends is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-80 Stated Count** | Attends linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「attends is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-81 Name** | is friend of linksの「name」は subject label、続いて 「 is friend of 」、続いて object label として計算されます。 |
+| **DR-82 Is Friend of is in** | is friend of linksの「is friend of is in」は、リンクされた「reasoning」が「Friend of is in」であるとき真になります。 |
+| **DR-83 Is Friend of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of Stated Here」と見なされます。 |
+| **DR-84 Symmetric is on** | is friend of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-85 Is Friend of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「friend of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is friend of linksは「Friend of Holds Reversed」と見なされます。 |
+| **DR-86 Is Friend of From is Friend of Links Reversed Count** | is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。 |
+| **DR-87 Is Friend of Holds** | 次のいずれかが成り立つ: フラグ「friend of stated here」が設定されているまたはis friend of from is friend of links reversed count が 0 より大きい場合、is friend of linksは「Friend of Holds」と見なされます。 |
+| **DR-88 Is Friend of is Concluded** | 次のすべてが成り立つ: フラグ「friend of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is friend of linksは「Friend of is Concluded」と見なされます。 |
+| **DR-89 Subject Label** | is friend of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-90 Object Label** | is friend of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-91 Is Friend of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of is Stated and in」と見なされます。 |
+| **DR-92 Conclusion Count** | Is friend of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「friend of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-93 Stated Count** | Is friend of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「friend of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-94 Name** | is grandparent of linksの「name」は subject label、続いて 「 is grandparent of 」、続いて object label として計算されます。 |
+| **DR-95 Is Grandparent of is in** | is grandparent of linksの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
+| **DR-96 Is Grandparent of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of Stated Here」と見なされます。 |
+| **DR-97 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of linksの「is grandparent of from is grandparent of paths count」は is grandparent of linksに関連する「is grandparent of paths」の件数 です。 |
+| **DR-98 Is Grandparent of Holds** | 次のいずれかが成り立つ: フラグ「grandparent of stated here」が設定されているまたはis grandparent of from is grandparent of paths count が 0 より大きい場合、is grandparent of linksは「Grandparent of Holds」と見なされます。 |
+| **DR-99 Is Grandparent of is Concluded** | 次のすべてが成り立つ: フラグ「grandparent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is grandparent of linksは「Grandparent of is Concluded」と見なされます。 |
+| **DR-100 Subject Label** | is grandparent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-101 Object Label** | is grandparent of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-102 Is Grandparent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of is Stated and in」と見なされます。 |
+| **DR-103 Conclusion Count** | Is grandparent of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-104 Stated Count** | Is grandparent of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-105 Name** | is sibling of linksの「name」は subject label、続いて 「 is sibling of 」、続いて object label として計算されます。 |
+| **DR-106 Is Sibling of is in** | is sibling of linksの「is sibling of is in」は、リンクされた「reasoning」が「Sibling of is in」であるとき真になります。 |
+| **DR-107 Is Sibling of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of Stated Here」と見なされます。 |
+| **DR-108 Symmetric is on** | is sibling of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-109 Is Sibling of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「sibling of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is sibling of linksは「Sibling of Holds Reversed」と見なされます。 |
+| **DR-110 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of linksの「is sibling of from is sibling of links reversed count」は is sibling of linksに関連する「is sibling of links」の件数 です。 |
+| **DR-111 Is Sibling of Holds** | 次のいずれかが成り立つ: フラグ「sibling of stated here」が設定されているまたはis sibling of from is sibling of links reversed count が 0 より大きい場合、is sibling of linksは「Sibling of Holds」と見なされます。 |
+| **DR-112 Is Sibling of is Concluded** | 次のすべてが成り立つ: フラグ「sibling of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is sibling of linksは「Sibling of is Concluded」と見なされます。 |
+| **DR-113 Subject Label** | is sibling of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-114 Object Label** | is sibling of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-115 Is Sibling of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of is Stated and in」と見なされます。 |
+| **DR-116 Conclusion Count** | Is sibling of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-117 Stated Count** | Is sibling of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-118 Name** | is ancestor of linksの「name」は subject label、続いて 「 is ancestor of 」、続いて object label として計算されます。 |
+| **DR-119 Is Ancestor of is in** | is ancestor of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
+| **DR-120 Is Ancestor of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of Stated Here」と見なされます。 |
+| **DR-121 Is Ancestor of From is Parent of Links Count** | is ancestor of linksの「is ancestor of from is parent of links count」は is ancestor of linksに関連する「is parent of links」の件数 です。 |
+| **DR-122 Holds Directly** | 次のいずれかが成り立つ: フラグ「ancestor of stated here」が設定されているまたはis ancestor of from is parent of links count が 0 より大きい場合、is ancestor of linksは「Directly」を満たすと見なされます。 |
+| **DR-123 Is Ancestor of Reach Count** | is ancestor of linksの「is ancestor of reach count」は is ancestor of linksに関連する「vw is ancestor of links closure where holds directly」の件数 です。 |
+| **DR-124 Transitive is on** | is ancestor of linksの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-125 Is Ancestor of Holds** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたは次のすべてが成り立つ: フラグ「transitive is on」が設定されているおよびis ancestor of reach count が 0 より大きい場合、is ancestor of linksは「Ancestor of Holds」と見なされます。 |
+| **DR-126 Is Ancestor of is Concluded** | 次のすべてが成り立つ: フラグ「ancestor of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is ancestor of linksは「Ancestor of is Concluded」と見なされます。 |
+| **DR-127 Subject Label** | is ancestor of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-128 Object Label** | is ancestor of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-129 Is Ancestor of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of is Stated and in」と見なされます。 |
+| **DR-130 Conclusion Count** | Is ancestor of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-131 Stated Count** | Is ancestor of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-132 Name** | is classmate of linksの「name」は subject label、続いて 「 is classmate of 」、続いて object label として計算されます。 |
+| **DR-133 Is Classmate of is in** | is classmate of linksの「is classmate of is in」は、リンクされた「reasoning」が「Classmate of is in」であるとき真になります。 |
+| **DR-134 Is Classmate of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of Stated Here」と見なされます。 |
+| **DR-135 Symmetric is on** | is classmate of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-136 Is Classmate of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「classmate of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is classmate of linksは「Classmate of Holds Reversed」と見なされます。 |
+| **DR-137 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of linksの「is classmate of from is classmate of links reversed count」は is classmate of linksに関連する「is classmate of links」の件数 です。 |
+| **DR-138 Is Classmate of Holds** | 次のいずれかが成り立つ: フラグ「classmate of stated here」が設定されているまたはis classmate of from is classmate of links reversed count が 0 より大きい場合、is classmate of linksは「Classmate of Holds」と見なされます。 |
+| **DR-139 Is Classmate of is Concluded** | 次のすべてが成り立つ: フラグ「classmate of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is classmate of linksは「Classmate of is Concluded」と見なされます。 |
+| **DR-140 Subject Label** | is classmate of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-141 Object Label** | is classmate of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-142 Is Classmate of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of is Stated and in」と見なされます。 |
+| **DR-143 Conclusion Count** | Is classmate of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-144 Stated Count** | Is classmate of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-145 Name** | plays at linkの「name」は subject label、続いて 「 plays at 」、続いて object label として計算されます。 |
+| **DR-146 Plays At is in** | plays at linkの「plays at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-147 Plays At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At Holds」を満たすと見なされます。 |
+| **DR-148 Plays At is Concluded** | 次のすべてが成り立つ: フラグ「plays at holds」が設定されているおよびフラグ「stated」が設定されていない場合、plays at linkは「At is Concluded」を満たすと見なされます。 |
+| **DR-149 Subject Label** | plays at linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-150 Object Label** | plays at linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-151 Plays At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At is Stated and in」を満たすと見なされます。 |
+| **DR-152 Conclusion Count** | Plays at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「plays at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-153 Stated Count** | Plays at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「plays at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-154 Name** | teaches linkの「name」は subject label、続いて 「 teaches 」、続いて object label として計算されます。 |
+| **DR-155 Teaches is in** | teaches linkの「teaches is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-156 Teaches Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Holds」を満たすと見なされます。 |
+| **DR-157 Teaches is Concluded** | 次のすべてが成り立つ: フラグ「teaches holds」が設定されているおよびフラグ「stated」が設定されていない場合、teaches linkは「Is Concluded」を満たすと見なされます。 |
+| **DR-158 Subject Label** | teaches linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-159 Object Label** | teaches linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-160 Teaches is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Is Stated and in」を満たすと見なされます。 |
+| **DR-161 Conclusion Count** | Teaches linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「teaches is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-162 Stated Count** | Teaches linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「teaches is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-163 Attends Links Conclusion Count** | reasoningの「attends links conclusion count」は reasoningに関連する「attends links」全体での「conclusion count」の合計 です。 |
+| **DR-164 Attends Links Stated Count** | reasoningの「attends links stated count」は reasoningに関連する「attends links」全体での「stated count」の合計 です。 |
+| **DR-165 Individuals Conclusion Count** | reasoningの「individuals conclusion count」は reasoningに関連する「individuals」全体での「conclusion count」の合計 です。 |
+| **DR-166 Individuals Stated Count** | reasoningの「individuals stated count」は reasoningに関連する「individuals」全体での「stated count」の合計 です。 |
+| **DR-167 Is Ancestor of Links Conclusion Count** | reasoningの「is ancestor of links conclusion count」は reasoningに関連する「is ancestor of links」全体での「conclusion count」の合計 です。 |
+| **DR-168 Is Ancestor of Links Stated Count** | reasoningの「is ancestor of links stated count」は reasoningに関連する「is ancestor of links」全体での「stated count」の合計 です。 |
+| **DR-169 Is Classmate of Links Conclusion Count** | reasoningの「is classmate of links conclusion count」は reasoningに関連する「is classmate of links」全体での「conclusion count」の合計 です。 |
+| **DR-170 Is Classmate of Links Stated Count** | reasoningの「is classmate of links stated count」は reasoningに関連する「is classmate of links」全体での「stated count」の合計 です。 |
+| **DR-171 Is Friend of Links Conclusion Count** | reasoningの「is friend of links conclusion count」は reasoningに関連する「is friend of links」全体での「conclusion count」の合計 です。 |
+| **DR-172 Is Friend of Links Stated Count** | reasoningの「is friend of links stated count」は reasoningに関連する「is friend of links」全体での「stated count」の合計 です。 |
+| **DR-173 Is Grandparent of Links Conclusion Count** | reasoningの「is grandparent of links conclusion count」は reasoningに関連する「is grandparent of links」全体での「conclusion count」の合計 です。 |
+| **DR-174 Is Grandparent of Links Stated Count** | reasoningの「is grandparent of links stated count」は reasoningに関連する「is grandparent of links」全体での「stated count」の合計 です。 |
+| **DR-175 Is Parent of Links Conclusion Count** | reasoningの「is parent of links conclusion count」は reasoningに関連する「is parent of links」全体での「conclusion count」の合計 です。 |
+| **DR-176 Is Parent of Links Contradiction Count** | reasoningの「is parent of links contradiction count」は reasoningに関連する「is parent of links」全体での「contradiction count」の合計 です。 |
+| **DR-177 Is Parent of Links Stated Count** | reasoningの「is parent of links stated count」は reasoningに関連する「is parent of links」全体での「stated count」の合計 です。 |
+| **DR-178 Is Sibling of Links Conclusion Count** | reasoningの「is sibling of links conclusion count」は reasoningに関連する「is sibling of links」全体での「conclusion count」の合計 です。 |
+| **DR-179 Is Sibling of Links Stated Count** | reasoningの「is sibling of links stated count」は reasoningに関連する「is sibling of links」全体での「stated count」の合計 です。 |
+| **DR-180 Is Spouse of Links Conclusion Count** | reasoningの「is spouse of links conclusion count」は reasoningに関連する「is spouse of links」全体での「conclusion count」の合計 です。 |
+| **DR-181 Is Spouse of Links Stated Count** | reasoningの「is spouse of links stated count」は reasoningに関連する「is spouse of links」全体での「stated count」の合計 です。 |
+| **DR-182 Plays At Links Conclusion Count** | reasoningの「plays at links conclusion count」は reasoningに関連する「plays at links」全体での「conclusion count」の合計 です。 |
+| **DR-183 Plays At Links Stated Count** | reasoningの「plays at links stated count」は reasoningに関連する「plays at links」全体での「stated count」の合計 です。 |
+| **DR-184 Teaches Links Conclusion Count** | reasoningの「teaches links conclusion count」は reasoningに関連する「teaches links」全体での「conclusion count」の合計 です。 |
+| **DR-185 Teaches Links Stated Count** | reasoningの「teaches links stated count」は reasoningに関連する「teaches links」全体での「stated count」の合計 です。 |
+| **DR-186 Count of Stated Facts** | reasoningの「count of stated facts」は attends links stated count たす individuals stated count たす is ancestor of links stated count たす is classmate of links stated count たす is friend of links stated count たす is grandparent of links stated count たす is parent of links stated count たす is sibling of links stated count たす is spouse of links stated count たす plays at links stated count たす teaches links stated count として計算されます。 |
+| **DR-187 Count of Conclusions** | reasoningの「count of conclusions」は attends links conclusion count たす individuals conclusion count たす is ancestor of links conclusion count たす is classmate of links conclusion count たす is friend of links conclusion count たす is grandparent of links conclusion count たす is parent of links conclusion count たす is sibling of links conclusion count たす is spouse of links conclusion count たす plays at links conclusion count たす teaches links conclusion count として計算されます。 |
+| **DR-188 Count of Contradictions** | reasoningの「count of contradictions」は is parent of links contradiction count と同じです。 |
+| **DR-189 Count of Violations** | reasoningの「count of violations」は 0 として計算されます。 |
+| **DR-190 Is Consistent** | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 である場合、reasoningは「Consistent」と見なされます。 |
+| **DR-191 Name** | is grandparent of pathsの「name」は path start label、続いて 「 is grandparent of 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-192 Path Start** | is grandparent of pathsの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-193 Middle** | is grandparent of pathsの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-194 Lower Start** | is grandparent of pathsの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-195 Path End** | is grandparent of pathsの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-196 Upper Holds** | is grandparent of pathsの「upper holds」は、リンクされた「upper」が「Parent of Holds」であるとき真になります。 |
+| **DR-197 Lower Holds** | is grandparent of pathsの「lower holds」は、リンクされた「lower」が「Parent of Holds」であるとき真になります。 |
+| **DR-198 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、is grandparent of pathsは「」を満たすと見なされます。 |
+| **DR-199 Chain is on** | is grandparent of pathsの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-200 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、is grandparent of pathsは「」を満たすと見なされます。 |
+| **DR-201 Is Grandparent of is in** | is grandparent of pathsの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
+| **DR-202 Is Grandparent of Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of pathsは「Grandparent of Holds」と見なされます。 |
+| **DR-203 Path Start Label** | is grandparent of pathsの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-204 Middle Label** | is grandparent of pathsの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-205 Path End Label** | is grandparent of pathsの「path end label」は、リンクされた「lower」の「object label」です。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -952,7 +954,8 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Individuals.IsParentOfAsSubjectCount** | 集計 | `Count(IsParentOfLinks via Subject)` |
 | **Individuals.IsSiblingOfAsSubjectCount** | 集計 | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsSpouseOfAsSubjectCount** | 集計 | `Count(IsSpouseOfLinks via Subject)` |
-| **Individuals.IsPersonByDomain** | 数式 | `And(DomainRangeIsOn, Or(IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
+| **Individuals.IsParentOfAsObjectCount** | 集計 | `Count(IsParentOfLinks via Object)` |
+| **Individuals.IsPersonByDomain** | 数式 | `And(DomainRangeIsOn, Or(IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsParentOfAsObjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.IsPersonBySubclass** | 数式 | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | 数式 | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
 | **Individuals.IsTeacher** | 数式 | `If(IsStatedTeacher, True())` |

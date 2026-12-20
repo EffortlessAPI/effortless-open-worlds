@@ -1140,6 +1140,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM is_spouse_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_parent_of_as_object_count
+-- Field: Individuals.IsParentOfAsObjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_parent_of_as_object_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_parent_of_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_parent_of_links_is_parent_of_holds(is_parent_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_person_by_domain
 -- Field: Individuals.IsPersonByDomain
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1147,7 +1157,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person_by_domain(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
+  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_by_subclass
@@ -3241,6 +3251,7 @@ SELECT
   calc_individuals_is_parent_of_as_subject_count(t.individual_id) AS is_parent_of_as_subject_count,-- How many isParentOf facts hold with this individual as their subject.
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
   calc_individuals_is_spouse_of_as_subject_count(t.individual_id) AS is_spouse_of_as_subject_count,-- How many isSpouseOf facts hold with this individual as their subject.
+  calc_individuals_is_parent_of_as_object_count(t.individual_id) AS is_parent_of_as_object_count,-- How many isParentOf facts hold with this individual as their object.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
   calc_individuals_is_person(t.individual_id) AS is_person,                     -- TRUE when this individual is a Person: stated, or concluded.

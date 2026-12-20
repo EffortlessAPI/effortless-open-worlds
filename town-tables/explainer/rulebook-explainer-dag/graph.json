@@ -364,12 +364,21 @@
         "Cache": true
       },
       {
+        "name": "IsParentOfAsObjectCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many isParentOf facts hold with this individual as their object.",
+        "formula": "=COUNTIFS(IsParentOfLinks!{{Object}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())",
+        "Cache": true
+      },
+      {
         "name": "IsPersonByDomain",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.",
-        "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
+        "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
       },
       {
         "name": "IsPersonBySubclass",
@@ -2489,7 +2498,7 @@
         "DisjointWith": "isSpouseOf",
         "ChainOf": null,
         "DomainClass": "Person",
-        "RangeClass": null
+        "RangeClass": "Person"
       },
       {
         "ERBTableId": "IsSpouseOfLinks",
@@ -5531,6 +5540,33 @@
         "ERBFieldId": "Individuals.IsSpouseOfAsSubjectCount",
         "ERBTable": "Individuals",
         "FieldName": "IsSpouseOfAsSubjectCount",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsParentOfAsObjectCount",
+        "ERBTable": "Individuals",
+        "FieldName": "IsParentOfAsObjectCount",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,

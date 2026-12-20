@@ -58,7 +58,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsParentOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsSpouseOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSpouseOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())", "Cache": true},
-      {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
+      {"name": "IsParentOfAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their object.", "formula": "=COUNTIFS(IsParentOfLinks!{{Object}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
+      {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
       {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"},
       {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())", "Cache": true},
       {"name": "IsTeacher", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher: stated, or concluded.", "formula": "=IF({{IsStatedTeacher}}, TRUE())", "Cache": true},
@@ -381,7 +382,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"},
-      {"ERBTableId": "IsParentOfLinks", "TableName": "IsParentOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "RdfsLabel": "is parent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": "isChildOf", "InverseRdfsLabel": "is child of", "InverseStatedField": "IsStatedAsInverse", "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
+      {"ERBTableId": "IsParentOfLinks", "TableName": "IsParentOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "RdfsLabel": "is parent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": "isChildOf", "InverseRdfsLabel": "is child of", "InverseStatedField": "IsStatedAsInverse", "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": "Person", "RangeClass": "Person"},
       {"ERBTableId": "IsSpouseOfLinks", "TableName": "IsSpouseOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "RdfsLabel": "is spouse of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
       {"ERBTableId": "AttendsLinks", "TableName": "AttendsLinks", "OntologyRole": "relationship", "OntologyLabel": "attends", "RdfsLabel": "attends", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Student", "RangeClass": "School"},
       {"ERBTableId": "IsFriendOfLinks", "TableName": "IsFriendOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "RdfsLabel": "is friend of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
@@ -522,6 +523,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Individuals.IsParentOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSiblingOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSiblingOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSpouseOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSpouseOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsParentOfAsObjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsObjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonByDomain", "ERBTable": "Individuals", "FieldName": "IsPersonByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonBySubclass", "ERBTable": "Individuals", "FieldName": "IsPersonBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPerson", "ERBTable": "Individuals", "FieldName": "IsPerson", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -1543,11 +1545,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "An individual's is parent of as object count is the number of the individual's is parent of links that are parent of holdses.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value.",
+        "rule": "An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the is parent of as object count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value.",
         "mechanical": false,
         "refs": [
           {
@@ -1569,6 +1596,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -1612,6 +1644,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "the is spouse of as subject count is greater than 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the is parent of as object count is greater than 0"
                     },
                     {
                       "kind": "leaf",
@@ -8289,11 +8325,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID وحقل «is spouse of holds» يساوي true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "حقل «is parent of as object count» في سجل «individual» هو عدد سجلات «is parent of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «parent of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is parent of links» التي يتحقق فيها أنّ حقل «object» يساوي individual ID وحقل «is parent of holds» يساوي true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is parent of as subject count» أكبر من 0؛ أو حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «is spouse of as subject count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة.",
+        "rule": "يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is parent of as subject count» أكبر من 0؛ أو حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «is spouse of as subject count» أكبر من 0؛ أو حقل «is parent of as object count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة.",
         "mechanical": false,
         "refs": [
           {
@@ -8315,6 +8377,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -8361,6 +8428,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "حقل «is parent of as object count» أكبر من 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "حقل «has address» له قيمة"
                     },
                     {
@@ -8377,7 +8448,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on؛ وis parent of as subject count أكبر من 0، أو is sibling of as subject count أكبر من 0، أو is spouse of as subject count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
+        "plain": "Domain range is on؛ وis parent of as subject count أكبر من 0، أو is sibling of as subject count أكبر من 0، أو is spouse of as subject count أكبر من 0، أو is parent of as object count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -15217,11 +15288,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Anzahl der Is Spouse of Links, deren Subject ist Individual ID und Is Spouse of Holds ist true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Ein Individual: Is Parent of As Object Count ist die Anzahl der Is Parent of Links des Individual, die parent of holds sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Parent of Links, deren Object ist Individual ID und Is Parent of Holds ist true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Person by Domain, wenn alles Folgende gilt: das Kennzeichen „Domain Range is on“ gesetzt ist und mindestens eines des Folgenden gilt: der Is Parent of As Subject Count größer ist als 0; der Is Sibling of As Subject Count größer ist als 0; der Is Spouse of As Subject Count größer ist als 0; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; oder der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
+        "rule": "Ein Individual gilt als ein Person by Domain, wenn alles Folgende gilt: das Kennzeichen „Domain Range is on“ gesetzt ist und mindestens eines des Folgenden gilt: der Is Parent of As Subject Count größer ist als 0; der Is Sibling of As Subject Count größer ist als 0; der Is Spouse of As Subject Count größer ist als 0; der Is Parent of As Object Count größer ist als 0; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; oder der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
         "mechanical": false,
         "refs": [
           {
@@ -15243,6 +15340,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -15289,6 +15391,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "der Is Parent of As Object Count größer ist als 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "der Has Address einen Wert hat"
                     },
                     {
@@ -15305,7 +15411,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain Range is on und Is Parent of As Subject Count größer als 0 ist, Is Sibling of As Subject Count größer als 0 ist, Is Spouse of As Subject Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
+        "plain": "Domain Range is on und Is Parent of As Subject Count größer als 0 ist, Is Sibling of As Subject Count größer als 0 ist, Is Spouse of As Subject Count größer als 0 ist, Is Parent of As Object Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -22145,11 +22251,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Recuento de is spouse of links cuyo subject es individual ID y is spouse of holds es true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is parent of as object count es el número de is parent of links del individual que son parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is parent of links cuyo object es individual ID y is parent of holds es true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is parent of as subject count es mayor que 0; el is sibling of as subject count es mayor que 0; el is spouse of as subject count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor.",
+        "rule": "Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is parent of as subject count es mayor que 0; el is sibling of as subject count es mayor que 0; el is spouse of as subject count es mayor que 0; el is parent of as object count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor.",
         "mechanical": false,
         "refs": [
           {
@@ -22171,6 +22303,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -22217,6 +22354,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "el is parent of as object count es mayor que 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "el has address tiene valor"
                     },
                     {
@@ -22233,7 +22374,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on y is parent of as subject count es mayor que 0, is sibling of as subject count es mayor que 0, is spouse of as subject count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
+        "plain": "Domain range is on y is parent of as subject count es mayor que 0, is sibling of as subject count es mayor que 0, is spouse of as subject count es mayor que 0, is parent of as object count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -29073,11 +29214,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Décompte des is spouse of links dont subject est individual ID et is spouse of holds est true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Un individual : is parent of as object count est le nombre de is parent of links de l'individual qui sont parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is parent of links dont object est individual ID et is parent of holds est true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un person by domain si tout ce qui suit est vrai : l'indicateur « domain range is on » est activé et au moins une des conditions suivantes est vraie : l'is parent of as subject count est supérieur à 0; l'is sibling of as subject count est supérieur à 0; l'is spouse of as subject count est supérieur à 0; l'has address a une valeur; l'has favorite color a une valeur; ou l'is juggler, suivi de une chaîne vide a une valeur.",
+        "rule": "Un individual est considéré comme un person by domain si tout ce qui suit est vrai : l'indicateur « domain range is on » est activé et au moins une des conditions suivantes est vraie : l'is parent of as subject count est supérieur à 0; l'is sibling of as subject count est supérieur à 0; l'is spouse of as subject count est supérieur à 0; l'is parent of as object count est supérieur à 0; l'has address a une valeur; l'has favorite color a une valeur; ou l'is juggler, suivi de une chaîne vide a une valeur.",
         "mechanical": false,
         "refs": [
           {
@@ -29099,6 +29266,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -29145,6 +29317,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "l'is parent of as object count est supérieur à 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "l'has address a une valeur"
                     },
                     {
@@ -29161,7 +29337,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on et is parent of as subject count est supérieur à 0, is sibling of as subject count est supérieur à 0, is spouse of as subject count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
+        "plain": "Domain range is on et is parent of as subject count est supérieur à 0, is sibling of as subject count est supérieur à 0, is spouse of as subject count est supérieur à 0, is parent of as object count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -36001,11 +36177,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "उन “is spouse of links” की संख्या, जिनका subject individual ID है और is spouse of holds true() है"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "individual का “is parent of as object count” individual के उन “is parent of links” की संख्या, जो “parent of holds” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is parent of links” की संख्या, जिनका object individual ID है और is parent of holds true() है"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, is parent of as object count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -36027,6 +36229,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -36073,6 +36280,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "is parent of as object count 0 से अधिक है"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "has address में कोई मान है"
                     },
                     {
@@ -36089,7 +36300,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on और is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
+        "plain": "Domain range is on और is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, is parent of as object count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -42929,11 +43140,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jumlah is spouse of links dengan syarat subject adalah individual ID dan is spouse of holds adalah true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap individual, is parent of as object count adalah jumlah is parent of links dari individual tersebut yang tergolong “parent of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is parent of links dengan syarat object adalah individual ID dan is parent of holds adalah true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is parent of as subject count lebih dari 0; is sibling of as subject count lebih dari 0; is spouse of as subject count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai.",
+        "rule": "Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is parent of as subject count lebih dari 0; is sibling of as subject count lebih dari 0; is spouse of as subject count lebih dari 0; is parent of as object count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai.",
         "mechanical": false,
         "refs": [
           {
@@ -42955,6 +43192,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -43001,6 +43243,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "is parent of as object count lebih dari 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "has address memiliki nilai"
                     },
                     {
@@ -43017,7 +43263,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on dan is parent of as subject count lebih dari 0, is sibling of as subject count lebih dari 0, is spouse of as subject count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
+        "plain": "Domain range is on dan is parent of as subject count lebih dari 0, is sibling of as subject count lebih dari 0, is spouse of as subject count lebih dari 0, is parent of as object count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -49857,11 +50103,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Conteggio dei is spouse of links il cui subject è individual ID e is spouse of holds è true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is parent of as object count è il numero di is parent of links dell'individual che sono parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is parent of links il cui object è individual ID e is parent of holds è true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual è considerato un person by domain se vale tutto quanto segue: l'indicatore “domain range is on” è attivo e vale almeno una delle seguenti: l'is parent of as subject count è maggiore di 0; l'is sibling of as subject count è maggiore di 0; l'is spouse of as subject count è maggiore di 0; il has address ha un valore; il has favorite color ha un valore; o l'is juggler, seguito da una stringa vuota ha un valore.",
+        "rule": "Un individual è considerato un person by domain se vale tutto quanto segue: l'indicatore “domain range is on” è attivo e vale almeno una delle seguenti: l'is parent of as subject count è maggiore di 0; l'is sibling of as subject count è maggiore di 0; l'is spouse of as subject count è maggiore di 0; l'is parent of as object count è maggiore di 0; il has address ha un valore; il has favorite color ha un valore; o l'is juggler, seguito da una stringa vuota ha un valore.",
         "mechanical": false,
         "refs": [
           {
@@ -49883,6 +50155,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -49929,6 +50206,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "l'is parent of as object count è maggiore di 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "il has address ha un valore"
                     },
                     {
@@ -49945,7 +50226,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on e is parent of as subject count è maggiore di 0, is sibling of as subject count è maggiore di 0, is spouse of as subject count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
+        "plain": "Domain range is on e is parent of as subject count è maggiore di 0, is sibling of as subject count è maggiore di 0, is spouse of as subject count è maggiore di 0, is parent of as object count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -56785,11 +57066,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject が individual IDおよびis spouse of holds が true() である「is spouse of links」の件数"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "individualの「is parent of as object count」は individualの「is parent of links」のうち、「Parent of Holds」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Object が individual IDおよびis parent of holds が true() である「is parent of links」の件数"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is parent of as object count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -56811,6 +57118,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -56857,6 +57169,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "is parent of as object count が 0 より大きい"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "has address に値がある"
                     },
                     {
@@ -56873,7 +57189,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is onおよびis parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
+        "plain": "Domain range is onおよびis parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is parent of as object count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -63713,11 +64029,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(subject 값이 individual ID임 및 is spouse of holds 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "‘individual’ 레코드의 ‘is parent of as object count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘is parent of links’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(object 값이 individual ID임 및 is parent of holds 값이 true()임)에 맞는 is parent of links 레코드의 개수"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘is parent of as subject count’ 값이 0보다 큰 경우, ‘is sibling of as subject count’ 값이 0보다 큰 경우, ‘is spouse of as subject count’ 값이 0보다 큰 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우 또는 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우)), ‘individual’ 레코드는 ‘person by domain’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘is parent of as subject count’ 값이 0보다 큰 경우, ‘is sibling of as subject count’ 값이 0보다 큰 경우, ‘is spouse of as subject count’ 값이 0보다 큰 경우, ‘is parent of as object count’ 값이 0보다 큰 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우 또는 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우)), ‘individual’ 레코드는 ‘person by domain’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -63739,6 +64081,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -63785,6 +64132,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "‘is parent of as object count’ 값이 0보다 큰 경우"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "‘has address’ 값이 있는 경우"
                     },
                     {
@@ -63801,7 +64152,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on 및 is parent of as subject count 값이 0보다 큼, is sibling of as subject count 값이 0보다 큼, is spouse of as subject count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
+        "plain": "Domain range is on 및 is parent of as subject count 값이 0보다 큼, is sibling of as subject count 값이 0보다 큼, is spouse of as subject count 값이 0보다 큼, is parent of as object count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -70641,11 +70992,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Aantal is spouse of links waarvan subject is individual ID en is spouse of holds is true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Een individual: is parent of as object count is het aantal is parent of links van de individual dat parent of holds zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is parent of links waarvan object is individual ID en is parent of holds is true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
+        "rule": "Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is parent of as object count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
         "mechanical": false,
         "refs": [
           {
@@ -70667,6 +71044,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -70713,6 +71095,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "de is parent of as object count groter is dan 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "de has address een waarde heeft"
                     },
                     {
@@ -70729,7 +71115,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on en is parent of as subject count is groter dan 0, is sibling of as subject count is groter dan 0, is spouse of as subject count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
+        "plain": "Domain range is on en is parent of as subject count is groter dan 0, is sibling of as subject count is groter dan 0, is spouse of as subject count is groter dan 0, is parent of as object count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -77569,11 +77955,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Contagem de is spouse of links cujo subject é individual ID e is spouse of holds é true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Um individual: is parent of as object count é o número de is parent of links do individual que são parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is parent of links cujo object é individual ID e is parent of holds é true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor.",
+        "rule": "Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o is parent of as object count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor.",
         "mechanical": false,
         "refs": [
           {
@@ -77595,6 +78007,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -77641,6 +78058,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "o is parent of as object count é maior que 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "o has address tem valor"
                     },
                     {
@@ -77657,7 +78078,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on e is parent of as subject count é maior que 0, is sibling of as subject count é maior que 0, is spouse of as subject count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
+        "plain": "Domain range is on e is parent of as subject count é maior que 0, is sibling of as subject count é maior que 0, is spouse of as subject count é maior que 0, is parent of as object count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -84497,11 +84918,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Число «is spouse of links», у которых subject равно individual ID и is spouse of holds равно true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Individual: «is parent of as object count» — это число записей «is parent of links» (individual), которые являются «parent of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is parent of links», у которых object равно individual ID и is parent of holds равно true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение.",
+        "rule": "Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение.",
         "mechanical": false,
         "refs": [
           {
@@ -84523,6 +84970,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -84569,6 +85021,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "is parent of as object count больше 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "has address имеет значение"
                     },
                     {
@@ -84585,7 +85041,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on и is parent of as subject count больше 0, is sibling of as subject count больше 0, is spouse of as subject count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
+        "plain": "Domain range is on и is parent of as subject count больше 0, is sibling of as subject count больше 0, is spouse of as subject count больше 0, is parent of as object count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -91425,11 +91881,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject değeri individual ID ve is spouse of holds değeri true() olan is spouse of links kayıtlarının sayısı"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "“individual” kaydının “is parent of as object count” alanı, “individual” kaydıyla ilişkili, “parent of holds” olan “is parent of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Object değeri individual ID ve is parent of holds değeri true() olan is parent of links kayıtlarının sayısı"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "“individual” kaydı, “domain range is on” bayrağı etkin ve (“is parent of as subject count” alanı 0 değerinden büyük; “is sibling of as subject count” alanı 0 değerinden büyük; “is spouse of as subject count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır.",
+        "rule": "“individual” kaydı, “domain range is on” bayrağı etkin ve (“is parent of as subject count” alanı 0 değerinden büyük; “is sibling of as subject count” alanı 0 değerinden büyük; “is spouse of as subject count” alanı 0 değerinden büyük; “is parent of as object count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -91451,6 +91933,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -91497,6 +91984,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "“is parent of as object count” alanı 0 değerinden büyük"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "“has address” alanı boş değil"
                     },
                     {
@@ -91513,7 +92004,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on ve (is parent of as subject count, 0 değerinden büyük; is sibling of as subject count, 0 değerinden büyük; is spouse of as subject count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
+        "plain": "Domain range is on ve (is parent of as subject count, 0 değerinden büyük; is sibling of as subject count, 0 değerinden büyük; is spouse of as subject count, 0 değerinden büyük; is parent of as object count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -98353,11 +98844,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Số lượng is spouse of links có subject là individual ID và is spouse of holds là true()"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Trường “is parent of as object count” của mỗi individual là số lượng is parent of links liên quan đến individual đó, chỉ tính các bản ghi là “parent of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is parent of links có object là individual ID và is parent of holds là true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị.",
+        "rule": "Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; is parent of as object count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị.",
         "mechanical": false,
         "refs": [
           {
@@ -98379,6 +98896,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -98425,6 +98947,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "is parent of as object count lớn hơn 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "has address có giá trị"
                     },
                     {
@@ -98441,7 +98967,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on và is parent of as subject count lớn hơn 0, is sibling of as subject count lớn hơn 0, is spouse of as subject count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
+        "plain": "Domain range is on và is parent of as subject count lớn hơn 0, is sibling of as subject count lớn hơn 0, is spouse of as subject count lớn hơn 0, is parent of as object count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -105281,11 +105807,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject为individual ID且is spouse of holds为true()的“is spouse of links”的数量"
       },
+      "Individuals.IsParentOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "individual的“is parent of as object count”为 individual的“is parent of links”中是“Parent of Holds”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Object为individual ID且is parent of holds为true()的“is parent of links”的数量"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。",
+        "rule": "当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、is parent of as object count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。",
         "mechanical": false,
         "refs": [
           {
@@ -105307,6 +105859,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsParentOfAsObjectCount",
+            "label": "is parent of as object count"
           },
           {
             "table": "Individuals",
@@ -105353,6 +105910,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     },
                     {
                       "kind": "leaf",
+                      "text": "is parent of as object count大于0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "has address有值"
                     },
                     {
@@ -105369,7 +105930,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on且is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
+        "plain": "Domain range is on且is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、is parent of as object count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -111493,4 +112054,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "7eb0008bffd99d03" };
+}, stamp: "7cf7a112993071d9" };

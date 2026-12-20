@@ -63,6 +63,7 @@
         "IsParentOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfAsSubjectCount",
         "IsSiblingOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfAsSubjectCount",
         "IsSpouseOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfAsSubjectCount",
+        "IsParentOfAsObjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfAsObjectCount",
         "IsPersonByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonByDomain",
         "IsPersonBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonBySubclass",
         "IsPerson": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPerson",
@@ -550,8 +551,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 204,
-    "fromAbsence": 119,
+    "derivedFields": 205,
+    "fromAbsence": 120,
     "neverFromAbsence": 85,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
@@ -741,6 +742,18 @@
       },
       {
         "table": "Individuals",
+        "field": "IsParentOfAsObjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsParentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
         "restsOn": [
           {
@@ -774,6 +787,7 @@
           }
         ],
         "inherits": [
+          "Individuals.IsParentOfAsObjectCount",
           "Individuals.IsParentOfAsSubjectCount",
           "Individuals.IsSiblingOfAsSubjectCount",
           "Individuals.IsSpouseOfAsSubjectCount"

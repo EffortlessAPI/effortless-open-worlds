@@ -27,6 +27,7 @@ BEGIN
   DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count;
+  DELETE FROM erb_memo_individuals_is_parent_of_as_object_count;
   DELETE FROM erb_memo_individuals_is_person;
   DELETE FROM erb_memo_individuals_is_teacher;
   DELETE FROM erb_memo_individuals_is_bandstand_concluded;
@@ -157,6 +158,7 @@ BEGIN
   INSERT INTO erb_memo_is_parent_of_links_is_child_of_holds_reversed(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_holds_reversed__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_is_parent_of_holds(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_holds__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_individuals_is_parent_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_subject_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_parent_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_object_count__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_is_parent_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_ancestor_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_subproperty_is_on(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_subproperty_is_on__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_is_conclu_3070c6b4__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
@@ -321,6 +323,9 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_parent_of_as_subject_count') THEN
     INSERT INTO erb_memo_individuals_is_parent_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_subject_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_parent_of_as_subject_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_parent_of_as_object_count') THEN
+    INSERT INTO erb_memo_individuals_is_parent_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_object_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_parent_of_as_object_count m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_ancestor_of_is_in') THEN
     INSERT INTO erb_memo_is_parent_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_ancestor_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_ancestor_of_is_in m WHERE m.id = c.is_parent_of_links_id::text);

@@ -705,6 +705,33 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsSpouseOfAsSubje
             }
         """ ;
     ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsParentOfAsObjectCount a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsParentOfAsObjectCount" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isParentOfAsObjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
+                    ?child effortless-towns-with-a-rulebook-underneath:object $this .
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isParentOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPersonByDomain a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
     sh:order 6 ;
@@ -723,10 +750,11 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPersonByDomain 
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:hasAddress ?has_address . OPTIONAL { ?has_address erb:key ?has_address__key . } }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:hasFavoriteColor ?has_favorite_color . OPTIONAL { ?has_favorite_color erb:key ?has_favorite_color__key . } }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isJuggler ?is_juggler . OPTIONAL { ?is_juggler erb:key ?is_juggler__key . } }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isParentOfAsObjectCount ?is_parent_of_as_object_count . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isParentOfAsSubjectCount ?is_parent_of_as_subject_count . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSiblingOfAsSubjectCount ?is_sibling_of_as_subject_count . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSpouseOfAsSubjectCount ?is_spouse_of_as_subject_count . }
-                BIND((COALESCE(?domain_range_is_on, false) && COALESCE((COALESCE((COALESCE(?is_parent_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_sibling_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_spouse_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?has_address__key, COALESCE(IF(isIRI(?has_address), REPLACE(STR(?has_address), "^.*[#/]", ""), STR(?has_address)), "")) != ""), false) || COALESCE((COALESCE(?has_favorite_color__key, COALESCE(IF(isIRI(?has_favorite_color), REPLACE(STR(?has_favorite_color), "^.*[#/]", ""), STR(?has_favorite_color)), "")) != ""), false) || COALESCE((CONCAT(COALESCE(COALESCE(?is_juggler__key, IF(isIRI(?is_juggler), REPLACE(STR(?is_juggler), "^.*[#/]", ""), STR(?is_juggler))), ""), "") != ""), false)), false)) AS ?_result)
+                BIND((COALESCE(?domain_range_is_on, false) && COALESCE((COALESCE((COALESCE(?is_parent_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_sibling_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_spouse_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_parent_of_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?has_address__key, COALESCE(IF(isIRI(?has_address), REPLACE(STR(?has_address), "^.*[#/]", ""), STR(?has_address)), "")) != ""), false) || COALESCE((COALESCE(?has_favorite_color__key, COALESCE(IF(isIRI(?has_favorite_color), REPLACE(STR(?has_favorite_color), "^.*[#/]", ""), STR(?has_favorite_color)), "")) != ""), false) || COALESCE((CONCAT(COALESCE(COALESCE(?is_juggler__key, IF(isIRI(?is_juggler), REPLACE(STR(?is_juggler), "^.*[#/]", ""), STR(?is_juggler))), ""), "") != ""), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -4454,4 +4482,4 @@ effortless-towns-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:NodeSha
         """ ;
     ] .
 
-# Generated 204 SHACL rules
+# Generated 205 SHACL rules
