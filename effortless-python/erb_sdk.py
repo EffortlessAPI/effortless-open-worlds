@@ -492,7 +492,7 @@ def compute_property_axioms_fields(record: dict) -> dict:
 
 # =============================================================================
 # CLASSDEFINITIONS
-# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 # =============================================================================
 
 # Level 1
@@ -510,7 +510,7 @@ def compute_class_definitions_fields(record: dict) -> dict:
     """
     Compute all calculated fields for ClassDefinitions.
     
-    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
     """
     result = dict(record)
 
@@ -2763,7 +2763,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'ClassDefinitions', 'file': 'class_definitions', 'rulebook_rows': 3, 'key': 'class_definition_id',
      'compute': compute_class_definitions_fields,
-     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'switch_field', 'badge', 'pick_group', 'is_carried', 'sort_order', 'name'],
+     'fields': ['class_definition_id', 'label', 'meaning', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count', 'min_count_from', 'on_class', 'max_count', 'is_closed_world', 'compare_value', 'compare_op', 'compare_to_value', 'switch_field', 'badge', 'pick_group', 'is_carried', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2942,7 +2942,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 423, 'key': 'town_text_id',
+    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 510, 'key': 'town_text_id',
      'compute': compute_town_texts_fields,
      'fields': ['town_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -2984,7 +2984,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTemplates', 'file': 'town_templates', 'rulebook_rows': 9, 'key': 'town_template_id',
+    {'name': 'TownTemplates', 'file': 'town_templates', 'rulebook_rows': 12, 'key': 'town_template_id',
      'compute': compute_town_templates_fields,
      'fields': ['town_template_id', 'label', 'description', 'file', 'is_default', 'is_random', 'sort_order', 'world_type', 'name'],
      'datatypes': {'name': 'string'},

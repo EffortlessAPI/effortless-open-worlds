@@ -9351,6 +9351,27 @@
         "type": "raw",
         "nullable": true,
         "Description": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it."
+      },
+      {
+        "name": "CompareValue",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end."
+      },
+      {
+        "name": "CompareOp",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values."
+      },
+      {
+        "name": "CompareToValue",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "A value property of the individual at the property's other end (minHeight)."
       }
     ],
     "data": [
@@ -9366,7 +9387,10 @@
         "MinCountFrom": "Reasoning.BigSchoolMinSize",
         "OnClass": "Student",
         "MaxCount": null,
-        "IsClosedWorld": null
+        "IsClosedWorld": null,
+        "CompareValue": null,
+        "CompareOp": null,
+        "CompareToValue": null
       },
       {
         "ClassDefinitionId": "BigSchoolStudent",
@@ -9380,7 +9404,10 @@
         "MinCountFrom": null,
         "OnClass": null,
         "MaxCount": null,
-        "IsClosedWorld": null
+        "IsClosedWorld": null,
+        "CompareValue": null,
+        "CompareOp": null,
+        "CompareToValue": null
       },
       {
         "ClassDefinitionId": "EmptyBuilding",
@@ -9394,7 +9421,10 @@
         "MinCountFrom": null,
         "OnClass": null,
         "MaxCount": 0,
-        "IsClosedWorld": true
+        "IsClosedWorld": true,
+        "CompareValue": null,
+        "CompareOp": null,
+        "CompareToValue": null
       }
     ]
   }

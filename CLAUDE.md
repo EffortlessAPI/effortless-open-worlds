@@ -51,7 +51,7 @@ repository alone runs the app (`app/platform/` carries what a published site nee
 there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
 `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, the first town out of every name.
 
-## Four visualizers, each a tab of stop 1 (2026-12-20)
+## Seven visualizers, each a tab of stop 1 (2026-12-20)
 
 Owner, 2026-12-19: "we need 1 or 2 others so that the concept of the visualizer per tab makes more sense", REAL ones, "like we've talked about for
 repair shops and some other workflow based thing". A visualizer is an individual of class Visualizer in the Administration world
@@ -59,7 +59,12 @@ repair shops and some other workflow based thing". A visualizer is an individual
 
 - **Street** (`/v2/street/`), **Board** (`/v2/board/`, any world as lanes by class; kept for now, the owner: "for now - keep both"),
   **Garage** (`/v2/garage/`, with Rosa's Garage, `towns/rosas-garage.town.json`) and **Workflow** (`/v2/workflow/`, with A Brake Job,
-  `towns/brake-job.town.json`: no people, no street).
+  `towns/brake-job.town.json`: no people, no street); the same day three more (owner: "That garage scenario is REALLY fucking cool ... With
+  more visualizers, it will just be more and more clear that the facts, the rules, and the visualizers are all working together"):
+  **Fair** (`/v2/fair/`, Family Fair: subclass, inverse, symmetric plus a chain, two defined classes a town file brings), **Railway**
+  (`/v2/railway/`, The Valley Line: symmetric track, a transitive reach over it, a chain for where a train can get) and **Kitchen**
+  (`/v2/kitchen/`, The Corner Kitchen: three chains, one over another, with subclass and inverse). Each test turns a rule off and shows the
+  picture change.
 - **Each reads only `GET /api/town` and its widgets' bindings** (`GET /api/visualizers/<id>`): the terms it draws are the catalog's `binds role=Term`,
   never typed into the drawing code (the Garage's `plan.js` and the Workflow's tests hold it). What a world has that a visualizer cannot draw is listed
   at its side as carried (`unknownsInto` in `street/widgets/unknowns.js`), and a world with none of its terms opens and says so.
@@ -161,8 +166,11 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   At a big school, Empty building. The columns are OWL's (`IntersectionOf`, `OnProperty`, `OnInverse`, `HasValue`,
   `SomeValuesFrom`, `MinCount`, `OnClass`) and two that OWL cannot say: `MinCountFrom` names the setting that holds the
   number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
-  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). A new defined class is
-  a row there, never a formula typed anywhere.
+  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). Since 2026-12-20 a row
+  may also compare two values across its link (`CompareValue`, `CompareOp` `<` `<=` `>` `>=`, `CompareToValue`: the
+  Fair's Too short to ride is `isRiding` with `heightCm` `<` `minHeight`); a blank on either end never makes a member, and
+  OWL cannot say it, so it is never written as OWL and a file read back keeps the row (`reasoning.py` `comparable`).
+  A new defined class is a row there, never a formula typed anywhere.
 - **The tables are a form of the running app too** (`FORMS.tables` in `app/server.js`, `app/lib/tables.mjs`): written
   from the live rows by the platform on request (the same call as the build step; `GET /api/tables/rulebook.json`),
   kept nowhere. Excel and LinkML go out and come back for it through the same loop as the other three forms (the jobs
@@ -315,6 +323,12 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   In the page a rule's switch is `input[data-rule="<RuleId>"]`, a class's is `input[data-world="<its SwitchField>"]`,
   a pick is `rel:<PropertyId>`, `rule:<RuleId>` or `class:<ClassDefinitionId>`, a class chip is `data-class` (stated
   or concluded) or `data-defined`, a value box `data-value`, the name `data-name`.
+- **The graph lays out any kind of world** (2026-12-19; owner: "make it generic ... I want to be able to tackle lots of different domains"; `layout`
+  in `v2/graph.js`): a stated link points down the picture (its subject a row above its object; `Properties.Lineage` 'below' turns it round, a
+  symmetric property puts both ends on one row), things of one type (the narrowest class each is of) share a row where no link runs between them
+  and stand together in it, the classes stand under everybody (a broader class under its kinds), each row is ordered to cross the fewest lines, and
+  the picture's viewBox holds every line and label drawn (a line between two of the top row bows above it). Until then only Lineage placed anybody
+  and any other world stood in a grid. `node --test testing/app/graph-any-world.test.mjs` (Rosa's Garage), `graph-layout.test.mjs` (a family).
 - **The explainer of the town's tables** is `town-tables/explainer/` (the steps `towntablesexplainerdag` and
   `towntablesexplainertypescript`, served at `/town-tables/explainer/`): what the page's marks open, with the witness
   computed from the tables' rows as they are (`GET /api/tables/rows`). **It is the explainer of the fields the town has

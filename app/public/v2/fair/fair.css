@@ -1,0 +1,104 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links drawn on hover (the LinksOnHover widget) */
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #f4f0e6; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 84ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 84ch; }
+.note[hidden] { display: none; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.scene { position: relative; }
+#fair { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
+
+/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. */
+.fair-carried { top: 10px; width: 150px; }
+.fair-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.fair-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+.fair-carried #carried-things[hidden] + #carried-kinds h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* The string lights over the green, and the bulbs on the rides: they twinkle, each in its own time. */
+.bulb { animation: twinkle 1.6s ease-in-out infinite alternate; }
+.bulb.b1 { animation-delay: -0.4s; } .bulb.b2 { animation-delay: -0.8s; } .bulb.b3 { animation-delay: -1.2s; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: 0.45; } }
+.chase { animation: chase 0.9s steps(1, end) infinite; }
+.chase.odd { animation-delay: -0.45s; }
+@keyframes chase { 0% { fill: #fff6b0; } 50% { fill: #c98f1b; } }
+
+/* Signs and words. */
+.arch-words { font: 900 24px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #9b1f3a; stroke-width: 5px; stroke-linejoin: round; }
+.plate-sign rect { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 2; }
+.plate-sign text { font: 800 13px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.height-board text { font: 800 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.height-board .cm { font-size: 13px; font-weight: 900; fill: #b3261e; }
+.busy-sign text { font: 900 24px Figtree, system-ui, sans-serif; letter-spacing: 3px; fill: #ff3d6e; text-anchor: middle; filter: drop-shadow(0 0 4px #ff3d6e); }
+.busy-sign.flicker text { animation: neon-on 1.5s steps(1, end) 1, neon-buzz 7s steps(1, end) 1.5s infinite; }
+@keyframes neon-on { 0% { opacity: 0.1; } 12% { opacity: 1; } 20% { opacity: 0.2; } 34% { opacity: 1; } 42% { opacity: 0.3; } 60%, 100% { opacity: 1; } }
+@keyframes neon-buzz { 0%, 90%, 93%, 96%, 100% { opacity: 1; } 91%, 95% { opacity: 0.35; } }
+.no-fair text { font: 800 18px Figtree, system-ui, sans-serif; fill: #6b3a1a; text-anchor: middle; }
+.drop-hint { font: 700 12px Figtree, system-ui, sans-serif; fill: #4b32c3; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.steam path { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(3px); } 40% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-8px); } }
+.flag { transform-box: fill-box; transform-origin: 0 50%; animation: flap 1.8s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: skewY(-6deg) scaleX(0.92); } to { transform: skewY(6deg) scaleX(1); } }
+
+.balloon { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite alternate; }
+.balloon.b1 { animation-delay: -0.8s; } .balloon.b2 { animation-delay: -1.6s; } .balloon.b3 { animation-delay: -2.4s; }
+@keyframes bob { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-5px); } }
+
+/* Heights: the most height on the board, and the line of whoever the world says is too short or too tall, under its sign. */
+.height-board .max { font: 900 10px Figtree, system-ui, sans-serif; fill: #b3261e; paint-order: stroke; stroke: #fffdf5; stroke-width: 3px; }
+.turned-sign rect { fill: #b3261e; stroke: #5a0f0b; stroke-width: 2; }
+.turned-sign.tall rect { fill: #7a3fb0; stroke: #3b1460; }
+.turned-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.3px; }
+
+/* The timed ride: how long a ride lasts, on the ride (− and + change it), the countdown over a rider, and the moment they step off. */
+.ride-timer rect { fill: #1c2a3a; }
+.ride-timer .secs { font: 800 11.5px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.ride-timer .step { cursor: pointer; }
+.ride-timer .step circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.ride-timer .step:hover circle { fill: #fff3c4; }
+.ride-timer .step text { font: 900 13px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
+.countdown { pointer-events: none; }
+.countdown .track { fill: none; stroke: rgb(255 255 255 / 0.7); stroke-width: 5; }
+.countdown .arc { fill: none; stroke: #ff3d6e; stroke-width: 5; stroke-linecap: round; transform: rotate(-90deg); }
+.countdown .left { font: 900 15px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #ff3d6e; stroke-width: 3.5px; stroke-linejoin: round; }
+.moment { pointer-events: none; }
+.moment text { font: 900 15px Figtree, system-ui, sans-serif; fill: #2a7a3a; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.ridden { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.ridden[hidden] { display: none; }
+.ridden b { color: var(--ink); margin-right: 4px; }
+
+/* Drop targets while somebody is dragged. */
+.drop-zone { fill: transparent; }
+.ride.drop .drop-zone, .vendor.drop .drop-zone, .green.drop .drop-zone { fill: rgb(75 50 195 / 0.18); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
+.ride, .vendor { cursor: pointer; }
+
+/* The people: the Street's look, a big head on a small body. */
+.person { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .name { font: 700 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person.seated .name { display: none; }
+.person .thrill circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.person .thrill text { font: 900 12px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; }
+.person.related .ring, .thing.related .ring { stroke: var(--accent); stroke-width: 4; }
+/* The one picked (a click): its ring, or the ride or stand outlined in the page's colour, and its pencil showing. */
+.thing.picked .ring { stroke: var(--accent); stroke-width: 4; }
+.thing.picked { filter: drop-shadow(0 0 6px var(--accent)); }
+
+/* Pointing at a thing: everything it is not linked to steps back (the links widget marks them). */
+.thing.stepback { opacity: 0.35; }
+
+/* Inside a stop's left frame: no heading, the fair fills the frame. */
+html.in-frame body { padding: 0; background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1, html.in-frame .lede { display: none; }
+html.in-frame #fair { border: 0; border-radius: 0; }
+html.in-frame .fair-carried { right: 54px; }
+html.in-frame #message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .bulb, .chase, .busy-sign text, .steam path, .flag, .balloon { animation: none; } }
+/* The parts of a ride that move are drawn over it, and a press on them is a press on the ride. */
+.gondola, .gondola-front, .horses, .coaster-car { pointer-events: none; }

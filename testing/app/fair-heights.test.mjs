@@ -1,0 +1,182 @@
+// The Fair's heights and its timed rides (owner, 2026-12-20: "If we say 'riding' and the heights don't match up - they should be in a too short to ride
+// line - not getting on the ride"; "If the rider is over the limit - it should flag them as riding a ride that they are too big to ride"; "When a user
+// starts riding a ride, it should start a timer, and after 30 seconds the ride should be completed"; "The ride should have a settings for how long the
+// ride lasts").
+//
+// Too short and too tall are defined classes of the Family Fair (towns/family-fair.town.json): rows of ClassDefinitions that COMPARE two values
+// (CompareValue heightCm, CompareOp, CompareToValue minHeight / maxHeight) across isRiding. The platform writes them as formulas of the town's tables
+// (rulebook-to-ontology's reasoning.py), so every engine computes them; the Fair reads the classes from GET /api/town and never compares a height.
+// Run: node --test testing/app/fair-heights.test.mjs        (ports 44061-44064)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { openPage } from './browser.mjs';
+
+const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/fair-heights';
+const ENGINES = ['typescript', 'postgres', 'owl'];
+
+function familyFair() {
+  const hubPath = path.join(tempDir('fair-heights-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const ask = async (port, engine, method, url, body) => {
+  const r = await fetch(`http://127.0.0.1:${port}${url}`, { method, headers: { 'content-type': 'application/json', ...(engine ? { 'X-ERB-Backend': engine } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`${method} ${url} on ${engine || 'the running engine'}: ${j.error}`);
+  return j;
+};
+const membersOf = (town, c) => town.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
+const plan = (page) => page.run('window.fair.plan()');
+const personOf = async (page, id) => (await plan(page)).people.find((q) => q.id === id);
+const shot = async (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); await page.shot(path.join(SHOTS, name), { width: 1500, height: 820 }); };
+const headOf = (page, id) => page.run(`(() => { const r = document.querySelector('.person[data-person="${id}"] .ring').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const zoneOf = (page, selector, fy = 0.5) => page.run(`(() => { const r = document.querySelector('${selector} .drop-zone').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * ${fy}]; })()`);
+
+test('who is too short or too tall to ride is the world\'s conclusion on every engine, from a comparison of heights; an unknown height is neither', { timeout: 20 * 60 * 1000 }, async () => {
+  const port = 44061, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
+  try {
+    for (const engine of ENGINES) {
+      const town = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(membersOf(town, 'TooShortToRide'), ['Max'], `${engine}: Max (104 cm) is riding the Comet (at least 120 cm)`);
+      assert.deepEqual(membersOf(town, 'TooTallToRide'), ['Theo'], `${engine}: Theo (181 cm) is riding the merry-go-round (at most 140 cm)`);
+      assert.ok(town.isA.every((m) => !/^TooS|^TooT/.test(m.class) || m.stated === false), `${engine}: nobody is stated to be one`);
+    }
+    // Max at 125 cm is tall enough for the Comet, on every engine: the class follows the value.
+    await ask(port, 'typescript', 'POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'heightCm', value: 125 }] });
+    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/town'), 'TooShortToRide'), [], `${engine}: Max at 125 cm`);
+    // A height nobody states is not too short: Pip joins with no height and rides the Comet.
+    await ask(port, 'typescript', 'POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Pip', portrait: 'Pip' }] });
+    await ask(port, 'typescript', 'POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Pip', property: 'isRiding', object: 'Comet' }] });
+    for (const engine of ENGINES) {
+      const town = await ask(port, engine, 'GET', '/api/town');
+      assert.ok(town.links.some((l) => l.subject === 'Pip' && l.property === 'isRiding' && l.object === 'Comet'), `${engine}: Pip rides the Comet`);
+      assert.deepEqual([membersOf(town, 'TooShortToRide'), membersOf(town, 'TooTallToRide')], [[], ['Theo']], `${engine}: Pip, whose height nobody knows, is neither`);
+    }
+    // The comparison is a row the OWL file never holds (OWL cannot compare two individuals' values), and the file read back keeps the row whole.
+    const res = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } });
+    const turtle = await res.text();
+    assert.ok(res.ok, turtle);
+    assert.ok(!/TooShortToRide|TooTallToRide/.test(turtle) && /BusyRide/.test(turtle), 'the comparisons are not written as OWL; the count beside them is');
+    const before = (await ask(port, 'typescript', 'GET', '/api/town')).definitions.filter((d) => /^Too/.test(d.ClassDefinitionId));
+    const imported = await fetch(`http://127.0.0.1:${port}/api/owl/import`, { method: 'POST', headers: { 'content-type': 'text/turtle', 'X-ERB-Backend': 'typescript' }, body: turtle });
+    assert.ok(imported.ok, await imported.text());
+    const after = (await ask(port, 'typescript', 'GET', '/api/town')).definitions.filter((d) => /^Too/.test(d.ClassDefinitionId));
+    assert.deepEqual(after, before, 'the file read back keeps the rows it never held');
+    assert.deepEqual(after.map((d) => [d.ClassDefinitionId, d.CompareValue, d.CompareOp, d.CompareToValue]), [['TooShortToRide', 'heightCm', '<', 'minHeight'], ['TooTallToRide', 'heightCm', '>', 'maxHeight']]);
+  } finally { app.stop(); }
+});
+
+test('on the Fair, a rider who is too short or too tall waits beside the ride under its sign; a height stated elsewhere puts them on it', { timeout: 300000 }, async () => {
+  const port = 44062, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  try {
+    await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the three rides');
+    const p = await plan(page);
+    const comet = p.rides.find((r) => r.id === 'Comet'), carousel = p.rides.find((r) => r.id === 'MerryGoRound');
+    assert.deepEqual([comet.tooShort, comet.riders.sort()], [['Max'], ['Ivy', 'Leo']], 'Max stands in the Comet\'s too-short line, off the ride');
+    assert.deepEqual([carousel.tooTall, carousel.riders], [['Theo'], []], 'Theo stands in the merry-go-round\'s too-tall line');
+    assert.deepEqual([(await personOf(page, 'Max')).where, (await personOf(page, 'Theo')).where], ['too-short', 'too-tall']);
+    assert.equal(await page.run(`document.querySelector('.turned-sign[data-turned="short"][data-ride="Comet"] text').textContent`), 'Too short to ride');
+    assert.equal(await page.run(`document.querySelector('.turned-sign[data-turned="tall"][data-ride="MerryGoRound"] text').textContent`), 'Too tall to ride');
+    assert.match(await page.run(`document.querySelector('.height-board .max').textContent`), /140/, 'the merry-go-round\'s board marks its most height');
+    assert.deepEqual(p.rides.map((r) => [r.id, r.rideSeconds]), [['BigWheel', 30], ['Comet', 30], ['MerryGoRound', 20]], 'each ride says how long it lasts');
+    assert.equal(await page.run('window.fair.countdown("Leo")'), null, 'a rider the world file states riding has no start: no countdown');
+    await page.until('(() => { const a = window.fair.at("Max"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 1; })()', 'Max in his line');
+    await new Promise((r) => setTimeout(r, 2000));
+    await shot(page, 'heights.png');
+    // Max's height stated elsewhere: 125 cm, and he is on the Comet within seconds.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'heightCm', value: 125 }] });
+    await page.until('window.fair.plan().rides.find((r) => r.id === "Comet").riders.includes("Max")', 'Max on the Comet');
+    assert.equal(await page.run('document.querySelector(".turned-sign.short")'), null, 'the too-short sign is gone with its line');
+    assert.equal((await personOf(page, 'Max')).where, 'riding');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('a ride is timed: a drag onto it states the start, a ring counts down the ride\'s own seconds, and at zero the ride is completed', { timeout: 300000 }, async () => {
+  const port = 44063, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const second = await openPage(`http://127.0.0.1:${port}/v2/fair/`);      // a second page on the same world: the ride is completed once
+  try {
+    await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the three rides');
+    await second.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the second page');
+    // The ride's length is its setting, changed on the ride itself: − on the Big Wheel's timer makes 30 s 25 s.
+    const minus = await page.run(`(() => { const r = document.querySelector('[data-timer="BigWheel"] [data-seconds="less"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.click(minus[0], minus[1]);
+    await page.until('window.fair.plan().rides.find((r) => r.id === "BigWheel").rideSeconds === 25', 'the Big Wheel at 25 s');
+    let town = await app.api('GET', '/api/town');
+    assert.ok(town.values.some((v) => v.individual === 'BigWheel' && v.property === 'rideSeconds' && Number(v.value) === 25), 'stated in the world');
+    // Ivy dragged from the Comet onto the Big Wheel: riding it, with a start, and a countdown from 25.
+    for (let tries = 0; tries < 4 && (await personOf(page, 'Ivy')).at !== 'BigWheel'; tries++) {
+      const [from, to] = [await headOf(page, 'Ivy'), await zoneOf(page, '.ride[data-ride="BigWheel"]', 0.4)];
+      await page.drag(from[0], from[1], to[0], to[1], { steps: 14 });
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    await page.until('window.fair.plan().people.find((q) => q.id === "Ivy").startedAt', 'Ivy\'s start stated');
+    town = await app.api('GET', '/api/town');
+    assert.ok(town.links.some((l) => l.subject === 'Ivy' && l.property === 'isRiding' && l.object === 'BigWheel' && l.stated), 'Ivy is riding the wheel, stated');
+    const start = town.values.find((v) => v.individual === 'Ivy' && v.property === 'startedRidingAt');
+    assert.ok(start && Math.abs(Date.parse(start.value) - Date.now()) < 15000, `her start is a time of now: ${JSON.stringify(start)}`);
+    await page.until('window.fair.countdown("Ivy") > 15', 'the countdown over Ivy');
+    await shot(page, 'countdown.png');
+    // With the wheel's ride made 3 s long, Ivy's ride is up: hasRidden is stated, riding and the start are taken back, and she steps off.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'BigWheel', property: 'rideSeconds', value: 3 }] });
+    await page.until('window.fair.plan().people.find((q) => q.id === "Ivy").ridden.includes("BigWheel")', 'Ivy has ridden the Big Wheel');
+    town = await app.api('GET', '/api/town');
+    assert.ok(town.links.some((l) => l.subject === 'Ivy' && l.property === 'hasRidden' && l.object === 'BigWheel' && l.stated), 'hasRidden, stated');
+    assert.ok(!town.links.some((l) => l.subject === 'Ivy' && l.property === 'isRiding'), 'Ivy is riding nothing');
+    assert.ok(!town.values.some((v) => v.individual === 'Ivy' && v.property === 'startedRidingAt'), 'and her start is taken back');
+    assert.notEqual((await personOf(page, 'Ivy')).where, 'riding', 'she is off the ride');
+    const statedOnce = (await ask(port, 'typescript', 'GET', '/api/town')).links.filter((l) => l.subject === 'Ivy' && l.property === 'hasRidden').length;
+    assert.equal(statedOnce, 1, 'two pages open on the world completed the ride once');
+    await page.until('window.fair.moment("Ivy")', 'the moment over Ivy');
+    assert.equal(await page.run('window.fair.moment("Ivy")'), 'Rode Big Wheel ✓');
+    assert.match(await page.run('document.getElementById("ridden").textContent'), /Ivy: Big Wheel/, 'the list of what each has ridden');
+    await shot(page, 'rode.png');
+    // A rider who is too short gets no start and no timer: Max, taken off the Comet and dragged onto it again, is riding it (stated), in its
+    // too-short line, and no start is stated for him.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'unstate', subject: 'Max', property: 'isRiding', object: 'Comet' }] });
+    await page.until('window.fair.plan().people.find((q) => q.id === "Max").where !== "too-short"', 'Max off the Comet');
+    await page.until('(() => { const a = window.fair.at("Max"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 2; })()', 'Max where he stands');
+    for (let tries = 0; tries < 4 && (await personOf(page, 'Max')).where !== 'too-short'; tries++) {
+      const [from, to] = [await headOf(page, 'Max'), await zoneOf(page, '.ride[data-ride="Comet"]', 0.4)];
+      await page.drag(from[0], from[1], to[0], to[1], { steps: 14 });
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    assert.equal((await personOf(page, 'Max')).where, 'too-short');
+    assert.ok((await app.api('GET', '/api/town')).links.some((l) => l.subject === 'Max' && l.property === 'isRiding' && l.object === 'Comet' && l.stated), 'riding it, stated');
+    await new Promise((r) => setTimeout(r, 1500));
+    town = await app.api('GET', '/api/town');
+    assert.ok(!town.values.some((v) => v.individual === 'Max' && v.property === 'startedRidingAt'), 'a rider turned away has no start');
+    assert.equal(await page.run('window.fair.countdown("Max")'), null, 'and no timer');
+    assert.deepEqual([...await page.errors(), ...await second.errors()], []);
+  } finally { await page.close(); await second.close(); app.stop(); }
+});
+
+test('the plan puts nobody the world says is too short or too tall in a seat, and compares no heights itself', async () => {
+  const { fairPlan } = await import('../../app/public/v2/fair/plan.js');
+  const view = {
+    individuals: ['Spin', 'Ann', 'Bo', 'Cy'].map((id) => ({ id, label: id })),
+    isA: [{ individual: 'Spin', class: 'Attraction' }, ...['Ann', 'Bo', 'Cy'].map((i) => ({ individual: i, class: 'Guest' })), { individual: 'Ann', class: 'Tiny' }, { individual: 'Cy', class: 'Giant' }],
+    links: ['Ann', 'Bo', 'Cy'].flatMap((p) => [{ subject: p, property: 'sitsOn', object: 'Spin' }, { subject: 'Spin', property: 'carries', object: p }]).concat([{ subject: 'Bo', property: 'rode', object: 'Spin' }]),
+    // Ann is the tallest and Cy the shortest: the classes say otherwise, and the classes are what the plan reads.
+    values: [{ individual: 'Ann', property: 'tall', value: 190 }, { individual: 'Cy', property: 'tall', value: 90 }, { individual: 'Spin', property: 'tallEnough', value: 100 },
+      { individual: 'Spin', property: 'lasts', value: 30 }, { individual: 'Bo', property: 'since', value: '2026-12-20T10:00:00.000Z' }],
+  };
+  const roles = (r) => ({ roles: r });
+  const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed',
+    maxHeight: 'shortEnough', rideSeconds: 'lasts', tooShort: 'Tiny', tooTall: 'Giant' }),
+  Concession: roles({ vendor: 'Kiosk', hotdog: 'Grill', candy: 'Sugar', boughtFrom: 'buysAt' }), RideQueue: roles({ queuesFor: 'linesUpFor' }), Onlookers: roles({ watches: 'looksAt' }),
+  Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil', startedAt: 'since', hasRidden: 'rode' }) };
+  const plan = fairPlan(view, bindings);
+  assert.deepEqual(plan.rides.map((r) => [r.riders, r.tooShort, r.tooTall, r.rideSeconds]), [[['Bo'], ['Ann'], ['Cy'], 30]]);
+  assert.deepEqual(plan.people.map((q) => [q.id, q.where, q.at, q.startedAt, q.ridden]),
+    [['Ann', 'too-short', 'Spin', null, []], ['Bo', 'riding', 'Spin', '2026-12-20T10:00:00.000Z', ['Spin']], ['Cy', 'too-tall', 'Spin', null, []]]);
+});

@@ -216,6 +216,24 @@ effortless-towns-with-a-rulebook-underneath:classDefinitionId a owl:DatatypeProp
     rdfs:label "ClassDefinitionId" ;
     rdfs:comment "The class that is defined." .
 
+effortless-towns-with-a-rulebook-underneath:compareOp a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "CompareOp" ;
+    rdfs:comment "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values." .
+
+effortless-towns-with-a-rulebook-underneath:compareToValue a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "CompareToValue" ;
+    rdfs:comment "A value property of the individual at the property's other end (minHeight)." .
+
+effortless-towns-with-a-rulebook-underneath:compareValue a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "CompareValue" ;
+    rdfs:comment "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end." .
+
 effortless-towns-with-a-rulebook-underneath:concludedField a owl:DatatypeProperty ;
     rdfs:domain effortless-towns-with-a-rulebook-underneath:ERBFactSources ;
     rdfs:range xsd:string ;

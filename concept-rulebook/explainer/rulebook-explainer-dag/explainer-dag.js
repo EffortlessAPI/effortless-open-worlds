@@ -3469,9 +3469,32 @@
     activeHover = { table, field, anchor, rowId };
   }
 
+  // The card opens a second after the pointer comes to rest on the badge, or at once on a click (2026-12-19: a page whose every value
+  // carries a badge could not be crossed with the pointer without cards popping up over what was being read). Once a card is open, the
+  // pointer on another badge opens its card at once. A click with Ctrl, Command or Shift is still the field's own page.
+  const HOVER_OPEN_DELAY_MS = 1000;
+  let hoverOpenTimer = null;
+  function cancelHoverOpen() {
+    if (hoverOpenTimer !== null) { clearTimeout(hoverOpenTimer); hoverOpenTimer = null; }
+  }
   function attachHoverToGlyph(glyphEl, table, field, rowOf) {
-    glyphEl.addEventListener("mouseenter", () => openHoverCard(table, field, glyphEl.getBoundingClientRect(), rowOf ? rowOf() : null));
-    glyphEl.addEventListener("mouseleave", scheduleHoverClose);
+    const open = () => {
+      cancelHoverOpen();
+      const rowId = rowOf ? rowOf() : null;
+      if (activeHoverCard && activeHover && activeHover.table === table && activeHover.field === field && activeHover.rowId === rowId) { cancelHoverClose(); return; }
+      openHoverCard(table, field, glyphEl.getBoundingClientRect(), rowId);
+    };
+    glyphEl.addEventListener("mouseenter", () => {
+      cancelHoverOpen();
+      if (activeHoverCard) open(); else hoverOpenTimer = setTimeout(open, HOVER_OPEN_DELAY_MS);
+    });
+    glyphEl.addEventListener("mouseleave", () => { cancelHoverOpen(); scheduleHoverClose(); });
+    glyphEl.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open();
+    });
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -3494,7 +3517,7 @@
       el.dataset.erEnhanced = "1";
       el.classList.add("dag-cell");
       if (!glyphsOn) el.classList.add("dag-cell-quiet");
-      el.title = glyphsOn ? tt("cellHintOn") : tt("cellHintOff");
+      // No tooltip saying how to use the badge (2026-12-19: one over every value of a list was a popup too many; the badge says itself).
 
       const tone = R().typeTone(dagType(table, field));
       const badge = document.createElement("span");

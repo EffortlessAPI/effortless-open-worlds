@@ -9,6 +9,7 @@ import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
 import { Music } from './scene/music.js';
 import { cardPopup } from './scene/card.js';
+import { pencil } from './scene/pencil.js';
 import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
 // Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
@@ -182,17 +183,7 @@ const termOf = (widget, role) => {
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
-        {
-          const pencil = mk('g', { class: 'pencil', transform: 'translate(13 -13)' }, g);
-          mk('circle', { r: 9, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, pencil);
-          mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z M1 -3 L3 -1', fill: '#fff', stroke: '#fff', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, pencil);
-          mk('title', {}, pencil).textContent = `Edit ${q.label}`;
-          let wait = null;
-          const open = () => showCard(q.id, g);
-          pencil.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(open, 220); });
-          pencil.addEventListener('pointerleave', () => clearTimeout(wait));
-          pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
-        }
+        pencil(g, { x: 13, y: -13, r: 9, label: q.label, open: () => showCard(q.id, g) });
         g.addEventListener('pointerdown', (e) => startDrag(q.id, e));
         g.addEventListener('pointerenter', () => highlight(q.id, true));
         g.addEventListener('pointerleave', () => highlight(q.id, false));

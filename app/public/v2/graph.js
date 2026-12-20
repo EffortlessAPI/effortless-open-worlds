@@ -209,80 +209,140 @@
   const twoColumns = window.matchMedia('(min-width: 981px)');
   const isWide = () => twoColumns.matches || $('stage').clientWidth >= 520;
 
-  // Where each individual stands. Generations come from the stated facts of the properties the rulebook says run down
-  // the generations (Properties.Lineage: the subject of is parent of stands a generation above its object, the subject
-  // of is child of a generation below), whichever end stated it and whatever the rules say; everybody else stands with
-  // the first one a line joins them to.
+  // Where each individual stands, for any kind of world (owner, 2026-12-19: "make it generic ... I want to be able to tackle lots of
+  // different domains"). Until this date only the links whose property has a Lineage (is parent of, is child of) placed anybody, and a
+  // world with no family (a garage, a workflow) stood in a plain grid. Now:
+  //   - A stated link points DOWN the picture: its subject stands a row above its object (a mechanic above what she repairs, a car above
+  //     the bay it is parked in, a parent above a child). A property's Lineage 'below' says the other way round (is child of). A link of a
+  //     symmetric property (spouse, friend) stands its two ends on one row. A circle of links is cut where it closes.
+  //   - Somebody who points down at others and nobody at them stands just above the highest of them (a spouse beside a spouse).
+  //   - Things of one type (the narrowest class each is of) share a row when no link runs between them, and stand together in it.
+  //   - The classes stand under everybody, the narrowest first and each broader class a row under the classes that are kinds of it.
+  //   - In each row the order is the one that crosses the fewest lines (each in turn under the middle of what it is joined to).
   function layout(ids, edges, wide) {
     const order = new Map(ids.map((id, i) => [id, i]));
-    const byOrder = (a, b) => order.get(a) - order.get(b);
-    const lineage = new Map(kind('link').filter((p) => !isBlank(p.lineage)).map((p) => [p.Property, p.lineage]));
-    const above = new Map(), below = new Map();
-    for (const l of V.links) {
-      if (!l.stated || !lineage.has(l.property)) continue;
-      const [a, b] = lineage.get(l.property) === 'below' ? [String(l.object), String(l.subject)] : [String(l.subject), String(l.object)];
-      if (!order.has(a) || !order.has(b) || a === b) continue;
-      above.set(b, [...new Set([...(above.get(b) || []), a])]);
-      below.set(a, [...new Set([...(below.get(a) || []), b])]);
+    const isClassNode = (id) => String(id).startsWith('class:');
+    const props = new Map(V.properties.map((p) => [p.PropertyId, p]));
+    const people = ids.filter((id) => !isClassNode(id));
+    const add = (m, a, b) => { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); };
+    const down = new Map(), up = new Map(), beside = new Map(), near = new Map();
+    for (const e of edges) {
+      if (!order.has(e.s) || !order.has(e.o) || e.s === e.o) continue;
+      add(near, e.s, e.o); add(near, e.o, e.s);
+      if (e.state !== 'stated' || isClassNode(e.o) || isClassNode(e.s)) continue;
+      if (props.get(e.p.Property)?.IsSymmetric === true) { add(beside, e.s, e.o); add(beside, e.o, e.s); continue; }
+      const [a, b] = e.p.lineage === 'below' ? [e.o, e.s] : [e.s, e.o];
+      add(down, a, b); add(up, b, a);
     }
-    const tier = new Map();
+    const of = (m, id) => [...(m.get(id) || [])];
+
+    // The rows of the individuals.
+    const layer = new Map();
     const depth = (id, trail) => {
-      if (tier.has(id)) return tier.get(id);
-      if (trail.has(id)) return 0;                       // a circle of parents: stop here
+      if (layer.has(id)) return layer.get(id);
+      if (trail.has(id)) return -1;                       // a circle closes here: that link is not followed
       trail.add(id);
-      const d = Math.max(-1, ...(above.get(id) || []).map((x) => depth(x, trail))) + 1;
+      const d = Math.max(-1, ...of(up, id).map((x) => depth(x, trail))) + 1;
       trail.delete(id);
-      tier.set(id, d);
+      layer.set(id, d);
       return d;
     };
-    const rooted = ids.filter((id) => above.has(id) || below.has(id));
-    for (const id of rooted) depth(id, new Set());
-    // Somebody with no parents here stands just above their own children (beside the other parent).
-    for (const id of rooted) if (!above.has(id)) tier.set(id, Math.max(0, Math.min(...below.get(id).map((c) => tier.get(c))) - 1));
-
-    const host = new Map(), placed = new Set(rooted);
-    for (let grew = true; grew;) {
-      grew = false;
-      for (const e of edges) {
-        const [a, b] = placed.has(e.s) && !placed.has(e.o) ? [e.s, e.o] : (placed.has(e.o) && !placed.has(e.s) ? [e.o, e.s] : []);
-        if (!a) continue;
-        host.set(b, a); placed.add(b); grew = true;
+    const directed = people.filter((id) => down.has(id) || up.has(id));
+    for (const id of directed) depth(id, new Set());
+    for (const id of directed) if (!up.has(id)) layer.set(id, Math.max(0, Math.min(...of(down, id).map((c) => layer.get(c))) - 1));
+    // Whoever no link points along stands on the row of the first one a symmetric link, then any line, joins them to.
+    for (const via of [beside, near]) {
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const id of people) {
+          if (layer.has(id)) continue;
+          const to = of(via, id).find((x) => layer.has(x) && !isClassNode(x));
+          if (to !== undefined) { layer.set(id, layer.get(to)); grew = true; }
+        }
       }
     }
-    const guests = (id) => ids.filter((g) => host.get(g) === id);
-    // A place in each row: a parent stands over the middle of its children, a guest beside its host
-    // (on a narrow screen, under a host that has nobody below it).
-    const x = new Map(), row = new Map(), free = [];
-    const put = (id, r, want) => { const at = Math.max(want, free[r] ?? -Infinity); x.set(id, at); row.set(id, r); free[r] = at + 1; };
-    const settle = (id, beside) => {
-      const mine = guests(id), r = row.get(id);
-      mine.forEach((g, i) => {
-        put(g, beside ? r : r + 1, beside ? x.get(id) + 1 + i : x.get(id) + i - (mine.length - 1) / 2);
-        settle(g, true);
-      });
-    };
-    const visit = (id) => {
-      if (row.has(id)) return;
-      const r = tier.get(id);
-      row.set(id, r);                                       // met: a circle of parents stops here
-      const children = (below.get(id) || []).slice().sort((a, b) => (guests(a).length - guests(b).length) || byOrder(a, b));
-      for (const c of children) visit(c);
-      const under = children.filter((c) => x.has(c) && row.get(c) > r).map((c) => x.get(c));
-      put(id, r, under.length ? (Math.min(...under) + Math.max(...under)) / 2 : (free[r] ?? 0));
-      settle(id, wide || children.length > 0);
-    };
-    for (const id of rooted.filter((n) => !above.has(n)).sort(byOrder)) visit(id);
-    for (const id of rooted) visit(id);
-    // Nobody links the rest to a family yet: they stand in rows of their own, underneath.
-    const per = wide ? 6 : 3, left = Math.min(0, ...x.values()), last = Math.max(-1, ...row.values());
-    ids.filter((id) => !x.has(id)).forEach((id, i) => { x.set(id, left + (i % per)); row.set(id, last + 1 + Math.floor(i / per)); });
+    for (const id of people) if (!layer.has(id)) layer.set(id, 0);
 
+    // The type of each individual: the narrowest class it is of.
+    const superOf = new Map(V.classes.map((c) => [String(c.id), isBlank(c.subClassOf) ? null : String(c.subClassOf)]));
+    const ancestors = (c) => { const seen = []; for (let x = superOf.get(c); x && !seen.includes(x); x = superOf.get(x)) seen.push(x); return seen; };
+    const classRank = new Map(V.classes.map((c, i) => [String(c.id), i]));
+    const typeOf = new Map(people.map((id) => {
+      const mine = of(near, id).filter(isClassNode).map((x) => x.slice('class:'.length));
+      const narrowest = mine.filter((c) => !mine.some((d) => d !== c && ancestors(d).includes(c)))
+        .sort((a, b) => ancestors(b).length - ancestors(a).length || (classRank.get(a) ?? 1e9) - (classRank.get(b) ?? 1e9))[0];
+      return [id, narrowest ?? null];
+    }));
+    // One row for one type, where nothing links two of them; then everything a link points down at is under what points at it again.
+    const byType = new Map();
+    for (const id of people) if (typeOf.get(id)) add(byType, typeOf.get(id), id);
+    for (const members of byType.values()) {
+      const m = [...members];
+      if (m.length < 2 || m.some((a) => of(down, a).some((b) => members.has(b)))) continue;
+      const r = Math.max(...m.map((id) => layer.get(id)));
+      for (const id of m) layer.set(id, r);
+    }
+    for (let pass = 0, moved = true; moved && pass < people.length; pass++) {
+      moved = false;
+      for (const a of people) for (const b of of(down, a)) if (layer.get(b) <= layer.get(a) && !(layer.get(b) < layer.get(a) && of(down, b).includes(a))) { layer.set(b, layer.get(a) + 1); moved = true; }
+    }
+    // Somebody who points down at others and nobody at them stands just above the highest of them again, now the rows have moved (a
+    // teacher who is a parent beside the other parents); whoever is joined to nobody but a class stands on the lowest row of the others.
+    for (const id of directed) if (!up.has(id)) layer.set(id, Math.max(0, Math.min(...of(down, id).map((c) => layer.get(c))) - 1));
+    const alone = people.filter((id) => !of(near, id).some((x) => !isClassNode(x)));
+    const joined = people.filter((id) => !alone.includes(id));
+    if (joined.length) { const lowest = Math.max(...joined.map((id) => layer.get(id))); for (const id of alone) layer.set(id, lowest); }
+    // Close the rows up: a row nobody stands on is taken out.
+    const used = [...new Set(people.map((id) => layer.get(id)))].sort((a, b) => a - b);
+    for (const id of people) layer.set(id, used.indexOf(layer.get(id)));
+
+    // The classes, under everybody: a class a row under every class here that is a kind of it.
+    const classes = ids.filter(isClassNode), present = new Set(classes.map((x) => x.slice('class:'.length)));
+    const under = new Map();
+    const offset = (c) => {
+      if (under.has(c)) return under.get(c);
+      under.set(c, 0);
+      const narrower = [...present].filter((d) => d !== c && ancestors(d).includes(c));
+      const o = narrower.length ? 1 + Math.max(...narrower.map(offset)) : 0;
+      under.set(c, o);
+      return o;
+    };
+    const base = people.length ? Math.max(...people.map((id) => layer.get(id))) + 1 : 0;
+    for (const id of classes) layer.set(id, base + offset(id.slice('class:'.length)));
+
+    // The rows, each in the order that crosses the fewest lines, things of one type together.
+    const rows = [];
+    for (const id of ids) (rows[layer.get(id)] ||= []).push(id);
+    const group = (id) => (isClassNode(id) ? id : typeOf.get(id) ?? '~');
+    const groupRank = (g) => (g.startsWith('class:') ? classRank.get(g.slice(6)) : classRank.get(g)) ?? 1e9;
+    for (const r of rows) if (r) r.sort((a, b) => groupRank(group(a)) - groupRank(group(b)) || order.get(a) - order.get(b));
+    const at = new Map();
+    const place = () => { for (const r of rows) if (r) r.forEach((id, i) => at.set(id, i - (r.length - 1) / 2)); };
+    place();
+    for (let sweep = 0; sweep < 8; sweep++) {
+      const list = rows.filter(Boolean);
+      for (const r of sweep % 2 ? list.slice().reverse() : list) {
+        const bary = new Map(r.map((id) => {
+          const others = of(near, id).filter((x) => at.has(x) && layer.get(x) !== layer.get(id));
+          return [id, others.length ? others.reduce((n, x) => n + at.get(x), 0) / others.length : at.get(id)];
+        }));
+        const groupBary = new Map();
+        for (const id of r) { const g = group(id), v = groupBary.get(g) || [0, 0]; groupBary.set(g, [v[0] + bary.get(id), v[1] + 1]); }
+        const gb = (id) => { const [t, n] = groupBary.get(group(id)); return t / n; };
+        r.sort((a, b) => gb(a) - gb(b) || groupRank(group(a)) - groupRank(group(b)) || bary.get(a) - bary.get(b) || at.get(a) - at.get(b));
+        r.forEach((id, i) => at.set(id, i - (r.length - 1) / 2));
+      }
+    }
+
+    // A row longer than the picture is wide goes on in the row under it.
+    const per = wide ? 7 : 4;
+    const lines = rows.filter(Boolean).flatMap((r) => Array.from({ length: Math.ceil(r.length / per) }, (_, k) => r.slice(k * per, (k + 1) * per)));
     const gapX = wide ? 160 : 128, gapY = 154, top = 50;
-    const from = Math.min(0, ...x.values()), span = Math.max(0, ...x.values()) - from;
-    const W = Math.max(wide ? 600 : 360, span * gapX + 170);
-    const H = top + Math.max(0, ...row.values()) * gapY + 86;
+    const widest = Math.max(1, ...lines.map((l) => l.length));
+    const W = Math.max(wide ? 600 : 360, (widest - 1) * gapX + 170);
+    const H = top + (lines.length - 1) * gapY + 86;
     const pos = {};
-    for (const id of ids) pos[id] = [(W - span * gapX) / 2 + (x.get(id) - from) * gapX, top + row.get(id) * gapY];
+    lines.forEach((l, row) => l.forEach((id, i) => { pos[id] = [W / 2 + (i - (l.length - 1) / 2) * gapX, top + row * gapY]; }));
     return { pos, W, H };
   }
 
@@ -373,6 +433,8 @@
       const id = row.id, [x, y] = pos[id], r = radius[id], w = Math.min(row.label.length, 14) * 7 + 10;
       return [[x - r - 4, y - r - 4, x + r + 4, y + r + 4], [x - w / 2, y + r + 3, x + w / 2, y + r + 32]];
     });
+    // How far the lines and their words reach: a line between two of the top row bows above it, and the picture is made to hold it.
+    const reach = taken.map((b) => b.slice());
     const overlap = (b) => taken.reduce((n, o) => n + Math.max(0, Math.min(b[2], o[2]) - Math.max(b[0], o[0])) * Math.max(0, Math.min(b[3], o[3]) - Math.max(b[1], o[1])), 0);
     // The lines. Two people can be joined by several: they fan out, and a line that would run
     // through somebody standing between its ends bends round them.
@@ -408,6 +470,8 @@
           if (!cost) break;
         }
         taken.push(best.box);
+        reach.push(best.box);
+        for (const u of [0.25, 0.5, 0.75]) reach.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1]]);
         const lx = best.x, ly = best.y;
         const sentence = `${nameOf(e.s)} ${e.p.Wording} ${classLabel.get(e.o) ?? nameOf(e.o)}`;
         const why = e.state === 'stated' ? T('stated-tag') : T('concluded-by', { rule: ruleNames(e.rules) });
@@ -462,7 +526,11 @@
         `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.label, x) : esc(row.label)}</text>${kinds}${marks}${more}</g>`;
     });
     out += bench + valuesBox;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    // The picture holds everything drawn, with a margin: a line bowed over the top row and its words are never cut off (owner, 2026-12-19).
+    const xs = reach.flatMap((b) => (b.length === 4 ? [b[0], b[2]] : [b[0]])), ys = reach.flatMap((b) => (b.length === 4 ? [b[1], b[3]] : [b[1]]));
+    const x0 = Math.min(0, Math.min(...xs) - 12), y0 = Math.min(0, Math.min(...ys) - 16);
+    const x1 = Math.max(W, Math.max(...xs) + 12), y1 = Math.max(H, Math.max(...ys) + 12);
+    svg.setAttribute('viewBox', `${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1 - x0).toFixed(1)} ${(y1 - y0).toFixed(1)}`);
     svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');       // the picture is at the top of its room, never centred in it
     svg.setAttribute('aria-label', T('aria-graph', { summary: `${things().length} ${T('tab-people')}` }));
     svg.innerHTML = out;
@@ -1342,6 +1410,8 @@
       } else if (e.target.dataset.portrait !== undefined) {
         ops.push(...(changePortrait(e.target) ?? []));
       }
+      // What was typed has been said: the field is empty again (the card keeps what is typed in it while the town is looked at again).
+      if (ops.length) for (const el of e.target.querySelectorAll('input[type="text"]')) el.value = '';
       if (ops.length) edit(ops);
     } catch (err) { say(err.message, true); }
   });
@@ -1623,12 +1693,33 @@
     if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail, .dag-hovercard-shell, #effortless-explainer-modal')) pop.close();   // (the explainer's own card and window are drawn on the page, outside the profile: a press in them is theirs)
   }, true);
   document.addEventListener('keydown', (e) => { const pop = document.getElementById('person-pop'); if (e.key === 'Escape' && pop && pop.open) pop.close(); });
+  // Every look at the town (every few seconds) asks for the card again. It is drawn again only when what it says changed, never while a list of
+  // it is in use (drawing it again closed the list and put back the first kind of fact: owner, 2026-12-19, "as soon as we've picked a predicate,
+  // the drop down goes away and it goes back to the default predicate"), and what the reader picked or typed in it stays as it was.
+  let popDrawn = null, popWaiting = false;
   function fillPop() {
     const pop = document.getElementById('person-pop');
     if (!pop || popped === null) return;
     const row = person(popped);
     if (!row) { pop.close(); return; }
-    pop.innerHTML = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}`;
+    const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}`;
+    if (html === popDrawn && pop.firstChild) return;
+    const using = pop.contains(document.activeElement) ? document.activeElement : null;
+    if (using && using.matches('select')) {
+      if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; fillPop(); }, { once: true }); }
+      return;
+    }
+    const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
+    const kept = controls().map((el) => ({ value: el.value, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
+    const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
+    pop.innerHTML = html;
+    popDrawn = html;
+    if (sameCard) controls().forEach((el, i) => {
+      const k = kept[i];
+      if (!k) return;
+      if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
+      if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
+    });
     if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the town has its marks at once
   }
   svg.addEventListener('pointercancel', () => { if (drag && drag.link) rubber(null); drag = null; });

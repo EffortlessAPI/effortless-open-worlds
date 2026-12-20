@@ -1,0 +1,219 @@
+// The Railway (app/public/v2/railway/), a visualizer of a world of type Town: a line of stations in a valley drawn from GET /api/town, with the terms it
+// draws bound by the platform's catalog (towns/administration.town.json: the Railway's widgets). The Valley Line (towns/valley-line.town.json) is the
+// built-in town that shows it. What it holds: each piece of track is stated once, one way, and drawn once; the way back is the Symmetric rule's; which
+// station can reach which is concluded (track is a subproperty of "can reach", which is transitive) and lit when a station is picked; whether a train can
+// get where it heads is a chain (is at, then can reach); a click on a piece of track takes it up and the line splits, a drag from station to station lays
+// one; and the page names no term of any world.
+// Run: node --test testing/app/railway-visualizer.test.mjs        (ports 44041-44049)
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { widgetBindings } from '../../app/lib/catalog.mjs';
+import { railwayPlan, mapOf } from '../../app/public/v2/railway/plan.js';
+import { openPage } from './browser.mjs';
+
+const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/railway';
+const RAILWAY = path.join(PROJECT, 'app/public/v2/railway');
+const WIDGETS = ['RailStation', 'RailTrack', 'Reach', 'RailTrain', 'Signalling'];
+const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
+// A point of the map (its own measures) on the screen.
+const onScreen = (x, y) => `(() => { const s = document.getElementById('railway'), p = s.createSVGPoint(); p.x = ${x}; p.y = ${y}; const q = p.matrixTransform(s.getScreenCTM()); return { x: q.x, y: q.y }; })()`;
+
+let app;
+before(async () => {
+  const hubPath = path.join(tempDir('railway-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns/valley-line.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  app = await startApp({ port: 44041, env: { RULEBOOK_PATH: hubPath } });
+});
+after(() => app?.stop());
+
+test('the page names no term of any world: the catalog binds every one it draws', () => {
+  const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8')));
+  const terms = new Set(WIDGETS.flatMap((w) => Object.values(bindings[w].roles)));
+  assert.deepEqual([...terms].sort(), ['Express', 'Freight', 'Junction', 'SignalBox', 'Station', 'Terminus', 'Train', 'canGetTo', 'canReach', 'controls', 'departsAt', 'headsTo', 'isAt', 'isTrackTo']);
+  const found = [];
+  for (const file of fs.readdirSync(RAILWAY).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(RAILWAY, file), 'utf8').split('\n').forEach((line, i) => {
+    const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');
+    for (const term of terms) if (new RegExp(`(['"\`])${term}\\1`).test(code)) found.push(`${file}:${i + 1} ${term}`);
+  });
+  assert.deepEqual(found, []);
+});
+
+test('The Valley Line: six stations and the track between them drawn once; a station picked lights what the world says it can reach; a track clicked away splits the line, a drag lays it again', { timeout: 300000 }, async () => {
+  const town = await app.api('GET', '/api/town');
+  // What the rules conclude, before anything is drawn: the way back of every piece of track, where every station can reach, which train can get where.
+  const holds = (s, p, o) => town.links.find((l) => l.subject === s && l.property === p && l.object === o);
+  assert.ok(holds('Ashford', 'isTrackTo', 'Millbrook') && !holds('Ashford', 'isTrackTo', 'Millbrook').stated && holds('Ashford', 'isTrackTo', 'Millbrook').rules.includes('symmetric'), 'the way back is concluded');
+  assert.ok(holds('HollowEnd', 'canReach', 'Pinecrest')?.rules.includes('transitive'), 'Hollow End can reach Pinecrest, four pieces of track away, concluded');
+  assert.ok(holds('ValleyFlyer', 'canGetTo', 'HollowEnd')?.rules.includes('chain'), 'the Valley Flyer can get to Hollow End, by the chain');
+  assert.ok(town.isA.some((m) => m.individual === 'Ashford' && m.class === 'Station' && !m.stated && m.rules.includes('domain')), 'Ashford is a station because track goes there');
+
+  const page = await openPage('http://127.0.0.1:44041/v2/railway/', { timeoutMs: 30000 });
+  try {
+    await page.size(1500, 900);
+    await page.until('window.railway?.plan() && document.querySelectorAll(".station").length === 6', 'the six stations');
+    assert.deepEqual(await page.run('Object.fromEntries([...document.querySelectorAll(".station")].map((el) => [el.dataset.station, el.dataset.kind]))'),
+      { Millbrook: 'terminus', Ashford: 'station', Riverside: 'junction', Stonebridge: 'station', HollowEnd: 'terminus', Pinecrest: 'terminus' },
+      'each station as what it most specifically is (a Junction or a Terminus is a Station by the Subclass rule; Ashford by Domain and range)');
+    assert.equal(await page.run('document.querySelector(".station[data-station=Ashford]").classList.contains("concluded")'), true, 'Ashford\'s board says it is only concluded a station');
+    // A piece of track drawn once, though it holds both ways: five pieces, none of them one way.
+    assert.equal(await page.run('document.querySelectorAll(".track").length'), 5);
+    assert.equal(await page.run('document.querySelectorAll(".track[data-one-way=yes]").length'), 0, 'the Symmetric rule says the way back of every piece');
+    assert.ok(await page.run('document.querySelectorAll(".bridge").length') >= 1, 'a bridge where the track crosses the river');
+    assert.equal(await page.run('document.querySelectorAll(".signal-box").length'), 1, 'the signal box beside Riverside');
+    assert.deepEqual(await page.run('window.railway.plan().carried.map((c) => c.id)'), ['Biscuit'], 'the station cat is carried');
+    assert.ok(await page.run('[...document.querySelectorAll("#carried-kinds .carried-kind")].some((d) => d.dataset.kind === "napsAt")'), 'and so is napping');
+    // Both trains can get where they head, so both run along the track.
+    await page.until('window.railway.trainAt("ValleyFlyer")?.runs && window.railway.trainAt("OldBess")?.runs', 'both trains running');
+    assert.deepEqual(await page.run('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").route'), ['Millbrook', 'Ashford', 'Riverside', 'Stonebridge', 'HollowEnd']);
+    const flyer = await page.run('window.railway.trainAt("ValleyFlyer")');
+    await page.until(`window.railway.trainAt("ValleyFlyer").s > ${flyer.s + 20}`, 'the Valley Flyer on its way');
+    assert.match(await page.run('document.querySelector(".train-tag:not(.cannot) .tag-where").textContent'), /^to /);
+
+    // A click on Millbrook picks it: every station the world says it can reach lights up.
+    const mill = await page.run(box('.station[data-station="Millbrook"] .board'));
+    await page.click(mill.x, mill.y);
+    await page.until('window.railway.picked() === "Millbrook"', 'Millbrook picked');
+    const reach = (from) => town.links.filter((l) => l.property === 'canReach' && l.subject === from && l.object !== from).map((l) => l.object).sort();
+    assert.deepEqual(await page.run('window.railway.lit()'), reach('Millbrook'));
+    assert.deepEqual(reach('Millbrook'), ['Ashford', 'HollowEnd', 'Pinecrest', 'Riverside', 'Stonebridge']);
+    assert.match(await page.run('document.getElementById("reach-head").textContent'), /^Millbrook can reach 5/);
+    assert.match(await page.run('document.getElementById("reach-why").textContent'), /Transitive/);
+    assert.equal(await page.run('document.querySelectorAll(".track.lit").length'), 5);
+    await page.hover(5, 895);
+    await new Promise((r) => setTimeout(r, 1200));
+    fs.mkdirSync(SHOTS, { recursive: true });
+    await page.shot(path.join(SHOTS, 'railway.png'), { width: 1500, height: 900 });
+
+    // Pointing at Riverside draws its links between the things drawn (the LinksOnHover widget): the track stated, the track concluded back, the box.
+    await page.run('window.railway.point("Riverside")');
+    const related = await page.run('window.railway.related()');
+    assert.ok(related.some((l) => l.s === 'Ashford' && l.o === 'Riverside' && l.state === 'stated'), 'track from Ashford, stated');
+    assert.ok(related.some((l) => l.s === 'Riverside' && l.o === 'Ashford' && l.state === 'concluded'), 'track back to Ashford, concluded');
+    assert.ok(related.some((l) => l.s === 'RiversideBox' && l.o === 'Riverside'), 'the signal box controls it');
+    assert.ok(!related.some((l) => l.words === 'can reach'), 'where it can reach is lit, not drawn as lines');
+    await page.shot(path.join(SHOTS, 'railway-hover.png'), { width: 1500, height: 900 });
+    await page.run('window.railway.point(null)');
+
+    // A click on the piece of track between Riverside and Stonebridge takes it up: the line splits, Millbrook reaches only its side, and both trains say they cannot reach.
+    const [A, B] = await page.run('[window.railway.stationAt("Riverside"), window.railway.stationAt("Stonebridge")]');
+    const cutAt = { x: (A.x + B.x) / 2 - (B.x - A.x) * 0.2, y: (A.y + B.y) / 2 - (B.y - A.y) * 0.2 }, mid = await page.run(onScreen(cutAt.x, cutAt.y));
+    // (a train runs over it now and then: the trains are held still at a moment the track there is clear, and clicked then)
+    await page.until(`window.railway.hold(document.elementFromPoint(${mid.x}, ${mid.y})?.classList.contains('track-hit'))`, 'the track clear of trains');
+    await page.click(mid.x, mid.y);
+    await page.run('window.railway.hold(false)');
+    await page.until('document.querySelectorAll(".track").length === 4', 'the track taken up');
+    let now = await app.api('GET', '/api/town');
+    assert.ok(!now.links.some((l) => l.property === 'isTrackTo' && [l.subject, l.object].sort().join() === 'Riverside,Stonebridge'), 'neither way holds any more');
+    await page.until('window.railway.lit().join() === "Ashford,Pinecrest,Riverside"', 'Millbrook reaches only its side of the line');
+    assert.match(await page.run('document.getElementById("reach-head").textContent'), /^Millbrook can reach 3/);
+    await page.until('document.querySelectorAll(".train-tag.cannot").length === 2', 'both trains say they cannot reach');
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".train-tag.cannot .tag-where")].map((t) => t.textContent).sort()'), ["can't reach Hollow End", "can't reach Pinecrest"]);
+    assert.equal(await page.run('window.railway.trainAt("ValleyFlyer").runs'), false, 'the Valley Flyer stands at Millbrook');
+    assert.deepEqual(await page.run('window.railway.stationAt("Stonebridge")'), B, 'nothing moved: the line split where it was');
+    await page.hover(5, 895);
+    await new Promise((r) => setTimeout(r, 900));
+    await page.shot(path.join(SHOTS, 'railway-split.png'), { width: 1500, height: 900 });
+
+    // Dragged with the mouse from Riverside to Stonebridge, a piece of track is laid: stated one way, the way back concluded, the line whole again.
+    const from = await page.run(box('.station[data-station="Riverside"] .board'));
+    const to = await page.run(box('.station[data-station="Stonebridge"] .board'));
+    await page.drag(from.x, from.y, to.x, to.y, { steps: 14 });
+    await page.until('document.querySelectorAll(".track").length === 5', 'the track laid again');
+    now = await app.api('GET', '/api/town');
+    assert.ok(now.links.some((l) => l.subject === 'Riverside' && l.property === 'isTrackTo' && l.object === 'Stonebridge' && l.stated), 'stated in the town');
+    assert.ok(now.links.some((l) => l.subject === 'Stonebridge' && l.property === 'isTrackTo' && l.object === 'Riverside' && !l.stated), 'the way back concluded');
+    await page.until('window.railway.lit().length === 5 && !document.querySelector(".train-tag.cannot")', 'Millbrook reaches the whole line, and both trains can go');
+    await page.hover(5, 895);
+
+    // A fact changed elsewhere is drawn within seconds: with the Symmetric rule off the track holds only the way it is stated, and Hollow End reaches nothing.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: false }] });
+    await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 5', 'every piece one way');
+    await page.run('window.railway.pick("HollowEnd")');
+    await page.until('window.railway.lit().length === 0 && /no other station/.test(document.getElementById("reach-head").textContent)', 'Hollow End reaches nothing');
+    await page.run('window.railway.pick("Millbrook")');
+    await page.until('window.railway.lit().join() === "Ashford,HollowEnd,Riverside,Stonebridge"', 'Millbrook reaches down the line only: Pinecrest\'s track is stated towards Riverside');
+    await page.hover(5, 895);
+    await new Promise((r) => setTimeout(r, 900));
+    await page.shot(path.join(SHOTS, 'railway-one-way.png'), { width: 1500, height: 900 });
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] });
+    await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 0', 'both ways again');
+
+    // A click on a station's pencil opens the card the Street opens, for that station.
+    const pen = await page.run(box('.station[data-station="Pinecrest"] .pencil'));
+    await page.click(pen.x, pen.y);
+    await page.until(`(() => { const pop = document.getElementById('card-pop'); const c = pop && !pop.hidden && pop.querySelector('iframe').contentDocument; return c && c.querySelector('#person-pop input.name')?.value === 'Pinecrest'; })()`, 'the card of Pinecrest');
+    await page.shot(path.join(SHOTS, 'railway-card.png'), { width: 1500, height: 900 });
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); }
+});
+
+test('the Railway is a tab of the first stop for a world of type Town', { timeout: 120000 }, async () => {
+  const { type, visualizers } = await app.api('GET', '/api/visualizers');
+  assert.equal(type, 'Town');
+  const railway = visualizers.find((v) => v.id === 'Railway');
+  assert.deepEqual([railway?.page, railway?.hosting, railway?.canShow], ['/v2/railway/', 'in-page', true]);
+  assert.deepEqual(Object.keys(railway.widgets).sort(), [...WIDGETS, 'LinksOnHover', 'Unknowns'].sort());
+  assert.equal(railway.widgets.Reach.roles.reaches, 'canReach', 'the terms are the catalog\'s');
+  const page = await openPage('http://127.0.0.1:44041/v2/?stop=street&visualizer=Railway', { timeoutMs: 30000 });
+  try {
+    await page.until(`document.querySelector('#visualizer-tabs button[data-visualizer=Railway]')`, 'the Railway tab');
+    assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Railway');
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/railway\//);
+    await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.railway?.plan() && d.querySelectorAll('.station').length === 6; })()`, 'the railway in the left frame');
+    await page.size(1500, 900);
+    await new Promise((r) => setTimeout(r, 800));
+    await page.shot(path.join(SHOTS, 'railway-in-stop.png'), { width: 1500, height: 900 });
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); }
+});
+
+test('a world with no railway opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
+  const other = await startApp({ port: 44042 });
+  const page = await openPage('http://127.0.0.1:44042/v2/railway/', { timeoutMs: 30000 });
+  try {
+    const town = await other.api('GET', '/api/town');
+    await page.until('window.railway?.plan() && !document.getElementById("note").hidden', 'the note');
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no railway`));
+    assert.equal(await page.run('document.querySelectorAll(".station, .train, .track").length'), 0, 'nothing drawn as what it is not');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length, 'every individual is listed as carried');
+    assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
+    await page.size(1500, 900);
+    await page.shot(path.join(SHOTS, 'railway-none.png'), { width: 1500, height: 900 });
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); other.stop(); }
+});
+
+test('the plan reads only the terms the catalog binds: other terms, other drawing; and a station keeps its place when the line splits', () => {
+  const view = {
+    individuals: ['A', 'B', 'C', 'Tram', 'Dog'].map((id) => ({ id, label: id })),
+    isA: [{ individual: 'A', class: 'Halt', stated: true }, { individual: 'B', class: 'Halt', stated: false, rules: ['domain'] }, { individual: 'C', class: 'Halt', stated: false },
+      { individual: 'C', class: 'End' }, { individual: 'Tram', class: 'Car' }],
+    links: [{ subject: 'A', property: 'rail', object: 'B', stated: true }, { subject: 'B', property: 'rail', object: 'C', stated: true }, { subject: 'C', property: 'rail', object: 'B', stated: false, rules: ['symmetric'] },
+      { subject: 'A', property: 'gets', object: 'C', stated: false, rules: ['transitive'] }, { subject: 'Tram', property: 'standsAt', object: 'A', stated: true },
+      { subject: 'Tram', property: 'goesTo', object: 'C', stated: true }, { subject: 'Tram', property: 'arrives', object: 'C', stated: false }, { subject: 'Dog', property: 'likes', object: 'Tram', words: 'likes' }],
+    values: [],
+  };
+  const roles = (r) => ({ roles: r });
+  const bindings = { RailStation: roles({ station: 'Halt', junction: 'Fork', terminus: 'End' }), RailTrack: roles({ track: 'rail' }), Reach: roles({ reaches: 'gets' }),
+    RailTrain: roles({ train: 'Car', express: 'Fast', freight: 'Goods', at: 'standsAt', heads: 'goesTo', gets: 'arrives', departs: 'leaves' }), Signalling: roles({ box: 'Hut', runs: 'runs' }) };
+  const plan = railwayPlan(view, bindings);
+  assert.deepEqual(plan.stations.map((s) => [s.id, s.kind, s.stated]), [['A', 'station', true], ['B', 'station', false], ['C', 'terminus', false]]);
+  assert.deepEqual(plan.tracks.map((t) => [t.key, t.oneWay]), [['A|B', true], ['B|C', false]], 'a piece of track once; one way when only one way holds');
+  assert.deepEqual(plan.reach.A, ['C'], 'where a station can reach is the world\'s, read as it is (A reaches B too, but the world does not say so here)');
+  assert.deepEqual(plan.trains.map((t) => [t.id, t.at, t.headsTo, t.canGet, t.route]), [['Tram', 'A', 'C', true, ['A', 'B', 'C']]]);
+  assert.deepEqual(plan.carried.map((c) => c.id), ['Dog']);
+  assert.deepEqual(plan.carriedKinds, [{ property: 'likes', words: 'likes', count: 1 }]);
+  // The map: a column a piece of track; once placed, taking the middle piece up moves nobody.
+  const place = mapOf(plan);
+  assert.deepEqual([place.A.col, place.B.col, place.C.col], [2, 1, 0], 'the line begins at its terminus');
+  const split = railwayPlan({ ...view, links: view.links.filter((l) => l.property !== 'rail' || l.subject === 'A') }, bindings);
+  assert.deepEqual(mapOf(split, place), place);
+  assert.throws(() => railwayPlan(view, { ...bindings, Reach: roles({}) }), /role reaches of the widget Reach/);
+});

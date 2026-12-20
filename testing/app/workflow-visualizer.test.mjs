@@ -99,7 +99,9 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
     await page.until('document.querySelectorAll(".step.skill-lit").length > 0', 'the steps that need paperwork');
     const needing = town.links.filter((l) => l.property === 'needsSkill' && l.object === 'Paperwork').map((l) => l.subject).sort();
     assert.deepEqual(await page.run('[...document.querySelectorAll(".step.skill-lit")].map((el) => el.dataset.step).sort()'), needing);
-    assert.deepEqual(await page.run('[...document.querySelectorAll(".step.dim")].map((el) => el.dataset.step).sort()'), steps.filter((s) => !needing.includes(s)).sort());
+    // (the board is drawn again whenever the town is looked at, so wait for the lighting to settle rather than read it once)
+    const dimmed = JSON.stringify(steps.filter((s) => !needing.includes(s)).sort());
+    await page.until(`JSON.stringify([...document.querySelectorAll(".step.dim")].map((el) => el.dataset.step).sort()) === ${JSON.stringify(dimmed)}`, `the other steps dimmed: ${dimmed}`);
     await page.shot(path.join(SHOTS, 'workflow-skill.png'));
     await page.click(paperwork.x, paperwork.y);
     await page.until('!document.querySelector(".step.skill-lit")', 'the skill let go');

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Railway</title>
+<link rel="stylesheet" href="railway.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Railway, a visualizer of a world of type Town: a line of stations in a valley drawn from the world's own answer (GET /api/town). Which classes and
+     kinds of fact it draws are the catalog's (GET /api/visualizers/Railway: its widgets and the terms each binds); plan.js reads what holds, and railway.js
+     draws it and keeps the trains running. It states nothing, except when a piece of track is taken up (a click on it) or laid (a drag from one station to
+     another). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- Which station is picked and where it can reach: the world's conclusion, in its words. -->
+    <div id="reach" class="reach-banner" role="status"><b id="reach-head"></b><span id="reach-why"></span></div>
+    <!-- What the world holds that the Railway has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns railway-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <svg id="railway" role="img" aria-label="The railway: its stations, the track between them and the trains on it" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</main>
+<script type="module" src="railway.js"></script>
+</body>
+</html>

@@ -218,6 +218,30 @@
       }
     },
     {
+      "id": "Fair",
+      "label": "Fair",
+      "name": "Fair",
+      "portrait": {
+        "emoji": "🎡"
+      }
+    },
+    {
+      "id": "Railway",
+      "label": "Railway",
+      "name": "Railway",
+      "portrait": {
+        "emoji": "🚂"
+      }
+    },
+    {
+      "id": "Kitchen",
+      "label": "Kitchen",
+      "name": "Kitchen",
+      "portrait": {
+        "emoji": "🍳"
+      }
+    },
+    {
       "id": "HostedApp",
       "label": "Hosted app",
       "name": "Hosted app",
@@ -480,6 +504,142 @@
       "portrait": {
         "emoji": "🗂️"
       }
+    },
+    {
+      "id": "RailStation",
+      "label": "RailStation",
+      "name": "Rail station",
+      "portrait": {
+        "emoji": "🚉"
+      }
+    },
+    {
+      "id": "RailTrack",
+      "label": "RailTrack",
+      "name": "Rail track",
+      "portrait": {
+        "emoji": "🛤️"
+      }
+    },
+    {
+      "id": "Reach",
+      "label": "Reach",
+      "name": "Reach",
+      "portrait": {
+        "emoji": "🎯"
+      }
+    },
+    {
+      "id": "RailTrain",
+      "label": "RailTrain",
+      "name": "Rail train",
+      "portrait": {
+        "emoji": "🚆"
+      }
+    },
+    {
+      "id": "Signalling",
+      "label": "Signalling",
+      "name": "Signalling",
+      "portrait": {
+        "emoji": "🚦"
+      }
+    },
+    {
+      "id": "RailJourneys",
+      "label": "Rail journeys",
+      "name": "Rail journeys",
+      "portrait": {
+        "emoji": "🗺️"
+      }
+    },
+    {
+      "id": "Stove",
+      "label": "Stove",
+      "name": "Stove",
+      "portrait": {
+        "emoji": "🔥"
+      }
+    },
+    {
+      "id": "Pass",
+      "label": "Pass",
+      "name": "Pass",
+      "portrait": {
+        "emoji": "🛎️"
+      }
+    },
+    {
+      "id": "Pantry",
+      "label": "Pantry",
+      "name": "Pantry",
+      "portrait": {
+        "emoji": "🫙"
+      }
+    },
+    {
+      "id": "DeliveryDoor",
+      "label": "Delivery door",
+      "name": "Delivery door",
+      "portrait": {
+        "emoji": "🚚"
+      }
+    },
+    {
+      "id": "DinnerService",
+      "label": "Dinner service",
+      "name": "Dinner service",
+      "portrait": {
+        "emoji": "🍽️"
+      }
+    },
+    {
+      "id": "Midway",
+      "label": "Midway",
+      "name": "Midway",
+      "portrait": {
+        "emoji": "🎡"
+      }
+    },
+    {
+      "id": "Concession",
+      "label": "Concession",
+      "name": "Concession",
+      "portrait": {
+        "emoji": "🌭"
+      }
+    },
+    {
+      "id": "RideQueue",
+      "label": "Ride queue",
+      "name": "Ride queue",
+      "portrait": {
+        "emoji": "🚶"
+      }
+    },
+    {
+      "id": "Onlookers",
+      "label": "Onlookers",
+      "name": "Onlookers",
+      "portrait": {
+        "emoji": "👀"
+      }
+    },
+    {
+      "id": "Fairgoer",
+      "label": "Fairgoer",
+      "name": "Fairgoer",
+      "portrait": {
+        "emoji": "🎟️"
+      }
+    },
+    {
+      "id": "DayAtTheFair",
+      "label": "A day at the fair",
+      "name": "A day at the fair",
+      "portrait": {
+        "emoji": "🎠"
+      }
     }
   ],
   "facts": [
@@ -519,6 +679,21 @@
       "Visualizer"
     ],
     [
+      "Fair",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Railway",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Kitchen",
+      "isA",
+      "Visualizer"
+    ],
+    [
       "Street",
       "hasPage",
       "/v2/street/"
@@ -537,6 +712,21 @@
       "Workflow",
       "hasPage",
       "/v2/workflow/"
+    ],
+    [
+      "Fair",
+      "hasPage",
+      "/v2/fair/"
+    ],
+    [
+      "Railway",
+      "hasPage",
+      "/v2/railway/"
+    ],
+    [
+      "Kitchen",
+      "hasPage",
+      "/v2/kitchen/"
     ],
     [
       "Street",
@@ -564,6 +754,21 @@
       "in-page"
     ],
     [
+      "Fair",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Railway",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Kitchen",
+      "hosting",
+      "in-page"
+    ],
+    [
       "Street",
       "shows",
       "Town"
@@ -585,6 +790,21 @@
     ],
     [
       "Workflow",
+      "shows",
+      "Town"
+    ],
+    [
+      "Fair",
+      "shows",
+      "Town"
+    ],
+    [
+      "Railway",
+      "shows",
+      "Town"
+    ],
+    [
+      "Kitchen",
       "shows",
       "Town"
     ],
@@ -1527,6 +1747,866 @@
       "WorkProcesses",
       "uses",
       "SkillChips"
+    ],
+    [
+      "RailStation",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RailStation",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Station"
+    ],
+    [
+      "RailStation",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Junction"
+    ],
+    [
+      "RailStation",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Terminus"
+    ],
+    [
+      "RailStation",
+      "binds",
+      "station=Station"
+    ],
+    [
+      "RailStation",
+      "binds",
+      "junction=Junction"
+    ],
+    [
+      "RailStation",
+      "binds",
+      "terminus=Terminus"
+    ],
+    [
+      "RailTrack",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RailTrack",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isTrackTo"
+    ],
+    [
+      "RailTrack",
+      "binds",
+      "track=isTrackTo"
+    ],
+    [
+      "Reach",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Reach",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#canReach"
+    ],
+    [
+      "Reach",
+      "binds",
+      "reaches=canReach"
+    ],
+    [
+      "RailTrain",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RailTrain",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Train"
+    ],
+    [
+      "RailTrain",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isAt"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Express"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Freight"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#headsTo"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#canGetTo"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#departsAt"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "train=Train"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "express=Express"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "freight=Freight"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "at=isAt"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "heads=headsTo"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "gets=canGetTo"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "departs=departsAt"
+    ],
+    [
+      "Signalling",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Signalling",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#SignalBox"
+    ],
+    [
+      "Signalling",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#controls"
+    ],
+    [
+      "Signalling",
+      "binds",
+      "box=SignalBox"
+    ],
+    [
+      "Signalling",
+      "binds",
+      "runs=controls"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailStation"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailTrack"
+    ],
+    [
+      "Railway",
+      "implements",
+      "Reach"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailTrain"
+    ],
+    [
+      "Railway",
+      "implements",
+      "Signalling"
+    ],
+    [
+      "Railway",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Railway",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "RailJourneys",
+      "isA",
+      "Story"
+    ],
+    [
+      "RailJourneys",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailStation"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailTrack"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "Reach"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailTrain"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "Signalling"
+    ],
+    [
+      "Stove",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Stove",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Cook"
+    ],
+    [
+      "Stove",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#cooks"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Chef"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#LineCook"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#worksStation"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#needsIngredient"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#reliesOn"
+    ],
+    [
+      "Stove",
+      "binds",
+      "cook=Cook"
+    ],
+    [
+      "Stove",
+      "binds",
+      "chef=Chef"
+    ],
+    [
+      "Stove",
+      "binds",
+      "lineCook=LineCook"
+    ],
+    [
+      "Stove",
+      "binds",
+      "cooks=cooks"
+    ],
+    [
+      "Stove",
+      "binds",
+      "station=worksStation"
+    ],
+    [
+      "Stove",
+      "binds",
+      "needsIngredient=needsIngredient"
+    ],
+    [
+      "Stove",
+      "binds",
+      "reliesOn=reliesOn"
+    ],
+    [
+      "Pass",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Pass",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Dish"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Soup"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Main"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Dessert"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isForTable"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isCookedBy"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#needs"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#dependsOn"
+    ],
+    [
+      "Pass",
+      "binds",
+      "dish=Dish"
+    ],
+    [
+      "Pass",
+      "binds",
+      "soup=Soup"
+    ],
+    [
+      "Pass",
+      "binds",
+      "main=Main"
+    ],
+    [
+      "Pass",
+      "binds",
+      "dessert=Dessert"
+    ],
+    [
+      "Pass",
+      "binds",
+      "table=isForTable"
+    ],
+    [
+      "Pass",
+      "binds",
+      "cookedBy=isCookedBy"
+    ],
+    [
+      "Pass",
+      "binds",
+      "needs=needs"
+    ],
+    [
+      "Pass",
+      "binds",
+      "dependsOn=dependsOn"
+    ],
+    [
+      "Pantry",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Pantry",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Ingredient"
+    ],
+    [
+      "Pantry",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#comesFrom"
+    ],
+    [
+      "Pantry",
+      "binds",
+      "ingredient=Ingredient"
+    ],
+    [
+      "Pantry",
+      "binds",
+      "comesFrom=comesFrom"
+    ],
+    [
+      "DeliveryDoor",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DeliveryDoor",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Supplier"
+    ],
+    [
+      "DeliveryDoor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Farm"
+    ],
+    [
+      "DeliveryDoor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Bakery"
+    ],
+    [
+      "DeliveryDoor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#supplies"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "supplier=Supplier"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "farm=Farm"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "bakery=Bakery"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "supplies=supplies"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Stove"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Pass"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Pantry"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "DeliveryDoor"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "DinnerService",
+      "isA",
+      "Story"
+    ],
+    [
+      "DinnerService",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Stove"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Pass"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Pantry"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "DeliveryDoor"
+    ],
+    [
+      "Midway",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Midway",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Ride"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#FerrisWheel"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#RollerCoaster"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Carousel"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRiddenBy"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#minHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BusyRide"
+    ],
+    [
+      "Midway",
+      "binds",
+      "ride=Ride"
+    ],
+    [
+      "Midway",
+      "binds",
+      "wheel=FerrisWheel"
+    ],
+    [
+      "Midway",
+      "binds",
+      "coaster=RollerCoaster"
+    ],
+    [
+      "Midway",
+      "binds",
+      "carousel=Carousel"
+    ],
+    [
+      "Midway",
+      "binds",
+      "riders=isRiddenBy"
+    ],
+    [
+      "Midway",
+      "binds",
+      "minHeight=minHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "busy=BusyRide"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#maxHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#rideSeconds"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#TooShortToRide"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#TooTallToRide"
+    ],
+    [
+      "Midway",
+      "binds",
+      "maxHeight=maxHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "rideSeconds=rideSeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "tooShort=TooShortToRide"
+    ],
+    [
+      "Midway",
+      "binds",
+      "tooTall=TooTallToRide"
+    ],
+    [
+      "Concession",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Concession",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Vendor"
+    ],
+    [
+      "Concession",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#HotDogStand"
+    ],
+    [
+      "Concession",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#CottonCandyCart"
+    ],
+    [
+      "Concession",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#boughtFrom"
+    ],
+    [
+      "Concession",
+      "binds",
+      "vendor=Vendor"
+    ],
+    [
+      "Concession",
+      "binds",
+      "hotdog=HotDogStand"
+    ],
+    [
+      "Concession",
+      "binds",
+      "candy=CottonCandyCart"
+    ],
+    [
+      "Concession",
+      "binds",
+      "boughtFrom=boughtFrom"
+    ],
+    [
+      "RideQueue",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RideQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isQueuingFor"
+    ],
+    [
+      "RideQueue",
+      "binds",
+      "queuesFor=isQueuingFor"
+    ],
+    [
+      "Onlookers",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Onlookers",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isWatching"
+    ],
+    [
+      "Onlookers",
+      "binds",
+      "watches=isWatching"
+    ],
+    [
+      "Fairgoer",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Fairgoer",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Person"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isWith"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#heightCm"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRiding"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#ThrillSeeker"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "isWith=isWith"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "height=heightCm"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "rides=isRiding"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "thrill=ThrillSeeker"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#startedRidingAt"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasRidden"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "startedAt=startedRidingAt"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "hasRidden=hasRidden"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Midway"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Concession"
+    ],
+    [
+      "Fair",
+      "implements",
+      "RideQueue"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Onlookers"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Fairgoer"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Fair",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "DayAtTheFair",
+      "isA",
+      "Story"
+    ],
+    [
+      "DayAtTheFair",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Midway"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Concession"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "RideQueue"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Onlookers"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Fairgoer"
     ]
   ],
   "rules": {

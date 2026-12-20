@@ -139,9 +139,10 @@ One of:
 - **Add a built-in town**: its file here and a row of the rulebook's `TownTemplates`. `testing/app/town-files.test.mjs`
   holds every built-in town to this page.
 - **See it another way**: stop 1 has a tab for each visualizer the platform's catalog lists (`administration.town.json`): the
-  Street, the Board, the Garage and the Workflow. Every world opens in every one of them; what a visualizer cannot draw is listed
+  Street, the Board, the Garage, the Workflow, the Fair, the Railway and the Kitchen. Every world opens in every one of them; what a visualizer cannot draw is listed
   beside it as carried. Rosa's Garage (`rosas-garage.town.json`) is made for the Garage, A Brake Job (`brake-job.town.json`) for the
-  Workflow: open either on the Street too, and see the same facts carried there.
+  Workflow, Family Fair (`family-fair.town.json`) for the Fair, The Valley Line (`valley-line.town.json`) for the Railway and The Corner
+  Kitchen (`corner-kitchen.town.json`) for the Kitchen: open any of them on the Street too, and see the same facts carried there.
 
 ## What makes a good town
 

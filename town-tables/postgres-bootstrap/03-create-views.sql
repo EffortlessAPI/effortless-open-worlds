@@ -621,7 +621,10 @@ SELECT
   t.min_count_from,                                                             -- Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning).
   t.on_class,                                                                   -- The class the counted values must be of.
   t.max_count,                                                                  -- The greatest number of the property's values (closed world only).
-  t.is_closed_world                                                             -- TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it.
+  t.is_closed_world,                                                            -- TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it.
+  t.compare_value,                                                              -- A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end.
+  t.compare_op,                                                                 -- How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values.
+  t.compare_to_value                                                            -- A value property of the individual at the property's other end (minHeight).
 FROM class_definitions t;
 
 -- ----------------------------------------------------------------------------

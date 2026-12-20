@@ -1,0 +1,207 @@
+// The Kitchen (app/public/v2/kitchen/), a visualizer of a world of type Town: a restaurant kitchen drawn from GET /api/town, with the terms it draws bound by
+// the platform's catalog (towns/administration.town.json: the Kitchen's widgets). The Corner Kitchen (towns/corner-kitchen.town.json) is the built-in town
+// that shows it: what each cook needs and which suppliers each dish depends on are property chains, where an ingredient comes from is partly the Inverse
+// rule's, and who is a cook, a dish or a supplier is the Subclass rule's.
+// Run: node --test testing/app/kitchen-visualizer.test.mjs        (ports 44051-44059)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { kitchenPlan } from '../../app/public/v2/kitchen/plan.js';
+import { openPage } from './browser.mjs';
+
+const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/kitchen';
+const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 900 }); };
+
+// The Corner Kitchen, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+function cornerKitchen() {
+  const hubPath = path.join(tempDir('kitchen-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'corner-kitchen.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const plan = (page) => page.run('window.kitchen.plan()');
+const dishOf = async (page, id) => (await plan(page)).dishes.find((d) => d.id === id);
+const cookOf = async (page, id) => (await plan(page)).cooks.find((c) => c.id === id);
+const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const settled = (page, id) => page.until(`(() => { const a = window.kitchen.at(${JSON.stringify(id)}); return a && Math.abs(a.x - a.tx) < 1; })()`, `${id} where it belongs`);
+
+test('The Corner Kitchen: each cook at a stove with what the chains say they need, each dish on the pass under its cook with the suppliers it depends on', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44051, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44051/v2/kitchen/');
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the three dishes');
+    // Subclass: a Chef and a Line cook are Cooks, a Soup, a Main and a Dessert are Dishes, a Farm and a Bakery are Suppliers: none of it is stated.
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".cook")].map((c) => [c.dataset.cook, c.dataset.kind]).sort()'), [['Mara', 'chef'], ['Theo', 'lineCook']]);
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".dish")].map((d) => [d.dataset.dish, d.dataset.kind]).sort()'), [['Omelette', 'main'], ['PlumTart', 'dessert'], ['TomatoSoup', 'soup']]);
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".van")].map((d) => [d.dataset.supplier, d.dataset.kind]).sort()'), [['CrumbBakery', 'bakery'], ['GreenAcre', 'farm']]);
+    assert.equal(await page.run('document.querySelectorAll(".ingredient").length'), 3, 'the pantry holds the three ingredients');
+    // Inverse: Theo's omelette is stated from the dish's end (is cooked by) and Mara's dishes from hers (cooks); the stoves and the tickets agree.
+    const p = await plan(page);
+    assert.deepEqual(p.cooks.map((c) => [c.id, c.cooks.sort()]), [['Mara', ['PlumTart', 'TomatoSoup']], ['Theo', ['Omelette']]]);
+    assert.deepEqual(p.dishes.map((d) => [d.id, d.cookedBy]).sort(), [['Omelette', ['Theo']], ['PlumTart', ['Mara']], ['TomatoSoup', ['Mara']]]);
+    assert.equal(await page.run('document.querySelectorAll("[data-pot]").length'), 3, 'a pot on a stove for each dish');
+    // Chain: what a cook needs (cooks, then needs), what a dish depends on (needs, then comes from), whom a cook relies on (needs the ingredient, then comes from).
+    assert.deepEqual((await cookOf(page, 'Mara')).needs.sort(), ['Eggs', 'Pastry', 'Tomatoes']);
+    assert.deepEqual((await cookOf(page, 'Theo')).needs.sort(), ['Eggs', 'Tomatoes']);
+    assert.deepEqual(await page.run('[...document.querySelectorAll("[data-rail=Theo] [data-needs]")].map((b) => b.dataset.needs).sort()'), ['Eggs', 'Tomatoes'], 'on the rail over Theo\'s stove');
+    // The pastry comes from the bakery only by the Inverse rule (the bakery supplies it), so the tart depends on the bakery by the inverse and then the chain.
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".dish[data-dish=PlumTart] [data-depends]")].map((b) => b.dataset.depends).sort()'), ['CrumbBakery', 'GreenAcre']);
+    assert.match(await page.run('document.querySelector(".ingredient[data-ingredient=Pastry] .item-from").textContent'), /Crumb Bakery/);
+    assert.deepEqual((await page.run('[...document.querySelectorAll(".van[data-supplier=GreenAcre] [data-crate]")].map((c) => c.dataset.crate).sort()')), ['Eggs', 'Tomatoes'], 'the farm\'s crates: what it supplies, by the Inverse rule');
+    // Each dish is up on the pass under its cook's stove.
+    for (const [dish, cook] of [['Omelette', 'Theo'], ['TomatoSoup', 'Mara'], ['PlumTart', 'Mara']]) {
+      await settled(page, dish);
+      const [at, stove] = [await page.run(`window.kitchen.at("${dish}")`), await page.run(`window.kitchen.stoveAt("${cook}")`)];
+      assert.ok(at.x >= stove.x && at.x <= stove.x + stove.w, `${dish} under ${cook}'s stove`);
+    }
+    // Hover draws links among what is drawn: the tart's (stated needs, concluded depends on).
+    await page.run('window.kitchen.point("PlumTart")');
+    const related = await page.run('window.kitchen.related()');
+    assert.ok(related.some((l) => l.s === 'PlumTart' && l.o === 'Pastry' && l.state === 'stated'), 'needs pastry, stated');
+    assert.ok(related.some((l) => l.s === 'PlumTart' && l.o === 'CrumbBakery' && l.state === 'concluded'), 'depends on the bakery, concluded');
+    await new Promise((r) => setTimeout(r, 400));
+    await shot(page, 'kitchen-hover.png');
+    await page.run('window.kitchen.point(null)');
+    await new Promise((r) => setTimeout(r, 1200));
+    await shot(page, 'kitchen.png');
+
+    // A click on the bakery's van: it is late, and what depends on it is at risk (the tart, and Mara, who relies on it, and the pastry).
+    const van = await centre(page, '.van[data-supplier=CrumbBakery] .van-body');
+    await page.click(van[0], van[1]);
+    await page.until('!document.getElementById("late").hidden', 'the late banner');
+    assert.deepEqual(await page.run('window.kitchen.atRisk()'), ['Mara', 'Pastry', 'PlumTart']);
+    assert.match(await page.run('document.getElementById("late-words").textContent'), /Crumb Bakery.*Plum tart.*Mara/);
+    await new Promise((r) => setTimeout(r, 600));
+    await shot(page, 'kitchen-late.png');
+    await page.run('document.getElementById("late-close").click()');
+    assert.deepEqual(await page.run('window.kitchen.atRisk()'), []);
+
+    // A fact changed elsewhere is drawn again within seconds: the soup needs pastry too, so it depends on the bakery and Mara still does.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'TomatoSoup', property: 'needs', object: 'Pastry' }] });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").dependsOn.includes("CrumbBakery")', 'the soup depends on the bakery');
+    assert.ok(await page.run('!!document.querySelector(".dish[data-dish=TomatoSoup] [data-chip=Pastry]")'));
+
+    // Dragged with the mouse off the tart's ticket, the pastry is no longer needed by it: the tart depends on the farm alone; Mara still relies on the bakery (the soup).
+    const chip = await centre(page, '.dish[data-dish=PlumTart] [data-chip=Pastry]');
+    await page.drag(chip[0], chip[1], chip[0], chip[1] - 260, { steps: 12 });
+    await page.until('!window.kitchen.plan().dishes.find((d) => d.id === "PlumTart").needs.includes("Pastry")', 'the tart without pastry');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
+    let town = await app.api('GET', '/api/town');
+    assert.ok(!town.links.some((l) => l.subject === 'PlumTart' && l.property === 'needs' && l.object === 'Pastry'), 'taken back in the town');
+
+    // A cook dragged onto a dish cooks it: Theo onto the soup. It slides along the pass to his stove, and what he needs follows (pastry, by the chain).
+    const theo = await centre(page, '.cook[data-cook=Theo] .ring');
+    const soup = await centre(page, '.dish[data-dish=TomatoSoup] .plate image');
+    await page.drag(theo[0], theo[1], soup[0], soup[1], { steps: 14 });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Theo"', 'the soup is Theo\'s');
+    assert.ok((await cookOf(page, 'Theo')).needs.includes('Pastry'), 'Theo needs the pastry now');
+    assert.ok(!(await cookOf(page, 'Mara')).cooks.includes('TomatoSoup'), 'and Mara no longer cooks the soup');
+    town = await app.api('GET', '/api/town');
+    assert.ok(town.links.some((l) => l.subject === 'Theo' && l.property === 'cooks' && l.object === 'TomatoSoup' && l.stated), 'stated in the town');
+    await settled(page, 'TomatoSoup');
+    const [at, stove] = [await page.run('window.kitchen.at("TomatoSoup")'), await page.run('window.kitchen.stoveAt("Theo")')];
+    assert.ok(at.x >= stove.x && at.x <= stove.x + stove.w, 'the soup is under Theo\'s stove');
+
+    // Dragged from the pantry onto the tart, the tomatoes are needed by it: stated.
+    await settled(page, 'PlumTart');
+    const tomatoes = await centre(page, '.ingredient[data-ingredient=Tomatoes] .jar');
+    const tart = await centre(page, '.dish[data-dish=PlumTart] .plate image');
+    await page.drag(tomatoes[0], tomatoes[1], tart[0], tart[1], { steps: 14 });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "PlumTart").needs.includes("Tomatoes")', 'the tart needs tomatoes');
+    await new Promise((r) => setTimeout(r, 1500));
+    await shot(page, 'kitchen-after.png');
+    assert.deepEqual(await page.errors(), []);
+    // The same kitchen as the first stop's left side, beside the town's graph.
+    const stop = await openPage('http://127.0.0.1:44051/v2/?stop=street&visualizer=Kitchen');
+    try {
+      await stop.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.kitchen?.plan()?.dishes.length === 3; })()`, 'the kitchen in the left frame');
+      await new Promise((r) => setTimeout(r, 2500));
+      await shot(stop, 'kitchen-in-stop.png');
+      assert.deepEqual(await stop.errors(), []);
+    } finally { await stop.close(); }
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the rules visibly matter: with Subclass off nothing is a cook or a dish; with the chain off no dish depends on anybody', { timeout: 180000 }, async () => {
+  const app = await startApp({ port: 44052, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44052/v2/kitchen/');
+  try {
+    await page.until('window.kitchen?.plan()?.dishes.length === 3', 'the dishes');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: false }] });
+    await page.until('window.kitchen.plan().dishes.every((d) => !d.dependsOn.length)', 'no dish depends on a supplier');
+    assert.ok(await page.run('window.kitchen.plan().cooks.every((c) => !c.needs.length)'), 'and no cook needs an ingredient');
+    assert.ok(await page.run('[...document.querySelectorAll(".ticket .ticket-none")].length === 3'), 'each ticket says no supplier is known');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
+    await page.until('window.kitchen.plan().dishes.length === 0 && window.kitchen.plan().cooks.length === 0', 'no dishes and no cooks');
+    assert.ok(await page.run('window.kitchen.plan().carried.some((c) => c.id === "Mara")'), 'Mara is carried: nothing concludes she is a cook');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'subclass', on: true }, { op: 'rule', rule: 'inverse', on: false }] });
+    await page.until('window.kitchen.plan().dishes.length === 3 && !window.kitchen.plan().cooks.find((c) => c.id === "Theo").cooks.length', 'Theo\'s stove without his pot');
+    assert.deepEqual((await dishOf(page, 'Omelette')).cookedBy, ['Theo'], 'the ticket still says Theo (stated from the dish\'s end)');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).cookedBy, [], 'Mara\'s tart has no cook on its ticket: she is stated to cook it, from her end');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre'], 'and no bakery: the pastry comes from it only by the inverse');
+    await new Promise((r) => setTimeout(r, 1500));
+    await shot(page, 'kitchen-no-inverse.png');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('a world with no kitchen opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: 44053 });
+  const page = await openPage('http://127.0.0.1:44053/v2/kitchen/');
+  try {
+    const town = await app.api('GET', '/api/town');
+    await page.until('window.kitchen?.plan() && !document.getElementById("note").hidden', 'the note');
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no kitchen`));
+    assert.equal(await page.run('document.querySelectorAll(".dish, .cook, .ingredient, .van").length'), 0, 'nothing drawn as what it is not');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length, 'every individual is listed as carried');
+    assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
+    await shot(page, 'kitchen-none.png');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the Kitchen is a tab of the first stop for a world of type Town', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: 44054 });
+  const page = await openPage('http://127.0.0.1:44054/v2/?stop=street&visualizer=Kitchen');
+  try {
+    const { type, visualizers } = await app.api('GET', '/api/visualizers');
+    assert.equal(type, 'Town');
+    const kitchen = visualizers.find((v) => v.id === 'Kitchen');
+    assert.deepEqual([kitchen?.page, kitchen?.hosting, kitchen?.canShow], ['/v2/kitchen/', 'in-page', true]);
+    assert.ok(['Stove', 'Pass', 'Pantry', 'DeliveryDoor', 'Unknowns', 'LinksOnHover'].every((w) => kitchen.implements.includes(w)));
+    assert.equal(kitchen.widgets.Stove.roles.needsIngredient, 'needsIngredient', 'the terms are the catalog\'s');
+    await page.until(`document.querySelector('#visualizer-tabs button[data-visualizer=Kitchen]')`, 'the Kitchen tab');
+    assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Kitchen');
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/kitchen\//);
+    await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.kitchen?.plan(); })()`, 'the kitchen in the left frame');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the plan reads only the terms the catalog binds: other terms, other drawing', () => {
+  const view = {
+    individuals: [{ id: 'Ann', label: 'Ann' }, { id: 'Stew', label: 'Stew' }, { id: 'Salt', label: 'Salt' }, { id: 'Mine', label: 'Mine' }, { id: 'Cat', label: 'Cat' }],
+    isA: [{ individual: 'Ann', class: 'Baker' }, { individual: 'Stew', class: 'Plate' }, { individual: 'Salt', class: 'Spice' }, { individual: 'Mine', class: 'Source' }],
+    links: [{ subject: 'Ann', property: 'makes', object: 'Stew' }, { subject: 'Stew', property: 'uses', object: 'Salt' }, { subject: 'Stew', property: 'relies', object: 'Mine' },
+      { subject: 'Cat', property: 'likes', object: 'Stew', words: 'likes' }],
+    values: [],
+  };
+  const roles = (r) => ({ roles: r });
+  const bindings = { Stove: roles({ cook: 'Baker', chef: 'Boss', lineCook: 'Hand', cooks: 'makes', station: 'at', needsIngredient: 'wants', reliesOn: 'trusts' }),
+    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies' }),
+    Pantry: roles({ ingredient: 'Spice', comesFrom: 'from' }), DeliveryDoor: roles({ supplier: 'Source', farm: 'Field', bakery: 'Oven', supplies: 'gives' }) };
+  const plan = kitchenPlan(view, bindings);
+  assert.deepEqual(plan.cooks.map((c) => [c.id, c.kind, c.cooks]), [['Ann', 'cook', ['Stew']]]);
+  assert.deepEqual(plan.dishes.map((d) => [d.id, d.kind, d.needs, d.dependsOn, d.cookedBy]), [['Stew', 'dish', ['Salt'], ['Mine'], []]]);
+  assert.deepEqual(plan.stoveOf, { Stew: null }, 'a dish no cook is named on the ticket of waits at the end of the pass');
+  assert.deepEqual(plan.risks.Mine, { dishes: ['Stew'], cooks: [], ingredients: [] });
+  assert.deepEqual(plan.carried.map((c) => c.id), ['Cat']);
+  assert.deepEqual(plan.carriedKinds, [{ property: 'likes', words: 'likes', count: 1 }]);
+  assert.throws(() => kitchenPlan(view, { ...bindings, Pantry: roles({}) }), /role ingredient of the widget Pantry/);
+});

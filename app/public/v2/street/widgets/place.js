@@ -1,21 +1,14 @@
 // Place: a school or a building on the second row (walls, windows, door, flag, name), a school's playground and bus lot, the zebra crossing by it, and its pencil.
 // Words kept here: school, building (plan.structures kinds). The windows are what people show at when they are inside.
 import { mk, trim, ordinal } from '../scene/svg.js';
+import { pencil } from '../scene/pencil.js';
 import { DY, DOOR_Y, WINDOW_ROW_Y } from '../scene/constants.js';
 
 let S;
 const signW = () => S.w.sign;
 // The pencil of a school or any other building, as a person's has: pointed at (or pressed) it opens that individual's card right beside it, the town page's own.
 function structurePencil(parent, id, label, x, y) {
-  const pencil = mk('g', { class: 'pencil', transform: `translate(${x} ${y})` }, parent);
-  mk('circle', { r: 10, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, pencil);
-  mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z M1 -3 L3 -1', fill: '#fff', stroke: '#fff', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, pencil);
-  mk('title', {}, pencil).textContent = `Edit ${label}`;
-  let wait = null;
-  const open = () => S.showCard(id, pencil);
-  pencil.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(open, 220); });
-  pencil.addEventListener('pointerleave', () => clearTimeout(wait));
-  pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
+  pencil(parent, { x, y, label, open: (el) => S.showCard(id, el) });
 }
 const STRUCTURES = {
   school(s) {

@@ -41957,6 +41957,39 @@ effortless-towns:brake-job a effortless-towns:TownTemplates ;
     effortless-towns:sortOrder 9 ;
     effortless-towns:worldType "Town" .
 
+effortless-towns:family-fair a effortless-towns:TownTemplates ;
+    erb:key "family-fair" ;
+    effortless-towns:townTemplateId "family-fair" ;
+    effortless-towns:label "Family Fair" ;
+    effortless-towns:description "A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "family-fair.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 10 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:valley-line a effortless-towns:TownTemplates ;
+    erb:key "valley-line" ;
+    effortless-towns:townTemplateId "valley-line" ;
+    effortless-towns:label "The Valley Line" ;
+    effortless-towns:description "A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "valley-line.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 11 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:corner-kitchen a effortless-towns:TownTemplates ;
+    erb:key "corner-kitchen" ;
+    effortless-towns:townTemplateId "corner-kitchen" ;
+    effortless-towns:label "The Corner Kitchen" ;
+    effortless-towns:description "A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "corner-kitchen.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 12 ;
+    effortless-towns:worldType "Town" .
+
 # === Individuals: TownTexts ===
 
 effortless-towns:TownTexts-title a effortless-towns:TownTexts ;
@@ -44073,6 +44106,441 @@ effortless-towns:garage-waits a effortless-towns:TownTexts ;
     erb:key "garage-waits" ;
     effortless-towns:townTextId "garage-waits" ;
     effortless-towns:text "{customer} waits by {bay}" .
+
+effortless-towns:kitchen-title a effortless-towns:TownTexts ;
+    erb:key "kitchen-title" ;
+    effortless-towns:townTextId "kitchen-title" ;
+    effortless-towns:text "Kitchen" .
+
+effortless-towns:kitchen-lede a effortless-towns:TownTexts ;
+    erb:key "kitchen-lede" ;
+    effortless-towns:townTextId "kitchen-lede" ;
+    effortless-towns:text "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them." .
+
+effortless-towns:kitchen-none a effortless-towns:TownTexts ;
+    erb:key "kitchen-none" ;
+    effortless-towns:townTextId "kitchen-none" ;
+    effortless-towns:text "{world} has no kitchen: nothing in it is stated or concluded to be a {dish}, a {cook}, an {ingredient} or a {supplier}. Everything it holds is carried, and listed at the side." .
+
+effortless-towns:kitchen-carried a effortless-towns:TownTexts ;
+    erb:key "kitchen-carried" ;
+    effortless-towns:townTextId "kitchen-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:kitchen-carried-title a effortless-towns:TownTexts ;
+    erb:key "kitchen-carried-title" ;
+    effortless-towns:townTextId "kitchen-carried-title" ;
+    effortless-towns:text "The Kitchen has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:kitchen-carried-item a effortless-towns:TownTexts ;
+    erb:key "kitchen-carried-item" ;
+    effortless-towns:townTextId "kitchen-carried-item" ;
+    effortless-towns:text "{name}: the Kitchen has no drawing for this. Click to see its card." .
+
+effortless-towns:kitchen-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "kitchen-carried-kinds" ;
+    effortless-towns:townTextId "kitchen-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:kitchen-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "kitchen-carried-kinds-title" ;
+    effortless-towns:townTextId "kitchen-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Kitchen does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:kitchen-pantry a effortless-towns:TownTexts ;
+    erb:key "kitchen-pantry" ;
+    effortless-towns:townTextId "kitchen-pantry" ;
+    effortless-towns:text "PANTRY" .
+
+effortless-towns:kitchen-pass a effortless-towns:TownTexts ;
+    erb:key "kitchen-pass" ;
+    effortless-towns:townTextId "kitchen-pass" ;
+    effortless-towns:text "THE PASS" .
+
+effortless-towns:kitchen-delivery a effortless-towns:TownTexts ;
+    erb:key "kitchen-delivery" ;
+    effortless-towns:townTextId "kitchen-delivery" ;
+    effortless-towns:text "DELIVERIES" .
+
+effortless-towns:kitchen-order-up a effortless-towns:TownTexts ;
+    erb:key "kitchen-order-up" ;
+    effortless-towns:townTextId "kitchen-order-up" ;
+    effortless-towns:text "ORDER UP" .
+
+effortless-towns:kitchen-from a effortless-towns:TownTexts ;
+    erb:key "kitchen-from" ;
+    effortless-towns:townTextId "kitchen-from" ;
+    effortless-towns:text "from {supplier}" .
+
+effortless-towns:kitchen-from-none a effortless-towns:TownTexts ;
+    erb:key "kitchen-from-none" ;
+    effortless-towns:townTextId "kitchen-from-none" ;
+    effortless-towns:text "from nobody known" .
+
+effortless-towns:kitchen-cook a effortless-towns:TownTexts ;
+    erb:key "kitchen-cook" ;
+    effortless-towns:townTextId "kitchen-cook" ;
+    effortless-towns:text "cook: {cook}" .
+
+effortless-towns:kitchen-no-cook a effortless-towns:TownTexts ;
+    erb:key "kitchen-no-cook" ;
+    effortless-towns:townTextId "kitchen-no-cook" ;
+    effortless-towns:text "no cook yet" .
+
+effortless-towns:kitchen-no-table a effortless-towns:TownTexts ;
+    erb:key "kitchen-no-table" ;
+    effortless-towns:townTextId "kitchen-no-table" ;
+    effortless-towns:text "no table" .
+
+effortless-towns:kitchen-needs a effortless-towns:TownTexts ;
+    erb:key "kitchen-needs" ;
+    effortless-towns:townTextId "kitchen-needs" ;
+    effortless-towns:text "needs" .
+
+effortless-towns:kitchen-depends a effortless-towns:TownTexts ;
+    erb:key "kitchen-depends" ;
+    effortless-towns:townTextId "kitchen-depends" ;
+    effortless-towns:text "depends on" .
+
+effortless-towns:kitchen-depends-none a effortless-towns:TownTexts ;
+    erb:key "kitchen-depends-none" ;
+    effortless-towns:townTextId "kitchen-depends-none" ;
+    effortless-towns:text "no supplier known" .
+
+effortless-towns:kitchen-station a effortless-towns:TownTexts ;
+    erb:key "kitchen-station" ;
+    effortless-towns:townTextId "kitchen-station" ;
+    effortless-towns:text "Station" .
+
+effortless-towns:kitchen-mise a effortless-towns:TownTexts ;
+    erb:key "kitchen-mise" ;
+    effortless-towns:townTextId "kitchen-mise" ;
+    effortless-towns:text "{cook} needs" .
+
+effortless-towns:kitchen-off-dish a effortless-towns:TownTexts ;
+    erb:key "kitchen-off-dish" ;
+    effortless-towns:townTextId "kitchen-off-dish" ;
+    effortless-towns:text "Drop an ingredient here to take it off its dish" .
+
+effortless-towns:kitchen-van-title a effortless-towns:TownTexts ;
+    erb:key "kitchen-van-title" ;
+    effortless-towns:townTextId "kitchen-van-title" ;
+    effortless-towns:text "{supplier}: click to see what is at risk if it is late" .
+
+effortless-towns:kitchen-late a effortless-towns:TownTexts ;
+    erb:key "kitchen-late" ;
+    effortless-towns:townTextId "kitchen-late" ;
+    effortless-towns:text "{supplier}'s van is late: {dishes} at risk." .
+
+effortless-towns:kitchen-late-cooks a effortless-towns:TownTexts ;
+    erb:key "kitchen-late-cooks" ;
+    effortless-towns:townTextId "kitchen-late-cooks" ;
+    effortless-towns:text "Who relies on it: {cooks}." .
+
+effortless-towns:kitchen-late-nothing a effortless-towns:TownTexts ;
+    erb:key "kitchen-late-nothing" ;
+    effortless-towns:townTextId "kitchen-late-nothing" ;
+    effortless-towns:text "{supplier}'s van is late, and nothing on the pass depends on it." .
+
+effortless-towns:kitchen-late-close a effortless-towns:TownTexts ;
+    erb:key "kitchen-late-close" ;
+    effortless-towns:townTextId "kitchen-late-close" ;
+    effortless-towns:text "Back on time" .
+
+effortless-towns:railway-title a effortless-towns:TownTexts ;
+    erb:key "railway-title" ;
+    effortless-towns:townTextId "railway-title" ;
+    effortless-towns:text "Railway" .
+
+effortless-towns:railway-lede a effortless-towns:TownTexts ;
+    erb:key "railway-lede" ;
+    effortless-towns:townTextId "railway-lede" ;
+    effortless-towns:text "A railway drawn from the world's facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world's conclusion, never the page's: click a station and every station it can reach lights up. Click a piece of track to take it up; drag from one station to another to lay a new one." .
+
+effortless-towns:railway-none a effortless-towns:TownTexts ;
+    erb:key "railway-none" ;
+    effortless-towns:townTextId "railway-none" ;
+    effortless-towns:text "{world} has no railway: nothing in it is stated or concluded to be a {station}. Everything it holds is carried, and listed at the side." .
+
+effortless-towns:railway-carried a effortless-towns:TownTexts ;
+    erb:key "railway-carried" ;
+    effortless-towns:townTextId "railway-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:railway-carried-title a effortless-towns:TownTexts ;
+    erb:key "railway-carried-title" ;
+    effortless-towns:townTextId "railway-carried-title" ;
+    effortless-towns:text "The Railway has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:railway-carried-item a effortless-towns:TownTexts ;
+    erb:key "railway-carried-item" ;
+    effortless-towns:townTextId "railway-carried-item" ;
+    effortless-towns:text "{name}: the Railway has no drawing for this. Click to see its card." .
+
+effortless-towns:railway-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "railway-carried-kinds" ;
+    effortless-towns:townTextId "railway-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:railway-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "railway-carried-kinds-title" ;
+    effortless-towns:townTextId "railway-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Railway does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:railway-hint a effortless-towns:TownTexts ;
+    erb:key "railway-hint" ;
+    effortless-towns:townTextId "railway-hint" ;
+    effortless-towns:text "Click a station to see where it can reach." .
+
+effortless-towns:railway-reach a effortless-towns:TownTexts ;
+    erb:key "railway-reach" ;
+    effortless-towns:townTextId "railway-reach" ;
+    effortless-towns:text "{station} can reach {count} of the other stations" .
+
+effortless-towns:railway-reach-none a effortless-towns:TownTexts ;
+    erb:key "railway-reach-none" ;
+    effortless-towns:townTextId "railway-reach-none" ;
+    effortless-towns:text "{station} can reach no other station" .
+
+effortless-towns:railway-reach-why a effortless-towns:TownTexts ;
+    erb:key "railway-reach-why" ;
+    effortless-towns:townTextId "railway-reach-why" ;
+    effortless-towns:text "The world concludes it: {rules}." .
+
+effortless-towns:railway-reach-stated a effortless-towns:TownTexts ;
+    erb:key "railway-reach-stated" ;
+    effortless-towns:townTextId "railway-reach-stated" ;
+    effortless-towns:text "Nothing is concluded: only the track that is stated." .
+
+effortless-towns:railway-track-title a effortless-towns:TownTexts ;
+    erb:key "railway-track-title" ;
+    effortless-towns:townTextId "railway-track-title" ;
+    effortless-towns:text "{a} to {b}: {how}. Click to take this track up." .
+
+effortless-towns:railway-track-both a effortless-towns:TownTexts ;
+    erb:key "railway-track-both" ;
+    effortless-towns:townTextId "railway-track-both" ;
+    effortless-towns:text "stated both ways" .
+
+effortless-towns:railway-track-mirrored a effortless-towns:TownTexts ;
+    erb:key "railway-track-mirrored" ;
+    effortless-towns:townTextId "railway-track-mirrored" ;
+    effortless-towns:text "stated one way, and the way back concluded by {rules}" .
+
+effortless-towns:railway-track-one-way a effortless-towns:TownTexts ;
+    erb:key "railway-track-one-way" ;
+    effortless-towns:townTextId "railway-track-one-way" ;
+    effortless-towns:text "holds one way only: nothing says the way back" .
+
+effortless-towns:railway-one-way a effortless-towns:TownTexts ;
+    erb:key "railway-one-way" ;
+    effortless-towns:townTextId "railway-one-way" ;
+    effortless-towns:text "ONE WAY" .
+
+effortless-towns:railway-heads a effortless-towns:TownTexts ;
+    erb:key "railway-heads" ;
+    effortless-towns:townTextId "railway-heads" ;
+    effortless-towns:text "to {station}" .
+
+effortless-towns:railway-cannot a effortless-towns:TownTexts ;
+    erb:key "railway-cannot" ;
+    effortless-towns:townTextId "railway-cannot" ;
+    effortless-towns:text "can't reach {station}" .
+
+effortless-towns:railway-there a effortless-towns:TownTexts ;
+    erb:key "railway-there" ;
+    effortless-towns:townTextId "railway-there" ;
+    effortless-towns:text "at {station}" .
+
+effortless-towns:railway-no-destination a effortless-towns:TownTexts ;
+    erb:key "railway-no-destination" ;
+    effortless-towns:townTextId "railway-no-destination" ;
+    effortless-towns:text "going nowhere" .
+
+effortless-towns:railway-depot a effortless-towns:TownTexts ;
+    erb:key "railway-depot" ;
+    effortless-towns:townTextId "railway-depot" ;
+    effortless-towns:text "Depot" .
+
+effortless-towns:railway-depot-title a effortless-towns:TownTexts ;
+    erb:key "railway-depot-title" ;
+    effortless-towns:townTextId "railway-depot-title" ;
+    effortless-towns:text "Trains the world says are at no station on the line wait here." .
+
+effortless-towns:railway-departs a effortless-towns:TownTexts ;
+    erb:key "railway-departs" ;
+    effortless-towns:townTextId "railway-departs" ;
+    effortless-towns:text "dep. {time}" .
+
+effortless-towns:railway-lay a effortless-towns:TownTexts ;
+    erb:key "railway-lay" ;
+    effortless-towns:townTextId "railway-lay" ;
+    effortless-towns:text "Let go on another station to lay track to it" .
+
+effortless-towns:railway-open-card a effortless-towns:TownTexts ;
+    erb:key "railway-open-card" ;
+    effortless-towns:townTextId "railway-open-card" ;
+    effortless-towns:text "Open the card of {name}" .
+
+effortless-towns:railway-concluded a effortless-towns:TownTexts ;
+    erb:key "railway-concluded" ;
+    effortless-towns:townTextId "railway-concluded" ;
+    effortless-towns:text "concluded by {rules}" .
+
+effortless-towns:fair-title a effortless-towns:TownTexts ;
+    erb:key "fair-title" ;
+    effortless-towns:townTextId "fair-title" ;
+    effortless-towns:text "Fair" .
+
+effortless-towns:fair-lede a effortless-towns:TownTexts ;
+    erb:key "fair-lede" ;
+    effortless-towns:townTextId "fair-lede" ;
+    effortless-towns:text "A fairground drawn from the world's facts: each ride as what it is, carrying the riders the world says it is ridden by, each stand with its line, whoever is watching a ride at its fence, and the people who are together walking the green together. Drag somebody onto a ride to put them on it, onto a stand to buy something, or onto the green to take them off." .
+
+effortless-towns:fair-none a effortless-towns:TownTexts ;
+    erb:key "fair-none" ;
+    effortless-towns:townTextId "fair-none" ;
+    effortless-towns:text "{world} has no fair: nothing in it is stated or concluded to be a {ride} or a {vendor}. Its people walk the green; everything else it holds is carried, and listed at the side." .
+
+effortless-towns:fair-no-rides a effortless-towns:TownTexts ;
+    erb:key "fair-no-rides" ;
+    effortless-towns:townTextId "fair-no-rides" ;
+    effortless-towns:text "No rides today" .
+
+effortless-towns:fair-carried a effortless-towns:TownTexts ;
+    erb:key "fair-carried" ;
+    effortless-towns:townTextId "fair-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:fair-carried-title a effortless-towns:TownTexts ;
+    erb:key "fair-carried-title" ;
+    effortless-towns:townTextId "fair-carried-title" ;
+    effortless-towns:text "The Fair has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:fair-carried-item a effortless-towns:TownTexts ;
+    erb:key "fair-carried-item" ;
+    effortless-towns:townTextId "fair-carried-item" ;
+    effortless-towns:text "{name}: the Fair has no drawing for this. Click to see its card." .
+
+effortless-towns:fair-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "fair-carried-kinds" ;
+    effortless-towns:townTextId "fair-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:fair-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "fair-carried-kinds-title" ;
+    effortless-towns:townTextId "fair-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Fair does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:fair-busy a effortless-towns:TownTexts ;
+    erb:key "fair-busy" ;
+    effortless-towns:townTextId "fair-busy" ;
+    effortless-towns:text "BUSY" .
+
+effortless-towns:fair-tall a effortless-towns:TownTexts ;
+    erb:key "fair-tall" ;
+    effortless-towns:townTextId "fair-tall" ;
+    effortless-towns:text "You must be this tall" .
+
+effortless-towns:fair-cm a effortless-towns:TownTexts ;
+    erb:key "fair-cm" ;
+    effortless-towns:townTextId "fair-cm" ;
+    effortless-towns:text "{n} cm" .
+
+effortless-towns:fair-queue a effortless-towns:TownTexts ;
+    erb:key "fair-queue" ;
+    effortless-towns:townTextId "fair-queue" ;
+    effortless-towns:text "{person} is in the line for {thing}" .
+
+effortless-towns:fair-green a effortless-towns:TownTexts ;
+    erb:key "fair-green" ;
+    effortless-towns:townTextId "fair-green" ;
+    effortless-towns:text "The green" .
+
+effortless-towns:fair-drop-ride a effortless-towns:TownTexts ;
+    erb:key "fair-drop-ride" ;
+    effortless-towns:townTextId "fair-drop-ride" ;
+    effortless-towns:text "Let go to put {person} on {ride}" .
+
+effortless-towns:fair-drop-vendor a effortless-towns:TownTexts ;
+    erb:key "fair-drop-vendor" ;
+    effortless-towns:townTextId "fair-drop-vendor" ;
+    effortless-towns:text "Let go for {person} to buy from {vendor}" .
+
+effortless-towns:fair-drop-green a effortless-towns:TownTexts ;
+    erb:key "fair-drop-green" ;
+    effortless-towns:townTextId "fair-drop-green" ;
+    effortless-towns:text "Let go to take {person} off every ride and out of every line" .
+
+effortless-towns:fair-too-short a effortless-towns:TownTexts ;
+    erb:key "fair-too-short" ;
+    effortless-towns:townTextId "fair-too-short" ;
+    effortless-towns:text "Too short to ride" .
+
+effortless-towns:fair-too-tall a effortless-towns:TownTexts ;
+    erb:key "fair-too-tall" ;
+    effortless-towns:townTextId "fair-too-tall" ;
+    effortless-towns:text "Too tall to ride" .
+
+effortless-towns:fair-too-short-title a effortless-towns:TownTexts ;
+    erb:key "fair-too-short-title" ;
+    effortless-towns:townTextId "fair-too-short-title" ;
+    effortless-towns:text "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride." .
+
+effortless-towns:fair-too-tall-title a effortless-towns:TownTexts ;
+    erb:key "fair-too-tall-title" ;
+    effortless-towns:townTextId "fair-too-tall-title" ;
+    effortless-towns:text "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride." .
+
+effortless-towns:fair-max a effortless-towns:TownTexts ;
+    erb:key "fair-max" ;
+    effortless-towns:townTextId "fair-max" ;
+    effortless-towns:text "max {n} cm" .
+
+effortless-towns:fair-ride-seconds a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds" ;
+    effortless-towns:townTextId "fair-ride-seconds" ;
+    effortless-towns:text "{n} s" .
+
+effortless-towns:fair-ride-seconds-none a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-none" ;
+    effortless-towns:townTextId "fair-ride-seconds-none" ;
+    effortless-towns:text "no timer" .
+
+effortless-towns:fair-ride-seconds-title a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-title" ;
+    effortless-towns:townTextId "fair-ride-seconds-title" ;
+    effortless-towns:text "A ride on {ride} lasts {n} seconds: the ride's own setting. − and + change it." .
+
+effortless-towns:fair-ride-seconds-less a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-less" ;
+    effortless-towns:townTextId "fair-ride-seconds-less" ;
+    effortless-towns:text "A shorter ride" .
+
+effortless-towns:fair-ride-seconds-more a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-more" ;
+    effortless-towns:townTextId "fair-ride-seconds-more" ;
+    effortless-towns:text "A longer ride" .
+
+effortless-towns:fair-countdown-title a effortless-towns:TownTexts ;
+    erb:key "fair-countdown-title" ;
+    effortless-towns:townTextId "fair-countdown-title" ;
+    effortless-towns:text "{person} is riding {ride}: {n} s to go" .
+
+effortless-towns:fair-rode a effortless-towns:TownTexts ;
+    erb:key "fair-rode" ;
+    effortless-towns:townTextId "fair-rode" ;
+    effortless-towns:text "Rode {ride} ✓" .
+
+effortless-towns:fair-ridden a effortless-towns:TownTexts ;
+    erb:key "fair-ridden" ;
+    effortless-towns:townTextId "fair-ridden" ;
+    effortless-towns:text "Has ridden" .
+
+effortless-towns:fair-ridden-title a effortless-towns:TownTexts ;
+    erb:key "fair-ridden-title" ;
+    effortless-towns:townTextId "fair-ridden-title" ;
+    effortless-towns:text "Who has ridden what: stated by the fair when a ride's time is up." .
 
 # === Individuals: Vocabularies ===
 

@@ -124,7 +124,13 @@
   const mine = list.find((v) => v.page === stop.EditorPath.split('?')[0]);
   if (!mine) $('stop-editor').src = stop.EditorPath;
   else {
-    const askedV = new URLSearchParams(location.search).get('visualizer');
+    // The address names the visualizer; when it does not, the page the town is shown in says which one this town was last shown in (v2/town.js).
+    const askedV = new URLSearchParams(location.search).get('visualizer') ?? (window.parent === window ? null : await new Promise((resolve) => {
+      const heard = (e) => { if (e.source === window.parent && e.data?.type === 'town-visualizer') { removeEventListener('message', heard); resolve(e.data.id ?? null); } };
+      addEventListener('message', heard);
+      window.parent.postMessage({ type: 'town-visualizer?' }, '*');
+      setTimeout(() => { removeEventListener('message', heard); resolve(null); }, 600);
+    }));
     let chosen = list.find((v) => v.id === askedV) || list[0];
     const choose = (v, first) => {
       chosen = v;
