@@ -139,6 +139,7 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
     let inverse = true;
     for (let i = 0; i < 40 && inverse; i++) { inverse = (await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled; if (inverse) await new Promise((r) => setTimeout(r, 250)); }
     assert.equal(inverse, false, 'a parent link needs no rule');
+    await new Promise((r) => setTimeout(r, 2500));              // (the page has the town with Inverse off before the next click)
     await page.run(`document.querySelector('#street-settings input[data-pick="isChildOf"]').click()`);
     await page.until(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').checked && document.querySelector('#street-settings input[data-pick="rule:inverse"]').disabled`, 'Inverse came with the child link, and is held by it');
     assert.match(await page.run(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').closest('label').title`), /is child of/);
