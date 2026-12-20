@@ -25,7 +25,8 @@
       { "MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables" },
       { "MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables" },
       { "MetaKey": "version-view-fields", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "version-view-fields" },
-      { "MetaKey": "version-view-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"WorldViews\"]", "Name": "version-view-tables" },
+      { "MetaKey": "version-view-meta", "ValueType": "array", "StringValue": null, "JsonValue": "[\"world-views\"]", "Name": "version-view-meta" },
+      { "MetaKey": "world-views", "ValueType": "array", "StringValue": null, "JsonValue": "[]", "Name": "world-views" },
       { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version" },
       { "MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name" },
       { "MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings" },
@@ -5509,6 +5510,8 @@
       { "TownTextId": "fair-too-tall", "Text": "Too tall to ride", "Name": "fair-too-tall" },
       { "TownTextId": "fair-too-short-title", "Text": "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride.", "Name": "fair-too-short-title" },
       { "TownTextId": "fair-too-tall-title", "Text": "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride.", "Name": "fair-too-tall-title" },
+      { "TownTextId": "fair-no-start", "Text": "No start time", "Name": "fair-no-start" },
+      { "TownTextId": "fair-no-start-title", "Text": "{person}: no start time is said for {ride}, and a ride that has a length lets nobody on without one. Drag them onto it to start the ride now.", "Name": "fair-no-start-title" },
       { "TownTextId": "fair-max", "Text": "max {n} cm", "Name": "fair-max" },
       { "TownTextId": "fair-ride-seconds", "Text": "{n} s", "Name": "fair-ride-seconds" },
       { "TownTextId": "fair-ride-seconds-none", "Text": "no timer", "Name": "fair-ride-seconds-none" },
@@ -5660,15 +5663,6 @@
       { "StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "tables", "FileKind": "excel", "OpensAlone": null, "Name": "Excel" },
       { "StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Docs" }
     ]
-  },
-  "WorldViews": {
-    "Description": "The views this world is shown in, in order: one row for each visualizer of the platform's catalog it shows (a tab of the line). A world with no rows is shown in the views the catalog suggests for its type. The view part of a saved world (__meta__ version-view-tables): saved with a version, undone, carried out in its file as views.",
-    "schema": [
-      { "name": "WorldViewId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The id of a visualizer of the platform's catalog (an individual of class Visualizer of the world of type Administration): the address of its tab names it (/towns/<town>/v<n>/<WorldViewId>)." },
-      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The view's place in the line, from 1." },
-      { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The view's name.", "formula": "={{WorldViewId}}" }
-    ],
-    "data": []
   },
   "StreetFeatureGroups": {
     "Description": "The groups the street's settings list its drawings under.",
