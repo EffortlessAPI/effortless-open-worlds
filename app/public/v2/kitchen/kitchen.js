@@ -13,7 +13,10 @@
 import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
+import { worldBar } from '../street/scene/worldbar.js';
+import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
+import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { kitchenPlan } from './plan.js';
 
@@ -467,7 +470,7 @@ function applyLate() {
   for (const [id, t] of things) {
     t.g.classList.toggle('at-risk', !!risk && id !== late && lit.has(id));
     t.g.classList.toggle('is-late', id === late);
-    if (!hovered) t.g.classList.toggle('stepback', !!lit && !lit.has(id));
+    if (!Pick.hovered() && !Pick.picked()) t.g.classList.toggle('stepback', !!lit && !lit.has(id));
   }
   for (const el of svg.querySelectorAll('[data-lamp]')) el.classList.toggle('at-risk', !!risk && risk.dishes.includes(el.dataset.lamp));
   const box = $('late');
@@ -484,22 +487,26 @@ function setLate(id) { late = id && plan.suppliers.some((s) => s.id === id) ? id
 $('late-close').addEventListener('click', () => setLate(null));
 
 // ------------------------------------------------------------------------------------------------ pointing, clicking, dragging
-const Card = cardPopup({ engine, keepOpenOn: '.thing, .unknown', onChanged: () => { look(); tellParent(); } });
+const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
+// The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
+const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => (l.subject === id || l.object === id) && things.has(l.subject) && things.has(l.object))
   .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
-let hovered = null;
-function point(id) {
-  hovered = id;
+// What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
+// thing's pencil's (../street/scene/pick.js, the same in every visualizer).
+const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (id) => {
   if (!id) { Links.show([], null); applyLate(); return; }
   const lines = linksOf(id);
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o])]);
-}
+} });
+const point = (id) => Pick.point(id);
+const openCard = (id, el) => Card.show(id, el);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
 function wire(id, t) {
   t.g.addEventListener('pointerenter', () => { if (!drag) point(id); });
-  t.g.addEventListener('pointerleave', () => { if (!drag && hovered === id) point(null); });
+  t.g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
   t.g.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ingredient-chip')) startDrag(id, t, e); });
 }
 // An ingredient on a ticket is dragged on its own (off the dish, or to another one).
@@ -507,7 +514,12 @@ svg.addEventListener('pointerdown', (e) => {
   const chip = e.target.closest?.('.ingredient-chip');
   if (chip) startDrag(chip.dataset.chip, null, e, { from: chip.dataset.of });
 });
-svg.addEventListener('click', (e) => { const el = e.target.closest?.('.station-sign'); if (el) Card.show(el.dataset.station, el); });
+// (a press on a cook, a dish or an ingredient is the scene's until it ends, so the click after it is the scene's own: that press picked, or was a drag)
+svg.addEventListener('click', (e) => {
+  if (e.target === svg || e.target.closest?.('.pencil') || (e.target.closest?.('.thing') && !e.target.closest('.station-sign'))) return;
+  const el = e.target.closest?.('.station-sign');
+  if (el) Pick.pick(el.dataset.station); else if (Pick.picked()) Pick.pick(null);
+});
 
 // What a drag carries: a cook (the cook moves), an ingredient from the pantry or off a ticket (a copy of its picture follows the pointer).
 let drag = null;
@@ -550,8 +562,8 @@ async function endDrag(e) {
   drag = null;
   if (!moved) {
     if (e.type !== 'pointerup') return;
-    if (role === 'van') return setLate(late === id ? null : id);
-    return Card.show(id, t ? t.g : e.target);
+    if (role === 'van') setLate(late === id ? null : id);
+    return Pick.pick(id);
   }
   const dish = e.type === 'pointerup' ? (under(e, '[data-dish]')?.dataset.dish ?? null) : null;
   try {
@@ -612,7 +624,9 @@ async function look() {
   view = next;
   const p = kitchenPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['kitchen-title']]);
   Card.lookAgain();
-  if (key === seen) return;
+  if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: openCard });
+  Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
+  notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   seen = key; plan = p;
   $('title').textContent = words('kitchen-title');
   $('lede').textContent = words('kitchen-lede');
@@ -622,7 +636,9 @@ async function look() {
   note.textContent = plan.none ? noneWords() : '';
   layout(); drawStatic(); syncThings(); carriedList();
   if (late && !plan.suppliers.some((s) => s.id === late)) late = null;
-  if (hovered) point(things.has(hovered) ? hovered : null); else applyLate();
+  Pick.sync((id) => things.has(id) || !!svg.querySelector(`.station-sign[data-thing="${CSS.escape(id)}"]`));
+  if (!Pick.hovered() && !Pick.picked()) applyLate();
+  pencils(svg, { label: (id) => labelOf(id), open: openCard });
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
@@ -684,7 +700,7 @@ window.kitchen = {
   plan: () => plan,
   at: (id) => { const t = things.get(id); return t ? { x: t.x, y: t.y, tx: t.tx, ty: t.ty } : null; },
   stoveAt: (id) => { const s = L?.stoves.find((x) => x.id === id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
-  point,
+  point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   late: (id) => setLate(id),
   atRisk: () => [...svg.querySelectorAll('.thing.at-risk')].map((g) => g.dataset.thing).sort(),

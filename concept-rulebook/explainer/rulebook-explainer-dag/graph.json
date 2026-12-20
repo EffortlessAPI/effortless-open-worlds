@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/process#\", \"prefix\": \"process\"}}",
         "Name": "type-namespaces"
       },
       {
@@ -133,6 +133,27 @@
         "StringValue": null,
         "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]",
         "Name": "version-view-fields"
+      },
+      {
+        "MetaKey": "version-view-meta",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": "[\"world-views\", \"world-picture\"]",
+        "Name": "version-view-meta"
+      },
+      {
+        "MetaKey": "world-views",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": "[]",
+        "Name": "world-views"
+      },
+      {
+        "MetaKey": "world-picture",
+        "ValueType": "object",
+        "StringValue": null,
+        "JsonValue": null,
+        "Name": "world-picture"
       },
       {
         "MetaKey": "rulebook-version",

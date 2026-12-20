@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/process#\", \"prefix\": \"process\"}}",
         "Name": "type-namespaces"
       },
       {
@@ -133,6 +133,27 @@
         "StringValue": null,
         "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]",
         "Name": "version-view-fields"
+      },
+      {
+        "MetaKey": "version-view-meta",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": "[\"world-views\", \"world-picture\"]",
+        "Name": "version-view-meta"
+      },
+      {
+        "MetaKey": "world-views",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": "[]",
+        "Name": "world-views"
+      },
+      {
+        "MetaKey": "world-picture",
+        "ValueType": "object",
+        "StringValue": null,
+        "JsonValue": null,
+        "Name": "world-picture"
       },
       {
         "MetaKey": "rulebook-version",
@@ -214,7 +235,7 @@
         "datatype": "string",
         "type": "raw",
         "nullable": true,
-        "Description": "The type of this open world, as its world file says it: Town (people and places) or Administration (the platform's own catalog). Kept so the world goes out as a file of the same type; blank is a Town."
+        "Description": "The type of this open world, as its world file says it: Town (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town."
       },
       {
         "name": "LiteralQuote",
@@ -2649,6 +2670,13 @@
         "Description": "The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)."
       },
       {
+        "name": "NotIn",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL."
+      },
+      {
         "name": "SwitchField",
         "datatype": "string",
         "type": "raw",
@@ -2710,6 +2738,7 @@
         "CompareValue": null,
         "CompareOp": null,
         "CompareToValue": null,
+        "NotIn": null,
         "SwitchField": "BigSchoolIsOn",
         "Badge": "big",
         "PickGroup": "school",
@@ -2734,6 +2763,7 @@
         "CompareValue": null,
         "CompareOp": null,
         "CompareToValue": null,
+        "NotIn": null,
         "SwitchField": "BigSchoolStudentIsOn",
         "Badge": "bus",
         "PickGroup": "school",
@@ -2758,6 +2788,7 @@
         "CompareValue": null,
         "CompareOp": null,
         "CompareToValue": null,
+        "NotIn": null,
         "SwitchField": "EmptyBuildingIsOn",
         "Badge": "empty",
         "PickGroup": "school",
@@ -189145,7 +189176,7 @@
     "data": [
       {
         "PageTextId": "page-title",
-        "Text": "Effortless Towns: an ontology explainer, on one rulebook",
+        "Text": "Open World Editor: an ontology explainer, on one rulebook",
         "Name": "page-title"
       },
       {
@@ -189215,7 +189246,7 @@
       },
       {
         "PageTextId": "image-note",
-        "Text": "Portraits are drawn by this app from each town’s own description of its people and places. Dashed circles mark classes; solid circles show individual things or values.",
+        "Text": "Portraits are drawn by this app from each world’s own description of what is in it. Dashed circles mark classes; solid circles show individual things or values.",
         "Name": "image-note"
       },
       {
@@ -190190,7 +190221,7 @@
       },
       {
         "PageTextId": "step-label",
-        "Text": "One town, two sides of one coin:",
+        "Text": "One world, two sides of one coin:",
         "Name": "step-label"
       },
       {
@@ -190225,7 +190256,7 @@
       },
       {
         "PageTextId": "form-switch-tables",
-        "Text": "The town as tables",
+        "Text": "The world as tables",
         "Name": "form-switch-tables"
       },
       {
@@ -190295,7 +190326,7 @@
       },
       {
         "PageTextId": "versions-switched",
-        "Text": "Switched to version {number}. Every view of the town shows it now.",
+        "Text": "Switched to version {number}. Every view of the world shows it now.",
         "Name": "versions-switched"
       },
       {
@@ -190725,7 +190756,7 @@
       },
       {
         "PageTextId": "step-5-hint",
-        "Text": "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.",
+        "Text": "The end of the line: the world written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.",
         "Name": "step-5-hint"
       },
       {
@@ -190740,7 +190771,7 @@
       },
       {
         "PageTextId": "flip-hint",
-        "Text": "Turn the coin over: the same town, from the other side.",
+        "Text": "Turn the coin over: the same world, from the other side.",
         "Name": "flip-hint"
       },
       {
@@ -190990,22 +191021,22 @@
       },
       {
         "PageTextId": "line-label",
-        "Text": "One model, ten forms:",
+        "Text": "One model, any view:",
         "Name": "line-label"
       },
       {
         "PageTextId": "brand",
-        "Text": "Effortless Town Designer",
+        "Text": "Effortless Open World Editor",
         "Name": "brand"
       },
       {
         "PageTextId": "brand-v2",
-        "Text": "One model, ten forms",
+        "Text": "One model, any view",
         "Name": "brand-v2"
       },
       {
         "PageTextId": "brand-v1",
-        "Text": "One town, four sides",
+        "Text": "One world, four sides",
         "Name": "brand-v1"
       },
       {
@@ -191020,17 +191051,17 @@
       },
       {
         "PageTextId": "brand-to-v2-hint",
-        "Text": "The new way through this town: a line of ten stops, each showing the model in one more form with the town's graph beside it.",
+        "Text": "The new way through this world: a row of views, each showing the model in one more form with the world's graph beside it.",
         "Name": "brand-to-v2-hint"
       },
       {
         "PageTextId": "apps-heading",
-        "Text": "Two ways through the same town",
+        "Text": "Two ways through the same world",
         "Name": "apps-heading"
       },
       {
         "PageTextId": "app-v2-text",
-        "Text": "A line of ten stops. Each shows the model in one more form, with the town's graph beside it.",
+        "Text": "A row of views. Each shows the model in one more form, with the world's graph beside it.",
         "Name": "app-v2-text"
       },
       {
@@ -191050,18 +191081,113 @@
       },
       {
         "PageTextId": "stop-page-title",
-        "Text": "Effortless Towns: {stop}",
+        "Text": "Open World Editor: {stop}",
         "Name": "stop-page-title"
       },
       {
         "PageTextId": "stop-graph-label",
-        "Text": "The town's graph, always in view",
+        "Text": "The world's graph, always in view",
         "Name": "stop-graph-label"
       },
       {
+        "PageTextId": "stop-panel-label",
+        "Text": "The world: its versions, who is in it, and the rules it runs",
+        "Name": "stop-panel-label"
+      },
+      {
         "PageTextId": "visualizer-external",
-        "Text": "This visualizer is hosted outside the platform, and the platform cannot show one yet.",
+        "Text": "This visualizer is hosted outside the platform, and the catalog states no address of its page (has page) yet, so there is nothing to show.",
         "Name": "visualizer-external"
+      },
+      {
+        "PageTextId": "visualizer-hosted-hint",
+        "Text": "Hosted outside the platform, at {origin}: shown in a frame of this page, which is its only connection to the world (the facts come to it, and its changes go through this page).",
+        "Name": "visualizer-hosted-hint"
+      },
+      {
+        "PageTextId": "line-views-label",
+        "Text": "The views of this world:",
+        "Name": "line-views-label"
+      },
+      {
+        "PageTextId": "line-add",
+        "Text": "Add a view",
+        "Name": "line-add"
+      },
+      {
+        "PageTextId": "line-add-hint",
+        "Text": "Add a view to this world: every visualizer of the platform's catalog this world does not show yet",
+        "Name": "line-add-hint"
+      },
+      {
+        "PageTextId": "line-add-title",
+        "Text": "Views this world does not show yet",
+        "Name": "line-add-title"
+      },
+      {
+        "PageTextId": "line-add-none",
+        "Text": "This world shows every visualizer of the catalog.",
+        "Name": "line-add-none"
+      },
+      {
+        "PageTextId": "line-add-reads",
+        "Text": "reads {reads}; writes {writes}",
+        "Name": "line-add-reads"
+      },
+      {
+        "PageTextId": "line-add-unsaid",
+        "Text": "says nothing of what it reads",
+        "Name": "line-add-unsaid"
+      },
+      {
+        "PageTextId": "line-view-menu",
+        "Text": "Move or remove this view",
+        "Name": "line-view-menu"
+      },
+      {
+        "PageTextId": "line-view-left",
+        "Text": "Move left",
+        "Name": "line-view-left"
+      },
+      {
+        "PageTextId": "line-view-right",
+        "Text": "Move right",
+        "Name": "line-view-right"
+      },
+      {
+        "PageTextId": "line-view-remove",
+        "Text": "Remove from this world",
+        "Name": "line-view-remove"
+      },
+      {
+        "PageTextId": "line-view-last",
+        "Text": "A world is shown in at least one view.",
+        "Name": "line-view-last"
+      },
+      {
+        "PageTextId": "view-missing",
+        "Text": "This world names the view {id}, and the platform's catalog has no visualizer of that name: it is carried with the world, and shown once the catalog has one.",
+        "Name": "view-missing"
+      },
+      {
+        "PageTextId": "view-not-shown",
+        "Text": "This world is not shown in the view {id}: pick one of its views in the line, or add one with its +.",
+        "Name": "view-not-shown"
+      },
+      {
+        "PageTextId": "bar-administration",
+        "Text": "Administration",
+        "Name": "bar-administration"
+      },
+      {
+        "PageTextId": "bar-administration-hint",
+        "Text": "The Platform: the platform's own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.",
+        "Name": "bar-administration-hint"
+      },
+      {
+        "PageTextId": "administration-admins-only",
+        "Text": "Administration is for administrators.",
+        "Name": "administration-admins-only"
       },
       {
         "PageTextId": "stop-maximize",
@@ -191110,7 +191236,7 @@
       },
       {
         "PageTextId": "stop-discuss-working",
-        "Text": "Changing the town…",
+        "Text": "Changing the world…",
         "Name": "stop-discuss-working"
       },
       {
@@ -191130,7 +191256,7 @@
       },
       {
         "PageTextId": "stop-discuss-bot",
-        "Text": "The town",
+        "Text": "The world",
         "Name": "stop-discuss-bot"
       },
       {
@@ -191185,7 +191311,7 @@
       },
       {
         "PageTextId": "stop-owl-shacl-hint",
-        "Text": "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read.",
+        "Text": "The checks the build writes from the world's model. A shape checks the data in hand; it cannot say what follows, so it is only read.",
         "Name": "stop-owl-shacl-hint"
       },
       {
@@ -191210,7 +191336,7 @@
       },
       {
         "PageTextId": "bar-blank-hint",
-        "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.",
+        "Text": "Switch every fact and every rule off, to build the world up from nothing. Nothing is removed, and nothing is saved until you save.",
         "Name": "bar-blank-hint"
       },
       {
@@ -191235,7 +191361,7 @@
       },
       {
         "PageTextId": "town-reset-done",
-        "Text": "The town is {town} again: unsaved, so Undo takes it back.",
+        "Text": "The world is {town} again: unsaved, so Undo takes it back.",
         "Name": "town-reset-done"
       },
       {
@@ -191245,7 +191371,7 @@
       },
       {
         "PageTextId": "versions-pull-hint",
-        "Text": "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's town as it is. The result is unsaved.",
+        "Text": "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's world as it is. The result is unsaved.",
         "Name": "versions-pull-hint"
       },
       {
@@ -191265,7 +191391,7 @@
       },
       {
         "PageTextId": "versions-pull-people",
-        "Text": "People: whoever v{number} has in the town joins",
+        "Text": "People: whoever v{number} has in the world joins",
         "Name": "versions-pull-people"
       },
       {
@@ -191285,7 +191411,7 @@
       },
       {
         "PageTextId": "towns-title",
-        "Text": "{town}: your town through time",
+        "Text": "{town}: your world through time",
         "Name": "towns-title"
       },
       {
@@ -191310,7 +191436,7 @@
       },
       {
         "PageTextId": "towns-open-hint",
-        "Text": "Open the town exactly as it was here: its people, facts, rules and settings.",
+        "Text": "Open the world exactly as it was here: its individuals, facts, rules and settings.",
         "Name": "towns-open-hint"
       },
       {
@@ -191320,7 +191446,7 @@
       },
       {
         "PageTextId": "towns-here-hint",
-        "Text": "The town is on this snapshot now.",
+        "Text": "The world is on this snapshot now.",
         "Name": "towns-here-hint"
       },
       {
@@ -191375,18 +191501,33 @@
       },
       {
         "PageTextId": "towns-people",
-        "Text": "{count} in town",
+        "Text": "{count} {in}",
         "Name": "towns-people"
       },
       {
         "PageTextId": "towns-people-one",
-        "Text": "1 in town",
+        "Text": "1 {in}",
         "Name": "towns-people-one"
       },
       {
         "PageTextId": "towns-people-none",
-        "Text": "Nobody in town",
+        "Text": "Nobody {in}",
         "Name": "towns-people-none"
+      },
+      {
+        "PageTextId": "world-in-Town",
+        "Text": "in town",
+        "Name": "world-in-Town"
+      },
+      {
+        "PageTextId": "world-in-Administration",
+        "Text": "in the catalog",
+        "Name": "world-in-Administration"
+      },
+      {
+        "PageTextId": "world-in-Process",
+        "Text": "in the process",
+        "Name": "world-in-Process"
       },
       {
         "PageTextId": "towns-facts",
@@ -191485,7 +191626,7 @@
       },
       {
         "PageTextId": "towns-take-facts-hint",
-        "Text": "Put this snapshot's facts in the mix: who is in town and what is stated about them.",
+        "Text": "Put this snapshot's facts in the mix: who is in the world and what is stated about them.",
         "Name": "towns-take-facts-hint"
       },
       {
@@ -191505,7 +191646,7 @@
       },
       {
         "PageTextId": "towns-mix-now",
-        "Text": "the town as it is now",
+        "Text": "the world as it is now",
         "Name": "towns-mix-now"
       },
       {
@@ -191520,7 +191661,7 @@
       },
       {
         "PageTextId": "towns-mix-hint",
-        "Text": "Press Rules on one house and Facts on another. The mix opens as a town that is not saved yet: name it and save it, and it is the next house.",
+        "Text": "Press Rules on one house and Facts on another. The mix opens as a world that is not saved yet: name it and save it, and it is the next house.",
         "Name": "towns-mix-hint"
       },
       {
@@ -191535,7 +191676,7 @@
       },
       {
         "PageTextId": "towns-mix-same",
-        "Text": "Nothing changes: the town already says exactly that.",
+        "Text": "Nothing changes: the world already says exactly that.",
         "Name": "towns-mix-same"
       },
       {
@@ -191545,17 +191686,17 @@
       },
       {
         "PageTextId": "towns-pending-hint",
-        "Text": "{count} changes since v{number}. Name this town and save it: it becomes the next house.",
+        "Text": "{count} changes since v{number}. Name this world and save it: it becomes the next house.",
         "Name": "towns-pending-hint"
       },
       {
         "PageTextId": "towns-locked",
-        "Text": "Save or discard the town that is not saved yet. Then any house can be opened or mixed.",
+        "Text": "Save or discard the world that is not saved yet. Then any house can be opened or mixed.",
         "Name": "towns-locked"
       },
       {
         "PageTextId": "towns-models-title",
-        "Text": "A new town, from a template",
+        "Text": "A new world, from a template",
         "Name": "towns-models-title"
       },
       {
@@ -191575,7 +191716,7 @@
       },
       {
         "PageTextId": "towns-see-town",
-        "Text": "Back to the town",
+        "Text": "Back to the world",
         "Name": "towns-see-town"
       },
       {
@@ -191610,12 +191751,12 @@
       },
       {
         "PageTextId": "towns-add",
-        "Text": "Design a new town from a template",
+        "Text": "Design a new world from a template",
         "Name": "towns-add"
       },
       {
         "PageTextId": "brand-home-towns",
-        "Text": "Back to your town designs, to open another or to mix two",
+        "Text": "Back to your worlds, to open another or to mix two",
         "Name": "brand-home-towns"
       },
       {
@@ -191625,7 +191766,7 @@
       },
       {
         "PageTextId": "towns-engine-hint",
-        "Text": "The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.",
+        "Text": "The engine that computes this world when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.",
         "Name": "towns-engine-hint"
       },
       {
@@ -191635,17 +191776,17 @@
       },
       {
         "PageTextId": "settings-engine-hint",
-        "Text": "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.",
+        "Text": "The engine that computes the world now. Every engine computes the same rulebook: Compare holds them to each other.",
         "Name": "settings-engine-hint"
       },
       {
         "PageTextId": "town-open-title",
-        "Text": "Your town design",
+        "Text": "Your world",
         "Name": "town-open-title"
       },
       {
         "PageTextId": "town-open-opening",
-        "Text": "Opening your design…",
+        "Text": "Opening your world…",
         "Name": "town-open-opening"
       },
       {
@@ -191655,7 +191796,7 @@
       },
       {
         "PageTextId": "towns-opening",
-        "Text": "Opening v{number}…",
+        "Text": "Opening v{number} of your world…",
         "Name": "towns-opening"
       },
       {
@@ -191665,17 +191806,17 @@
       },
       {
         "PageTextId": "towns-opening-template",
-        "Text": "Starting from {label}…",
+        "Text": "Preparing a new world from {label}…",
         "Name": "towns-opening-template"
       },
       {
         "PageTextId": "towns-copies-hint",
-        "Text": "Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.",
+        "Text": "Your worlds open in an Open World Editor of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that world in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.",
         "Name": "towns-copies-hint"
       },
       {
         "PageTextId": "home-your-towns",
-        "Text": "Your town designs",
+        "Text": "Your worlds",
         "Name": "home-your-towns"
       },
       {
@@ -191695,7 +191836,7 @@
       },
       {
         "PageTextId": "home-join-hint",
-        "Text": "Type your email to start designing a town of your own.",
+        "Text": "Type your email to start designing a world of your own.",
         "Name": "home-join-hint"
       },
       {
@@ -191710,7 +191851,7 @@
       },
       {
         "PageTextId": "landing-title",
-        "Text": "Design a town, and watch the ontology work out the rest",
+        "Text": "Design a world, and watch the ontology work out the rest",
         "Name": "landing-title"
       },
       {
@@ -191720,7 +191861,7 @@
       },
       {
         "PageTextId": "landing-sign-in",
-        "Text": "Sign in to design a town of your own",
+        "Text": "Sign in to design a world of your own",
         "Name": "landing-sign-in"
       },
       {
@@ -191780,7 +191921,7 @@
       },
       {
         "PageTextId": "landing-nav-forms",
-        "Text": "Ten forms",
+        "Text": "Any view",
         "Name": "landing-nav-forms"
       },
       {
@@ -191795,7 +191936,7 @@
       },
       {
         "PageTextId": "landing-cta",
-        "Text": "Sign in and design a town",
+        "Text": "Sign in and design a world",
         "Name": "landing-cta"
       },
       {
@@ -191840,7 +191981,7 @@
       },
       {
         "PageTextId": "landing-how-title",
-        "Text": "How to design a town",
+        "Text": "How to design a world",
         "Name": "landing-how-title"
       },
       {
@@ -191850,17 +191991,17 @@
       },
       {
         "PageTextId": "landing-step-1-title",
-        "Text": "Start a town",
+        "Text": "Start a world",
         "Name": "landing-step-1-title"
       },
       {
         "PageTextId": "landing-step-1-body",
-        "Text": "Sign in and start a town from a template: a full town, a few people, or an empty street. Your towns are yours: nobody else sees them.",
+        "Text": "Sign in and start a world from a template: a town, a garage, a fair, a railway, a process, or an empty street. Your worlds are yours: nobody else sees them.",
         "Name": "landing-step-1-body"
       },
       {
         "PageTextId": "landing-step-1-expert",
-        "Text": "Each town is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both.",
+        "Text": "Each world is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both.",
         "Name": "landing-step-1-expert"
       },
       {
@@ -191875,7 +192016,7 @@
       },
       {
         "PageTextId": "landing-step-2-body",
-        "Text": "Press the + on the town's graph and pick who moves in. Schools and other buildings are places, and the street builds a house for whoever needs one.",
+        "Text": "Press the + on the world's graph and pick who moves in. In a town, schools and other buildings are places, and the street builds a house for whoever needs one.",
         "Name": "landing-step-2-body"
       },
       {
@@ -191930,7 +192071,7 @@
       },
       {
         "PageTextId": "landing-step-5-expert",
-        "Text": "Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The town is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends.",
+        "Text": "Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The world is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends.",
         "Name": "landing-step-5-expert"
       },
       {
@@ -191990,7 +192131,7 @@
       },
       {
         "PageTextId": "landing-step-9-body",
-        "Text": "Every save is a house on your town's street. Open any house to go back to it. Drop one house on another to bring its facts into the other's rules, and see what changes. Undo and redo go change by change.",
+        "Text": "Every save is a house on your world's street. Open any house to go back to it. Drop one house on another to bring its facts into the other's rules, and see what changes. Undo and redo go change by change.",
         "Name": "landing-step-9-body"
       },
       {
@@ -192005,7 +192146,7 @@
       },
       {
         "PageTextId": "landing-step-10-body",
-        "Text": "Discuss is a conversation that changes the town for you: \"add a sister for Donny\", \"make friendship go both ways\", \"a school is big at five students\". Whatever it does is undone like any other change.",
+        "Text": "Discuss is a conversation that changes the world for you: \"add a sister for Donny\", \"make friendship go both ways\", \"a school is big at five students\". Whatever it does is undone like any other change.",
         "Name": "landing-step-10-body"
       },
       {
@@ -192015,12 +192156,12 @@
       },
       {
         "PageTextId": "landing-forms-title",
-        "Text": "One model, ten forms",
+        "Text": "One model, any view",
         "Name": "landing-forms-title"
       },
       {
         "PageTextId": "landing-forms-lead",
-        "Text": "Inside a town, a line of ten stops shows the same model in one more form each time, with the town's graph beside it. Change it in any form and every other form has the change.",
+        "Text": "Inside a world, a row of views shows the same model in one more form each time, with the world's graph beside it, and the + after the last adds any other view. Change it in any form and every other form has the change.",
         "Name": "landing-forms-lead"
       },
       {
@@ -192050,7 +192191,7 @@
       },
       {
         "PageTextId": "landing-limit-3",
-        "Text": "Rules run a fixed number of rounds (three), and the town says whenever that was not enough.",
+        "Text": "Rules run a fixed number of rounds (three), and the world says whenever that was not enough.",
         "Name": "landing-limit-3"
       },
       {
@@ -192065,17 +192206,17 @@
       },
       {
         "PageTextId": "landing-limit-6",
-        "Text": "Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the town.",
+        "Text": "Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the world.",
         "Name": "landing-limit-6"
       },
       {
         "PageTextId": "landing-films-lead",
-        "Text": "The town explained on film, and the shorts that show one idea each.",
+        "Text": "The platform explained on film, and the shorts that show one idea each.",
         "Name": "landing-films-lead"
       },
       {
         "PageTextId": "home-new-town",
-        "Text": "Design a new town from a template",
+        "Text": "Design a new world from a template",
         "Name": "home-new-town"
       },
       {
@@ -192115,7 +192256,7 @@
       },
       {
         "PageTextId": "home-town-carried",
-        "Text": "It brought {count} thing(s) this platform does not model ({names}): kept with the town, switched off.",
+        "Text": "It brought {count} thing(s) this platform does not model ({names}): kept with the world, switched off.",
         "Name": "home-town-carried"
       },
       {
@@ -192125,7 +192266,7 @@
       },
       {
         "PageTextId": "home-template-default",
-        "Text": "The town a new person starts with",
+        "Text": "The world a new person starts with",
         "Name": "home-template-default"
       },
       {
@@ -192165,7 +192306,7 @@
       },
       {
         "PageTextId": "home-intro",
-        "Text": "Each town you design is a street of houses: every Save is a house, the whole design as it was at that moment. Open a house to carry on designing from there. Or take the rules of one design and the facts of another, and see what happens.",
+        "Text": "Each world you design is a street of houses: every Save is a house, the whole world as it was at that moment. Open a house to carry on designing from there. Or take the rules of one world and the facts of another, and see what happens.",
         "Name": "home-intro"
       },
       {
@@ -192175,22 +192316,22 @@
       },
       {
         "PageTextId": "boot-title",
-        "Text": "Getting your town designer ready",
+        "Text": "Preparing your Open World Editor",
         "Name": "boot-title"
       },
       {
         "PageTextId": "boot-ready",
-        "Text": "Your town designer is ready",
+        "Text": "Your Open World Editor is ready",
         "Name": "boot-ready"
       },
       {
         "PageTextId": "boot-failed",
-        "Text": "Your town designer could not start: {reason}",
+        "Text": "Your Open World Editor could not start: {reason}",
         "Name": "boot-failed"
       },
       {
         "PageTextId": "boot-step-moving-in",
-        "Text": "Moving everyone in",
+        "Text": "Opening the world in its views",
         "Name": "boot-step-moving-in"
       },
       {
@@ -192205,7 +192346,7 @@
       },
       {
         "PageTextId": "boot-off",
-        "Text": "Your town designer is off",
+        "Text": "Your Open World Editor is off",
         "Name": "boot-off"
       },
       {
@@ -192240,57 +192381,57 @@
       },
       {
         "PageTextId": "boot-off-in-hint",
-        "Text": "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.",
+        "Text": "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your Open World Editor is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.",
         "Name": "boot-off-in-hint"
       },
       {
         "PageTextId": "boot-site",
-        "Text": "Your designs open in this site itself",
+        "Text": "Your worlds open in this site itself",
         "Name": "boot-site"
       },
       {
         "PageTextId": "boot-site-hint",
-        "Text": "As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody.",
+        "Text": "As an admin, your worlds open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no Open World Editor of your own to start or stop. The newest snapshot of each admin world is a template for everybody.",
         "Name": "boot-site-hint"
       },
       {
         "PageTextId": "boot-site-no-restart",
-        "Text": "Your designs open in this site itself: there is no designer of yours to start or stop.",
+        "Text": "Your worlds open in this site itself: there is no Open World Editor of yours to start or stop.",
         "Name": "boot-site-no-restart"
       },
       {
         "PageTextId": "boot-step-ground",
-        "Text": "Breaking ground",
+        "Text": "Preparing a place for your worlds",
         "Name": "boot-step-ground"
       },
       {
         "PageTextId": "boot-hint-ground",
-        "Text": "A workload of your own is made on Control Plane, the designer’s image is pulled and its container starts.",
+        "Text": "A workload of your own is made on Control Plane, the Open World Editor’s image is pulled and its container starts.",
         "Name": "boot-hint-ground"
       },
       {
         "PageTextId": "boot-step-foundations",
-        "Text": "Laying the foundations",
+        "Text": "Loading the world’s facts",
         "Name": "boot-step-foundations"
       },
       {
         "PageTextId": "boot-hint-foundations",
-        "Text": "Postgres starts inside your designer, the town’s two databases are loaded, and Postgres works out the whole town once.",
+        "Text": "Postgres starts inside your Open World Editor, the world’s databases are loaded with its facts, and Postgres works out the whole world once.",
         "Name": "boot-hint-foundations"
       },
       {
         "PageTextId": "boot-step-rules",
-        "Text": "Teaching the town its rules",
+        "Text": "Teaching the platform the world’s rules",
         "Name": "boot-step-rules"
       },
       {
         "PageTextId": "boot-hint-rules",
-        "Text": "The generated TypeScript and the OWL and SHACL rules each work out the whole town once, so every engine is warm.",
+        "Text": "The generated TypeScript and the OWL and SHACL rules each work out the whole world once from its rules, so every engine is warm.",
         "Name": "boot-hint-rules"
       },
       {
         "PageTextId": "boot-step-tools",
-        "Text": "Putting in the tools",
+        "Text": "Setting out the editing tools",
         "Name": "boot-step-tools"
       },
       {
@@ -192300,7 +192441,7 @@
       },
       {
         "PageTextId": "boot-hint-moving-in",
-        "Text": "The street is worked out: who lives where, who goes to which school and how.",
+        "Text": "The world is worked out into its views: what each visualizer draws, and the graph beside it.",
         "Name": "boot-hint-moving-in"
       },
       {
@@ -192320,12 +192461,12 @@
       },
       {
         "PageTextId": "boot-part-street",
-        "Text": "the street",
+        "Text": "the world’s views",
         "Name": "boot-part-street"
       },
       {
         "PageTextId": "home-in-engine",
-        "Text": "Open in your designer now",
+        "Text": "Open in your editor now",
         "Name": "home-in-engine"
       },
       {
@@ -192380,7 +192521,7 @@
       },
       {
         "PageTextId": "home-drop-intro",
-        "Text": "The town will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.",
+        "Text": "The world will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.",
         "Name": "home-drop-intro"
       },
       {
@@ -192520,7 +192661,7 @@
       },
       {
         "PageTextId": "editor-heading-tables",
-        "Text": "The rulebook editor, on the town's tables",
+        "Text": "The rulebook editor, on the world's tables",
         "Name": "editor-heading-tables"
       },
       {
@@ -192550,12 +192691,12 @@
       },
       {
         "PageTextId": "jsonfile-heading-tables",
-        "Text": "The town's tables, as the build wrote them from version 1",
+        "Text": "The world's tables, as the build wrote them from version 1",
         "Name": "jsonfile-heading-tables"
       },
       {
         "PageTextId": "jsonfile-heading-tables-live",
-        "Text": "The town's tables, written from the rows here",
+        "Text": "The world's tables, written from the rows here",
         "Name": "jsonfile-heading-tables-live"
       },
       {
@@ -192724,7 +192865,7 @@
       },
       {
         "TownTextId": "world-title",
-        "Text": "The town",
+        "Text": "The world",
         "Name": "world-title"
       },
       {
@@ -192903,6 +193044,21 @@
         "Name": "add-fact-placeholder"
       },
       {
+        "TownTextId": "link-plus-title",
+        "Text": "State one more: {wording} …",
+        "Name": "link-plus-title"
+      },
+      {
+        "TownTextId": "fact-pop-title",
+        "Text": "State a fact",
+        "Name": "fact-pop-title"
+      },
+      {
+        "TownTextId": "notes-unknown",
+        "Text": "Not known yet",
+        "Name": "notes-unknown"
+      },
+      {
         "TownTextId": "add-fact-button",
         "Text": "State it",
         "Name": "add-fact-button"
@@ -192964,7 +193120,7 @@
       },
       {
         "TownTextId": "remove-person",
-        "Text": "Leave town",
+        "Text": "Leave the world",
         "Name": "remove-person"
       },
       {
@@ -192979,7 +193135,7 @@
       },
       {
         "TownTextId": "relationships-hint",
-        "Text": "Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.",
+        "Text": "Every link of the world and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.",
         "Name": "relationships-hint"
       },
       {
@@ -193079,7 +193235,7 @@
       },
       {
         "TownTextId": "aria-views",
-        "Text": "Views of the town",
+        "Text": "Views of the world",
         "Name": "aria-views"
       },
       {
@@ -193089,12 +193245,12 @@
       },
       {
         "TownTextId": "aria-town",
-        "Text": "The town, its graph and its rules",
+        "Text": "The world, its graph and its rules",
         "Name": "aria-town"
       },
       {
         "TownTextId": "aria-graph",
-        "Text": "The town as a graph. {summary}.",
+        "Text": "The world as a graph. {summary}.",
         "Name": "aria-graph"
       },
       {
@@ -193139,7 +193295,7 @@
       },
       {
         "TownTextId": "numbers-title",
-        "Text": "The town in numbers",
+        "Text": "The world in numbers",
         "Name": "numbers-title"
       },
       {
@@ -193194,8 +193350,53 @@
       },
       {
         "TownTextId": "add-property-done",
-        "Text": "{name} is a property of the town now: every card can state it",
+        "Text": "{name} is a property of the world now: every card can state it",
         "Name": "add-property-done"
+      },
+      {
+        "TownTextId": "add-property-formula",
+        "Text": "worked out by a formula",
+        "Name": "add-property-formula"
+      },
+      {
+        "TownTextId": "add-property-formula-box",
+        "Text": "=, like {{heightCm}} + 10",
+        "Name": "add-property-formula-box"
+      },
+      {
+        "TownTextId": "add-property-gives",
+        "Text": "it gives",
+        "Name": "add-property-gives"
+      },
+      {
+        "TownTextId": "add-property-when",
+        "Text": "a date and time",
+        "Name": "add-property-when"
+      },
+      {
+        "TownTextId": "add-property-derived-done",
+        "Text": "{name} is worked out by its formula now, for everybody it applies to",
+        "Name": "add-property-derived-done"
+      },
+      {
+        "TownTextId": "derived-tag",
+        "Text": "worked out",
+        "Name": "derived-tag"
+      },
+      {
+        "TownTextId": "derived-title",
+        "Text": "Worked out by the formula {formula}: nobody states it",
+        "Name": "derived-title"
+      },
+      {
+        "TownTextId": "derived-yes",
+        "Text": "yes",
+        "Name": "derived-yes"
+      },
+      {
+        "TownTextId": "derived-no",
+        "Text": "no",
+        "Name": "derived-no"
       },
       {
         "TownTextId": "graph-clear",
@@ -193214,22 +193415,22 @@
       },
       {
         "TownTextId": "leave-all",
-        "Text": "Everyone leaves town",
+        "Text": "Everyone leaves the world",
         "Name": "leave-all"
       },
       {
         "TownTextId": "leave-all-title",
-        "Text": "Take everybody out of the town. Undo brings them back.",
+        "Text": "Take everybody out of the world. Undo brings them back.",
         "Name": "leave-all-title"
       },
       {
         "TownTextId": "leave-all-done",
-        "Text": "Everyone has left town",
+        "Text": "Everyone has left the world",
         "Name": "leave-all-done"
       },
       {
         "TownTextId": "leave-all-confirm",
-        "Text": "Take all {count} out of town? Undo brings them back.",
+        "Text": "Take all {count} out of the world? Undo brings them back.",
         "Name": "leave-all-confirm"
       },
       {
@@ -193249,7 +193450,7 @@
       },
       {
         "TownTextId": "join-link-title",
-        "Text": "Who joins the town, linked from {name}?",
+        "Text": "Who joins the world, linked from {name}?",
         "Name": "join-link-title"
       },
       {
@@ -193259,18 +193460,53 @@
       },
       {
         "TownTextId": "join-title",
-        "Text": "Could join the town: click a portrait to add them",
+        "Text": "Could join the world: click a portrait to add them",
         "Name": "join-title"
       },
       {
         "TownTextId": "join-add",
-        "Text": "Add {name} to the town",
+        "Text": "Add {name} to the world",
         "Name": "join-add"
       },
       {
         "TownTextId": "join-done",
-        "Text": "{name} has joined the town",
+        "Text": "{name} has joined the world",
         "Name": "join-done"
+      },
+      {
+        "TownTextId": "join-new",
+        "Text": "Somebody new",
+        "Name": "join-new"
+      },
+      {
+        "TownTextId": "join-new-title",
+        "Text": "Add somebody (or something) new by name: with nothing said of it yet it waits among the unknowns until a fact says what it is",
+        "Name": "join-new-title"
+      },
+      {
+        "TownTextId": "join-new-name",
+        "Text": "Its name",
+        "Name": "join-new-name"
+      },
+      {
+        "TownTextId": "join-elsewhere",
+        "Text": "Other worlds",
+        "Name": "join-elsewhere"
+      },
+      {
+        "TownTextId": "join-elsewhere-title",
+        "Text": "Bring somebody in from another world: the people and spare portraits of every built-in world, to mix and match",
+        "Name": "join-elsewhere-title"
+      },
+      {
+        "TownTextId": "join-elsewhere-add",
+        "Text": "Bring {name} in from {world}",
+        "Name": "join-elsewhere-add"
+      },
+      {
+        "TownTextId": "join-elsewhere-none",
+        "Text": "Every portrait of the other worlds is in this one already",
+        "Name": "join-elsewhere-none"
       },
       {
         "TownTextId": "portrait-title",
@@ -193499,7 +193735,7 @@
       },
       {
         "TownTextId": "credits-note",
-        "Text": "The portraits are drawn by the app from the town's own description of each face and place.",
+        "Text": "The portraits are drawn by the app from the world's own description of each face and place.",
         "Name": "credits-note"
       },
       {
@@ -193509,7 +193745,7 @@
       },
       {
         "TownTextId": "reset-confirm",
-        "Text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.",
+        "Text": "Go back to version 1, the world as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.",
         "Name": "reset-confirm"
       },
       {
@@ -193809,7 +194045,7 @@
       },
       {
         "TownTextId": "settings-title",
-        "Text": "The town's settings: values the rules read, never lines of code",
+        "Text": "The world's settings: values the rules read, never lines of code",
         "Name": "settings-title"
       },
       {
@@ -193854,7 +194090,7 @@
       },
       {
         "TownTextId": "tables-own",
-        "Text": "The town",
+        "Text": "The world",
         "Name": "tables-own"
       },
       {
@@ -193884,12 +194120,12 @@
       },
       {
         "TownTextId": "town-open",
-        "Text": "Town v{number}",
+        "Text": "World v{number}",
         "Name": "town-open"
       },
       {
         "TownTextId": "town-open-title",
-        "Text": "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place.",
+        "Text": "Version {number}{name}. Who is in the world, which rules, relationships and classes it runs, and the versions it can be: all in one place.",
         "Name": "town-open-title"
       },
       {
@@ -193904,17 +194140,17 @@
       },
       {
         "TownTextId": "leave-town",
-        "Text": "Leave town: nobody, no properties, no rules",
+        "Text": "Leave the world: nobody, no properties, no rules",
         "Name": "leave-town"
       },
       {
         "TownTextId": "leave-town-title",
-        "Text": "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.",
+        "Text": "Take everybody, every property and every rule out of the world. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.",
         "Name": "leave-town-title"
       },
       {
         "TownTextId": "leave-town-done",
-        "Text": "The town is empty: add people, properties and rules back from here",
+        "Text": "The world is empty: add people, properties and rules back from here",
         "Name": "leave-town-done"
       },
       {
@@ -193949,12 +194185,12 @@
       },
       {
         "TownTextId": "town-save-hint",
-        "Text": "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws.",
+        "Text": "Name this world and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and the views it is shown in.",
         "Name": "town-save-hint"
       },
       {
         "TownTextId": "town-go-version",
-        "Text": "Switch to version {number}: exactly that town, with all of its settings.",
+        "Text": "Switch to version {number}: exactly that world, with all of its settings.",
         "Name": "town-go-version"
       },
       {
@@ -193994,7 +194230,7 @@
       },
       {
         "TownTextId": "town-pull-people",
-        "Text": "People: whoever v{number} has in the town joins",
+        "Text": "People: whoever v{number} has in the world joins",
         "Name": "town-pull-people"
       },
       {
@@ -194029,12 +194265,12 @@
       },
       {
         "TownTextId": "town-avatar-add",
-        "Text": "Add {name} to the town",
+        "Text": "Add {name} to the world",
         "Name": "town-avatar-add"
       },
       {
         "TownTextId": "town-avatar-in",
-        "Text": "{name} is in the town (leave from the pencil on the card)",
+        "Text": "{name} is in the world (leave from the pencil on the card)",
         "Name": "town-avatar-in"
       },
       {
@@ -194059,7 +194295,7 @@
       },
       {
         "TownTextId": "town-defined-title",
-        "Text": "Defined classes (the town works them out, nobody states them)",
+        "Text": "Defined classes (the world works them out, nobody states them)",
         "Name": "town-defined-title"
       },
       {
@@ -194104,7 +194340,7 @@
       },
       {
         "TownTextId": "town-reset-done",
-        "Text": "The town is {town} again: unsaved, so Undo takes it back.",
+        "Text": "The world is {town} again: unsaved, so Undo takes it back.",
         "Name": "town-reset-done"
       },
       {
@@ -194199,12 +194435,12 @@
       },
       {
         "TownTextId": "town-group-carried",
-        "Text": "Carried with this town",
+        "Text": "Carried with this world",
         "Name": "town-group-carried"
       },
       {
         "TownTextId": "town-group-carried-about",
-        "Text": "Kinds of fact this town brought that the platform does not model: no rule reads them and the street draws nothing for them. They are kept with the town. Tick one and it is on the graph as a plain link.",
+        "Text": "Kinds of fact this world brought that the platform does not model: no rule reads them and no picture draws them. They are kept with the world. Tick one and it is on the graph as a plain link.",
         "Name": "town-group-carried-about"
       },
       {
@@ -194214,7 +194450,7 @@
       },
       {
         "TownTextId": "town-carried-title",
-        "Text": "{what} came with this town. The platform has no rule, table or drawing for it: it is kept as the town said it, and goes out again with the town.",
+        "Text": "{what} came with this world. The platform has no rule, table or drawing for it: it is kept as the world said it, and goes out again with the world.",
         "Name": "town-carried-title"
       },
       {
@@ -194299,7 +194535,7 @@
       },
       {
         "TownTextId": "street-settings-open-partial",
-        "Text": "Street settings: {on} of {count} things shown. Part of the town: saved with its versions.",
+        "Text": "Street settings: {on} of {count} things shown. Part of the world: saved with its versions.",
         "Name": "street-settings-open-partial"
       },
       {
@@ -194319,7 +194555,7 @@
       },
       {
         "TownTextId": "street-settings-footer",
-        "Text": "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back.",
+        "Text": "Part of the world: a change here is an unsaved change, saved with a version, and Undo takes it back.",
         "Name": "street-settings-footer"
       },
       {
@@ -194344,7 +194580,7 @@
       },
       {
         "TownTextId": "street-settings-from-address",
-        "Text": "Set by the address of this page. Use the town's own setting",
+        "Text": "Set by the address of this page. Use the world's own setting",
         "Name": "street-settings-from-address"
       },
       {
@@ -194434,17 +194670,17 @@
       },
       {
         "TownTextId": "town-button",
-        "Text": "Town v{number}",
+        "Text": "World v{number}",
         "Name": "town-button"
       },
       {
         "TownTextId": "town-button-open",
-        "Text": "Close the Town panel",
+        "Text": "Close the World panel",
         "Name": "town-button-open"
       },
       {
         "TownTextId": "street-settings-off-count",
-        "Text": "{count} switched off: the town still works; the street just does not draw them.",
+        "Text": "{count} switched off: the world still works; the street just does not draw them.",
         "Name": "street-settings-off-count"
       },
       {
@@ -194489,7 +194725,7 @@
       },
       {
         "TownTextId": "link-add-title",
-        "Text": "Add a property to the town, and use it for this link",
+        "Text": "Add a property to the world, and use it for this link",
         "Name": "link-add-title"
       },
       {
@@ -194746,6 +194982,16 @@
         "TownTextId": "garage-open",
         "Text": "OPEN",
         "Name": "garage-open"
+      },
+      {
+        "TownTextId": "garage-closed",
+        "Text": "CLOSED",
+        "Name": "garage-closed"
+      },
+      {
+        "TownTextId": "garage-closed-title",
+        "Text": "Closed: nobody works at {garage}. The world concludes it over the facts in hand; somebody stated to work here opens it.",
+        "Name": "garage-closed-title"
       },
       {
         "TownTextId": "garage-workbench",
@@ -195154,13 +195400,23 @@
       },
       {
         "TownTextId": "fair-too-short-title",
-        "Text": "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride.",
+        "Text": "{person} is too short for {ride}: the world concludes it from their height and the ride's minimum height. They wait here, off the ride.",
         "Name": "fair-too-short-title"
       },
       {
         "TownTextId": "fair-too-tall-title",
-        "Text": "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride.",
+        "Text": "{person} is too tall for {ride}: the world concludes it from their height and the ride's maximum height. They wait here, off the ride.",
         "Name": "fair-too-tall-title"
+      },
+      {
+        "TownTextId": "fair-no-start",
+        "Text": "No start time",
+        "Name": "fair-no-start"
+      },
+      {
+        "TownTextId": "fair-no-start-title",
+        "Text": "{person}: no start time is said for {ride}, and a ride that has a length lets nobody on without one. Drag them onto it to start the ride now.",
+        "Name": "fair-no-start-title"
       },
       {
         "TownTextId": "fair-max",
@@ -195211,6 +195467,276 @@
         "TownTextId": "fair-ridden-title",
         "Text": "Who has ridden what: stated by the fair when a ride's time is up.",
         "Name": "fair-ridden-title"
+      },
+      {
+        "TownTextId": "tree-title",
+        "Text": "Family Tree",
+        "Name": "tree-title"
+      },
+      {
+        "TownTextId": "tree-lede",
+        "Text": "The world's families drawn as a family tree: each generation on a branch, couples side by side, children under their parents. Who hangs from whom is read from the parent links that hold, so a child stated from the child's end is placed by the Inverse rule and a marriage stated once by the Symmetric rule. Click somebody to light every ancestor the world says they have; drag one person onto another to say how they are related.",
+        "Name": "tree-lede"
+      },
+      {
+        "TownTextId": "tree-none",
+        "Text": "{world} has no family: no {person} in it is stated or concluded to be the parent or the spouse of another. Everything it holds is listed at the side.",
+        "Name": "tree-none"
+      },
+      {
+        "TownTextId": "tree-carried",
+        "Text": "Not drawn here",
+        "Name": "tree-carried"
+      },
+      {
+        "TownTextId": "tree-carried-title",
+        "Text": "The Family Tree has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.",
+        "Name": "tree-carried-title"
+      },
+      {
+        "TownTextId": "tree-carried-item",
+        "Text": "{name}: the Family Tree has no drawing for this. Click to see its card.",
+        "Name": "tree-carried-item"
+      },
+      {
+        "TownTextId": "tree-carried-kinds",
+        "Text": "Carried facts",
+        "Name": "tree-carried-kinds"
+      },
+      {
+        "TownTextId": "tree-carried-kinds-title",
+        "Text": "Kinds of fact this world says that the Family Tree does not draw: kept, and shown by the other visualizers.",
+        "Name": "tree-carried-kinds-title"
+      },
+      {
+        "TownTextId": "tree-generation",
+        "Text": "{n} generation",
+        "Name": "tree-generation"
+      },
+      {
+        "TownTextId": "tree-bench",
+        "Text": "Nothing says who their family is",
+        "Name": "tree-bench"
+      },
+      {
+        "TownTextId": "tree-born",
+        "Text": "born {year}",
+        "Name": "tree-born"
+      },
+      {
+        "TownTextId": "tree-ancestor",
+        "Text": "ancestor",
+        "Name": "tree-ancestor"
+      },
+      {
+        "TownTextId": "tree-grandparent",
+        "Text": "grandparent",
+        "Name": "tree-grandparent"
+      },
+      {
+        "TownTextId": "tree-descendant",
+        "Text": "descendant",
+        "Name": "tree-descendant"
+      },
+      {
+        "TownTextId": "tree-concluded-by",
+        "Text": "concluded by {rules}",
+        "Name": "tree-concluded-by"
+      },
+      {
+        "TownTextId": "tree-menu-title",
+        "Text": "{a} and {b}",
+        "Name": "tree-menu-title"
+      },
+      {
+        "TownTextId": "tree-menu-parent",
+        "Text": "{a} is a parent of {b}",
+        "Name": "tree-menu-parent"
+      },
+      {
+        "TownTextId": "tree-menu-child",
+        "Text": "{a} is a child of {b}",
+        "Name": "tree-menu-child"
+      },
+      {
+        "TownTextId": "tree-menu-spouse",
+        "Text": "{a} is married to {b}",
+        "Name": "tree-menu-spouse"
+      },
+      {
+        "TownTextId": "tree-menu-sibling",
+        "Text": "{a} is a sibling of {b}",
+        "Name": "tree-menu-sibling"
+      },
+      {
+        "TownTextId": "tree-menu-cancel",
+        "Text": "Cancel",
+        "Name": "tree-menu-cancel"
+      },
+      {
+        "TownTextId": "tree-lineage-hint",
+        "Text": "Click somebody to light every ancestor the world says they have.",
+        "Name": "tree-lineage-hint"
+      },
+      {
+        "TownTextId": "tree-lineage-ancestors",
+        "Text": "Ancestors:",
+        "Name": "tree-lineage-ancestors"
+      },
+      {
+        "TownTextId": "tree-lineage-grandparents",
+        "Text": "Grandparents:",
+        "Name": "tree-lineage-grandparents"
+      },
+      {
+        "TownTextId": "tree-lineage-descendants",
+        "Text": "Descendants:",
+        "Name": "tree-lineage-descendants"
+      },
+      {
+        "TownTextId": "tree-lineage-none",
+        "Text": "none the world knows of",
+        "Name": "tree-lineage-none"
+      },
+      {
+        "TownTextId": "hall-title",
+        "Text": "Town Hall",
+        "Name": "hall-title"
+      },
+      {
+        "TownTextId": "hall-lede",
+        "Text": "A town's government drawn from the world's facts: the council in its chamber, the candidates on the results board with the world's own count of their votes, the town's notices, and the square with its wards, its residents and its businesses. Who is a council member, who is a candidate, each count, who is elected, who represents each resident and which business a regulation applies to are the world's conclusions. Drag somebody onto a candidate to cast their vote.",
+        "Name": "hall-lede"
+      },
+      {
+        "TownTextId": "hall-none",
+        "Text": "{world} has no town hall: nothing in it is stated or concluded to be a {capitol}, a {councillor}, a {candidate}, a {resident}, a {business} or a {regulation}. Everything it holds is carried, and listed at the side.",
+        "Name": "hall-none"
+      },
+      {
+        "TownTextId": "hall-carried",
+        "Text": "Not drawn here",
+        "Name": "hall-carried"
+      },
+      {
+        "TownTextId": "hall-carried-title",
+        "Text": "The Town Hall has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.",
+        "Name": "hall-carried-title"
+      },
+      {
+        "TownTextId": "hall-carried-item",
+        "Text": "{name}: the Town Hall has no drawing for this. Click to see its card.",
+        "Name": "hall-carried-item"
+      },
+      {
+        "TownTextId": "hall-carried-kinds",
+        "Text": "Carried facts",
+        "Name": "hall-carried-kinds"
+      },
+      {
+        "TownTextId": "hall-carried-kinds-title",
+        "Text": "Kinds of fact this world says that the Town Hall does not draw: kept, and shown by the other visualizers.",
+        "Name": "hall-carried-kinds-title"
+      },
+      {
+        "TownTextId": "hall-chamber",
+        "Text": "COUNCIL CHAMBER",
+        "Name": "hall-chamber"
+      },
+      {
+        "TownTextId": "hall-mayor",
+        "Text": "Mayor",
+        "Name": "hall-mayor"
+      },
+      {
+        "TownTextId": "hall-results",
+        "Text": "ELECTION RESULTS",
+        "Name": "hall-results"
+      },
+      {
+        "TownTextId": "hall-elected",
+        "Text": "ELECTED",
+        "Name": "hall-elected"
+      },
+      {
+        "TownTextId": "hall-threshold",
+        "Text": "{n} to be elected",
+        "Name": "hall-threshold"
+      },
+      {
+        "TownTextId": "hall-no-count",
+        "Text": "no count",
+        "Name": "hall-no-count"
+      },
+      {
+        "TownTextId": "hall-ballot",
+        "Text": "BALLOT",
+        "Name": "hall-ballot"
+      },
+      {
+        "TownTextId": "hall-notices",
+        "Text": "TOWN NOTICES",
+        "Name": "hall-notices"
+      },
+      {
+        "TownTextId": "hall-in-force",
+        "Text": "IN FORCE",
+        "Name": "hall-in-force"
+      },
+      {
+        "TownTextId": "hall-from",
+        "Text": "FROM {time}",
+        "Name": "hall-from"
+      },
+      {
+        "TownTextId": "hall-applies",
+        "Text": "applies in {wards}",
+        "Name": "hall-applies"
+      },
+      {
+        "TownTextId": "hall-ward-councillor",
+        "Text": "Councillor: {name}",
+        "Name": "hall-ward-councillor"
+      },
+      {
+        "TownTextId": "hall-ward-no-councillor",
+        "Text": "no councillor known",
+        "Name": "hall-ward-no-councillor"
+      },
+      {
+        "TownTextId": "hall-represented",
+        "Text": "represented by {name}",
+        "Name": "hall-represented"
+      },
+      {
+        "TownTextId": "hall-vote-for",
+        "Text": "votes for {name}",
+        "Name": "hall-vote-for"
+      },
+      {
+        "TownTextId": "hall-drop",
+        "Text": "{voter} votes for {candidate}",
+        "Name": "hall-drop"
+      },
+      {
+        "TownTextId": "hall-drop-self",
+        "Text": "Nobody votes for themselves",
+        "Name": "hall-drop-self"
+      },
+      {
+        "TownTextId": "hall-clock",
+        "Text": "The world's own clock: {time}",
+        "Name": "hall-clock"
+      },
+      {
+        "TownTextId": "tree-bring-in",
+        "Text": "Bring “{kind}” into this world",
+        "Name": "tree-bring-in"
+      },
+      {
+        "TownTextId": "tree-out",
+        "Text": "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it.",
+        "Name": "tree-out"
       }
     ]
   },
@@ -195730,7 +196256,7 @@
         "Number": 1,
         "Label": "Street",
         "ChipLabel": "Street",
-        "Shows": "A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts.",
+        "Shows": "The world as a picture, one tab for each visualizer of its type: the Street draws a town (who lives where, who goes to school), the Workflow a process (its steps in order).",
         "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.",
         "EditorPath": "/v2/street/",
         "Form": "tables",
@@ -196143,7 +196669,7 @@
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The type of the open world the file holds: Town (a town, reasoned over step by step while it is small) or Administration (the platform's own catalog: visualizers, widgets, stories, engines). A file that says no type is a Town."
+        "Description": "The type of the open world the file holds: Town (a town, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town."
       },
       {
         "name": "Name",
@@ -196251,7 +196777,7 @@
         "IsDefault": false,
         "IsRandom": false,
         "SortOrder": 9,
-        "WorldType": "Town",
+        "WorldType": "Process",
         "Name": "A Brake Job"
       },
       {
@@ -196286,6 +196812,28 @@
         "SortOrder": 12,
         "WorldType": "Town",
         "Name": "The Corner Kitchen"
+      },
+      {
+        "TownTemplateId": "linden-family",
+        "Label": "The Linden Family",
+        "Description": "Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town's conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.",
+        "File": "linden-family.town.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 13,
+        "WorldType": "Town",
+        "Name": "The Linden Family"
+      },
+      {
+        "TownTemplateId": "town-hall",
+        "Label": "Town Hall",
+        "Description": "Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.",
+        "File": "town-hall.town.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 14,
+        "WorldType": "Town",
+        "Name": "Town Hall"
       }
     ]
   },
@@ -199716,7 +200264,7 @@
         "ERBCustomizationId": "02b-customize-functions",
         "Name": "02b-customize-functions.sql",
         "CustomizationType": "Custom",
-        "SQLCode": "-- >>> effortless-magic-links (02b-customize-functions.sql; written by server/magic-links/scripts/install.mjs from magic-links.config.json: change the config and re-run it, never edit here)\n-- The database half of sign-in (effortless-magic-links). Becomes the seed's block in the\n-- project's ERBCustomizations row \"02b-customize-functions.sql\", so it reaches Dev (the build\n-- seeds postgres/02b-customize-functions.sql from it) and every published stage (the release\n-- runs it inside update-effortless-schema.sql, as the database owner). Idempotent.\n--\n-- The chain: a person proves an email (magic-links, checked by the project's server), the\n-- server asks auth.issue_session(email) for this app's own session, and every request runs\n-- inside auth.sign_in(session), which checks it and keeps the claims for that transaction.\n-- The policies (the 04b block) read app.session().\n--\n-- Sessions are HS256 tokens signed with a key that belongs to THIS database: made here on\n-- first install, kept in auth.ml_key, which no request role can read. A Dev session is worth\n-- nothing on Production, and there is no key to copy around.\n--\n-- Placeholders {{...}} are filled from magic-links.config.json by server/sql.js.\n\nCREATE SCHEMA IF NOT EXISTS auth;\nCREATE SCHEMA IF NOT EXISTS app;\nGRANT USAGE ON SCHEMA auth TO PUBLIC;\nGRANT USAGE ON SCHEMA app TO PUBLIC;\n\nCREATE TABLE IF NOT EXISTS auth.ml_key (\n  id         integer     PRIMARY KEY DEFAULT 1 CHECK (id = 1),\n  k_ipad     bytea       NOT NULL,\n  k_opad     bytea       NOT NULL,\n  created_at timestamptz NOT NULL DEFAULT now()\n);\n-- stage = 'live' once a published stage has started against this database. Never undone.\nCREATE TABLE IF NOT EXISTS auth.ml_settings (\n  key   text PRIMARY KEY,\n  value text NOT NULL\n);\nREVOKE ALL ON auth.ml_key, auth.ml_settings FROM PUBLIC;\n\n-- ---------------------------------------------------------------- bytes\n\nCREATE OR REPLACE FUNCTION auth.ml_xor(b bytea, pad integer) RETURNS bytea\nLANGUAGE plpgsql IMMUTABLE AS $f$\nDECLARE out bytea := b; i integer;\nBEGIN\n  FOR i IN 0 .. length(b) - 1 LOOP\n    out := set_byte(out, i, get_byte(b, i) # pad);\n  END LOOP;\n  RETURN out;\nEND $f$;\n\nCREATE OR REPLACE FUNCTION auth.ml_b64url(b bytea) RETURNS text\nLANGUAGE sql IMMUTABLE AS $f$ SELECT translate(encode(b, 'base64'), E'+/=\\n', '-_') $f$;\n\nCREATE OR REPLACE FUNCTION auth.ml_b64url_decode(p text) RETURNS bytea\nLANGUAGE sql IMMUTABLE AS $f$\n  SELECT decode(translate(p, '-_', '+/') || repeat('=', (4 - length(p) % 4) % 4), 'base64')\n$f$;\n\n-- The key: 64 random bytes (the SHA-256 block size), stored as the two padded halves HMAC uses.\n-- gen_random_uuid() is core since Postgres 13 and draws from the strong random source.\nINSERT INTO auth.ml_key (id, k_ipad, k_opad)\nSELECT 1, auth.ml_xor(k, 54), auth.ml_xor(k, 92)\n  FROM (SELECT sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8'))\n            || sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')) AS k) s\nON CONFLICT (id) DO NOTHING;\n\n-- HMAC-SHA256(key, msg) = H(k_opad || H(k_ipad || msg)). Only the owner's own functions call it.\nCREATE OR REPLACE FUNCTION auth.ml_hmac(msg text) RETURNS bytea\nLANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  SELECT sha256(k.k_opad || sha256(k.k_ipad || convert_to(msg, 'UTF8'))) FROM auth.ml_key k WHERE k.id = 1\n$f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_hmac(text) FROM PUBLIC;\n\n-- ---------------------------------------------------------------- live or simulated\n\nCREATE OR REPLACE FUNCTION auth.is_live() RETURNS boolean\nLANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  SELECT coalesce((SELECT s.value = 'live' FROM auth.ml_settings s WHERE s.key = 'stage'), false)\n$f$;\n\n-- One way. The project's server calls it when it starts on a published stage.\nCREATE OR REPLACE FUNCTION auth.go_live() RETURNS void\nLANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  INSERT INTO auth.ml_settings (key, value) VALUES ('stage', 'live')\n  ON CONFLICT (key) DO UPDATE SET value = 'live'\n$f$;\n\n-- ---------------------------------------------------------------- the people (the mapping)\n\n-- One approved person, read through the users view as the owner (row security off, so it\n-- works before anyone is signed in). Late-bound: a project whose users table has not been\n-- built yet still installs, and finds nobody.\nCREATE OR REPLACE FUNCTION auth.ml_user(p_email text, p_key text)\nRETURNS TABLE (user_key text, email text, name text, active boolean, roles text[], extra jsonb)\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$\nBEGIN\n  RETURN QUERY\n  SELECT (u.\"app_user_id\")::text, lower((u.\"email_address\")::text), (u.\"display_name\")::text,\n         (coalesce(u.\"is_active\", true)), (array_remove(string_to_array(replace(coalesce(u.\"app_role\"::text, ''), ' ', ''), ','), '')), ('{}'::jsonb)\n    FROM public.\"vw_app_users\" u\n   WHERE CASE WHEN p_key IS NOT NULL THEN (u.\"app_user_id\")::text = p_key\n              ELSE lower((u.\"email_address\")::text) = lower(p_email) END\n   ORDER BY (coalesce(u.\"is_active\", true)) DESC\n   LIMIT 1;\nEXCEPTION WHEN undefined_table OR undefined_column THEN\n  RETURN;\nEND $f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_user(text, text) FROM PUBLIC;\n\n-- Before any code is sent: is this an approved, active person? Says nothing else.\nCREATE OR REPLACE FUNCTION auth.email_is_approved(p_email text) RETURNS boolean\nLANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  SELECT coalesce((SELECT u.active FROM auth.ml_user(p_email, NULL) u), false)\n$f$;\n\n-- ---------------------------------------------------------------- sessions\n\nCREATE OR REPLACE FUNCTION auth.ml_sign(claims jsonb) RETURNS text\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\nDECLARE input text;\nBEGIN\n  input := auth.ml_b64url(convert_to('{\"alg\":\"HS256\",\"typ\":\"JWT\"}', 'UTF8'))\n        || '.' || auth.ml_b64url(convert_to(claims::text, 'UTF8'));\n  RETURN input || '.' || auth.ml_b64url(auth.ml_hmac(input));\nEND $f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_sign(jsonb) FROM PUBLIC;\n\nCREATE OR REPLACE FUNCTION auth.ml_issue(p_email text, p_simulated boolean) RETURNS text\nLANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$\nDECLARE u record; now_s bigint := floor(extract(epoch FROM clock_timestamp()));\nBEGIN\n  IF p_simulated AND auth.is_live() THEN\n    RAISE EXCEPTION 'magic_links: this database has run real sign-in; simulated users are refused for good';\n  END IF;\n  SELECT * INTO u FROM auth.ml_user(p_email, NULL);\n  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;\n  RETURN auth.ml_sign(\n    u.extra\n    || jsonb_build_object('iss', 'effortless-magic-links', 'sub', u.user_key, 'email', u.email,\n                          'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1],\n                          'iat', now_s, 'exp', now_s + 28800)\n    || CASE WHEN p_simulated THEN '{\"simulated\": true}'::jsonb ELSE '{}'::jsonb END);\nEND $f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_issue(text, boolean) FROM PUBLIC;\n\n-- After the email is proven (the project's server checks the magic-links token). NULL when the\n-- address is not an approved, active person.\nCREATE OR REPLACE FUNCTION auth.issue_session(p_email text) RETURNS text\nLANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, false) $f$;\n\n-- Dev's \"pick your user\": the same session, marked simulated. Refused on a live database.\nCREATE OR REPLACE FUNCTION auth.issue_simulated_session(p_email text) RETURNS text\nLANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, true) $f$;\n\n-- The claims of a good session, refreshed from the person's row (roles, name, extra claims), or\n-- NULL: a bad signature, expired, simulated on a live database, or the person is gone or inactive.\nCREATE OR REPLACE FUNCTION auth.read_session(token text) RETURNS jsonb\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\nDECLARE parts text[]; claims jsonb; u record;\nBEGIN\n  IF token IS NULL OR token !~ '^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$' THEN RETURN NULL; END IF;\n  parts := string_to_array(token, '.');\n  IF auth.ml_b64url(auth.ml_hmac(parts[1] || '.' || parts[2])) <> parts[3] THEN RETURN NULL; END IF;\n  claims := convert_from(auth.ml_b64url_decode(parts[2]), 'UTF8')::jsonb;\n  IF coalesce((claims ->> 'exp')::numeric, 0) <= extract(epoch FROM clock_timestamp()) THEN RETURN NULL; END IF;\n  IF coalesce((claims ->> 'simulated')::boolean, false) AND auth.is_live() THEN RETURN NULL; END IF;\n  SELECT * INTO u FROM auth.ml_user(NULL, claims ->> 'sub');\n  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;\n  RETURN claims || u.extra\n      || jsonb_build_object('email', u.email, 'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1]);\nEND $f$;\n\n-- Every request: BEGIN; SELECT auth.sign_in($session); <the query>; COMMIT.\n-- Keeps the claims for this transaction (app.jwt, which the editor's generated RBAC helpers read\n-- too) and, on a connection that row-level security does not hold (a superuser, as in Dev, or the\n-- tables' owner), switches to ml_app so it does. No SET clause on purpose: one would scope the\n-- role change to the function.\nCREATE OR REPLACE FUNCTION auth.sign_in(token text) RETURNS text\nLANGUAGE plpgsql VOLATILE AS $f$\nDECLARE c jsonb; unheld boolean;\nBEGIN\n  c := auth.read_session(token);\n  IF c IS NULL THEN\n    RAISE EXCEPTION 'invalid_session: sign in again' USING ERRCODE = '28000';\n  END IF;\n  PERFORM pg_catalog.set_config('app.jwt', c::text, true);\n  SELECT r.rolsuper OR r.rolbypassrls INTO unheld FROM pg_catalog.pg_roles r WHERE r.rolname = current_user;\n  IF NOT unheld THEN\n    unheld := EXISTS (SELECT 1 FROM pg_catalog.pg_class t JOIN pg_catalog.pg_namespace n ON n.oid = t.relnamespace\n                       WHERE n.nspname = 'public' AND t.relkind IN ('r', 'p') AND t.relowner = (SELECT oid FROM pg_catalog.pg_roles WHERE rolname = current_user));\n  END IF;\n  IF unheld THEN\n    IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'ml_app')\n       OR NOT pg_catalog.pg_has_role(current_user, 'ml_app', 'MEMBER') THEN\n      RAISE EXCEPTION 'magic_links: % is not held to row-level security, and there is no ml_app role it may run as', current_user;\n    END IF;\n    PERFORM pg_catalog.set_config('role', 'ml_app', true);\n  END IF;\n  RETURN c ->> 'email';\nEND $f$;\n\n-- Code that must act for nobody in particular (a webhook, bookkeeping) on a published stage,\n-- where the app's connection is held to row-level security: BEGIN; SELECT auth.as_system(); ...\nCREATE OR REPLACE FUNCTION auth.as_system() RETURNS void\nLANGUAGE sql VOLATILE AS $f$ SELECT pg_catalog.set_config('app.ml_system', 'on', true) $f$;\n\n-- Dev's pick-your-user list. Refused on a live database.\nCREATE OR REPLACE FUNCTION auth.simulated_users()\nRETURNS TABLE (user_key text, email text, name text, roles text[])\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$\nBEGIN\n  IF auth.is_live() THEN RAISE EXCEPTION 'magic_links: simulated users are refused on a live database'; END IF;\n  RETURN QUERY\n  SELECT (u.\"app_user_id\")::text, lower((u.\"email_address\")::text), (u.\"display_name\")::text, (array_remove(string_to_array(replace(coalesce(u.\"app_role\"::text, ''), ' ', ''), ','), ''))\n    FROM public.\"vw_app_users\" u\n   WHERE (coalesce(u.\"is_active\", true)) AND (u.\"email_address\") IS NOT NULL\n   ORDER BY 4, 3, 2;\nEXCEPTION WHEN undefined_table OR undefined_column THEN\n  RETURN;\nEND $f$;\n\n-- How many active people hold the admin role (the setup screen's \"ready to publish\").\nCREATE OR REPLACE FUNCTION auth.admin_count() RETURNS integer\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$\nDECLARE n integer;\nBEGIN\n  SELECT count(*) INTO n FROM public.\"vw_app_users\" u\n   WHERE (coalesce(u.\"is_active\", true)) AND EXISTS (SELECT 1 FROM unnest(array_remove(string_to_array(replace(coalesce(u.\"app_role\"::text, ''), ' ', ''), ','), '')) r WHERE lower(r) = lower('admin'));\n  RETURN n;\nEXCEPTION WHEN undefined_table OR undefined_column THEN\n  RETURN 0;\nEND $f$;\n\n-- ---------------------------------------------------------------- what policies read\n\nCREATE OR REPLACE FUNCTION app.session() RETURNS jsonb\nLANGUAGE sql STABLE AS $f$ SELECT coalesce(nullif(current_setting('app.jwt', true), '')::jsonb, '{}'::jsonb) $f$;\n\nCREATE OR REPLACE FUNCTION app.is_signed_in() RETURNS boolean\nLANGUAGE sql STABLE AS $f$ SELECT app.session() ? 'sub' $f$;\n\nCREATE OR REPLACE FUNCTION app.user_key() RETURNS text\nLANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'sub', '') $f$;\n\nCREATE OR REPLACE FUNCTION app.jwt_email() RETURNS text\nLANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'email', '') $f$;\n\nCREATE OR REPLACE FUNCTION app.claim(p_name text) RETURNS text\nLANGUAGE sql STABLE AS $f$ SELECT app.session() ->> p_name $f$;\n\n-- The parameter keeps bases' name (required_role): bases' core defines app.has_role too, and CREATE OR REPLACE\n-- cannot rename a parameter, so on a published stage a different name stops the release.\nCREATE OR REPLACE FUNCTION app.has_role(required_role text) RETURNS boolean\nLANGUAGE sql STABLE AS $f$\n  SELECT EXISTS (SELECT 1 FROM jsonb_array_elements_text(coalesce(app.session() -> 'roles', '[]'::jsonb)) r\n                  WHERE lower(r) = lower(required_role))\n$f$;\n\nCREATE OR REPLACE FUNCTION app.is_admin() RETURNS boolean\nLANGUAGE sql STABLE AS $f$ SELECT app.has_role('admin') $f$;\n\nCREATE OR REPLACE FUNCTION app.is_system() RETURNS boolean\nLANGUAGE sql STABLE AS $f$ SELECT coalesce(current_setting('app.ml_system', true), '') = 'on' $f$;\n-- <<< effortless-magic-links\n",
+        "SQLCode": "-- >>> effortless-magic-links (02b-customize-functions.sql; written by server/magic-links/scripts/install.mjs from magic-links.config.json: change the config and re-run it, never edit here)\n-- The database half of sign-in (effortless-magic-links). Becomes the seed's block in the\n-- project's ERBCustomizations row \"02b-customize-functions.sql\", so it reaches Dev (the build\n-- seeds postgres/02b-customize-functions.sql from it) and every published stage (the release\n-- runs it inside update-effortless-schema.sql, as the database owner). Idempotent.\n--\n-- The chain: a person proves an email (magic-links, checked by the project's server), the\n-- server asks auth.issue_session(email) for this app's own session, and every request runs\n-- inside auth.sign_in(session), which checks it and keeps the claims for that transaction.\n-- The policies (the 04b block) read app.session().\n--\n-- Sessions are HS256 tokens signed with a key that belongs to THIS database: made here on\n-- first install, kept in auth.ml_key, which no request role can read. A Dev session is worth\n-- nothing on Production, and there is no key to copy around.\n--\n-- Placeholders {{...}} are filled from magic-links.config.json by server/sql.js.\n\nCREATE SCHEMA IF NOT EXISTS auth;\nCREATE SCHEMA IF NOT EXISTS app;\nGRANT USAGE ON SCHEMA auth TO PUBLIC;\nGRANT USAGE ON SCHEMA app TO PUBLIC;\n\nCREATE TABLE IF NOT EXISTS auth.ml_key (\n  id         integer     PRIMARY KEY DEFAULT 1 CHECK (id = 1),\n  k_ipad     bytea       NOT NULL,\n  k_opad     bytea       NOT NULL,\n  created_at timestamptz NOT NULL DEFAULT now()\n);\n-- stage = 'live' once a published stage has started against this database. Never undone.\nCREATE TABLE IF NOT EXISTS auth.ml_settings (\n  key   text PRIMARY KEY,\n  value text NOT NULL\n);\nREVOKE ALL ON auth.ml_key, auth.ml_settings FROM PUBLIC;\n\n-- ---------------------------------------------------------------- bytes\n\nCREATE OR REPLACE FUNCTION auth.ml_xor(b bytea, pad integer) RETURNS bytea\nLANGUAGE plpgsql IMMUTABLE AS $f$\nDECLARE out bytea := b; i integer;\nBEGIN\n  FOR i IN 0 .. length(b) - 1 LOOP\n    out := set_byte(out, i, get_byte(b, i) # pad);\n  END LOOP;\n  RETURN out;\nEND $f$;\n\nCREATE OR REPLACE FUNCTION auth.ml_b64url(b bytea) RETURNS text\nLANGUAGE sql IMMUTABLE AS $f$ SELECT translate(encode(b, 'base64'), E'+/=\\n', '-_') $f$;\n\nCREATE OR REPLACE FUNCTION auth.ml_b64url_decode(p text) RETURNS bytea\nLANGUAGE sql IMMUTABLE AS $f$\n  SELECT decode(translate(p, '-_', '+/') || repeat('=', (4 - length(p) % 4) % 4), 'base64')\n$f$;\n\n-- The key: 64 random bytes (the SHA-256 block size), stored as the two padded halves HMAC uses.\n-- gen_random_uuid() is core since Postgres 13 and draws from the strong random source.\nINSERT INTO auth.ml_key (id, k_ipad, k_opad)\nSELECT 1, auth.ml_xor(k, 54), auth.ml_xor(k, 92)\n  FROM (SELECT sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8'))\n            || sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')) AS k) s\nON CONFLICT (id) DO NOTHING;\n\n-- HMAC-SHA256(key, msg) = H(k_opad || H(k_ipad || msg)). Only the owner's own functions call it.\nCREATE OR REPLACE FUNCTION auth.ml_hmac(msg text) RETURNS bytea\nLANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  SELECT sha256(k.k_opad || sha256(k.k_ipad || convert_to(msg, 'UTF8'))) FROM auth.ml_key k WHERE k.id = 1\n$f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_hmac(text) FROM PUBLIC;\n\n-- ---------------------------------------------------------------- live or simulated\n\nCREATE OR REPLACE FUNCTION auth.is_live() RETURNS boolean\nLANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  SELECT coalesce((SELECT s.value = 'live' FROM auth.ml_settings s WHERE s.key = 'stage'), false)\n$f$;\n\n-- One way. The project's server calls it when it starts on a published stage.\nCREATE OR REPLACE FUNCTION auth.go_live() RETURNS void\nLANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  INSERT INTO auth.ml_settings (key, value) VALUES ('stage', 'live')\n  ON CONFLICT (key) DO UPDATE SET value = 'live'\n$f$;\n\n-- ---------------------------------------------------------------- the people (the mapping)\n\n-- One approved person, read through the users view as the owner (row security off, so it\n-- works before anyone is signed in). Late-bound: a project whose users table has not been\n-- built yet still installs, and finds nobody.\nCREATE OR REPLACE FUNCTION auth.ml_user(p_email text, p_key text)\nRETURNS TABLE (user_key text, email text, name text, active boolean, roles text[], extra jsonb)\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$\nBEGIN\n  RETURN QUERY\n  SELECT (u.\"app_user_id\")::text, lower((u.\"email_address\")::text), (u.\"display_name\")::text,\n         (coalesce(u.\"is_active\", true)), (array_remove(string_to_array(replace(coalesce(u.\"app_role\"::text, ''), ' ', ''), ','), '')), ('{}'::jsonb)\n    FROM public.\"vw_app_users\" u\n   WHERE CASE WHEN p_key IS NOT NULL THEN (u.\"app_user_id\")::text = p_key\n              ELSE lower((u.\"email_address\")::text) = lower(p_email) END\n   ORDER BY (coalesce(u.\"is_active\", true)) DESC\n   LIMIT 1;\nEXCEPTION WHEN undefined_table OR undefined_column THEN\n  RETURN;\nEND $f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_user(text, text) FROM PUBLIC;\n\n-- Before any code is sent: is this an approved, active person? Says nothing else.\nCREATE OR REPLACE FUNCTION auth.email_is_approved(p_email text) RETURNS boolean\nLANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\n  SELECT coalesce((SELECT u.active FROM auth.ml_user(p_email, NULL) u), false)\n$f$;\n\n-- ---------------------------------------------------------------- sessions\n\nCREATE OR REPLACE FUNCTION auth.ml_sign(claims jsonb) RETURNS text\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\nDECLARE input text;\nBEGIN\n  input := auth.ml_b64url(convert_to('{\"alg\":\"HS256\",\"typ\":\"JWT\"}', 'UTF8'))\n        || '.' || auth.ml_b64url(convert_to(claims::text, 'UTF8'));\n  RETURN input || '.' || auth.ml_b64url(auth.ml_hmac(input));\nEND $f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_sign(jsonb) FROM PUBLIC;\n\nCREATE OR REPLACE FUNCTION auth.ml_issue(p_email text, p_simulated boolean) RETURNS text\nLANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$\nDECLARE u record; now_s bigint := floor(extract(epoch FROM clock_timestamp()));\nBEGIN\n  IF p_simulated AND auth.is_live() THEN\n    RAISE EXCEPTION 'magic_links: this database has run real sign-in; simulated users are refused for good';\n  END IF;\n  SELECT * INTO u FROM auth.ml_user(p_email, NULL);\n  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;\n  RETURN auth.ml_sign(\n    u.extra\n    || jsonb_build_object('iss', 'effortless-magic-links', 'sub', u.user_key, 'email', u.email,\n                          'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1],\n                          'iat', now_s, 'exp', now_s + 2592000)\n    || CASE WHEN p_simulated THEN '{\"simulated\": true}'::jsonb ELSE '{}'::jsonb END);\nEND $f$;\nREVOKE EXECUTE ON FUNCTION auth.ml_issue(text, boolean) FROM PUBLIC;\n\n-- After the email is proven (the project's server checks the magic-links token). NULL when the\n-- address is not an approved, active person.\nCREATE OR REPLACE FUNCTION auth.issue_session(p_email text) RETURNS text\nLANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, false) $f$;\n\n-- Dev's \"pick your user\": the same session, marked simulated. Refused on a live database.\nCREATE OR REPLACE FUNCTION auth.issue_simulated_session(p_email text) RETURNS text\nLANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, true) $f$;\n\n-- The claims of a good session, refreshed from the person's row (roles, name, extra claims), or\n-- NULL: a bad signature, expired, simulated on a live database, or the person is gone or inactive.\nCREATE OR REPLACE FUNCTION auth.read_session(token text) RETURNS jsonb\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$\nDECLARE parts text[]; claims jsonb; u record;\nBEGIN\n  IF token IS NULL OR token !~ '^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$' THEN RETURN NULL; END IF;\n  parts := string_to_array(token, '.');\n  IF auth.ml_b64url(auth.ml_hmac(parts[1] || '.' || parts[2])) <> parts[3] THEN RETURN NULL; END IF;\n  claims := convert_from(auth.ml_b64url_decode(parts[2]), 'UTF8')::jsonb;\n  IF coalesce((claims ->> 'exp')::numeric, 0) <= extract(epoch FROM clock_timestamp()) THEN RETURN NULL; END IF;\n  IF coalesce((claims ->> 'simulated')::boolean, false) AND auth.is_live() THEN RETURN NULL; END IF;\n  SELECT * INTO u FROM auth.ml_user(NULL, claims ->> 'sub');\n  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;\n  RETURN claims || u.extra\n      || jsonb_build_object('email', u.email, 'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1]);\nEND $f$;\n\n-- Every request: BEGIN; SELECT auth.sign_in($session); <the query>; COMMIT.\n-- Keeps the claims for this transaction (app.jwt, which the editor's generated RBAC helpers read\n-- too) and, on a connection that row-level security does not hold (a superuser, as in Dev, or the\n-- tables' owner), switches to ml_app so it does. No SET clause on purpose: one would scope the\n-- role change to the function.\nCREATE OR REPLACE FUNCTION auth.sign_in(token text) RETURNS text\nLANGUAGE plpgsql VOLATILE AS $f$\nDECLARE c jsonb; unheld boolean;\nBEGIN\n  c := auth.read_session(token);\n  IF c IS NULL THEN\n    RAISE EXCEPTION 'invalid_session: sign in again' USING ERRCODE = '28000';\n  END IF;\n  PERFORM pg_catalog.set_config('app.jwt', c::text, true);\n  SELECT r.rolsuper OR r.rolbypassrls INTO unheld FROM pg_catalog.pg_roles r WHERE r.rolname = current_user;\n  IF NOT unheld THEN\n    unheld := EXISTS (SELECT 1 FROM pg_catalog.pg_class t JOIN pg_catalog.pg_namespace n ON n.oid = t.relnamespace\n                       WHERE n.nspname = 'public' AND t.relkind IN ('r', 'p') AND t.relowner = (SELECT oid FROM pg_catalog.pg_roles WHERE rolname = current_user));\n  END IF;\n  IF unheld THEN\n    IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'ml_app')\n       OR NOT pg_catalog.pg_has_role(current_user, 'ml_app', 'MEMBER') THEN\n      RAISE EXCEPTION 'magic_links: % is not held to row-level security, and there is no ml_app role it may run as', current_user;\n    END IF;\n    PERFORM pg_catalog.set_config('role', 'ml_app', true);\n  END IF;\n  RETURN c ->> 'email';\nEND $f$;\n\n-- Code that must act for nobody in particular (a webhook, bookkeeping) on a published stage,\n-- where the app's connection is held to row-level security: BEGIN; SELECT auth.as_system(); ...\nCREATE OR REPLACE FUNCTION auth.as_system() RETURNS void\nLANGUAGE sql VOLATILE AS $f$ SELECT pg_catalog.set_config('app.ml_system', 'on', true) $f$;\n\n-- Dev's pick-your-user list. Refused on a live database.\nCREATE OR REPLACE FUNCTION auth.simulated_users()\nRETURNS TABLE (user_key text, email text, name text, roles text[])\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$\nBEGIN\n  IF auth.is_live() THEN RAISE EXCEPTION 'magic_links: simulated users are refused on a live database'; END IF;\n  RETURN QUERY\n  SELECT (u.\"app_user_id\")::text, lower((u.\"email_address\")::text), (u.\"display_name\")::text, (array_remove(string_to_array(replace(coalesce(u.\"app_role\"::text, ''), ' ', ''), ','), ''))\n    FROM public.\"vw_app_users\" u\n   WHERE (coalesce(u.\"is_active\", true)) AND (u.\"email_address\") IS NOT NULL\n   ORDER BY 4, 3, 2;\nEXCEPTION WHEN undefined_table OR undefined_column THEN\n  RETURN;\nEND $f$;\n\n-- How many active people hold the admin role (the setup screen's \"ready to publish\").\nCREATE OR REPLACE FUNCTION auth.admin_count() RETURNS integer\nLANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$\nDECLARE n integer;\nBEGIN\n  SELECT count(*) INTO n FROM public.\"vw_app_users\" u\n   WHERE (coalesce(u.\"is_active\", true)) AND EXISTS (SELECT 1 FROM unnest(array_remove(string_to_array(replace(coalesce(u.\"app_role\"::text, ''), ' ', ''), ','), '')) r WHERE lower(r) = lower('admin'));\n  RETURN n;\nEXCEPTION WHEN undefined_table OR undefined_column THEN\n  RETURN 0;\nEND $f$;\n\n-- ---------------------------------------------------------------- what policies read\n\nCREATE OR REPLACE FUNCTION app.session() RETURNS jsonb\nLANGUAGE sql STABLE AS $f$ SELECT coalesce(nullif(current_setting('app.jwt', true), '')::jsonb, '{}'::jsonb) $f$;\n\nCREATE OR REPLACE FUNCTION app.is_signed_in() RETURNS boolean\nLANGUAGE sql STABLE AS $f$ SELECT app.session() ? 'sub' $f$;\n\nCREATE OR REPLACE FUNCTION app.user_key() RETURNS text\nLANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'sub', '') $f$;\n\nCREATE OR REPLACE FUNCTION app.jwt_email() RETURNS text\nLANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'email', '') $f$;\n\nCREATE OR REPLACE FUNCTION app.claim(p_name text) RETURNS text\nLANGUAGE sql STABLE AS $f$ SELECT app.session() ->> p_name $f$;\n\n-- The parameter keeps bases' name (required_role): bases' core defines app.has_role too, and CREATE OR REPLACE\n-- cannot rename a parameter, so on a published stage a different name stops the release.\nCREATE OR REPLACE FUNCTION app.has_role(required_role text) RETURNS boolean\nLANGUAGE sql STABLE AS $f$\n  SELECT EXISTS (SELECT 1 FROM jsonb_array_elements_text(coalesce(app.session() -> 'roles', '[]'::jsonb)) r\n                  WHERE lower(r) = lower(required_role))\n$f$;\n\nCREATE OR REPLACE FUNCTION app.is_admin() RETURNS boolean\nLANGUAGE sql STABLE AS $f$ SELECT app.has_role('admin') $f$;\n\nCREATE OR REPLACE FUNCTION app.is_system() RETURNS boolean\nLANGUAGE sql STABLE AS $f$ SELECT coalesce(current_setting('app.ml_system', true), '') = 'on' $f$;\n-- <<< effortless-magic-links\n",
         "SQLTarget": "Postgres"
       },
       {

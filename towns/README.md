@@ -50,14 +50,17 @@ a courthouse, who teaches whom).
 }
 ```
 
-- **`type`**: the type of the open world the file holds, `"Town"` or `"Administration"`; a file that says none is a
-  Town. A town is a world of people and places. An Administration world holds the platform's own catalog (which
+- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"` or `"Process"`; a file that says
+  none is a Town. A town is a world of people and places. A Process world has no street, houses or people as such: steps,
+  the skills they need and what leads to what (`brake-job.town.json`); it opens in the Workflow. An Administration world holds the platform's own catalog (which
   visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
   which engines compute them: `administration.town.json`) as facts like any other, reasoned over by the same rules and
   shown by the same pages. The type is the file's and the rulebook's `TownTemplates.WorldType`; it is read and written in
-  `app/lib/townfile.mjs` only.
+  `app/lib/townfile.mjs` only. The catalog states each type a `WorldType` individual, which visualizers show it (`shows`)
+  and the one it opens in (`opensIn`: stop 1's first tab; `visualizersFor` in `app/lib/catalog.mjs`).
   **Every term of a world has an address in the namespace of its type**: the rulebook's `__meta__` row `type-namespaces`
-  says `Town` is `.../ns/towns#` (`towns:`) and `Administration` is `.../ns/administration#` (`admin:`); laying a world
+  says `Town` is `.../ns/towns#` (`towns:`), `Administration` is `.../ns/administration#` (`admin:`) and `Process` is
+  `.../ns/process#` (`process:`); laying a world
   (`layNamespace` in `app/lib/laytown.mjs`) sets the OWL export's namespace from it, and `tools/publish-namespace.py`
   publishes each type's page and Turtle under `docs/ns/` of the platform repository.
 - **`id`**: lower case words joined by hyphens. **`individuals[].id`**, class ids and property ids: letters and digits
@@ -80,6 +83,9 @@ a courthouse, who teaches whom).
   own clock**: `ClockInstant` (the time it showed when it was last set), `ClockSetAt` (the time outside when it was
   set), `ClockIsRunning` and `ClockSpeed` (world seconds per second outside). A town without them has the build's.
 - **`portraits`**: optional. More faces than there are people: each can be added to the town later with one click.
+- **`views`**: optional. The views the world is shown in, in order: ids of visualizers of the platform's catalog (`["Workflow",
+  "Board", "Docs"]`), each a tab of the line of views. Left out, the world is shown in the ones the catalog suggests for its type
+  (every visualizer that `shows` it, the one it `opensIn` first). A view the catalog does not have is kept and says so.
 
 ### A value worked out by a formula, and the world's clock
 
@@ -98,7 +104,8 @@ of it is refused). The formula is the rulebook's formula language (`IF`, `AND`, 
 A value is blank while any value it reads is blank (an unknown start has no end), except a SUM or a COUNT, which read
 the facts in hand. A defined class can read it (`"OnProperty": "rideIsOn", "HasValue": "true"`), so whoever has it is
 concluded, and follows the clock: the Family Fair works out `rideEndsAt` (its start and the ride's length),
-`secondsLeft` (to the world's now) and `rideIsOn`, and concludes `StillRiding` and `FinishedRide` from it. Stop the
+`secondsLeft` (to the world's now) and `rideIsOn`, and concludes `StillRiding` and `FinishedRide` from it; a busy ride counts the riders
+still riding it (`"OnClass": "StillRiding"`), so a ride whose riders have all finished is busy no more. Stop the
 clock and every ride stands still, speed it up and they run faster, wind it back and the riders are back on.
 
 The platform writes each as formulas of the town's tables (rulebook-to-ontology's `reasoning.py`), so every engine

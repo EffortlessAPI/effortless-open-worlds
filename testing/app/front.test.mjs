@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { startApp, PROJECT } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
+import { portraitSpec } from '../../app/lib/portraits.mjs';
 
 const PORT = 43875;
 const launcher = (more = {}) => ({ TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs'), ...more });
@@ -49,7 +50,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     const stranger = visitor(`http://localhost:${PORT}`);
     const health = await stranger.ok('GET', '/api/health');
     assert.deepEqual([health.front, health.door.mode], [true, 'dev'], 'the health check is open and says this site is the front');
-    assert.equal(health.door.words.brand, 'Effortless Town Designer');
+    assert.equal(health.door.words.brand, 'Effortless Open World Editor');
     // the landing page's words and films come with it (owner, 2026-12-15): the film, and a short for each landing-short-<n> row
     assert.match(health.door.words['landing-video-url'], /youtu\.be\/cT7leHvBPu0/);
     assert.deepEqual(Object.keys(health.door.words).filter((k) => /^landing-short-\d+-url$/.test(k)).length, 3, 'three shorts');
@@ -68,8 +69,13 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual([home.who.email, home.who.admin], ['wendy@example.org', false]);
     assert.deepEqual(home.towns.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first town', [[1, 'The starter town']]]], 'a starter town with a first house');
     assert.ok(home.towns[0].houses[0].data.people.some((p) => p.label === 'Donny'), 'the house says who is in town');
-    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['town:bremen-musician-town', 'Bremen Musician Town'], ['town:st-petersburg', 'St. Petersburg'], ['town:plainville', 'Plainville'], ['town:ascii-town', 'ASCII Town'], ['town:emoji-town', 'Emoji Town'], ['town:transitive-town', 'Transitive Town'], ['town:administration', 'The Platform'], ['town:rosas-garage', "Rosa's Garage"], ['town:brake-job', 'A Brake Job'], ['town:family-fair', 'Family Fair'], ['town:valley-line', 'The Valley Line'], ['town:corner-kitchen', 'The Corner Kitchen']], 'the towns the platform ships with (the rulebook\'s TownTemplates rows)');
-    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[true, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
+    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['town:bremen-musician-town', 'Bremen Musician Town'], ['town:st-petersburg', 'St. Petersburg'], ['town:plainville', 'Plainville'], ['town:ascii-town', 'ASCII Town'], ['town:emoji-town', 'Emoji Town'], ['town:transitive-town', 'Transitive Town'], ['town:administration', 'The Platform'], ['town:rosas-garage', "Rosa's Garage"], ['town:brake-job', 'A Brake Job'], ['town:family-fair', 'Family Fair'], ['town:valley-line', 'The Valley Line'], ['town:corner-kitchen', 'The Corner Kitchen'], ['town:linden-family', 'The Linden Family'], ['town:town-hall', 'Town Hall']], 'the towns the platform ships with (the rulebook\'s TownTemplates rows)');
+    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[true, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
+    // each card shows the world's own picture (owner, 2026-12-20): the one its file states, else its type's, from the catalog
+    for (const t of home.templates) assert.match(t.picture ?? '', /^data:image\/svg\+xml/, `${t.name}: a picture`);
+    const pictured = (key) => portraitSpec(home.templates.find((t) => t.key === key).picture);
+    assert.deepEqual([pictured('town:rosas-garage'), pictured('town:brake-job'), pictured('town:administration')], [{ emoji: '🔧' }, { emoji: '🧭' }, { emoji: '🗂️' }], 'a world that states a picture shows it');
+    assert.deepEqual(pictured('town:bremen-musician-town'), { emoji: '🏘️' }, 'a town that states none shows its type\'s picture');
     assert.equal(home.towns[0].houses[0].hash, (await wendy.ok('GET', '/api/home')).towns[0].houses[0].hash);
     assert.equal((await wendy.ok('GET', '/api/home')).towns.length, 1, 'asked again, she still has one town');
     // the front runs no town of its own: the site's other routes answer nobody
@@ -467,13 +473,20 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new town from a template
     await page.run(`document.getElementById('add-town').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 12 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 14 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
+    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 14, 'each with its world\'s own picture at the top');
+    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture svg').length`), 0, 'and no house for all');
     // a click anywhere on a template's card (here its picture) starts the town AND goes right into it, not back to home (owner, 2026-12-19)
-    await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start] .house-open').click(); })()`);
-    await page.until(`/^\\/towns\\/second-town\\/v1$/.test(location.pathname)`, 'straight into the new town, at its own address');
+    await page.run(`(() => { const c = document.querySelector('#model-list [data-start="town:bremen-musician-town"]'); c.querySelector('.new-town-name').value = 'Second town'; c.querySelector('.house-open').click(); })()`);      // (the default town by name: the templates last used come first since 2026-12-20)
+    await page.until(`/^\\/towns\\/second-town\\/v1(\\/Street)?$/.test(location.pathname)`, 'straight into the new town, at its own address (and the view it opens on, since 2026-12-20)');
     await page.run(`location.href = '/towns'`);
     await page.until(`document.querySelectorAll('.town').length === 2`, 'two towns');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('.town-name')].map((h) => h.firstChild.textContent)`), ['Second town', 'My first town'], 'the town saved last is first (owner, 2026-12-15)');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('.town-name')].map((h) => [...h.childNodes].find((n) => n.nodeType === 3).textContent)`), ['Second town', 'My first town'], 'the town saved last is first (owner, 2026-12-15)');
+    assert.equal(await page.run(`document.querySelectorAll('.town-name .world-logo[src^="data:image/svg"]').length`), 2, 'each world wears its logo beside its name (owner, 2026-12-20)');
+    // and each house is its world's picture, large, with who is in it along the bottom (owner, 2026-12-20: "the ferris wheel instead of the house")
+    assert.equal(await page.run(`document.querySelectorAll('.town .house-card .world-face .world-big[src^="data:image/svg"]').length`), 2, 'each house is its world\'s picture');
+    assert.equal(await page.run(`document.querySelectorAll('.town .house-card svg.house').length`), 0, 'and no house drawing');
+    assert.ok(await page.run(`document.querySelectorAll('.town .house-card .world-people .face').length > 0`), 'who is in it, along the bottom');
     // the engine a house runs on is one line; a house has no Open button and no buttons for a mix: it is opened by a click on the house, and dragged onto another
     const card = `document.querySelector('.town .house-card')`;
     assert.ok(await page.run(`${card}.querySelector('.runs-on').getBoundingClientRect().height < 32`), 'on one line');
@@ -517,7 +530,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     // open the first house: the town, in a frame, in a copy of its own
     // (home draws its houses again whenever it looks, so the house is found and clicked in one step)
     await page.until(`(() => { const b = document.querySelector('.town .house-card [data-open]'); if (!b) return false; b.click(); return true; })()`, 'a house to click');
-    await page.until(`/^\\/towns\\/[a-z0-9-]+\\/v\\d+$/.test(location.pathname) && !document.getElementById('town').hidden`, 'the opened house, at its own address, in its frame');
+    await page.until(`/^\\/towns\\/[a-z0-9-]+\\/v\\d+(\\/[A-Za-z]+)?$/.test(location.pathname) && !document.getElementById('town').hidden`, 'the opened house, at its own address (and its view), in its frame');
     assert.ok(!(await page.run(`location.href`)).includes('ticket'), 'the ticket is not left in the address');
     const shown = { copy: (await page.run(`fetch('/api/copies/mine').then((r) => r.json())`)).engine.id };
     assert.ok(shown.copy && shown.copy !== 'site', 'it runs in a copy of its own');
@@ -529,8 +542,8 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.click(60, 26);                                   // the logo of the town inside the frame
     await page.until(`location.pathname === '/towns' && document.querySelectorAll('.town').length === 2`, 'home again, still signed in');
     assert.equal(await page.run(`fetch('/api/copies/${shown.copy}').then((r) => r.json()).then((j) => j.open)`), true, 'and the engine is still running');
-    await page.until(`document.querySelector('.town .house-card .engine-mark')?.textContent === 'Open in your designer now'`, 'the house in it says so');
-    assert.equal(await page.run(`document.querySelector('#engine-open .es-text').textContent`), 'Your town designer is ready', 'the band says the designer is ready');
+    await page.until(`document.querySelector('.town .house-card .engine-mark')?.textContent === 'Open in your editor now'`, 'the house in it says so');
+    assert.equal(await page.run(`document.querySelector('#engine-open .es-text').textContent`), 'Your Open World Editor is ready', 'the band says the engine is ready');
     // a town is deleted from its bin, after the page asks
     // a house has a bin of its own; the last house of a town takes the town with it, after the page says so
     await page.run(`(() => { window.asked = null; window.confirm = (q) => { window.asked = q; return true; }; [...document.querySelectorAll('.town')].find((t) => t.querySelector('.town-name').firstChild.textContent === 'Second town').querySelector('.house-card [data-delete-house]').click(); })()`);
@@ -547,7 +560,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     const was = await countdown();
     assert.match(was, /^Switches off in (29:[0-5]\d|30:00)$/, 'thirty minutes from what was just done');
     await page.until(`document.getElementById('engine-off-in').textContent !== ${JSON.stringify(was)}`, 'it counts down by itself');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-status li[data-step]')].map((li) => li.querySelector('span:not(.mark)').firstChild.textContent)`), ['Breaking ground', 'Laying the foundations', 'Teaching the town its rules', 'Putting in the tools', 'Moving everyone in'], 'and what it did, once asked, in five friendly steps');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-status li[data-step]')].map((li) => li.querySelector('span:not(.mark)').firstChild.textContent)`), ['Preparing a place for your worlds', 'Loading the world’s facts', 'Teaching the platform the world’s rules', 'Setting out the editing tools', 'Opening the world in its views'], 'and what it did, once asked, in five friendly steps');
     await page.run(`fetch('/api/copies/${shown.copy}/close', { method: 'POST' })`);
     // the account: who is signed in, and the way out
     await page.run(`document.getElementById('account-open').click()`);

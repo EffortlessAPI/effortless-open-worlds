@@ -65,7 +65,8 @@ test('who is too short or too tall to ride is the world\'s conclusion on every e
     const res = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } });
     const turtle = await res.text();
     assert.ok(res.ok, turtle);
-    assert.ok(!/TooShortToRide|TooTallToRide/.test(turtle) && /BusyRide/.test(turtle), 'the comparisons are not written as OWL; the count beside them is');
+    // (and BusyRide, which counts riders still riding, a class of a derived value no reasoner computes, goes with it; the class of a link beside them is OWL)
+    assert.ok(!/TooShortToRide|TooTallToRide|BusyRide/.test(turtle) && /ThrillSeeker/.test(turtle), 'the comparisons, and the count of who is still riding, are not written as OWL; the class beside them is');
     const before = (await ask(port, 'typescript', 'GET', '/api/town')).definitions.filter((d) => /^Too/.test(d.ClassDefinitionId));
     const imported = await fetch(`http://127.0.0.1:${port}/api/owl/import`, { method: 'POST', headers: { 'content-type': 'text/turtle', 'X-ERB-Backend': 'typescript' }, body: turtle });
     assert.ok(imported.ok, await imported.text());
@@ -82,7 +83,7 @@ test('on the Fair, a rider who is too short or too tall waits beside the ride un
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the three rides');
     const p = await plan(page);
     const comet = p.rides.find((r) => r.id === 'Comet'), carousel = p.rides.find((r) => r.id === 'MerryGoRound');
-    assert.deepEqual([comet.tooShort, comet.riders.sort()], [['Max'], ['Ivy', 'Leo']], 'Max stands in the Comet\'s too-short line, off the ride');
+    assert.deepEqual([comet.tooShort, comet.riders, comet.noStart.sort()], [['Max'], [], ['Ivy', 'Leo']], 'Max stands in the Comet\'s too-short line, off the ride (and Ivy and Leo, whose start nobody said, wait beside it: fair-no-start.test.mjs)');
     assert.deepEqual([carousel.tooTall, carousel.riders], [['Theo'], []], 'Theo stands in the merry-go-round\'s too-tall line');
     assert.deepEqual([(await personOf(page, 'Max')).where, (await personOf(page, 'Theo')).where], ['too-short', 'too-tall']);
     assert.equal(await page.run(`document.querySelector('.turned-sign[data-turned="short"][data-ride="Comet"] text').textContent`), 'Too short to ride');
@@ -93,8 +94,9 @@ test('on the Fair, a rider who is too short or too tall waits beside the ride un
     await page.until('(() => { const a = window.fair.at("Max"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 1; })()', 'Max in his line');
     await new Promise((r) => setTimeout(r, 2000));
     await shot(page, 'heights.png');
-    // Max's height stated elsewhere: 125 cm, and he is on the Comet within seconds.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'heightCm', value: 125 }] });
+    // Max's height stated elsewhere: 125 cm, and a start: he is on the Comet within seconds.
+    const now = (await app.api('GET', '/api/town')).clock.now;
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'heightCm', value: 125 }, { op: 'state', subject: 'Max', property: 'startedRidingAt', value: now }] });
     await page.until('window.fair.plan().rides.find((r) => r.id === "Comet").riders.includes("Max")', 'Max on the Comet');
     assert.equal(await page.run('document.querySelector(".turned-sign.short")'), null, 'the too-short sign is gone with its line');
     assert.equal((await personOf(page, 'Max')).where, 'riding');
@@ -188,20 +190,61 @@ test('the plan puts nobody the world says is too short or too tall in a seat, an
   const { fairPlan } = await import('../../app/public/v2/fair/plan.js');
   const view = {
     individuals: ['Spin', 'Ann', 'Bo', 'Cy'].map((id) => ({ id, label: id })),
-    isA: [{ individual: 'Spin', class: 'Attraction' }, ...['Ann', 'Bo', 'Cy'].map((i) => ({ individual: i, class: 'Guest' })), { individual: 'Ann', class: 'Tiny' }, { individual: 'Cy', class: 'Giant' }],
+    isA: [{ individual: 'Spin', class: 'Attraction' }, ...['Ann', 'Bo', 'Cy'].map((i) => ({ individual: i, class: 'Guest' })), { individual: 'Ann', class: 'Tiny' }, { individual: 'Cy', class: 'Giant' }, { individual: 'Bo', class: 'Aboard' }],
     links: ['Ann', 'Bo', 'Cy'].flatMap((p) => [{ subject: p, property: 'sitsOn', object: 'Spin' }, { subject: 'Spin', property: 'carries', object: p }]).concat([{ subject: 'Bo', property: 'rode', object: 'Spin' }]),
     // Ann is the tallest and Cy the shortest: the classes say otherwise, and the classes are what the plan reads.
     values: [{ individual: 'Ann', property: 'tall', value: 190 }, { individual: 'Cy', property: 'tall', value: 90 }, { individual: 'Spin', property: 'tallEnough', value: 100 },
-      { individual: 'Spin', property: 'lasts', value: 30 }, { individual: 'Bo', property: 'since', value: '2026-12-20T10:00:00.000Z' }],
+      { individual: 'Spin', property: 'lasts', value: 30 }, { individual: 'Bo', property: 'since', value: '2026-12-20T10:00:00.000Z' },
+      { individual: 'Bo', property: 'onNow', value: true }],
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed',
-    maxHeight: 'shortEnough', rideSeconds: 'lasts', tooShort: 'Tiny', tooTall: 'Giant' }),
+    maxHeight: 'shortEnough', rideSeconds: 'lasts', tooShort: 'Tiny', tooTall: 'Giant', noStart: 'Unstarted', onRide: 'Aboard' }),
   Concession: roles({ vendor: 'Kiosk', hotdog: 'Grill', candy: 'Sugar', boughtFrom: 'buysAt' }), RideQueue: roles({ queuesFor: 'linesUpFor' }), Onlookers: roles({ watches: 'looksAt' }),
   Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil', startedAt: 'since', hasRidden: 'rode',
-    endsAt: 'until', secondsLeft: 'left', stillRiding: 'StillOn', finished: 'Done' }) };
+    endsAt: 'until', secondsLeft: 'left', stillRiding: 'StillOn', finished: 'Done', rideIsOn: 'onNow' }) };
   const plan = fairPlan(view, bindings);
   assert.deepEqual(plan.rides.map((r) => [r.riders, r.tooShort, r.tooTall, r.rideSeconds]), [[['Bo'], ['Ann'], ['Cy'], 30]]);
   assert.deepEqual(plan.people.map((q) => [q.id, q.where, q.at, q.startedAt, q.ridden]),
     [['Ann', 'too-short', 'Spin', null, []], ['Bo', 'riding', 'Spin', '2026-12-20T10:00:00.000Z', ['Spin']], ['Cy', 'too-tall', 'Spin', null, []]]);
+  // Whether a rider is still on the ride is the world's derived value (the Fairgoer's role rideIsOn): read as yes, no or not known, and never carried.
+  assert.deepEqual(plan.people.map((q) => [q.id, q.rideIsOn]), [['Ann', null], ['Bo', true], ['Cy', null]]);
+  assert.deepEqual(plan.carriedKinds, [], 'every kind of fact here is read by a widget');
+});
+
+// BUSY counts who is still riding (2026-12-20). A busy ride is a ride at least two are STILL riding (BusyRide's OnClass, since 2026-12-20 ReadyToRide: on the ride and no red flag; as BigSchool counts
+// Students): a rider whose ride has ended, or who never started it, is riding it (the fact stays stated) but is not counted. Until this date BusyRide
+// counted every stated isRiding fact, so the Comet said BUSY after both its riders had finished and stepped off.
+test('a ride is busy only while two are still riding it, on every engine: once their rides have ended by the world\'s clock it is busy no more', { timeout: 300000 }, async () => {
+  const port = 44081, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const clock = (op) => app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', ...op }] });
+  const busy = (town) => membersOf(town, 'BusyRide');
+  try {
+    await clock({ running: false, at: '2026-12-20T15:00:00Z' });
+    // Leo and Ivy are riding the Comet (stated) and never started: neither still riding nor done, so not counted.
+    for (const engine of ENGINES) assert.deepEqual(busy(await ask(port, engine, 'GET', '/api/town')), [], `${engine}: two who never started make no busy ride`);
+    // Both started 10 s ago by the world's clock (the Comet lasts 30 s): still riding, and the Comet is busy.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Leo', property: 'startedRidingAt', value: '2026-12-20T14:59:50Z' },
+      { op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: '2026-12-20T14:59:50Z' }] });
+    for (const engine of ENGINES) assert.deepEqual(busy(await ask(port, engine, 'GET', '/api/town')), ['Comet'], `${engine}: two still riding the Comet`);
+    await page.until('window.fair?.plan()?.rides.find((r) => r.id === "Comet")?.busy && document.querySelector(".busy-sign")', 'the BUSY sign on the Comet');
+    await new Promise((r) => setTimeout(r, 1500));
+    await shot(page, 'busy-while-riding.png');
+    // Wound on 25 s: both rides have ended. They are still stated riding it, and the Comet is busy no more.
+    await clock({ by: 25 });
+    for (const engine of ENGINES) {
+      const town = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(membersOf(town, 'FinishedRide'), ['Ivy', 'Leo'], `${engine}: both have finished`);
+      assert.ok(['Leo', 'Ivy'].every((p) => town.links.some((l) => l.subject === p && l.property === 'isRiding' && l.object === 'Comet' && l.stated)), `${engine}: still stated riding it`);
+      assert.deepEqual(busy(town), [], `${engine}: a ride whose riders have finished is not busy`);
+    }
+    await page.until('!window.fair.plan().rides.find((r) => r.id === "Comet").busy && !document.querySelector(".busy-sign")', 'the BUSY sign gone');
+    await new Promise((r) => setTimeout(r, 2500));
+    await shot(page, 'not-busy-after-riders-finish.png');
+    // Wound back: both are riding again, and the Comet is busy again.
+    await clock({ by: -20 });
+    for (const engine of ENGINES) assert.deepEqual(busy(await ask(port, engine, 'GET', '/api/town')), ['Comet'], `${engine}: wound back, busy again`);
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
 });

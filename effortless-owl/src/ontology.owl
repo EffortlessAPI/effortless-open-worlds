@@ -1756,6 +1756,12 @@ effortless-towns:nodeLayoutId a owl:DatatypeProperty ;
     rdfs:label "NodeLayoutId" ;
     rdfs:comment "Key: layout:node." .
 
+effortless-towns:notIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "NotIn" ;
+    rdfs:comment "The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL." .
+
 effortless-towns:note a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Note" .
@@ -3082,7 +3088,7 @@ effortless-towns:Things
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town effortless-towns:administration effortless-towns:rosas-garage effortless-towns:brake-job effortless-towns:family-fair effortless-towns:valley-line effortless-towns:corner-kitchen ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town effortless-towns:administration effortless-towns:rosas-garage effortless-towns:brake-job effortless-towns:family-fair effortless-towns:valley-line effortless-towns:corner-kitchen effortless-towns:linden-family effortless-towns:town-hall ) .
 
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .

@@ -189,7 +189,7 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     let removed = 0;
     for (const id of ids) {
       const thing = ws.need('Things', id);
-      if (thing.Kind !== 'individual') throw new Error(`${id} is a ${thing.Kind}, not an individual who can leave the town`);
+      if (thing.Kind !== 'individual') throw new Error(`${id} is a ${thing.Kind}, not an individual who can leave the world`);
       for (const [name, t] of Object.entries(ws.tables)) {
         if (['Statements', 'Firings', 'DisjointChecks'].includes(name)) continue;     // candidate rows follow the cast
         for (const f of t.fields.filter((x) => x.relatedTo === 'Things')) {
@@ -228,7 +228,7 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     const k = String(text ?? '').trim().toLowerCase();
     return classes().find((c) => String(c.Label).toLowerCase() === k || String(c.ThingId).toLowerCase() === k) ?? null;
   }
-  const notAClass = (text) => new Error(`"${text}" is not a class of this town. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
+  const notAClass = (text) => new Error(`"${text}" is not a class of this world. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
 
   // A class a reader adds: a row like the ones a town file brings (townfile.mjs: Kind class, carried with the town, and so written into its
   // file again), a kind of another class (SubClassOf, which the Subclass rule reads). Somebody is stated to be one like any other class.
@@ -241,9 +241,9 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     if (!name) throw new Error('A class needs a name');
     const id = name.replace(/[^A-Za-z0-9]+/g, '');
     if (!/^[A-Za-z]/.test(id)) throw new Error(`"${name}" cannot name a class: a class's name starts with a letter`);
-    if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this town`);
+    if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this world`);
     const taken = ws.rows('Things').find((thing) => thing.Label === name || thing.ThingId === id);
-    if (taken) throw new Error(`${taken.Label} is somebody or something in town; a class cannot take the name`);
+    if (taken) throw new Error(`${taken.Label} is somebody or something in the world; a class cannot take the name`);
     const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
     let broader = null;
     if (said != null) {
@@ -278,7 +278,7 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       const name = String(label ?? '').trim();
       if (!name) throw new Error('A class needs a name');
       const taken = ws.rows('Things').find((thing) => thing.Label === name && thing.ThingId !== cls.ThingId);
-      if (taken) throw new Error(`${name} is taken: ${taken.Kind === 'class' ? 'another class' : 'somebody or something in town'} has that name`);
+      if (taken) throw new Error(`${name} is taken: ${taken.Kind === 'class' ? 'another class' : 'somebody or something in the world'} has that name`);
       changes.Label = name;
     }
     if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
@@ -288,17 +288,17 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook
   // has no row for yet gets its rows, the fact joins the list and is switched on. next is
   // nextNumbers(), read before anything changed; it is moved on, so several facts can follow.
-  // What somebody is, is a class, and a link is to somebody or something in town: a fact that names anything else is refused here, whoever
+  // What somebody is, is a class, and a link is to somebody or something in the world: a fact that names anything else is refused here, whoever
   // asks for it, because the town's tables cannot be written from one (owner, 2026-12-19: "Mr. Carter is a Mechanic", Mechanic no class).
   function stateFact(next, subjectId, prop, objectId, value) {
     const about = ws.need('Things', subjectId);
-    if (about.Kind !== 'individual') throw new Error(`${about.Label} is a ${about.Kind}, not somebody or something in town: a fact is stated of an individual`);
+    if (about.Kind !== 'individual') throw new Error(`${about.Label} is a ${about.Kind}, not somebody or something in the world: a fact is stated of an individual`);
     // A derived value is computed by its formula (Properties.ValueFormula): nobody states one.
     if (prop.ValueFormula != null && String(prop.ValueFormula).trim() !== '') throw new Error(`"${prop.Label}" is worked out by its formula (${prop.ValueFormula}): it is never stated`);
     if (objectId != null) {
       const object = ws.need('Things', objectId);
       if (prop.PropertyKind === 'type' && object.Kind !== 'class') throw notAClass(object.Label);
-      if (prop.PropertyKind !== 'type' && object.Kind !== 'individual') throw new Error(`${object.Label} is a ${object.Kind}, not somebody or something in town: "${prop.Label}" links two individuals`);
+      if (prop.PropertyKind !== 'type' && object.Kind !== 'individual') throw new Error(`${object.Label} is a ${object.Kind}, not somebody or something in the world: "${prop.Label}" links two individuals`);
     }
     const id = `${subjectId}|${prop.PropertyId}|${objectId ?? value}`;
     let candidates = null;

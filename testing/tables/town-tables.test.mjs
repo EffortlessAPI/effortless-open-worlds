@@ -234,7 +234,7 @@ async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDis
   // that defines it again, whatever that town's definition says).
   const says = closedWorldSays(defs, hub);
   for (const name of closed.filter((n) => !compared.includes(n) && !overDerived.includes(n))) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
-  for (const name of overDerived) assert.deepEqual([...tables[name]].sort(), [...derivedSays(defs[name], all)].sort(), `${where}: ${name} is what its definition says of the derived value`);
+  for (const name of overDerived) assert.deepEqual([...tables[name]].sort(), [...derivedSays(defs[name], all, defs)].sort(), `${where}: ${name} is what its definition says of the derived value`);
   for (const name of compared) assert.deepEqual([...tables[name]].sort(), [...comparisonSays(defs[name], hub)].sort(), `${where}: ${name} is what its comparison says of the values in hand`);
   return { members, hermit };
 }
@@ -248,8 +248,33 @@ const comparedIn = (defs) => Object.keys(defs).filter((n) => defs[n].CompareOp);
 // tables' formulas), so the one honest answer for the value is the tables' own engine; what the definition says is then read off that value: whoever
 // has the value said, and equal to HasValue. (The value itself is held elsewhere: every engine alike, testing/app/world-clock.test.mjs and
 // tables-engines.test.mjs; against a direct computation on random worlds, rulebook-to-ontology's tests/test_reasoning.py.)
-const derivedIn = (defs, all) => Object.keys(defs).filter((n) => all.derived?.has(defs[n].OnProperty));
-function derivedSays(def, all) {
+// A definition that reads such a class (a busy ride is one at least two are STILL riding: Family Fair's BusyRide, OnClass StillRiding) is left out with it.
+const readsOf = (d) => [...namesIn(d), d.OnClass, d.SomeValuesFrom].filter(Boolean);
+const derivedIn = (defs, all) => {
+  const over = (name, seen = new Set()) => !!defs[name] && !seen.has(name)
+    && (!!all.derived?.has(defs[name].OnProperty) || readsOf(defs[name]).some((c) => over(c, new Set([...seen, name]))));
+  return Object.keys(defs).filter((name) => over(name));
+};
+// What a definition over a derived value says. Of a value alone: whoever has the value said, equal to HasValue. Of a count across a link whose other end
+// is of such a class (OnClass or SomeValuesFrom, at least MinCount of them, OnInverse read from the other end): the members of every class it is made of
+// (IntersectionOf, as the tables hold them) with that many links that hold to members of the class, the class itself read by this function again.
+function derivedSays(def, all, defs) {
+  const filler = def.OnClass || def.SomeValuesFrom;
+  if (filler && defs?.[filler]) {
+    for (const column of ['HasValue', 'MinCountFrom', 'MaxCount', 'CompareOp'])
+      assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} counts the members of ${filler} and also says ${column}: this test knows only a count`);
+    const of = derivedSays(defs[filler], all, defs);
+    const counts = new Map();
+    for (const l of all.links) {
+      const [p, a, b] = l.split('|');
+      if (p !== def.OnProperty) continue;
+      const [x, y] = def.OnInverse === true ? [b, a] : [a, b];
+      if (of.has(y)) counts.set(x, (counts.get(x) ?? 0) + 1);
+    }
+    const least = def.MinCount == null || def.MinCount === '' ? 1 : Number(def.MinCount);
+    const inAll = (x) => namesIn(def).every((c) => all.classes.has(`${c}|${x}`));
+    return new Set([...counts].filter(([x, n]) => n >= least && inAll(x)).map(([x]) => x));
+  }
   for (const column of ['IntersectionOf', 'SomeValuesFrom', 'MinCount', 'MinCountFrom', 'MaxCount', 'OnClass', 'CompareOp'])
     assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} reads a derived value and also says ${column}: this test knows only a value alone`);
   const wanted = String(def.HasValue).toLowerCase();

@@ -629,7 +629,8 @@ SELECT
   t.is_closed_world,                                                            -- TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it.
   t.compare_value,                                                              -- A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end.
   t.compare_op,                                                                 -- How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values.
-  t.compare_to_value                                                            -- A value property of the individual at the property's other end (minHeight).
+  t.compare_to_value,                                                           -- A value property of the individual at the property's other end (minHeight).
+  t.not_in                                                                      -- The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only).
 FROM class_definitions t;
 
 -- ----------------------------------------------------------------------------

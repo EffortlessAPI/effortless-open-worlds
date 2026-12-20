@@ -28,18 +28,21 @@ test('a house, a stop in it and the versions page each have an address, and a re
     const house = `/towns/${home.towns[0].slug}/v${home.towns[0].houses[0].number}`;
     // a click on a house goes to its address
     await page.run(`document.querySelector('.town .house-card [data-open]').click()`);
-    await page.until(`location.pathname === ${JSON.stringify(house)} && !document.getElementById('town').hidden`, 'the house, at its own address');
+    // (and the view it opens on, since 2026-12-20: the address keeps the view shown)
+    await page.until(`[${JSON.stringify(house)}, ${JSON.stringify(`${house}/Street`)}].includes(location.pathname) && !document.getElementById('town').hidden`, 'the house, at its own address');
     // a stop picked in the town (a tab of the line of stops) is in the address
     await page.until(inside(`return w.document.querySelector('a.step[data-stop="owl"]')`), 'the line of stops');
     await page.run(inside(`w.document.querySelector('a.step[data-stop="owl"]').click(); return true`));
-    await page.until(`location.pathname === ${JSON.stringify(`${house}/owl`)}`, 'the stop picked is in the address');
+    await page.until(`location.pathname === ${JSON.stringify(`${house}/OwlAndShacl`)}`, 'the view picked is in the address (the visualizer that wears the stop owl)');
     // F5: the same house, the same stop
     await page.run(`location.reload()`);
-    await page.until(inside(`return w.location.pathname === '/v2/' && new URLSearchParams(w.location.search).get('stop') === 'owl'`), 'after a reload, the same stop');
-    assert.equal(await page.run(`location.pathname`), `${house}/owl`, 'and the same address');
-    // a pasted address of a stop opens it
+    await page.until(inside(`return w.location.pathname === '/v2/' && new URLSearchParams(w.location.search).get('stop') === 'OwlAndShacl'`), 'after a reload, the same view');
+    assert.equal(await page.run(`location.pathname`), `${house}/OwlAndShacl`, 'and the same address');
+    // a pasted address of a view opens it, and one of a stop of before (street) the view that wears it, at the view's own address
+    await page.run(`location.href = ${JSON.stringify(`${house}/Docs`)}`);
+    await page.until(inside(`return new URLSearchParams(w.location.search).get('stop') === 'Docs' && w.document.body.dataset.view === 'Docs'`), 'the view the address names');
     await page.run(`location.href = ${JSON.stringify(`${house}/street`)}`);
-    await page.until(inside(`return new URLSearchParams(w.location.search).get('stop') === 'street'`), 'the stop the address names');
+    await page.until(inside(`return new URLSearchParams(w.location.search).get('stop') === 'Street'`) + ` && location.pathname === ${JSON.stringify(`${house}/Street`)}`, 'the stop of before, as its view');
     // the versions page has an address too
     await page.run(inside(`w.location.href = '/versions.html'; return true`));
     await page.until(`location.pathname === ${JSON.stringify(`${house}/versions`)}`, 'the versions page is in the address');

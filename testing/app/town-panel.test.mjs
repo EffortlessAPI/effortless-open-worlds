@@ -108,7 +108,7 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     assert.match(hover, /transitive/);
     const big = await page.run(`document.querySelector('#town-pop input[data-world="BigSchoolIsOn"]').closest('label').title`);
     assert.match(big, /Big school ≡ School with ≥ 2 Student that attends it/, 'its definition, from its row of ClassDefinitions and the setting it reads');
-    assert.match(await page.run(`document.querySelector('#town-pop input[data-world="EmptyBuildingIsOn"]').closest('li').textContent`), /town only/, 'Empty building is the town\'s alone');
+    assert.match(await page.run(`document.querySelector('#town-pop input[data-world="EmptyBuildingIsOn"]').closest('li').textContent`), /world only/, 'Empty building is the world\'s alone');
 
     // the one big setting is five big numbers on a single line
     assert.equal(await page.run(`document.querySelectorAll('#town-pop .town-num').length`), 5);

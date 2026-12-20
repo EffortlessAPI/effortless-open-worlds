@@ -98,7 +98,9 @@ test('the header scrolls off the top with the page, and the street fills the who
     await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden`), 'the note starts closed');
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note, opened');
-    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 Street' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for a town')`)), 'the stop\'s words are in the street');
+    // (since 2026-12-20 what a view shows is the catalog's hasDescription of its visualizer, GET /api/views)
+    const streetSays = (await app.api('GET', '/api/views')).views.find((v) => v.id === 'Street').description;
+    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 Street' && d.querySelector('.stop-words-text span').textContent === ${JSON.stringify(streetSays)}`)), 'the view\'s words (the catalog\'s description of the Street) are in the street');
     const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
     assert.equal(covers, 0, 'and cover no house');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
@@ -137,24 +139,27 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
 
 test('every stop is the same page: its editor on the left, the town\'s graph on the right, the next stop one click away', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const { stops } = await app.api('GET', '/api/stops');
-  let page = await openPage(`${BASE}/v2/`);        // (the bare address is home, the houses; the line of stops is /v2/)
+  // (since 2026-12-20 the line is the world's views, GET /api/views: each a visualizer of the catalog, and one of the platform's own pages wears its Stops row)
+  const { views } = await app.api('GET', '/api/views');
+  let page = await openPage(`${BASE}/v2/`);        // (the bare address is home, the houses; the line of views is /v2/)
   try {
-    await page.until(`document.querySelectorAll('#steps.line .step').length === ${stops.length}`, 'the line of stops');
-    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stops[0].StopId, 'the app opens on the first stop');
+    await page.until(`document.querySelectorAll('#steps.line .step').length === ${views.length}`, 'the line of views');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.view`), views[0].id, 'the app opens on the first view');
     // One Effortless header: the line of stops is in its band with the version, Save and More, and nowhere else.
     assert.ok(await page.run(`document.querySelector('#app-header .band').contains(document.getElementById('steps')) && document.querySelectorAll('.steps').length === 1`), 'the line of stops is in the header\'s band');
     await page.close(); page = null;
-    for (const [i, stop] of stops.entries()) {
-      const next = stops[(i + 1) % stops.length];
-      page = await openPage(`${BASE}/v2/?stop=${stop.StopId}`);
-      await page.until(`document.getElementById('next').getAttribute('href')`, `${stop.StopId}: the page is drawn`);
-      assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stop.StopId);
-      assert.equal(await page.run(`document.getElementById('stop-name').textContent`), `${stop.Number} ${stop.Label}`);
-      assert.equal(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), stop.EditorPath, `${stop.StopId}: the left side is the page its row names`);
-      assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
-      assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
-      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 8`), `${stop.StopId}: the town's graph, with its eight portraits, on the right`);
+    for (const [i, view] of views.entries()) {
+      const next = views[(i + 1) % views.length], stop = { StopId: view.id, FileKind: view.stop?.FileKind };
+      page = await openPage(`${BASE}/v2/?stop=${view.id}`);
+      await page.until(`document.getElementById('next').getAttribute('href')`, `${view.id}: the page is drawn`);
+      assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.view`), view.id);
+      assert.equal(await page.run(`document.getElementById('stop-name').textContent`), `${i + 1} ${view.label}`);
+      assert.ok((await page.run(`document.getElementById('stop-editor').getAttribute('src')`)).startsWith(view.page), `${view.id}: the left side is the page the catalog names (${view.page})`);
+      assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.id}`, `${view.id}: Next goes to ${next.id}`);
+      assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.label));
+      // (a view whose visualizer says showsGraphBeside false, the Graph, IS that graph: it is on the left, and nothing is beside it)
+      await page.until(inFrame(view.graphBeside ? 'stop-town' : 'stop-editor', `d.querySelectorAll('#graph image').length === 8`), `${stop.StopId}: the town's graph, with its eight portraits, ${view.graphBeside ? 'on the right' : 'the view itself'}`);
+      if (!view.graphBeside) { await noError(page); await page.close(); page = null; continue; }
       // The graph alone: the town's cards are not drawn beside it. What follows is (a narrow panel, there while something follows: the tests' town
       // has every rule on, so something does; until 2026-12-13 version 1 had every rule off and this looked for no panel at all).
       const beside = await page.run(inFrame('stop-town', `[...d.querySelectorAll('.town-main > *')].filter((e) => !e.matches('.follows, .follows-bar')).map((e) => [e.id, getComputedStyle(e).display])`));
@@ -170,23 +175,36 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
   } finally { if (page) await page.close(); app.stop(); }
 });
 
-test('a change on one side of a stop is on the other: a rule ticked on the town\'s graph is ticked on her page, and can be saved from the header', async () => {
+// The Graph view IS the world's graph (owner, 2026-12-20: the same graph that sits on the right of every stop, standalone as a view, full width, no
+// second graph beside it). Her explainer's page (/index.html?frame=editor) still answers, and no view shows it.
+test('the Graph view is the world\'s graph, alone: a rule ticked on it is ticked on the graph beside every other view, and can be saved from the header', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1)
   await app.api('POST', '/api/town-admin/save', { name: 'Every rule off' });
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   try {
-    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]')`), 'the rule switches under the town\'s graph');
-    await page.until(inFrame('stop-editor', `d.querySelectorAll('#rules input[type="checkbox"]').length > 0`), 'her page, on the left');
-    assert.equal(await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length`)), 0, 'her page starts with every rule off');
+    await page.size(1500, 900);
+    await page.until(inFrame('stop-editor', `d.querySelector('#rules input[data-rule="inverse"]')`), 'the world\'s graph, on the left');
+    assert.ok((await page.run(`document.getElementById('stop-editor').getAttribute('src')`)).startsWith('/v2/graph.html?frame=graph'), 'the page beside every view');
+    // (the catalog says the Graph showsGraphBeside false: the view decides, and stops.js names no visualizer)
+    assert.equal((await app.api('GET', '/api/views')).views.find((v) => v.id === 'Graph').graphBeside, false);
+    assert.equal(await page.run(`document.body.dataset.alone`), '', 'full width: no second graph beside it');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('splitter')).display`), 'none', 'and no bar to share the page');
+    assert.equal(await page.run(`document.getElementById('stop-town').getAttribute('src')`), null, 'the graph beside is not even loaded');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('#rules input[data-rule="inverse"]').checked`)), false, 'every rule off');
     assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
-    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]').click()`));
-    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page shows the rule ticked');
-    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    await page.run(inFrame('stop-editor', `d.querySelector('#rules input[data-rule="inverse"]').click()`));
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the view offers to save it');
     assert.ok((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled);
-    // And the other way: the rule unticked on her page is unticked under the town's graph.
-    await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].find((x) => x.checked).click()`));
-    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="inverse"]').checked`), 'the town\'s graph shows the rule off again');
+    // the graph beside the Ontology view has the same rule ticked
+    await page.run(`location.href = '/v2/?stop=OntologyEditor'`);
+    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]')?.checked === true`), 'the graph beside the Ontology view shows the rule ticked');
+    assert.notEqual(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none', 'the Ontology view keeps the graph on its right');
+    assert.equal(await page.run(`document.body.dataset.alone`), undefined);
+    await page.run(`location.href = '/v2/?stop=Street'`);
+    await page.until(inFrame('stop-town', `!!d.querySelector('#graph')`), 'the Street has the graph beside it');
+    assert.notEqual(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });
@@ -267,10 +285,9 @@ test('LinkML: the schema and the data are on the page, and a fact typed into the
 test('the graph beside a stop: from blank, an arrow drawn from a ring states a link through a menu; a link is changed, pointed elsewhere and binned; the rules stay under it and what follows beside it; a person is moved and picked; a pencil pointed at opens a card', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/scenarios/blank/run');
-  const page = await openPage(`${BASE}/v2/?stop=graph`);
-  // The Graph stop opens on her page alone; this test is about the town's graph beside it, so both sides are asked for.
-  await page.until(`document.body.dataset.stop === 'graph'`, 'the Graph stop');
-  await page.run(`localStorage.setItem('towns.stops.split.graph', JSON.stringify({ left: null, max: '' })); location.reload(); true`);
+  // (the Graph view has no graph beside it since 2026-12-20: it IS that graph; the Ontology view keeps the graph on its right)
+  const page = await openPage(`${BASE}/v2/?stop=OntologyEditor`);
+  await page.until(`document.body.dataset.stop === 'ontology'`, 'the Ontology view');
   const town = (expression) => inFrame('stop-town', expression);
   const centre = (id) => town(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
   const fire = (type, at, target) => town(`(() => { const [x, y] = ${JSON.stringify(at)}; d.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`);
@@ -313,8 +330,8 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Otto is parent of Martin').click() || true`));
     await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 6 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; six still wait');
     assert.deepEqual(await stated(), ['Otto isParentOf Martin']);
-    // The left side follows: her page lists the fact as stated.
-    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facts input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page, on the left, shows the one fact ticked');
+    // The left side follows: the Graph view (the world's graph itself, since 2026-12-20) draws the one link too.
+    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('select')].some((x) => x.value === 'Martin') && [...d.querySelectorAll('select')].some((x) => x.value === 'isParentOf')`), 'the Ontology view, on the left, has the statement');
 
     // The link clicked: its menu has a bin and an x, the other kinds it can be, and somebody else to point it at.
     const clickEdge = () => page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-state="stated"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
@@ -361,12 +378,13 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerdown', donny, '#graph [data-node="Donny"] circle.shape'));
     await page.run(fire('pointerup', donny, '#graph'));
     await page.until(town(`d.querySelector('#graph [data-node="Donny"]').classList.contains('sel')`), 'a click on Donny picks him');
-    await page.until(inFrame('stop-editor', `!!d.querySelector('.erb-found') && d.querySelector('.erb-found').textContent.includes('Donny')`), 'and the page on the left finds Donny and marks him');
+    // (the Ontology view filters its table to whoever is picked: admin.js erbReveal)
+    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facets select[data-facet]')].some((x) => x.value === 'Donny')`), 'and the Ontology view on the left filters its table to Donny');
     assert.ok(await page.run(town(`!d.getElementById('person-pop')?.open`)), 'and opens no card');
     await page.run(fire('pointerdown', [3, 3], '#graph'));
     await page.run(fire('pointerup', [3, 3], '#graph'));          // (a press on the canvas may start a box round several: the click is down and up)
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'a click on the canvas lets go of him');
-    await page.until(inFrame('stop-editor', `!d.querySelector('.erb-found')`), 'and the left side lets go too');
+    await page.until(inFrame('stop-editor', `![...d.querySelectorAll('#facets select[data-facet]')].some((x) => x.value === 'Donny')`), 'and the left side lets go too');
     // Dragged by the middle, a person moves and stays there; nothing is stated.
     await page.run(fire('pointerdown', donny, '#graph [data-node="Donny"] circle.shape'));
     await page.run(fire('pointermove', [donny[0] + 30, donny[1] + 40], '#graph'));
@@ -393,15 +411,15 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
       const select = form.querySelector('select');
       select.value = [...select.options].find((o) => o.textContent.trim() === 'is friend of').value;
       select.dispatchEvent(new Event('change', { bubbles: true }));
-      form.querySelector('input[type="text"]').value = 'Tessa';
-      form.querySelector('button[type="submit"]').click();
+      const input = form.querySelector('input[type="text"]');
+      input.value = 'Tessa';
+      input.dispatchEvent(new Event('change', { bubbles: true }));     // (entered: there is no button, the fact is stated at once)
       return true;
     })()`));
     await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]') || d.getElementById('message').classList.contains('bad')`), 'the fact is in the picture, or the graph says why not');
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
-    assert.ok(await page.run(town(`d.getElementById('person-pop').open && !!d.querySelector('#person-pop .person[data-id="Dax"]')`)), 'and the card is still open, drawn again');
+    await page.until(town(`!d.getElementById('person-pop').open`), 'and the card closes once the fact is stated');
     assert.deepEqual(await stated(), ['Dax isFriendOf Tessa', 'Otto isFriendOf Donny']);
-    await page.run(town(`d.getElementById('person-pop').close() || true`));
 
     // The bin takes a link away, and whoever it leaves unlinked waits under the picture again.
     await page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
@@ -532,7 +550,7 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
   } finally { await page.close(); app.stop(); }
 });
 
-test('the two sides of a stop are resized by the bar, either can have the whole page, and each stop keeps its own; the Graph stop opens on her page alone', async () => {
+test('the two sides of a stop are resized by the bar, either can have the whole page, and each stop keeps its own; the Graph view opens alone', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=owl`);
   const widths = `(() => { const w = (id) => Math.round(document.getElementById(id).getBoundingClientRect().width); return [w('stop-left'), w('stop-right'), Math.round(document.querySelector('.stop-page').getBoundingClientRect().width)]; })()`;
@@ -568,15 +586,13 @@ test('the two sides of a stop are resized by the bar, either can have the whole 
     assert.notEqual(await display('stop-left'), 'none', 'both sides again');
     await page.run(`document.querySelector('.max[data-max="left"]').click()`);
     assert.equal(await display('stop-right'), 'none', 'the left side can have the whole page too');
-    // The Graph stop is her page, so the town's graph beside it would show the town twice: it opens on the left alone.
+    // The Graph view IS the world's graph (its visualizer says showsGraphBeside false), so it has the whole page, always: no graph beside it to be had
+    // back, and no button to share the page (owner, 2026-12-20: "Going to that tab should use the full screen version of exactly the same widget").
     await arrive('graph');
-    assert.equal(await display('stop-right'), 'none', 'her page has the whole page the first time');
+    assert.equal(await display('stop-right'), 'none', 'the Graph view has the whole page');
     assert.notEqual(await display('stop-left'), 'none');
-    await page.run(`document.querySelector('.max[data-max="left"]').click()`);
-    assert.notEqual(await display('stop-right'), 'none', 'the town beside it can be had back');
-    await arrive('owl');
-    await arrive('graph');
-    assert.notEqual(await display('stop-right'), 'none', 'and the stop remembers it, in place of what it opened with');
+    assert.equal(await display('splitter'), 'none', 'no bar');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('.max[data-max="left"]')).display`), 'none', 'and no button to share the page');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });

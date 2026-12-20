@@ -95,6 +95,18 @@ export function createPeople({ databaseUrl, run, adminRole }) {
         .sort((a, b) => new Date(a.town_made) - new Date(b.town_made) || String(a.town).localeCompare(String(b.town)))
         .map((r) => ({ ...house(r), townLabel: r.town_label, by: r.by }));
     },
+    // The newest version of each town whose world is of one type (the one row of Graphs in its rows says WorldType), of one person's towns, or of every
+    // admin's when no person is named: most recently saved first. The platform's catalog is the newest an admin saved of a world of type Administration
+    // (owner, 2026-12-20: who an administrator's change to the catalog reaches is everyone).
+    async newestOfType(type, { person = null } = {}) {
+      const { u, t, v } = await names();
+      return (await rows(`SELECT * FROM (SELECT DISTINCT ON (${v.col.Town}) ${houseColumns(v)}, ${v.col.RowsJson} AS rows_json, tw.${t.col.Label} AS town_label, us.${u.col.DisplayName} AS by, us.${u.col.AppUserId} AS owner
+          FROM ${v.view} JOIN ${t.view} tw ON tw.${t.col.TownId} = ${v.view}.${v.col.Town} JOIN ${u.view} us ON us.${u.col.AppUserId} = tw.${t.col.AppUser}
+          WHERE ${v.view}.${v.col.SetAsideAt} IS NULL AND ${person === null ? `us.${u.col.AppRole}` : `tw.${t.col.AppUser}`} = $2
+          ORDER BY ${v.col.Town}, ${v.view}.${v.col.Number} DESC) newest
+        WHERE (newest.rows_json::jsonb -> 'Graphs' -> 0 ->> 'WorldType') = $1 ORDER BY newest.saved_at DESC, newest.id`, [type, person ?? adminRole]))
+        .map((r) => ({ ...house(r), townLabel: r.town_label, by: r.by, owner: r.owner }));
+    },
     // One version and whose it is; null when there is none.
     async house(key) {
       const { t, v } = await names();

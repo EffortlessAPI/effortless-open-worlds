@@ -9412,6 +9412,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "A value property of the individual at the property's other end (minHeight)."
+      },
+      {
+        "name": "NotIn",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)."
       }
     ],
     "data": [
@@ -9430,7 +9437,8 @@
         "IsClosedWorld": null,
         "CompareValue": null,
         "CompareOp": null,
-        "CompareToValue": null
+        "CompareToValue": null,
+        "NotIn": null
       },
       {
         "ClassDefinitionId": "BigSchoolStudent",
@@ -9447,7 +9455,8 @@
         "IsClosedWorld": null,
         "CompareValue": null,
         "CompareOp": null,
-        "CompareToValue": null
+        "CompareToValue": null,
+        "NotIn": null
       },
       {
         "ClassDefinitionId": "EmptyBuilding",
@@ -9464,7 +9473,8 @@
         "IsClosedWorld": true,
         "CompareValue": null,
         "CompareOp": null,
-        "CompareToValue": null
+        "CompareToValue": null,
+        "NotIn": null
       }
     ]
   }

@@ -1743,7 +1743,7 @@ BEGIN
     u.extra
     || jsonb_build_object('iss', 'effortless-magic-links', 'sub', u.user_key, 'email', u.email,
                           'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1],
-                          'iat', now_s, 'exp', now_s + 28800)
+                          'iat', now_s, 'exp', now_s + 2592000)
     || CASE WHEN p_simulated THEN '{"simulated": true}'::jsonb ELSE '{}'::jsonb END);
 END $f$;
 REVOKE EXECUTE ON FUNCTION auth.ml_issue(text, boolean) FROM PUBLIC;
@@ -25086,7 +25086,7 @@ effortless-towns:subject-details-Student a effortless-towns:NodeLayouts ;
 effortless-towns:page-title a effortless-towns:PageTexts ;
     erb:key "page-title" ;
     effortless-towns:pageTextId "page-title" ;
-    effortless-towns:text "Effortless Towns: an ontology explainer, on one rulebook" .
+    effortless-towns:text "Open World Editor: an ontology explainer, on one rulebook" .
 
 effortless-towns:byline-prefix a effortless-towns:PageTexts ;
     erb:key "byline-prefix" ;
@@ -25156,7 +25156,7 @@ effortless-towns:PageTexts-key-help a effortless-towns:PageTexts ;
 effortless-towns:image-note a effortless-towns:PageTexts ;
     erb:key "image-note" ;
     effortless-towns:pageTextId "image-note" ;
-    effortless-towns:text "Portraits are drawn by this app from each town’s own description of its people and places. Dashed circles mark classes; solid circles show individual things or values." .
+    effortless-towns:text "Portraits are drawn by this app from each world’s own description of what is in it. Dashed circles mark classes; solid circles show individual things or values." .
 
 effortless-towns:statements-heading a effortless-towns:PageTexts ;
     erb:key "statements-heading" ;
@@ -26131,7 +26131,7 @@ effortless-towns:jsonfile-behind-folded a effortless-towns:PageTexts ;
 effortless-towns:step-label a effortless-towns:PageTexts ;
     erb:key "step-label" ;
     effortless-towns:pageTextId "step-label" ;
-    effortless-towns:text "One town, two sides of one coin:" .
+    effortless-towns:text "One world, two sides of one coin:" .
 
 effortless-towns:step-1 a effortless-towns:PageTexts ;
     erb:key "step-1" ;
@@ -26166,7 +26166,7 @@ effortless-towns:step-3-hint a effortless-towns:PageTexts ;
 effortless-towns:form-switch-tables a effortless-towns:PageTexts ;
     erb:key "form-switch-tables" ;
     effortless-towns:pageTextId "form-switch-tables" ;
-    effortless-towns:text "The town as tables" .
+    effortless-towns:text "The world as tables" .
 
 effortless-towns:versions-title a effortless-towns:PageTexts ;
     erb:key "versions-title" ;
@@ -26236,7 +26236,7 @@ effortless-towns:versions-switch a effortless-towns:PageTexts ;
 effortless-towns:versions-switched a effortless-towns:PageTexts ;
     erb:key "versions-switched" ;
     effortless-towns:pageTextId "versions-switched" ;
-    effortless-towns:text "Switched to version {number}. Every view of the town shows it now." .
+    effortless-towns:text "Switched to version {number}. Every view of the world shows it now." .
 
 effortless-towns:versions-reset a effortless-towns:PageTexts ;
     erb:key "versions-reset" ;
@@ -26666,7 +26666,7 @@ effortless-towns:step-5-short a effortless-towns:PageTexts ;
 effortless-towns:step-5-hint a effortless-towns:PageTexts ;
     erb:key "step-5-hint" ;
     effortless-towns:pageTextId "step-5-hint" ;
-    effortless-towns:text "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes." .
+    effortless-towns:text "The end of the line: the world written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes." .
 
 effortless-towns:step-down-label a effortless-towns:PageTexts ;
     erb:key "step-down-label" ;
@@ -26681,7 +26681,7 @@ effortless-towns:flip a effortless-towns:PageTexts ;
 effortless-towns:flip-hint a effortless-towns:PageTexts ;
     erb:key "flip-hint" ;
     effortless-towns:pageTextId "flip-hint" ;
-    effortless-towns:text "Turn the coin over: the same town, from the other side." .
+    effortless-towns:text "Turn the coin over: the same world, from the other side." .
 
 effortless-towns:step-changed a effortless-towns:PageTexts ;
     erb:key "step-changed" ;
@@ -26931,22 +26931,22 @@ effortless-towns:bar-blank a effortless-towns:PageTexts ;
 effortless-towns:line-label a effortless-towns:PageTexts ;
     erb:key "line-label" ;
     effortless-towns:pageTextId "line-label" ;
-    effortless-towns:text "One model, ten forms:" .
+    effortless-towns:text "One model, any view:" .
 
 effortless-towns:brand a effortless-towns:PageTexts ;
     erb:key "brand" ;
     effortless-towns:pageTextId "brand" ;
-    effortless-towns:text "Effortless Town Designer" .
+    effortless-towns:text "Effortless Open World Editor" .
 
 effortless-towns:brand-v2 a effortless-towns:PageTexts ;
     erb:key "brand-v2" ;
     effortless-towns:pageTextId "brand-v2" ;
-    effortless-towns:text "One model, ten forms" .
+    effortless-towns:text "One model, any view" .
 
 effortless-towns:brand-v1 a effortless-towns:PageTexts ;
     erb:key "brand-v1" ;
     effortless-towns:pageTextId "brand-v1" ;
-    effortless-towns:text "One town, four sides" .
+    effortless-towns:text "One world, four sides" .
 
 effortless-towns:brand-home-hint a effortless-towns:PageTexts ;
     erb:key "brand-home-hint" ;
@@ -26961,17 +26961,17 @@ effortless-towns:brand-to-v2 a effortless-towns:PageTexts ;
 effortless-towns:brand-to-v2-hint a effortless-towns:PageTexts ;
     erb:key "brand-to-v2-hint" ;
     effortless-towns:pageTextId "brand-to-v2-hint" ;
-    effortless-towns:text "The new way through this town: a line of ten stops, each showing the model in one more form with the town's graph beside it." .
+    effortless-towns:text "The new way through this world: a row of views, each showing the model in one more form with the world's graph beside it." .
 
 effortless-towns:apps-heading a effortless-towns:PageTexts ;
     erb:key "apps-heading" ;
     effortless-towns:pageTextId "apps-heading" ;
-    effortless-towns:text "Two ways through the same town" .
+    effortless-towns:text "Two ways through the same world" .
 
 effortless-towns:app-v2-text a effortless-towns:PageTexts ;
     erb:key "app-v2-text" ;
     effortless-towns:pageTextId "app-v2-text" ;
-    effortless-towns:text "A line of ten stops. Each shows the model in one more form, with the town's graph beside it." .
+    effortless-towns:text "A row of views. Each shows the model in one more form, with the world's graph beside it." .
 
 effortless-towns:app-v1-text a effortless-towns:PageTexts ;
     erb:key "app-v1-text" ;
@@ -26991,17 +26991,112 @@ effortless-towns:app-open a effortless-towns:PageTexts ;
 effortless-towns:stop-page-title a effortless-towns:PageTexts ;
     erb:key "stop-page-title" ;
     effortless-towns:pageTextId "stop-page-title" ;
-    effortless-towns:text "Effortless Towns: {stop}" .
+    effortless-towns:text "Open World Editor: {stop}" .
 
 effortless-towns:stop-graph-label a effortless-towns:PageTexts ;
     erb:key "stop-graph-label" ;
     effortless-towns:pageTextId "stop-graph-label" ;
-    effortless-towns:text "The town's graph, always in view" .
+    effortless-towns:text "The world's graph, always in view" .
+
+effortless-towns:stop-panel-label a effortless-towns:PageTexts ;
+    erb:key "stop-panel-label" ;
+    effortless-towns:pageTextId "stop-panel-label" ;
+    effortless-towns:text "The world: its versions, who is in it, and the rules it runs" .
 
 effortless-towns:visualizer-external a effortless-towns:PageTexts ;
     erb:key "visualizer-external" ;
     effortless-towns:pageTextId "visualizer-external" ;
-    effortless-towns:text "This visualizer is hosted outside the platform, and the platform cannot show one yet." .
+    effortless-towns:text "This visualizer is hosted outside the platform, and the catalog states no address of its page (has page) yet, so there is nothing to show." .
+
+effortless-towns:visualizer-hosted-hint a effortless-towns:PageTexts ;
+    erb:key "visualizer-hosted-hint" ;
+    effortless-towns:pageTextId "visualizer-hosted-hint" ;
+    effortless-towns:text "Hosted outside the platform, at {origin}: shown in a frame of this page, which is its only connection to the world (the facts come to it, and its changes go through this page)." .
+
+effortless-towns:line-views-label a effortless-towns:PageTexts ;
+    erb:key "line-views-label" ;
+    effortless-towns:pageTextId "line-views-label" ;
+    effortless-towns:text "The views of this world:" .
+
+effortless-towns:line-add a effortless-towns:PageTexts ;
+    erb:key "line-add" ;
+    effortless-towns:pageTextId "line-add" ;
+    effortless-towns:text "Add a view" .
+
+effortless-towns:line-add-hint a effortless-towns:PageTexts ;
+    erb:key "line-add-hint" ;
+    effortless-towns:pageTextId "line-add-hint" ;
+    effortless-towns:text "Add a view to this world: every visualizer of the platform's catalog this world does not show yet" .
+
+effortless-towns:line-add-title a effortless-towns:PageTexts ;
+    erb:key "line-add-title" ;
+    effortless-towns:pageTextId "line-add-title" ;
+    effortless-towns:text "Views this world does not show yet" .
+
+effortless-towns:line-add-none a effortless-towns:PageTexts ;
+    erb:key "line-add-none" ;
+    effortless-towns:pageTextId "line-add-none" ;
+    effortless-towns:text "This world shows every visualizer of the catalog." .
+
+effortless-towns:line-add-reads a effortless-towns:PageTexts ;
+    erb:key "line-add-reads" ;
+    effortless-towns:pageTextId "line-add-reads" ;
+    effortless-towns:text "reads {reads}; writes {writes}" .
+
+effortless-towns:line-add-unsaid a effortless-towns:PageTexts ;
+    erb:key "line-add-unsaid" ;
+    effortless-towns:pageTextId "line-add-unsaid" ;
+    effortless-towns:text "says nothing of what it reads" .
+
+effortless-towns:line-view-menu a effortless-towns:PageTexts ;
+    erb:key "line-view-menu" ;
+    effortless-towns:pageTextId "line-view-menu" ;
+    effortless-towns:text "Move or remove this view" .
+
+effortless-towns:line-view-left a effortless-towns:PageTexts ;
+    erb:key "line-view-left" ;
+    effortless-towns:pageTextId "line-view-left" ;
+    effortless-towns:text "Move left" .
+
+effortless-towns:line-view-right a effortless-towns:PageTexts ;
+    erb:key "line-view-right" ;
+    effortless-towns:pageTextId "line-view-right" ;
+    effortless-towns:text "Move right" .
+
+effortless-towns:line-view-remove a effortless-towns:PageTexts ;
+    erb:key "line-view-remove" ;
+    effortless-towns:pageTextId "line-view-remove" ;
+    effortless-towns:text "Remove from this world" .
+
+effortless-towns:line-view-last a effortless-towns:PageTexts ;
+    erb:key "line-view-last" ;
+    effortless-towns:pageTextId "line-view-last" ;
+    effortless-towns:text "A world is shown in at least one view." .
+
+effortless-towns:view-missing a effortless-towns:PageTexts ;
+    erb:key "view-missing" ;
+    effortless-towns:pageTextId "view-missing" ;
+    effortless-towns:text "This world names the view {id}, and the platform's catalog has no visualizer of that name: it is carried with the world, and shown once the catalog has one." .
+
+effortless-towns:view-not-shown a effortless-towns:PageTexts ;
+    erb:key "view-not-shown" ;
+    effortless-towns:pageTextId "view-not-shown" ;
+    effortless-towns:text "This world is not shown in the view {id}: pick one of its views in the line, or add one with its +." .
+
+effortless-towns:bar-administration a effortless-towns:PageTexts ;
+    erb:key "bar-administration" ;
+    effortless-towns:pageTextId "bar-administration" ;
+    effortless-towns:text "Administration" .
+
+effortless-towns:bar-administration-hint a effortless-towns:PageTexts ;
+    erb:key "bar-administration-hint" ;
+    effortless-towns:pageTextId "bar-administration-hint" ;
+    effortless-towns:text "The Platform: the platform's own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone." .
+
+effortless-towns:administration-admins-only a effortless-towns:PageTexts ;
+    erb:key "administration-admins-only" ;
+    effortless-towns:pageTextId "administration-admins-only" ;
+    effortless-towns:text "Administration is for administrators." .
 
 effortless-towns:stop-maximize a effortless-towns:PageTexts ;
     erb:key "stop-maximize" ;
@@ -27051,7 +27146,7 @@ effortless-towns:stop-discuss-send a effortless-towns:PageTexts ;
 effortless-towns:stop-discuss-working a effortless-towns:PageTexts ;
     erb:key "stop-discuss-working" ;
     effortless-towns:pageTextId "stop-discuss-working" ;
-    effortless-towns:text "Changing the town…" .
+    effortless-towns:text "Changing the world…" .
 
 effortless-towns:stop-discuss-changed a effortless-towns:PageTexts ;
     erb:key "stop-discuss-changed" ;
@@ -27071,7 +27166,7 @@ effortless-towns:stop-discuss-you a effortless-towns:PageTexts ;
 effortless-towns:stop-discuss-bot a effortless-towns:PageTexts ;
     erb:key "stop-discuss-bot" ;
     effortless-towns:pageTextId "stop-discuss-bot" ;
-    effortless-towns:text "The town" .
+    effortless-towns:text "The world" .
 
 effortless-towns:chat-open a effortless-towns:PageTexts ;
     erb:key "chat-open" ;
@@ -27126,7 +27221,7 @@ effortless-towns:stop-owl-apply-hint a effortless-towns:PageTexts ;
 effortless-towns:stop-owl-shacl-hint a effortless-towns:PageTexts ;
     erb:key "stop-owl-shacl-hint" ;
     effortless-towns:pageTextId "stop-owl-shacl-hint" ;
-    effortless-towns:text "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read." .
+    effortless-towns:text "The checks the build writes from the world's model. A shape checks the data in hand; it cannot say what follows, so it is only read." .
 
 effortless-towns:stop-linkml-schema a effortless-towns:PageTexts ;
     erb:key "stop-linkml-schema" ;
@@ -27151,7 +27246,7 @@ effortless-towns:stop-linkml-hint a effortless-towns:PageTexts ;
 effortless-towns:bar-blank-hint a effortless-towns:PageTexts ;
     erb:key "bar-blank-hint" ;
     effortless-towns:pageTextId "bar-blank-hint" ;
-    effortless-towns:text "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save." .
+    effortless-towns:text "Switch every fact and every rule off, to build the world up from nothing. Nothing is removed, and nothing is saved until you save." .
 
 effortless-towns:bar-blank-done a effortless-towns:PageTexts ;
     erb:key "bar-blank-done" ;
@@ -27176,7 +27271,7 @@ effortless-towns:bar-save-list-derived a effortless-towns:PageTexts ;
 effortless-towns:PageTexts-town-reset-done a effortless-towns:PageTexts ;
     erb:key "town-reset-done" ;
     effortless-towns:pageTextId "town-reset-done" ;
-    effortless-towns:text "The town is {town} again: unsaved, so Undo takes it back." .
+    effortless-towns:text "The world is {town} again: unsaved, so Undo takes it back." .
 
 effortless-towns:versions-pull a effortless-towns:PageTexts ;
     erb:key "versions-pull" ;
@@ -27186,7 +27281,7 @@ effortless-towns:versions-pull a effortless-towns:PageTexts ;
 effortless-towns:versions-pull-hint a effortless-towns:PageTexts ;
     erb:key "versions-pull-hint" ;
     effortless-towns:pageTextId "versions-pull-hint" ;
-    effortless-towns:text "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's town as it is. The result is unsaved." .
+    effortless-towns:text "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's world as it is. The result is unsaved." .
 
 effortless-towns:versions-switch-hint a effortless-towns:PageTexts ;
     erb:key "versions-switch-hint" ;
@@ -27206,7 +27301,7 @@ effortless-towns:versions-pull-none a effortless-towns:PageTexts ;
 effortless-towns:versions-pull-people a effortless-towns:PageTexts ;
     erb:key "versions-pull-people" ;
     effortless-towns:pageTextId "versions-pull-people" ;
-    effortless-towns:text "People: whoever v{number} has in the town joins" .
+    effortless-towns:text "People: whoever v{number} has in the world joins" .
 
 effortless-towns:versions-pull-title a effortless-towns:PageTexts ;
     erb:key "versions-pull-title" ;
@@ -27226,7 +27321,7 @@ effortless-towns:versions-pull-kinds-hint a effortless-towns:PageTexts ;
 effortless-towns:towns-title a effortless-towns:PageTexts ;
     erb:key "towns-title" ;
     effortless-towns:pageTextId "towns-title" ;
-    effortless-towns:text "{town}: your town through time" .
+    effortless-towns:text "{town}: your world through time" .
 
 effortless-towns:towns-intro a effortless-towns:PageTexts ;
     erb:key "towns-intro" ;
@@ -27251,7 +27346,7 @@ effortless-towns:towns-open a effortless-towns:PageTexts ;
 effortless-towns:towns-open-hint a effortless-towns:PageTexts ;
     erb:key "towns-open-hint" ;
     effortless-towns:pageTextId "towns-open-hint" ;
-    effortless-towns:text "Open the town exactly as it was here: its people, facts, rules and settings." .
+    effortless-towns:text "Open the world exactly as it was here: its individuals, facts, rules and settings." .
 
 effortless-towns:towns-here a effortless-towns:PageTexts ;
     erb:key "towns-here" ;
@@ -27261,7 +27356,7 @@ effortless-towns:towns-here a effortless-towns:PageTexts ;
 effortless-towns:towns-here-hint a effortless-towns:PageTexts ;
     erb:key "towns-here-hint" ;
     effortless-towns:pageTextId "towns-here-hint" ;
-    effortless-towns:text "The town is on this snapshot now." .
+    effortless-towns:text "The world is on this snapshot now." .
 
 effortless-towns:towns-original a effortless-towns:PageTexts ;
     erb:key "towns-original" ;
@@ -27316,17 +27411,32 @@ effortless-towns:towns-day-start a effortless-towns:PageTexts ;
 effortless-towns:towns-people a effortless-towns:PageTexts ;
     erb:key "towns-people" ;
     effortless-towns:pageTextId "towns-people" ;
-    effortless-towns:text "{count} in town" .
+    effortless-towns:text "{count} {in}" .
 
 effortless-towns:towns-people-one a effortless-towns:PageTexts ;
     erb:key "towns-people-one" ;
     effortless-towns:pageTextId "towns-people-one" ;
-    effortless-towns:text "1 in town" .
+    effortless-towns:text "1 {in}" .
 
 effortless-towns:towns-people-none a effortless-towns:PageTexts ;
     erb:key "towns-people-none" ;
     effortless-towns:pageTextId "towns-people-none" ;
-    effortless-towns:text "Nobody in town" .
+    effortless-towns:text "Nobody {in}" .
+
+effortless-towns:world-in-Town a effortless-towns:PageTexts ;
+    erb:key "world-in-Town" ;
+    effortless-towns:pageTextId "world-in-Town" ;
+    effortless-towns:text "in town" .
+
+effortless-towns:world-in-Administration a effortless-towns:PageTexts ;
+    erb:key "world-in-Administration" ;
+    effortless-towns:pageTextId "world-in-Administration" ;
+    effortless-towns:text "in the catalog" .
+
+effortless-towns:world-in-Process a effortless-towns:PageTexts ;
+    erb:key "world-in-Process" ;
+    effortless-towns:pageTextId "world-in-Process" ;
+    effortless-towns:text "in the process" .
 
 effortless-towns:towns-facts a effortless-towns:PageTexts ;
     erb:key "towns-facts" ;
@@ -27426,7 +27536,7 @@ effortless-towns:towns-take-facts a effortless-towns:PageTexts ;
 effortless-towns:towns-take-facts-hint a effortless-towns:PageTexts ;
     erb:key "towns-take-facts-hint" ;
     effortless-towns:pageTextId "towns-take-facts-hint" ;
-    effortless-towns:text "Put this snapshot's facts in the mix: who is in town and what is stated about them." .
+    effortless-towns:text "Put this snapshot's facts in the mix: who is in the world and what is stated about them." .
 
 effortless-towns:towns-mix-title a effortless-towns:PageTexts ;
     erb:key "towns-mix-title" ;
@@ -27446,7 +27556,7 @@ effortless-towns:towns-mix-facts-slot a effortless-towns:PageTexts ;
 effortless-towns:towns-mix-now a effortless-towns:PageTexts ;
     erb:key "towns-mix-now" ;
     effortless-towns:pageTextId "towns-mix-now" ;
-    effortless-towns:text "the town as it is now" .
+    effortless-towns:text "the world as it is now" .
 
 effortless-towns:towns-mix-go a effortless-towns:PageTexts ;
     erb:key "towns-mix-go" ;
@@ -27461,7 +27571,7 @@ effortless-towns:towns-mix-clear a effortless-towns:PageTexts ;
 effortless-towns:towns-mix-hint a effortless-towns:PageTexts ;
     erb:key "towns-mix-hint" ;
     effortless-towns:pageTextId "towns-mix-hint" ;
-    effortless-towns:text "Press Rules on one house and Facts on another. The mix opens as a town that is not saved yet: name it and save it, and it is the next house." .
+    effortless-towns:text "Press Rules on one house and Facts on another. The mix opens as a world that is not saved yet: name it and save it, and it is the next house." .
 
 effortless-towns:towns-mix-nothing a effortless-towns:PageTexts ;
     erb:key "towns-mix-nothing" ;
@@ -27476,7 +27586,7 @@ effortless-towns:towns-mix-done a effortless-towns:PageTexts ;
 effortless-towns:towns-mix-same a effortless-towns:PageTexts ;
     erb:key "towns-mix-same" ;
     effortless-towns:pageTextId "towns-mix-same" ;
-    effortless-towns:text "Nothing changes: the town already says exactly that." .
+    effortless-towns:text "Nothing changes: the world already says exactly that." .
 
 effortless-towns:towns-pending-title a effortless-towns:PageTexts ;
     erb:key "towns-pending-title" ;
@@ -27486,17 +27596,17 @@ effortless-towns:towns-pending-title a effortless-towns:PageTexts ;
 effortless-towns:towns-pending-hint a effortless-towns:PageTexts ;
     erb:key "towns-pending-hint" ;
     effortless-towns:pageTextId "towns-pending-hint" ;
-    effortless-towns:text "{count} changes since v{number}. Name this town and save it: it becomes the next house." .
+    effortless-towns:text "{count} changes since v{number}. Name this world and save it: it becomes the next house." .
 
 effortless-towns:towns-locked a effortless-towns:PageTexts ;
     erb:key "towns-locked" ;
     effortless-towns:pageTextId "towns-locked" ;
-    effortless-towns:text "Save or discard the town that is not saved yet. Then any house can be opened or mixed." .
+    effortless-towns:text "Save or discard the world that is not saved yet. Then any house can be opened or mixed." .
 
 effortless-towns:towns-models-title a effortless-towns:PageTexts ;
     erb:key "towns-models-title" ;
     effortless-towns:pageTextId "towns-models-title" ;
-    effortless-towns:text "A new town, from a template" .
+    effortless-towns:text "A new world, from a template" .
 
 effortless-towns:towns-models-hint a effortless-towns:PageTexts ;
     erb:key "towns-models-hint" ;
@@ -27516,7 +27626,7 @@ effortless-towns:towns-more a effortless-towns:PageTexts ;
 effortless-towns:towns-see-town a effortless-towns:PageTexts ;
     erb:key "towns-see-town" ;
     effortless-towns:pageTextId "towns-see-town" ;
-    effortless-towns:text "Back to the town" .
+    effortless-towns:text "Back to the world" .
 
 effortless-towns:towns-link a effortless-towns:PageTexts ;
     erb:key "towns-link" ;
@@ -27551,12 +27661,12 @@ effortless-towns:towns-saved a effortless-towns:PageTexts ;
 effortless-towns:towns-add a effortless-towns:PageTexts ;
     erb:key "towns-add" ;
     effortless-towns:pageTextId "towns-add" ;
-    effortless-towns:text "Design a new town from a template" .
+    effortless-towns:text "Design a new world from a template" .
 
 effortless-towns:brand-home-towns a effortless-towns:PageTexts ;
     erb:key "brand-home-towns" ;
     effortless-towns:pageTextId "brand-home-towns" ;
-    effortless-towns:text "Back to your town designs, to open another or to mix two" .
+    effortless-towns:text "Back to your worlds, to open another or to mix two" .
 
 effortless-towns:towns-engine a effortless-towns:PageTexts ;
     erb:key "towns-engine" ;
@@ -27566,7 +27676,7 @@ effortless-towns:towns-engine a effortless-towns:PageTexts ;
 effortless-towns:towns-engine-hint a effortless-towns:PageTexts ;
     erb:key "towns-engine-hint" ;
     effortless-towns:pageTextId "towns-engine-hint" ;
-    effortless-towns:text "The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one." .
+    effortless-towns:text "The engine that computes this world when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one." .
 
 effortless-towns:towns-engine-now a effortless-towns:PageTexts ;
     erb:key "towns-engine-now" ;
@@ -27576,17 +27686,17 @@ effortless-towns:towns-engine-now a effortless-towns:PageTexts ;
 effortless-towns:settings-engine-hint a effortless-towns:PageTexts ;
     erb:key "settings-engine-hint" ;
     effortless-towns:pageTextId "settings-engine-hint" ;
-    effortless-towns:text "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other." .
+    effortless-towns:text "The engine that computes the world now. Every engine computes the same rulebook: Compare holds them to each other." .
 
 effortless-towns:PageTexts-town-open-title a effortless-towns:PageTexts ;
     erb:key "town-open-title" ;
     effortless-towns:pageTextId "town-open-title" ;
-    effortless-towns:text "Your town design" .
+    effortless-towns:text "Your world" .
 
 effortless-towns:town-open-opening a effortless-towns:PageTexts ;
     erb:key "town-open-opening" ;
     effortless-towns:pageTextId "town-open-opening" ;
-    effortless-towns:text "Opening your design…" .
+    effortless-towns:text "Opening your world…" .
 
 effortless-towns:town-open-kept a effortless-towns:PageTexts ;
     erb:key "town-open-kept" ;
@@ -27596,7 +27706,7 @@ effortless-towns:town-open-kept a effortless-towns:PageTexts ;
 effortless-towns:towns-opening a effortless-towns:PageTexts ;
     erb:key "towns-opening" ;
     effortless-towns:pageTextId "towns-opening" ;
-    effortless-towns:text "Opening v{number}…" .
+    effortless-towns:text "Opening v{number} of your world…" .
 
 effortless-towns:towns-opening-mix a effortless-towns:PageTexts ;
     erb:key "towns-opening-mix" ;
@@ -27606,17 +27716,17 @@ effortless-towns:towns-opening-mix a effortless-towns:PageTexts ;
 effortless-towns:towns-opening-template a effortless-towns:PageTexts ;
     erb:key "towns-opening-template" ;
     effortless-towns:pageTextId "towns-opening-template" ;
-    effortless-towns:text "Starting from {label}…" .
+    effortless-towns:text "Preparing a new world from {label}…" .
 
 effortless-towns:towns-copies-hint a effortless-towns:PageTexts ;
     erb:key "towns-copies-hint" ;
     effortless-towns:pageTextId "towns-copies-hint" ;
-    effortless-towns:text "Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it." .
+    effortless-towns:text "Your worlds open in an Open World Editor of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that world in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it." .
 
 effortless-towns:home-your-towns a effortless-towns:PageTexts ;
     erb:key "home-your-towns" ;
     effortless-towns:pageTextId "home-your-towns" ;
-    effortless-towns:text "Your town designs" .
+    effortless-towns:text "Your worlds" .
 
 effortless-towns:home-signed-in a effortless-towns:PageTexts ;
     erb:key "home-signed-in" ;
@@ -27636,7 +27746,7 @@ effortless-towns:home-join-title a effortless-towns:PageTexts ;
 effortless-towns:home-join-hint a effortless-towns:PageTexts ;
     erb:key "home-join-hint" ;
     effortless-towns:pageTextId "home-join-hint" ;
-    effortless-towns:text "Type your email to start designing a town of your own." .
+    effortless-towns:text "Type your email to start designing a world of your own." .
 
 effortless-towns:home-join-go a effortless-towns:PageTexts ;
     erb:key "home-join-go" ;
@@ -27651,7 +27761,7 @@ effortless-towns:home-join-done a effortless-towns:PageTexts ;
 effortless-towns:landing-title a effortless-towns:PageTexts ;
     erb:key "landing-title" ;
     effortless-towns:pageTextId "landing-title" ;
-    effortless-towns:text "Design a town, and watch the ontology work out the rest" .
+    effortless-towns:text "Design a world, and watch the ontology work out the rest" .
 
 effortless-towns:landing-lead a effortless-towns:PageTexts ;
     erb:key "landing-lead" ;
@@ -27661,7 +27771,7 @@ effortless-towns:landing-lead a effortless-towns:PageTexts ;
 effortless-towns:landing-sign-in a effortless-towns:PageTexts ;
     erb:key "landing-sign-in" ;
     effortless-towns:pageTextId "landing-sign-in" ;
-    effortless-towns:text "Sign in to design a town of your own" .
+    effortless-towns:text "Sign in to design a world of your own" .
 
 effortless-towns:landing-video-title a effortless-towns:PageTexts ;
     erb:key "landing-video-title" ;
@@ -27721,7 +27831,7 @@ effortless-towns:landing-nav-how a effortless-towns:PageTexts ;
 effortless-towns:landing-nav-forms a effortless-towns:PageTexts ;
     erb:key "landing-nav-forms" ;
     effortless-towns:pageTextId "landing-nav-forms" ;
-    effortless-towns:text "Ten forms" .
+    effortless-towns:text "Any view" .
 
 effortless-towns:landing-nav-limits a effortless-towns:PageTexts ;
     erb:key "landing-nav-limits" ;
@@ -27736,7 +27846,7 @@ effortless-towns:landing-nav-films a effortless-towns:PageTexts ;
 effortless-towns:landing-cta a effortless-towns:PageTexts ;
     erb:key "landing-cta" ;
     effortless-towns:pageTextId "landing-cta" ;
-    effortless-towns:text "Sign in and design a town" .
+    effortless-towns:text "Sign in and design a world" .
 
 effortless-towns:landing-credit a effortless-towns:PageTexts ;
     erb:key "landing-credit" ;
@@ -27781,7 +27891,7 @@ effortless-towns:landing-for-2-body a effortless-towns:PageTexts ;
 effortless-towns:landing-how-title a effortless-towns:PageTexts ;
     erb:key "landing-how-title" ;
     effortless-towns:pageTextId "landing-how-title" ;
-    effortless-towns:text "How to design a town" .
+    effortless-towns:text "How to design a world" .
 
 effortless-towns:landing-how-lead a effortless-towns:PageTexts ;
     erb:key "landing-how-lead" ;
@@ -27791,17 +27901,17 @@ effortless-towns:landing-how-lead a effortless-towns:PageTexts ;
 effortless-towns:landing-step-1-title a effortless-towns:PageTexts ;
     erb:key "landing-step-1-title" ;
     effortless-towns:pageTextId "landing-step-1-title" ;
-    effortless-towns:text "Start a town" .
+    effortless-towns:text "Start a world" .
 
 effortless-towns:landing-step-1-body a effortless-towns:PageTexts ;
     erb:key "landing-step-1-body" ;
     effortless-towns:pageTextId "landing-step-1-body" ;
-    effortless-towns:text "Sign in and start a town from a template: a full town, a few people, or an empty street. Your towns are yours: nobody else sees them." .
+    effortless-towns:text "Sign in and start a world from a template: a town, a garage, a fair, a railway, a process, or an empty street. Your worlds are yours: nobody else sees them." .
 
 effortless-towns:landing-step-1-expert a effortless-towns:PageTexts ;
     erb:key "landing-step-1-expert" ;
     effortless-towns:pageTextId "landing-step-1-expert" ;
-    effortless-towns:text "Each town is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both." .
+    effortless-towns:text "Each world is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both." .
 
 effortless-towns:landing-step-1-picture a effortless-towns:PageTexts ;
     erb:key "landing-step-1-picture" ;
@@ -27816,7 +27926,7 @@ effortless-towns:landing-step-2-title a effortless-towns:PageTexts ;
 effortless-towns:landing-step-2-body a effortless-towns:PageTexts ;
     erb:key "landing-step-2-body" ;
     effortless-towns:pageTextId "landing-step-2-body" ;
-    effortless-towns:text "Press the + on the town's graph and pick who moves in. Schools and other buildings are places, and the street builds a house for whoever needs one." .
+    effortless-towns:text "Press the + on the world's graph and pick who moves in. In a town, schools and other buildings are places, and the street builds a house for whoever needs one." .
 
 effortless-towns:landing-step-2-expert a effortless-towns:PageTexts ;
     erb:key "landing-step-2-expert" ;
@@ -27871,7 +27981,7 @@ effortless-towns:landing-step-5-body a effortless-towns:PageTexts ;
 effortless-towns:landing-step-5-expert a effortless-towns:PageTexts ;
     erb:key "landing-step-5-expert" ;
     effortless-towns:pageTextId "landing-step-5-expert" ;
-    effortless-towns:text "Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The town is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends." .
+    effortless-towns:text "Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The world is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends." .
 
 effortless-towns:landing-step-6-title a effortless-towns:PageTexts ;
     erb:key "landing-step-6-title" ;
@@ -27931,7 +28041,7 @@ effortless-towns:landing-step-9-title a effortless-towns:PageTexts ;
 effortless-towns:landing-step-9-body a effortless-towns:PageTexts ;
     erb:key "landing-step-9-body" ;
     effortless-towns:pageTextId "landing-step-9-body" ;
-    effortless-towns:text "Every save is a house on your town's street. Open any house to go back to it. Drop one house on another to bring its facts into the other's rules, and see what changes. Undo and redo go change by change." .
+    effortless-towns:text "Every save is a house on your world's street. Open any house to go back to it. Drop one house on another to bring its facts into the other's rules, and see what changes. Undo and redo go change by change." .
 
 effortless-towns:landing-step-9-expert a effortless-towns:PageTexts ;
     erb:key "landing-step-9-expert" ;
@@ -27946,7 +28056,7 @@ effortless-towns:landing-step-10-title a effortless-towns:PageTexts ;
 effortless-towns:landing-step-10-body a effortless-towns:PageTexts ;
     erb:key "landing-step-10-body" ;
     effortless-towns:pageTextId "landing-step-10-body" ;
-    effortless-towns:text "Discuss is a conversation that changes the town for you: \"add a sister for Donny\", \"make friendship go both ways\", \"a school is big at five students\". Whatever it does is undone like any other change." .
+    effortless-towns:text "Discuss is a conversation that changes the world for you: \"add a sister for Donny\", \"make friendship go both ways\", \"a school is big at five students\". Whatever it does is undone like any other change." .
 
 effortless-towns:landing-step-10-expert a effortless-towns:PageTexts ;
     erb:key "landing-step-10-expert" ;
@@ -27956,12 +28066,12 @@ effortless-towns:landing-step-10-expert a effortless-towns:PageTexts ;
 effortless-towns:landing-forms-title a effortless-towns:PageTexts ;
     erb:key "landing-forms-title" ;
     effortless-towns:pageTextId "landing-forms-title" ;
-    effortless-towns:text "One model, ten forms" .
+    effortless-towns:text "One model, any view" .
 
 effortless-towns:landing-forms-lead a effortless-towns:PageTexts ;
     erb:key "landing-forms-lead" ;
     effortless-towns:pageTextId "landing-forms-lead" ;
-    effortless-towns:text "Inside a town, a line of ten stops shows the same model in one more form each time, with the town's graph beside it. Change it in any form and every other form has the change." .
+    effortless-towns:text "Inside a world, a row of views shows the same model in one more form each time, with the world's graph beside it, and the + after the last adds any other view. Change it in any form and every other form has the change." .
 
 effortless-towns:landing-forms-expert a effortless-towns:PageTexts ;
     erb:key "landing-forms-expert" ;
@@ -27991,7 +28101,7 @@ effortless-towns:landing-limit-2 a effortless-towns:PageTexts ;
 effortless-towns:landing-limit-3 a effortless-towns:PageTexts ;
     erb:key "landing-limit-3" ;
     effortless-towns:pageTextId "landing-limit-3" ;
-    effortless-towns:text "Rules run a fixed number of rounds (three), and the town says whenever that was not enough." .
+    effortless-towns:text "Rules run a fixed number of rounds (three), and the world says whenever that was not enough." .
 
 effortless-towns:landing-limit-4 a effortless-towns:PageTexts ;
     erb:key "landing-limit-4" ;
@@ -28006,17 +28116,17 @@ effortless-towns:landing-limit-5 a effortless-towns:PageTexts ;
 effortless-towns:landing-limit-6 a effortless-towns:PageTexts ;
     erb:key "landing-limit-6" ;
     effortless-towns:pageTextId "landing-limit-6" ;
-    effortless-towns:text "Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the town." .
+    effortless-towns:text "Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the world." .
 
 effortless-towns:landing-films-lead a effortless-towns:PageTexts ;
     erb:key "landing-films-lead" ;
     effortless-towns:pageTextId "landing-films-lead" ;
-    effortless-towns:text "The town explained on film, and the shorts that show one idea each." .
+    effortless-towns:text "The platform explained on film, and the shorts that show one idea each." .
 
 effortless-towns:home-new-town a effortless-towns:PageTexts ;
     erb:key "home-new-town" ;
     effortless-towns:pageTextId "home-new-town" ;
-    effortless-towns:text "Design a new town from a template" .
+    effortless-towns:text "Design a new world from a template" .
 
 effortless-towns:home-templates-title a effortless-towns:PageTexts ;
     erb:key "home-templates-title" ;
@@ -28056,7 +28166,7 @@ effortless-towns:home-town-from-file a effortless-towns:PageTexts ;
 effortless-towns:home-town-carried a effortless-towns:PageTexts ;
     erb:key "home-town-carried" ;
     effortless-towns:pageTextId "home-town-carried" ;
-    effortless-towns:text "It brought {count} thing(s) this platform does not model ({names}): kept with the town, switched off." .
+    effortless-towns:text "It brought {count} thing(s) this platform does not model ({names}): kept with the world, switched off." .
 
 effortless-towns:home-house-file a effortless-towns:PageTexts ;
     erb:key "home-house-file" ;
@@ -28066,7 +28176,7 @@ effortless-towns:home-house-file a effortless-towns:PageTexts ;
 effortless-towns:home-template-default a effortless-towns:PageTexts ;
     erb:key "home-template-default" ;
     effortless-towns:pageTextId "home-template-default" ;
-    effortless-towns:text "The town a new person starts with" .
+    effortless-towns:text "The world a new person starts with" .
 
 effortless-towns:home-template-random a effortless-towns:PageTexts ;
     erb:key "home-template-random" ;
@@ -28106,7 +28216,7 @@ effortless-towns:home-town-rename a effortless-towns:PageTexts ;
 effortless-towns:home-intro a effortless-towns:PageTexts ;
     erb:key "home-intro" ;
     effortless-towns:pageTextId "home-intro" ;
-    effortless-towns:text "Each town you design is a street of houses: every Save is a house, the whole design as it was at that moment. Open a house to carry on designing from there. Or take the rules of one design and the facts of another, and see what happens." .
+    effortless-towns:text "Each world you design is a street of houses: every Save is a house, the whole world as it was at that moment. Open a house to carry on designing from there. Or take the rules of one world and the facts of another, and see what happens." .
 
 effortless-towns:home-open-failed a effortless-towns:PageTexts ;
     erb:key "home-open-failed" ;
@@ -28116,22 +28226,22 @@ effortless-towns:home-open-failed a effortless-towns:PageTexts ;
 effortless-towns:boot-title a effortless-towns:PageTexts ;
     erb:key "boot-title" ;
     effortless-towns:pageTextId "boot-title" ;
-    effortless-towns:text "Getting your town designer ready" .
+    effortless-towns:text "Preparing your Open World Editor" .
 
 effortless-towns:boot-ready a effortless-towns:PageTexts ;
     erb:key "boot-ready" ;
     effortless-towns:pageTextId "boot-ready" ;
-    effortless-towns:text "Your town designer is ready" .
+    effortless-towns:text "Your Open World Editor is ready" .
 
 effortless-towns:boot-failed a effortless-towns:PageTexts ;
     erb:key "boot-failed" ;
     effortless-towns:pageTextId "boot-failed" ;
-    effortless-towns:text "Your town designer could not start: {reason}" .
+    effortless-towns:text "Your Open World Editor could not start: {reason}" .
 
 effortless-towns:boot-step-moving-in a effortless-towns:PageTexts ;
     erb:key "boot-step-moving-in" ;
     effortless-towns:pageTextId "boot-step-moving-in" ;
-    effortless-towns:text "Moving everyone in" .
+    effortless-towns:text "Opening the world in its views" .
 
 effortless-towns:boot-show a effortless-towns:PageTexts ;
     erb:key "boot-show" ;
@@ -28146,7 +28256,7 @@ effortless-towns:boot-hide a effortless-towns:PageTexts ;
 effortless-towns:boot-off a effortless-towns:PageTexts ;
     erb:key "boot-off" ;
     effortless-towns:pageTextId "boot-off" ;
-    effortless-towns:text "Your town designer is off" .
+    effortless-towns:text "Your Open World Editor is off" .
 
 effortless-towns:boot-start a effortless-towns:PageTexts ;
     erb:key "boot-start" ;
@@ -28181,57 +28291,57 @@ effortless-towns:boot-off-in a effortless-towns:PageTexts ;
 effortless-towns:boot-off-in-hint a effortless-towns:PageTexts ;
     erb:key "boot-off-in-hint" ;
     effortless-towns:pageTextId "boot-off-in-hint" ;
-    effortless-towns:text "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not." .
+    effortless-towns:text "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your Open World Editor is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not." .
 
 effortless-towns:boot-site a effortless-towns:PageTexts ;
     erb:key "boot-site" ;
     effortless-towns:pageTextId "boot-site" ;
-    effortless-towns:text "Your designs open in this site itself" .
+    effortless-towns:text "Your worlds open in this site itself" .
 
 effortless-towns:boot-site-hint a effortless-towns:PageTexts ;
     erb:key "boot-site-hint" ;
     effortless-towns:pageTextId "boot-site-hint" ;
-    effortless-towns:text "As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody." .
+    effortless-towns:text "As an admin, your worlds open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no Open World Editor of your own to start or stop. The newest snapshot of each admin world is a template for everybody." .
 
 effortless-towns:boot-site-no-restart a effortless-towns:PageTexts ;
     erb:key "boot-site-no-restart" ;
     effortless-towns:pageTextId "boot-site-no-restart" ;
-    effortless-towns:text "Your designs open in this site itself: there is no designer of yours to start or stop." .
+    effortless-towns:text "Your worlds open in this site itself: there is no Open World Editor of yours to start or stop." .
 
 effortless-towns:boot-step-ground a effortless-towns:PageTexts ;
     erb:key "boot-step-ground" ;
     effortless-towns:pageTextId "boot-step-ground" ;
-    effortless-towns:text "Breaking ground" .
+    effortless-towns:text "Preparing a place for your worlds" .
 
 effortless-towns:boot-hint-ground a effortless-towns:PageTexts ;
     erb:key "boot-hint-ground" ;
     effortless-towns:pageTextId "boot-hint-ground" ;
-    effortless-towns:text "A workload of your own is made on Control Plane, the designer’s image is pulled and its container starts." .
+    effortless-towns:text "A workload of your own is made on Control Plane, the Open World Editor’s image is pulled and its container starts." .
 
 effortless-towns:boot-step-foundations a effortless-towns:PageTexts ;
     erb:key "boot-step-foundations" ;
     effortless-towns:pageTextId "boot-step-foundations" ;
-    effortless-towns:text "Laying the foundations" .
+    effortless-towns:text "Loading the world’s facts" .
 
 effortless-towns:boot-hint-foundations a effortless-towns:PageTexts ;
     erb:key "boot-hint-foundations" ;
     effortless-towns:pageTextId "boot-hint-foundations" ;
-    effortless-towns:text "Postgres starts inside your designer, the town’s two databases are loaded, and Postgres works out the whole town once." .
+    effortless-towns:text "Postgres starts inside your Open World Editor, the world’s databases are loaded with its facts, and Postgres works out the whole world once." .
 
 effortless-towns:boot-step-rules a effortless-towns:PageTexts ;
     erb:key "boot-step-rules" ;
     effortless-towns:pageTextId "boot-step-rules" ;
-    effortless-towns:text "Teaching the town its rules" .
+    effortless-towns:text "Teaching the platform the world’s rules" .
 
 effortless-towns:boot-hint-rules a effortless-towns:PageTexts ;
     erb:key "boot-hint-rules" ;
     effortless-towns:pageTextId "boot-hint-rules" ;
-    effortless-towns:text "The generated TypeScript and the OWL and SHACL rules each work out the whole town once, so every engine is warm." .
+    effortless-towns:text "The generated TypeScript and the OWL and SHACL rules each work out the whole world once from its rules, so every engine is warm." .
 
 effortless-towns:boot-step-tools a effortless-towns:PageTexts ;
     erb:key "boot-step-tools" ;
     effortless-towns:pageTextId "boot-step-tools" ;
-    effortless-towns:text "Putting in the tools" .
+    effortless-towns:text "Setting out the editing tools" .
 
 effortless-towns:boot-hint-tools a effortless-towns:PageTexts ;
     erb:key "boot-hint-tools" ;
@@ -28241,7 +28351,7 @@ effortless-towns:boot-hint-tools a effortless-towns:PageTexts ;
 effortless-towns:boot-hint-moving-in a effortless-towns:PageTexts ;
     erb:key "boot-hint-moving-in" ;
     effortless-towns:pageTextId "boot-hint-moving-in" ;
-    effortless-towns:text "The street is worked out: who lives where, who goes to which school and how." .
+    effortless-towns:text "The world is worked out into its views: what each visualizer draws, and the graph beside it." .
 
 effortless-towns:boot-part-editors a effortless-towns:PageTexts ;
     erb:key "boot-part-editors" ;
@@ -28261,12 +28371,12 @@ effortless-towns:boot-part-docs a effortless-towns:PageTexts ;
 effortless-towns:boot-part-street a effortless-towns:PageTexts ;
     erb:key "boot-part-street" ;
     effortless-towns:pageTextId "boot-part-street" ;
-    effortless-towns:text "the street" .
+    effortless-towns:text "the world’s views" .
 
 effortless-towns:home-in-engine a effortless-towns:PageTexts ;
     erb:key "home-in-engine" ;
     effortless-towns:pageTextId "home-in-engine" ;
-    effortless-towns:text "Open in your designer now" .
+    effortless-towns:text "Open in your editor now" .
 
 effortless-towns:home-in-engine-unsaved a effortless-towns:PageTexts ;
     erb:key "home-in-engine-unsaved" ;
@@ -28321,7 +28431,7 @@ effortless-towns:home-drop-title a effortless-towns:PageTexts ;
 effortless-towns:home-drop-intro a effortless-towns:PageTexts ;
     erb:key "home-drop-intro" ;
     effortless-towns:pageTextId "home-drop-intro" ;
-    effortless-towns:text "The town will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it." .
+    effortless-towns:text "The world will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it." .
 
 effortless-towns:home-drop-people a effortless-towns:PageTexts ;
     erb:key "home-drop-people" ;
@@ -28461,7 +28571,7 @@ effortless-towns:home-house-deleted a effortless-towns:PageTexts ;
 effortless-towns:editor-heading-tables a effortless-towns:PageTexts ;
     erb:key "editor-heading-tables" ;
     effortless-towns:pageTextId "editor-heading-tables" ;
-    effortless-towns:text "The rulebook editor, on the town's tables" .
+    effortless-towns:text "The rulebook editor, on the world's tables" .
 
 effortless-towns:file-taken-tables a effortless-towns:PageTexts ;
     erb:key "file-taken-tables" ;
@@ -28491,12 +28601,12 @@ effortless-towns:file-tables-refused a effortless-towns:PageTexts ;
 effortless-towns:jsonfile-heading-tables a effortless-towns:PageTexts ;
     erb:key "jsonfile-heading-tables" ;
     effortless-towns:pageTextId "jsonfile-heading-tables" ;
-    effortless-towns:text "The town's tables, as the build wrote them from version 1" .
+    effortless-towns:text "The world's tables, as the build wrote them from version 1" .
 
 effortless-towns:jsonfile-heading-tables-live a effortless-towns:PageTexts ;
     erb:key "jsonfile-heading-tables-live" ;
     effortless-towns:pageTextId "jsonfile-heading-tables-live" ;
-    effortless-towns:text "The town's tables, written from the rows here" .
+    effortless-towns:text "The world's tables, written from the rows here" .
 
 effortless-towns:clock-title a effortless-towns:PageTexts ;
     erb:key "clock-title" ;
@@ -41560,7 +41670,7 @@ effortless-towns:street a effortless-towns:Stops ;
     effortless-towns:number 1 ;
     effortless-towns:label "Street" ;
     effortless-towns:chipLabel "Street" ;
-    effortless-towns:shows "A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts." ;
+    effortless-towns:shows "The world as a picture, one tab for each visualizer of its type: the Street draws a town (who lives where, who goes to school), the Workflow a process (its steps in order)." ;
     effortless-towns:adds "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself." ;
     effortless-towns:editorPath "/v2/street/" ;
     effortless-towns:form "tables" .
@@ -42034,7 +42144,7 @@ effortless-towns:brake-job a effortless-towns:TownTemplates ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
     effortless-towns:sortOrder 9 ;
-    effortless-towns:worldType "Town" .
+    effortless-towns:worldType "Process" .
 
 effortless-towns:family-fair a effortless-towns:TownTemplates ;
     erb:key "family-fair" ;
@@ -42067,6 +42177,28 @@ effortless-towns:corner-kitchen a effortless-towns:TownTemplates ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
     effortless-towns:sortOrder 12 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:linden-family a effortless-towns:TownTemplates ;
+    erb:key "linden-family" ;
+    effortless-towns:townTemplateId "linden-family" ;
+    effortless-towns:label "The Linden Family" ;
+    effortless-towns:description "Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town's conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "linden-family.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 13 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:town-hall a effortless-towns:TownTemplates ;
+    erb:key "town-hall" ;
+    effortless-towns:townTemplateId "town-hall" ;
+    effortless-towns:label "Town Hall" ;
+    effortless-towns:description "Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "town-hall.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 14 ;
     effortless-towns:worldType "Town" .
 
 # === Individuals: TownTexts ===
@@ -42134,7 +42266,7 @@ effortless-towns:TownTexts-version-label a effortless-towns:TownTexts ;
 effortless-towns:world-title a effortless-towns:TownTexts ;
     erb:key "world-title" ;
     effortless-towns:townTextId "world-title" ;
-    effortless-towns:text "The town" .
+    effortless-towns:text "The world" .
 
 effortless-towns:rules-title a effortless-towns:TownTexts ;
     erb:key "rules-title" ;
@@ -42311,6 +42443,21 @@ effortless-towns:add-fact-placeholder a effortless-towns:TownTexts ;
     effortless-towns:townTextId "add-fact-placeholder" ;
     effortless-towns:text "who, or what value" .
 
+effortless-towns:link-plus-title a effortless-towns:TownTexts ;
+    erb:key "link-plus-title" ;
+    effortless-towns:townTextId "link-plus-title" ;
+    effortless-towns:text "State one more: {wording} …" .
+
+effortless-towns:fact-pop-title a effortless-towns:TownTexts ;
+    erb:key "fact-pop-title" ;
+    effortless-towns:townTextId "fact-pop-title" ;
+    effortless-towns:text "State a fact" .
+
+effortless-towns:notes-unknown a effortless-towns:TownTexts ;
+    erb:key "notes-unknown" ;
+    effortless-towns:townTextId "notes-unknown" ;
+    effortless-towns:text "Not known yet" .
+
 effortless-towns:add-fact-button a effortless-towns:TownTexts ;
     erb:key "add-fact-button" ;
     effortless-towns:townTextId "add-fact-button" ;
@@ -42374,7 +42521,7 @@ effortless-towns:TownTexts-remove a effortless-towns:TownTexts ;
 effortless-towns:remove-person a effortless-towns:TownTexts ;
     erb:key "remove-person" ;
     effortless-towns:townTextId "remove-person" ;
-    effortless-towns:text "Leave town" .
+    effortless-towns:text "Leave the world" .
 
 effortless-towns:close a effortless-towns:TownTexts ;
     erb:key "close" ;
@@ -42389,7 +42536,7 @@ effortless-towns:add-row a effortless-towns:TownTexts ;
 effortless-towns:relationships-hint a effortless-towns:TownTexts ;
     erb:key "relationships-hint" ;
     effortless-towns:townTextId "relationships-hint" ;
-    effortless-towns:text "Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once." .
+    effortless-towns:text "Every link of the world and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once." .
 
 effortless-towns:model-hint a effortless-towns:TownTexts ;
     erb:key "model-hint" ;
@@ -42489,7 +42636,7 @@ effortless-towns:import-stale-linkml a effortless-towns:TownTexts ;
 effortless-towns:aria-views a effortless-towns:TownTexts ;
     erb:key "aria-views" ;
     effortless-towns:townTextId "aria-views" ;
-    effortless-towns:text "Views of the town" .
+    effortless-towns:text "Views of the world" .
 
 effortless-towns:aria-tabs a effortless-towns:TownTexts ;
     erb:key "aria-tabs" ;
@@ -42499,12 +42646,12 @@ effortless-towns:aria-tabs a effortless-towns:TownTexts ;
 effortless-towns:aria-town a effortless-towns:TownTexts ;
     erb:key "aria-town" ;
     effortless-towns:townTextId "aria-town" ;
-    effortless-towns:text "The town, its graph and its rules" .
+    effortless-towns:text "The world, its graph and its rules" .
 
 effortless-towns:aria-graph a effortless-towns:TownTexts ;
     erb:key "aria-graph" ;
     effortless-towns:townTextId "aria-graph" ;
-    effortless-towns:text "The town as a graph. {summary}." .
+    effortless-towns:text "The world as a graph. {summary}." .
 
 effortless-towns:TownTexts-key-stated a effortless-towns:TownTexts ;
     erb:key "key-stated" ;
@@ -42549,7 +42696,7 @@ effortless-towns:show-in-graph a effortless-towns:TownTexts ;
 effortless-towns:numbers-title a effortless-towns:TownTexts ;
     erb:key "numbers-title" ;
     effortless-towns:townTextId "numbers-title" ;
-    effortless-towns:text "The town in numbers" .
+    effortless-towns:text "The world in numbers" .
 
 effortless-towns:add-fact-title a effortless-towns:TownTexts ;
     erb:key "add-fact-title" ;
@@ -42604,7 +42751,52 @@ effortless-towns:add-property-button a effortless-towns:TownTexts ;
 effortless-towns:add-property-done a effortless-towns:TownTexts ;
     erb:key "add-property-done" ;
     effortless-towns:townTextId "add-property-done" ;
-    effortless-towns:text "{name} is a property of the town now: every card can state it" .
+    effortless-towns:text "{name} is a property of the world now: every card can state it" .
+
+effortless-towns:add-property-formula a effortless-towns:TownTexts ;
+    erb:key "add-property-formula" ;
+    effortless-towns:townTextId "add-property-formula" ;
+    effortless-towns:text "worked out by a formula" .
+
+effortless-towns:add-property-formula-box a effortless-towns:TownTexts ;
+    erb:key "add-property-formula-box" ;
+    effortless-towns:townTextId "add-property-formula-box" ;
+    effortless-towns:text "=, like {{heightCm}} + 10" .
+
+effortless-towns:add-property-gives a effortless-towns:TownTexts ;
+    erb:key "add-property-gives" ;
+    effortless-towns:townTextId "add-property-gives" ;
+    effortless-towns:text "it gives" .
+
+effortless-towns:add-property-when a effortless-towns:TownTexts ;
+    erb:key "add-property-when" ;
+    effortless-towns:townTextId "add-property-when" ;
+    effortless-towns:text "a date and time" .
+
+effortless-towns:add-property-derived-done a effortless-towns:TownTexts ;
+    erb:key "add-property-derived-done" ;
+    effortless-towns:townTextId "add-property-derived-done" ;
+    effortless-towns:text "{name} is worked out by its formula now, for everybody it applies to" .
+
+effortless-towns:derived-tag a effortless-towns:TownTexts ;
+    erb:key "derived-tag" ;
+    effortless-towns:townTextId "derived-tag" ;
+    effortless-towns:text "worked out" .
+
+effortless-towns:derived-title a effortless-towns:TownTexts ;
+    erb:key "derived-title" ;
+    effortless-towns:townTextId "derived-title" ;
+    effortless-towns:text "Worked out by the formula {formula}: nobody states it" .
+
+effortless-towns:derived-yes a effortless-towns:TownTexts ;
+    erb:key "derived-yes" ;
+    effortless-towns:townTextId "derived-yes" ;
+    effortless-towns:text "yes" .
+
+effortless-towns:derived-no a effortless-towns:TownTexts ;
+    erb:key "derived-no" ;
+    effortless-towns:townTextId "derived-no" ;
+    effortless-towns:text "no" .
 
 effortless-towns:graph-clear a effortless-towns:TownTexts ;
     erb:key "graph-clear" ;
@@ -42624,22 +42816,22 @@ effortless-towns:graph-cleared a effortless-towns:TownTexts ;
 effortless-towns:leave-all a effortless-towns:TownTexts ;
     erb:key "leave-all" ;
     effortless-towns:townTextId "leave-all" ;
-    effortless-towns:text "Everyone leaves town" .
+    effortless-towns:text "Everyone leaves the world" .
 
 effortless-towns:leave-all-title a effortless-towns:TownTexts ;
     erb:key "leave-all-title" ;
     effortless-towns:townTextId "leave-all-title" ;
-    effortless-towns:text "Take everybody out of the town. Undo brings them back." .
+    effortless-towns:text "Take everybody out of the world. Undo brings them back." .
 
 effortless-towns:leave-all-done a effortless-towns:TownTexts ;
     erb:key "leave-all-done" ;
     effortless-towns:townTextId "leave-all-done" ;
-    effortless-towns:text "Everyone has left town" .
+    effortless-towns:text "Everyone has left the world" .
 
 effortless-towns:leave-all-confirm a effortless-towns:TownTexts ;
     erb:key "leave-all-confirm" ;
     effortless-towns:townTextId "leave-all-confirm" ;
-    effortless-towns:text "Take all {count} out of town? Undo brings them back." .
+    effortless-towns:text "Take all {count} out of the world? Undo brings them back." .
 
 effortless-towns:leave-all-yes a effortless-towns:TownTexts ;
     erb:key "leave-all-yes" ;
@@ -42659,7 +42851,7 @@ effortless-towns:join-open a effortless-towns:TownTexts ;
 effortless-towns:join-link-title a effortless-towns:TownTexts ;
     erb:key "join-link-title" ;
     effortless-towns:townTextId "join-link-title" ;
-    effortless-towns:text "Who joins the town, linked from {name}?" .
+    effortless-towns:text "Who joins the world, linked from {name}?" .
 
 effortless-towns:join-none a effortless-towns:TownTexts ;
     erb:key "join-none" ;
@@ -42669,17 +42861,52 @@ effortless-towns:join-none a effortless-towns:TownTexts ;
 effortless-towns:join-title a effortless-towns:TownTexts ;
     erb:key "join-title" ;
     effortless-towns:townTextId "join-title" ;
-    effortless-towns:text "Could join the town: click a portrait to add them" .
+    effortless-towns:text "Could join the world: click a portrait to add them" .
 
 effortless-towns:join-add a effortless-towns:TownTexts ;
     erb:key "join-add" ;
     effortless-towns:townTextId "join-add" ;
-    effortless-towns:text "Add {name} to the town" .
+    effortless-towns:text "Add {name} to the world" .
 
 effortless-towns:join-done a effortless-towns:TownTexts ;
     erb:key "join-done" ;
     effortless-towns:townTextId "join-done" ;
-    effortless-towns:text "{name} has joined the town" .
+    effortless-towns:text "{name} has joined the world" .
+
+effortless-towns:join-new a effortless-towns:TownTexts ;
+    erb:key "join-new" ;
+    effortless-towns:townTextId "join-new" ;
+    effortless-towns:text "Somebody new" .
+
+effortless-towns:join-new-title a effortless-towns:TownTexts ;
+    erb:key "join-new-title" ;
+    effortless-towns:townTextId "join-new-title" ;
+    effortless-towns:text "Add somebody (or something) new by name: with nothing said of it yet it waits among the unknowns until a fact says what it is" .
+
+effortless-towns:join-new-name a effortless-towns:TownTexts ;
+    erb:key "join-new-name" ;
+    effortless-towns:townTextId "join-new-name" ;
+    effortless-towns:text "Its name" .
+
+effortless-towns:join-elsewhere a effortless-towns:TownTexts ;
+    erb:key "join-elsewhere" ;
+    effortless-towns:townTextId "join-elsewhere" ;
+    effortless-towns:text "Other worlds" .
+
+effortless-towns:join-elsewhere-title a effortless-towns:TownTexts ;
+    erb:key "join-elsewhere-title" ;
+    effortless-towns:townTextId "join-elsewhere-title" ;
+    effortless-towns:text "Bring somebody in from another world: the people and spare portraits of every built-in world, to mix and match" .
+
+effortless-towns:join-elsewhere-add a effortless-towns:TownTexts ;
+    erb:key "join-elsewhere-add" ;
+    effortless-towns:townTextId "join-elsewhere-add" ;
+    effortless-towns:text "Bring {name} in from {world}" .
+
+effortless-towns:join-elsewhere-none a effortless-towns:TownTexts ;
+    erb:key "join-elsewhere-none" ;
+    effortless-towns:townTextId "join-elsewhere-none" ;
+    effortless-towns:text "Every portrait of the other worlds is in this one already" .
 
 effortless-towns:portrait-title a effortless-towns:TownTexts ;
     erb:key "portrait-title" ;
@@ -42909,7 +43136,7 @@ effortless-towns:TownTexts-credits-summary a effortless-towns:TownTexts ;
 effortless-towns:credits-note a effortless-towns:TownTexts ;
     erb:key "credits-note" ;
     effortless-towns:townTextId "credits-note" ;
-    effortless-towns:text "The portraits are drawn by the app from the town's own description of each face and place." .
+    effortless-towns:text "The portraits are drawn by the app from the world's own description of each face and place." .
 
 effortless-towns:reset-button a effortless-towns:TownTexts ;
     erb:key "reset-button" ;
@@ -42919,7 +43146,7 @@ effortless-towns:reset-button a effortless-towns:TownTexts ;
 effortless-towns:reset-confirm a effortless-towns:TownTexts ;
     erb:key "reset-confirm" ;
     effortless-towns:townTextId "reset-confirm" ;
-    effortless-towns:text "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too." .
+    effortless-towns:text "Go back to version 1, the world as the repo has it, and delete every later version on this machine? Unsaved changes are lost too." .
 
 effortless-towns:detail-other a effortless-towns:TownTexts ;
     erb:key "detail-other" ;
@@ -43219,7 +43446,7 @@ effortless-towns:setting-BigSchoolMinSize a effortless-towns:TownTexts ;
 effortless-towns:settings-title a effortless-towns:TownTexts ;
     erb:key "settings-title" ;
     effortless-towns:townTextId "settings-title" ;
-    effortless-towns:text "The town's settings: values the rules read, never lines of code" .
+    effortless-towns:text "The world's settings: values the rules read, never lines of code" .
 
 effortless-towns:link-instead a effortless-towns:TownTexts ;
     erb:key "link-instead" ;
@@ -43264,7 +43491,7 @@ effortless-towns:tables-filter a effortless-towns:TownTexts ;
 effortless-towns:tables-own a effortless-towns:TownTexts ;
     erb:key "tables-own" ;
     effortless-towns:townTextId "tables-own" ;
-    effortless-towns:text "The town" .
+    effortless-towns:text "The world" .
 
 effortless-towns:tables-other a effortless-towns:TownTexts ;
     erb:key "tables-other" ;
@@ -43294,12 +43521,12 @@ effortless-towns:pop-help a effortless-towns:TownTexts ;
 effortless-towns:town-open a effortless-towns:TownTexts ;
     erb:key "town-open" ;
     effortless-towns:townTextId "town-open" ;
-    effortless-towns:text "Town v{number}" .
+    effortless-towns:text "World v{number}" .
 
 effortless-towns:TownTexts-town-open-title a effortless-towns:TownTexts ;
     erb:key "town-open-title" ;
     effortless-towns:townTextId "town-open-title" ;
-    effortless-towns:text "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place." .
+    effortless-towns:text "Version {number}{name}. Who is in the world, which rules, relationships and classes it runs, and the versions it can be: all in one place." .
 
 effortless-towns:town-resets-title a effortless-towns:TownTexts ;
     erb:key "town-resets-title" ;
@@ -43314,17 +43541,17 @@ effortless-towns:town-properties-title a effortless-towns:TownTexts ;
 effortless-towns:leave-town a effortless-towns:TownTexts ;
     erb:key "leave-town" ;
     effortless-towns:townTextId "leave-town" ;
-    effortless-towns:text "Leave town: nobody, no properties, no rules" .
+    effortless-towns:text "Leave the world: nobody, no properties, no rules" .
 
 effortless-towns:leave-town-title a effortless-towns:TownTexts ;
     erb:key "leave-town-title" ;
     effortless-towns:townTextId "leave-town-title" ;
-    effortless-towns:text "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back." .
+    effortless-towns:text "Take everybody, every property and every rule out of the world. The facts of a property are kept; tick it again to bring them back. Undo brings everything back." .
 
 effortless-towns:leave-town-done a effortless-towns:TownTexts ;
     erb:key "leave-town-done" ;
     effortless-towns:townTextId "leave-town-done" ;
-    effortless-towns:text "The town is empty: add people, properties and rules back from here" .
+    effortless-towns:text "The world is empty: add people, properties and rules back from here" .
 
 effortless-towns:town-features-note a effortless-towns:TownTexts ;
     erb:key "town-features-note" ;
@@ -43359,12 +43586,12 @@ effortless-towns:town-unsaved-row a effortless-towns:TownTexts ;
 effortless-towns:town-save-hint a effortless-towns:TownTexts ;
     erb:key "town-save-hint" ;
     effortless-towns:townTextId "town-save-hint" ;
-    effortless-towns:text "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws." .
+    effortless-towns:text "Name this world and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and the views it is shown in." .
 
 effortless-towns:town-go-version a effortless-towns:TownTexts ;
     erb:key "town-go-version" ;
     effortless-towns:townTextId "town-go-version" ;
-    effortless-towns:text "Switch to version {number}: exactly that town, with all of its settings." .
+    effortless-towns:text "Switch to version {number}: exactly that world, with all of its settings." .
 
 effortless-towns:town-go-template a effortless-towns:TownTexts ;
     erb:key "town-go-template" ;
@@ -43404,7 +43631,7 @@ effortless-towns:town-pull-hint a effortless-towns:TownTexts ;
 effortless-towns:town-pull-people a effortless-towns:TownTexts ;
     erb:key "town-pull-people" ;
     effortless-towns:townTextId "town-pull-people" ;
-    effortless-towns:text "People: whoever v{number} has in the town joins" .
+    effortless-towns:text "People: whoever v{number} has in the world joins" .
 
 effortless-towns:town-pull-kind a effortless-towns:TownTexts ;
     erb:key "town-pull-kind" ;
@@ -43439,12 +43666,12 @@ effortless-towns:town-avatars-summary a effortless-towns:TownTexts ;
 effortless-towns:town-avatar-add a effortless-towns:TownTexts ;
     erb:key "town-avatar-add" ;
     effortless-towns:townTextId "town-avatar-add" ;
-    effortless-towns:text "Add {name} to the town" .
+    effortless-towns:text "Add {name} to the world" .
 
 effortless-towns:town-avatar-in a effortless-towns:TownTexts ;
     erb:key "town-avatar-in" ;
     effortless-towns:townTextId "town-avatar-in" ;
-    effortless-towns:text "{name} is in the town (leave from the pencil on the card)" .
+    effortless-towns:text "{name} is in the world (leave from the pencil on the card)" .
 
 effortless-towns:town-all-leave a effortless-towns:TownTexts ;
     erb:key "town-all-leave" ;
@@ -43469,7 +43696,7 @@ effortless-towns:town-relationships-title a effortless-towns:TownTexts ;
 effortless-towns:town-defined-title a effortless-towns:TownTexts ;
     erb:key "town-defined-title" ;
     effortless-towns:townTextId "town-defined-title" ;
-    effortless-towns:text "Defined classes (the town works them out, nobody states them)" .
+    effortless-towns:text "Defined classes (the world works them out, nobody states them)" .
 
 effortless-towns:town-defined-town-only a effortless-towns:TownTexts ;
     erb:key "town-defined-town-only" ;
@@ -43514,7 +43741,7 @@ effortless-towns:town-all-versions a effortless-towns:TownTexts ;
 effortless-towns:TownTexts-town-reset-done a effortless-towns:TownTexts ;
     erb:key "town-reset-done" ;
     effortless-towns:townTextId "town-reset-done" ;
-    effortless-towns:text "The town is {town} again: unsaved, so Undo takes it back." .
+    effortless-towns:text "The world is {town} again: unsaved, so Undo takes it back." .
 
 effortless-towns:pick-kind-relationship a effortless-towns:TownTexts ;
     erb:key "pick-kind-relationship" ;
@@ -43609,12 +43836,12 @@ effortless-towns:town-group-other a effortless-towns:TownTexts ;
 effortless-towns:town-group-carried a effortless-towns:TownTexts ;
     erb:key "town-group-carried" ;
     effortless-towns:townTextId "town-group-carried" ;
-    effortless-towns:text "Carried with this town" .
+    effortless-towns:text "Carried with this world" .
 
 effortless-towns:town-group-carried-about a effortless-towns:TownTexts ;
     erb:key "town-group-carried-about" ;
     effortless-towns:townTextId "town-group-carried-about" ;
-    effortless-towns:text "Kinds of fact this town brought that the platform does not model: no rule reads them and the street draws nothing for them. They are kept with the town. Tick one and it is on the graph as a plain link." .
+    effortless-towns:text "Kinds of fact this world brought that the platform does not model: no rule reads them and no picture draws them. They are kept with the world. Tick one and it is on the graph as a plain link." .
 
 effortless-towns:town-carried-tag a effortless-towns:TownTexts ;
     erb:key "town-carried-tag" ;
@@ -43624,7 +43851,7 @@ effortless-towns:town-carried-tag a effortless-towns:TownTexts ;
 effortless-towns:town-carried-title a effortless-towns:TownTexts ;
     erb:key "town-carried-title" ;
     effortless-towns:townTextId "town-carried-title" ;
-    effortless-towns:text "{what} came with this town. The platform has no rule, table or drawing for it: it is kept as the town said it, and goes out again with the town." .
+    effortless-towns:text "{what} came with this world. The platform has no rule, table or drawing for it: it is kept as the world said it, and goes out again with the world." .
 
 effortless-towns:town-group-all a effortless-towns:TownTexts ;
     erb:key "town-group-all" ;
@@ -43709,7 +43936,7 @@ effortless-towns:street-settings-open a effortless-towns:TownTexts ;
 effortless-towns:street-settings-open-partial a effortless-towns:TownTexts ;
     erb:key "street-settings-open-partial" ;
     effortless-towns:townTextId "street-settings-open-partial" ;
-    effortless-towns:text "Street settings: {on} of {count} things shown. Part of the town: saved with its versions." .
+    effortless-towns:text "Street settings: {on} of {count} things shown. Part of the world: saved with its versions." .
 
 effortless-towns:street-settings-group-hint a effortless-towns:TownTexts ;
     erb:key "street-settings-group-hint" ;
@@ -43729,7 +43956,7 @@ effortless-towns:street-settings-none a effortless-towns:TownTexts ;
 effortless-towns:street-settings-footer a effortless-towns:TownTexts ;
     erb:key "street-settings-footer" ;
     effortless-towns:townTextId "street-settings-footer" ;
-    effortless-towns:text "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back." .
+    effortless-towns:text "Part of the world: a change here is an unsaved change, saved with a version, and Undo takes it back." .
 
 effortless-towns:street-bigsize-before a effortless-towns:TownTexts ;
     erb:key "street-bigsize-before" ;
@@ -43754,7 +43981,7 @@ effortless-towns:street-bigsize-more a effortless-towns:TownTexts ;
 effortless-towns:street-settings-from-address a effortless-towns:TownTexts ;
     erb:key "street-settings-from-address" ;
     effortless-towns:townTextId "street-settings-from-address" ;
-    effortless-towns:text "Set by the address of this page. Use the town's own setting" .
+    effortless-towns:text "Set by the address of this page. Use the world's own setting" .
 
 effortless-towns:street-settings-other a effortless-towns:TownTexts ;
     erb:key "street-settings-other" ;
@@ -43844,17 +44071,17 @@ effortless-towns:pick-sentence-subclass a effortless-towns:TownTexts ;
 effortless-towns:town-button a effortless-towns:TownTexts ;
     erb:key "town-button" ;
     effortless-towns:townTextId "town-button" ;
-    effortless-towns:text "Town v{number}" .
+    effortless-towns:text "World v{number}" .
 
 effortless-towns:town-button-open a effortless-towns:TownTexts ;
     erb:key "town-button-open" ;
     effortless-towns:townTextId "town-button-open" ;
-    effortless-towns:text "Close the Town panel" .
+    effortless-towns:text "Close the World panel" .
 
 effortless-towns:street-settings-off-count a effortless-towns:TownTexts ;
     erb:key "street-settings-off-count" ;
     effortless-towns:townTextId "street-settings-off-count" ;
-    effortless-towns:text "{count} switched off: the town still works; the street just does not draw them." .
+    effortless-towns:text "{count} switched off: the world still works; the street just does not draw them." .
 
 effortless-towns:street-settings-turn-on a effortless-towns:TownTexts ;
     erb:key "street-settings-turn-on" ;
@@ -43899,7 +44126,7 @@ effortless-towns:link-add-property a effortless-towns:TownTexts ;
 effortless-towns:link-add-title a effortless-towns:TownTexts ;
     erb:key "link-add-title" ;
     effortless-towns:townTextId "link-add-title" ;
-    effortless-towns:text "Add a property to the town, and use it for this link" .
+    effortless-towns:text "Add a property to the world, and use it for this link" .
 
 effortless-towns:link-back a effortless-towns:TownTexts ;
     erb:key "link-back" ;
@@ -44155,6 +44382,16 @@ effortless-towns:garage-open a effortless-towns:TownTexts ;
     erb:key "garage-open" ;
     effortless-towns:townTextId "garage-open" ;
     effortless-towns:text "OPEN" .
+
+effortless-towns:garage-closed a effortless-towns:TownTexts ;
+    erb:key "garage-closed" ;
+    effortless-towns:townTextId "garage-closed" ;
+    effortless-towns:text "CLOSED" .
+
+effortless-towns:garage-closed-title a effortless-towns:TownTexts ;
+    erb:key "garage-closed-title" ;
+    effortless-towns:townTextId "garage-closed-title" ;
+    effortless-towns:text "Closed: nobody works at {garage}. The world concludes it over the facts in hand; somebody stated to work here opens it." .
 
 effortless-towns:garage-workbench a effortless-towns:TownTexts ;
     erb:key "garage-workbench" ;
@@ -44564,12 +44801,22 @@ effortless-towns:fair-too-tall a effortless-towns:TownTexts ;
 effortless-towns:fair-too-short-title a effortless-towns:TownTexts ;
     erb:key "fair-too-short-title" ;
     effortless-towns:townTextId "fair-too-short-title" ;
-    effortless-towns:text "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride." .
+    effortless-towns:text "{person} is too short for {ride}: the world concludes it from their height and the ride's minimum height. They wait here, off the ride." .
 
 effortless-towns:fair-too-tall-title a effortless-towns:TownTexts ;
     erb:key "fair-too-tall-title" ;
     effortless-towns:townTextId "fair-too-tall-title" ;
-    effortless-towns:text "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride." .
+    effortless-towns:text "{person} is too tall for {ride}: the world concludes it from their height and the ride's maximum height. They wait here, off the ride." .
+
+effortless-towns:fair-no-start a effortless-towns:TownTexts ;
+    erb:key "fair-no-start" ;
+    effortless-towns:townTextId "fair-no-start" ;
+    effortless-towns:text "No start time" .
+
+effortless-towns:fair-no-start-title a effortless-towns:TownTexts ;
+    erb:key "fair-no-start-title" ;
+    effortless-towns:townTextId "fair-no-start-title" ;
+    effortless-towns:text "{person}: no start time is said for {ride}, and a ride that has a length lets nobody on without one. Drag them onto it to start the ride now." .
 
 effortless-towns:fair-max a effortless-towns:TownTexts ;
     erb:key "fair-max" ;
@@ -44620,6 +44867,276 @@ effortless-towns:fair-ridden-title a effortless-towns:TownTexts ;
     erb:key "fair-ridden-title" ;
     effortless-towns:townTextId "fair-ridden-title" ;
     effortless-towns:text "Who has ridden what: stated by the fair when a ride's time is up." .
+
+effortless-towns:tree-title a effortless-towns:TownTexts ;
+    erb:key "tree-title" ;
+    effortless-towns:townTextId "tree-title" ;
+    effortless-towns:text "Family Tree" .
+
+effortless-towns:tree-lede a effortless-towns:TownTexts ;
+    erb:key "tree-lede" ;
+    effortless-towns:townTextId "tree-lede" ;
+    effortless-towns:text "The world's families drawn as a family tree: each generation on a branch, couples side by side, children under their parents. Who hangs from whom is read from the parent links that hold, so a child stated from the child's end is placed by the Inverse rule and a marriage stated once by the Symmetric rule. Click somebody to light every ancestor the world says they have; drag one person onto another to say how they are related." .
+
+effortless-towns:tree-none a effortless-towns:TownTexts ;
+    erb:key "tree-none" ;
+    effortless-towns:townTextId "tree-none" ;
+    effortless-towns:text "{world} has no family: no {person} in it is stated or concluded to be the parent or the spouse of another. Everything it holds is listed at the side." .
+
+effortless-towns:tree-carried a effortless-towns:TownTexts ;
+    erb:key "tree-carried" ;
+    effortless-towns:townTextId "tree-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:tree-carried-title a effortless-towns:TownTexts ;
+    erb:key "tree-carried-title" ;
+    effortless-towns:townTextId "tree-carried-title" ;
+    effortless-towns:text "The Family Tree has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:tree-carried-item a effortless-towns:TownTexts ;
+    erb:key "tree-carried-item" ;
+    effortless-towns:townTextId "tree-carried-item" ;
+    effortless-towns:text "{name}: the Family Tree has no drawing for this. Click to see its card." .
+
+effortless-towns:tree-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "tree-carried-kinds" ;
+    effortless-towns:townTextId "tree-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:tree-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "tree-carried-kinds-title" ;
+    effortless-towns:townTextId "tree-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Family Tree does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:tree-generation a effortless-towns:TownTexts ;
+    erb:key "tree-generation" ;
+    effortless-towns:townTextId "tree-generation" ;
+    effortless-towns:text "{n} generation" .
+
+effortless-towns:tree-bench a effortless-towns:TownTexts ;
+    erb:key "tree-bench" ;
+    effortless-towns:townTextId "tree-bench" ;
+    effortless-towns:text "Nothing says who their family is" .
+
+effortless-towns:tree-born a effortless-towns:TownTexts ;
+    erb:key "tree-born" ;
+    effortless-towns:townTextId "tree-born" ;
+    effortless-towns:text "born {year}" .
+
+effortless-towns:tree-ancestor a effortless-towns:TownTexts ;
+    erb:key "tree-ancestor" ;
+    effortless-towns:townTextId "tree-ancestor" ;
+    effortless-towns:text "ancestor" .
+
+effortless-towns:tree-grandparent a effortless-towns:TownTexts ;
+    erb:key "tree-grandparent" ;
+    effortless-towns:townTextId "tree-grandparent" ;
+    effortless-towns:text "grandparent" .
+
+effortless-towns:tree-descendant a effortless-towns:TownTexts ;
+    erb:key "tree-descendant" ;
+    effortless-towns:townTextId "tree-descendant" ;
+    effortless-towns:text "descendant" .
+
+effortless-towns:tree-concluded-by a effortless-towns:TownTexts ;
+    erb:key "tree-concluded-by" ;
+    effortless-towns:townTextId "tree-concluded-by" ;
+    effortless-towns:text "concluded by {rules}" .
+
+effortless-towns:tree-menu-title a effortless-towns:TownTexts ;
+    erb:key "tree-menu-title" ;
+    effortless-towns:townTextId "tree-menu-title" ;
+    effortless-towns:text "{a} and {b}" .
+
+effortless-towns:tree-menu-parent a effortless-towns:TownTexts ;
+    erb:key "tree-menu-parent" ;
+    effortless-towns:townTextId "tree-menu-parent" ;
+    effortless-towns:text "{a} is a parent of {b}" .
+
+effortless-towns:tree-menu-child a effortless-towns:TownTexts ;
+    erb:key "tree-menu-child" ;
+    effortless-towns:townTextId "tree-menu-child" ;
+    effortless-towns:text "{a} is a child of {b}" .
+
+effortless-towns:tree-menu-spouse a effortless-towns:TownTexts ;
+    erb:key "tree-menu-spouse" ;
+    effortless-towns:townTextId "tree-menu-spouse" ;
+    effortless-towns:text "{a} is married to {b}" .
+
+effortless-towns:tree-menu-sibling a effortless-towns:TownTexts ;
+    erb:key "tree-menu-sibling" ;
+    effortless-towns:townTextId "tree-menu-sibling" ;
+    effortless-towns:text "{a} is a sibling of {b}" .
+
+effortless-towns:tree-menu-cancel a effortless-towns:TownTexts ;
+    erb:key "tree-menu-cancel" ;
+    effortless-towns:townTextId "tree-menu-cancel" ;
+    effortless-towns:text "Cancel" .
+
+effortless-towns:tree-lineage-hint a effortless-towns:TownTexts ;
+    erb:key "tree-lineage-hint" ;
+    effortless-towns:townTextId "tree-lineage-hint" ;
+    effortless-towns:text "Click somebody to light every ancestor the world says they have." .
+
+effortless-towns:tree-lineage-ancestors a effortless-towns:TownTexts ;
+    erb:key "tree-lineage-ancestors" ;
+    effortless-towns:townTextId "tree-lineage-ancestors" ;
+    effortless-towns:text "Ancestors:" .
+
+effortless-towns:tree-lineage-grandparents a effortless-towns:TownTexts ;
+    erb:key "tree-lineage-grandparents" ;
+    effortless-towns:townTextId "tree-lineage-grandparents" ;
+    effortless-towns:text "Grandparents:" .
+
+effortless-towns:tree-lineage-descendants a effortless-towns:TownTexts ;
+    erb:key "tree-lineage-descendants" ;
+    effortless-towns:townTextId "tree-lineage-descendants" ;
+    effortless-towns:text "Descendants:" .
+
+effortless-towns:tree-lineage-none a effortless-towns:TownTexts ;
+    erb:key "tree-lineage-none" ;
+    effortless-towns:townTextId "tree-lineage-none" ;
+    effortless-towns:text "none the world knows of" .
+
+effortless-towns:hall-title a effortless-towns:TownTexts ;
+    erb:key "hall-title" ;
+    effortless-towns:townTextId "hall-title" ;
+    effortless-towns:text "Town Hall" .
+
+effortless-towns:hall-lede a effortless-towns:TownTexts ;
+    erb:key "hall-lede" ;
+    effortless-towns:townTextId "hall-lede" ;
+    effortless-towns:text "A town's government drawn from the world's facts: the council in its chamber, the candidates on the results board with the world's own count of their votes, the town's notices, and the square with its wards, its residents and its businesses. Who is a council member, who is a candidate, each count, who is elected, who represents each resident and which business a regulation applies to are the world's conclusions. Drag somebody onto a candidate to cast their vote." .
+
+effortless-towns:hall-none a effortless-towns:TownTexts ;
+    erb:key "hall-none" ;
+    effortless-towns:townTextId "hall-none" ;
+    effortless-towns:text "{world} has no town hall: nothing in it is stated or concluded to be a {capitol}, a {councillor}, a {candidate}, a {resident}, a {business} or a {regulation}. Everything it holds is carried, and listed at the side." .
+
+effortless-towns:hall-carried a effortless-towns:TownTexts ;
+    erb:key "hall-carried" ;
+    effortless-towns:townTextId "hall-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:hall-carried-title a effortless-towns:TownTexts ;
+    erb:key "hall-carried-title" ;
+    effortless-towns:townTextId "hall-carried-title" ;
+    effortless-towns:text "The Town Hall has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:hall-carried-item a effortless-towns:TownTexts ;
+    erb:key "hall-carried-item" ;
+    effortless-towns:townTextId "hall-carried-item" ;
+    effortless-towns:text "{name}: the Town Hall has no drawing for this. Click to see its card." .
+
+effortless-towns:hall-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "hall-carried-kinds" ;
+    effortless-towns:townTextId "hall-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:hall-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "hall-carried-kinds-title" ;
+    effortless-towns:townTextId "hall-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Town Hall does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:hall-chamber a effortless-towns:TownTexts ;
+    erb:key "hall-chamber" ;
+    effortless-towns:townTextId "hall-chamber" ;
+    effortless-towns:text "COUNCIL CHAMBER" .
+
+effortless-towns:hall-mayor a effortless-towns:TownTexts ;
+    erb:key "hall-mayor" ;
+    effortless-towns:townTextId "hall-mayor" ;
+    effortless-towns:text "Mayor" .
+
+effortless-towns:hall-results a effortless-towns:TownTexts ;
+    erb:key "hall-results" ;
+    effortless-towns:townTextId "hall-results" ;
+    effortless-towns:text "ELECTION RESULTS" .
+
+effortless-towns:hall-elected a effortless-towns:TownTexts ;
+    erb:key "hall-elected" ;
+    effortless-towns:townTextId "hall-elected" ;
+    effortless-towns:text "ELECTED" .
+
+effortless-towns:hall-threshold a effortless-towns:TownTexts ;
+    erb:key "hall-threshold" ;
+    effortless-towns:townTextId "hall-threshold" ;
+    effortless-towns:text "{n} to be elected" .
+
+effortless-towns:hall-no-count a effortless-towns:TownTexts ;
+    erb:key "hall-no-count" ;
+    effortless-towns:townTextId "hall-no-count" ;
+    effortless-towns:text "no count" .
+
+effortless-towns:hall-ballot a effortless-towns:TownTexts ;
+    erb:key "hall-ballot" ;
+    effortless-towns:townTextId "hall-ballot" ;
+    effortless-towns:text "BALLOT" .
+
+effortless-towns:hall-notices a effortless-towns:TownTexts ;
+    erb:key "hall-notices" ;
+    effortless-towns:townTextId "hall-notices" ;
+    effortless-towns:text "TOWN NOTICES" .
+
+effortless-towns:hall-in-force a effortless-towns:TownTexts ;
+    erb:key "hall-in-force" ;
+    effortless-towns:townTextId "hall-in-force" ;
+    effortless-towns:text "IN FORCE" .
+
+effortless-towns:hall-from a effortless-towns:TownTexts ;
+    erb:key "hall-from" ;
+    effortless-towns:townTextId "hall-from" ;
+    effortless-towns:text "FROM {time}" .
+
+effortless-towns:hall-applies a effortless-towns:TownTexts ;
+    erb:key "hall-applies" ;
+    effortless-towns:townTextId "hall-applies" ;
+    effortless-towns:text "applies in {wards}" .
+
+effortless-towns:hall-ward-councillor a effortless-towns:TownTexts ;
+    erb:key "hall-ward-councillor" ;
+    effortless-towns:townTextId "hall-ward-councillor" ;
+    effortless-towns:text "Councillor: {name}" .
+
+effortless-towns:hall-ward-no-councillor a effortless-towns:TownTexts ;
+    erb:key "hall-ward-no-councillor" ;
+    effortless-towns:townTextId "hall-ward-no-councillor" ;
+    effortless-towns:text "no councillor known" .
+
+effortless-towns:hall-represented a effortless-towns:TownTexts ;
+    erb:key "hall-represented" ;
+    effortless-towns:townTextId "hall-represented" ;
+    effortless-towns:text "represented by {name}" .
+
+effortless-towns:hall-vote-for a effortless-towns:TownTexts ;
+    erb:key "hall-vote-for" ;
+    effortless-towns:townTextId "hall-vote-for" ;
+    effortless-towns:text "votes for {name}" .
+
+effortless-towns:hall-drop a effortless-towns:TownTexts ;
+    erb:key "hall-drop" ;
+    effortless-towns:townTextId "hall-drop" ;
+    effortless-towns:text "{voter} votes for {candidate}" .
+
+effortless-towns:hall-drop-self a effortless-towns:TownTexts ;
+    erb:key "hall-drop-self" ;
+    effortless-towns:townTextId "hall-drop-self" ;
+    effortless-towns:text "Nobody votes for themselves" .
+
+effortless-towns:hall-clock a effortless-towns:TownTexts ;
+    erb:key "hall-clock" ;
+    effortless-towns:townTextId "hall-clock" ;
+    effortless-towns:text "The world's own clock: {time}" .
+
+effortless-towns:tree-bring-in a effortless-towns:TownTexts ;
+    erb:key "tree-bring-in" ;
+    effortless-towns:townTextId "tree-bring-in" ;
+    effortless-towns:text "Bring “{kind}” into this world" .
+
+effortless-towns:tree-out a effortless-towns:TownTexts ;
+    erb:key "tree-out" ;
+    effortless-towns:townTextId "tree-out" ;
+    effortless-towns:text "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it." .
 
 # === Individuals: Vocabularies ===
 

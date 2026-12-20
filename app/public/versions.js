@@ -130,8 +130,8 @@
       const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`);
       V = r;
       await H.refresh();
-      // In the line of stops a switch goes back to the first stop, the street: the town as that version says it (owner, 2026-12-13). The previous app's page stays.
-      if ($('app-header').dataset.app === 'v2') { const { stops } = await api('GET', '/api/stops'); location.href = `/v2/?stop=${encodeURIComponent(stops[0].StopId)}`; return; }
+      // In the line of views a switch goes back to the first view of the version switched to: the world as that version says it (owner, 2026-12-13). The previous app's page stays.
+      if ($('app-header').dataset.app === 'v2') { const { views } = await api('GET', '/api/views'); location.href = `/v2/?stop=${encodeURIComponent(views[0].id)}`; return; }
       render();
     } catch (err) { say(err.message, true); b.disabled = false; }
   });

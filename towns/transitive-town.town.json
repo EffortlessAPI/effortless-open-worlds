@@ -190,7 +190,9 @@
     "isGrandparentOf": false,
     "isAncestorOf": true,
     "hasRole": false,
-    "isJuggler": false
+    "isJuggler": false,
+    "isSpouseOf": false,
+    "isFriendOf": false
   },
   "settings": {
     "BigSchoolMinSize": 3

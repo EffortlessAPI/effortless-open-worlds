@@ -28,7 +28,8 @@
     { "id": "isServedBy", "label": "is served by", "kind": "link", "domain": "Customer", "range": "Mechanic" },
     { "id": "waitsBy", "label": "waits by", "kind": "link", "domain": "Customer", "range": "Bay" },
     { "id": "hasProblem", "label": "has problem", "kind": "value", "datatype": "string", "single": true, "domain": "Vehicle" },
-    { "id": "hasPlate", "label": "has plate", "kind": "value", "datatype": "string", "single": true, "domain": "Vehicle" }
+    { "id": "hasPlate", "label": "has plate", "kind": "value", "datatype": "string", "single": true, "domain": "Vehicle" },
+    { "id": "isBrandNew", "label": "is brand new", "kind": "value", "datatype": "boolean", "single": true, "domain": "Vehicle" }
   ],
   "axioms": [
     { "id": "inverse:owns", "kind": "inverse", "property": "owns", "first": "isOwnedBy" },
@@ -81,11 +82,17 @@
     ["Sam", "usesTool", "Lift"],
     ["Ann", "isFriendOf", "Ben"]
   ],
+  "definitions": [
+    {"ClassDefinitionId": "ClosedGarage", "Label": "Closed", "Meaning": "A garage nobody works at: counted over the facts in hand (closed world). Its sign says CLOSED.", "IntersectionOf": "Garage", "OnProperty": "worksAt", "OnInverse": true, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 40}
+  ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isSiblingOf": true, "hasAddress": true, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "isJuggler": false,
-    "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isRepairing": true, "isRepairedBy": true, "usesTool": true,
-    "isServedBy": true, "waitsBy": true, "hasProblem": true, "hasPlate": true
+    "isSiblingOf": false, "hasAddress": false, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false,
+    "isJuggler": false, "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isRepairing": true, "isRepairedBy": true,
+    "usesTool": true, "isServedBy": true, "waitsBy": true, "hasProblem": true, "hasPlate": true, "isBrandNew": true, "isParentOf": false, "isChildOf": false,
+    "isSpouseOf": false, "attends": false, "hasGradeLevel": false
   },
-  "settings": { "BigSchoolMinSize": 3 }
+  "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
+  "views": ["Garage", "Graph", "OntologyEditor"],
+  "picture": {"emoji": "🔧"}
 }

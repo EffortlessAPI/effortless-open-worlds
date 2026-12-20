@@ -610,5 +610,8 @@
     {"CompetencyQuestionId": "cq-06", "Question": "Is Martin Donny's spouse?", "Subject": "Martin", "Property": "isSpouseOf", "Object": "Donny", "Expected": "does-not-hold", "RulesOn": "disjoint", "Source": "Disjoint properties: no one is both the parent and the spouse of the same person, and Martin is Donny's parent.", "SortOrder": 6},
     {"CompetencyQuestionId": "cq-07", "Question": "Is Otto Martin's spouse?", "Subject": "Otto", "Property": "isSpouseOf", "Object": "Martin", "Expected": "does-not-hold", "RulesOn": "disjoint", "Source": "Disjoint properties: Otto is Martin's parent, so he is not his spouse.", "SortOrder": 7},
     {"CompetencyQuestionId": "cq-08", "Question": "Is Clara Donny's parent?", "Subject": "Clara", "Property": "isParentOf", "Object": "Donny", "Expected": "not-known", "RulesOn": "inverse,symmetric,chain,domain,disjoint", "Source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.", "SortOrder": 8}
+  ]},
+  "__meta__": {"data": [
+    {"MetaKey": "world-views", "JsonValue": "[\"Street\", \"Graph\", \"OwlAndShacl\", \"LinkML\", \"OntologyEditor\", \"ConceptEditor\", \"PostgresTables\", \"RulebookEditor\", \"Excel\", \"Docs\"]"}
   ]}
 }

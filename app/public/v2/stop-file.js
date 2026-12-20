@@ -10,7 +10,7 @@
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: stop.Form });
   await H.ready;
   for (const el of document.querySelectorAll('[data-text]')) el.textContent = H.T(el.dataset.text);
-  $('name').textContent = `${stop.Number} ${stop.Label}`;
+  $('name').textContent = stop.Label;          // (no number: a view's place is the world's own line of views)
   $('shows').textContent = stop.Shows;
   $('adds').textContent = H.T('stop-adds', { adds: stop.Adds });
   // The file goes out and comes back through the header's own controls (the ones in More, kept for this): the button

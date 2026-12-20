@@ -23,6 +23,15 @@
   }
   // One of them joins: somebody new, named as the portrait is, wearing it.
   const joinOp = (portraitId) => ({ op: 'join', label: spaced(portraitId), portrait: String(portraitId) });
+  // Or somebody (something) new by a name typed after the portraits (the + at the end of the list; owner, 2026-12-20: "When adding a new 'thing' into an
+  // ontology - there should be a + after the list of pre-defined profile pictures"): no portrait; with nothing said of it yet it waits among the unknowns.
+  const newOp = (label) => ({ op: 'join', label: String(label ?? '').trim() });
+  // Or wearing a portrait of another world (GET /api/portraits/other-worlds: each built-in world's people and spare portraits; owner, 2026-12-20: "mix and match").
+  const fromOp = (key) => ({ op: 'join', portraitFrom: String(key) });
+  // What the + after the portraits shows of the other worlds: a heading and a grid each (the same drawing on the graph and on the street).
+  const otherWorldsHtml = (worlds, words, esc, attr) => (worlds.length ? worlds.map((w) => `<h4>${esc(w.label)}</h4><div class="join-grid">` + w.portraits.map((p) =>
+    `<button type="button" class="join-item" ${attr}="${esc(p.key)}" title="${esc(words('join-elsewhere-add', { name: p.label, world: w.label }))}"><img src="${esc(p.image)}" alt=""><span>${esc(p.label)}</span></button>`).join('') + '</div>').join('')
+    : `<p class="join-none">${esc(words('join-elsewhere-none'))}</p>`);
   // Everybody leaves: each one, in one change.
   const leaveOps = (view) => need(view, 'individuals').map((i) => ({ op: 'leave', id: i.id }));
 
@@ -126,5 +135,7 @@
   // The links one individual can be stated to have to another: the kinds of link the town keeps that a reader may state.
   const linkable = (view) => need(view, 'properties').filter((p) => p.PropertyKind === 'object' && p.IsOutOfOntology !== true && p.IsUserAddable === true).map((p) => ({ id: p.PropertyId, label: p.Label }));
 
-  return { waiting, joinOp, leaveOps, facts, unstateOp, picks, pickOps, linkable, spaced };
+  // The small trash can beside a stated fact, on the street's lists and the graph's (its only drawing: one icon, so both draw the same one).
+  const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return { waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, spaced, TRASH };
 });

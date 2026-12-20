@@ -15,6 +15,8 @@ import { Workspace } from './workspace.mjs';
 import { syncCandidates } from './candidates.mjs';
 
 const LISTS = ['version-fact-tables', 'version-rule-tables'];
+// The world's clock: fields of the one world row (Graphs), set together (server.js setClock).
+export const CLOCK = ['ClockInstant', 'ClockSetAt', 'ClockIsRunning', 'ClockSpeed'];
 
 // The tables that are the town, as this build's rulebook names them.
 export function townTables(ws) {
@@ -23,6 +25,23 @@ export function townTables(ws) {
     if (!row) throw new Error(`${ws.hubPath}: its __meta__ has no row ${key}, which says which tables are a town's`);
     return JSON.parse(row.JsonValue);
   });
+}
+
+// The rows of __meta__ that are how a world is SHOWN (__meta__ version-view-meta: world-views, the world's own list of views), a part of a saved world
+// beside its facts and rules: __meta__ is no town table, so they are laid here, as the town has them. A town that has no such row (saved before it was,
+// or a town file that names no views) is laid with no value, and a world that names no views is shown in the views its type suggests (catalog.mjs).
+// (They are __meta__ rows and not a table so that every engine runs them as it is: an engine is generated from the rulebook's tables.)
+export function viewMeta(ws) {
+  const row = ws.get('__meta__', 'version-view-meta');
+  return row ? JSON.parse(row.JsonValue) : [];
+}
+export function layViewMeta(ws, town) {
+  for (const key of viewMeta(ws)) {
+    if (!ws.get('__meta__', key)) throw new Error(`${ws.hubPath}: __meta__ version-view-meta names ${key}, and its __meta__ has no row ${key}`);
+    const theirs = (Array.isArray(town.__meta__?.data) ? town.__meta__.data : []).find((r) => r.MetaKey === key);
+    const value = theirs?.JsonValue ?? null;
+    if (ws.get('__meta__', key).JsonValue !== value) ws.patch('__meta__', key, { JsonValue: value });
+  }
 }
 
 // Rows of a town that name a thing or a property the town does not have are no part of it: a competency question about somebody who is not in town, a
@@ -107,6 +126,14 @@ export function layTownInto(ws, town) {
     const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
     if (laidColumns.size) rows.Rules = rows.Rules.map((r) => (r.IsRequired === true && r.IsEnabled !== true && list(r.AxiomColumn).some((c) => laidColumns.has(c)) ? { ...r, IsEnabled: true } : r));
   }
+  // The world's clock (the world row's CLOCK fields, which NOW() in a derived value reads) is this BUILD's when the town's row says nothing of it
+  // (owner, 2026-12-20, of a Family Fair saved before the clock: no countdown, "no clock · stopped", a rider who never got off): a world saved, or a
+  // town file written, with no clock starts with version 1's, which runs at the time outside it. A clock the town's row does say (stopped, sped up,
+  // wound back) is the town's and stands. The four are one clock: laid together or not at all.
+  {
+    const world = ws.hub.doc.Graphs?.data?.[0], none = (v) => v === null || v === undefined || v === '';
+    if (world && rows.Graphs?.length) rows.Graphs = rows.Graphs.map((g) => (CLOCK.every((f) => none(g[f])) && CLOCK.some((f) => !none(world[f])) ? { ...g, ...Object.fromEntries(CLOCK.map((f) => [f, world[f] ?? null])) } : g));
+  }
   // The classes a town works out (ClassDefinitions) are the platform's, as this build's file has them, with the town's OWN laid over them: a
   // definition the town wrote or changed is marked IsCarried and wins; one it did not touch is this build's, whatever the build the town was
   // saved under said (a town saved when Empty building was "a school nobody attends" is laid with today's). A copy's file may hold the last
@@ -122,6 +149,7 @@ export function layTownInto(ws, town) {
   }
   ws.replaceAll(rows);
   layNamespace(ws);
+  layViewMeta(ws, town);
   const dropped = dropOrphans(ws, tables);
   for (const name of tables) for (const row of ws.rows(name)) ws.checkLinks(name, row);
   const candidates = syncCandidates(ws, Math.max(0, ...ws.rows('Statements').map((r) => r.SortOrder)) + 1);

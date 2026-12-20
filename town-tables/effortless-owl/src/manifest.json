@@ -553,7 +553,8 @@
         "IsClosedWorld": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClosedWorld",
         "CompareValue": "https://example.org/effortless-towns-with-a-rulebook-underneath#compareValue",
         "CompareOp": "https://example.org/effortless-towns-with-a-rulebook-underneath#compareOp",
-        "CompareToValue": "https://example.org/effortless-towns-with-a-rulebook-underneath#compareToValue"
+        "CompareToValue": "https://example.org/effortless-towns-with-a-rulebook-underneath#compareToValue",
+        "NotIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#notIn"
       }
     }
   },

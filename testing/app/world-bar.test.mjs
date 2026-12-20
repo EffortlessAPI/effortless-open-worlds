@@ -1,0 +1,62 @@
+// Every visualizer has the world's bar, + ⚙ ?, in its top right corner (owner, 2026-12-20: "This construct needs to also appear on the visualizers page.
+// It is a little disorienting not having these controls on the bespoke editor"). It is the graph's own bar (/v2/graph.html?frame=bar, framed by
+// street/scene/worldbar.js): the plus's people and somebody new, the gear's kinds of fact and rules, and a ? that shows the visualizer's own words. The
+// frame grows to the box it opens, a press anywhere else closes it, and a change made in it is the visualizer's to draw at once.
+// Run: node --test testing/app/world-bar.test.mjs        (port 44123)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { openPage } from './browser.mjs';
+
+function world(file) {
+  const hubPath = path.join(tempDir('bar-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const inBar = (js) => `(() => { const d = document.querySelector('#world-bar iframe').contentDocument; return (${js})(d); })()`;
+const at = (sel) => `(() => { const f = document.querySelector('#world-bar iframe'), el = f.contentDocument.querySelector(${JSON.stringify(sel)}); if (!el) return null; const a = f.getBoundingClientRect(), r = el.getBoundingClientRect(); return [a.x + r.x + r.width / 2, a.y + r.y + r.height / 2]; })()`;
+const hostWidth = `document.getElementById('world-bar').getBoundingClientRect().width`;
+
+test('the Garage has the world\'s bar: the plus adds somebody, the gear shows what the world includes, the ? its own words; a press elsewhere closes them', { timeout: 180000 }, async () => {
+  const port = 44123, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.town.json') } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  try {
+    await page.size(1500, 900);
+    await page.until('window.garage?.plan() && document.querySelector("#world-bar iframe")', 'the garage and its bar');
+    await page.until(inBar((d) => d && d.querySelectorAll('#graph-bar > button, #graph-bar > .join-wrap > button').length === 3 && d.getElementById('join-open')), 'the bar: + ⚙ ?');
+    assert.ok(await page.run(`${hostWidth} < 200`), 'closed, the frame is the bar alone');
+    // The plus: the box opens, the frame is as wide as the box, and somebody new joins by name.
+    const plus = await page.run(at('#join-open'));
+    await page.click(plus[0], plus[1]);
+    await page.until(inBar((d) => !d.getElementById('join-pop').hidden), 'the plus\'s box');
+    await page.until(`${hostWidth} > 400`, 'the frame grows to the box');
+    const before = (await app.api('GET', '/api/town')).individuals.length;
+    await page.run(inBar((d) => { d.querySelector('#join-pop [data-join-new]').click(); return 1; }));
+    await page.until(inBar((d) => !!d.getElementById('join-new-name')), 'the name box');
+    await page.run(inBar((d) => { const i = d.getElementById('join-new-name'); i.value = 'Gus'; i.form.requestSubmit(); return 1; }));
+    for (let i = 0; i < 40 && (await app.api('GET', '/api/town')).individuals.length === before; i++) await new Promise((r) => setTimeout(r, 250));
+    assert.ok((await app.api('GET', '/api/town')).individuals.some((x) => x.label === 'Gus'), 'Gus joined the world');
+    await page.until(`window.garage.plan().carried.some((c) => c.label === 'Gus') || !!document.querySelector('[data-thing="Gus"]') || [...document.querySelectorAll('.unknown')].some((u) => u.textContent.includes('Gus'))`, 'and the garage has him at once');
+    // The gear: what the world includes.
+    const gear = await page.run(at('#props-open'));
+    await page.click(gear[0], gear[1]);
+    await page.until(inBar((d) => !d.getElementById('props-pop').hidden && d.querySelectorAll('#props-pop input[type=checkbox]').length > 0), 'the gear\'s box');
+    await page.until(`${hostWidth} > 400`, 'the frame grows to the gear\'s box');
+    // A press anywhere else on the garage closes it.
+    await page.click(40, 880);
+    await page.until(inBar((d) => d.getElementById('props-pop').hidden), 'closed by a press elsewhere');
+    await page.until(`${hostWidth} < 200`, 'and the frame is the bar again');
+    // The ?: the garage's own words.
+    const q = await page.run(at('[data-pop="help"]'));
+    await page.click(q[0], q[1]);
+    await page.until(`!document.getElementById('world-bar-help').hidden`, 'the ? shows the page\'s words');
+    assert.match(await page.run(`document.getElementById('world-bar-help').textContent`), /repair shop/i);
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

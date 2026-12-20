@@ -28,6 +28,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .plate-sign.small rect { fill: #1c2a3a; stroke: #fffdf5; stroke-width: 1.5; }
 .plate-sign.small text { font-size: 12px; fill: #fffdf5; letter-spacing: 0.5px; }
 .open-sign { font: 900 22px Figtree, system-ui, sans-serif; fill: #ff3d6e; text-anchor: middle; letter-spacing: 2px; filter: drop-shadow(0 0 3px #ff3d6e); animation: open-flicker 6s steps(1, end) infinite; }
+.open-sign.closed { fill: #6b7480; filter: none; animation: none; }
 @keyframes open-flicker { 0%, 88%, 92%, 96%, 100% { opacity: 1; } 90%, 94% { opacity: 0.25; } }
 .bay-note { font: italic 600 11px Figtree, system-ui, sans-serif; fill: #3c4a58; text-anchor: middle; }
 .lot-p { font: 900 30px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; }
@@ -66,3 +67,11 @@ html.in-frame #garage { border: 0; border-radius: 0; }
 html.in-frame .garage-carried { right: 54px; }
 @media (prefers-reduced-motion: reduce) { .bulb, .open-sign, .problem-tag .sway, .steam { animation: none; } }
 html.in-frame #message:empty { display: none; }
+
+/* A vehicle the world says is brand new sparkles (garage.js sparkles): stars that twinkle round it while it is. */
+.vehicle .sparkles { pointer-events: none; }
+.vehicle .spark { fill: #ffd84a; stroke: #fff6c2; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center;
+  filter: drop-shadow(0 0 3px #ffe680); animation: spark-twinkle 1.15s ease-in-out infinite; }
+.vehicle[data-sparkling] { filter: drop-shadow(0 0 6px rgba(255, 230, 120, .9)); }
+@keyframes spark-twinkle { 0% { opacity: 0; scale: .2; rotate: 0deg; } 35% { opacity: 1; scale: 1.15; rotate: 40deg; } 70% { opacity: .8; scale: .8; rotate: 80deg; } 100% { opacity: 0; scale: .2; rotate: 120deg; } }
+@media (prefers-reduced-motion: reduce) { .vehicle .spark { animation: none; opacity: 1; } }

@@ -26,8 +26,9 @@
     { "id": "rideSeconds", "label": "ride lasts (seconds)", "kind": "value", "datatype": "integer", "single": true },
     { "id": "startedRidingAt", "label": "started riding at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Person" },
     { "id": "rideEndsAt", "label": "ride ends at", "kind": "value", "datatype": "datetime", "single": true, "formula": "=DATEADD({{startedRidingAt}}, {{isRiding.rideSeconds}}, \"seconds\")" },
-    { "id": "secondsLeft", "label": "seconds left on the ride", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF({{rideEndsAt}}, NOW(), \"seconds\")" },
+    { "id": "secondsLeft", "label": "seconds left on the ride", "kind": "value", "datatype": "integer", "single": true, "formula": "=IF(DATETIME_DIFF({{rideEndsAt}}, NOW(), \"seconds\") > 0, DATETIME_DIFF({{rideEndsAt}}, NOW(), \"seconds\"), 0)" },
     { "id": "rideIsOn", "label": "is still on the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsLeft}} > 0" },
+    { "id": "onATimedRide", "label": "is riding a ride that has a length", "kind": "value", "datatype": "boolean", "single": true, "formula": "=MAX({{isRiding.rideSeconds}}) > 0" },
     { "id": "hasRidden", "label": "has ridden", "kind": "link", "domain": "Person" },
     { "id": "heightCm", "label": "height (cm)", "kind": "value", "datatype": "integer", "single": true, "domain": "Person" }
   ],
@@ -37,12 +38,15 @@
     { "id": "chain:isWatching", "kind": "chain", "property": "isWatching", "first": "isWith", "second": "isRiding" }
   ],
   "definitions": [
-    { "ClassDefinitionId": "BusyRide", "Label": "Busy ride", "Meaning": "A ride at least two people are riding.", "IntersectionOf": "Ride", "OnProperty": "isRiding", "OnInverse": true, "MinCount": 2, "SortOrder": 40 },
+    { "ClassDefinitionId": "BusyRide", "Label": "Busy ride", "Meaning": "A ride at least two people are on: riders whose ride has ended, who never started it, or whom the ride does not let on (too short, too tall), are not counted.", "IntersectionOf": "Ride", "OnProperty": "isRiding", "OnInverse": true, "MinCount": 2, "OnClass": "ReadyToRide", "SortOrder": 40 },
     { "ClassDefinitionId": "ThrillSeeker", "Label": "Thrill seeker", "Meaning": "Somebody riding a roller coaster.", "OnProperty": "isRiding", "SomeValuesFrom": "RollerCoaster", "SortOrder": 41 },
     { "ClassDefinitionId": "TooShortToRide", "Label": "Too short to ride", "Meaning": "Somebody riding a ride whose minimum height is more than their height. An unknown height is not too short.", "OnProperty": "isRiding", "CompareValue": "heightCm", "CompareOp": "<", "CompareToValue": "minHeight", "SortOrder": 42 },
     { "ClassDefinitionId": "TooTallToRide", "Label": "Too tall to ride", "Meaning": "Somebody riding a ride whose maximum height is less than their height. An unknown height is not too tall.", "OnProperty": "isRiding", "CompareValue": "heightCm", "CompareOp": ">", "CompareToValue": "maxHeight", "SortOrder": 43 },
     { "ClassDefinitionId": "StillRiding", "Label": "Still riding", "Meaning": "Somebody whose ride has not ended yet: they started it, and its end (their start and the ride's length) is still ahead of the world's clock. Somebody who never started has no end, and is neither still riding nor done.", "OnProperty": "rideIsOn", "HasValue": "true", "SortOrder": 44 },
-    { "ClassDefinitionId": "FinishedRide", "Label": "Finished the ride", "Meaning": "Somebody whose ride has ended: they started it, and its end is behind the world's clock. Nobody states it; winding the clock back puts them back on.", "OnProperty": "rideIsOn", "HasValue": "false", "SortOrder": 45 }
+    { "ClassDefinitionId": "FinishedRide", "Label": "Finished the ride", "Meaning": "Somebody whose ride has ended: they started it, and its end is behind the world's clock. Nobody states it; winding the clock back puts them back on.", "OnProperty": "rideIsOn", "HasValue": "false", "SortOrder": 45 },
+    { "ClassDefinitionId": "OnATimedRide", "Label": "On a timed ride", "Meaning": "Somebody riding a ride that lasts a number of seconds.", "OnProperty": "onATimedRide", "HasValue": "true", "SortOrder": 46 },
+    { "ClassDefinitionId": "NoStartTime", "Label": "No start time", "Meaning": "Somebody riding a ride that has a length, with no start time said: the ride lets nobody on without one (a ride with no length needs none). Counted over the facts in hand (closed world).", "IntersectionOf": "OnATimedRide", "OnProperty": "startedRidingAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 47 },
+    { "ClassDefinitionId": "ReadyToRide", "Label": "On the ride", "Meaning": "Somebody riding a ride whom nothing keeps off it: the world concludes none of too short to ride, too tall to ride, no start time or finished the ride of them. Each of those is a red flag that keeps them off; clear it and they are on. Counted over the facts in hand (closed world).", "OnProperty": "isRiding", "IsClosedWorld": true, "NotIn": "TooShortToRide, TooTallToRide, NoStartTime, FinishedRide", "SortOrder": 48 }
   ],
   "individuals": [
     { "id": "BigWheel", "label": "Big Wheel", "name": "The Big Wheel", "portrait": { "emoji": "🎡" } },
@@ -97,9 +101,12 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "hasFavoriteColor": false, "isJuggler": false,
-    "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "boughtFrom": true, "isWith": true, "isWatching": true, "minHeight": true, "heightCm": true,
-    "maxHeight": true, "rideSeconds": true, "startedRidingAt": true, "hasRidden": true, "rideEndsAt": true, "secondsLeft": true, "rideIsOn": true
+    "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "hasFavoriteColor": false, "isJuggler": false, "isRiding": true, "isRiddenBy": true,
+    "isQueuingFor": true, "boughtFrom": true, "isWith": true, "isWatching": true, "minHeight": true, "heightCm": true, "maxHeight": true,
+    "rideSeconds": true, "startedRidingAt": true, "hasRidden": true, "rideEndsAt": true, "secondsLeft": true, "rideIsOn": true, "onATimedRide": true,
+    "isFriendOf": false, "attends": false, "hasGradeLevel": false, "hasAddress": false
   },
-  "settings": { "BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1 }
+  "settings": { "BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
+  "views": ["Fair", "Graph", "OntologyEditor"],
+  "picture": {"emoji": "🎡"}
 }

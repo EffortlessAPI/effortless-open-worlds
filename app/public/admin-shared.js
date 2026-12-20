@@ -132,10 +132,14 @@ window.RulebookAdmin = (function () {
       `<span class="down-the-line"><span class="steps-label">${esc(S('step-down-label'))}</span>${DOWN_THE_LINE.map(item).join('')}</span>`;
   }
 
-  // The line of stops (the rulebook's Stops rows, in order): where the app opens. here: the stop this page shows.
-  // Each stop's hover is its whole name and then what it shows: when the band narrows a stop is only its number.
-  // The chat button ends the row; it is kept from one drawing to the next (the conversation is a frame in it).
-  function line(el, texts, stops, here) {
+  // The line of views (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially) part of the world"):
+  // ONE row of tabs, the views this world is shown in, in its order (GET /api/views: the world's WorldViews rows, or the ones the catalog suggests for its
+  // type), each at its address (/v2/?stop=<view id>; in a town, /towns/<town>/v<n>/<view id>). here: the view this page shows. After the last a + lists
+  // every visualizer of the catalog this world does not show yet, with what it is and what it reads; a click installs it ({ op: 'view', id, on: true } of
+  // POST /api/town/edit: an unsaved change, saved with a version, undone by Undo) and goes to it. The tab shown has a small menu: move it left or right,
+  // or take it away. Each tab's hover is its whole name and what it is: when the band narrows a tab is only its number. The chat button ends the row.
+  // A tab is data-view (the visualizer's id) and data-stop (the Stops row it wears, for the platform's own pages, else its id).
+  function line(el, texts, views, here) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
     // The line's looks are /v2/stops.css. The stop page links it; a page that is no stop (the versions, a file, starting an
     // editor) wears the line too and links only the shared sheet, so whoever draws the line brings its looks with it.
@@ -143,16 +147,78 @@ window.RulebookAdmin = (function () {
       const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/v2/stops.css'; document.head.appendChild(sheet);
     }
     el.classList.add('line');
-    el.setAttribute('aria-label', S('line-label'));
+    el.setAttribute('aria-label', S('line-views-label'));
     let list = el.querySelector('.line-stops');
     if (!list) { list = document.createElement('span'); list.className = 'line-stops'; el.prepend(list); }
-    list.innerHTML = stops.map((s) => {
-      const words = `<b><span class="n">${esc(s.Number)}</span> <span class="long">${esc(s.ChipLabel)}</span></b>`;
-      const hover = esc(`${s.Label}: ${s.Shows}`);
-      return s.StopId === here
-        ? `<span class="step here" aria-current="page" data-stop="${esc(s.StopId)}" title="${hover}">${words}</span>`
-        : `<a class="step" href="/v2/?stop=${encodeURIComponent(s.StopId)}" data-stop="${esc(s.StopId)}" title="${hover}" aria-label="${esc(s.Label)}">${words}</a>`;
+    const hoverOf = (v) => (v.missing ? fillIn(S('view-missing'), { id: v.id }) : [v.label, v.description].filter(Boolean).join(': '));
+    list.innerHTML = views.map((v, i) => {
+      const words = `<b><span class="n">${i + 1}</span> <span class="long">${esc(v.stop?.ChipLabel ?? v.label)}</span></b>`;
+      const marks = `data-view="${esc(v.id)}" data-stop="${esc(v.stop?.StopId ?? v.id)}" title="${esc(hoverOf(v))}"${v.missing ? ' data-missing=""' : ''}`;
+      return v.id === here
+        ? `<span class="step here" aria-current="page" ${marks}>${words}<button type="button" class="step-menu" aria-haspopup="menu" aria-label="${esc(S('line-view-menu'))}" title="${esc(S('line-view-menu'))}"><span aria-hidden="true">\u25be</span></button></span>`
+        : `<a class="step" href="/v2/?stop=${encodeURIComponent(v.id)}" ${marks} aria-label="${esc(v.label)}">${words}</a>`;
     }).join('');
+    // (the + is the last of the row, drawn with it, so the line runs on to it)
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'line-add'; add.setAttribute('aria-haspopup', 'dialog');
+    add.innerHTML = '<span aria-hidden="true">+</span>';
+    list.append(add);
+    add.title = S('line-add-hint'); add.setAttribute('aria-label', S('line-add'));
+    // What a click on + or on the tab's menu does: a small box under it, closed by a click elsewhere or Escape.
+    const pop = (anchor, html, wire) => {
+      document.querySelector('.line-pop')?.remove();
+      const box = document.createElement('div');
+      box.className = 'line-pop'; box.setAttribute('role', 'dialog');
+      box.innerHTML = html;
+      document.body.append(box);
+      const r = anchor.getBoundingClientRect();
+      box.style.top = `${Math.round(r.bottom + 6)}px`;
+      box.style.left = `${Math.round(Math.max(8, Math.min(r.left, innerWidth - box.offsetWidth - 8)))}px`;
+      const close = (e) => { if (e.type === 'keydown' ? e.key === 'Escape' : !box.contains(e.target) && !anchor.contains(e.target)) { box.remove(); removeEventListener('pointerdown', close, true); removeEventListener('keydown', close, true); } };
+      addEventListener('pointerdown', close, true); addEventListener('keydown', close, true);
+      wire(box);
+      return box;
+    };
+    const change = async (box, ops, then) => {
+      for (const b of box.querySelectorAll('button')) b.disabled = true;
+      try {
+        const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops }) });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || `/api/town/edit answered ${res.status}`);
+        if (FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
+        then();
+      } catch (e) {
+        console.error(e);
+        for (const b of box.querySelectorAll('button')) b.disabled = false;
+        let bad = box.querySelector('.line-pop-bad');
+        if (!bad) { bad = document.createElement('p'); bad.className = 'line-pop-bad'; box.append(bad); }
+        bad.textContent = e.message;
+      }
+    };
+    const go = (id) => { location.href = `/v2/?stop=${encodeURIComponent(id)}`; };
+    add.onclick = async () => {
+      let body;
+      try { const res = await fetch('/api/views'); body = await res.json(); if (!res.ok) throw new Error(body.error || `/api/views answered ${res.status}`); } catch (e) { console.error(e); body = { available: [], error: e.message }; }
+      const said = (v) => (v.reads.length || v.writes.length ? fillIn(S('line-add-reads'), { reads: v.reads.join(', ') || '-', writes: v.writes.join(', ') || '-' }) : S('line-add-unsaid'));
+      pop(add, `<h3>${esc(S('line-add-title'))}</h3>` + (body.error ? `<p class="line-pop-bad">${esc(body.error)}</p>` : body.available.length
+        ? `<ul class="line-add-list">${body.available.map((v) => `<li><button type="button" data-add="${esc(v.id)}"><b>${esc(v.label)}</b>` +
+          `${v.description ? `<span>${esc(v.description)}</span>` : ''}<small>${esc(said(v))}</small></button></li>`).join('')}</ul>`
+        : `<p class="hint">${esc(S('line-add-none'))}</p>`), (box) => {
+        for (const b of box.querySelectorAll('[data-add]')) b.addEventListener('click', () => change(box, [{ op: 'view', id: b.dataset.add, on: true }], () => go(b.dataset.add)));
+      });
+    };
+    const menu = list.querySelector('.step.here .step-menu');
+    if (menu) menu.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const i = views.findIndex((v) => v.id === here);
+      pop(menu, `<div class="line-view-menu" role="menu">` +
+        `<button type="button" role="menuitem" data-move="-1"${i === 0 ? ' disabled' : ''}>${esc(S('line-view-left'))}</button>` +
+        `<button type="button" role="menuitem" data-move="1"${i === views.length - 1 ? ' disabled' : ''}>${esc(S('line-view-right'))}</button>` +
+        `<button type="button" role="menuitem" data-remove=""${views.length === 1 ? ` disabled title="${esc(S('line-view-last'))}"` : ''}>${esc(S('line-view-remove'))}</button></div>`, (box) => {
+        for (const b of box.querySelectorAll('[data-move]')) b.addEventListener('click', () => change(box, [{ op: 'view', id: here, on: true, at: i + Number(b.dataset.move) }], () => location.reload()));
+        box.querySelector('[data-remove]').addEventListener('click', () => change(box, [{ op: 'view', id: here, on: false }], () => go((views[i + 1] ?? views[i - 1]).id)));
+      });
+    };
     if (!FRAME && !el.querySelector('.chat-wrap')) chatButton(el, S);
     if (!FRAME && !el.querySelector('.world-clock')) worldClockOn(el, S);
   }
@@ -505,6 +571,7 @@ window.RulebookAdmin = (function () {
         <a class="brand" id="brand" href="${app === 'v2' ? '/v2/towns.html' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${app === 'v2' ? '' : `
         <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
         <div class="hdr-actions">
+          <a class="admin-entry" id="administration" href="/towns" data-kind="page" data-h="bar-administration" hidden></a>
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
           ${app === 'v2' ? '<button type="button" id="ask-hermit" class="small hermit" data-h="bar-reasoner"></button>' : ''}
           <span class="undoredo" id="undoredo">
@@ -686,7 +753,8 @@ window.RulebookAdmin = (function () {
       const now = rowsMark(s), seen = readSeen();
       for (const n of ALL_TABS) if (!(n in seen) || n === step) seen[n] = now;
       writeSeen(seen);
-      if (app === 'v2') line($('steps'), texts, stops, stop);
+      // (rows that moved on may be another list of views: an Undo of an installed one, a version switched to)
+      if (app === 'v2') { line($('steps'), texts, stops, stop); if (before && before !== now) views().then((v) => { stops = v; line($('steps'), texts, stops, stop); }).catch((e) => console.error(e)); }
       else steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
       if (!before || before !== now) loadEdits();
       if (before && before !== now) peekRedraw();
@@ -694,6 +762,8 @@ window.RulebookAdmin = (function () {
       if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
     }
     async function refresh() { show(await api('GET', '/api/town-admin/changes')); }
+    // The views of the world (the line of views), as GET /api/views says them.
+    async function views() { return (await api('GET', '/api/views')).views; }
     // The page and the bar, loaded again.
     async function again() { await reload(); await refresh(); }
     const act = async (fn) => {
@@ -944,11 +1014,7 @@ window.RulebookAdmin = (function () {
         if (!res.ok) throw new Error(json.error || `/api/frame answered ${res.status}`);
         return json;
       });
-      if (app === 'v2' && !stops) {
-        const res = await fetch('/api/stops'), body = await res.json();
-        if (!res.ok) throw new Error(body.error || `/api/stops answered ${res.status}`);
-        stops = body.stops;
-      }
+      if (app === 'v2' && !stops) stops = await views();
       texts = f.texts;
       engines = f.engines;
       defaultId = f.defaultId;
@@ -982,6 +1048,20 @@ window.RulebookAdmin = (function () {
           watch(window);
         }
       }
+      // Administration, for an admin (owner, 2026-12-20: "where is the admin functionality? I am logged in as an admin but I am not seeing ..."): The Platform,
+      // the platform's own catalog as a world, opened as a house of its own at its own address (POST /api/administration says which; the first time it is begun
+      // from the built-in world). The whole tab goes there: the page a town is shown in (v2/town.js) is asked to, when this page is inside one.
+      if (f.who?.admin) {
+        const entry = $('administration');
+        entry.hidden = false;
+        entry.title = T('bar-administration-hint');
+        entry.addEventListener('click', (e) => act(async () => {
+          e.preventDefault();
+          const { path } = await api('POST', '/api/administration');
+          if (DOOR) ROOT.parent.postMessage({ type: 'town-go', path }, copy?.front ?? location.origin);
+          else ROOT.location.href = path;
+        }));
+      }
       // The engine is the one the town runs on (the app's own; a version is opened on the one it was saved with), unless this visit names one.
       engineId ??= f.engine;
       const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === defaultId && e.ok) || engines.find((e) => e.ok);
@@ -1014,9 +1094,9 @@ window.RulebookAdmin = (function () {
       $('tools').innerHTML = toolList(more, { T, editor: f.editor });
       // A page that is no tab goes back to the tab it belongs to; in the line of stops, to the stop it was opened from.
       if (!step && $('back')) {
-        const from = app === 'v2' ? stops.find((x) => x.StopId === at?.stop) || stops[0] : null;
-        $('back').href = from ? `/v2/?stop=${encodeURIComponent(from.StopId)}` : TABS[related].href;
-        $('back').textContent = T('back-to', { tab: from ? from.Label : T(`step-${related}`) });
+        const from = app === 'v2' ? stops.find((x) => x.id === at?.stop) || stops[0] : null;
+        $('back').href = from ? `/v2/?stop=${encodeURIComponent(from.id)}` : TABS[related].href;
+        $('back').textContent = T('back-to', { tab: from ? from.label : T(`step-${related}`) });
       }
       nameKinds(T, texts, el);
       if ($('to-v2')) $('to-v2').title = T('brand-to-v2-hint');

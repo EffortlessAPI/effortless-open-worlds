@@ -17,8 +17,11 @@
 import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
+import { worldBar } from '../street/scene/worldbar.js';
+import { notesInto } from '../street/widgets/notes.js';
 import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
+import { picking } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { fairPlan, SEATS } from './plan.js';
 
@@ -90,7 +93,7 @@ function layout() {
     const s = L.rides.get(r.id);
     r.queue.forEach((id, k) => stand.set(id, { x: s.x + 78 + k * 34, y: QUEUE_Y }));
     r.watchers.forEach((id, k) => stand.set(id, { x: s.x + s.w - 36 - k * 40, y: FENCE_Y, watching: true }));
-    [...r.tooShort, ...r.tooTall].forEach((id, k) => stand.set(id, { x: s.x + 62 + k * 34, y: TURNED_Y }));
+    for (const line of turnedLines(r, s)) line.who.forEach((id, k) => stand.set(id, { x: line.xs[k], y: TURNED_Y }));
   }
   for (const v of plan.vendors) { const s = L.vendors.get(v.id); v.queue.forEach((id, k) => stand.set(id, { x: s.cx - 20 + k * 34, y: QUEUE_Y })); }
   L.stand = stand;
@@ -223,11 +226,9 @@ function drawRide(r, s) {
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
   if (r.minHeight || r.maxHeight) heightBoard(g, s.x + 24, r.minHeight, r.maxHeight);
-  for (const [who, key] of [[r.tooShort, 'fair-too-short'], [r.tooTall, 'fair-too-tall']]) {
-    if (!who.length) continue;
-    const at = s.x + 62 + (key === 'fair-too-tall' ? r.tooShort.length * 34 : 0) + ((who.length - 1) * 34) / 2;
-    const sign = plate(layers.front, at, TURNED_Y + 36, words(key), `turned-sign ${key === 'fair-too-short' ? 'short' : 'tall'}`);
-    sign.dataset.turned = key === 'fair-too-short' ? 'short' : 'tall'; sign.dataset.ride = r.id;
+  for (const { who, key, kind, cx: at } of turnedLines(r, s)) {
+    const sign = plate(layers.front, at, TURNED_Y + 36, words(key), `turned-sign ${kind}`);
+    sign.dataset.turned = kind; sign.dataset.ride = r.id;
     mk('title', {}, sign).textContent = words(`${key}-title`, { person: who.map(labelOf).join(', '), ride: r.label });
   }
   rideTimer(r, s);
@@ -370,7 +371,7 @@ function drawCoaster(st, r) {
     return { x: c.x + Math.cos(c.a) * along - Math.sin(c.a) * up, y: c.y + Math.sin(c.a) * along + Math.cos(c.a) * up, r: (c.a * 180) / Math.PI, s: 0.66, pose: 'wheee' };
   };
   st.frame = (t) => {
-    const dt = st.last === null ? 0 : Math.min(0.1, t - st.last); st.last = t;
+    const dt = st.last === null ? 0 : Math.max(0, Math.min(1, t - st.last)); st.last = t;
     const c = st.carPose(0), slope = Math.sin(c.a);      // faster going down, slower climbing
     st.dist += dt * Math.max(60, Math.min(330, 150 + slope * 200));
     st.cars.forEach((car, k) => { const p = st.carPose(k); car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(1)}) scale(1.35)`); });
@@ -546,6 +547,21 @@ const greenAt = (p, now) => {
   const cx = home - reach + seed(slotTime) * reach * 2 - (g.length - 1) * 20, cy = GREEN_TOP + 6 + seed(slotTime + 0.5) * (GREEN_BOTTOM - GREEN_TOP - 6);
   return { x: cx + k * 40, y: cy + (k % 2) * 6 };
 };
+// The lines of riders a ride turns away, one beside the next, each as wide as its sign or its people: no sign covers another (2026-12-20: with one
+// rider too short and one with no start time at the Comet, the second sign hid the first).
+const TURNED = [['tooShort', 'fair-too-short', 'short'], ['tooTall', 'fair-too-tall', 'tall'], ['noStart', 'fair-no-start', 'no-start']];
+function turnedLines(r, s) {
+  const lines = [];
+  let x = s.x + 3;
+  for (const [field, key, kind] of TURNED) {
+    const who = r[field];
+    if (!who.length) continue;
+    const w = Math.max(who.length * 34, 118), cx = x + w / 2;
+    lines.push({ who, key, kind, cx, xs: who.map((_, k) => cx + (k - (who.length - 1) / 2) * 34) });
+    x += w + 6;
+  }
+  return lines;
+}
 function targetOf(t, now) {
   const p = t.p, s = sizeOf(p);
   if (p.where === 'riding') { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
@@ -564,50 +580,34 @@ function describe(id) {
 
 // ------------------------------------------------------------------------------------------------ pointing, clicking, dragging
 const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
+// The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
+const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
-let hovered = null;
 // What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
 // thing - and it should have an edit pencil just like the main town graph"). A click picks a person, a ride or a stand, a click on it again or on the
-// ground lets it go, and the graph beside the stop picks the same one (erb-select, both ways, as the street does). Its card is its pencil's.
-let picked = null;
-function point(id) {
-  hovered = id;
-  const at = id ?? picked;
+// ground lets it go, and the graph beside the stop picks the same one: ../street/scene/pick.js, the same in every visualizer. Its card is its pencil's.
+const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at) => {
   if (!at) return Links.show([], null);
   const lines = linksOf(at);
   Links.show(lines, [at, ...lines.flatMap((l) => [l.s, l.o])]);
-}
-function syncPicked() {
-  for (const el of svg.querySelectorAll('.thing')) el.classList.toggle('picked', el.dataset.thing === picked);
-  point(hovered);
-}
-function pick(id, { quiet = false } = {}) {
-  picked = picked === id ? null : id;
-  syncPicked();
-  if (!quiet && window.parent !== window) window.parent.postMessage({ type: 'erb-select', id: picked, label: picked ? labelOf(picked) : null }, location.origin);
-}
-window.addEventListener('message', (e) => {
-  // (the page around this one says what the graph beside it picked; a card's frame inside this page says it too, of the one it shows, and is not heard)
-  if (e.origin !== location.origin || window.parent === window || e.source !== window.parent || e.data?.type !== 'erb-select') return;
-  picked = e.data.id ? String(e.data.id) : null;
-  syncPicked();
-});
+} });
+const point = (id) => Pick.point(id), pick = (id) => Pick.pick(id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
 function wire(id, t) {
   t.g.addEventListener('pointerenter', () => { if (!drag) point(id); });
-  t.g.addEventListener('pointerleave', () => { if (!drag && hovered === id) point(null); });
+  t.g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
   t.g.addEventListener('pointerdown', (e) => startDrag(id, t, e));
 }
 // The rides and the stands are pointed at and opened too.
-svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && hovered !== el.dataset.thing) point(el.dataset.thing); });
+svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing); });
 svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && !el.contains(e.relatedTarget)) point(null); });
 // (a press on a person is held by the scene until it ends, so the click after it is the scene's own: that press picked, or was a drag)
 svg.addEventListener('click', (e) => {
   if (e.target === svg || e.target.closest?.('.pencil, .person')) return;
   const el = e.target.closest?.('.ride, .vendor');
-  if (el) pick(el.dataset.thing); else if (picked) pick(picked);
+  if (el) pick(el.dataset.thing); else if (Pick.picked()) pick(null);
 });
 
 let drag = null;
@@ -673,13 +673,14 @@ async function moveTo(id, { ride, vendor, green }) {
     ops.push({ op: 'state', subject: id, property: T.hasRidden, object: was.rode });
   if (vendor && was?.rode) ops.push({ op: 'unstate', subject: id, property: T.rides, object: was.rode });
   const boarding = ride && (ops.some((o) => o.op === 'state' && o.property === T.rides) || was?.rode === ride);     // (onto a ride, or the same one again)
+  const waiting = ride && was?.where === 'no-start' && was.at === ride;     // (dragged onto the ride that turned them away for want of a start)
   if (boarding || green || (vendor && was?.rode)) for (const v of started()) ops.push({ op: 'unstate', subject: id, property: T.startedAt, value: v.value });      // (a ride left, or another begun)
-  if (!ops.length) return;
-  await edit(ops);
-  // On the ride, the ride begins now, at the world's own clock: its start is stated once the world has them in a seat (one it concludes is too short
-  // or too tall gets none). A world with no clock has no now, and its rides are not timed.
+  if (!ops.length && !waiting) return;
+  if (ops.length) await edit(ops);
+  // On the ride, the ride begins now, at the world's own clock: its start is stated once the world has them in a seat, or turned away for want of one
+  // (one it concludes is too short or too tall gets none). A world with no clock has no now, and its rides are not timed.
   const q = plan.people.find((x) => x.id === id), now = worldNow();
-  if (boarding && now && q?.where === 'riding' && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: now }]);
+  if ((boarding || waiting) && now && (q?.where === 'riding' || q?.where === 'no-start') && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: now }]);
 }
 // The world's now, to the second: the engine's reading of its clock (the town's WorldNow), moved on at the clock's speed since the page looked (drawing).
 function worldNow() {
@@ -698,9 +699,10 @@ async function edit(ops) {
 
 // ------------------------------------------------------------------------------------------------ the timed ride
 // The world's seconds left on a rider's ride (its derived secondsLeft), counted down between two looks at the clock's speed while the clock runs, and
-// standing still while it is stopped. When it reaches zero the page looks again (a reading, never a write): the world then concludes they finished.
+// standing still while it is stopped, for as long as the world says the rider is still on the ride (its derived rideIsOn, of which StillRiding is
+// concluded). When it reaches zero the page looks again (a reading, never a write): the world then says the ride is off, and that they finished.
 const countdownOf = (p) => {
-  if (p.where !== 'riding' || p.secondsLeft == null || !p.stillRiding) return null;
+  if (p.where !== 'riding' || p.secondsLeft == null || p.rideIsOn !== true || !p.stillRiding) return null;
   const r = plan.rides.find((x) => x.id === p.at), c = view?.clock;
   if (!r?.rideSeconds) return null;
   const passed = c?.running ? ((Date.now() - lookedAt) / 1000) * (Number(c.speed) || 0) : 0;
@@ -776,7 +778,9 @@ async function look() {
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
   Card.lookAgain();
   if (key === seen) return;
-  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.rideSeconds, r.busy, r.tooShort, r.tooTall]), q.vendors.map((v) => [v.id, v.kind, v.label])];
+  Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
+  notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
+  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noStart]), q.vendors.map((v) => [v.id, v.kind, v.label])];
   const relayout = !plan || JSON.stringify([...drawn(p), view.world?.Label]) !== JSON.stringify([...drawn(plan), plan.world]);
   seen = key; plan = p; plan.world = view.world?.Label;
   $('title').textContent = words('fair-title');
@@ -792,9 +796,7 @@ async function look() {
   for (const [id, d] of keep) if (rides.get(id) && d !== undefined) rides.get(id).dist = d;
   for (const v of plan.vendors) { const el = svg.querySelector(`[data-vendor="${CSS.escape(v.id)}"] > title`); if (el) el.textContent = describe(v.id); }
   syncPeople(); carriedList(); noteRidden();
-  if (picked && !(things.has(picked) || L.rides.has(picked) || L.vendors.has(picked))) picked = null;     // (gone from the world)
-  if (hovered) hovered = things.has(hovered) || L.rides.has(hovered) || L.vendors.has(hovered) ? hovered : null;
-  syncPicked();
+  Pick.sync((id) => things.has(id) || L.rides.has(id) || L.vendors.has(id));     // (one gone from the world is let go)
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
@@ -814,47 +816,55 @@ function anchorOf(id) {
   return null;
 }
 Links.install(scene);
-let last = performance.now();
+// The motion follows the world's own clock (owner, 2026-12-20: "the fair needs to stop the rides. The problem is rides going when time is stopped"):
+// what moves as time passes (the rides, the riders in them, the walking, strolling and waving) moves by the world's seconds, the clock's speed times
+// the seconds outside it (at most 10 a second, so a fast clock stays something to watch), and stands still while the clock is stopped. A world with
+// no clock has no time of its own, and moves as the time outside it. The clouds drift and the bulbs twinkle whatever the clock says: they are no time.
+// (The clock is the world's answer, view.clock, as the countdowns read it: no second clock here.)
+const pace = () => { const c = view?.clock; if (!c) return 1; return c.running ? Math.max(0, Math.min(10, Number(c.speed) || 0)) : 0; };
+let last = performance.now(), motion = 0;
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  const t = now / 1000;
+  const t = now / 1000, still = pace() === 0;
+  motion += dt * pace();
+  const mt = motion, mnow = mt * 1000;
   for (const c of svg.querySelectorAll('.cloud')) {
     const x = ((Number(c.dataset.x) + t * Number(c.dataset.speed)) % (L ? L.W + 160 : 1200)) - 80;
     c.setAttribute('transform', `translate(${x.toFixed(1)} ${c.dataset.y})`);
   }
-  for (const st of rides.values()) st.frame(t);
+  for (const st of rides.values()) st.frame(mt);
   for (const [, th] of things) {
     if (!th.p || !L) continue;
-    const want = targetOf(th, now);
+    const want = targetOf(th, mnow);
     th.seated = want.seated;
     th.g.classList.toggle('seated', want.seated);
     let speed = 0;
     if (drag?.t !== th) {
       if (th.hx === null) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
-      if (want.seated && th.settled) { th.hx = want.x; th.hy = want.y; }
+      if ((want.seated && th.settled) || still) { th.hx = want.x; th.hy = want.y; th.settled = want.seated; }      // (stopped: put where they are, no walking)
       else {
         // walking pace on the ground; a quicker glide into a seat, after which the rider is carried with it
-        const step = Math.min(d, dt * (want.seated ? 260 : 115));
+        const step = Math.min(d, dt * pace() * (want.seated ? 260 : 115));
         if (d > 0.01) { th.hx += ((want.x - th.hx) / d) * step; th.hy += ((want.y - th.hy) / d) * step; }
-        speed = step / Math.max(dt, 0.001);
+        speed = step / Math.max(dt * pace(), 0.001);
         th.settled = want.seated && d < 3;
       }
       if (!want.seated) th.settled = false;
-      th.s += (want.s - th.s) * Math.min(1, dt * 4);
+      th.s = still ? want.s : th.s + (want.s - th.s) * Math.min(1, dt * pace() * 4);
       const turn = ((((want.r - th.r) % 360) + 540) % 360) - 180;       // the short way round (a coaster's car goes over the top of its loop)
-      th.r = want.seated && th.settled ? want.r : th.r + turn * Math.min(1, dt * 8);
+      th.r = (want.seated && th.settled) || still ? want.r : th.r + turn * Math.min(1, dt * pace() * 8);
     }
     const walking = !want.seated && speed > 8;
-    const bob = walking ? Math.abs(Math.sin(now / 120)) * -2 : want.seated ? 0 : Math.sin(now / 700 + th.p.id.length) * 0.6;
+    const bob = walking ? Math.abs(Math.sin(mnow / 120)) * -2 : want.seated ? 0 : Math.sin(mnow / 700 + th.p.id.length) * 0.6;
     th.g.setAttribute('transform', `translate(${th.hx.toFixed(1)} ${(th.hy + bob).toFixed(1)}) rotate(${th.r.toFixed(1)}) scale(${th.s.toFixed(3)})`);
-    const swing = walking ? Math.sin(now / 120) * 24 : 0;
+    const swing = walking ? Math.sin(mnow / 120) * 24 : 0;
     const legs = want.seated && want.pose === 'hold' ? 70 : swing;
     th.parts.legL.setAttribute('transform', `translate(-4 33) rotate(${legs.toFixed(1)})`);
     th.parts.legR.setAttribute('transform', `translate(4 33) rotate(${(want.seated ? legs : -swing).toFixed(1)})`);
     let armL = walking ? swing : 18, armR = walking ? -swing : -18;
-    if (want.pose === 'wheee') { armL = 160 + Math.sin(now / 150) * 12; armR = -160 - Math.sin(now / 150) * 12; }
-    else if (want.pose === 'wave') armR = -150 + Math.sin(now / 160) * 22;
+    if (want.pose === 'wheee') { armL = 160 + Math.sin(mnow / 150) * 12; armR = -160 - Math.sin(mnow / 150) * 12; }
+    else if (want.pose === 'wave') armR = -150 + Math.sin(mnow / 160) * 22;
     else if (want.pose === 'hold') { armL = -40; armR = 40; }
     if (th.p.holds.length && !walking && want.pose !== 'wheee') armL = 30;
     th.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${armL.toFixed(1)})`);
@@ -868,11 +878,14 @@ function frame(now) {
 // For the tests: the plan, where each person's head is now and where it is meant to be, where each ride is, and what is drawn on hover.
 window.fair = {
   plan: () => plan,
-  at: (id) => { const th = things.get(id); if (!th || th.hx === null) return null; const w = targetOf(th, performance.now()); return { x: th.hx, y: th.hy, tx: w.x, ty: w.y, seated: !!th.seated, settled: !!th.settled, s: th.s }; },
+  at: (id) => { const th = things.get(id); if (!th || th.hx === null) return null; const w = targetOf(th, motion * 1000); return { x: th.hx, y: th.hy, tx: w.x, ty: w.y, seated: !!th.seated, settled: !!th.settled, s: th.s }; },
   rideAt: (id) => { const s = L?.rides.get(id) ?? L?.vendors.get(id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
-  point,
+  point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   moveTo: (id, where) => moveTo(id, where),
+  // the wheel's turn now (degrees) and the world seconds the scene has moved: a stopped clock holds both still
+  wheelTurn: (id) => { const st = rides.get(id); return st?.angle ? (st.angle(motion) * 180) / Math.PI : null; },
+  motion: () => motion,
   countdown: (id) => { const el = svg.querySelector(`[data-countdown="${CSS.escape(id)}"]`); return el ? Number(el.dataset.left) : null; },
   moment: (id) => svg.querySelector(`[data-moment="${CSS.escape(id)}"] text`)?.textContent ?? null,
 };

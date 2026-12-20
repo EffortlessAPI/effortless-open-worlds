@@ -26,8 +26,9 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // The fields of the world row that are the page's own wording, the number of rounds the build was made with, and the
 // town's name and file: every other stored field of it is a setting a town may say.
 const NOT_SETTINGS = ['Label', 'TownId', 'TownDescription', 'TownSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
-export const WORLD_TYPES = ['Town', 'Administration'];
-const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random'];
+// The types of world (the rulebook's __meta__ type-namespaces gives each its namespace, and the catalog states each a WorldType: namespaces.test.mjs holds the three level).
+export const WORLD_TYPES = ['Town', 'Administration', 'Process'];
+const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture'];
 
 const fail = (what) => { throw new Error(`The town file ${what}`); };
 const list = (v, name) => { if (v === undefined) return []; if (!Array.isArray(v)) fail(`says "${name}" is something other than a list`); return v; };
@@ -41,7 +42,7 @@ export function readTownFile(given) {
   if (file.format !== FORMAT) fail(`says its format is ${JSON.stringify(file.format)}; this build reads ${JSON.stringify(FORMAT)}`);
   const extra = Object.keys(file).filter((k) => !KNOWN.includes(k));
   if (extra.length) fail(`has ${extra.map((k) => JSON.stringify(k)).join(', ')}, which a town file does not have (it has ${KNOWN.join(', ')})`);
-  if (file.type !== undefined && !WORLD_TYPES.includes(file.type)) fail(`says its type is ${JSON.stringify(file.type)}: a world is of type ${WORLD_TYPES.join(' or ')} (none says Town)`);
+  if (file.type !== undefined && !WORLD_TYPES.includes(file.type)) fail(`says its type is ${JSON.stringify(file.type)}: a world is of type ${WORLD_TYPES.slice(0, -1).join(', ')} or ${WORLD_TYPES.at(-1)} (none says Town)`);
   if (!TOWN_ID.test(String(file.id ?? ''))) fail(`needs an "id" of lower case words joined by hyphens, not ${JSON.stringify(file.id)}`);
   if (typeof file.name !== 'string' || !file.name.trim()) fail('needs a "name"');
   const seen = new Set();
@@ -63,6 +64,12 @@ export function readTownFile(given) {
   for (const f of list(file.facts, 'facts')) if (!Array.isArray(f) || f.length !== 3) fail(`has a fact that is not [subject, property, object]: ${JSON.stringify(f)}`);
   for (const a of list(file.axioms, 'axioms')) if (!a || typeof a !== 'object' || typeof a.kind !== 'string' || typeof a.property !== 'string' || typeof a.first !== 'string') fail(`has an axiom that is not { kind, property, first }: ${JSON.stringify(a)}`);
   for (const d of list(file.definitions, 'definitions')) if (!d || typeof d !== 'object' || !ID.test(String(d.ClassDefinitionId ?? ''))) fail(`has a definition with no ClassDefinitionId of letters and digits: ${JSON.stringify(d)}`);
+  // views: the visualizers of the platform's catalog the world is shown in, in order (catalog.mjs viewsOf); none said: the ones its type suggests
+  const views = list(file.views, 'views');
+  for (const v of views) if (!ID.test(String(v ?? ''))) fail(`names the view ${JSON.stringify(v)}: a view is the id of a visualizer of the catalog, letters and digits, starting with a letter`);
+  if (new Set(views).size !== views.length) fail('names one view twice in "views"');
+  // picture: the world's own picture, a portrait description (what home's card of it shows; none: its type's picture, from the catalog)
+  if (file.picture !== undefined) { try { portraitImage(file.picture, file.id); } catch (e) { fail(`has a "picture" that cannot be drawn: ${e.message}`); } }
   map(file.rules, 'rules'); map(file.uses, 'uses'); map(file.settings, 'settings'); list(file.questions, 'questions');
   return file;
 }
@@ -125,11 +132,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const town = {};
   const people = new Set(their.individuals.map((i) => i.id));
   const pictured = [...their.individuals.filter((i) => i.portrait), ...list(file.portraits)];
-  town.Portraits = pictured.map((p, i) => {
-    let image;
-    try { image = portraitImage(p.portrait, p.id); } catch (e) { fail(`has a portrait for ${p.id} that cannot be drawn: ${e.message}`); }
-    return { PortraitId: p.id, DisplayName: p.name ?? p.label ?? p.id, Page: p.portrait.page ?? (p.portrait.url ? p.portrait.url : `town:${file.id}`), Image: image, SortOrder: i + 1 };
-  });
+  town.Portraits = pictured.map((p, i) => portraitRow(p, file.id, i + 1));
   // A name typed where a person is added finds their picture (PortraitAliases): the label and the full name, in lower case.
   const aliases = new Map();
   for (const p of pictured) for (const words of [p.label, p.name, p.id]) if (words && !aliases.has(String(words).toLowerCase())) aliases.set(String(words).toLowerCase(), p.id);
@@ -218,7 +221,13 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const tables = townTables(ws);
   const missing = tables.filter((name) => !town[name]);
   if (missing.length) throw new Error(`townfile.mjs makes no rows for ${missing.join(', ')}, which this build says are part of a town (__meta__ version-fact-tables, version-rule-tables)`);
-  layTownInto(ws, { ...Object.fromEntries(tables.map((name) => [name, { data: town[name] }])), ClassDefinitions: { data: town.ClassDefinitions } });
+  // (how the world is shown: the views it names, in this build's __meta__ row world-views)
+  if (!ws.get('__meta__', 'world-views') && list(file.views).length) fail('names views, and this build has no __meta__ row world-views to hold them');
+  if (!ws.get('__meta__', 'world-picture') && file.picture !== undefined) fail('has a picture, and this build has no __meta__ row world-picture to hold it');
+  const shown = [...(list(file.views).length ? [{ MetaKey: 'world-views', JsonValue: JSON.stringify(list(file.views)) }] : []),
+    ...(file.picture !== undefined ? [{ MetaKey: 'world-picture', JsonValue: JSON.stringify(file.picture) }] : [])];
+  const shownIn = shown.length ? { __meta__: { data: shown } } : {};
+  layTownInto(ws, { ...Object.fromEntries(tables.map((name) => [name, { data: town[name] }])), ClassDefinitions: { data: town.ClassDefinitions }, ...shownIn });
   return structuredClone(ws.data);
 }
 
@@ -268,14 +277,27 @@ export function townFile(ws, as = {}) {
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),
     uses: Object.fromEntries(properties.sort(bySort).filter((p) => (own(p) ? p.IsOutOfOntology !== true : true)).map((p) => [p.PropertyId, p.IsOutOfOntology !== true])),
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
+    views: JSON.parse(ws.get('__meta__', 'world-views')?.JsonValue ?? '[]'),
+    picture: JSON.parse(ws.get('__meta__', 'world-picture')?.JsonValue ?? 'null') ?? undefined,
     questions: ws.rows('CompetencyQuestions').sort(bySort).map((q) => ({ question: q.Question, subject: q.Subject, property: q.Property, object: q.Object, expected: q.Expected, ...(q.RulesOn ? { rulesOn: q.RulesOn } : {}), ...(q.Source ? { source: q.Source } : {}) })),
   };
-  for (const k of ['description', 'source']) if (file[k] === undefined) delete file[k];
-  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'portraits', 'questions']) if (!file[k].length) delete file[k];
+  for (const k of ['description', 'source', 'picture']) if (file[k] === undefined) delete file[k];
+  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'portraits', 'questions', 'views']) if (!file[k].length) delete file[k];
   return file;
 }
 
 // The towns this build ships with: the rulebook's TownTemplates rows, each with the file it names.
+// A portrait of a town file (an individual's, or a spare one) as the row of Portraits it is laid as: its picture drawn from its description.
+export function portraitRow(p, townId, sortOrder) {
+  let image;
+  try { image = portraitImage(p.portrait, p.id); } catch (e) { fail(`has a portrait for ${p.id} that cannot be drawn: ${e.message}`); }
+  return { PortraitId: p.id, DisplayName: p.name ?? p.label ?? p.id, Page: p.portrait.page ?? (p.portrait.url ? p.portrait.url : `town:${townId}`), Image: image, SortOrder: sortOrder };
+}
+// Every portrait a town file has (who is in it with a picture, and its spare ones), each with the name its person goes by there.
+export function portraitsOf(file) {
+  return [...list(file.individuals).filter((i) => i.portrait), ...list(file.portraits)].map((p) => ({ label: p.label ?? null, row: portraitRow(p, file.id, 0) }));
+}
+
 export function builtInTowns(ws, townsDir) {
   return ws.rows('TownTemplates').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => {
     const path = `${townsDir}/${t.File}`;

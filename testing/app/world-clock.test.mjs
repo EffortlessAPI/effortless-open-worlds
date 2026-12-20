@@ -57,7 +57,7 @@ test('every engine computes the same end time, seconds left and who has finished
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Leo', property: 'startedRidingAt', value: '2026-12-20T14:59:50Z' },
       { op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: '2026-12-20T14:59:20Z' }] });
     const want = { Leo: { now: '2026-12-20T15:00:00.000Z', endsAt: '2026-12-20T15:00:20.000Z', left: 20, on: true, classes: ['StillRiding'] },
-      Ivy: { now: '2026-12-20T15:00:00.000Z', endsAt: '2026-12-20T14:59:50.000Z', left: -10, on: false, classes: ['FinishedRide'] },
+      Ivy: { now: '2026-12-20T15:00:00.000Z', endsAt: '2026-12-20T14:59:50.000Z', left: 0, on: false, classes: ['FinishedRide'] },      // (a ride that is over has 0 left, never fewer: owner, 2026-12-20)
       Theo: { now: '2026-12-20T15:00:00.000Z', endsAt: null, left: null, on: null, classes: [] } };
     for (const engine of ENGINES) {
       const seen = await asked(port, engine)('GET', '/api/town');
@@ -71,7 +71,7 @@ test('every engine computes the same end time, seconds left and who has finished
     await clock({ by: 25 });
     for (const engine of ENGINES) {
       const seen = await asked(port, engine)('GET', '/api/town');
-      assert.deepEqual(rideOf(seen, 'Leo'), { ...want.Leo, now: '2026-12-20T15:00:25.000Z', left: -5, on: false, classes: ['FinishedRide'] }, `${engine}: wound on`);
+      assert.deepEqual(rideOf(seen, 'Leo'), { ...want.Leo, now: '2026-12-20T15:00:25.000Z', left: 0, on: false, classes: ['FinishedRide'] }, `${engine}: wound on`);
     }
     // Wound back a minute: both are riding again.
     await clock({ by: -60 });
@@ -122,7 +122,7 @@ test('a town file carries a derived value\'s formula and the clock out and back 
   assert.equal(file.settings.ClockIsRunning, true);
   assert.equal(file.settings.ClockInstant, '2026-12-20T14:00:00Z');
   const back = townRows(JSON.stringify(file), hubPath);
-  assert.equal(back.Properties.find((p) => p.PropertyId === 'secondsLeft').ValueFormula, '=DATETIME_DIFF({{rideEndsAt}}, NOW(), "seconds")');
+  assert.equal(back.Properties.find((p) => p.PropertyId === 'secondsLeft').ValueFormula, '=IF(DATETIME_DIFF({{rideEndsAt}}, NOW(), "seconds") > 0, DATETIME_DIFF({{rideEndsAt}}, NOW(), "seconds"), 0)');
   assert.equal(back.Graphs[0].ClockSpeed, 1);
   assert.throws(() => townRows(JSON.stringify({ ...file, facts: [...file.facts, ['Leo', 'secondsLeft', 3]] }), hubPath), /worked out by its formula/);
 });

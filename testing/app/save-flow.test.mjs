@@ -23,7 +23,7 @@ const inFrame = (id, expression) => `(() => { const d = document.getElementById(
 
 test('Save: the pill says which version it makes; its arrow carries the count and lists the changes with the name in focus and saves right there; Save itself goes to the Versions page', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=ontology`);
+  const page = await openPage(`${BASE}/v2/?stop=OntologyEditor`);
   try {
     await page.size(1400, 800);
     await page.until(`document.getElementById('save')?.textContent && document.querySelector('#steps.line .step')`, 'the stop');
@@ -46,7 +46,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     assert.equal(await page.run(`document.getElementById('save-now').disabled`), false);
     await page.run(`document.getElementById('save-now').click()`);
     await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden && document.getElementById('version')?.textContent.includes('v2')`, 'saved right there, on version 2');
-    assert.equal(await page.run(`location.pathname + location.search`), '/v2/?stop=ontology', 'still on the stop');
+    assert.equal(await page.run(`location.pathname + location.search`), '/v2/?stop=OntologyEditor', 'still on the stop (the view the address names: its visualizer id since 2026-12-20)');
     assert.equal(await page.run(`document.getElementById('save-label').textContent`), 'Saved');
     const versions = await app.api('GET', '/api/versions');
     assert.equal(versions.versions.find((v) => v.number === 2)?.name, 'Dax and Tessa', 'version 2 has the name it was given');
@@ -71,7 +71,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     await page.until(`!document.getElementById('save').disabled`, 'a change');
     await page.run(`document.getElementById('save').click()`);
     await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the main part of Save goes to the Versions page, where the version is named');
-    assert.match(await page.run(`location.search`), /save=1&return=%2Fv2%2F%3Fstop%3Dontology/, 'it knows where you came from');
+    assert.match(await page.run(`location.search`), /save=1&return=%2Fv2%2F%3Fstop%3DOntologyEditor/, 'it knows where you came from');
     assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2', 'and stays in the app you came from');
     assert.equal(await page.run(`document.querySelector('#list tr.pending').firstElementChild.textContent`), 'v3', 'v3 now');
     // Discard from the row: back to version 2, and the row goes.

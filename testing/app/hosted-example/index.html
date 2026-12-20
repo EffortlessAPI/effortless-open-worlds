@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- A visualizer hosted OUTSIDE the platform, as small as one can be (testing/app/hosted-visualizer.test.mjs serves it from a site of its own): it lists the
+     links that hold in the world it is shown, and states one. Its only connection to the town is the stop page that frames it, through the bridge
+     (the platform's /v2/bridge.js, loaded from the address the stop hands it as ?platform=). It never calls the platform's API.
+     A real one would load the bridge from the one platform it is made for, not from whatever ?platform= says. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A visualizer hosted outside the platform</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 18px; color: #1c2340; background: #fbf8ef; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  #status { color: #5a6075; margin: 0 0 12px; }
+  #links { columns: 2; padding-left: 18px; }
+  #links li.concluded { color: #6b4fbf; }
+  form { display: flex; gap: 6px; margin-top: 12px; }
+  input { font: inherit; padding: 3px 6px; width: 9em; }
+</style>
+</head>
+<body>
+<h1>Hosted outside: the links of this world</h1>
+<p id="status">Waiting for the platform…</p>
+<ul id="links"></ul>
+<form id="state"><input id="subject" placeholder="subject" aria-label="subject"><input id="property" placeholder="property" aria-label="property"><input id="object" placeholder="object" aria-label="object"><button type="submit">State it</button></form>
+<script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    // What the page has been handed, for whoever looks (the test reads it).
+    window.hosted = { towns: 0, links: [], said: null };
+    const platform = new URLSearchParams(location.search).get('platform');
+    if (!platform) { $('status').textContent = 'No platform: this page is shown by a stop of a town on the platform.'; return; }
+    const script = document.createElement('script');
+    script.src = new URL('/v2/bridge.js', platform).href;
+    script.onload = () => {
+      const bridge = window.TownBridge.connect({
+        onTown(town) {
+          window.hosted.towns += 1;
+          window.hosted.links = town.links.map((l) => `${l.subject} ${l.property} ${l.object}`);
+          $('status').textContent = `${town.individuals.length} individuals, ${town.links.length} links (handed ${window.hosted.towns} times)`;
+          $('links').innerHTML = '';
+          for (const l of town.links) {
+            const li = document.createElement('li');
+            li.textContent = `${l.subject} ${l.property} ${l.object}`;
+            if (!l.stated) li.className = 'concluded';
+            $('links').append(li);
+          }
+        },
+        onError(message) { $('status').textContent = message; },
+      });
+      window.hosted.bridge = bridge;
+      $('state').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await bridge.edit([{ op: 'state', subject: $('subject').value, property: $('property').value, object: $('object').value }]);
+          window.hosted.said = 'stated';
+        } catch (err) { window.hosted.said = err.message; $('status').textContent = err.message; }
+      });
+    };
+    script.onerror = () => { $('status').textContent = `The bridge did not load from ${platform}`; };
+    document.head.append(script);
+  })();
+</script>
+</body>
+</html>

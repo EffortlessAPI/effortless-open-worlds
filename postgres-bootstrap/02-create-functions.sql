@@ -3471,186 +3471,232 @@ $$ LANGUAGE sql STABLE;
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_firings_rule_enabled (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_firings_rule_enabled(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_firings_rule_enabled WHERE id = p_firing_id::text)
-              THEN (SELECT val FROM erb_memo_firings_rule_enabled WHERE id = p_firing_id::text)
-              ELSE calc_firings_rule_enabled__compute(p_firing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_firings_rule_enabled WHERE id = p_firing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_firings_rule_enabled__compute(p_firing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_is_in_effect (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_statements_is_in_effect(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_is_in_effect WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_is_in_effect WHERE id = p_statement_id::text)
-              ELSE calc_statements_is_in_effect__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_is_in_effect WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_is_in_effect__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round1 (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round1(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round1 WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round1 WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_firings_in_round1__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_count_of_firings_in_round1 WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_count_of_firings_in_round1__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round2 (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round2(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round2 WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round2 WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_firings_in_round2__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_count_of_firings_in_round2 WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_count_of_firings_in_round2__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round3 (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round3(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round3 WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round3 WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_firings_in_round3__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_count_of_firings_in_round3 WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_count_of_firings_in_round3__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_pending_firings (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_statements_count_of_pending_firings(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_pending_firings WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_pending_firings WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_pending_firings__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_count_of_pending_firings WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_count_of_pending_firings__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_first_round_one_order_key (id TEXT PRIMARY KEY, val NUMERIC);
 CREATE OR REPLACE FUNCTION calc_statements_first_round_one_order_key(p_statement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_first_round_one_order_key WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_first_round_one_order_key WHERE id = p_statement_id::text)
-              ELSE calc_statements_first_round_one_order_key__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached NUMERIC;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_first_round_one_order_key WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_first_round_one_order_key__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_first_fired_order_key (id TEXT PRIMARY KEY, val NUMERIC);
 CREATE OR REPLACE FUNCTION calc_statements_first_fired_order_key(p_statement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_first_fired_order_key WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_first_fired_order_key WHERE id = p_statement_id::text)
-              ELSE calc_statements_first_fired_order_key__compute(p_statement_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached NUMERIC;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_statements_first_fired_order_key WHERE id = p_statement_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_statements_first_fired_order_key__compute(p_statement_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_as_place (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_things_count_as_place(p_thing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_as_place WHERE id = p_thing_id::text)
-              THEN (SELECT val FROM erb_memo_things_count_as_place WHERE id = p_thing_id::text)
-              ELSE calc_things_count_as_place__compute(p_thing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_things_count_as_place WHERE id = p_thing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_things_count_as_place__compute(p_thing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_of_children (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_things_count_of_children(p_thing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_of_children WHERE id = p_thing_id::text)
-              THEN (SELECT val FROM erb_memo_things_count_of_children WHERE id = p_thing_id::text)
-              ELSE calc_things_count_of_children__compute(p_thing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_things_count_of_children WHERE id = p_thing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_things_count_of_children__compute(p_thing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_of_grandchildren (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_things_count_of_grandchildren(p_thing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_of_grandchildren WHERE id = p_thing_id::text)
-              THEN (SELECT val FROM erb_memo_things_count_of_grandchildren WHERE id = p_thing_id::text)
-              ELSE calc_things_count_of_grandchildren__compute(p_thing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_things_count_of_grandchildren WHERE id = p_thing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_things_count_of_grandchildren__compute(p_thing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_of_descendants (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_things_count_of_descendants(p_thing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_of_descendants WHERE id = p_thing_id::text)
-              THEN (SELECT val FROM erb_memo_things_count_of_descendants WHERE id = p_thing_id::text)
-              ELSE calc_things_count_of_descendants__compute(p_thing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_things_count_of_descendants WHERE id = p_thing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_things_count_of_descendants__compute(p_thing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_as_subject (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_things_count_as_subject(p_thing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_as_subject WHERE id = p_thing_id::text)
-              THEN (SELECT val FROM erb_memo_things_count_as_subject WHERE id = p_thing_id::text)
-              ELSE calc_things_count_as_subject__compute(p_thing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_things_count_as_subject WHERE id = p_thing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_things_count_as_subject__compute(p_thing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_as_object (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_things_count_as_object(p_thing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_as_object WHERE id = p_thing_id::text)
-              THEN (SELECT val FROM erb_memo_things_count_as_object WHERE id = p_thing_id::text)
-              ELSE calc_things_count_as_object__compute(p_thing_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_things_count_as_object WHERE id = p_thing_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_things_count_as_object__compute(p_thing_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_stated_facts (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_count_of_stated_facts(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_stated_facts WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_count_of_stated_facts WHERE id = p_graph_id::text)
-              ELSE calc_graphs_count_of_stated_facts__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_count_of_stated_facts WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_count_of_stated_facts__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_conclusions (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_count_of_conclusions(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_conclusions WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_count_of_conclusions WHERE id = p_graph_id::text)
-              ELSE calc_graphs_count_of_conclusions__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_count_of_conclusions WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_count_of_conclusions__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_violations (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_count_of_violations(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_violations WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_count_of_violations WHERE id = p_graph_id::text)
-              ELSE calc_graphs_count_of_violations__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_count_of_violations WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_count_of_violations__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_pending_conclusions (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_count_of_pending_conclusions(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_pending_conclusions WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_count_of_pending_conclusions WHERE id = p_graph_id::text)
-              ELSE calc_graphs_count_of_pending_conclusions__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_count_of_pending_conclusions WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_count_of_pending_conclusions__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_facts_to_add (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_count_of_facts_to_add(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_facts_to_add WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_count_of_facts_to_add WHERE id = p_graph_id::text)
-              ELSE calc_graphs_count_of_facts_to_add__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_count_of_facts_to_add WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_count_of_facts_to_add__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_next_fact_sort_order (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_next_fact_sort_order(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_next_fact_sort_order WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_next_fact_sort_order WHERE id = p_graph_id::text)
-              ELSE calc_graphs_next_fact_sort_order__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_next_fact_sort_order WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_next_fact_sort_order__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_max_activation_seq (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_max_activation_seq(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_max_activation_seq WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_max_activation_seq WHERE id = p_graph_id::text)
-              ELSE calc_graphs_max_activation_seq__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_max_activation_seq WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_max_activation_seq__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_max_listed_sort_order (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_max_listed_sort_order(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_max_listed_sort_order WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_max_listed_sort_order WHERE id = p_graph_id::text)
-              ELSE calc_graphs_max_listed_sort_order__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_max_listed_sort_order WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_max_listed_sort_order__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_max_sort_order (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_graphs_max_sort_order(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_max_sort_order WHERE id = p_graph_id::text)
-              THEN (SELECT val FROM erb_memo_graphs_max_sort_order WHERE id = p_graph_id::text)
-              ELSE calc_graphs_max_sort_order__compute(p_graph_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_graphs_max_sort_order WHERE id = p_graph_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_graphs_max_sort_order__compute(p_graph_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 
 -- ============================================================================

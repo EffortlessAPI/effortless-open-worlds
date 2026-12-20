@@ -103,7 +103,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
   // What was saved in a copy since the front last pulled: { saved: [{ number, name, engine, baseNumber, rulebook }], current, unsaved }.
   async function pull(id) {
     const copy = copies.get(id);
-    if (!copy || copy.state !== 'ready') throw new Error('That town is not open any more');
+    if (!copy || copy.state !== 'ready') throw new Error('That world is not open any more');
     const answer = await call(copy, 'GET', `/api/town/saved?after=${copy.pulled}`);
     if (answer.saved.length) copy.pulled = Math.max(...answer.saved.map((v) => v.number));
     return answer;
@@ -211,8 +211,8 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     // Hands the copy a town, in place of the one it has. town: a rulebook; changes: tables laid over it as unsaved changes (a mix, or the town as it was
     // left); engine: the engine it runs on; of: what the front remembers about it ({ town, numbers }).
     // Called inside inTurn(copy, ...), with whatever else must happen in the same turn (keeping and parking the town it replaces).
-    async lay(copy, { town, changes = null, engine = null, of, number = 1, after = 0 }) {
-      await call(copy, 'POST', '/api/town', { town, changes, engine, number, after }, START_LIMIT_MS);
+    async lay(copy, { town, changes = null, engine = null, of, number = 1, after = 0, catalog = null }) {
+      await call(copy, 'POST', '/api/town', { town, changes, engine, number, after, catalog }, START_LIMIT_MS);
       copy.of = of; copy.pulled = 1; copy.seen = Date.now();
       return copy;
     },
