@@ -2,7 +2,7 @@
   "format": "effortless-town/1",
   "id": "ascii-town",
   "name": "ASCII Town",
-  "description": "A little town where everybody and everything is named for a keyboard symbol, drawn in coloured typewriter characters: Tilde and the Ampersands' family, their neighbours Percent and Plus, the librarian Asterisk, a school (Hash Elementary) big enough for the bus, and a library (Bracket Library) people borrow from.",
+  "description": "A little town where everybody and everything is named for a keyboard symbol, drawn in coloured typewriter characters: Tilde and the Ampersands' family, their neighbours Percent and Plus, the librarian Asterisk, a school (Hashtag Elementary) big enough for the bus, and a library (Bracket Library) people borrow from.",
   "source": "The town, its people, its places and its pictures are invented for this project; nothing is taken from any other work.",
   "classes": [
     {
@@ -147,8 +147,8 @@
     },
     {
       "id": "HashElementary",
-      "label": "Hash Elementary",
-      "name": "Hash Elementary",
+      "label": "Hashtag Elementary",
+      "name": "Hashtag Elementary",
       "portrait": {
         "ascii": [
           "    |>   ",
