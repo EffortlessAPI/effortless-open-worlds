@@ -35,7 +35,7 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
 - **One header on every page.** On its band: the app's name, one control for the version and Save (with what is
   unsaved, a name for the version and Discard), Undo and Redo, and More. More holds the rest: which engine computes,
   Compare, Ask HermiT, Start blank, and for the form the stop acts on its Excel, LinkML, rulebook editor,
-  documentation, explainer, file and the versions. The second row is the line of stops, ending in Discuss.
+  documentation, explainer, file and the versions. The second row is the world's row of views, with a + to add one.
 - **One Save keeps every form's rows** as the next version, so a change made at any stop is saved from any stop.
 - **Controls come in three shapes, by what they do.** A *switch* picks one of a few and stays here. A *button* does
   something to the rows: filled is the main one, red undoes work, a down or up arrow means a file leaves or comes

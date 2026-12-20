@@ -1,110 +1,123 @@
 # Effortless Open Worlds
 
-**Effortless Open Worlds** keeps a world as **one model**: facts stated, rules that draw conclusions, views that show them, and engines that compute them (TypeScript, Postgres, OWL rules), any of which can be mixed. Every world has a *type*. **Town** is the first type, and what this repository was first built around: families, schools, a street. **Administration** is the second: the platform's own catalog of visualizers, widgets, stories and engines, held as a world (`towns/administration.town.json`).
+**An Open World Editor.** A world (a town, a repair shop, a railway, a kitchen, a process) is kept as **one
+rulebook**: the facts somebody stated, the rules that draw conclusions from them, and values worked out by
+formulas. Three engines generated from that rulebook compute it (TypeScript, Postgres, OWL and SHACL rules) and
+are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
+Every view that can change the world changes the same rows.
 
-> The repository's public name is `effortless-open-worlds`. Its folder, its GitHub repository, its database
-> (`erb_talismans_towns`) and its namespace still say `talismans-towns` / `towns`, and stay so until the owner says to
-> rename them. "Town" is the word for a world of type Town.
+> **Status: a working research prototype**, MIT licensed, built since November 2026 by one maintainer working
+> with AI assistants. The app runs from a clone. A full build from a clone does not run yet
+> ([Building and running](docs/building.md)). `main` holds one squashed commit per day, so its commit count is
+> small. The repository is named `effortless-open-worlds` on GitHub. Its folder, its database
+> (`erb_talismans_towns`) and its namespace still say `talismans-towns` / `towns`.
 
-The rest of this page follows the first type. A small town is kept as **one model** and shown in **ten forms**: a street where its people live their day, a graph,
-OWL, LinkML, three kinds of table, a rulebook editor, an Excel workbook and its documentation. Change anything in
-any one of them and the other nine follow.
+![The street on the left, the world's graph on the right, and the row of views above them](assets/the-street-and-the-graph.png)
 
-![The street on the left, the town's graph on the right, and the line of ten stops above them](assets/the-street-and-the-graph.png)
+## Where this sits
 
-The model is an [Effortless Rulebook](effortless-rulebook/effortless-rulebook.json): tables, rows and
-spreadsheet-style formulas in one JSON file. The build compiles it to Postgres views, a TypeScript library and
-OWL with SHACL rules. The app can compute the town on any of the three, and they are held to the same answer.
+This is one project of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks), and it
+was moved out of that repository on 2026-12-17. That repository is the platform: the rulebook format, the build
+that turns a rulebook into code for many targets, and a harness that grades the same rulebooks (banking,
+medicine, state machines, statistics and others) on every target. Its own README states those results. This
+project asks a narrower question:
+
+**Can an ontology, the kind of model OWL is written for, be kept as rows and spreadsheet-style formulas, and still
+be checked by an OWL reasoner, opened by an ontologist, and edited by anyone?**
+
+The bet: formulas are easier to read and write than OWL or SQL, and the heavier formats can be generated from
+them. An [Effortless Rulebook](effortless-rulebook/effortless-rulebook.json) is one JSON file of tables, rows and
+formulas: schema, data, lookups, aggregations and side-effect-free functions, and nothing else.
 
 ## The one thing to try
 
-The town you start with is Bremen Musician Town, where Donny is in grade 3.
+Start Bremen Musician Town from home, the town a new person starts with. Donny is in grade 3. The town opens on
+three views: the Street, the Graph and the Ontology. The **+** after them installs any other view.
 
-1. **On the street** (stop 1), open Donny's card in the graph and make it grade 4.
-2. **OWL and SHACL** (stop 3): the Turtle says 4. Type 5 and press Apply the text.
-3. **LinkML** (stop 4): the data says 5. Make it 6.
-4. **Concepts** (stop 6): the Student table's `hasGradeLevel` column says 6. Make it 7.
-5. Carry on through the database tables, the rulebook editor and the Excel workbook.
+1. **On the Street**, open Donny's card and make it grade 4.
+2. **OWL and SHACL**: the Turtle says 4. Type 5 and press Apply the text.
+3. **LinkML**: the data says 5. Make it 6.
+4. **Concepts**: the Student table's `hasGradeLevel` column says 6. Make it 7.
+5. Carry on through the Postgres tables, the rulebook editor and the Excel workbook.
 
-The graph stays open on the right of every stop and shows each change as it lands. Nothing is copied from one form
-to another: there is one set of rows, and each stop is a view of it.
+There is one set of rows, and each view reads them and writes them back.
 
-Then say something the model has never heard of. On a person's card (or in **Discuss**, in plain words) add a
-property such as "has graduated" and set it for Donny. The street has no drawing for it, so the street does not
-change. The fact is in the graph's list, the Turtle, the LinkML data, the tables and the workbook, and it goes out
-again with the town.
+Next, state something the model has never heard of: on a card, or in **Discuss** in plain words, add "has
+graduated" and set it for Donny. No view has a drawing for it, so the Street does not change. The fact is still
+in the graph, the Turtle, the LinkML data, the tables and the workbook, and it goes out again with the town.
+[The tour](docs/tour.md) walks every view.
 
-[The tour](docs/tour.md) walks every stop and says what can be changed at each.
+## Formats, engines and views
 
-## Three layers, kept apart
+These are three kinds of thing, and this page keeps them apart.
+
+| Kind | Which | Both ways? |
+|---|---|---|
+| **Files it reads and writes** | The rulebook JSON (the one stored form), a world file (`.town.json`), OWL 2 in Turtle with SHACL, LinkML (schema and data), an Excel workbook | Yes, each one. [Formats and round trips](docs/formats.md) says what each one refuses or only carries. |
+| **Engines that compute it** | Generated TypeScript, generated Postgres views, generated OWL and SHACL rules | Not formats. They compute; Compare holds them to each other value by value. |
+| **Views of the same rows** | Twenty visualizers: pictures made for a kind of world, and standard views (Graph, OWL and SHACL, LinkML, Ontology and Concept editors, Postgres tables, the rulebook editor, Excel, Docs, Discuss) | Views that edit write back the same changes. Docs only reads. |
+
+**Explained down to what was stated.** Hover any computed value for the rule that made it and its *witness*: the
+values that rule read, down to the facts somebody stated ([The tools and the engines](docs/tools-and-engines.md)).
+
+## Worlds, and what a world says that nothing draws
+
+A world has a **type**. **Town** is the first: families, schools, a street. **Administration** is the second: the
+platform's own catalog of visualizers and engines, held as a world that an admin edits like any other.
+**Process** is the third: steps, the skills they need, what leads to what. Fourteen worlds come with it, including
+Rosa's Garage, A Brake Job, Family Fair, The Valley Line and Transitive Town. A world chooses its own row of views.
+[Worlds and visualizers](docs/worlds.md) lists them.
 
 | Layer | What it holds | What happens to the rest |
 |---|---|---|
-| **The town file** | Everything that is true of the town: who is in it and every fact about them. | Nothing is dropped. |
-| **The rulebook** | The kinds of fact a version of the town has switched on (a parent, a friend, a school, a grade), and the rules that draw conclusions from them. | A kind it has no rule for is *carried*: kept as rows, shown, exported again. |
-| **The street** | A fixed app that draws what it has a drawing for: a bus when the model says a school is big, friends at the park in the afternoon, siblings who fight at bedtime. | What it cannot draw is listed as "in town, not drawn", never drawn as something else. |
+| **The world file** | Everything true of the world: who is in it and every fact about them. | Nothing is dropped. |
+| **The rulebook** | The kinds of fact switched on, and the rules that conclude from them. | A kind it has no rule for is *carried*: kept as rows, shown, exported again. |
+| **A visualizer** | A fixed drawing of what it knows: a bus when a school is big, a car in a bay. | What it cannot draw is listed beside it as carried, never drawn as something else. |
 
-The street never changes when the ontology does. It asks the model one question at a time ("is this school big?")
-and draws the answer. [The street](docs/street.md) lists everything it can draw and the switch for each.
+**A fact is true or not known, never false.** Taking a fact away does not state its opposite. A visualizer asks
+the world what holds and draws the answer; it decides nothing. Values worked out by formulas run on the
+**world's own clock**, which a person can stop, start and speed up, so conclusions that depend on time (a ride
+that has ended) come from the rules and not from the page.
 
-### How open the world is
+## What has been checked
 
-Every layer is open on its own, and none of them has to know what the next one does with a fact.
+Dated figures: [How it is checked](docs/checks.md) has every test, [For ontologists](docs/ontologists.md) the
+HermiT numbers in full.
 
-- **A fact is true or not known, never false.** Taking a fact away does not state its opposite.
-- **A town may say anything.** A class or a kind of fact nobody planned for is a row like any other: stated, saved,
-  exported, and switched into the ontology with one tick.
-- **The rules reach only what they name.** A kind of fact no rule names is carried, with nothing concluded from it.
-- **The street draws only what it is given a drawing for.** Somebody is in a house once the town concludes they are
-  a person, a place is a school or a building once it concludes that, and everything else waits in a list of
-  unknowns. No fact is dropped because nothing draws it.
+- **Against HermiT.** HermiT is a reasoner that knows nothing of this project. On 2026-12-01 it read the exported
+  OWL of 128 random towns, with axioms added at random and rules switched on and off. In 124 of the towns HermiT
+  and the rulebook held exactly the same facts. In the other 4, HermiT also concluded links from a thing to
+  itself, which this rulebook never concludes. Once those links were stated, the two
+  agreed fact for fact. The defined classes are also held to HermiT, at every setting, on every built-in world.
+- **Across the engines.** On 2026-12-01 the platform's harness graded Postgres, TypeScript, Python, Excel and OWL
+  on 56,426 computed values each, and each scored 100%. HermiT found the generated OWL to be OWL 2 DL and
+  consistent.
+- **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change, and
+  one edited comes back as exactly that edit. The whole tour is run as one test, with every file sent out and back
+  after every step ([`lap.test.mjs`](testing/app/lap.test.mjs)).
+- **Scale.** On 2026-12-19 and 2026-12-20 the scale test ran a world of 1,025 individuals with 65,792 ancestor
+  links. TypeScript, Postgres and the OWL rules each answered within ten seconds after a change, and every one of
+  the 1,073,593 cells the OWL rules computed matched TypeScript
+  ([`scale.test.mjs`](testing/scale/scale.test.mjs)). A triple store with a rule set
+  does this in far less.
 
-There are two visualizers so far: the street (`/v2/street/`) and the board (`/v2/board/`, any world, stop 2). The list of things the street can draw is its own. The next
-step is to make every visualizer a row too, with the kinds of fact each of its drawings needs, so the same town can be
-shown by several, each drawing its own part and carrying the rest.
+## What it is not
 
-## What else is here
-
-| | |
-|---|---|
-| [The tour](docs/tour.md) | The ten stops and Discuss: what each shows and what can be edited there. |
-| [The street](docs/street.md) | The fixed app, the ten things it can draw, and the three places a fact can be filtered. |
-| [Towns and versions](docs/towns-and-versions.md) | A town is a file. Every Save is a version. Any version's facts can be laid over any version's rules. A designer for each person who signs in. |
-| [The tools and the engines](docs/tools-and-engines.md) | Three engines, Compare, the explainer that traces any value back to stated facts, OWL and LinkML and Excel both ways. |
-| [How it is checked](docs/checks.md) | Against HermiT, against the explainer it began as, and across the engines. |
-| [For ontologists](docs/ontologists.md) | The OWL mapping, how it reasons, where it differs from OWL, what it does not do. |
-| [Editing the model](docs/editing.md) | Every way in, the rulebook editors, the two forms of the rulebook, candidate rows. |
-| [How the model works](docs/model.md) | The tables, and the open world: a fact is true or not known, never false. |
-| [Building and running](docs/building.md) | What runs from a clone today and what does not yet. |
-| [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, the earlier four-tab app, the first session. |
-
-## What it shows, and what it does not
-
-It shows that a small ontology can be held as rows and formulas in one file, compiled to several engines that agree
-value for value, checked fact for fact against a reasoner that knows nothing about the project (HermiT), explained
-down to the facts somebody stated, and edited from any of its forms.
-
-It does not show that a rulebook replaces an OWL toolchain.
-
-- **This is materialisation.** Forward chaining over a finite set of candidate facts, for a fixed number of rounds,
-  with a check that nothing was left to conclude. A triple store with a rule set does the same and scales far better.
-- **Code lists the candidates; formulas decide which hold.** A formula can say whether a row holds, never that a row
-  exists, so [`app/lib/candidates.mjs`](app/lib/candidates.mjs) writes one row for every fact a rule could conclude.
-- **It is small on purpose.** A built-in town is at most ten people and places. The work grows steeply with the size
-  of the town.
-- **Property axioms only.** No class expressions, no restrictions, chains of exactly two links.
-- **Engines that agree show the compilers are faithful, not that the rules are right.** That is what the HermiT
-  check is for.
-
-[For ontologists](docs/ontologists.md) says all of this in full.
+- **Not a replacement for an OWL toolchain.** This is materialisation: forward chaining until a count proves
+  nothing is left to conclude. Its OWL is a dialect with limits. It has property axioms (inverse, symmetric,
+  transitive, subproperty, disjoint, domain and range, and chains of two links) and a few kinds of defined class.
+  There are no general class expressions. Unlike OWL, it never concludes that a thing is linked to itself.
+- **Not every rule in OWL.** A class defined by counting what is in hand (an empty building) or by comparing two
+  values (too short to ride) is concluded, and never written as OWL.
+- **Engines that agree show the compilers are faithful, not that the rules are right.** That is what HermiT is for.
 
 ## Run it
 
-Checked from a fresh clone on 2026-12-17. It needs Node, Python 3 and a local Postgres that lets the user
+Last checked from a fresh clone on 2026-12-17. It needs Node, Python 3 and a local Postgres that lets the user
 `postgres` in on `localhost` without a password. No build is needed: what the build generates is committed.
 
 ```bash
-git clone https://github.com/EffortlessAPI/talismans-towns.git
+git clone https://github.com/EffortlessAPI/effortless-open-worlds.git talismans-towns
 cd talismans-towns
 unset DATABASE_URL    # the reset script below would use it in place of the address it is given
 
@@ -114,26 +127,35 @@ bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:543
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```
 
-Pick who you are at the door, then open the town or design a new one from a template. The first database is named
-for the folder (`erb_<folder>`), so clone into another folder name and that name changes with it.
+The database is named after the folder (`erb_<folder>`), so the clone above names its folder `talismans-towns`.
+Pick who you are at the door, then start a world from a template. Discuss needs `ANTHROPIC_API_KEY`.
 
-**What a clone cannot do yet:** `effortless build` and a handful of the tests reach into the larger repository
-this project was moved out of. [Building and running](docs/building.md) lists them.
+## More
 
-## Where it stands
+| | |
+|---|---|
+| [The tour](docs/tour.md) | Every view: what it shows and can change. |
+| [Worlds and visualizers](docs/worlds.md) | The types, the built-in worlds, the visualizers. |
+| [Formats and round trips](docs/formats.md) | Each format both ways: what comes back, is carried, is refused. |
+| [The street](docs/street.md) | The first visualizer: what it draws, and a switch for each. |
+| [Towns and versions](docs/towns-and-versions.md) | A world is a file; every Save is a version. |
+| [The tools and the engines](docs/tools-and-engines.md) | The engines, Compare, the explainer and its witness. |
+| [How it is checked](docs/checks.md) | HermiT, the engines, the harness. |
+| [For ontologists](docs/ontologists.md) | The OWL mapping, how it reasons, where it differs from OWL. |
+| [Editing the model](docs/editing.md) | The rulebook editors, the two forms, candidate rows. |
+| [How the model works](docs/model.md) | The tables, and the open world. |
+| [Building and running](docs/building.md) | What runs from a clone today and what does not yet. |
+| [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, and what was added. |
 
-This project was moved out of a larger repository on 2026-12-17 and is being made generic. Its first town was the
-cast of a television show; the towns it ships with now are its own or in the public domain, and the earlier names
-that remain (in tests, in some labels such as the first stop's, in folder names) are being removed.
-[TOWNS-PLAN.md](TOWNS-PLAN.md) is the plan and says what is done; [SAAS-PLAN.md](SAAS-PLAN.md) is the design of a
-town designer for each person who signs in.
+What is still being built: [TOWNS-PLAN.md](TOWNS-PLAN.md), and the hosted service (sign in, your own worlds and
+versions, an engine per person) in [SAAS-PLAN.md](SAAS-PLAN.md).
 
-## Credits
+## Credits and license
 
 It began as a rebuild of Jessica Talisman's interactive ontology explainer, the companion to her article
-[What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology). The idea of teaching an ontology
-through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md) says what
-is hers and what was added.
+[What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology). The idea of teaching an
+ontology through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
+says what is hers and what was added. The code is under the [MIT License](LICENSE).
 
 ---
 
