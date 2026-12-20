@@ -353,7 +353,7 @@ test('when the line narrows its stops are numbers, and each says its whole name 
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=graph`);
   try {
     await page.size(1000, 800);
-    await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
+    await page.until(`document.querySelectorAll('#steps.line .step').length === 11`, 'the line');
     assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
     assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except the street, which is always its name');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
