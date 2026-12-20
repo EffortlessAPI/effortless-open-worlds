@@ -1410,6 +1410,8 @@
       } else if (e.target.dataset.portrait !== undefined) {
         ops.push(...(changePortrait(e.target) ?? []));
       }
+      // What was typed has been said: the field is empty again (the card keeps what is typed in it while the town is looked at again).
+      if (ops.length) for (const el of e.target.querySelectorAll('input[type="text"]')) el.value = '';
       if (ops.length) edit(ops);
     } catch (err) { say(err.message, true); }
   });
@@ -1691,12 +1693,33 @@
     if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail, .dag-hovercard-shell, #effortless-explainer-modal')) pop.close();   // (the explainer's own card and window are drawn on the page, outside the profile: a press in them is theirs)
   }, true);
   document.addEventListener('keydown', (e) => { const pop = document.getElementById('person-pop'); if (e.key === 'Escape' && pop && pop.open) pop.close(); });
+  // Every look at the town (every few seconds) asks for the card again. It is drawn again only when what it says changed, never while a list of
+  // it is in use (drawing it again closed the list and put back the first kind of fact: owner, 2026-12-19, "as soon as we've picked a predicate,
+  // the drop down goes away and it goes back to the default predicate"), and what the reader picked or typed in it stays as it was.
+  let popDrawn = null, popWaiting = false;
   function fillPop() {
     const pop = document.getElementById('person-pop');
     if (!pop || popped === null) return;
     const row = person(popped);
     if (!row) { pop.close(); return; }
-    pop.innerHTML = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}`;
+    const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}`;
+    if (html === popDrawn && pop.firstChild) return;
+    const using = pop.contains(document.activeElement) ? document.activeElement : null;
+    if (using && using.matches('select')) {
+      if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; fillPop(); }, { once: true }); }
+      return;
+    }
+    const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
+    const kept = controls().map((el) => ({ value: el.value, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
+    const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
+    pop.innerHTML = html;
+    popDrawn = html;
+    if (sameCard) controls().forEach((el, i) => {
+      const k = kept[i];
+      if (!k) return;
+      if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
+      if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
+    });
     if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the town has its marks at once
   }
   svg.addEventListener('pointercancel', () => { if (drag && drag.link) rubber(null); drag = null; });
