@@ -305,6 +305,9 @@ classes:
       TownSource:
         description: Where the town's story is from and why it is free to use, as its town file says it.
         range: string
+      WorldType:
+        description: 'The type of this open world, as its world file says it: Town (people and places) or Administration (the platform''s own catalog). Kept so the world goes out as a file of the same type; blank is a Town.'
+        range: string
       LiteralQuote:
         description: The quote mark written around a literal value in a fact's wording.
         range: string
@@ -2384,6 +2387,10 @@ classes:
       SortOrder:
         description: Position among the towns offered.
         range: integer
+        required: true
+      WorldType:
+        description: 'The type of the open world the file holds: Town (a town, reasoned over step by step while it is small) or Administration (the platform''s own catalog: visualizers, widgets, stories, engines). A file that says no type is a Town.'
+        range: string
         required: true
       Name:
         description: Order 1. The town's name.

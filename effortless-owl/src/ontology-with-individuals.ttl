@@ -2697,6 +2697,10 @@ effortless-towns:words a owl:DatatypeProperty ;
     rdfs:label "Words" ;
     rdfs:comment "Order 2. The fact as a conclusion card quotes it, with a literal written in Turtle form." .
 
+effortless-towns:worldType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "WorldType" .
+
 effortless-towns:x a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "X" .
@@ -3008,7 +3012,7 @@ effortless-towns:Statements
 effortless-towns:Stops
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:board effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
 
 effortless-towns:StreetFeatureGroups
     owl:hasKey ( erb:key ) .
@@ -3030,7 +3034,7 @@ effortless-towns:Things
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town effortless-towns:administration ) .
 
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .
@@ -25665,6 +25669,7 @@ effortless-towns:town a owl:NamedIndividual , effortless-towns:Graphs ;
     effortless-towns:townId "bremen-musician-town" ;
     effortless-towns:townDescription "Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square." ;
     effortless-towns:townSource "After \"The Town Musicians of Bremen\" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project." ;
+    effortless-towns:worldType "Town" ;
     effortless-towns:literalQuote "\"" ;
     effortless-towns:literalTypeMarker "^^" ;
     effortless-towns:builtInSourceText "Stated as a teaching example on this page." ;
@@ -42320,10 +42325,21 @@ effortless-towns:street a owl:NamedIndividual , effortless-towns:Stops ;
     effortless-towns:editorPath "/v2/street/" ;
     effortless-towns:form "tables" .
 
+effortless-towns:board a owl:NamedIndividual , effortless-towns:Stops ;
+    erb:key "board" ;
+    effortless-towns:stopId "board" ;
+    effortless-towns:number 2 ;
+    effortless-towns:label "Board" ;
+    effortless-towns:chipLabel "Board" ;
+    effortless-towns:shows "Any world as a board: a lane for each class, a box for each individual and an arrow for each link, whatever type of world it is." ;
+    effortless-towns:adds "Nothing yet: the board is read-only, a second way to see the same facts." ;
+    effortless-towns:editorPath "/v2/board/" ;
+    effortless-towns:form "tables" .
+
 effortless-towns:graph a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "graph" ;
     effortless-towns:stopId "graph" ;
-    effortless-towns:number 2 ;
+    effortless-towns:number 3 ;
     effortless-towns:label "Graph" ;
     effortless-towns:chipLabel "Graph" ;
     effortless-towns:shows "Talisman's explainer: the cast, the links between them and what follows." ;
@@ -42335,7 +42351,7 @@ effortless-towns:graph a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-owl a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "owl" ;
     effortless-towns:stopId "owl" ;
-    effortless-towns:number 3 ;
+    effortless-towns:number 4 ;
     effortless-towns:label "OWL and SHACL" ;
     effortless-towns:chipLabel "OWL and SHACL" ;
     effortless-towns:shows "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read." ;
@@ -42347,7 +42363,7 @@ effortless-towns:Stops-owl a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-linkml a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "linkml" ;
     effortless-towns:stopId "linkml" ;
-    effortless-towns:number 4 ;
+    effortless-towns:number 5 ;
     effortless-towns:label "LinkML" ;
     effortless-towns:chipLabel "LinkML" ;
     effortless-towns:shows "The same model as a LinkML schema and its data; the data is edited on the page." ;
@@ -42359,7 +42375,7 @@ effortless-towns:Stops-linkml a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:ontology a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "ontology" ;
     effortless-towns:stopId "ontology" ;
-    effortless-towns:number 5 ;
+    effortless-towns:number 6 ;
     effortless-towns:label "Ontology editor" ;
     effortless-towns:chipLabel "Ontology" ;
     effortless-towns:shows "The OWL as tables: things, properties, statements, axioms and rules." ;
@@ -42370,7 +42386,7 @@ effortless-towns:ontology a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-concepts a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "concepts" ;
     effortless-towns:stopId "concepts" ;
-    effortless-towns:number 6 ;
+    effortless-towns:number 7 ;
     effortless-towns:label "Concept editor" ;
     effortless-towns:chipLabel "Concepts" ;
     effortless-towns:shows "A table per class and per property, as a domain expert would lay it out." ;
@@ -42381,7 +42397,7 @@ effortless-towns:Stops-concepts a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-postgres a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "postgres" ;
     effortless-towns:stopId "postgres" ;
-    effortless-towns:number 7 ;
+    effortless-towns:number 8 ;
     effortless-towns:label "Postgres database" ;
     effortless-towns:chipLabel "Postgres" ;
     effortless-towns:shows "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them." ;
@@ -42392,7 +42408,7 @@ effortless-towns:Stops-postgres a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-rulebook a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "rulebook" ;
     effortless-towns:stopId "rulebook" ;
-    effortless-towns:number 8 ;
+    effortless-towns:number 9 ;
     effortless-towns:label "Rulebook editor" ;
     effortless-towns:chipLabel "Rulebook" ;
     effortless-towns:shows "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it." ;
@@ -42403,7 +42419,7 @@ effortless-towns:Stops-rulebook a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:excel a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "excel" ;
     effortless-towns:stopId "excel" ;
-    effortless-towns:number 9 ;
+    effortless-towns:number 10 ;
     effortless-towns:label "Excel" ;
     effortless-towns:chipLabel "Excel" ;
     effortless-towns:shows "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom." ;
@@ -42415,7 +42431,7 @@ effortless-towns:excel a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-docs a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "docs" ;
     effortless-towns:stopId "docs" ;
-    effortless-towns:number 10 ;
+    effortless-towns:number 11 ;
     effortless-towns:label "Docs" ;
     effortless-towns:chipLabel "Docs" ;
     effortless-towns:shows "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom." ;
@@ -42700,7 +42716,8 @@ effortless-towns:bremen-musician-town a owl:NamedIndividual , effortless-towns:T
     effortless-towns:file "bremen-musician-town.town.json" ;
     effortless-towns:isDefault true ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 1 .
+    effortless-towns:sortOrder 1 ;
+    effortless-towns:worldType "Town" .
 
 effortless-towns:st-petersburg a owl:NamedIndividual , effortless-towns:TownTemplates ;
     erb:key "st-petersburg" ;
@@ -42710,7 +42727,8 @@ effortless-towns:st-petersburg a owl:NamedIndividual , effortless-towns:TownTemp
     effortless-towns:file "st-petersburg.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 2 .
+    effortless-towns:sortOrder 2 ;
+    effortless-towns:worldType "Town" .
 
 effortless-towns:plainville a owl:NamedIndividual , effortless-towns:TownTemplates ;
     erb:key "plainville" ;
@@ -42720,7 +42738,8 @@ effortless-towns:plainville a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:file "plainville.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom true ;
-    effortless-towns:sortOrder 3 .
+    effortless-towns:sortOrder 3 ;
+    effortless-towns:worldType "Town" .
 
 effortless-towns:ascii-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
     erb:key "ascii-town" ;
@@ -42730,7 +42749,8 @@ effortless-towns:ascii-town a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:file "ascii-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 4 .
+    effortless-towns:sortOrder 4 ;
+    effortless-towns:worldType "Town" .
 
 effortless-towns:emoji-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
     erb:key "emoji-town" ;
@@ -42740,7 +42760,8 @@ effortless-towns:emoji-town a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:file "emoji-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 5 .
+    effortless-towns:sortOrder 5 ;
+    effortless-towns:worldType "Town" .
 
 effortless-towns:transitive-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
     erb:key "transitive-town" ;
@@ -42750,7 +42771,19 @@ effortless-towns:transitive-town a owl:NamedIndividual , effortless-towns:TownTe
     effortless-towns:file "transitive-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 6 .
+    effortless-towns:sortOrder 6 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:administration a owl:NamedIndividual , effortless-towns:TownTemplates ;
+    erb:key "administration" ;
+    effortless-towns:townTemplateId "administration" ;
+    effortless-towns:label "The Platform" ;
+    effortless-towns:description "The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them." ;
+    effortless-towns:file "administration.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 7 ;
+    effortless-towns:worldType "Administration" .
 
 # === Individuals: TownTexts ===
 

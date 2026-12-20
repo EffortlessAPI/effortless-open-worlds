@@ -41,6 +41,7 @@ const graphsFieldTypes = {
     town_id: "*string",
     town_description: "*string",
     town_source: "*string",
+    world_type: "*string",
     literal_quote: "string",
     literal_type_marker: "string",
     built_in_source_text: "string",
@@ -1388,6 +1389,7 @@ const townTemplatesFieldTypes = {
     is_default: "bool",
     is_random: "bool",
     sort_order: "int",
+    world_type: "string",
     name: "*string",
 };
 /** Computes the Name calculated field.
@@ -1920,8 +1922,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-        columns: { graph_id: "GraphId", label: "Label", town_id: "TownId", town_description: "TownDescription", town_source: "TownSource", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-        stored: ["graph_id", "label", "town_id", "town_description", "town_source", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed"],
+        columns: { graph_id: "GraphId", label: "Label", town_id: "TownId", town_description: "TownDescription", town_source: "TownSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
+        stored: ["graph_id", "label", "town_id", "town_description", "town_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed"],
         compute: (row) => computeGraphs(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc); }) },
@@ -2315,7 +2317,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "Stops", file: "stops", rulebookRows: 10, fields: stopsFieldTypes,
+    { name: "Stops", file: "stops", rulebookRows: 11, fields: stopsFieldTypes,
         columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", opens_alone: "OpensAlone", name: "Name" },
         stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind", "opens_alone"],
         compute: (row) => computeStops(row),
@@ -2342,9 +2344,9 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "TownTemplates", file: "town_templates", rulebookRows: 6, fields: townTemplatesFieldTypes,
-        columns: { town_template_id: "TownTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", name: "Name" },
-        stored: ["town_template_id", "label", "description", "file", "is_default", "is_random", "sort_order"],
+    { name: "TownTemplates", file: "town_templates", rulebookRows: 7, fields: townTemplatesFieldTypes,
+        columns: { town_template_id: "TownTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
+        stored: ["town_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
         compute: (row) => computeTownTemplates(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, townTemplatesFieldTypes, "name", () => { tc.name = calcTownTemplatesName(tc); }) },

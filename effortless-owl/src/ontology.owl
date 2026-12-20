@@ -2697,6 +2697,10 @@ effortless-towns:words a owl:DatatypeProperty ;
     rdfs:label "Words" ;
     rdfs:comment "Order 2. The fact as a conclusion card quotes it, with a literal written in Turtle form." .
 
+effortless-towns:worldType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "WorldType" .
+
 effortless-towns:x a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "X" .
@@ -3008,7 +3012,7 @@ effortless-towns:Statements
 effortless-towns:Stops
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:board effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
 
 effortless-towns:StreetFeatureGroups
     owl:hasKey ( erb:key ) .
@@ -3030,7 +3034,7 @@ effortless-towns:Things
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town effortless-towns:administration ) .
 
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .

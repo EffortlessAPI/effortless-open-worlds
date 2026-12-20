@@ -378,7 +378,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_bandstand(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_bandstand__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN COALESCE((SELECT is_stated_bandstand FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -390,7 +390,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_attends_as_object_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_school_by_domain
@@ -408,7 +408,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_school(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_school__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated_school FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_school_by_domain(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -420,7 +420,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_attends_as_subject_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_student_by_domain
@@ -438,7 +438,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_student(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_student__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated_student FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_student_by_domain(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -450,7 +450,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE AND ((SELECT (SELECT calc_individuals_is_student(individual_id) FROM individuals WHERE individual_id = erb_r1.subject)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links erb_r2 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND ((SELECT (SELECT calc_individuals_is_student(individual_id) FROM individuals WHERE individual_id = erb_r2.subject)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_big_school
@@ -458,7 +458,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_big_school__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_big_school_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -470,7 +470,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_student_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE AND ((SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = erb_r1.object)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links erb_r2 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND ((SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = erb_r2.object)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_big_school_student
@@ -478,7 +478,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_big_school_student(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_big_school_student__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN COALESCE((calc_individuals_big_school_student_count(p_individual_id))::NUMERIC, 0) > 0 THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -498,7 +498,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_building(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_building__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated_building FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_building_by_subclass(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -510,7 +510,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_empty_building_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_empty_building
@@ -518,7 +518,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_building(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_empty_building_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -530,7 +530,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_sibling_of_as_subject_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_sibling_of_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_sibling_of_links_is_sibling_of_stated_here(erb_r1.is_sibling_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links(erb_r1.is_sibling_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_sibling_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_sibling_of_links_is_sibling_of_holds(is_sibling_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_by_domain
@@ -558,7 +558,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_person(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_person__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated_person FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_person_by_domain(p_individual_id), FALSE) OR COALESCE(calc_individuals_is_person_by_subclass(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -568,7 +568,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_teacher(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_teacher__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN COALESCE((SELECT is_stated_teacher FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -578,7 +578,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_bandstand_concluded(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_bandstand_concluded__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_bandstand(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_bandstand FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -588,7 +588,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_building_concluded(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_building_concluded__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_building(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_building FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -598,7 +598,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_person_concluded(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_person_concluded__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_person FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -608,7 +608,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_school_concluded(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_school_concluded__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_school FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -618,7 +618,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_student_concluded(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_student_concluded__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_student(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_student FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -628,7 +628,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_teacher_concluded(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_teacher_concluded__compute(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_teacher(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_teacher FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -873,7 +873,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_child_of_holds_reversed(p_is_parent_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_child_of_holds_reversed__compute(p_is_parent_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   WITH __erb_dedup_v1 AS (SELECT calc_is_parent_of_links_is_child_of_is_in(p_is_parent_of_links_id) AS val) SELECT (CASE WHEN (COALESCE((COALESCE(COALESCE((SELECT is_stated FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE(calc_is_parent_of_links_is_parent_of_is_in(p_is_parent_of_links_id), FALSE) AND COALESCE(calc_is_parent_of_links_inverse_is_on(p_is_parent_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), ''), FALSE)), FALSE) OR COALESCE((COALESCE(COALESCE((SELECT is_stated_as_inverse FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -883,7 +883,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_holds(p_is_parent_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_holds__compute(p_is_parent_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   WITH __erb_dedup_v1 AS (SELECT calc_is_parent_of_links_is_parent_of_is_in(p_is_parent_of_links_id) AS val) SELECT (CASE WHEN (COALESCE((COALESCE(COALESCE((SELECT is_stated FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE)), FALSE) OR COALESCE((COALESCE(COALESCE((SELECT is_stated_as_inverse FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_parent_of_links_is_child_of_is_in(p_is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE(calc_is_parent_of_links_inverse_is_on(p_is_parent_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), ''), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -923,7 +923,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_child_of_is_concluded_reversed(p_is_parent_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_child_of_is_concluded_reversed__compute(p_is_parent_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_parent_of_links_is_child_of_holds_reversed(p_is_parent_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_as_inverse FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -933,7 +933,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_is_concluded(p_is_parent_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_is_concluded__compute(p_is_parent_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_parent_of_links_is_parent_of_holds(p_is_parent_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -945,7 +945,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_meets_is_spouse_of_count(p_is_parent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.object, '')))::text))::text = (SELECT calc_is_parent_of_links_pair_key(p_is_parent_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_stated_here(erb_r1.is_spouse_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(erb_r1.is_spouse_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.object, '')))::text))::text = (SELECT calc_is_parent_of_links_pair_key(p_is_parent_of_links_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(erb_r1.is_spouse_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of
@@ -1078,7 +1078,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_attends_links_attends_holds(p_attends_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_attends_links_attends_holds__compute(p_attends_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM attends_links WHERE attends_links_id = p_attends_links_id), FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(p_attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1088,7 +1088,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_attends_links_attends_is_concluded(p_attends_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_attends_links_attends_is_concluded__compute(p_attends_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_attends_links_attends_holds(p_attends_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM attends_links WHERE attends_links_id = p_attends_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1232,7 +1232,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds__compute(p_is_friend_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1242,7 +1242,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1386,7 +1386,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds__compute(p_is_spouse_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_stated_here(p_is_spouse_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(p_is_spouse_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1396,7 +1396,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(p_is_spouse_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1519,7 +1519,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_holds(p_is_grandparent_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_holds__compute(p_is_grandparent_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_grandparent_of_links_is_grandparent_of_stated_here(p_is_grandparent_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_grandparent_of_links_is_grandparent_of_from_is_grandpar(p_is_grandparent_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1529,7 +1529,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_is_concluded(p_is_grandparent_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_is_concluded__compute(p_is_grandparent_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_grandparent_of_links_is_grandparent_of_holds(p_is_grandparent_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1673,7 +1673,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_holds(p_is_sibling_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_holds__compute(p_is_sibling_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_sibling_of_links_is_sibling_of_stated_here(p_is_sibling_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links(p_is_sibling_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1683,7 +1683,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_is_concluded(p_is_sibling_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_is_concluded__compute(p_is_sibling_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_sibling_of_links_is_sibling_of_holds(p_is_sibling_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1837,7 +1837,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_holds(p_is_ancestor_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_holds__compute(p_is_ancestor_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_ancestor_of_links_holds_directly(p_is_ancestor_of_links_id), FALSE) OR COALESCE((COALESCE(calc_is_ancestor_of_links_transitive_is_on(p_is_ancestor_of_links_id), FALSE) AND COALESCE(COALESCE((calc_is_ancestor_of_links_is_ancestor_of_reach_count(p_is_ancestor_of_links_id))::NUMERIC, 0) > 0, FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1847,7 +1847,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_is_concluded(p_is_ancestor_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_is_concluded__compute(p_is_ancestor_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_ancestor_of_links_is_ancestor_of_holds(p_is_ancestor_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -1991,7 +1991,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_holds(p_is_classmate_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_holds__compute(p_is_classmate_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_classmate_of_links_is_classmate_of_stated_here(p_is_classmate_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_classmate_of_links_is_classmate_of_from_is_classmate_of(p_is_classmate_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -2001,7 +2001,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_is_concluded(p_is_classmate_of_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_is_concluded__compute(p_is_classmate_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_classmate_of_links_is_classmate_of_holds(p_is_classmate_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -2084,7 +2084,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_plays_at_links_plays_at_holds(p_plays_at_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_plays_at_links_plays_at_holds__compute(p_plays_at_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM plays_at_links WHERE plays_at_links_id = p_plays_at_links_id), FALSE), FALSE) AND COALESCE(calc_plays_at_links_plays_at_is_in(p_plays_at_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -2094,7 +2094,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_plays_at_links_plays_at_is_concluded(p_plays_at_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_plays_at_links_plays_at_is_concluded__compute(p_plays_at_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_plays_at_links_plays_at_holds(p_plays_at_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM plays_at_links WHERE plays_at_links_id = p_plays_at_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -2177,7 +2177,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_teaches_links_teaches_holds(p_teaches_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_teaches_links_teaches_holds__compute(p_teaches_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM teaches_links WHERE teaches_links_id = p_teaches_links_id), FALSE), FALSE) AND COALESCE(calc_teaches_links_teaches_is_in(p_teaches_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -2187,7 +2187,7 @@ $$ LANGUAGE sql STABLE;
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_teaches_links_teaches_is_concluded(p_teaches_links_id TEXT)
+CREATE OR REPLACE FUNCTION calc_teaches_links_teaches_is_concluded__compute(p_teaches_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_teaches_links_teaches_holds(p_teaches_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM teaches_links WHERE teaches_links_id = p_teaches_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
@@ -2719,12 +2719,260 @@ $$ LANGUAGE sql STABLE;
 -- erb_refresh_memos() once 06-refresh-memos.sql has defined it.
 -- ============================================================================
 
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_bandstand (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_bandstand(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_bandstand WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_bandstand__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_school (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_school(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_school WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_school WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_school__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_student (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_student WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_student WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_student__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_big_school (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_big_school WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_big_school WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_big_school__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_big_school_student (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_big_school_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_big_school_student WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_big_school_student WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_big_school_student__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_building (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_building(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_building WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_building WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_building__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_empty_building (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_empty_building WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_empty_building WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_empty_building__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_person (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_person(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_person WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_person WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_person__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_teacher (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_teacher(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_teacher WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_teacher__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_bandstand_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_bandstand_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand_concluded WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_bandstand_concluded WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_bandstand_concluded__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_building_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_building_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_building_concluded WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_building_concluded WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_building_concluded__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_person_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_person_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_person_concluded WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_person_concluded WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_person_concluded__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_school_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_school_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_school_concluded WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_school_concluded WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_school_concluded__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_student_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_student_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_student_concluded WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_student_concluded WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_student_concluded__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_teacher_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_individuals_is_teacher_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher_concluded WHERE id = p_individual_id::text)
+              THEN (SELECT val FROM erb_memo_individuals_is_teacher_concluded WHERE id = p_individual_id::text)
+              ELSE calc_individuals_is_teacher_concluded__compute(p_individual_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_parent_of_links_is_child_of_holds_reversed (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_child_of_holds_reversed(p_is_parent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed WHERE id = p_is_parent_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed WHERE id = p_is_parent_of_links_id::text)
+              ELSE calc_is_parent_of_links_is_child_of_holds_reversed__compute(p_is_parent_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_parent_of_links_is_parent_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_holds(p_is_parent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_holds WHERE id = p_is_parent_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_parent_of_links_is_parent_of_holds WHERE id = p_is_parent_of_links_id::text)
+              ELSE calc_is_parent_of_links_is_parent_of_holds__compute(p_is_parent_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_child_of_is_concluded_reversed(p_is_parent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed WHERE id = p_is_parent_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed WHERE id = p_is_parent_of_links_id::text)
+              ELSE calc_is_parent_of_links_is_child_of_is_concluded_reversed__compute(p_is_parent_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_parent_of_links_is_parent_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_is_concluded(p_is_parent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded WHERE id = p_is_parent_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded WHERE id = p_is_parent_of_links_id::text)
+              ELSE calc_is_parent_of_links_is_parent_of_is_concluded__compute(p_is_parent_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_attends_links_attends_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_attends_links_attends_holds(p_attends_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_holds WHERE id = p_attends_links_id::text)
+              THEN (SELECT val FROM erb_memo_attends_links_attends_holds WHERE id = p_attends_links_id::text)
+              ELSE calc_attends_links_attends_holds__compute(p_attends_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_attends_links_attends_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_attends_links_attends_is_concluded(p_attends_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_is_concluded WHERE id = p_attends_links_id::text)
+              THEN (SELECT val FROM erb_memo_attends_links_attends_is_concluded WHERE id = p_attends_links_id::text)
+              ELSE calc_attends_links_attends_is_concluded__compute(p_attends_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id = p_is_friend_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id = p_is_friend_of_links_id::text)
+              ELSE calc_is_friend_of_links_is_friend_of_holds__compute(p_is_friend_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id = p_is_friend_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id = p_is_friend_of_links_id::text)
+              ELSE calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id = p_is_spouse_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id = p_is_spouse_of_links_id::text)
+              ELSE calc_is_spouse_of_links_is_spouse_of_holds__compute(p_is_spouse_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id = p_is_spouse_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id = p_is_spouse_of_links_id::text)
+              ELSE calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(p_is_spouse_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_grandparent_of_links_is_grandparent_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_holds(p_is_grandparent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id = p_is_grandparent_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id = p_is_grandparent_of_links_id::text)
+              ELSE calc_is_grandparent_of_links_is_grandparent_of_holds__compute(p_is_grandparent_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_is_concluded(p_is_grandparent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id = p_is_grandparent_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id = p_is_grandparent_of_links_id::text)
+              ELSE calc_is_grandparent_of_links_is_grandparent_of_is_concluded__compute(p_is_grandparent_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_sibling_of_links_is_sibling_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_holds(p_is_sibling_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id = p_is_sibling_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id = p_is_sibling_of_links_id::text)
+              ELSE calc_is_sibling_of_links_is_sibling_of_holds__compute(p_is_sibling_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_sibling_of_links_is_sibling_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_is_concluded(p_is_sibling_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id = p_is_sibling_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id = p_is_sibling_of_links_id::text)
+              ELSE calc_is_sibling_of_links_is_sibling_of_is_concluded__compute(p_is_sibling_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_ancestor_of_links_holds_directly (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_holds_directly(p_is_ancestor_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id = p_is_ancestor_of_links_id::text)
               THEN (SELECT val FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id = p_is_ancestor_of_links_id::text)
               ELSE calc_is_ancestor_of_links_holds_directly__compute(p_is_ancestor_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_ancestor_of_links_is_ancestor_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_holds(p_is_ancestor_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id = p_is_ancestor_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id = p_is_ancestor_of_links_id::text)
+              ELSE calc_is_ancestor_of_links_is_ancestor_of_holds__compute(p_is_ancestor_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_is_concluded(p_is_ancestor_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id = p_is_ancestor_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id = p_is_ancestor_of_links_id::text)
+              ELSE calc_is_ancestor_of_links_is_ancestor_of_is_concluded__compute(p_is_ancestor_of_links_id) END;
 $$ LANGUAGE sql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count (id TEXT PRIMARY KEY, val INTEGER);
@@ -2735,10 +2983,95 @@ RETURNS INTEGER AS $$
               ELSE calc_is_ancestor_of_links_is_ancestor_of_reach_count__compute(p_is_ancestor_of_links_id) END;
 $$ LANGUAGE sql STABLE;
 
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_classmate_of_links_is_classmate_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_holds(p_is_classmate_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id = p_is_classmate_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id = p_is_classmate_of_links_id::text)
+              ELSE calc_is_classmate_of_links_is_classmate_of_holds__compute(p_is_classmate_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_classmate_of_links_is_classmate_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_is_concluded(p_is_classmate_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id = p_is_classmate_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id = p_is_classmate_of_links_id::text)
+              ELSE calc_is_classmate_of_links_is_classmate_of_is_concluded__compute(p_is_classmate_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_plays_at_links_plays_at_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_plays_at_links_plays_at_holds(p_plays_at_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_holds WHERE id = p_plays_at_links_id::text)
+              THEN (SELECT val FROM erb_memo_plays_at_links_plays_at_holds WHERE id = p_plays_at_links_id::text)
+              ELSE calc_plays_at_links_plays_at_holds__compute(p_plays_at_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_plays_at_links_plays_at_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_plays_at_links_plays_at_is_concluded(p_plays_at_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_is_concluded WHERE id = p_plays_at_links_id::text)
+              THEN (SELECT val FROM erb_memo_plays_at_links_plays_at_is_concluded WHERE id = p_plays_at_links_id::text)
+              ELSE calc_plays_at_links_plays_at_is_concluded__compute(p_plays_at_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_teaches_links_teaches_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_teaches_links_teaches_holds(p_teaches_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_teaches_links_teaches_holds WHERE id = p_teaches_links_id::text)
+              THEN (SELECT val FROM erb_memo_teaches_links_teaches_holds WHERE id = p_teaches_links_id::text)
+              ELSE calc_teaches_links_teaches_holds__compute(p_teaches_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_teaches_links_teaches_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_teaches_links_teaches_is_concluded(p_teaches_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_teaches_links_teaches_is_concluded WHERE id = p_teaches_links_id::text)
+              THEN (SELECT val FROM erb_memo_teaches_links_teaches_is_concluded WHERE id = p_teaches_links_id::text)
+              ELSE calc_teaches_links_teaches_is_concluded__compute(p_teaches_links_id) END;
+$$ LANGUAGE sql STABLE;
+
 CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand) THEN DELETE FROM erb_memo_individuals_is_bandstand; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_school) THEN DELETE FROM erb_memo_individuals_is_school; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_student) THEN DELETE FROM erb_memo_individuals_is_student; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_big_school) THEN DELETE FROM erb_memo_individuals_is_big_school; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_big_school_student) THEN DELETE FROM erb_memo_individuals_is_big_school_student; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_building) THEN DELETE FROM erb_memo_individuals_is_building; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_empty_building) THEN DELETE FROM erb_memo_individuals_is_empty_building; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_person) THEN DELETE FROM erb_memo_individuals_is_person; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher) THEN DELETE FROM erb_memo_individuals_is_teacher; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand_concluded) THEN DELETE FROM erb_memo_individuals_is_bandstand_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_building_concluded) THEN DELETE FROM erb_memo_individuals_is_building_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_person_concluded) THEN DELETE FROM erb_memo_individuals_is_person_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_school_concluded) THEN DELETE FROM erb_memo_individuals_is_school_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_student_concluded) THEN DELETE FROM erb_memo_individuals_is_student_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher_concluded) THEN DELETE FROM erb_memo_individuals_is_teacher_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed) THEN DELETE FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_holds) THEN DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed) THEN DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded) THEN DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_holds) THEN DELETE FROM erb_memo_attends_links_attends_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_is_concluded) THEN DELETE FROM erb_memo_attends_links_attends_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_holds) THEN DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded) THEN DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly) THEN DELETE FROM erb_memo_is_ancestor_of_links_holds_directly; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds) THEN DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded) THEN DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count) THEN DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_holds) THEN DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded) THEN DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_holds) THEN DELETE FROM erb_memo_plays_at_links_plays_at_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_is_concluded) THEN DELETE FROM erb_memo_plays_at_links_plays_at_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_teaches_links_teaches_holds) THEN DELETE FROM erb_memo_teaches_links_teaches_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_teaches_links_teaches_is_concluded) THEN DELETE FROM erb_memo_teaches_links_teaches_is_concluded; END IF;
   IF to_regclass('erb_memo_filled') IS NOT NULL THEN DELETE FROM erb_memo_filled; END IF;
   IF to_regclass('erb_closure_is_ancestor_of_links_closure_where_holds_directly') IS NOT NULL THEN DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly; END IF;
   INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
@@ -2758,15 +3091,23 @@ CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE 
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_parent_of_links;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_parent_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON attends_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON attends_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_friend_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_friend_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_spouse_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_spouse_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_grandparent_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_grandparent_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_sibling_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_sibling_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_ancestor_of_links;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_ancestor_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_classmate_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_classmate_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON plays_at_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON plays_at_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON teaches_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON teaches_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_ontology_axioms;
@@ -2775,6 +3116,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabulary_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON reasoning;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON reasoning FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_grandparent_of_paths;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_grandparent_of_paths FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fact_sources;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_check_sources;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_reasoning_gaps;

@@ -16,6 +16,7 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 | Town ID | Ein definiertes Attribut. | _The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing._ |
 | Town Description | Ein definiertes Attribut. | _What the town is, in a sentence or two, as its town file says it._ |
 | Town Source | Ein definiertes Attribut. | _Where the town's story is from and why it is free to use, as its town file says it._ |
+| World Type | Ein definiertes Attribut. | _The type of this open world, as its world file says it: Town (people and places) or Administration (the platform's own catalog). Kept so the world goes out as a file of the same type; blank is a Town._ |
 | Literal Quote | Ein definiertes Attribut. | _The quote mark written around a literal value in a fact's wording._ |
 | Literal Type Marker | Ein definiertes Attribut. | _The marker written between a literal value and its datatype, as in Turtle._ |
 | Built in Source Text | Ein definiertes Attribut. | _Source line shown for a fact the page states as a teaching example._ |
@@ -59,9 +60,9 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 <details open>
 <summary>Beispieldaten</summary>
 
-| Label | Town ID | Town Description | Town Source | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | Bremen Musician Town | 28 | 22 | 0 | true | 0 | true | — | 16 | true | 9 | 44 | 45 | 44 | 45 | 808 | 809 |
+| Label | Town ID | Town Description | Town Source | World Type | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | Town | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | Bremen Musician Town | 28 | 22 | 0 | true | 0 | true | — | 16 | true | 9 | 44 | 45 | 44 | 45 | 808 | 809 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -847,8 +848,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /v2/street/ | tables | — | — | Street |
-| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
-| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+| 2 | Board | Board | Any world as a board: a lane for each class, a box for each individual and an arrow for each link, whatever type of world it is. | Nothing yet: the board is read-only, a second way to see the same facts. | /v2/board/ | tables | — | — | Board |
+| 3 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -908,16 +909,17 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Default | Wahr, wenn eine leere Zeichenkette. | _The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
 | Is Random | Wahr, wenn eine leere Zeichenkette. | _The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance._ |
 | Sort Order | Ein definiertes Attribut. | _Position among the towns offered._ |
+| World Type | Ein definiertes Attribut. | _The type of the open world the file holds: Town (a town, reasoned over step by step while it is small) or Administration (the platform's own catalog: visualizers, widgets, stories, engines). A file that says no type is a Town._ |
 | Name | Entspricht Label. | _Order 1. The town's name._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Label | Description | File | Is Default | Is Random | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|
-| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.town.json | true | false | 1 | Bremen Musician Town |
-| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.town.json | false | false | 2 | St. Petersburg |
-| Plainville | A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.town.json | false | true | 3 | Plainville |
+| Label | Description | File | Is Default | Is Random | Sort Order | World Type | Name ƒ |
+|---|---|---|---|---|---|---|---|
+| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.town.json | true | false | 1 | Town | Bremen Musician Town |
+| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.town.json | false | false | 2 | Town | St. Petersburg |
+| Plainville | A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.town.json | false | true | 3 | Town | Plainville |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -1472,7 +1474,7 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Stop **muss** ein Number; ein Label; ein Chip Label; ein Shows; ein Adds; ein Editor Path; und ein Form haben.
 - Ein Street Feature Group **muss** ein Label; eine Description; und ein Sort Order haben.
 - Eine Street Feature **muss** ein Label; eine Description; ein Switch Field; und ein Sort Order haben.
-- Eine Town Template **muss** ein Label; eine Description; eine File; und ein Sort Order haben und erfassen, ob es ist ein Default und ob es ist ein Random.
+- Eine Town Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random.
 - Ein App User **muss** ein Email Address haben und erfassen, ob es ist active.
 - Eine ERB Customization **muss** eine Name haben.
 - Ein Town **muss** auf genau einen App User verweisen.

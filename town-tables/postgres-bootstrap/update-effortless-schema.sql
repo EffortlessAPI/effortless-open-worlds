@@ -977,7 +977,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_attends_as_object_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_school_by_domain
@@ -1007,7 +1007,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_attends_as_subject_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_student_by_domain
@@ -1037,7 +1037,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE AND ((SELECT (SELECT calc_individuals_is_student(individual_id) FROM individuals WHERE individual_id = erb_r1.subject)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links erb_r2 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND ((SELECT (SELECT calc_individuals_is_student(individual_id) FROM individuals WHERE individual_id = erb_r2.subject)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_big_school
@@ -1057,7 +1057,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_student_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE AND ((SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = erb_r1.object)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links erb_r2 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND ((SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = erb_r2.object)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_big_school_student
@@ -1097,7 +1097,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_empty_building_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_attends_links_attends_is_in(erb_r1.attends_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_empty_building
@@ -1117,7 +1117,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_sibling_of_as_subject_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_sibling_of_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_sibling_of_links_is_sibling_of_stated_here(erb_r1.is_sibling_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links(erb_r1.is_sibling_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_sibling_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_sibling_of_links_is_sibling_of_holds(is_sibling_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_by_domain
@@ -1532,7 +1532,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_meets_is_spouse_of_count(p_is_parent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.object, '')))::text))::text = (SELECT calc_is_parent_of_links_pair_key(p_is_parent_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_stated_here(erb_r1.is_spouse_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(erb_r1.is_spouse_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.object, '')))::text))::text = (SELECT calc_is_parent_of_links_pair_key(p_is_parent_of_links_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(erb_r1.is_spouse_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of

@@ -39,6 +39,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "TownId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing."},
       {"name": "TownDescription", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the town is, in a sentence or two, as its town file says it."},
       {"name": "TownSource", "datatype": "string", "type": "raw", "nullable": true, "Description": "Where the town's story is from and why it is free to use, as its town file says it."},
+      {"name": "WorldType", "datatype": "string", "type": "raw", "nullable": true, "Description": "The type of this open world, as its world file says it: Town (people and places) or Administration (the platform's own catalog). Kept so the world goes out as a file of the same type; blank is a Town."},
       {"name": "LiteralQuote", "datatype": "string", "type": "raw", "nullable": false, "Description": "The quote mark written around a literal value in a fact's wording."},
       {"name": "LiteralTypeMarker", "datatype": "string", "type": "raw", "nullable": false, "Description": "The marker written between a literal value and its datatype, as in Turtle."},
       {"name": "BuiltInSourceText", "datatype": "string", "type": "raw", "nullable": false, "Description": "Source line shown for a fact the page states as a teaching example."},
@@ -80,7 +81,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1"}
     ],
     "data": [
-      {"GraphId": "town", "Label": "Bremen Musician Town", "TownId": "bremen-musician-town", "TownDescription": "Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square.", "TownSource": "After \"The Town Musicians of Bremen\" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project.", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 3, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetGoToSchoolIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 2, "StreetNoteIsClosed": true, "Name": "Bremen Musician Town", "CountOfStatedFacts": 28, "CountOfConclusions": 22, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 16, "HasFactsToAdd": true, "NextFactSortOrder": 9, "MaxActivationSeq": 44, "NextActivationSeq": 45, "MaxListedSortOrder": 44, "NextListedSortOrder": 45, "MaxSortOrder": 808, "NextCandidateSortOrder": 809}
+      {"GraphId": "town", "Label": "Bremen Musician Town", "TownId": "bremen-musician-town", "WorldType": "Town", "TownDescription": "Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square.", "TownSource": "After \"The Town Musicians of Bremen\" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project.", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 3, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetGoToSchoolIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 2, "StreetNoteIsClosed": true, "Name": "Bremen Musician Town", "CountOfStatedFacts": 28, "CountOfConclusions": 22, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 16, "HasFactsToAdd": true, "NextFactSortOrder": 9, "MaxActivationSeq": 44, "NextActivationSeq": 45, "MaxListedSortOrder": 44, "NextListedSortOrder": 45, "MaxSortOrder": 808, "NextCandidateSortOrder": 809}
     ]
   },
   "Rules": {
@@ -5124,15 +5125,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"StopId": "street", "Number": 1, "Label": "Street", "ChipLabel": "Street", "Shows": "A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts.", "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.", "EditorPath": "/v2/street/", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Street"},
-      {"StopId": "graph", "Number": 2, "Label": "Graph", "ChipLabel": "Graph", "Shows": "Talisman's explainer: the cast, the links between them and what follows.", "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.", "EditorPath": "/v1/index.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": "left", "Name": "Graph"},
-      {"StopId": "owl", "Number": 3, "Label": "OWL and SHACL", "ChipLabel": "OWL and SHACL", "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.", "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.", "EditorPath": "/v2/stop-owl.html?frame=editor", "Form": "ontology", "FileKind": "owl", "OpensAlone": null, "Name": "OWL and SHACL"},
-      {"StopId": "linkml", "Number": 4, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/v2/stop-linkml.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "OpensAlone": null, "Name": "LinkML"},
-      {"StopId": "ontology", "Number": 5, "Label": "Ontology editor", "ChipLabel": "Ontology", "Shows": "The OWL as tables: things, properties, statements, axioms and rules.", "Adds": "A property, an axiom or a statement.", "EditorPath": "/v1/admin.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": null, "Name": "Ontology editor"},
-      {"StopId": "concepts", "Number": 6, "Label": "Concept editor", "ChipLabel": "Concepts", "Shows": "A table per class and per property, as a domain expert would lay it out.", "Adds": "A class, a property or a row.", "EditorPath": "/v1/concepts.html?frame=editor", "Form": "concept", "FileKind": null, "OpensAlone": null, "Name": "Concept editor"},
-      {"StopId": "postgres", "Number": 7, "Label": "Postgres database", "ChipLabel": "Postgres", "Shows": "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.", "Adds": "A fact: tick the box of its row, or type a value in its cell.", "EditorPath": "/v2/stop-tables.html?frame=tables", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Postgres database"},
-      {"StopId": "rulebook", "Number": 8, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it.", "Adds": "A row or a cell; its own Save brings it back as the fact, the rule switch or the setting it is.", "EditorPath": "/v1/editor.html?form=tables&frame=editor", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Rulebook editor"},
-      {"StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "tables", "FileKind": "excel", "OpensAlone": null, "Name": "Excel"},
-      {"StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Docs"}
+      {"StopId": "board", "Number": 2, "Label": "Board", "ChipLabel": "Board", "Shows": "Any world as a board: a lane for each class, a box for each individual and an arrow for each link, whatever type of world it is.", "Adds": "Nothing yet: the board is read-only, a second way to see the same facts.", "EditorPath": "/v2/board/", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Board"},
+      {"StopId": "graph", "Number": 3, "Label": "Graph", "ChipLabel": "Graph", "Shows": "Talisman's explainer: the cast, the links between them and what follows.", "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.", "EditorPath": "/v1/index.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": "left", "Name": "Graph"},
+      {"StopId": "owl", "Number": 4, "Label": "OWL and SHACL", "ChipLabel": "OWL and SHACL", "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.", "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.", "EditorPath": "/v2/stop-owl.html?frame=editor", "Form": "ontology", "FileKind": "owl", "OpensAlone": null, "Name": "OWL and SHACL"},
+      {"StopId": "linkml", "Number": 5, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/v2/stop-linkml.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "OpensAlone": null, "Name": "LinkML"},
+      {"StopId": "ontology", "Number": 6, "Label": "Ontology editor", "ChipLabel": "Ontology", "Shows": "The OWL as tables: things, properties, statements, axioms and rules.", "Adds": "A property, an axiom or a statement.", "EditorPath": "/v1/admin.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": null, "Name": "Ontology editor"},
+      {"StopId": "concepts", "Number": 7, "Label": "Concept editor", "ChipLabel": "Concepts", "Shows": "A table per class and per property, as a domain expert would lay it out.", "Adds": "A class, a property or a row.", "EditorPath": "/v1/concepts.html?frame=editor", "Form": "concept", "FileKind": null, "OpensAlone": null, "Name": "Concept editor"},
+      {"StopId": "postgres", "Number": 8, "Label": "Postgres database", "ChipLabel": "Postgres", "Shows": "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.", "Adds": "A fact: tick the box of its row, or type a value in its cell.", "EditorPath": "/v2/stop-tables.html?frame=tables", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Postgres database"},
+      {"StopId": "rulebook", "Number": 9, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it.", "Adds": "A row or a cell; its own Save brings it back as the fact, the rule switch or the setting it is.", "EditorPath": "/v1/editor.html?form=tables&frame=editor", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Rulebook editor"},
+      {"StopId": "excel", "Number": 10, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "tables", "FileKind": "excel", "OpensAlone": null, "Name": "Excel"},
+      {"StopId": "docs", "Number": 11, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Docs"}
     ]
   },
   "StreetFeatureGroups": {
@@ -5185,15 +5187,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsDefault", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so."},
       {"name": "IsRandom", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position among the towns offered."},
+      {"name": "WorldType", "datatype": "string", "type": "raw", "nullable": false, "Description": "The type of the open world the file holds: Town (a town, reasoned over step by step while it is small) or Administration (the platform's own catalog: visualizers, widgets, stories, engines). A file that says no type is a Town."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The town's name.", "formula": "={{Label}}"}
     ],
     "data": [
-      {"TownTemplateId": "bremen-musician-town", "Label": "Bremen Musician Town", "Description": "Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.", "File": "bremen-musician-town.town.json", "IsDefault": true, "IsRandom": false, "SortOrder": 1, "Name": "Bremen Musician Town"},
-      {"TownTemplateId": "st-petersburg", "Label": "St. Petersburg", "Description": "Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all.", "File": "st-petersburg.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 2, "Name": "St. Petersburg"},
-      {"TownTemplateId": "plainville", "Label": "Plainville", "Description": "A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance.", "File": "plainville.town.json", "IsDefault": false, "IsRandom": true, "SortOrder": 3, "Name": "Plainville"},
-      {"TownTemplateId": "ascii-town", "Label": "ASCII Town", "Description": "A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.", "File": "ascii-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 4, "Name": "ASCII Town"},
-      {"TownTemplateId": "emoji-town", "Label": "Emoji Town", "Description": "A small town whose every face and building is one emoji.", "File": "emoji-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 5, "Name": "Emoji Town"},
-      {"TownTemplateId": "transitive-town", "Label": "Transitive Town", "Description": "Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town's rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out.", "File": "transitive-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 6, "Name": "Transitive Town"}
+      {"TownTemplateId": "bremen-musician-town", "Label": "Bremen Musician Town", "Description": "Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.", "File": "bremen-musician-town.town.json", "IsDefault": true, "IsRandom": false, "SortOrder": 1, "WorldType": "Town", "Name": "Bremen Musician Town"},
+      {"TownTemplateId": "st-petersburg", "Label": "St. Petersburg", "Description": "Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all.", "File": "st-petersburg.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 2, "WorldType": "Town", "Name": "St. Petersburg"},
+      {"TownTemplateId": "plainville", "Label": "Plainville", "Description": "A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance.", "File": "plainville.town.json", "IsDefault": false, "IsRandom": true, "SortOrder": 3, "WorldType": "Town", "Name": "Plainville"},
+      {"TownTemplateId": "ascii-town", "Label": "ASCII Town", "Description": "A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.", "File": "ascii-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 4, "WorldType": "Town", "Name": "ASCII Town"},
+      {"TownTemplateId": "emoji-town", "Label": "Emoji Town", "Description": "A small town whose every face and building is one emoji.", "File": "emoji-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 5, "WorldType": "Town", "Name": "Emoji Town"},
+      {"TownTemplateId": "transitive-town", "Label": "Transitive Town", "Description": "Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town's rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out.", "File": "transitive-town.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 6, "WorldType": "Town", "Name": "Transitive Town"},
+      {"TownTemplateId": "administration", "Label": "The Platform", "Description": "The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.", "File": "administration.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 7, "WorldType": "Administration", "Name": "The Platform"}
     ]
   },
   "RulebookVersions": {
@@ -10673,7 +10677,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A street feature **must** have a label; a description; a switch field; and a sort order."
       ],
       "TownTemplates": [
-        "A town template **must** have a label; a description; a file; and a sort order, and record whether it is a default and whether it is a random."
+        "A town template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random."
       ],
       "AppUsers": [
         "An app user **must** have an email address, and record whether it is active."
@@ -15851,7 +15855,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «switch field»، وحقل «sort order»."
       ],
       "TownTemplates": [
-        "في كل سجل «town template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random»."
+        "في كل سجل «town template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وحقل «world type»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random»."
       ],
       "AppUsers": [
         "في كل سجل «app user»، **يجب أن** تُحدّد قيمة حقل «email address»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «active»."
@@ -21029,7 +21033,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Eine Street Feature **muss** ein Label; eine Description; ein Switch Field; und ein Sort Order haben."
       ],
       "TownTemplates": [
-        "Eine Town Template **muss** ein Label; eine Description; eine File; und ein Sort Order haben und erfassen, ob es ist ein Default und ob es ist ein Random."
+        "Eine Town Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random."
       ],
       "AppUsers": [
         "Ein App User **muss** ein Email Address haben und erfassen, ob es ist active."
@@ -26207,7 +26211,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un street feature **debe** tener un label; un description; un switch field; y un sort order."
       ],
       "TownTemplates": [
-        "Un town template **debe** tener un label; un description; un file; y un sort order, y registrar si es un default y si es un random."
+        "Un town template **debe** tener un label; un description; un file; un sort order; y un world type, y registrar si es un default y si es un random."
       ],
       "AppUsers": [
         "Un app user **debe** tener un email address, y registrar si es active."
@@ -31385,7 +31389,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Une street feature **doit** avoir un label; une description; un switch field; et un sort order."
       ],
       "TownTemplates": [
-        "Un town template **doit** avoir un label; une description; un file; et un sort order, et consigner si il est un default et si il est un random."
+        "Un town template **doit** avoir un label; une description; un file; un sort order; et un world type, et consigner si il est un default et si il est un random."
       ],
       "AppUsers": [
         "Un app user **doit** avoir un email address, et consigner si il est active."
@@ -36563,7 +36567,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "street feature को label, description, switch field और sort order रखना **अनिवार्य** है।"
       ],
       "TownTemplates": [
-        "town template को label, description, file और sort order रखना, तथा यह कि वह “default” है या नहीं और यह कि वह “random” है या नहीं दर्ज करना **अनिवार्य** है।"
+        "town template को label, description, file, sort order और world type रखना, तथा यह कि वह “default” है या नहीं और यह कि वह “random” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "AppUsers": [
         "app user को email address रखना, तथा यह कि वह “active” है या नहीं दर्ज करना **अनिवार्य** है।"
@@ -41741,7 +41745,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap street feature **harus** memiliki label, description, switch field, dan sort order."
       ],
       "TownTemplates": [
-        "Setiap town template **harus** memiliki label, description, file, dan sort order, serta menyatakan apakah tergolong “default” dan apakah tergolong “random”."
+        "Setiap town template **harus** memiliki label, description, file, sort order, dan world type, serta menyatakan apakah tergolong “default” dan apakah tergolong “random”."
       ],
       "AppUsers": [
         "Setiap app user **harus** memiliki email address, serta menyatakan apakah tergolong “active”."
@@ -46919,7 +46923,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un street feature **deve** avere un label; un description; un switch field; e un sort order."
       ],
       "TownTemplates": [
-        "Un town template **deve** avere un label; un description; un file; e un sort order, e registrare se è un default e se è un random."
+        "Un town template **deve** avere un label; un description; un file; un sort order; e un world type, e registrare se è un default e se è un random."
       ],
       "AppUsers": [
         "Un app user **deve** avere un email address, e registrare se è active."
@@ -52097,7 +52101,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "street featureは label、description、switch field、およびsort order を持た**なければなりません**。"
       ],
       "TownTemplates": [
-        "town templateは label、description、file、およびsort order を持た、かつ 「Default」であるかどうかおよび「Random」であるかどうかを記録し**なければなりません**。"
+        "town templateは label、description、file、sort order、およびworld type を持た、かつ 「Default」であるかどうかおよび「Random」であるかどうかを記録し**なければなりません**。"
       ],
       "AppUsers": [
         "app userは email address を持た、かつ 「Active」であるかどうかを記録し**なければなりません**。"
@@ -57275,7 +57279,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘street feature’ 레코드는 ‘label’, ‘description’, ‘switch field’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ],
       "TownTemplates": [
-        "‘town template’ 레코드는 ‘label’, ‘description’, ‘file’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부 및 해당 레코드가 ‘random’에 해당하는지 여부를 기록**해야 합니다**."
+        "‘town template’ 레코드는 ‘label’, ‘description’, ‘file’, ‘sort order’ 및 ‘world type’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부 및 해당 레코드가 ‘random’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "AppUsers": [
         "‘app user’ 레코드는 ‘email address’ 값을 포함하고, 해당 레코드가 ‘active’에 해당하는지 여부를 기록**해야 합니다**."
@@ -62453,7 +62457,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een street feature **moet** een label; een description; een switch field; en een sort order hebben."
       ],
       "TownTemplates": [
-        "Een town template **moet** een label; een description; een file; en een sort order hebben, en vastleggen of het is een default en of het is een random."
+        "Een town template **moet** een label; een description; een file; een sort order; en een world type hebben, en vastleggen of het is een default en of het is een random."
       ],
       "AppUsers": [
         "Een app user **moet** een email address hebben, en vastleggen of het is active."
@@ -67631,7 +67635,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um street feature **deve** ter um label; um description; um switch field; e um sort order."
       ],
       "TownTemplates": [
-        "Um town template **deve** ter um label; um description; um file; e um sort order, e registrar se é um default e se é um random."
+        "Um town template **deve** ter um label; um description; um file; um sort order; e um world type, e registrar se é um default e se é um random."
       ],
       "AppUsers": [
         "Um app user **deve** ter um email address, e registrar se é active."
@@ -72809,7 +72813,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Street feature **обязан** иметь label; description; switch field; и sort order."
       ],
       "TownTemplates": [
-        "Town template **обязан** иметь label; description; file; и sort order, а также фиксировать то, он является «default» ли и то, он является «random» ли."
+        "Town template **обязан** иметь label; description; file; sort order; и world type, а также фиксировать то, он является «default» ли и то, он является «random» ли."
       ],
       "AppUsers": [
         "App user **обязан** иметь email address, а также фиксировать то, он является «active» ли."
@@ -77987,7 +77991,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“street feature” kaydı, “label” alanı, “description” alanı, “switch field” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ],
       "TownTemplates": [
-        "“town template” kaydı, “label” alanı, “description” alanı, “file” alanı ve “sort order” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini ve “random” olup olmadığı bilgisini kaydetmek **zorundadır**."
+        "“town template” kaydı, “label” alanı, “description” alanı, “file” alanı, “sort order” alanı ve “world type” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini ve “random” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "AppUsers": [
         "“app user” kaydı, “email address” alanı dolu olmak, ayrıca “active” olup olmadığı bilgisini kaydetmek **zorundadır**."
@@ -83165,7 +83169,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi street feature **phải** có label, description, switch field và sort order."
       ],
       "TownTemplates": [
-        "Mỗi town template **phải** có label, description, file và sort order, đồng thời được ghi nhận rõ là “default” hay không và là “random” hay không."
+        "Mỗi town template **phải** có label, description, file, sort order và world type, đồng thời được ghi nhận rõ là “default” hay không và là “random” hay không."
       ],
       "AppUsers": [
         "Mỗi app user **phải** có email address, đồng thời được ghi nhận rõ là “active” hay không."
@@ -88343,7 +88347,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "street feature**必须**具有label、description、switch field,且sort order。"
       ],
       "TownTemplates": [
-        "town template**必须**具有label、description、file,且sort order,并记录其是“Default”与否且其是“Random”与否。"
+        "town template**必须**具有label、description、file、sort order,且world type,并记录其是“Default”与否且其是“Random”与否。"
       ],
       "AppUsers": [
         "app user**必须**具有email address,并记录其是“Active”与否。"
@@ -88424,4 +88428,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "6b4e460fcb72ba39" };
+}, stamp: "4c4cb4262cfb6b69" };

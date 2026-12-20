@@ -1097,6 +1097,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT town_source FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_world_type
+-- Helper function: Get WorldType from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_world_type(p_graph_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT world_type FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_graphs_literal_quote
 -- Helper function: Get LiteralQuote from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations

@@ -183,7 +183,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Bandstand: stated, or concluded.",
-        "formula": "=IF({{IsStatedBandstand}}, TRUE())"
+        "formula": "=IF({{IsStatedBandstand}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "AttendsAsObjectCount",
@@ -215,7 +216,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a School: stated, or concluded.",
-        "formula": "=IF(OR({{IsStatedSchool}}, {{IsSchoolByDomain}}), TRUE())"
+        "formula": "=IF(OR({{IsStatedSchool}}, {{IsSchoolByDomain}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "AttendsAsSubjectCount",
@@ -239,7 +241,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Student: stated, or concluded.",
-        "formula": "=IF(OR({{IsStatedStudent}}, {{IsStudentByDomain}}), TRUE())"
+        "formula": "=IF(OR({{IsStatedStudent}}, {{IsStudentByDomain}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "BigSchoolMinSize",
@@ -263,7 +266,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is what BigSchool is defined as.",
-        "formula": "=IF(AND({{IsSchool}}, {{BigSchoolCount}} >= {{BigSchoolMinSize}}), TRUE())"
+        "formula": "=IF(AND({{IsSchool}}, {{BigSchoolCount}} >= {{BigSchoolMinSize}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "BigSchoolStudentCount",
@@ -279,7 +283,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is what BigSchoolStudent is defined as.",
-        "formula": "=IF({{BigSchoolStudentCount}} > 0, TRUE())"
+        "formula": "=IF({{BigSchoolStudentCount}} > 0, TRUE())",
+        "Cache": true
       },
       {
         "name": "SubclassIsOn",
@@ -303,7 +308,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Building: stated, or concluded.",
-        "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())"
+        "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "EmptyBuildingCount",
@@ -319,7 +325,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).",
-        "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())"
+        "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfAsSubjectCount",
@@ -351,7 +358,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Person: stated, or concluded.",
-        "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())"
+        "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsTeacher",
@@ -359,7 +367,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Teacher: stated, or concluded.",
-        "formula": "=IF({{IsStatedTeacher}}, TRUE())"
+        "formula": "=IF({{IsStatedTeacher}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsBandstandConcluded",
@@ -367,7 +376,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Bandstand and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsBandstand}}, NOT({{IsStatedBandstand}})), TRUE())"
+        "formula": "=IF(AND({{IsBandstand}}, NOT({{IsStatedBandstand}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsBuildingConcluded",
@@ -375,7 +385,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Building and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsBuilding}}, NOT({{IsStatedBuilding}})), TRUE())"
+        "formula": "=IF(AND({{IsBuilding}}, NOT({{IsStatedBuilding}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsPersonConcluded",
@@ -383,7 +394,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Person and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsPerson}}, NOT({{IsStatedPerson}})), TRUE())"
+        "formula": "=IF(AND({{IsPerson}}, NOT({{IsStatedPerson}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSchoolConcluded",
@@ -391,7 +403,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a School and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsSchool}}, NOT({{IsStatedSchool}})), TRUE())"
+        "formula": "=IF(AND({{IsSchool}}, NOT({{IsStatedSchool}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsStudentConcluded",
@@ -399,7 +412,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Student and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsStudent}}, NOT({{IsStatedStudent}})), TRUE())"
+        "formula": "=IF(AND({{IsStudent}}, NOT({{IsStatedStudent}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsTeacherConcluded",
@@ -407,7 +421,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this individual is a Teacher and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsTeacher}}, NOT({{IsStatedTeacher}})), TRUE())"
+        "formula": "=IF(AND({{IsTeacher}}, NOT({{IsStatedTeacher}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "ConclusionCount",
@@ -680,7 +695,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this row makes isChildOf true from Object to Subject: stated, or concluded by the rules inverse.",
-        "formula": "=IF(OR(AND({{IsStated}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{Subject}} <> {{Object}}), AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}})), TRUE())"
+        "formula": "=IF(OR(AND({{IsStated}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{Subject}} <> {{Object}}), AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsParentOfHolds",
@@ -688,7 +704,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this row makes isParentOf true from Subject to Object: stated, or concluded by the rules inverse.",
-        "formula": "=IF(OR(AND({{IsStated}}, {{IsParentOfIsIn}}), AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{Subject}} <> {{Object}})), TRUE())"
+        "formula": "=IF(OR(AND({{IsStated}}, {{IsParentOfIsIn}}), AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{Subject}} <> {{Object}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfIsIn",
@@ -736,7 +753,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isChildOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsChildOfHoldsReversed}}, NOT({{IsStatedAsInverse}})), TRUE())"
+        "formula": "=IF(AND({{IsChildOfHoldsReversed}}, NOT({{IsStatedAsInverse}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsParentOfIsConcluded",
@@ -744,7 +762,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isParentOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsParentOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsParentOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsParentOfMeetsIsSpouseOfCount",
@@ -921,7 +940,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this row states attends from Subject to Object.",
-        "formula": "=IF(AND({{IsStated}}, {{AttendsIsIn}}), TRUE())"
+        "formula": "=IF(AND({{IsStated}}, {{AttendsIsIn}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectIsStudent",
@@ -945,7 +965,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when attends holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{AttendsHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{AttendsHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -1126,7 +1147,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())"
+        "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsFriendOfIsConcluded",
@@ -1134,7 +1156,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -1329,7 +1352,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())"
+        "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfIsConcluded",
@@ -1337,7 +1361,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -1488,7 +1513,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsGrandparentOfStatedHere}}, {{IsGrandparentOfFromIsGrandparentOfPathsCount}} > 0), TRUE())"
+        "formula": "=IF(OR({{IsGrandparentOfStatedHere}}, {{IsGrandparentOfFromIsGrandparentOfPathsCount}} > 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfIsConcluded",
@@ -1496,7 +1522,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isGrandparentOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsGrandparentOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsGrandparentOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -1656,7 +1683,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsSiblingOfStatedHere}}, {{IsSiblingOfFromIsSiblingOfLinksReversedCount}} > 0), TRUE())"
+        "formula": "=IF(OR({{IsSiblingOfStatedHere}}, {{IsSiblingOfFromIsSiblingOfLinksReversedCount}} > 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfIsConcluded",
@@ -1664,7 +1692,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isSiblingOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsSiblingOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsSiblingOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -1815,7 +1844,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.",
-        "formula": "=IF(OR({{IsAncestorOfStatedHere}}, {{IsAncestorOfFromIsParentOfLinksCount}} > 0), TRUE())"
+        "formula": "=IF(OR({{IsAncestorOfStatedHere}}, {{IsAncestorOfFromIsParentOfLinksCount}} > 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfClosure",
@@ -1850,7 +1880,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isAncestorOf holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.",
-        "formula": "=IF(OR({{HoldsDirectly}}, AND({{TransitiveIsOn}}, {{IsAncestorOfReachCount}} > 0)), TRUE())"
+        "formula": "=IF(OR({{HoldsDirectly}}, AND({{TransitiveIsOn}}, {{IsAncestorOfReachCount}} > 0)), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfIsConcluded",
@@ -1858,7 +1889,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isAncestorOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsAncestorOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsAncestorOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -2046,7 +2078,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsClassmateOfStatedHere}}, {{IsClassmateOfFromIsClassmateOfLinksReversedCount}} > 0), TRUE())"
+        "formula": "=IF(OR({{IsClassmateOfStatedHere}}, {{IsClassmateOfFromIsClassmateOfLinksReversedCount}} > 0), TRUE())",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfIsConcluded",
@@ -2054,7 +2087,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when isClassmateOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsClassmateOfHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{IsClassmateOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -2158,7 +2192,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this row states playsAt from Subject to Object.",
-        "formula": "=IF(AND({{IsStated}}, {{PlaysAtIsIn}}), TRUE())"
+        "formula": "=IF(AND({{IsStated}}, {{PlaysAtIsIn}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "PlaysAtIsConcluded",
@@ -2166,7 +2201,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when playsAt holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{PlaysAtHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{PlaysAtHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",
@@ -2270,7 +2306,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when this row states teaches from Subject to Object.",
-        "formula": "=IF(AND({{IsStated}}, {{TeachesIsIn}}), TRUE())"
+        "formula": "=IF(AND({{IsStated}}, {{TeachesIsIn}}), TRUE())",
+        "Cache": true
       },
       {
         "name": "TeachesIsConcluded",
@@ -2278,7 +2315,8 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when teaches holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{TeachesHolds}}, NOT({{IsStated}})), TRUE())"
+        "formula": "=IF(AND({{TeachesHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
       },
       {
         "name": "SubjectLabel",

@@ -80,6 +80,7 @@ SELECT
   t.town_id,                                                                    -- The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing.
   t.town_description,                                                           -- What the town is, in a sentence or two, as its town file says it.
   t.town_source,                                                                -- Where the town's story is from and why it is free to use, as its town file says it.
+  t.world_type,                                                                 -- The type of this open world, as its world file says it: Town (people and places) or Administration (the platform's own catalog). Kept so the world goes out as a file of the same type; blank is a Town.
   t.literal_quote,                                                              -- The quote mark written around a literal value in a fact's wording.
   t.literal_type_marker,                                                        -- The marker written between a literal value and its datatype, as in Turtle.
   t.built_in_source_text,                                                       -- Source line shown for a fact the page states as a teaching example.
@@ -761,6 +762,7 @@ SELECT
   t.is_default,                                                                 -- The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so.
   t.is_random,                                                                  -- The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance.
   t.sort_order,                                                                 -- Position among the towns offered.
+  t.world_type,                                                                 -- The type of the open world the file holds: Town (a town, reasoned over step by step while it is small) or Administration (the platform's own catalog: visualizers, widgets, stories, engines). A file that says no type is a Town.
   calc_town_templates_name(t.town_template_id) AS name                          -- Order 1. The town's name.
 FROM town_templates t;
 

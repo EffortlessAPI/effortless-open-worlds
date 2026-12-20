@@ -31,6 +31,7 @@
         "TownId": "https://example.org/effortless-towns#townId",
         "TownDescription": "https://example.org/effortless-towns#townDescription",
         "TownSource": "https://example.org/effortless-towns#townSource",
+        "WorldType": "https://example.org/effortless-towns#worldType",
         "LiteralQuote": "https://example.org/effortless-towns#literalQuote",
         "LiteralTypeMarker": "https://example.org/effortless-towns#literalTypeMarker",
         "BuiltInSourceText": "https://example.org/effortless-towns#builtInSourceText",
@@ -619,6 +620,7 @@
         "IsDefault": "https://example.org/effortless-towns#isDefault",
         "IsRandom": "https://example.org/effortless-towns#isRandom",
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
+        "WorldType": "https://example.org/effortless-towns#worldType",
         "Name": "https://example.org/effortless-towns#name"
       }
     },
