@@ -178,8 +178,8 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
       const mine = await state();
       assert.deepEqual(mine.stated, [...stated].sort());
       await api('POST', '/api/versions/1/switch');
-      // Version 1 is the tests' own town (testing/fixtures/full-town.json: 22 stated facts, every rule on), not the lap's five facts.
-      assert.equal(first.stated.length, 22, `the town the lap started from states its 22 facts (${first.stated.join('; ')})`);
+      // Version 1 is the tests' own town (testing/fixtures/full-town.json: 21 stated facts, every rule on), not the lap's five facts. (2026-12-19: 21, not 22: the rulebook has no has age any more, so the fixture lost Donny hasAge 10.)
+      assert.equal(first.stated.length, 21, `the town the lap started from states its 21 facts (${first.stated.join('; ')})`);
       assert.deepEqual(await state(), first, 'version 1 says what it said before the lap: its facts, its conclusions and its rules');
     });
 
