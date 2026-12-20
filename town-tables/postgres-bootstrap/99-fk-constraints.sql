@@ -28,6 +28,17 @@ ALTER TABLE is_parent_of_links DROP CONSTRAINT IF EXISTS fk_is_parent_of_links_r
 ALTER TABLE is_parent_of_links ADD CONSTRAINT fk_is_parent_of_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
+-- IsSpouseOfLinks
+ALTER TABLE is_spouse_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_of_links_subject;
+ALTER TABLE is_spouse_of_links ADD CONSTRAINT fk_is_spouse_of_links_subject
+  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
+ALTER TABLE is_spouse_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_of_links_object;
+ALTER TABLE is_spouse_of_links ADD CONSTRAINT fk_is_spouse_of_links_object
+  FOREIGN KEY (object) REFERENCES individuals (individual_id);
+ALTER TABLE is_spouse_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_of_links_reasoning;
+ALTER TABLE is_spouse_of_links ADD CONSTRAINT fk_is_spouse_of_links_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
 -- AttendsLinks
 ALTER TABLE attends_links DROP CONSTRAINT IF EXISTS fk_attends_links_subject;
 ALTER TABLE attends_links ADD CONSTRAINT fk_attends_links_subject
@@ -48,17 +59,6 @@ ALTER TABLE is_friend_of_links ADD CONSTRAINT fk_is_friend_of_links_object
   FOREIGN KEY (object) REFERENCES individuals (individual_id);
 ALTER TABLE is_friend_of_links DROP CONSTRAINT IF EXISTS fk_is_friend_of_links_reasoning;
 ALTER TABLE is_friend_of_links ADD CONSTRAINT fk_is_friend_of_links_reasoning
-  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
-
--- IsSpouseOfLinks
-ALTER TABLE is_spouse_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_of_links_subject;
-ALTER TABLE is_spouse_of_links ADD CONSTRAINT fk_is_spouse_of_links_subject
-  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
-ALTER TABLE is_spouse_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_of_links_object;
-ALTER TABLE is_spouse_of_links ADD CONSTRAINT fk_is_spouse_of_links_object
-  FOREIGN KEY (object) REFERENCES individuals (individual_id);
-ALTER TABLE is_spouse_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_of_links_reasoning;
-ALTER TABLE is_spouse_of_links ADD CONSTRAINT fk_is_spouse_of_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
 -- IsGrandparentOfLinks

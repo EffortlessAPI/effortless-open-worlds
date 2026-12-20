@@ -73,6 +73,19 @@ COMMENT ON TABLE is_parent_of_links IS 'isParentOf: one row per pair it links.';
 COMMENT ON COLUMN is_parent_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
+-- IsSpouseOfLinks: isSpouseOf: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS is_spouse_of_links (
+  is_spouse_of_links_id               TEXT                 PRIMARY KEY
+);
+ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                             -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE is_spouse_of_links IS 'isSpouseOf: one row per pair it links.';
+COMMENT ON COLUMN is_spouse_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
 -- AttendsLinks: attends: one row per pair it links.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS attends_links (
@@ -97,19 +110,6 @@ ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
 ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                             -- The row of Reasoning this row reads its switches from.
 COMMENT ON TABLE is_friend_of_links IS 'isFriendOf: one row per pair it links.';
 COMMENT ON COLUMN is_friend_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- IsSpouseOfLinks: isSpouseOf: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_spouse_of_links (
-  is_spouse_of_links_id               TEXT                 PRIMARY KEY
-);
-ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE is_spouse_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                             -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_spouse_of_links IS 'isSpouseOf: one row per pair it links.';
-COMMENT ON COLUMN is_spouse_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfLinks: isGrandparentOf: one row per pair it links.
@@ -454,6 +454,11 @@ CREATE INDEX IF NOT EXISTS idx_is_parent_of_links_subject ON is_parent_of_links 
 CREATE INDEX IF NOT EXISTS idx_is_parent_of_links_object ON is_parent_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_parent_of_links_reasoning ON is_parent_of_links (reasoning);
 
+-- IsSpouseOfLinks
+CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_subject ON is_spouse_of_links (subject);
+CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_object ON is_spouse_of_links (object);
+CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_reasoning ON is_spouse_of_links (reasoning);
+
 -- AttendsLinks
 CREATE INDEX IF NOT EXISTS idx_attends_links_subject ON attends_links (subject);
 CREATE INDEX IF NOT EXISTS idx_attends_links_object ON attends_links (object);
@@ -463,11 +468,6 @@ CREATE INDEX IF NOT EXISTS idx_attends_links_reasoning ON attends_links (reasoni
 CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_subject ON is_friend_of_links (subject);
 CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_object ON is_friend_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_reasoning ON is_friend_of_links (reasoning);
-
--- IsSpouseOfLinks
-CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_subject ON is_spouse_of_links (subject);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_object ON is_spouse_of_links (object);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_reasoning ON is_spouse_of_links (reasoning);
 
 -- IsGrandparentOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_links_subject ON is_grandparent_of_links (subject);

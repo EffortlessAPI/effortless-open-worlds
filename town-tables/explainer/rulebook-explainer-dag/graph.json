@@ -329,6 +329,14 @@
         "Cache": true
       },
       {
+        "name": "IsParentOfAsSubjectCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many isParentOf facts hold with this individual as their subject.",
+        "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())"
+      },
+      {
         "name": "IsSiblingOfAsSubjectCount",
         "datatype": "integer",
         "type": "aggregation",
@@ -337,12 +345,20 @@
         "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())"
       },
       {
+        "name": "IsSpouseOfAsSubjectCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many isSpouseOf facts hold with this individual as their subject.",
+        "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())"
+      },
+      {
         "name": "IsPersonByDomain",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.",
-        "formula": "=AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
+        "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
       },
       {
         "name": "IsPersonBySubclass",
@@ -881,6 +897,183 @@
       }
     ]
   },
+  "IsSpouseOfLinks": {
+    "Description": "isSpouseOf: one row per pair it links.",
+    "schema": [
+      {
+        "name": "IsSpouseOfLinksId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The row in words.",
+        "formula": "=CONCAT({{SubjectLabel}}, \" is spouse of \", {{ObjectLabel}})"
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "RelatedTo": "Individuals"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "RelatedTo": "Individuals"
+      },
+      {
+        "name": "IsStated",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true
+      },
+      {
+        "name": "Reasoning",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "Description": "The row of Reasoning this row reads its switches from.",
+        "RelatedTo": "Reasoning"
+      },
+      {
+        "name": "IsSpouseOfIsIn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether isSpouseOf is part of the ontology.",
+        "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
+        "name": "IsSpouseOfStatedHere",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this row states isSpouseOf from Subject to Object.",
+        "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}), TRUE())"
+      },
+      {
+        "name": "SymmetricIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
+        "name": "IsSpouseOfHoldsReversed",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.",
+        "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
+      },
+      {
+        "name": "PairKey",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The row's two ends, as one value other rows are matched on.",
+        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
+      },
+      {
+        "name": "ReversePairKey",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The row's two ends the other way round.",
+        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
+      },
+      {
+        "name": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.",
+        "formula": "=COUNTIFS(IsSpouseOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())"
+      },
+      {
+        "name": "IsSpouseOfHolds",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.",
+        "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())",
+        "Cache": true
+      },
+      {
+        "name": "IsSpouseOfIsConcluded",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.",
+        "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
+      },
+      {
+        "name": "SubjectLabel",
+        "datatype": "string",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The name of the individual the row begins at.",
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+      },
+      {
+        "name": "ObjectLabel",
+        "datatype": "string",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The name of the individual the row ends at.",
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+      },
+      {
+        "name": "IsSpouseOfIsStatedAndIn",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology.",
+        "formula": "=AND({{IsStated}}, {{IsSpouseOfIsIn}})"
+      },
+      {
+        "name": "ConclusionCount",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "How many conclusions are counted on this row.",
+        "formula": "=IF({{IsSpouseOfIsConcluded}}, 1, 0)"
+      },
+      {
+        "name": "StatedCount",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "How many facts this row states.",
+        "formula": "=IF({{IsSpouseOfIsStatedAndIn}}, 1, 0)"
+      }
+    ],
+    "data": [
+      {
+        "IsSpouseOfLinksId": "Martin|isSpouseOf|Clara",
+        "Subject": "Martin",
+        "Object": "Clara",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "IsSpouseOfLinksId": "Clara|isSpouseOf|Martin",
+        "Subject": "Clara",
+        "Object": "Martin",
+        "IsStated": false,
+        "Reasoning": "world"
+      }
+    ]
+  },
   "AttendsLinks": {
     "Description": "attends: one row per pair it links.",
     "schema": [
@@ -1240,183 +1433,6 @@
         "IsFriendOfLinksId": "Rory|isFriendOf|Cleo",
         "Subject": "Rory",
         "Object": "Cleo",
-        "IsStated": false,
-        "Reasoning": "world"
-      }
-    ]
-  },
-  "IsSpouseOfLinks": {
-    "Description": "isSpouseOf: one row per pair it links.",
-    "schema": [
-      {
-        "name": "IsSpouseOfLinksId",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": true
-      },
-      {
-        "name": "Name",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row in words.",
-        "formula": "=CONCAT({{SubjectLabel}}, \" is spouse of \", {{ObjectLabel}})"
-      },
-      {
-        "name": "Subject",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": true,
-        "RelatedTo": "Individuals"
-      },
-      {
-        "name": "Object",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": true,
-        "RelatedTo": "Individuals"
-      },
-      {
-        "name": "IsStated",
-        "datatype": "boolean",
-        "type": "raw",
-        "nullable": true
-      },
-      {
-        "name": "Reasoning",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": true,
-        "Description": "The row of Reasoning this row reads its switches from.",
-        "RelatedTo": "Reasoning"
-      },
-      {
-        "name": "IsSpouseOfIsIn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether isSpouseOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
-      },
-      {
-        "name": "IsSpouseOfStatedHere",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this row states isSpouseOf from Subject to Object.",
-        "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}), TRUE())"
-      },
-      {
-        "name": "SymmetricIsOn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
-        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
-      },
-      {
-        "name": "IsSpouseOfHoldsReversed",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.",
-        "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
-      },
-      {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
-        "name": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": true,
-        "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsSpouseOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())"
-      },
-      {
-        "name": "IsSpouseOfHolds",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())",
-        "Cache": true
-      },
-      {
-        "name": "IsSpouseOfIsConcluded",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())",
-        "Cache": true
-      },
-      {
-        "name": "SubjectLabel",
-        "datatype": "string",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
-      },
-      {
-        "name": "ObjectLabel",
-        "datatype": "string",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
-      },
-      {
-        "name": "IsSpouseOfIsStatedAndIn",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology.",
-        "formula": "=AND({{IsStated}}, {{IsSpouseOfIsIn}})"
-      },
-      {
-        "name": "ConclusionCount",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "How many conclusions are counted on this row.",
-        "formula": "=IF({{IsSpouseOfIsConcluded}}, 1, 0)"
-      },
-      {
-        "name": "StatedCount",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "How many facts this row states.",
-        "formula": "=IF({{IsSpouseOfIsStatedAndIn}}, 1, 0)"
-      }
-    ],
-    "data": [
-      {
-        "IsSpouseOfLinksId": "Martin|isSpouseOf|Clara",
-        "Subject": "Martin",
-        "Object": "Clara",
-        "IsStated": true,
-        "Reasoning": "world"
-      },
-      {
-        "IsSpouseOfLinksId": "Clara|isSpouseOf|Martin",
-        "Subject": "Clara",
-        "Object": "Martin",
         "IsStated": false,
         "Reasoning": "world"
       }
@@ -2523,7 +2539,31 @@
         "SubPropertyOf": "isAncestorOf",
         "DisjointWith": "isSpouseOf",
         "ChainOf": null,
-        "DomainClass": null,
+        "DomainClass": "Person",
+        "RangeClass": null
+      },
+      {
+        "ERBTableId": "IsSpouseOfLinks",
+        "TableName": "IsSpouseOfLinks",
+        "OntologyRole": "relationship",
+        "OntologyLabel": "isSpouseOf",
+        "RdfsLabel": "is spouse of",
+        "SubjectField": "Subject",
+        "ObjectField": "Object",
+        "ValueField": null,
+        "StatedField": "IsStated",
+        "InverseLabel": null,
+        "InverseRdfsLabel": null,
+        "InverseStatedField": null,
+        "IsSymmetric": true,
+        "IsTransitive": null,
+        "IsFunctional": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "ChainOf": null,
+        "DomainClass": "Person",
         "RangeClass": null
       },
       {
@@ -2556,30 +2596,6 @@
         "OntologyRole": "relationship",
         "OntologyLabel": "isFriendOf",
         "RdfsLabel": "is friend of",
-        "SubjectField": "Subject",
-        "ObjectField": "Object",
-        "ValueField": null,
-        "StatedField": "IsStated",
-        "InverseLabel": null,
-        "InverseRdfsLabel": null,
-        "InverseStatedField": null,
-        "IsSymmetric": true,
-        "IsTransitive": null,
-        "IsFunctional": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "ChainOf": null,
-        "DomainClass": null,
-        "RangeClass": null
-      },
-      {
-        "ERBTableId": "IsSpouseOfLinks",
-        "TableName": "IsSpouseOfLinks",
-        "OntologyRole": "relationship",
-        "OntologyLabel": "isSpouseOf",
-        "RdfsLabel": "is spouse of",
         "SubjectField": "Subject",
         "ObjectField": "Object",
         "ValueField": null,
@@ -5887,9 +5903,63 @@
         "OnClass": null
       },
       {
+        "ERBFieldId": "Individuals.IsParentOfAsSubjectCount",
+        "ERBTable": "Individuals",
+        "FieldName": "IsParentOfAsSubjectCount",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
         "ERBFieldId": "Individuals.IsSiblingOfAsSubjectCount",
         "ERBTable": "Individuals",
         "FieldName": "IsSiblingOfAsSubjectCount",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsSpouseOfAsSubjectCount",
+        "ERBTable": "Individuals",
+        "FieldName": "IsSpouseOfAsSubjectCount",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -6670,6 +6740,87 @@
         "OnClass": null
       },
       {
+        "ERBFieldId": "IsSpouseOfLinks.SubjectLabel",
+        "ERBTable": "IsSpouseOfLinks",
+        "FieldName": "SubjectLabel",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "IsSpouseOfLinks.ObjectLabel",
+        "ERBTable": "IsSpouseOfLinks",
+        "FieldName": "ObjectLabel",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "IsSpouseOfLinks.Name",
+        "ERBTable": "IsSpouseOfLinks",
+        "FieldName": "Name",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
         "ERBFieldId": "AttendsLinks.SubjectLabel",
         "ERBTable": "AttendsLinks",
         "FieldName": "SubjectLabel",
@@ -6807,87 +6958,6 @@
       {
         "ERBFieldId": "IsFriendOfLinks.Name",
         "ERBTable": "IsFriendOfLinks",
-        "FieldName": "Name",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsSpouseOfLinks.SubjectLabel",
-        "ERBTable": "IsSpouseOfLinks",
-        "FieldName": "SubjectLabel",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsSpouseOfLinks.ObjectLabel",
-        "ERBTable": "IsSpouseOfLinks",
-        "FieldName": "ObjectLabel",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsSpouseOfLinks.Name",
-        "ERBTable": "IsSpouseOfLinks",
         "FieldName": "Name",
         "OntologyRole": "none",
         "OntologyLabel": null,

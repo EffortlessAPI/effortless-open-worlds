@@ -523,6 +523,16 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_building(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_empty_building_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_parent_of_as_subject_count
+-- Field: Individuals.IsParentOfAsSubjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_parent_of_as_subject_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_parent_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_parent_of_links_is_parent_of_holds(is_parent_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_sibling_of_as_subject_count
 -- Field: Individuals.IsSiblingOfAsSubjectCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -533,6 +543,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM is_sibling_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_sibling_of_links_is_sibling_of_holds(is_sibling_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_spouse_of_as_subject_count
+-- Field: Individuals.IsSpouseOfAsSubjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_spouse_of_as_subject_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_person_by_domain
 -- Field: Individuals.IsPersonByDomain
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -540,7 +560,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person_by_domain(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
+  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_by_subclass
@@ -1008,6 +1028,160 @@ RETURNS INTEGER AS $$
   SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_is_parent_of_links_is_child_of_is_stated_and_in(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_is_parent_of_links_is_parent_of_is_stated_and_in(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_is_spouse_of_links_is_spouse_of_is_in
+-- Field: IsSpouseOfLinks.IsSpouseOfIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsSpouseOfIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_spouse_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_symmetric_is_on
+-- Field: IsSpouseOfLinks.SymmetricIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SymmetricIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_symmetric_is_on(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT symmetric_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_subject_label
+-- Field: IsSpouseOfLinks.SubjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_subject_label(p_is_spouse_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_object_label
+-- Field: IsSpouseOfLinks.ObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_object_label(p_is_spouse_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_name
+-- Field: IsSpouseOfLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_name(p_is_spouse_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_is_spouse_of_links_subject_label(p_is_spouse_of_links_id), ' is spouse of ', calc_is_spouse_of_links_object_label(p_is_spouse_of_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_is_spouse_of_stated_here
+-- Field: IsSpouseOfLinks.IsSpouseOfStatedHere
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_stated_here(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_is_spouse_of_holds_reversed
+-- Field: IsSpouseOfLinks.IsSpouseOfHoldsReversed
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds_reversed(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(p_is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_pair_key
+-- Field: IsSpouseOfLinks.PairKey
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_pair_key(p_is_spouse_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_reverse_pair_key
+-- Field: IsSpouseOfLinks.ReversePairKey
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_reverse_pair_key(p_is_spouse_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re
+-- Field: IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(p_is_spouse_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.object, ''), '|', NULLIF(erb_r1.subject, '')))::text))::text = (SELECT calc_is_spouse_of_links_pair_key(p_is_spouse_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_is_spouse_of_holds
+-- Field: IsSpouseOfLinks.IsSpouseOfHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds__compute(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_stated_here(p_is_spouse_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(p_is_spouse_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_is_spouse_of_is_concluded
+-- Field: IsSpouseOfLinks.IsSpouseOfIsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_is_spouse_of_is_stated_and_in
+-- Field: IsSpouseOfLinks.IsSpouseOfIsStatedAndIn
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_conclusion_count
+-- Field: IsSpouseOfLinks.ConclusionCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_conclusion_count(p_is_spouse_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_spouse_of_links_stated_count
+-- Field: IsSpouseOfLinks.StatedCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_stated_count(p_is_spouse_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_attends_links_attends_is_in
 -- Field: AttendsLinks.AttendsIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -1275,160 +1449,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_is_friend_of_links_stated_count(p_is_friend_of_links_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_is_in
--- Field: IsSpouseOfLinks.IsSpouseOfIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsSpouseOfIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_spouse_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_symmetric_is_on
--- Field: IsSpouseOfLinks.SymmetricIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: SymmetricIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_symmetric_is_on(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT symmetric_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_subject_label
--- Field: IsSpouseOfLinks.SubjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_subject_label(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_object_label
--- Field: IsSpouseOfLinks.ObjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_object_label(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_name
--- Field: IsSpouseOfLinks.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_name(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_spouse_of_links_subject_label(p_is_spouse_of_links_id), ' is spouse of ', calc_is_spouse_of_links_object_label(p_is_spouse_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_stated_here
--- Field: IsSpouseOfLinks.IsSpouseOfStatedHere
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_stated_here(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_holds_reversed
--- Field: IsSpouseOfLinks.IsSpouseOfHoldsReversed
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds_reversed(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(p_is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_pair_key
--- Field: IsSpouseOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_pair_key(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_reverse_pair_key
--- Field: IsSpouseOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_reverse_pair_key(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re
--- Field: IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(p_is_spouse_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.object, ''), '|', NULLIF(erb_r1.subject, '')))::text))::text = (SELECT calc_is_spouse_of_links_pair_key(p_is_spouse_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_holds
--- Field: IsSpouseOfLinks.IsSpouseOfHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds__compute(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_stated_here(p_is_spouse_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(p_is_spouse_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_is_concluded
--- Field: IsSpouseOfLinks.IsSpouseOfIsConcluded
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_is_spouse_of_is_stated_and_in
--- Field: IsSpouseOfLinks.IsSpouseOfIsStatedAndIn
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_conclusion_count
--- Field: IsSpouseOfLinks.ConclusionCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_conclusion_count(p_is_spouse_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_stated_count
--- Field: IsSpouseOfLinks.StatedCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_stated_count(p_is_spouse_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_is_grandparent_of_is_in
@@ -2871,6 +2891,22 @@ RETURNS BOOLEAN AS $$
               ELSE calc_is_parent_of_links_is_parent_of_is_concluded__compute(p_is_parent_of_links_id) END;
 $$ LANGUAGE sql STABLE;
 
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id = p_is_spouse_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id = p_is_spouse_of_links_id::text)
+              ELSE calc_is_spouse_of_links_is_spouse_of_holds__compute(p_is_spouse_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id = p_is_spouse_of_links_id::text)
+              THEN (SELECT val FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id = p_is_spouse_of_links_id::text)
+              ELSE calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(p_is_spouse_of_links_id) END;
+$$ LANGUAGE sql STABLE;
+
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_attends_links_attends_holds (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_attends_links_attends_holds(p_attends_links_id TEXT)
 RETURNS BOOLEAN AS $$
@@ -2901,22 +2937,6 @@ RETURNS BOOLEAN AS $$
   SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id = p_is_friend_of_links_id::text)
               THEN (SELECT val FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id = p_is_friend_of_links_id::text)
               ELSE calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id) END;
-$$ LANGUAGE sql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_holds(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id = p_is_spouse_of_links_id::text)
-              THEN (SELECT val FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id = p_is_spouse_of_links_id::text)
-              ELSE calc_is_spouse_of_links_is_spouse_of_holds__compute(p_is_spouse_of_links_id) END;
-$$ LANGUAGE sql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id = p_is_spouse_of_links_id::text)
-              THEN (SELECT val FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id = p_is_spouse_of_links_id::text)
-              ELSE calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(p_is_spouse_of_links_id) END;
 $$ LANGUAGE sql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_grandparent_of_links_is_grandparent_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
@@ -3052,12 +3072,12 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_holds) THEN DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed) THEN DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded) THEN DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_holds) THEN DELETE FROM erb_memo_attends_links_attends_holds; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_is_concluded) THEN DELETE FROM erb_memo_attends_links_attends_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_holds) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_holds) THEN DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds; END IF;
@@ -3090,12 +3110,12 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON individuals;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON individuals FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_parent_of_links;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_parent_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_spouse_of_links;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_spouse_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON attends_links;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON attends_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_friend_of_links;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_friend_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_spouse_of_links;
-CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_spouse_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_grandparent_of_links;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON is_grandparent_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_sibling_of_links;

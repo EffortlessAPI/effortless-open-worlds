@@ -302,8 +302,10 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **student** tham chiếu đến đúng một **thing**
 - Mỗi **teacher** tham chiếu đến đúng một **thing**
 - Mỗi **bandstand** tham chiếu đến đúng một **thing**
+- Mỗi **is parent of** tham chiếu đến đúng một **person**
 - Mỗi **is parent of** tham chiếu đến đúng một **thing**
 - Mỗi **is child of** tham chiếu đến đúng một **thing**
+- Mỗi **is spouse of** tham chiếu đến đúng một **person**
 - Mỗi **is spouse of** tham chiếu đến đúng một **thing**
 - Mỗi **is friend of** tham chiếu đến đúng một **thing**
 - Mỗi **attend** tham chiếu đến đúng một **student**
@@ -341,11 +343,11 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi teacher **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi bandstand **phải** tham chiếu đến đúng một thing.
 - Mỗi bandstand **phải** được ghi nhận rõ là “asserted” hay không.
-- Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi is parent of **phải** tham chiếu đến đúng một person với vai trò subject.
 - Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is child of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is child of **phải** tham chiếu đến đúng một thing với vai trò object.
-- Mỗi is spouse of **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi is spouse of **phải** tham chiếu đến đúng một person với vai trò subject.
 - Mỗi is spouse of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is friend of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is friend of **phải** tham chiếu đến đúng một thing với vai trò object.

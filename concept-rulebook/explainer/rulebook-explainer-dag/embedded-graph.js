@@ -19,6 +19,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#", "JsonValue": null, "Name": "model_namespace"},
       {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns", "JsonValue": null, "Name": "model_iri"},
       {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "towns", "JsonValue": null, "Name": "model_prefix"},
+      {"MetaKey": "type-namespaces", "ValueType": "object", "StringValue": null, "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}}", "Name": "type-namespaces"},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note"},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Portraits are drawn by the app from each town's own description of its people and places.", "JsonValue": null, "Name": "image_credit"},
       {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"ClassDefinitions\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
@@ -139,7 +140,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "Description": "is parent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {"name": "isParentOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
     "data": [
@@ -162,7 +163,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "Description": "is spouse of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {"name": "isSpouseOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
     "data": [
@@ -567,7 +568,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A bandstand **must** record whether it is asserted."
       ],
       "isParentOf": [
-        "An is parent of **must** reference exactly one thing as its subject.",
+        "An is parent of **must** reference exactly one person as its subject.",
         "An is parent of **must** reference exactly one thing as its object."
       ],
       "isChildOf": [
@@ -575,7 +576,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "An is child of **must** reference exactly one thing as its object."
       ],
       "isSpouseOf": [
-        "An is spouse of **must** reference exactly one thing as its subject.",
+        "An is spouse of **must** reference exactly one person as its subject.",
         "An is spouse of **must** reference exactly one thing as its object."
       ],
       "isFriendOf": [
@@ -694,7 +695,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "في كل سجل «bandstand»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted»."
       ],
       "isParentOf": [
-        "**يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «is parent of» إلى سجل «person» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "isChildOf": [
@@ -702,7 +703,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «is child of» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "isSpouseOf": [
-        "**يجب أن** يشير كل سجل «is spouse of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «is spouse of» إلى سجل «person» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «is spouse of» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "isFriendOf": [
@@ -821,7 +822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein Bandstand **muss** erfassen, ob es ist asserted."
       ],
       "isParentOf": [
-        "Ein is Parent of **muss** auf genau einen Thing als seinen Subject verweisen.",
+        "Ein is Parent of **muss** auf genau einen Person als seinen Subject verweisen.",
         "Ein is Parent of **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "isChildOf": [
@@ -829,7 +830,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein is Child of **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "isSpouseOf": [
-        "Ein is Spouse of **muss** auf genau einen Thing als seinen Subject verweisen.",
+        "Ein is Spouse of **muss** auf genau einen Person als seinen Subject verweisen.",
         "Ein is Spouse of **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "isFriendOf": [
@@ -948,7 +949,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un bandstand **debe** registrar si es asserted."
       ],
       "isParentOf": [
-        "Un is parent of **debe** referenciar exactamente un thing como su subject.",
+        "Un is parent of **debe** referenciar exactamente un person como su subject.",
         "Un is parent of **debe** referenciar exactamente un thing como su object."
       ],
       "isChildOf": [
@@ -956,7 +957,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is child of **debe** referenciar exactamente un thing como su object."
       ],
       "isSpouseOf": [
-        "Un is spouse of **debe** referenciar exactamente un thing como su subject.",
+        "Un is spouse of **debe** referenciar exactamente un person como su subject.",
         "Un is spouse of **debe** referenciar exactamente un thing como su object."
       ],
       "isFriendOf": [
@@ -1075,7 +1076,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un bandstand **doit** consigner si il est asserted."
       ],
       "isParentOf": [
-        "Un is parent of **doit** référencer exactement un thing comme son subject.",
+        "Un is parent of **doit** référencer exactement un person comme son subject.",
         "Un is parent of **doit** référencer exactement un thing comme son object."
       ],
       "isChildOf": [
@@ -1083,7 +1084,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is child of **doit** référencer exactement un thing comme son object."
       ],
       "isSpouseOf": [
-        "Un is spouse of **doit** référencer exactement un thing comme son subject.",
+        "Un is spouse of **doit** référencer exactement un person comme son subject.",
         "Un is spouse of **doit** référencer exactement un thing comme son object."
       ],
       "isFriendOf": [
@@ -1202,7 +1203,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "bandstand को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "isParentOf": [
-        "is parent of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "is parent of को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।",
         "is parent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "isChildOf": [
@@ -1210,7 +1211,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is child of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "isSpouseOf": [
-        "is spouse of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "is spouse of को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।",
         "is spouse of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "isFriendOf": [
@@ -1329,7 +1330,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap bandstand **harus** menyatakan apakah tergolong “asserted”."
       ],
       "isParentOf": [
-        "Setiap is parent of **harus** merujuk pada tepat satu thing sebagai subject.",
+        "Setiap is parent of **harus** merujuk pada tepat satu person sebagai subject.",
         "Setiap is parent of **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "isChildOf": [
@@ -1337,7 +1338,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap is child of **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "isSpouseOf": [
-        "Setiap is spouse of **harus** merujuk pada tepat satu thing sebagai subject.",
+        "Setiap is spouse of **harus** merujuk pada tepat satu person sebagai subject.",
         "Setiap is spouse of **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "isFriendOf": [
@@ -1456,7 +1457,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un bandstand **deve** registrare se è asserted."
       ],
       "isParentOf": [
-        "Un is parent of **deve** referenziare esattamente un thing come suo subject.",
+        "Un is parent of **deve** referenziare esattamente un person come suo subject.",
         "Un is parent of **deve** referenziare esattamente un thing come suo object."
       ],
       "isChildOf": [
@@ -1464,7 +1465,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is child of **deve** referenziare esattamente un thing come suo object."
       ],
       "isSpouseOf": [
-        "Un is spouse of **deve** referenziare esattamente un thing come suo subject.",
+        "Un is spouse of **deve** referenziare esattamente un person come suo subject.",
         "Un is spouse of **deve** referenziare esattamente un thing come suo object."
       ],
       "isFriendOf": [
@@ -1583,7 +1584,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "bandstandは 「Asserted」であるかどうかを記録し**なければなりません**。"
       ],
       "isParentOf": [
-        "is parent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "is parent ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。",
         "is parent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "isChildOf": [
@@ -1591,7 +1592,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is child ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "isSpouseOf": [
-        "is spouse ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "is spouse ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。",
         "is spouse ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "isFriendOf": [
@@ -1710,7 +1711,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘bandstand’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "isParentOf": [
-        "‘is parent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘is parent of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "isChildOf": [
@@ -1718,7 +1719,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘is child of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "isSpouseOf": [
-        "‘is spouse of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘is spouse of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘is spouse of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "isFriendOf": [
@@ -1837,7 +1838,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een bandstand **moet** vastleggen of het is asserted."
       ],
       "isParentOf": [
-        "Een is parent of **moet** naar precies één thing verwijzen als zijn subject.",
+        "Een is parent of **moet** naar precies één person verwijzen als zijn subject.",
         "Een is parent of **moet** naar precies één thing verwijzen als zijn object."
       ],
       "isChildOf": [
@@ -1845,7 +1846,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een is child of **moet** naar precies één thing verwijzen als zijn object."
       ],
       "isSpouseOf": [
-        "Een is spouse of **moet** naar precies één thing verwijzen als zijn subject.",
+        "Een is spouse of **moet** naar precies één person verwijzen als zijn subject.",
         "Een is spouse of **moet** naar precies één thing verwijzen als zijn object."
       ],
       "isFriendOf": [
@@ -1964,7 +1965,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um bandstand **deve** registrar se é asserted."
       ],
       "isParentOf": [
-        "Um is parent of **deve** referenciar exatamente um thing como seu subject.",
+        "Um is parent of **deve** referenciar exatamente um person como seu subject.",
         "Um is parent of **deve** referenciar exatamente um thing como seu object."
       ],
       "isChildOf": [
@@ -1972,7 +1973,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um is child of **deve** referenciar exatamente um thing como seu object."
       ],
       "isSpouseOf": [
-        "Um is spouse of **deve** referenciar exatamente um thing como seu subject.",
+        "Um is spouse of **deve** referenciar exatamente um person como seu subject.",
         "Um is spouse of **deve** referenciar exatamente um thing como seu object."
       ],
       "isFriendOf": [
@@ -2091,7 +2092,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Bandstand **обязан** фиксировать то, он является «asserted» ли."
       ],
       "isParentOf": [
-        "Is parent of **обязан** ссылаться ровно на один «thing» в роли «subject».",
+        "Is parent of **обязан** ссылаться ровно на один «person» в роли «subject».",
         "Is parent of **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "isChildOf": [
@@ -2099,7 +2100,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Is child of **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "isSpouseOf": [
-        "Is spouse of **обязан** ссылаться ровно на один «thing» в роли «subject».",
+        "Is spouse of **обязан** ссылаться ровно на один «person» в роли «subject».",
         "Is spouse of **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "isFriendOf": [
@@ -2218,7 +2219,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“bandstand” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "isParentOf": [
-        "“is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.",
         "“is parent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "isChildOf": [
@@ -2226,7 +2227,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“is child of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "isSpouseOf": [
-        "“is spouse of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“is spouse of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.",
         "“is spouse of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "isFriendOf": [
@@ -2345,7 +2346,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi bandstand **phải** được ghi nhận rõ là “asserted” hay không."
       ],
       "isParentOf": [
-        "Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò subject.",
+        "Mỗi is parent of **phải** tham chiếu đến đúng một person với vai trò subject.",
         "Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "isChildOf": [
@@ -2353,7 +2354,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi is child of **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "isSpouseOf": [
-        "Mỗi is spouse of **phải** tham chiếu đến đúng một thing với vai trò subject.",
+        "Mỗi is spouse of **phải** tham chiếu đến đúng một person với vai trò subject.",
         "Mỗi is spouse of **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "isFriendOf": [
@@ -2472,7 +2473,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "bandstand**必须**记录其是“Asserted”与否。"
       ],
       "isParentOf": [
-        "is parent of**必须**恰好引用一个“thing”作为其subject。",
+        "is parent of**必须**恰好引用一个“person”作为其subject。",
         "is parent of**必须**恰好引用一个“thing”作为其object。"
       ],
       "isChildOf": [
@@ -2480,7 +2481,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is child of**必须**恰好引用一个“thing”作为其object。"
       ],
       "isSpouseOf": [
-        "is spouse of**必须**恰好引用一个“thing”作为其subject。",
+        "is spouse of**必须**恰好引用一个“person”作为其subject。",
         "is spouse of**必须**恰好引用一个“thing”作为其object。"
       ],
       "isFriendOf": [
@@ -2550,4 +2551,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "124f4725aba5a1aa" };
+}, stamp: "889a1c2ede7964ba" };

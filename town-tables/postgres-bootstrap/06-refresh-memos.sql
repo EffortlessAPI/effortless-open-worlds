@@ -27,12 +27,12 @@ BEGIN
   DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds;
   DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed;
   DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded;
+  DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds;
+  DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded;
   DELETE FROM erb_memo_attends_links_attends_holds;
   DELETE FROM erb_memo_attends_links_attends_is_concluded;
   DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds;
   DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded;
-  DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds;
-  DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded;
   DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds;
@@ -57,6 +57,8 @@ BEGIN
   INSERT INTO erb_memo_is_parent_of_links_is_parent_of_holds(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_holds__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_is_concluded_reversed__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_is_parent_of_is_concluded(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_is_concluded__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
+  INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_holds(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_holds__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
+  INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_concluded(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
   INSERT INTO erb_memo_attends_links_attends_holds(id, val) SELECT c.attends_links_id::text, calc_attends_links_attends_holds__compute(c.attends_links_id) FROM attends_links c;
   INSERT INTO erb_memo_individuals_is_school(id, val) SELECT c.individual_id::text, calc_individuals_is_school__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_student(id, val) SELECT c.individual_id::text, calc_individuals_is_student__compute(c.individual_id) FROM individuals c;
@@ -70,8 +72,6 @@ BEGIN
   INSERT INTO erb_memo_attends_links_attends_is_concluded(id, val) SELECT c.attends_links_id::text, calc_attends_links_attends_is_concluded__compute(c.attends_links_id) FROM attends_links c;
   INSERT INTO erb_memo_is_friend_of_links_is_friend_of_holds(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_holds__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
   INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_holds(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_holds__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
-  INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_concluded(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_concluded__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_holds(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_holds__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_is_concluded__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
   INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_holds(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_holds__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c;

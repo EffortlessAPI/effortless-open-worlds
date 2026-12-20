@@ -301,8 +301,10 @@ _ƒ は計算列を示します。_
 - **student**は**thing**をちょうど 1 件参照します
 - **teacher**は**thing**をちょうど 1 件参照します
 - **bandstand**は**thing**をちょうど 1 件参照します
+- **is parent of**は**person**をちょうど 1 件参照します
 - **is parent of**は**thing**をちょうど 1 件参照します
 - **is child of**は**thing**をちょうど 1 件参照します
+- **is spouse of**は**person**をちょうど 1 件参照します
 - **is spouse of**は**thing**をちょうど 1 件参照します
 - **is friend of**は**thing**をちょうど 1 件参照します
 - **attend**は**student**をちょうど 1 件参照します
@@ -340,11 +342,11 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - teacherは 「Asserted」であるかどうかを記録し**なければなりません**。
 - bandstandは「thing」をちょうど 1 件参照し**なければなりません**。
 - bandstandは 「Asserted」であるかどうかを記録し**なければなりません**。
-- is parent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is parent ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
 - is parent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is child ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is child ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- is spouse ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is spouse ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
 - is spouse ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is friend ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is friend ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。

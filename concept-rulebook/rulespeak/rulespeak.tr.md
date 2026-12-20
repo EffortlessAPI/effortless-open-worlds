@@ -302,8 +302,10 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **student** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **teacher** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **bandstand** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **is parent of** kaydı tam olarak bir **person** kaydına referans verir
 - Her **is parent of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is child of** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **is spouse of** kaydı tam olarak bir **person** kaydına referans verir
 - Her **is spouse of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is friend of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **attend** kaydı tam olarak bir **student** kaydına referans verir
@@ -341,11 +343,11 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “teacher” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “bandstand” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “bandstand” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
-- “is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
 - “is parent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is child of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is child of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “is spouse of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is spouse of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
 - “is spouse of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is friend of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is friend of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.

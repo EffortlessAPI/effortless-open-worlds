@@ -302,8 +302,10 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **Student** verweist auf genau ein **Thing**
 - ein **Teacher** verweist auf genau ein **Thing**
 - ein **Bandstand** verweist auf genau ein **Thing**
+- ein **is Parent of** verweist auf genau ein **Person**
 - ein **is Parent of** verweist auf genau ein **Thing**
 - ein **is Child of** verweist auf genau ein **Thing**
+- ein **is Spouse of** verweist auf genau ein **Person**
 - ein **is Spouse of** verweist auf genau ein **Thing**
 - ein **is Friend of** verweist auf genau ein **Thing**
 - ein **attend** verweist auf genau ein **Student**
@@ -341,11 +343,11 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Teacher **muss** erfassen, ob es ist asserted.
 - Ein Bandstand **muss** auf genau einen Thing verweisen.
 - Ein Bandstand **muss** erfassen, ob es ist asserted.
-- Ein is Parent of **muss** auf genau einen Thing als seinen Subject verweisen.
+- Ein is Parent of **muss** auf genau einen Person als seinen Subject verweisen.
 - Ein is Parent of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Child of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Child of **muss** auf genau einen Thing als seinen Object verweisen.
-- Ein is Spouse of **muss** auf genau einen Thing als seinen Subject verweisen.
+- Ein is Spouse of **muss** auf genau einen Person als seinen Subject verweisen.
 - Ein is Spouse of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Friend of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Friend of **muss** auf genau einen Thing als seinen Object verweisen.

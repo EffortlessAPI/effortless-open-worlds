@@ -45,8 +45,10 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Building | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “stated building” được bật hoặc cờ “building by subclass” được bật. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | Số lượng attends links liên quan đến individual đó, chỉ tính các bản ghi thỏa điều kiện “attends holds”. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Is Empty Building | Đúng khi tất cả các điều kiện sau đều đúng: cờ “building” được bật và empty building count là 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Is Parent of As Subject Count | Số lượng is parent of links liên quan đến individual đó, chỉ tính các bản ghi là “parent of holds”. | _How many isParentOf facts hold with this individual as their subject._ |
 | Is Sibling of As Subject Count | Số lượng is sibling of links liên quan đến individual đó, chỉ tính các bản ghi là “sibling of holds”. | _How many isSiblingOf facts hold with this individual as their subject._ |
-| Is Person by Domain | Đúng khi tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Spouse of As Subject Count | Số lượng is spouse of links liên quan đến individual đó, chỉ tính các bản ghi là “spouse of holds”. | _How many isSpouseOf facts hold with this individual as their subject._ |
+| Is Person by Domain | Đúng khi tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Is Person by Subclass | Đúng khi tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Is Person | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật. | _TRUE when this individual is a Person: stated, or concluded._ |
 | Is Teacher | Đúng khi cờ “stated teacher” được bật. | _TRUE when this individual is a Teacher: stated, or concluded._ |
@@ -62,11 +64,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Sibling of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 2 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | 0 | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | 0 | 1 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 0 | 1 | 0 | true | true | true | — | — | — | true | — | true | — | 3 | 2 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -112,6 +114,41 @@ _ƒ đánh dấu cột được tính._
 | Martin is parent of Donny | true | false | true | true | true | true | true | false | true | — | Martin\|Donny | Donny\|Martin | true | — | 0 | true | — | Martin | Donny | false | true | 1 | 0 | 1 |
 | Ms. Carter is parent of Cleo | true | false | true | true | true | true | true | false | true | — | MsCarter\|Cleo | Cleo\|MsCarter | true | — | 0 | true | — | Ms. Carter | Cleo | false | true | 1 | 0 | 1 |
 | Ms. Carter is parent of Rory | true | false | true | true | true | true | true | false | true | — | MsCarter\|Rory | Rory\|MsCarter | true | — | 0 | true | — | Ms. Carter | Rory | false | true | 1 | 0 | 1 |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Is Spouse of Links** | isSpouseOf: one row per pair it links. | — |
+| Name | Được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label. | _The row in words._ |
+| Subject | Thuộc tính đã được định nghĩa. | — |
+| Object | Thuộc tính đã được định nghĩa. | — |
+| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
+| Is Spouse of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”. | _Whether isSpouseOf is part of the ontology._ |
+| Is Spouse of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. | _TRUE when this row states isSpouseOf from Subject to Object._ |
+| Symmetric is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
+| Is Spouse of Holds Reversed | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse of is in” được bật, cờ “symmetric is on” được bật và subject khác object. | _TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
+| Pair Key | Được tính bằng subject, tiếp theo là “|”, tiếp theo là object. | _The row's two ends, as one value other rows are matched on._ |
+| Reverse Pair Key | Được tính bằng object, tiếp theo là “|”, tiếp theo là subject. | _The row's two ends the other way round._ |
+| Is Spouse of From is Spouse of Links Reversed Count | Số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”. | _How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends._ |
+| Is Spouse of Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “spouse of stated here” được bật hoặc is spouse of from is spouse of links reversed count lớn hơn 0. | _TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Is Spouse of is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “spouse of holds” được bật và cờ “stated” không được bật. | _TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
+| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
+| Is Spouse of is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. | _TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology._ |
+| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse of is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse of is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Name ƒ | Is Stated | Is Spouse of is in ƒ | Is Spouse of Stated Here ƒ | Symmetric is on ƒ | Is Spouse of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Spouse of From is Spouse of Links Reversed Count ƒ | Is Spouse of Holds ƒ | Is Spouse of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is spouse of Clara | true | true | true | true | true | Martin\|Clara | Clara\|Martin | 0 | true | — | Martin | Clara | true | 0 | 1 |
+| Clara is spouse of Martin | false | true | — | true | — | Clara\|Martin | Martin\|Clara | 1 | true | true | Clara | Martin | false | 1 | 0 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -180,41 +217,6 @@ _ƒ đánh dấu cột được tính._
 | Cleo is friend of Rory | true | true | true | true | true | Cleo\|Rory | Rory\|Cleo | 0 | true | — | Cleo | Rory | true | 0 | 1 |
 | Donny is friend of Cleo | true | true | true | true | true | Donny\|Cleo | Cleo\|Donny | 0 | true | — | Donny | Cleo | true | 0 | 1 |
 | Donny is friend of Dax | true | true | true | true | true | Donny\|Dax | Dax\|Donny | 0 | true | — | Donny | Dax | true | 0 | 1 |
-
-_ƒ đánh dấu cột được tính._
-
-</details>
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
-| **Is Spouse of Links** | isSpouseOf: one row per pair it links. | — |
-| Name | Được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label. | _The row in words._ |
-| Subject | Thuộc tính đã được định nghĩa. | — |
-| Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
-| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”. | _Whether isSpouseOf is part of the ontology._ |
-| Is Spouse of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. | _TRUE when this row states isSpouseOf from Subject to Object._ |
-| Symmetric is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
-| Is Spouse of Holds Reversed | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse of is in” được bật, cờ “symmetric is on” được bật và subject khác object. | _TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | Được tính bằng subject, tiếp theo là “|”, tiếp theo là object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Được tính bằng object, tiếp theo là “|”, tiếp theo là subject. | _The row's two ends the other way round._ |
-| Is Spouse of From is Spouse of Links Reversed Count | Số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”. | _How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends._ |
-| Is Spouse of Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “spouse of stated here” được bật hoặc is spouse of from is spouse of links reversed count lớn hơn 0. | _TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Is Spouse of is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “spouse of holds” được bật và cờ “stated” không được bật. | _TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
-| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
-| Is Spouse of is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. | _TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology._ |
-| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse of is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse of is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dữ liệu mẫu</summary>
-
-| Name ƒ | Is Stated | Is Spouse of is in ƒ | Is Spouse of Stated Here ƒ | Symmetric is on ƒ | Is Spouse of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Spouse of From is Spouse of Links Reversed Count ƒ | Is Spouse of Holds ƒ | Is Spouse of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is spouse of Clara | true | true | true | true | true | Martin\|Clara | Clara\|Martin | 0 | true | — | Martin | Clara | true | 0 | 1 |
-| Clara is spouse of Martin | false | true | — | true | — | Clara\|Martin | Martin\|Clara | 1 | true | true | Clara | Martin | false | 1 | 0 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -413,8 +415,8 @@ _ƒ đánh dấu cột được tính._
 | Table Name | Ontology Role | Ontology Label | Rdfs Label | Subject Field | Object Field | Value Field | Stated Field | Inverse Label | Inverse Rdfs Label | Inverse Stated Field | Is Symmetric | Is Transitive | Is Functional | Is Irreflexive | Is Asymmetric | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | — | — |
-| AttendsLinks | relationship | attends | attends | Subject | Object | — | IsStated | — | — | — | — | — | — | — | — | — | — | — | Student | School |
+| IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | Person | — |
+| IsSpouseOfLinks | relationship | isSpouseOf | is spouse of | Subject | Object | — | IsStated | — | — | — | true | — | — | — | — | — | — | — | Person | — |
 
 </details>
 
@@ -692,9 +694,9 @@ _ƒ đánh dấu cột được tính._
 ## 2 Kiểu dữ kiện
 
 - Mỗi **is parent of links** có thể tham chiếu đến một **individual**
+- Mỗi **is spouse of links** có thể tham chiếu đến một **individual**
 - Mỗi **attends link** có thể tham chiếu đến một **individual**
 - Mỗi **is friend of links** có thể tham chiếu đến một **individual**
-- Mỗi **is spouse of links** có thể tham chiếu đến một **individual**
 - Mỗi **is grandparent of links** có thể tham chiếu đến một **individual**
 - Mỗi **is sibling of links** có thể tham chiếu đến một **individual**
 - Mỗi **is ancestor of links** có thể tham chiếu đến một **individual**
@@ -753,205 +755,207 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-17 Is Building** | Mỗi individual được coi là “building” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated building” được bật hoặc cờ “building by subclass” được bật. |
 | **DR-18 Empty Building Count** | Trường “empty building count” của mỗi individual là số lượng attends links liên quan đến individual đó, chỉ tính các bản ghi thỏa điều kiện “attends holds”. |
 | **DR-19 Is Empty Building** | Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “building” được bật và empty building count là 0. |
-| **DR-20 Is Sibling of As Subject Count** | Trường “is sibling of as subject count” của mỗi individual là số lượng is sibling of links liên quan đến individual đó, chỉ tính các bản ghi là “sibling of holds”. |
-| **DR-21 Is Person by Domain** | Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị. |
-| **DR-22 Is Person by Subclass** | Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. |
-| **DR-23 Is Person** | Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật. |
-| **DR-24 Is Teacher** | Mỗi individual được coi là “teacher” chỉ khi individual đó được coi là “stated teacher”. |
-| **DR-25 Is Bandstand Concluded** | Mỗi individual được coi là “bandstand concluded” nếu tất cả các điều kiện sau đều đúng: cờ “bandstand” được bật và cờ “stated bandstand” không được bật. |
-| **DR-26 Is Building Concluded** | Mỗi individual được coi là “building concluded” nếu tất cả các điều kiện sau đều đúng: cờ “building” được bật và cờ “stated building” không được bật. |
-| **DR-27 Is Person Concluded** | Mỗi individual được coi là “person concluded” nếu tất cả các điều kiện sau đều đúng: cờ “person” được bật và cờ “stated person” không được bật. |
-| **DR-28 Is School Concluded** | Mỗi individual được coi là “school concluded” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và cờ “stated school” không được bật. |
-| **DR-29 Is Student Concluded** | Mỗi individual được coi là “student concluded” nếu tất cả các điều kiện sau đều đúng: cờ “student” được bật và cờ “stated student” không được bật. |
-| **DR-30 Is Teacher Concluded** | Mỗi individual được coi là “teacher concluded” nếu tất cả các điều kiện sau đều đúng: cờ “teacher” được bật và cờ “stated teacher” không được bật. |
-| **DR-31 Conclusion Count** | Trường “conclusion count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “bandstand concluded” được bật, cờ “big school” được bật, cờ “big school student” được bật, cờ “building concluded” được bật, cờ “empty building” được bật, cờ “person concluded” được bật, cờ “school concluded” được bật, cờ “student concluded” được bật và cờ “teacher concluded” được bật. |
-| **DR-32 Stated Count** | Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated building” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị. |
-| **DR-33 Name** | Trường “name” của mỗi is parent of links được tính bằng subject label, tiếp theo là “ is parent of ”, tiếp theo là object label. |
-| **DR-34 Is Child of is in** | Trường “is child of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “child of is in”. |
-| **DR-35 Is Parent of is in** | Trường “is parent of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “parent of is in”. |
-| **DR-36 Inverse is on** | Trường “inverse is on” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-37 Is Child of Holds Reversed** | Mỗi is parent of links được coi là “child of holds reversed” nếu ít nhất một trong các điều kiện sau đúng: tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “child of is in” được bật, cờ “parent of is in” được bật, cờ “inverse is on” được bật và subject khác object hoặc tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật và cờ “child of is in” được bật. |
-| **DR-38 Is Parent of Holds** | Mỗi is parent of links được coi là “parent of holds” nếu ít nhất một trong các điều kiện sau đúng: tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent of is in” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật, cờ “child of is in” được bật, cờ “parent of is in” được bật, cờ “inverse is on” được bật và subject khác object. |
-| **DR-39 Is Ancestor of is in** | Trường “is ancestor of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “ancestor of is in”. |
-| **DR-40 Subproperty is on** | Trường “subproperty is on” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-41 Is Ancestor of Holds** | Mỗi is parent of links được coi là “ancestor of holds” nếu ít nhất một trong các điều kiện sau đúng: tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “ancestor of is in” được bật, cờ “parent of is in” được bật, cờ “subproperty is on” được bật và subject khác object hoặc tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật, cờ “ancestor of is in” được bật, cờ “child of is in” được bật, cờ “parent of is in” được bật, cờ “inverse is on” được bật, cờ “subproperty is on” được bật và subject khác object. |
-| **DR-42 Pair Key** | Trường “pair key” của mỗi is parent of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-43 Reverse Pair Key** | Trường “reverse pair key” của mỗi is parent of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-44 Is Child of is Concluded Reversed** | Mỗi is parent of links được coi là “child of is concluded reversed” nếu tất cả các điều kiện sau đều đúng: cờ “child of holds reversed” được bật và cờ “stated as inverse” không được bật. |
-| **DR-45 Is Parent of is Concluded** | Mỗi is parent of links được coi là “parent of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật và cờ “stated” không được bật. |
-| **DR-46 Is Parent of Meets is Spouse of Count** | Trường “is parent of meets is spouse of count” của mỗi is parent of links là số lượng is spouse of links liên quan đến is parent of links đó, chỉ tính các bản ghi là “spouse of holds”. |
-| **DR-47 Disjoint is on** | Trường “disjoint is on” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-48 Is Parent of Clashes is Spouse of** | Mỗi is parent of links được coi là “parent of clashes is spouse of” nếu tất cả các điều kiện sau đều đúng: cờ “disjoint is on” được bật, cờ “parent of holds” được bật và is parent of meets is spouse of count lớn hơn 0. |
-| **DR-49 Subject Label** | Trường “subject label” của mỗi is parent of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-50 Object Label** | Trường “object label” của mỗi is parent of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-51 Is Child of is Stated and in** | Mỗi is parent of links được coi là “child of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật và cờ “child of is in” được bật. |
-| **DR-52 Is Parent of is Stated and in** | Mỗi is parent of links được coi là “parent of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent of is in” được bật. |
-| **DR-53 Conclusion Count** | Trường “conclusion count” của mỗi is parent of links được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “child of is concluded reversed” được bật và cờ “parent of is concluded” được bật. |
-| **DR-54 Contradiction Count** | Trường “contradiction count” của mỗi is parent of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “parent of clashes is spouse of” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-55 Stated Count** | Trường “stated count” của mỗi is parent of links được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “child of is stated and in” được bật và cờ “parent of is stated and in” được bật. |
-| **DR-56 Name** | Trường “name” của mỗi attends link được tính bằng subject label, tiếp theo là “ attends ”, tiếp theo là object label. |
-| **DR-57 Attends is in** | Trường “attends is in” của mỗi attends link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-58 Attends Holds** | Mỗi attends link được coi là thỏa điều kiện “attends holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “attends is in” được bật. |
-| **DR-59 Subject is Student** | Trường “subject is student” của mỗi attends link có giá trị đúng khi bản ghi liên kết qua trường “subject” là “student”. |
-| **DR-60 Object is Big School** | Trường “object is big school” của mỗi attends link có giá trị đúng khi bản ghi liên kết qua trường “object” là “big school”. |
-| **DR-61 Attends is Concluded** | Mỗi attends link được coi là thỏa điều kiện “attends is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “attends holds” được bật và cờ “stated” không được bật. |
-| **DR-62 Subject Label** | Trường “subject label” của mỗi attends link là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-63 Object Label** | Trường “object label” của mỗi attends link là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-64 Attends is Stated and in** | Mỗi attends link được coi là thỏa điều kiện “attends is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “attends is in” được bật. |
-| **DR-65 Conclusion Count** | Trường “conclusion count” của mỗi attends link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “attends is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-66 Stated Count** | Trường “stated count” của mỗi attends link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “attends is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-67 Name** | Trường “name” của mỗi is friend of links được tính bằng subject label, tiếp theo là “ is friend of ”, tiếp theo là object label. |
-| **DR-68 Is Friend of is in** | Trường “is friend of is in” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “friend of is in”. |
-| **DR-69 Is Friend of Stated Here** | Mỗi is friend of links được coi là “friend of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật. |
-| **DR-70 Symmetric is on** | Trường “symmetric is on” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-71 Is Friend of Holds Reversed** | Mỗi is friend of links được coi là “friend of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “friend of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
-| **DR-72 Pair Key** | Trường “pair key” của mỗi is friend of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-73 Reverse Pair Key** | Trường “reverse pair key” của mỗi is friend of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-74 Is Friend of From is Friend of Links Reversed Count** | Trường “is friend of from is friend of links reversed count” của mỗi is friend of links là số lượng is friend of links liên quan đến is friend of links đó, chỉ tính các bản ghi là “friend of holds reversed”. |
-| **DR-75 Is Friend of Holds** | Mỗi is friend of links được coi là “friend of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “friend of stated here” được bật hoặc is friend of from is friend of links reversed count lớn hơn 0. |
-| **DR-76 Is Friend of is Concluded** | Mỗi is friend of links được coi là “friend of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “friend of holds” được bật và cờ “stated” không được bật. |
-| **DR-77 Subject Label** | Trường “subject label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-78 Object Label** | Trường “object label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-79 Is Friend of is Stated and in** | Mỗi is friend of links được coi là “friend of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật. |
-| **DR-80 Conclusion Count** | Trường “conclusion count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “friend of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-81 Stated Count** | Trường “stated count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “friend of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-82 Name** | Trường “name” của mỗi is spouse of links được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label. |
-| **DR-83 Is Spouse of is in** | Trường “is spouse of is in” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”. |
-| **DR-84 Is Spouse of Stated Here** | Mỗi is spouse of links được coi là “spouse of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. |
-| **DR-85 Symmetric is on** | Trường “symmetric is on” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-86 Is Spouse of Holds Reversed** | Mỗi is spouse of links được coi là “spouse of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
-| **DR-87 Pair Key** | Trường “pair key” của mỗi is spouse of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-88 Reverse Pair Key** | Trường “reverse pair key” của mỗi is spouse of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-89 Is Spouse of From is Spouse of Links Reversed Count** | Trường “is spouse of from is spouse of links reversed count” của mỗi is spouse of links là số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”. |
-| **DR-90 Is Spouse of Holds** | Mỗi is spouse of links được coi là “spouse of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “spouse of stated here” được bật hoặc is spouse of from is spouse of links reversed count lớn hơn 0. |
-| **DR-91 Is Spouse of is Concluded** | Mỗi is spouse of links được coi là “spouse of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “spouse of holds” được bật và cờ “stated” không được bật. |
-| **DR-92 Subject Label** | Trường “subject label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-93 Object Label** | Trường “object label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-94 Is Spouse of is Stated and in** | Mỗi is spouse of links được coi là “spouse of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. |
-| **DR-95 Conclusion Count** | Trường “conclusion count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-96 Stated Count** | Trường “stated count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-97 Name** | Trường “name” của mỗi is grandparent of links được tính bằng subject label, tiếp theo là “ is grandparent of ”, tiếp theo là object label. |
-| **DR-98 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
-| **DR-99 Is Grandparent of Stated Here** | Mỗi is grandparent of links được coi là “grandparent of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “grandparent of is in” được bật. |
-| **DR-100 Pair Key** | Trường “pair key” của mỗi is grandparent of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-101 Reverse Pair Key** | Trường “reverse pair key” của mỗi is grandparent of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-102 Is Grandparent of From is Grandparent of Paths Count** | Trường “is grandparent of from is grandparent of paths count” của mỗi is grandparent of links là số lượng is grandparent of paths liên quan đến is grandparent of links đó, chỉ tính các bản ghi là “grandparent of holds”. |
-| **DR-103 Is Grandparent of Holds** | Mỗi is grandparent of links được coi là “grandparent of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “grandparent of stated here” được bật hoặc is grandparent of from is grandparent of paths count lớn hơn 0. |
-| **DR-104 Is Grandparent of is Concluded** | Mỗi is grandparent of links được coi là “grandparent of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “grandparent of holds” được bật và cờ “stated” không được bật. |
-| **DR-105 Subject Label** | Trường “subject label” của mỗi is grandparent of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-106 Object Label** | Trường “object label” của mỗi is grandparent of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-107 Is Grandparent of is Stated and in** | Mỗi is grandparent of links được coi là “grandparent of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “grandparent of is in” được bật. |
-| **DR-108 Conclusion Count** | Trường “conclusion count” của mỗi is grandparent of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “grandparent of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-109 Stated Count** | Trường “stated count” của mỗi is grandparent of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “grandparent of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-110 Name** | Trường “name” của mỗi is sibling of links được tính bằng subject label, tiếp theo là “ is sibling of ”, tiếp theo là object label. |
-| **DR-111 Is Sibling of is in** | Trường “is sibling of is in” của mỗi is sibling of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “sibling of is in”. |
-| **DR-112 Is Sibling of Stated Here** | Mỗi is sibling of links được coi là “sibling of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “sibling of is in” được bật. |
-| **DR-113 Symmetric is on** | Trường “symmetric is on” của mỗi is sibling of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-114 Is Sibling of Holds Reversed** | Mỗi is sibling of links được coi là “sibling of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “sibling of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
-| **DR-115 Pair Key** | Trường “pair key” của mỗi is sibling of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-116 Reverse Pair Key** | Trường “reverse pair key” của mỗi is sibling of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-117 Is Sibling of From is Sibling of Links Reversed Count** | Trường “is sibling of from is sibling of links reversed count” của mỗi is sibling of links là số lượng is sibling of links liên quan đến is sibling of links đó, chỉ tính các bản ghi là “sibling of holds reversed”. |
-| **DR-118 Is Sibling of Holds** | Mỗi is sibling of links được coi là “sibling of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “sibling of stated here” được bật hoặc is sibling of from is sibling of links reversed count lớn hơn 0. |
-| **DR-119 Is Sibling of is Concluded** | Mỗi is sibling of links được coi là “sibling of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “sibling of holds” được bật và cờ “stated” không được bật. |
-| **DR-120 Subject Label** | Trường “subject label” của mỗi is sibling of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-121 Object Label** | Trường “object label” của mỗi is sibling of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-122 Is Sibling of is Stated and in** | Mỗi is sibling of links được coi là “sibling of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “sibling of is in” được bật. |
-| **DR-123 Conclusion Count** | Trường “conclusion count” của mỗi is sibling of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “sibling of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-124 Stated Count** | Trường “stated count” của mỗi is sibling of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “sibling of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-125 Name** | Trường “name” của mỗi is ancestor of links được tính bằng subject label, tiếp theo là “ is ancestor of ”, tiếp theo là object label. |
-| **DR-126 Is Ancestor of is in** | Trường “is ancestor of is in” của mỗi is ancestor of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “ancestor of is in”. |
-| **DR-127 Is Ancestor of Stated Here** | Mỗi is ancestor of links được coi là “ancestor of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “ancestor of is in” được bật. |
-| **DR-128 Pair Key** | Trường “pair key” của mỗi is ancestor of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-129 Reverse Pair Key** | Trường “reverse pair key” của mỗi is ancestor of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-130 Is Ancestor of From is Parent of Links Count** | Trường “is ancestor of from is parent of links count” của mỗi is ancestor of links là số lượng is parent of links liên quan đến is ancestor of links đó, chỉ tính các bản ghi là “ancestor of holds”. |
-| **DR-131 Holds Directly** | Mỗi is ancestor of links được coi là thỏa điều kiện “holds directly” nếu ít nhất một trong các điều kiện sau đúng: cờ “ancestor of stated here” được bật hoặc is ancestor of from is parent of links count lớn hơn 0. |
-| **DR-132 Is Ancestor of Reach Count** | Trường “is ancestor of reach count” của mỗi is ancestor of links là số lượng vw is ancestor of links closure where holds directly liên quan đến is ancestor of links đó. |
-| **DR-133 Transitive is on** | Trường “transitive is on” của mỗi is ancestor of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-134 Is Ancestor of Holds** | Mỗi is ancestor of links được coi là “ancestor of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật và is ancestor of reach count lớn hơn 0. |
-| **DR-135 Is Ancestor of is Concluded** | Mỗi is ancestor of links được coi là “ancestor of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “ancestor of holds” được bật và cờ “stated” không được bật. |
-| **DR-136 Subject Label** | Trường “subject label” của mỗi is ancestor of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-137 Object Label** | Trường “object label” của mỗi is ancestor of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-138 Is Ancestor of is Stated and in** | Mỗi is ancestor of links được coi là “ancestor of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “ancestor of is in” được bật. |
-| **DR-139 Conclusion Count** | Trường “conclusion count” của mỗi is ancestor of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “ancestor of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-140 Stated Count** | Trường “stated count” của mỗi is ancestor of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “ancestor of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-141 Name** | Trường “name” của mỗi is classmate of links được tính bằng subject label, tiếp theo là “ is classmate of ”, tiếp theo là object label. |
-| **DR-142 Is Classmate of is in** | Trường “is classmate of is in” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “classmate of is in”. |
-| **DR-143 Is Classmate of Stated Here** | Mỗi is classmate of links được coi là “classmate of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
-| **DR-144 Symmetric is on** | Trường “symmetric is on” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-145 Is Classmate of Holds Reversed** | Mỗi is classmate of links được coi là “classmate of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “classmate of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
-| **DR-146 Pair Key** | Trường “pair key” của mỗi is classmate of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
-| **DR-147 Reverse Pair Key** | Trường “reverse pair key” của mỗi is classmate of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-148 Is Classmate of From is Classmate of Links Reversed Count** | Trường “is classmate of from is classmate of links reversed count” của mỗi is classmate of links là số lượng is classmate of links liên quan đến is classmate of links đó, chỉ tính các bản ghi là “classmate of holds reversed”. |
-| **DR-149 Is Classmate of Holds** | Mỗi is classmate of links được coi là “classmate of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “classmate of stated here” được bật hoặc is classmate of from is classmate of links reversed count lớn hơn 0. |
-| **DR-150 Is Classmate of is Concluded** | Mỗi is classmate of links được coi là “classmate of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “classmate of holds” được bật và cờ “stated” không được bật. |
-| **DR-151 Subject Label** | Trường “subject label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-152 Object Label** | Trường “object label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-153 Is Classmate of is Stated and in** | Mỗi is classmate of links được coi là “classmate of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
-| **DR-154 Conclusion Count** | Trường “conclusion count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-155 Stated Count** | Trường “stated count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-156 Name** | Trường “name” của mỗi plays at link được tính bằng subject label, tiếp theo là “ plays at ”, tiếp theo là object label. |
-| **DR-157 Plays At is in** | Trường “plays at is in” của mỗi plays at link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-158 Plays At Holds** | Mỗi plays at link được coi là thỏa điều kiện “plays at holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “plays at is in” được bật. |
-| **DR-159 Plays At is Concluded** | Mỗi plays at link được coi là thỏa điều kiện “plays at is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “plays at holds” được bật và cờ “stated” không được bật. |
-| **DR-160 Subject Label** | Trường “subject label” của mỗi plays at link là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-161 Object Label** | Trường “object label” của mỗi plays at link là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-162 Plays At is Stated and in** | Mỗi plays at link được coi là thỏa điều kiện “plays at is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “plays at is in” được bật. |
-| **DR-163 Conclusion Count** | Trường “conclusion count” của mỗi plays at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “plays at is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-164 Stated Count** | Trường “stated count” của mỗi plays at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “plays at is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-165 Name** | Trường “name” của mỗi teaches link được tính bằng subject label, tiếp theo là “ teaches ”, tiếp theo là object label. |
-| **DR-166 Teaches is in** | Trường “teaches is in” của mỗi teaches link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-167 Teaches Holds** | Mỗi teaches link được coi là thỏa điều kiện “teaches holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “teaches is in” được bật. |
-| **DR-168 Teaches is Concluded** | Mỗi teaches link được coi là thỏa điều kiện “teaches is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “teaches holds” được bật và cờ “stated” không được bật. |
-| **DR-169 Subject Label** | Trường “subject label” của mỗi teaches link là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-170 Object Label** | Trường “object label” của mỗi teaches link là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-171 Teaches is Stated and in** | Mỗi teaches link được coi là thỏa điều kiện “teaches is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “teaches is in” được bật. |
-| **DR-172 Conclusion Count** | Trường “conclusion count” của mỗi teaches link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “teaches is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-173 Stated Count** | Trường “stated count” của mỗi teaches link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “teaches is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-174 Attends Links Conclusion Count** | Trường “attends links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các attends links liên quan đến reasoning đó. |
-| **DR-175 Attends Links Stated Count** | Trường “attends links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các attends links liên quan đến reasoning đó. |
-| **DR-176 Individuals Conclusion Count** | Trường “individuals conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các individuals liên quan đến reasoning đó. |
-| **DR-177 Individuals Stated Count** | Trường “individuals stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các individuals liên quan đến reasoning đó. |
-| **DR-178 Is Ancestor of Links Conclusion Count** | Trường “is ancestor of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is ancestor of links liên quan đến reasoning đó. |
-| **DR-179 Is Ancestor of Links Stated Count** | Trường “is ancestor of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is ancestor of links liên quan đến reasoning đó. |
-| **DR-180 Is Classmate of Links Conclusion Count** | Trường “is classmate of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is classmate of links liên quan đến reasoning đó. |
-| **DR-181 Is Classmate of Links Stated Count** | Trường “is classmate of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is classmate of links liên quan đến reasoning đó. |
-| **DR-182 Is Friend of Links Conclusion Count** | Trường “is friend of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is friend of links liên quan đến reasoning đó. |
-| **DR-183 Is Friend of Links Stated Count** | Trường “is friend of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is friend of links liên quan đến reasoning đó. |
-| **DR-184 Is Grandparent of Links Conclusion Count** | Trường “is grandparent of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is grandparent of links liên quan đến reasoning đó. |
-| **DR-185 Is Grandparent of Links Stated Count** | Trường “is grandparent of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is grandparent of links liên quan đến reasoning đó. |
-| **DR-186 Is Parent of Links Conclusion Count** | Trường “is parent of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is parent of links liên quan đến reasoning đó. |
-| **DR-187 Is Parent of Links Contradiction Count** | Trường “is parent of links contradiction count” của mỗi reasoning là giá trị tổng cộng của trường “contradiction count” trên các is parent of links liên quan đến reasoning đó. |
-| **DR-188 Is Parent of Links Stated Count** | Trường “is parent of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is parent of links liên quan đến reasoning đó. |
-| **DR-189 Is Sibling of Links Conclusion Count** | Trường “is sibling of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is sibling of links liên quan đến reasoning đó. |
-| **DR-190 Is Sibling of Links Stated Count** | Trường “is sibling of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is sibling of links liên quan đến reasoning đó. |
-| **DR-191 Is Spouse of Links Conclusion Count** | Trường “is spouse of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is spouse of links liên quan đến reasoning đó. |
-| **DR-192 Is Spouse of Links Stated Count** | Trường “is spouse of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is spouse of links liên quan đến reasoning đó. |
-| **DR-193 Plays At Links Conclusion Count** | Trường “plays at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các plays at links liên quan đến reasoning đó. |
-| **DR-194 Plays At Links Stated Count** | Trường “plays at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các plays at links liên quan đến reasoning đó. |
-| **DR-195 Teaches Links Conclusion Count** | Trường “teaches links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các teaches links liên quan đến reasoning đó. |
-| **DR-196 Teaches Links Stated Count** | Trường “teaches links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các teaches links liên quan đến reasoning đó. |
-| **DR-197 Count of Stated Facts** | Trường “count of stated facts” của mỗi reasoning được tính bằng attends links stated count cộng individuals stated count cộng is ancestor of links stated count cộng is classmate of links stated count cộng is friend of links stated count cộng is grandparent of links stated count cộng is parent of links stated count cộng is sibling of links stated count cộng is spouse of links stated count cộng plays at links stated count cộng teaches links stated count. |
-| **DR-198 Count of Conclusions** | Trường “count of conclusions” của mỗi reasoning được tính bằng attends links conclusion count cộng individuals conclusion count cộng is ancestor of links conclusion count cộng is classmate of links conclusion count cộng is friend of links conclusion count cộng is grandparent of links conclusion count cộng is parent of links conclusion count cộng is sibling of links conclusion count cộng is spouse of links conclusion count cộng plays at links conclusion count cộng teaches links conclusion count. |
-| **DR-199 Count of Contradictions** | Trường “count of contradictions” của mỗi reasoning có cùng giá trị với trường “is parent of links contradiction count” của chính reasoning đó. |
-| **DR-200 Count of Violations** | Trường “count of violations” của mỗi reasoning được tính bằng 0. |
-| **DR-201 Is Consistent** | Mỗi reasoning được coi là “consistent” nếu tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of violations là 0. |
-| **DR-202 Name** | Trường “name” của mỗi is grandparent of paths được tính bằng path start label, tiếp theo là “ is grandparent of ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-203 Path Start** | Trường “path start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-204 Middle** | Trường “middle” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-205 Lower Start** | Trường “lower start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “lower”. |
-| **DR-206 Path End** | Trường “path end” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-207 Upper Holds** | Trường “upper holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “parent of holds”. |
-| **DR-208 Lower Holds** | Trường “lower holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “lower” là “parent of holds”. |
-| **DR-209 Meets** | Mỗi is grandparent of paths được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
-| **DR-210 Chain is on** | Trường “chain is on” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-211 Holds** | Mỗi is grandparent of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
-| **DR-212 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
-| **DR-213 Is Grandparent of Holds** | Mỗi is grandparent of paths được coi là “grandparent of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “grandparent of is in” được bật. |
-| **DR-214 Pair Key** | Trường “pair key” của mỗi is grandparent of paths được tính bằng path start, tiếp theo là “|”, tiếp theo là path end. |
-| **DR-215 Reverse Pair Key** | Trường “reverse pair key” của mỗi is grandparent of paths được tính bằng path end, tiếp theo là “|”, tiếp theo là path start. |
-| **DR-216 Path Start Label** | Trường “path start label” của mỗi is grandparent of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-217 Middle Label** | Trường “middle label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-218 Path End Label** | Trường “path end label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “lower”. |
+| **DR-20 Is Parent of As Subject Count** | Trường “is parent of as subject count” của mỗi individual là số lượng is parent of links liên quan đến individual đó, chỉ tính các bản ghi là “parent of holds”. |
+| **DR-21 Is Sibling of As Subject Count** | Trường “is sibling of as subject count” của mỗi individual là số lượng is sibling of links liên quan đến individual đó, chỉ tính các bản ghi là “sibling of holds”. |
+| **DR-22 Is Spouse of As Subject Count** | Trường “is spouse of as subject count” của mỗi individual là số lượng is spouse of links liên quan đến individual đó, chỉ tính các bản ghi là “spouse of holds”. |
+| **DR-23 Is Person by Domain** | Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị. |
+| **DR-24 Is Person by Subclass** | Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. |
+| **DR-25 Is Person** | Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật. |
+| **DR-26 Is Teacher** | Mỗi individual được coi là “teacher” chỉ khi individual đó được coi là “stated teacher”. |
+| **DR-27 Is Bandstand Concluded** | Mỗi individual được coi là “bandstand concluded” nếu tất cả các điều kiện sau đều đúng: cờ “bandstand” được bật và cờ “stated bandstand” không được bật. |
+| **DR-28 Is Building Concluded** | Mỗi individual được coi là “building concluded” nếu tất cả các điều kiện sau đều đúng: cờ “building” được bật và cờ “stated building” không được bật. |
+| **DR-29 Is Person Concluded** | Mỗi individual được coi là “person concluded” nếu tất cả các điều kiện sau đều đúng: cờ “person” được bật và cờ “stated person” không được bật. |
+| **DR-30 Is School Concluded** | Mỗi individual được coi là “school concluded” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và cờ “stated school” không được bật. |
+| **DR-31 Is Student Concluded** | Mỗi individual được coi là “student concluded” nếu tất cả các điều kiện sau đều đúng: cờ “student” được bật và cờ “stated student” không được bật. |
+| **DR-32 Is Teacher Concluded** | Mỗi individual được coi là “teacher concluded” nếu tất cả các điều kiện sau đều đúng: cờ “teacher” được bật và cờ “stated teacher” không được bật. |
+| **DR-33 Conclusion Count** | Trường “conclusion count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “bandstand concluded” được bật, cờ “big school” được bật, cờ “big school student” được bật, cờ “building concluded” được bật, cờ “empty building” được bật, cờ “person concluded” được bật, cờ “school concluded” được bật, cờ “student concluded” được bật và cờ “teacher concluded” được bật. |
+| **DR-34 Stated Count** | Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated building” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị. |
+| **DR-35 Name** | Trường “name” của mỗi is parent of links được tính bằng subject label, tiếp theo là “ is parent of ”, tiếp theo là object label. |
+| **DR-36 Is Child of is in** | Trường “is child of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “child of is in”. |
+| **DR-37 Is Parent of is in** | Trường “is parent of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “parent of is in”. |
+| **DR-38 Inverse is on** | Trường “inverse is on” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-39 Is Child of Holds Reversed** | Mỗi is parent of links được coi là “child of holds reversed” nếu ít nhất một trong các điều kiện sau đúng: tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “child of is in” được bật, cờ “parent of is in” được bật, cờ “inverse is on” được bật và subject khác object hoặc tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật và cờ “child of is in” được bật. |
+| **DR-40 Is Parent of Holds** | Mỗi is parent of links được coi là “parent of holds” nếu ít nhất một trong các điều kiện sau đúng: tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent of is in” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật, cờ “child of is in” được bật, cờ “parent of is in” được bật, cờ “inverse is on” được bật và subject khác object. |
+| **DR-41 Is Ancestor of is in** | Trường “is ancestor of is in” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “ancestor of is in”. |
+| **DR-42 Subproperty is on** | Trường “subproperty is on” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-43 Is Ancestor of Holds** | Mỗi is parent of links được coi là “ancestor of holds” nếu ít nhất một trong các điều kiện sau đúng: tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “ancestor of is in” được bật, cờ “parent of is in” được bật, cờ “subproperty is on” được bật và subject khác object hoặc tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật, cờ “ancestor of is in” được bật, cờ “child of is in” được bật, cờ “parent of is in” được bật, cờ “inverse is on” được bật, cờ “subproperty is on” được bật và subject khác object. |
+| **DR-44 Pair Key** | Trường “pair key” của mỗi is parent of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-45 Reverse Pair Key** | Trường “reverse pair key” của mỗi is parent of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-46 Is Child of is Concluded Reversed** | Mỗi is parent of links được coi là “child of is concluded reversed” nếu tất cả các điều kiện sau đều đúng: cờ “child of holds reversed” được bật và cờ “stated as inverse” không được bật. |
+| **DR-47 Is Parent of is Concluded** | Mỗi is parent of links được coi là “parent of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật và cờ “stated” không được bật. |
+| **DR-48 Is Parent of Meets is Spouse of Count** | Trường “is parent of meets is spouse of count” của mỗi is parent of links là số lượng is spouse of links liên quan đến is parent of links đó, chỉ tính các bản ghi là “spouse of holds”. |
+| **DR-49 Disjoint is on** | Trường “disjoint is on” của mỗi is parent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-50 Is Parent of Clashes is Spouse of** | Mỗi is parent of links được coi là “parent of clashes is spouse of” nếu tất cả các điều kiện sau đều đúng: cờ “disjoint is on” được bật, cờ “parent of holds” được bật và is parent of meets is spouse of count lớn hơn 0. |
+| **DR-51 Subject Label** | Trường “subject label” của mỗi is parent of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-52 Object Label** | Trường “object label” của mỗi is parent of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-53 Is Child of is Stated and in** | Mỗi is parent of links được coi là “child of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated as inverse” được bật và cờ “child of is in” được bật. |
+| **DR-54 Is Parent of is Stated and in** | Mỗi is parent of links được coi là “parent of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent of is in” được bật. |
+| **DR-55 Conclusion Count** | Trường “conclusion count” của mỗi is parent of links được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “child of is concluded reversed” được bật và cờ “parent of is concluded” được bật. |
+| **DR-56 Contradiction Count** | Trường “contradiction count” của mỗi is parent of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “parent of clashes is spouse of” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-57 Stated Count** | Trường “stated count” của mỗi is parent of links được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “child of is stated and in” được bật và cờ “parent of is stated and in” được bật. |
+| **DR-58 Name** | Trường “name” của mỗi is spouse of links được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label. |
+| **DR-59 Is Spouse of is in** | Trường “is spouse of is in” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”. |
+| **DR-60 Is Spouse of Stated Here** | Mỗi is spouse of links được coi là “spouse of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. |
+| **DR-61 Symmetric is on** | Trường “symmetric is on” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-62 Is Spouse of Holds Reversed** | Mỗi is spouse of links được coi là “spouse of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
+| **DR-63 Pair Key** | Trường “pair key” của mỗi is spouse of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-64 Reverse Pair Key** | Trường “reverse pair key” của mỗi is spouse of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-65 Is Spouse of From is Spouse of Links Reversed Count** | Trường “is spouse of from is spouse of links reversed count” của mỗi is spouse of links là số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”. |
+| **DR-66 Is Spouse of Holds** | Mỗi is spouse of links được coi là “spouse of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “spouse of stated here” được bật hoặc is spouse of from is spouse of links reversed count lớn hơn 0. |
+| **DR-67 Is Spouse of is Concluded** | Mỗi is spouse of links được coi là “spouse of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “spouse of holds” được bật và cờ “stated” không được bật. |
+| **DR-68 Subject Label** | Trường “subject label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-69 Object Label** | Trường “object label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-70 Is Spouse of is Stated and in** | Mỗi is spouse of links được coi là “spouse of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. |
+| **DR-71 Conclusion Count** | Trường “conclusion count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-72 Stated Count** | Trường “stated count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-73 Name** | Trường “name” của mỗi attends link được tính bằng subject label, tiếp theo là “ attends ”, tiếp theo là object label. |
+| **DR-74 Attends is in** | Trường “attends is in” của mỗi attends link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-75 Attends Holds** | Mỗi attends link được coi là thỏa điều kiện “attends holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “attends is in” được bật. |
+| **DR-76 Subject is Student** | Trường “subject is student” của mỗi attends link có giá trị đúng khi bản ghi liên kết qua trường “subject” là “student”. |
+| **DR-77 Object is Big School** | Trường “object is big school” của mỗi attends link có giá trị đúng khi bản ghi liên kết qua trường “object” là “big school”. |
+| **DR-78 Attends is Concluded** | Mỗi attends link được coi là thỏa điều kiện “attends is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “attends holds” được bật và cờ “stated” không được bật. |
+| **DR-79 Subject Label** | Trường “subject label” của mỗi attends link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-80 Object Label** | Trường “object label” của mỗi attends link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-81 Attends is Stated and in** | Mỗi attends link được coi là thỏa điều kiện “attends is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “attends is in” được bật. |
+| **DR-82 Conclusion Count** | Trường “conclusion count” của mỗi attends link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “attends is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-83 Stated Count** | Trường “stated count” của mỗi attends link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “attends is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-84 Name** | Trường “name” của mỗi is friend of links được tính bằng subject label, tiếp theo là “ is friend of ”, tiếp theo là object label. |
+| **DR-85 Is Friend of is in** | Trường “is friend of is in” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “friend of is in”. |
+| **DR-86 Is Friend of Stated Here** | Mỗi is friend of links được coi là “friend of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật. |
+| **DR-87 Symmetric is on** | Trường “symmetric is on” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-88 Is Friend of Holds Reversed** | Mỗi is friend of links được coi là “friend of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “friend of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
+| **DR-89 Pair Key** | Trường “pair key” của mỗi is friend of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-90 Reverse Pair Key** | Trường “reverse pair key” của mỗi is friend of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-91 Is Friend of From is Friend of Links Reversed Count** | Trường “is friend of from is friend of links reversed count” của mỗi is friend of links là số lượng is friend of links liên quan đến is friend of links đó, chỉ tính các bản ghi là “friend of holds reversed”. |
+| **DR-92 Is Friend of Holds** | Mỗi is friend of links được coi là “friend of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “friend of stated here” được bật hoặc is friend of from is friend of links reversed count lớn hơn 0. |
+| **DR-93 Is Friend of is Concluded** | Mỗi is friend of links được coi là “friend of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “friend of holds” được bật và cờ “stated” không được bật. |
+| **DR-94 Subject Label** | Trường “subject label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-95 Object Label** | Trường “object label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-96 Is Friend of is Stated and in** | Mỗi is friend of links được coi là “friend of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật. |
+| **DR-97 Conclusion Count** | Trường “conclusion count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “friend of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-98 Stated Count** | Trường “stated count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “friend of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-99 Name** | Trường “name” của mỗi is grandparent of links được tính bằng subject label, tiếp theo là “ is grandparent of ”, tiếp theo là object label. |
+| **DR-100 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
+| **DR-101 Is Grandparent of Stated Here** | Mỗi is grandparent of links được coi là “grandparent of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “grandparent of is in” được bật. |
+| **DR-102 Pair Key** | Trường “pair key” của mỗi is grandparent of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-103 Reverse Pair Key** | Trường “reverse pair key” của mỗi is grandparent of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-104 Is Grandparent of From is Grandparent of Paths Count** | Trường “is grandparent of from is grandparent of paths count” của mỗi is grandparent of links là số lượng is grandparent of paths liên quan đến is grandparent of links đó, chỉ tính các bản ghi là “grandparent of holds”. |
+| **DR-105 Is Grandparent of Holds** | Mỗi is grandparent of links được coi là “grandparent of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “grandparent of stated here” được bật hoặc is grandparent of from is grandparent of paths count lớn hơn 0. |
+| **DR-106 Is Grandparent of is Concluded** | Mỗi is grandparent of links được coi là “grandparent of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “grandparent of holds” được bật và cờ “stated” không được bật. |
+| **DR-107 Subject Label** | Trường “subject label” của mỗi is grandparent of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-108 Object Label** | Trường “object label” của mỗi is grandparent of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-109 Is Grandparent of is Stated and in** | Mỗi is grandparent of links được coi là “grandparent of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “grandparent of is in” được bật. |
+| **DR-110 Conclusion Count** | Trường “conclusion count” của mỗi is grandparent of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “grandparent of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-111 Stated Count** | Trường “stated count” của mỗi is grandparent of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “grandparent of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-112 Name** | Trường “name” của mỗi is sibling of links được tính bằng subject label, tiếp theo là “ is sibling of ”, tiếp theo là object label. |
+| **DR-113 Is Sibling of is in** | Trường “is sibling of is in” của mỗi is sibling of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “sibling of is in”. |
+| **DR-114 Is Sibling of Stated Here** | Mỗi is sibling of links được coi là “sibling of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “sibling of is in” được bật. |
+| **DR-115 Symmetric is on** | Trường “symmetric is on” của mỗi is sibling of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-116 Is Sibling of Holds Reversed** | Mỗi is sibling of links được coi là “sibling of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “sibling of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
+| **DR-117 Pair Key** | Trường “pair key” của mỗi is sibling of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-118 Reverse Pair Key** | Trường “reverse pair key” của mỗi is sibling of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-119 Is Sibling of From is Sibling of Links Reversed Count** | Trường “is sibling of from is sibling of links reversed count” của mỗi is sibling of links là số lượng is sibling of links liên quan đến is sibling of links đó, chỉ tính các bản ghi là “sibling of holds reversed”. |
+| **DR-120 Is Sibling of Holds** | Mỗi is sibling of links được coi là “sibling of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “sibling of stated here” được bật hoặc is sibling of from is sibling of links reversed count lớn hơn 0. |
+| **DR-121 Is Sibling of is Concluded** | Mỗi is sibling of links được coi là “sibling of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “sibling of holds” được bật và cờ “stated” không được bật. |
+| **DR-122 Subject Label** | Trường “subject label” của mỗi is sibling of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-123 Object Label** | Trường “object label” của mỗi is sibling of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-124 Is Sibling of is Stated and in** | Mỗi is sibling of links được coi là “sibling of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “sibling of is in” được bật. |
+| **DR-125 Conclusion Count** | Trường “conclusion count” của mỗi is sibling of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “sibling of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-126 Stated Count** | Trường “stated count” của mỗi is sibling of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “sibling of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-127 Name** | Trường “name” của mỗi is ancestor of links được tính bằng subject label, tiếp theo là “ is ancestor of ”, tiếp theo là object label. |
+| **DR-128 Is Ancestor of is in** | Trường “is ancestor of is in” của mỗi is ancestor of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “ancestor of is in”. |
+| **DR-129 Is Ancestor of Stated Here** | Mỗi is ancestor of links được coi là “ancestor of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “ancestor of is in” được bật. |
+| **DR-130 Pair Key** | Trường “pair key” của mỗi is ancestor of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-131 Reverse Pair Key** | Trường “reverse pair key” của mỗi is ancestor of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-132 Is Ancestor of From is Parent of Links Count** | Trường “is ancestor of from is parent of links count” của mỗi is ancestor of links là số lượng is parent of links liên quan đến is ancestor of links đó, chỉ tính các bản ghi là “ancestor of holds”. |
+| **DR-133 Holds Directly** | Mỗi is ancestor of links được coi là thỏa điều kiện “holds directly” nếu ít nhất một trong các điều kiện sau đúng: cờ “ancestor of stated here” được bật hoặc is ancestor of from is parent of links count lớn hơn 0. |
+| **DR-134 Is Ancestor of Reach Count** | Trường “is ancestor of reach count” của mỗi is ancestor of links là số lượng vw is ancestor of links closure where holds directly liên quan đến is ancestor of links đó. |
+| **DR-135 Transitive is on** | Trường “transitive is on” của mỗi is ancestor of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-136 Is Ancestor of Holds** | Mỗi is ancestor of links được coi là “ancestor of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật và is ancestor of reach count lớn hơn 0. |
+| **DR-137 Is Ancestor of is Concluded** | Mỗi is ancestor of links được coi là “ancestor of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “ancestor of holds” được bật và cờ “stated” không được bật. |
+| **DR-138 Subject Label** | Trường “subject label” của mỗi is ancestor of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-139 Object Label** | Trường “object label” của mỗi is ancestor of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-140 Is Ancestor of is Stated and in** | Mỗi is ancestor of links được coi là “ancestor of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “ancestor of is in” được bật. |
+| **DR-141 Conclusion Count** | Trường “conclusion count” của mỗi is ancestor of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “ancestor of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-142 Stated Count** | Trường “stated count” của mỗi is ancestor of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “ancestor of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-143 Name** | Trường “name” của mỗi is classmate of links được tính bằng subject label, tiếp theo là “ is classmate of ”, tiếp theo là object label. |
+| **DR-144 Is Classmate of is in** | Trường “is classmate of is in” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “classmate of is in”. |
+| **DR-145 Is Classmate of Stated Here** | Mỗi is classmate of links được coi là “classmate of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
+| **DR-146 Symmetric is on** | Trường “symmetric is on” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-147 Is Classmate of Holds Reversed** | Mỗi is classmate of links được coi là “classmate of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “classmate of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
+| **DR-148 Pair Key** | Trường “pair key” của mỗi is classmate of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object. |
+| **DR-149 Reverse Pair Key** | Trường “reverse pair key” của mỗi is classmate of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-150 Is Classmate of From is Classmate of Links Reversed Count** | Trường “is classmate of from is classmate of links reversed count” của mỗi is classmate of links là số lượng is classmate of links liên quan đến is classmate of links đó, chỉ tính các bản ghi là “classmate of holds reversed”. |
+| **DR-151 Is Classmate of Holds** | Mỗi is classmate of links được coi là “classmate of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “classmate of stated here” được bật hoặc is classmate of from is classmate of links reversed count lớn hơn 0. |
+| **DR-152 Is Classmate of is Concluded** | Mỗi is classmate of links được coi là “classmate of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “classmate of holds” được bật và cờ “stated” không được bật. |
+| **DR-153 Subject Label** | Trường “subject label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-154 Object Label** | Trường “object label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-155 Is Classmate of is Stated and in** | Mỗi is classmate of links được coi là “classmate of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
+| **DR-156 Conclusion Count** | Trường “conclusion count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-157 Stated Count** | Trường “stated count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-158 Name** | Trường “name” của mỗi plays at link được tính bằng subject label, tiếp theo là “ plays at ”, tiếp theo là object label. |
+| **DR-159 Plays At is in** | Trường “plays at is in” của mỗi plays at link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-160 Plays At Holds** | Mỗi plays at link được coi là thỏa điều kiện “plays at holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “plays at is in” được bật. |
+| **DR-161 Plays At is Concluded** | Mỗi plays at link được coi là thỏa điều kiện “plays at is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “plays at holds” được bật và cờ “stated” không được bật. |
+| **DR-162 Subject Label** | Trường “subject label” của mỗi plays at link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-163 Object Label** | Trường “object label” của mỗi plays at link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-164 Plays At is Stated and in** | Mỗi plays at link được coi là thỏa điều kiện “plays at is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “plays at is in” được bật. |
+| **DR-165 Conclusion Count** | Trường “conclusion count” của mỗi plays at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “plays at is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-166 Stated Count** | Trường “stated count” của mỗi plays at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “plays at is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-167 Name** | Trường “name” của mỗi teaches link được tính bằng subject label, tiếp theo là “ teaches ”, tiếp theo là object label. |
+| **DR-168 Teaches is in** | Trường “teaches is in” của mỗi teaches link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-169 Teaches Holds** | Mỗi teaches link được coi là thỏa điều kiện “teaches holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “teaches is in” được bật. |
+| **DR-170 Teaches is Concluded** | Mỗi teaches link được coi là thỏa điều kiện “teaches is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “teaches holds” được bật và cờ “stated” không được bật. |
+| **DR-171 Subject Label** | Trường “subject label” của mỗi teaches link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-172 Object Label** | Trường “object label” của mỗi teaches link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-173 Teaches is Stated and in** | Mỗi teaches link được coi là thỏa điều kiện “teaches is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “teaches is in” được bật. |
+| **DR-174 Conclusion Count** | Trường “conclusion count” của mỗi teaches link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “teaches is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-175 Stated Count** | Trường “stated count” của mỗi teaches link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “teaches is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-176 Attends Links Conclusion Count** | Trường “attends links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các attends links liên quan đến reasoning đó. |
+| **DR-177 Attends Links Stated Count** | Trường “attends links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các attends links liên quan đến reasoning đó. |
+| **DR-178 Individuals Conclusion Count** | Trường “individuals conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các individuals liên quan đến reasoning đó. |
+| **DR-179 Individuals Stated Count** | Trường “individuals stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các individuals liên quan đến reasoning đó. |
+| **DR-180 Is Ancestor of Links Conclusion Count** | Trường “is ancestor of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is ancestor of links liên quan đến reasoning đó. |
+| **DR-181 Is Ancestor of Links Stated Count** | Trường “is ancestor of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is ancestor of links liên quan đến reasoning đó. |
+| **DR-182 Is Classmate of Links Conclusion Count** | Trường “is classmate of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is classmate of links liên quan đến reasoning đó. |
+| **DR-183 Is Classmate of Links Stated Count** | Trường “is classmate of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is classmate of links liên quan đến reasoning đó. |
+| **DR-184 Is Friend of Links Conclusion Count** | Trường “is friend of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is friend of links liên quan đến reasoning đó. |
+| **DR-185 Is Friend of Links Stated Count** | Trường “is friend of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is friend of links liên quan đến reasoning đó. |
+| **DR-186 Is Grandparent of Links Conclusion Count** | Trường “is grandparent of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is grandparent of links liên quan đến reasoning đó. |
+| **DR-187 Is Grandparent of Links Stated Count** | Trường “is grandparent of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is grandparent of links liên quan đến reasoning đó. |
+| **DR-188 Is Parent of Links Conclusion Count** | Trường “is parent of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is parent of links liên quan đến reasoning đó. |
+| **DR-189 Is Parent of Links Contradiction Count** | Trường “is parent of links contradiction count” của mỗi reasoning là giá trị tổng cộng của trường “contradiction count” trên các is parent of links liên quan đến reasoning đó. |
+| **DR-190 Is Parent of Links Stated Count** | Trường “is parent of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is parent of links liên quan đến reasoning đó. |
+| **DR-191 Is Sibling of Links Conclusion Count** | Trường “is sibling of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is sibling of links liên quan đến reasoning đó. |
+| **DR-192 Is Sibling of Links Stated Count** | Trường “is sibling of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is sibling of links liên quan đến reasoning đó. |
+| **DR-193 Is Spouse of Links Conclusion Count** | Trường “is spouse of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is spouse of links liên quan đến reasoning đó. |
+| **DR-194 Is Spouse of Links Stated Count** | Trường “is spouse of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is spouse of links liên quan đến reasoning đó. |
+| **DR-195 Plays At Links Conclusion Count** | Trường “plays at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các plays at links liên quan đến reasoning đó. |
+| **DR-196 Plays At Links Stated Count** | Trường “plays at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các plays at links liên quan đến reasoning đó. |
+| **DR-197 Teaches Links Conclusion Count** | Trường “teaches links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các teaches links liên quan đến reasoning đó. |
+| **DR-198 Teaches Links Stated Count** | Trường “teaches links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các teaches links liên quan đến reasoning đó. |
+| **DR-199 Count of Stated Facts** | Trường “count of stated facts” của mỗi reasoning được tính bằng attends links stated count cộng individuals stated count cộng is ancestor of links stated count cộng is classmate of links stated count cộng is friend of links stated count cộng is grandparent of links stated count cộng is parent of links stated count cộng is sibling of links stated count cộng is spouse of links stated count cộng plays at links stated count cộng teaches links stated count. |
+| **DR-200 Count of Conclusions** | Trường “count of conclusions” của mỗi reasoning được tính bằng attends links conclusion count cộng individuals conclusion count cộng is ancestor of links conclusion count cộng is classmate of links conclusion count cộng is friend of links conclusion count cộng is grandparent of links conclusion count cộng is parent of links conclusion count cộng is sibling of links conclusion count cộng is spouse of links conclusion count cộng plays at links conclusion count cộng teaches links conclusion count. |
+| **DR-201 Count of Contradictions** | Trường “count of contradictions” của mỗi reasoning có cùng giá trị với trường “is parent of links contradiction count” của chính reasoning đó. |
+| **DR-202 Count of Violations** | Trường “count of violations” của mỗi reasoning được tính bằng 0. |
+| **DR-203 Is Consistent** | Mỗi reasoning được coi là “consistent” nếu tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of violations là 0. |
+| **DR-204 Name** | Trường “name” của mỗi is grandparent of paths được tính bằng path start label, tiếp theo là “ is grandparent of ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-205 Path Start** | Trường “path start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-206 Middle** | Trường “middle” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-207 Lower Start** | Trường “lower start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “lower”. |
+| **DR-208 Path End** | Trường “path end” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “lower”. |
+| **DR-209 Upper Holds** | Trường “upper holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “parent of holds”. |
+| **DR-210 Lower Holds** | Trường “lower holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “lower” là “parent of holds”. |
+| **DR-211 Meets** | Mỗi is grandparent of paths được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
+| **DR-212 Chain is on** | Trường “chain is on” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-213 Holds** | Mỗi is grandparent of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
+| **DR-214 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
+| **DR-215 Is Grandparent of Holds** | Mỗi is grandparent of paths được coi là “grandparent of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “grandparent of is in” được bật. |
+| **DR-216 Pair Key** | Trường “pair key” của mỗi is grandparent of paths được tính bằng path start, tiếp theo là “|”, tiếp theo là path end. |
+| **DR-217 Reverse Pair Key** | Trường “reverse pair key” của mỗi is grandparent of paths được tính bằng path end, tiếp theo là “|”, tiếp theo là path start. |
+| **DR-218 Path Start Label** | Trường “path start label” của mỗi is grandparent of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-219 Middle Label** | Trường “middle label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-220 Path End Label** | Trường “path end label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “lower”. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -979,8 +983,10 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Individuals.IsBuilding** | công thức | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
 | **Individuals.EmptyBuildingCount** | tổng hợp | `Count(AttendsLinks via Object)` |
 | **Individuals.IsEmptyBuilding** | công thức | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
+| **Individuals.IsParentOfAsSubjectCount** | tổng hợp | `Count(IsParentOfLinks via Subject)` |
 | **Individuals.IsSiblingOfAsSubjectCount** | tổng hợp | `Count(IsSiblingOfLinks via Subject)` |
-| **Individuals.IsPersonByDomain** | công thức | `And(DomainRangeIsOn, Or(IsSiblingOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
+| **Individuals.IsSpouseOfAsSubjectCount** | tổng hợp | `Count(IsSpouseOfLinks via Subject)` |
+| **Individuals.IsPersonByDomain** | công thức | `And(DomainRangeIsOn, Or(IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.IsPersonBySubclass** | công thức | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.IsPerson** | công thức | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
 | **Individuals.IsTeacher** | công thức | `If(IsStatedTeacher, True())` |
@@ -1015,6 +1021,21 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **IsParentOfLinks.ConclusionCount** | công thức | `If(IsChildOfIsConcludedReversed, 1, 0) + If(IsParentOfIsConcluded, 1, 0)` |
 | **IsParentOfLinks.ContradictionCount** | công thức | `If(IsParentOfClashesIsSpouseOf, 1, 0)` |
 | **IsParentOfLinks.StatedCount** | công thức | `If(IsChildOfIsStatedAndIn, 1, 0) + If(IsParentOfIsStatedAndIn, 1, 0)` |
+| **IsSpouseOfLinks.Name** | công thức | `Concat(SubjectLabel, " is spouse of ", ObjectLabel)` |
+| **IsSpouseOfLinks.IsSpouseOfIsIn** | tra cứu | `Lookup(Reasoning.IsSpouseOfIsIn via Reasoning)` |
+| **IsSpouseOfLinks.IsSpouseOfStatedHere** | công thức | `If(And(IsStated, IsSpouseOfIsIn), True())` |
+| **IsSpouseOfLinks.SymmetricIsOn** | tra cứu | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
+| **IsSpouseOfLinks.IsSpouseOfHoldsReversed** | công thức | `If(And(IsStated, IsSpouseOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
+| **IsSpouseOfLinks.PairKey** | công thức | `Concat(Subject, "\|", Object)` |
+| **IsSpouseOfLinks.ReversePairKey** | công thức | `Concat(Object, "\|", Subject)` |
+| **IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount** | tổng hợp | `Count(IsSpouseOfLinks via ReversePairKey)` |
+| **IsSpouseOfLinks.IsSpouseOfHolds** | công thức | `If(Or(IsSpouseOfStatedHere, IsSpouseOfFromIsSpouseOfLinksReversedCount > 0), True())` |
+| **IsSpouseOfLinks.IsSpouseOfIsConcluded** | công thức | `If(And(IsSpouseOfHolds, Not(IsStated)), True())` |
+| **IsSpouseOfLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
+| **IsSpouseOfLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
+| **IsSpouseOfLinks.IsSpouseOfIsStatedAndIn** | công thức | `And(IsStated, IsSpouseOfIsIn)` |
+| **IsSpouseOfLinks.ConclusionCount** | công thức | `If(IsSpouseOfIsConcluded, 1, 0)` |
+| **IsSpouseOfLinks.StatedCount** | công thức | `If(IsSpouseOfIsStatedAndIn, 1, 0)` |
 | **AttendsLinks.Name** | công thức | `Concat(SubjectLabel, " attends ", ObjectLabel)` |
 | **AttendsLinks.AttendsIsIn** | tra cứu | `Lookup(Reasoning.AttendsIsIn via Reasoning)` |
 | **AttendsLinks.AttendsHolds** | công thức | `If(And(IsStated, AttendsIsIn), True())` |
@@ -1041,21 +1062,6 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **IsFriendOfLinks.IsFriendOfIsStatedAndIn** | công thức | `And(IsStated, IsFriendOfIsIn)` |
 | **IsFriendOfLinks.ConclusionCount** | công thức | `If(IsFriendOfIsConcluded, 1, 0)` |
 | **IsFriendOfLinks.StatedCount** | công thức | `If(IsFriendOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseOfLinks.Name** | công thức | `Concat(SubjectLabel, " is spouse of ", ObjectLabel)` |
-| **IsSpouseOfLinks.IsSpouseOfIsIn** | tra cứu | `Lookup(Reasoning.IsSpouseOfIsIn via Reasoning)` |
-| **IsSpouseOfLinks.IsSpouseOfStatedHere** | công thức | `If(And(IsStated, IsSpouseOfIsIn), True())` |
-| **IsSpouseOfLinks.SymmetricIsOn** | tra cứu | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
-| **IsSpouseOfLinks.IsSpouseOfHoldsReversed** | công thức | `If(And(IsStated, IsSpouseOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsSpouseOfLinks.PairKey** | công thức | `Concat(Subject, "\|", Object)` |
-| **IsSpouseOfLinks.ReversePairKey** | công thức | `Concat(Object, "\|", Subject)` |
-| **IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount** | tổng hợp | `Count(IsSpouseOfLinks via ReversePairKey)` |
-| **IsSpouseOfLinks.IsSpouseOfHolds** | công thức | `If(Or(IsSpouseOfStatedHere, IsSpouseOfFromIsSpouseOfLinksReversedCount > 0), True())` |
-| **IsSpouseOfLinks.IsSpouseOfIsConcluded** | công thức | `If(And(IsSpouseOfHolds, Not(IsStated)), True())` |
-| **IsSpouseOfLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseOfLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseOfLinks.IsSpouseOfIsStatedAndIn** | công thức | `And(IsStated, IsSpouseOfIsIn)` |
-| **IsSpouseOfLinks.ConclusionCount** | công thức | `If(IsSpouseOfIsConcluded, 1, 0)` |
-| **IsSpouseOfLinks.StatedCount** | công thức | `If(IsSpouseOfIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | công thức | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | tra cứu | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | công thức | `If(And(IsStated, IsGrandparentOfIsIn), True())` |

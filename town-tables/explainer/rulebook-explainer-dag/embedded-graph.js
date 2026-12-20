@@ -55,8 +55,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building: stated, or concluded.", "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())", "Cache": true},
       {"name": "EmptyBuildingCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"},
       {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())", "Cache": true},
+      {"name": "IsParentOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())"},
       {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())"},
-      {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsSiblingOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
+      {"name": "IsSpouseOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSpouseOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())"},
+      {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
       {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"},
       {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())", "Cache": true},
       {"name": "IsTeacher", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher: stated, or concluded.", "formula": "=IF({{IsStatedTeacher}}, TRUE())", "Cache": true},
@@ -122,6 +124,35 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"IsParentOfLinksId": "Otto|isParentOf|Martin", "Subject": "Otto", "Object": "Martin", "IsStated": true, "IsStatedAsInverse": false, "Reasoning": "world"}
     ]
   },
+  "IsSpouseOfLinks": {
+    "Description": "isSpouseOf: one row per pair it links.",
+    "schema": [
+      {"name": "IsSpouseOfLinksId", "datatype": "string", "type": "raw", "nullable": true},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row in words.", "formula": "=CONCAT({{SubjectLabel}}, \" is spouse of \", {{ObjectLabel}})"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
+      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
+      {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
+      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
+      {"name": "IsSpouseOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isSpouseOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsSpouseOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSpouseOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}), TRUE())"},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsSpouseOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
+      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
+      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
+      {"name": "IsSpouseOfFromIsSpouseOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())"},
+      {"name": "IsSpouseOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
+      {"name": "IsSpouseOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "IsSpouseOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsSpouseOfIsIn}})"},
+      {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsSpouseOfIsConcluded}}, 1, 0)"},
+      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsSpouseOfIsStatedAndIn}}, 1, 0)"}
+    ],
+    "data": [
+      {"IsSpouseOfLinksId": "Martin|isSpouseOf|Clara", "Subject": "Martin", "Object": "Clara", "IsStated": true, "Reasoning": "world"},
+      {"IsSpouseOfLinksId": "Clara|isSpouseOf|Martin", "Subject": "Clara", "Object": "Martin", "IsStated": false, "Reasoning": "world"}
+    ]
+  },
   "AttendsLinks": {
     "Description": "attends: one row per pair it links.",
     "schema": [
@@ -180,35 +211,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"IsFriendOfLinksId": "Cleo|isFriendOf|Donny", "Subject": "Cleo", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
       {"IsFriendOfLinksId": "Dax|isFriendOf|Donny", "Subject": "Dax", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
       {"IsFriendOfLinksId": "Rory|isFriendOf|Cleo", "Subject": "Rory", "Object": "Cleo", "IsStated": false, "Reasoning": "world"}
-    ]
-  },
-  "IsSpouseOfLinks": {
-    "Description": "isSpouseOf: one row per pair it links.",
-    "schema": [
-      {"name": "IsSpouseOfLinksId", "datatype": "string", "type": "raw", "nullable": true},
-      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row in words.", "formula": "=CONCAT({{SubjectLabel}}, \" is spouse of \", {{ObjectLabel}})"},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
-      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
-      {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
-      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsSpouseOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isSpouseOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "IsSpouseOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSpouseOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}), TRUE())"},
-      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "IsSpouseOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsSpouseOfFromIsSpouseOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())"},
-      {"name": "IsSpouseOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
-      {"name": "IsSpouseOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "IsSpouseOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsSpouseOfIsIn}})"},
-      {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsSpouseOfIsConcluded}}, 1, 0)"},
-      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsSpouseOfIsStatedAndIn}}, 1, 0)"}
-    ],
-    "data": [
-      {"IsSpouseOfLinksId": "Martin|isSpouseOf|Clara", "Subject": "Martin", "Object": "Clara", "IsStated": true, "Reasoning": "world"},
-      {"IsSpouseOfLinksId": "Clara|isSpouseOf|Martin", "Subject": "Clara", "Object": "Martin", "IsStated": false, "Reasoning": "world"}
     ]
   },
   "IsGrandparentOfLinks": {
@@ -393,10 +395,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"},
-      {"ERBTableId": "IsParentOfLinks", "TableName": "IsParentOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "RdfsLabel": "is parent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": "isChildOf", "InverseRdfsLabel": "is child of", "InverseStatedField": "IsStatedAsInverse", "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "IsParentOfLinks", "TableName": "IsParentOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "RdfsLabel": "is parent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": "isChildOf", "InverseRdfsLabel": "is child of", "InverseStatedField": "IsStatedAsInverse", "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
+      {"ERBTableId": "IsSpouseOfLinks", "TableName": "IsSpouseOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "RdfsLabel": "is spouse of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
       {"ERBTableId": "AttendsLinks", "TableName": "AttendsLinks", "OntologyRole": "relationship", "OntologyLabel": "attends", "RdfsLabel": "attends", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Student", "RangeClass": "School"},
       {"ERBTableId": "IsFriendOfLinks", "TableName": "IsFriendOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "RdfsLabel": "is friend of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
-      {"ERBTableId": "IsSpouseOfLinks", "TableName": "IsSpouseOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "RdfsLabel": "is spouse of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
       {"ERBTableId": "IsGrandparentOfLinks", "TableName": "IsGrandparentOfLinks", "OntologyRole": "property", "OntologyLabel": "isGrandparentOf", "RdfsLabel": "is grandparent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": "isParentOf, isParentOf", "DomainClass": null, "RangeClass": null},
       {"ERBTableId": "IsSiblingOfLinks", "TableName": "IsSiblingOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isSiblingOf", "RdfsLabel": "is sibling of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
       {"ERBTableId": "IsAncestorOfLinks", "TableName": "IsAncestorOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isAncestorOf", "RdfsLabel": "is ancestor of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": true, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
@@ -545,7 +547,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Individuals.IsBuilding", "ERBTable": "Individuals", "FieldName": "IsBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.EmptyBuildingCount", "ERBTable": "Individuals", "FieldName": "EmptyBuildingCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsEmptyBuilding", "ERBTable": "Individuals", "FieldName": "IsEmptyBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsParentOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSiblingOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSiblingOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsSpouseOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSpouseOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonByDomain", "ERBTable": "Individuals", "FieldName": "IsPersonByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonBySubclass", "ERBTable": "Individuals", "FieldName": "IsPersonBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPerson", "ERBTable": "Individuals", "FieldName": "IsPerson", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -574,15 +578,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsParentOfLinks.SubjectLabel", "ERBTable": "IsParentOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.ObjectLabel", "ERBTable": "IsParentOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.Name", "ERBTable": "IsParentOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "IsSpouseOfLinks.SubjectLabel", "ERBTable": "IsSpouseOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "IsSpouseOfLinks.ObjectLabel", "ERBTable": "IsSpouseOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "IsSpouseOfLinks.Name", "ERBTable": "IsSpouseOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.SubjectLabel", "ERBTable": "AttendsLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.ObjectLabel", "ERBTable": "AttendsLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.Name", "ERBTable": "AttendsLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.SubjectLabel", "ERBTable": "IsFriendOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.ObjectLabel", "ERBTable": "IsFriendOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.Name", "ERBTable": "IsFriendOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSpouseOfLinks.SubjectLabel", "ERBTable": "IsSpouseOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSpouseOfLinks.ObjectLabel", "ERBTable": "IsSpouseOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSpouseOfLinks.Name", "ERBTable": "IsSpouseOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.SubjectLabel", "ERBTable": "IsGrandparentOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.ObjectLabel", "ERBTable": "IsGrandparentOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.Name", "ERBTable": "IsGrandparentOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -1494,6 +1498,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "An individual's is parent of as subject count is the number of the individual's is parent of links that are parent of holdses.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -1519,11 +1548,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "An individual's is spouse of as subject count is the number of the individual's is spouse of links that are spouse of holdses.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is sibling of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value.",
+        "rule": "An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value.",
         "mechanical": false,
         "refs": [
           {
@@ -1533,8 +1587,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -1569,7 +1633,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "the is parent of as subject count is greater than 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "the is sibling of as subject count is greater than 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the is spouse of as subject count is greater than 0"
                     },
                     {
                       "kind": "leaf",
@@ -2919,6 +2991,473 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "An is spouse of links's name is computed as the subject label, followed by “ is spouse of ”, followed by the object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "An is spouse of links's is spouse of is in is true when the is spouse of links's reasoning is a spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "An is spouse of links is considered a spouse of stated here if all of the following hold: the stated flag is set and the spouse of is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is spouse of links is considered a spouse of stated here if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the spouse of is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "An is spouse of links's symmetric is on when the linked reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "An is spouse of links is considered spouse-of-holds-reversed if all of the following hold: the stated flag is set; the spouse of is in flag is set; the symmetric is on flag is set; and the subject is not the object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is spouse of links is considered spouse-of-holds-reversed if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the spouse of is in flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the subject is not the object"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "An is spouse of links's pair key is computed as the subject, followed by “|”, followed by the object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "An is spouse of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "An is spouse of links's is spouse of from is spouse of links reversed count is the number of the is spouse of links's is spouse of links that are spouse-of-holds-reversed.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "An is spouse of links is considered a spouse of holds if at least one of the following holds: the spouse of stated here flag is set or the is spouse of from is spouse of links reversed count is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is spouse of links is considered a spouse of holds if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the spouse of stated here flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the is spouse of from is spouse of links reversed count is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "An is spouse of links is considered spouse-of-is-concluded if all of the following hold: the spouse of holds flag is set and the stated flag is not set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is spouse of links is considered spouse-of-is-concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the spouse of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is not set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "An is spouse of links's subject label is the name of the is spouse of links's subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "An is spouse of links's object label is the name of the is spouse of links's object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "An is spouse of links is considered a spouse of is stated and in if all of the following hold: the stated flag is set and the spouse of is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is spouse of links is considered a spouse of is stated and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the spouse of is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "The is spouse of links's conclusion count is determined by the following priority:\n1. 1, if the spouse of is concluded flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The is spouse of links's conclusion count is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "the spouse of is concluded flag is set"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "The is spouse of links's stated count is determined by the following priority:\n1. 1, if the spouse of is stated and in flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The is spouse of links's stated count is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "the spouse of is stated and in flag is set"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -3702,473 +4241,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "when": {
                 "kind": "leaf",
                 "text": "the friend of is stated and in flag is set"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "An is spouse of links's name is computed as the subject label, followed by “ is spouse of ”, followed by the object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "An is spouse of links's is spouse of is in is true when the is spouse of links's reasoning is a spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "An is spouse of links is considered a spouse of stated here if all of the following hold: the stated flag is set and the spouse of is in flag is set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is spouse of links is considered a spouse of stated here if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the spouse of is in flag is set"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "An is spouse of links's symmetric is on when the linked reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "An is spouse of links is considered spouse-of-holds-reversed if all of the following hold: the stated flag is set; the spouse of is in flag is set; the symmetric is on flag is set; and the subject is not the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is spouse of links is considered spouse-of-holds-reversed if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the spouse of is in flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the symmetric is on flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the subject is not the object"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is spouse of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is spouse of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "An is spouse of links's is spouse of from is spouse of links reversed count is the number of the is spouse of links's is spouse of links that are spouse-of-holds-reversed.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "An is spouse of links is considered a spouse of holds if at least one of the following holds: the spouse of stated here flag is set or the is spouse of from is spouse of links reversed count is greater than 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is spouse of links is considered a spouse of holds if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the spouse of stated here flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the is spouse of from is spouse of links reversed count is greater than 0"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "An is spouse of links is considered spouse-of-is-concluded if all of the following hold: the spouse of holds flag is set and the stated flag is not set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is spouse of links is considered spouse-of-is-concluded if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the spouse of holds flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is not set"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "An is spouse of links's subject label is the name of the is spouse of links's subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "An is spouse of links's object label is the name of the is spouse of links's object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "An is spouse of links is considered a spouse of is stated and in if all of the following hold: the stated flag is set and the spouse of is in flag is set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is spouse of links is considered a spouse of is stated and in if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the spouse of is in flag is set"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "The is spouse of links's conclusion count is determined by the following priority:\n1. 1, if the spouse of is concluded flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The is spouse of links's conclusion count is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "the spouse of is concluded flag is set"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "The is spouse of links's stated count is determined by the following priority:\n1. 1, if the spouse of is stated and in flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The is spouse of links's stated count is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "the spouse of is stated and in flag is set"
               }
             },
             {
@@ -7799,9 +7871,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -8459,6 +8531,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is building وempty building count يساوي 0 فالناتج true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "حقل «is parent of as subject count» في سجل «individual» هو عدد سجلات «is parent of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «parent of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is parent of links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID وحقل «is parent of holds» يساوي true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -8485,11 +8583,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "عدد سجلات «is sibling of links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID وحقل «is sibling of holds» يساوي true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "حقل «is spouse of as subject count» في سجل «individual» هو عدد سجلات «is spouse of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «spouse of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID وحقل «is spouse of holds» يساوي true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة.",
+        "rule": "يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is parent of as subject count» أكبر من 0؛ أو حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «is spouse of as subject count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة.",
         "mechanical": false,
         "refs": [
           {
@@ -8499,8 +8623,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -8535,7 +8669,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "حقل «is parent of as subject count» أكبر من 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "حقل «is sibling of as subject count» أكبر من 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "حقل «is spouse of as subject count» أكبر من 0"
                     },
                     {
                       "kind": "leaf",
@@ -8555,7 +8697,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on؛ وis sibling of as subject count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
+        "plain": "Domain range is on؛ وis parent of as subject count أكبر من 0، أو is sibling of as subject count أكبر من 0، أو is spouse of as subject count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -9920,6 +10062,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "إذا تحقق أنّ is child of is stated and in فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is parent of is stated and in فالناتج 1، وإلا فالناتج 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is spouse of »، ثم حقل «object label».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label، ثم \" is spouse of \"، ثم object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "حقل «is spouse of is in» في سجل «is spouse of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «spouse of is in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «is spouse of is in» من السجل المرتبط عبر «reasoning»"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse of is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of stated here» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «spouse of is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is stated وis spouse of is in فالناتج true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "حقل «symmetric is on» في سجل «is spouse of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «symmetric is on» من السجل المرتبط عبر «reasoning»"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «spouse of is in» مفعّلة، وعلامة «symmetric is on» مفعّلة، وحقل «subject» لا يساوي حقل «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds reversed» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «spouse of is in» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «symmetric is on» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «subject» لا يساوي حقل «object»"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is stated، وis spouse of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "حقل «pair key» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject، ثم \"|\"، ثم object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "حقل «reverse pair key» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object، ثم \"|\"، ثم subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "حقل «is spouse of from is spouse of links reversed count» في سجل «is spouse of links» هو عدد سجلات «is spouse of links» المرتبطة بسجل «is spouse of links» التي تُصنّف على أنها «spouse of holds reversed».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «reverse pair key» يساوي pair key وحقل «is spouse of holds reversed» يساوي true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «spouse of stated here» مفعّلة أو حقل «is spouse of from is spouse of links reversed count» أكبر من 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «spouse of stated here» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «is spouse of from is spouse of links reversed count» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is spouse of stated here أو is spouse of from is spouse of links reversed count أكبر من 0 فالناتج true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «spouse of holds» مفعّلة وعلامة «stated» غير مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of is concluded» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «spouse of holds» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» غير مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is spouse of holds والشرط (is stated) غير متحقق فالناتج true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "حقل «subject label» في سجل «is spouse of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «name» من السجل المرتبط عبر «subject»"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "حقل «object label» في سجل «is spouse of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «name» من السجل المرتبط عبر «object»"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse of is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of is stated and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «spouse of is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated وis spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "حقل «conclusion count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «spouse of is concluded» مفعّلة؛\n2. 0، في سائر الحالات.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "حقل «conclusion count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "علامة «spouse of is concluded» مفعّلة"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "إذا تحقق أنّ is spouse of is concluded فالناتج 1، وإلا فالناتج 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "حقل «stated count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «spouse of is stated and in» مفعّلة؛\n2. 0، في سائر الحالات.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "حقل «stated count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "علامة «spouse of is stated and in» مفعّلة"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "إذا تحقق أنّ is spouse of is stated and in فالناتج 1، وإلا فالناتج 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -10738,488 +11362,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "إذا تحقق أنّ is friend of is stated and in فالناتج 1، وإلا فالناتج 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "حقل «name» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is spouse of »، ثم حقل «object label».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label، ثم \" is spouse of \"، ثم object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "حقل «is spouse of is in» في سجل «is spouse of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «spouse of is in».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «is spouse of is in» من السجل المرتبط عبر «reasoning»"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse of is in» مفعّلة.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of stated here» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «spouse of is in» مفعّلة"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is stated وis spouse of is in فالناتج true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "حقل «symmetric is on» في سجل «is spouse of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «symmetric is on» من السجل المرتبط عبر «reasoning»"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «spouse of is in» مفعّلة، وعلامة «symmetric is on» مفعّلة، وحقل «subject» لا يساوي حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds reversed» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «spouse of is in» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «symmetric is on» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "حقل «subject» لا يساوي حقل «object»"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is stated، وis spouse of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "حقل «is spouse of from is spouse of links reversed count» في سجل «is spouse of links» هو عدد سجلات «is spouse of links» المرتبطة بسجل «is spouse of links» التي تُصنّف على أنها «spouse of holds reversed».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «reverse pair key» يساوي pair key وحقل «is spouse of holds reversed» يساوي true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «spouse of stated here» مفعّلة أو حقل «is spouse of from is spouse of links reversed count» أكبر من 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of holds» إذا تحقق واحد على الأقل مما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «spouse of stated here» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "حقل «is spouse of from is spouse of links reversed count» أكبر من 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is spouse of stated here أو is spouse of from is spouse of links reversed count أكبر من 0 فالناتج true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «spouse of holds» مفعّلة وعلامة «stated» غير مفعّلة.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of is concluded» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «spouse of holds» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» غير مفعّلة"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is spouse of holds والشرط (is stated) غير متحقق فالناتج true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "حقل «subject label» في سجل «is spouse of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «name» من السجل المرتبط عبر «subject»"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "حقل «object label» في سجل «is spouse of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «name» من السجل المرتبط عبر «object»"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is spouse of links» على أنه «spouse of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse of is in» مفعّلة.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is spouse of links» على أنه «spouse of is stated and in» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «spouse of is in» مفعّلة"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated وis spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "حقل «conclusion count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «spouse of is concluded» مفعّلة؛\n2. 0، في سائر الحالات.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "حقل «conclusion count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "علامة «spouse of is concluded» مفعّلة"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "إذا تحقق أنّ is spouse of is concluded فالناتج 1، وإلا فالناتج 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "حقل «stated count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «spouse of is stated and in» مفعّلة؛\n2. 0، في سائر الحالات.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "حقل «stated count» في سجل «is spouse of links» يتحدد وفق ترتيب الأولوية الآتي:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "علامة «spouse of is stated and in» مفعّلة"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "إذا تحقق أنّ is spouse of is stated and in فالناتج 1، وإلا فالناتج 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -14963,9 +15105,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -15623,6 +15765,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Building und Empty Building Count gleich 0 ist, dann true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Ein Individual: Is Parent of As Subject Count ist die Anzahl der Is Parent of Links des Individual, die parent of holds sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Parent of Links, deren Subject ist Individual ID und Is Parent of Holds ist true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -15649,11 +15817,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Anzahl der Is Sibling of Links, deren Subject ist Individual ID und Is Sibling of Holds ist true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Ein Individual: Is Spouse of As Subject Count ist die Anzahl der Is Spouse of Links des Individual, die spouse of holds sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Spouse of Links, deren Subject ist Individual ID und Is Spouse of Holds ist true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Person by Domain, wenn alles Folgende gilt: das Kennzeichen „Domain Range is on“ gesetzt ist und mindestens eines des Folgenden gilt: der Is Sibling of As Subject Count größer ist als 0; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; oder der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
+        "rule": "Ein Individual gilt als ein Person by Domain, wenn alles Folgende gilt: das Kennzeichen „Domain Range is on“ gesetzt ist und mindestens eines des Folgenden gilt: der Is Parent of As Subject Count größer ist als 0; der Is Sibling of As Subject Count größer ist als 0; der Is Spouse of As Subject Count größer ist als 0; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; oder der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
         "mechanical": false,
         "refs": [
           {
@@ -15663,8 +15857,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -15699,7 +15903,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "der Is Parent of As Subject Count größer ist als 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "der Is Sibling of As Subject Count größer ist als 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "der Is Spouse of As Subject Count größer ist als 0"
                     },
                     {
                       "kind": "leaf",
@@ -15719,7 +15931,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain Range is on und Is Sibling of As Subject Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
+        "plain": "Domain Range is on und Is Parent of As Subject Count größer als 0 ist, Is Sibling of As Subject Count größer als 0 ist, Is Spouse of As Subject Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -17084,6 +17296,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Wenn Is Child of is Stated and in, dann 1, andernfalls 0 plus wenn Is Parent of is Stated and in, dann 1, andernfalls 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links: Name wird berechnet als der Subject Label, gefolgt von „ is spouse of “, gefolgt von der Object Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject Label, \" is spouse of \", verbunden mit Object Label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Ein Is Spouse of Links: Is Spouse of is in ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist ein Spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Is Spouse of is in des verknüpften Reasoning"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links gilt als eine Spouse of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Spouse of Links gilt als eine Spouse of Stated Here, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Spouse of is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Stated und Is Spouse of is in, dann true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Ein Is Spouse of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Symmetric is on des verknüpften Reasoning"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links gilt als spouse of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Spouse of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Spouse of Links gilt als spouse of holds reversed, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Spouse of is in“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Symmetric is on“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Subject nicht der Object ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Stated, Is Spouse of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", verbunden mit Object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", verbunden mit Subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Ein Is Spouse of Links: Is Spouse of From is Spouse of Links Reversed Count ist die Anzahl der Is Spouse of Links des Is Spouse of Links, die spouse of holds reversed sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Spouse of Links, deren Reverse Pair Key ist Pair Key und Is Spouse of Holds Reversed ist true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links gilt als ein Spouse of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist oder der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Spouse of Links gilt als ein Spouse of Holds, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Spouse of Stated Here oder Is Spouse of From is Spouse of Links Reversed Count größer als 0 ist, dann true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links gilt als spouse of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Spouse of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Spouse of Links gilt als spouse of is concluded, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Spouse of Holds“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ nicht gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Spouse of Holds und nicht Is Stated, dann true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Ein Is Spouse of Links: Subject Label ist der Name des zugehörigen Subject des Is Spouse of Links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Name des verknüpften Subject"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Ein Is Spouse of Links: Object Label ist der Name des zugehörigen Object des Is Spouse of Links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Name des verknüpften Object"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Ein Is Spouse of Links gilt als ein Spouse of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Spouse of Links gilt als ein Spouse of is Stated and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Spouse of is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated und Is Spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Das Feld „Conclusion Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Spouse of is Concluded“ gesetzt ist;\n2. andernfalls 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Das Feld „Conclusion Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "das Kennzeichen „Is Spouse of is Concluded“ gesetzt ist"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Wenn Is Spouse of is Concluded, dann 1, andernfalls 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Das Feld „Stated Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Spouse of is Stated and in“ gesetzt ist;\n2. andernfalls 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Das Feld „Stated Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "das Kennzeichen „Is Spouse of is Stated and in“ gesetzt ist"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Wenn Is Spouse of is Stated and in, dann 1, andernfalls 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -17902,488 +18596,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Wenn Is Friend of is Stated and in, dann 1, andernfalls 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links: Name wird berechnet als der Subject Label, gefolgt von „ is spouse of “, gefolgt von der Object Label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject Label, \" is spouse of \", verbunden mit Object Label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Ein Is Spouse of Links: Is Spouse of is in ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist ein Spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Is Spouse of is in des verknüpften Reasoning"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links gilt als eine Spouse of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Spouse of Links gilt als eine Spouse of Stated Here, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Spouse of is in“ gesetzt ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Stated und Is Spouse of is in, dann true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Ein Is Spouse of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Symmetric is on des verknüpften Reasoning"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links gilt als spouse of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Spouse of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Spouse of Links gilt als spouse of holds reversed, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Spouse of is in“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Symmetric is on“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "der Subject nicht der Object ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Stated, Is Spouse of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Ein Is Spouse of Links: Is Spouse of From is Spouse of Links Reversed Count ist die Anzahl der Is Spouse of Links des Is Spouse of Links, die spouse of holds reversed sind.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Anzahl der Is Spouse of Links, deren Reverse Pair Key ist Pair Key und Is Spouse of Holds Reversed ist true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links gilt als ein Spouse of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist oder der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Spouse of Links gilt als ein Spouse of Holds, wenn mindestens eines des Folgenden gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Spouse of Stated Here oder Is Spouse of From is Spouse of Links Reversed Count größer als 0 ist, dann true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links gilt als spouse of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Spouse of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Spouse of Links gilt als spouse of is concluded, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Spouse of Holds“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ nicht gesetzt ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Spouse of Holds und nicht Is Stated, dann true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Ein Is Spouse of Links: Subject Label ist der Name des zugehörigen Subject des Is Spouse of Links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Name des verknüpften Subject"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Ein Is Spouse of Links: Object Label ist der Name des zugehörigen Object des Is Spouse of Links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Name des verknüpften Object"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links gilt als ein Spouse of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Spouse of Links gilt als ein Spouse of is Stated and in, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Spouse of is in“ gesetzt ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is Stated und Is Spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Das Feld „Conclusion Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Spouse of is Concluded“ gesetzt ist;\n2. andernfalls 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Das Feld „Conclusion Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "das Kennzeichen „Is Spouse of is Concluded“ gesetzt ist"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Wenn Is Spouse of is Concluded, dann 1, andernfalls 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Das Feld „Stated Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Spouse of is Stated and in“ gesetzt ist;\n2. andernfalls 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Das Feld „Stated Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "das Kennzeichen „Is Spouse of is Stated and in“ gesetzt ist"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Wenn Is Spouse of is Stated and in, dann 1, andernfalls 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -22127,9 +22339,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "Individual",
       "IsParentOfLinks": "Is Parent of Links",
+      "IsSpouseOfLinks": "Is Spouse of Links",
       "AttendsLinks": "Attends Link",
       "IsFriendOfLinks": "Is Friend of Links",
-      "IsSpouseOfLinks": "Is Spouse of Links",
       "IsGrandparentOfLinks": "Is Grandparent of Links",
       "IsSiblingOfLinks": "Is Sibling of Links",
       "IsAncestorOfLinks": "Is Ancestor of Links",
@@ -22787,6 +22999,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is building y empty building count es igual a 0, entonces true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is parent of as subject count es el número de is parent of links del individual que son parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is parent of links cuyo subject es individual ID y is parent of holds es true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -22813,11 +23051,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Recuento de is sibling of links cuyo subject es individual ID y is sibling of holds es true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is spouse of as subject count es el número de is spouse of links del individual que son spouse of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is spouse of links cuyo subject es individual ID y is spouse of holds es true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is sibling of as subject count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor.",
+        "rule": "Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is parent of as subject count es mayor que 0; el is sibling of as subject count es mayor que 0; el is spouse of as subject count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor.",
         "mechanical": false,
         "refs": [
           {
@@ -22827,8 +23091,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -22863,7 +23137,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "el is parent of as subject count es mayor que 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "el is sibling of as subject count es mayor que 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el is spouse of as subject count es mayor que 0"
                     },
                     {
                       "kind": "leaf",
@@ -22883,7 +23165,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on y is sibling of as subject count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
+        "plain": "Domain range is on y is parent of as subject count es mayor que 0, is sibling of as subject count es mayor que 0, is spouse of as subject count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -24248,6 +24530,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Si is child of is stated and in, entonces 1, de lo contrario 0 más si is parent of is stated and in, entonces 1, de lo contrario 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un is spouse of links: name se calcula como el subject label, seguido de « is spouse of », seguido de el object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", unido con object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: is spouse of is in es verdadero cuando el reasoning vinculado es un spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El is spouse of is in del reasoning vinculado"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Un is spouse of links se considera un spouse of stated here si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «spouse of is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links se considera un spouse of stated here si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «spouse of is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated y is spouse of is in, entonces true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: symmetric is on es verdadero cuando el reasoning vinculado es on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El symmetric is on del reasoning vinculado"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Un is spouse of links se considera spouse of holds reversed si se cumple todo lo siguiente: el indicador «stated» está activado; el indicador «spouse of is in» está activado; el indicador «symmetric is on» está activado; y el subject no es el object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links se considera spouse of holds reversed si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «spouse of is in» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «symmetric is on» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el subject no es el object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated, is spouse of is in, symmetric is on, y subject no es object, entonces true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Un is spouse of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", unido con object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Un is spouse of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", unido con subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count es el número de is spouse of links del is spouse of links que son spouse of holds reversed.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is spouse of links cuyo reverse pair key es pair key y is spouse of holds reversed es true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Un is spouse of links se considera un spouse of holds si se cumple al menos una de las siguientes: el indicador «spouse of stated here» está activado o el is spouse of from is spouse of links reversed count es mayor que 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links se considera un spouse of holds si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «spouse of stated here» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el is spouse of from is spouse of links reversed count es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is spouse of stated here o is spouse of from is spouse of links reversed count es mayor que 0, entonces true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Un is spouse of links se considera spouse of is concluded si se cumple todo lo siguiente: el indicador «spouse of holds» está activado y el indicador «stated» no está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links se considera spouse of is concluded si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «spouse of holds» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» no está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is spouse of holds y no is stated, entonces true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: subject label es el name del subject vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El name del subject vinculado"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: object label es el name del object vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El name del object vinculado"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Un is spouse of links se considera un spouse of is stated and in si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «spouse of is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links se considera un spouse of is stated and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «spouse of is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated y is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "El campo «conclusion count» del is spouse of links se determina según la siguiente prioridad:\n1. 1, si el indicador «spouse of is concluded» está activado;\n2. en todos los demás casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "El campo «conclusion count» del is spouse of links se determina según la siguiente prioridad:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "el indicador «spouse of is concluded» está activado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is spouse of is concluded, entonces 1, de lo contrario 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "El campo «stated count» del is spouse of links se determina según la siguiente prioridad:\n1. 1, si el indicador «spouse of is stated and in» está activado;\n2. en todos los demás casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "El campo «stated count» del is spouse of links se determina según la siguiente prioridad:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "el indicador «spouse of is stated and in» está activado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is spouse of is stated and in, entonces 1, de lo contrario 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -25066,488 +25830,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Si is friend of is stated and in, entonces 1, de lo contrario 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un is spouse of links: name se calcula como el subject label, seguido de « is spouse of », seguido de el object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", unido con object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: is spouse of is in es verdadero cuando el reasoning vinculado es un spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El is spouse of is in del reasoning vinculado"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Un is spouse of links se considera un spouse of stated here si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «spouse of is in» está activado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links se considera un spouse of stated here si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «spouse of is in» está activado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated y is spouse of is in, entonces true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: symmetric is on es verdadero cuando el reasoning vinculado es on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El symmetric is on del reasoning vinculado"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Un is spouse of links se considera spouse of holds reversed si se cumple todo lo siguiente: el indicador «stated» está activado; el indicador «spouse of is in» está activado; el indicador «symmetric is on» está activado; y el subject no es el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links se considera spouse of holds reversed si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «spouse of is in» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «symmetric is on» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el subject no es el object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated, is spouse of is in, symmetric is on, y subject no es object, entonces true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count es el número de is spouse of links del is spouse of links que son spouse of holds reversed.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Recuento de is spouse of links cuyo reverse pair key es pair key y is spouse of holds reversed es true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Un is spouse of links se considera un spouse of holds si se cumple al menos una de las siguientes: el indicador «spouse of stated here» está activado o el is spouse of from is spouse of links reversed count es mayor que 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links se considera un spouse of holds si se cumple al menos una de las siguientes:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «spouse of stated here» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el is spouse of from is spouse of links reversed count es mayor que 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is spouse of stated here o is spouse of from is spouse of links reversed count es mayor que 0, entonces true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Un is spouse of links se considera spouse of is concluded si se cumple todo lo siguiente: el indicador «spouse of holds» está activado y el indicador «stated» no está activado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links se considera spouse of is concluded si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «spouse of holds» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» no está activado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is spouse of holds y no is stated, entonces true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: subject label es el name del subject vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El name del subject vinculado"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: object label es el name del object vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El name del object vinculado"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Un is spouse of links se considera un spouse of is stated and in si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «spouse of is in» está activado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links se considera un spouse of is stated and in si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «spouse of is in» está activado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated y is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "El campo «conclusion count» del is spouse of links se determina según la siguiente prioridad:\n1. 1, si el indicador «spouse of is concluded» está activado;\n2. en todos los demás casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "El campo «conclusion count» del is spouse of links se determina según la siguiente prioridad:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "el indicador «spouse of is concluded» está activado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is spouse of is concluded, entonces 1, de lo contrario 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "El campo «stated count» del is spouse of links se determina según la siguiente prioridad:\n1. 1, si el indicador «spouse of is stated and in» está activado;\n2. en todos los demás casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "El campo «stated count» del is spouse of links se determina según la siguiente prioridad:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "el indicador «spouse of is stated and in» está activado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is spouse of is stated and in, entonces 1, de lo contrario 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -29291,9 +29573,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -29951,6 +30233,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is building et empty building count est égal à 0, alors true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual : is parent of as subject count est le nombre de is parent of links de l'individual qui sont parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is parent of links dont subject est individual ID et is parent of holds est true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -29977,11 +30285,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Décompte des is sibling of links dont subject est individual ID et is sibling of holds est true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual : is spouse of as subject count est le nombre de is spouse of links de l'individual qui sont spouse of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is spouse of links dont subject est individual ID et is spouse of holds est true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un person by domain si tout ce qui suit est vrai : l'indicateur « domain range is on » est activé et au moins une des conditions suivantes est vraie : l'is sibling of as subject count est supérieur à 0; l'has address a une valeur; l'has favorite color a une valeur; ou l'is juggler, suivi de une chaîne vide a une valeur.",
+        "rule": "Un individual est considéré comme un person by domain si tout ce qui suit est vrai : l'indicateur « domain range is on » est activé et au moins une des conditions suivantes est vraie : l'is parent of as subject count est supérieur à 0; l'is sibling of as subject count est supérieur à 0; l'is spouse of as subject count est supérieur à 0; l'has address a une valeur; l'has favorite color a une valeur; ou l'is juggler, suivi de une chaîne vide a une valeur.",
         "mechanical": false,
         "refs": [
           {
@@ -29991,8 +30325,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -30027,7 +30371,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "l'is parent of as subject count est supérieur à 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "l'is sibling of as subject count est supérieur à 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'is spouse of as subject count est supérieur à 0"
                     },
                     {
                       "kind": "leaf",
@@ -30047,7 +30399,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on et is sibling of as subject count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
+        "plain": "Domain range is on et is parent of as subject count est supérieur à 0, is sibling of as subject count est supérieur à 0, is spouse of as subject count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -31412,6 +31764,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Si is child of is stated and in, alors 1, sinon 0 plus si is parent of is stated and in, alors 1, sinon 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un is spouse of links : name est calculé comme le subject label, suivi de « is spouse of », suivi de l'object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", joint à object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Un is spouse of links : is spouse of is in est vrai lorsque le reasoning lié est un spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le is spouse of is in du reasoning lié"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Un is spouse of links est considéré comme un spouse of stated here si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « spouse of is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links est considéré comme un spouse of stated here si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « spouse of is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated et is spouse of is in, alors true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Un is spouse of links : symmetric is on est vrai lorsque le reasoning lié est on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le symmetric is on du reasoning lié"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Un is spouse of links est considéré comme spouse of holds reversed si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « spouse of is in » est activé; l'indicateur « symmetric is on » est activé; et le subject n'est pas l'object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links est considéré comme spouse of holds reversed si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « spouse of is in » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « symmetric is on » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le subject n'est pas l'object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated, is spouse of is in, symmetric is on, et subject n'est pas object, alors true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Un is spouse of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", joint à object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Un is spouse of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", joint à subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Un is spouse of links : is spouse of from is spouse of links reversed count est le nombre de is spouse of links de l'is spouse of links qui sont spouse of holds reversed.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is spouse of links dont reverse pair key est pair key et is spouse of holds reversed est true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Un is spouse of links est considéré comme un spouse of holds si au moins une des conditions suivantes est vraie : l'indicateur « spouse of stated here » est activé ou l'is spouse of from is spouse of links reversed count est supérieur à 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links est considéré comme un spouse of holds si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « spouse of stated here » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'is spouse of from is spouse of links reversed count est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is spouse of stated here ou is spouse of from is spouse of links reversed count est supérieur à 0, alors true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Un is spouse of links est considéré comme spouse of is concluded si tout ce qui suit est vrai : l'indicateur « spouse of holds » est activé et l'indicateur « stated » n'est pas activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links est considéré comme spouse of is concluded si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « spouse of holds » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » n'est pas activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is spouse of holds et non is stated, alors true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Un is spouse of links : subject label est le name du subject lié.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le name du subject lié"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Un is spouse of links : object label est le name du object lié.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le name du object lié"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Un is spouse of links est considéré comme un spouse of is stated and in si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « spouse of is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links est considéré comme un spouse of is stated and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « spouse of is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated et is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Le champ « conclusion count » de l'is spouse of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « spouse of is concluded » est activé ;\n2. dans tous les autres cas, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Le champ « conclusion count » de l'is spouse of links est déterminé selon la priorité suivante :",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicateur « spouse of is concluded » est activé"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is spouse of is concluded, alors 1, sinon 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Le champ « stated count » de l'is spouse of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « spouse of is stated and in » est activé ;\n2. dans tous les autres cas, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Le champ « stated count » de l'is spouse of links est déterminé selon la priorité suivante :",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicateur « spouse of is stated and in » est activé"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is spouse of is stated and in, alors 1, sinon 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -32230,488 +33064,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Si is friend of is stated and in, alors 1, sinon 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un is spouse of links : name est calculé comme le subject label, suivi de « is spouse of », suivi de l'object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", joint à object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Un is spouse of links : is spouse of is in est vrai lorsque le reasoning lié est un spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le is spouse of is in du reasoning lié"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Un is spouse of links est considéré comme un spouse of stated here si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « spouse of is in » est activé.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links est considéré comme un spouse of stated here si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « spouse of is in » est activé"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated et is spouse of is in, alors true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Un is spouse of links : symmetric is on est vrai lorsque le reasoning lié est on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le symmetric is on du reasoning lié"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Un is spouse of links est considéré comme spouse of holds reversed si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « spouse of is in » est activé; l'indicateur « symmetric is on » est activé; et le subject n'est pas l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links est considéré comme spouse of holds reversed si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « spouse of is in » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « symmetric is on » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "le subject n'est pas l'object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated, is spouse of is in, symmetric is on, et subject n'est pas object, alors true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Un is spouse of links : is spouse of from is spouse of links reversed count est le nombre de is spouse of links de l'is spouse of links qui sont spouse of holds reversed.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Décompte des is spouse of links dont reverse pair key est pair key et is spouse of holds reversed est true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Un is spouse of links est considéré comme un spouse of holds si au moins une des conditions suivantes est vraie : l'indicateur « spouse of stated here » est activé ou l'is spouse of from is spouse of links reversed count est supérieur à 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links est considéré comme un spouse of holds si au moins une des conditions suivantes est vraie :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « spouse of stated here » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'is spouse of from is spouse of links reversed count est supérieur à 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is spouse of stated here ou is spouse of from is spouse of links reversed count est supérieur à 0, alors true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Un is spouse of links est considéré comme spouse of is concluded si tout ce qui suit est vrai : l'indicateur « spouse of holds » est activé et l'indicateur « stated » n'est pas activé.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links est considéré comme spouse of is concluded si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « spouse of holds » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » n'est pas activé"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is spouse of holds et non is stated, alors true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Un is spouse of links : subject label est le name du subject lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le name du subject lié"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Un is spouse of links : object label est le name du object lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le name du object lié"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Un is spouse of links est considéré comme un spouse of is stated and in si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « spouse of is in » est activé.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links est considéré comme un spouse of is stated and in si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « spouse of is in » est activé"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated et is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Le champ « conclusion count » de l'is spouse of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « spouse of is concluded » est activé ;\n2. dans tous les autres cas, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Le champ « conclusion count » de l'is spouse of links est déterminé selon la priorité suivante :",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicateur « spouse of is concluded » est activé"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is spouse of is concluded, alors 1, sinon 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Le champ « stated count » de l'is spouse of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « spouse of is stated and in » est activé ;\n2. dans tous les autres cas, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Le champ « stated count » de l'is spouse of links est déterminé selon la priorité suivante :",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicateur « spouse of is stated and in » est activé"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is spouse of is stated and in, alors 1, sinon 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -36455,9 +36807,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -37115,6 +37467,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is building और empty building count 0 के बराबर है, तो true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individual का “is parent of as subject count” individual के उन “is parent of links” की संख्या, जो “parent of holds” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is parent of links” की संख्या, जिनका subject individual ID है और is parent of holds true() है"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -37141,11 +37519,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "उन “is sibling of links” की संख्या, जिनका subject individual ID है और is sibling of holds true() है"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individual का “is spouse of as subject count” individual के उन “is spouse of links” की संख्या, जो “spouse of holds” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is spouse of links” की संख्या, जिनका subject individual ID है और is spouse of holds true() है"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is sibling of as subject count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -37155,8 +37559,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -37191,7 +37605,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is parent of as subject count 0 से अधिक है"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is sibling of as subject count 0 से अधिक है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is spouse of as subject count 0 से अधिक है"
                     },
                     {
                       "kind": "leaf",
@@ -37211,7 +37633,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on और is sibling of as subject count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
+        "plain": "Domain range is on और is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -38576,6 +38998,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "यदि is child of is stated and in, तो 1, अन्यथा 0 जोड़ यदि is parent of is stated and in, तो 1, अन्यथा 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "is spouse of links का “name” subject label, उसके बाद “ is spouse of ”, उसके बाद object label के रूप में गणना किया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \" से जुड़ा हुआ object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "is spouse of links का “is spouse of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “spouse of is in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का is spouse of is in"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of stated here” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is spouse of links “spouse of stated here” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is stated और is spouse of is in, तो true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "is spouse of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का symmetric is on"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “spouse of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is spouse of links “spouse of holds reversed” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is spouse of links “spouse of holds reversed” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of is in” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“symmetric is on” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject object नहीं है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is stated, is spouse of is in, symmetric is on और subject object नहीं है, तो true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "is spouse of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\" से जुड़ा हुआ object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "is spouse of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\" से जुड़ा हुआ subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "is spouse of links का “is spouse of from is spouse of links reversed count” is spouse of links के उन “is spouse of links” की संख्या, जो “spouse of holds reversed” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is spouse of links” की संख्या, जिनका reverse pair key pair key है और is spouse of holds reversed true() है"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “spouse of stated here” ध्वज लगा हुआ है या is spouse of from is spouse of links reversed count 0 से अधिक है, तो is spouse of links “spouse of holds” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is spouse of links “spouse of holds” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of stated here” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is spouse of from is spouse of links reversed count 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is spouse of stated here या is spouse of from is spouse of links reversed count 0 से अधिक है, तो true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “spouse of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is spouse of links “spouse of is concluded” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is spouse of links “spouse of is concluded” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of holds” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ नहीं है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is spouse of holds और is stated नहीं, तो true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "is spouse of links का “subject label” लिंक किए गए “subject” का “name” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “subject” का name"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "is spouse of links का “object label” लिंक किए गए “object” का “name” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “object” का name"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of is stated and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is spouse of links “spouse of is stated and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated और is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Is spouse of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “spouse of is concluded” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“spouse of is concluded” ध्वज लगा हुआ है"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "यदि is spouse of is concluded, तो 1, अन्यथा 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Is spouse of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “spouse of is stated and in” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“spouse of is stated and in” ध्वज लगा हुआ है"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "यदि is spouse of is stated and in, तो 1, अन्यथा 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -39394,488 +40298,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "यदि is friend of is stated and in, तो 1, अन्यथा 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "is spouse of links का “name” subject label, उसके बाद “ is spouse of ”, उसके बाद object label के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \" से जुड़ा हुआ object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "is spouse of links का “is spouse of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “spouse of is in” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “reasoning” का is spouse of is in"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of stated here” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is spouse of links “spouse of stated here” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of is in” ध्वज लगा हुआ है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is stated और is spouse of is in, तो true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "is spouse of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “reasoning” का symmetric is on"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “spouse of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is spouse of links “spouse of holds reversed” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is spouse of links “spouse of holds reversed” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of is in” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“symmetric is on” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject object नहीं है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is stated, is spouse of is in, symmetric is on और subject object नहीं है, तो true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is spouse of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is spouse of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "is spouse of links का “is spouse of from is spouse of links reversed count” is spouse of links के उन “is spouse of links” की संख्या, जो “spouse of holds reversed” हैं है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "उन “is spouse of links” की संख्या, जिनका reverse pair key pair key है और is spouse of holds reversed true() है"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “spouse of stated here” ध्वज लगा हुआ है या is spouse of from is spouse of links reversed count 0 से अधिक है, तो is spouse of links “spouse of holds” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is spouse of links “spouse of holds” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of stated here” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is spouse of from is spouse of links reversed count 0 से अधिक है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is spouse of stated here या is spouse of from is spouse of links reversed count 0 से अधिक है, तो true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “spouse of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is spouse of links “spouse of is concluded” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is spouse of links “spouse of is concluded” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of holds” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ नहीं है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is spouse of holds और is stated नहीं, तो true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "is spouse of links का “subject label” लिंक किए गए “subject” का “name” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “subject” का name"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "is spouse of links का “object label” लिंक किए गए “object” का “name” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “object” का name"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है, तो is spouse of links “spouse of is stated and in” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is spouse of links “spouse of is stated and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of is in” ध्वज लगा हुआ है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated और is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Is spouse of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “spouse of is concluded” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“spouse of is concluded” ध्वज लगा हुआ है"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "यदि is spouse of is concluded, तो 1, अन्यथा 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Is spouse of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “spouse of is stated and in” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“spouse of is stated and in” ध्वज लगा हुआ है"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "यदि is spouse of is stated and in, तो 1, अन्यथा 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -43619,9 +44041,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -44279,6 +44701,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is building dan empty building count sama dengan 0 maka true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap individual, is parent of as subject count adalah jumlah is parent of links dari individual tersebut yang tergolong “parent of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is parent of links dengan syarat subject adalah individual ID dan is parent of holds adalah true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -44305,11 +44753,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jumlah is sibling of links dengan syarat subject adalah individual ID dan is sibling of holds adalah true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap individual, is spouse of as subject count adalah jumlah is spouse of links dari individual tersebut yang tergolong “spouse of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is spouse of links dengan syarat subject adalah individual ID dan is spouse of holds adalah true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is sibling of as subject count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai.",
+        "rule": "Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is parent of as subject count lebih dari 0; is sibling of as subject count lebih dari 0; is spouse of as subject count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai.",
         "mechanical": false,
         "refs": [
           {
@@ -44319,8 +44793,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -44355,7 +44839,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is parent of as subject count lebih dari 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is sibling of as subject count lebih dari 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is spouse of as subject count lebih dari 0"
                     },
                     {
                       "kind": "leaf",
@@ -44375,7 +44867,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on dan is sibling of as subject count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
+        "plain": "Domain range is on dan is parent of as subject count lebih dari 0, is sibling of as subject count lebih dari 0, is spouse of as subject count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -45740,6 +46232,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jika is child of is stated and in maka 1, selain itu 0 ditambah jika is parent of is stated and in maka 1, selain itu 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap is spouse of links, name dihitung sebagai subject label, diikuti “ is spouse of ”, diikuti object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", digabung dengan object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap is spouse of links, is spouse of is in bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “spouse of is in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Is spouse of is in dari reasoning yang tertaut"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Setiap is spouse of links dianggap “spouse of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is spouse of links dianggap “spouse of stated here” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “spouse of is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is stated dan is spouse of is in maka true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Untuk setiap is spouse of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “on”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Symmetric is on dari reasoning yang tertaut"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Setiap is spouse of links dianggap “spouse of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “spouse of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is spouse of links dianggap “spouse of holds reversed” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “spouse of is in” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “symmetric is on” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject bukan object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is stated, is spouse of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Untuk setiap is spouse of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", digabung dengan object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Untuk setiap is spouse of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", digabung dengan subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap is spouse of links, is spouse of from is spouse of links reversed count adalah jumlah is spouse of links dari is spouse of links tersebut yang tergolong “spouse of holds reversed”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is spouse of links dengan syarat reverse pair key adalah pair key dan is spouse of holds reversed adalah true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Setiap is spouse of links dianggap “spouse of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse of stated here” aktif atau is spouse of from is spouse of links reversed count lebih dari 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is spouse of links dianggap “spouse of holds” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “spouse of stated here” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is spouse of from is spouse of links reversed count lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is spouse of stated here atau is spouse of from is spouse of links reversed count lebih dari 0 maka true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Setiap is spouse of links dianggap “spouse of is concluded” jika semua kondisi berikut terpenuhi: penanda “spouse of holds” aktif dan penanda “stated” tidak aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is spouse of links dianggap “spouse of is concluded” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “spouse of holds” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” tidak aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is spouse of holds dan tidak benar bahwa is stated maka true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Untuk setiap is spouse of links, subject label adalah name dari subject yang tertaut pada is spouse of links tersebut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name dari subject yang tertaut"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Untuk setiap is spouse of links, object label adalah name dari object yang tertaut pada is spouse of links tersebut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name dari object yang tertaut"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Setiap is spouse of links dianggap “spouse of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is spouse of links dianggap “spouse of is stated and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “spouse of is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated dan is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Untuk setiap is spouse of links, conclusion count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “spouse of is concluded” aktif;\n2. dalam semua kasus lainnya, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Untuk setiap is spouse of links, conclusion count ditentukan menurut urutan prioritas berikut:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "penanda “spouse of is concluded” aktif"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Jika is spouse of is concluded maka 1, selain itu 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Untuk setiap is spouse of links, stated count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “spouse of is stated and in” aktif;\n2. dalam semua kasus lainnya, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Untuk setiap is spouse of links, stated count ditentukan menurut urutan prioritas berikut:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "penanda “spouse of is stated and in” aktif"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Jika is spouse of is stated and in maka 1, selain itu 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -46558,488 +47532,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Jika is friend of is stated and in maka 1, selain itu 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, name dihitung sebagai subject label, diikuti “ is spouse of ”, diikuti object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", digabung dengan object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Untuk setiap is spouse of links, is spouse of is in bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “spouse of is in”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Is spouse of is in dari reasoning yang tertaut"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Setiap is spouse of links dianggap “spouse of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is spouse of links dianggap “spouse of stated here” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “spouse of is in” aktif"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is stated dan is spouse of is in maka true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Untuk setiap is spouse of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “on”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Symmetric is on dari reasoning yang tertaut"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Setiap is spouse of links dianggap “spouse of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “spouse of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is spouse of links dianggap “spouse of holds reversed” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “spouse of is in” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “symmetric is on” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject bukan object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is stated, is spouse of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Untuk setiap is spouse of links, is spouse of from is spouse of links reversed count adalah jumlah is spouse of links dari is spouse of links tersebut yang tergolong “spouse of holds reversed”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Jumlah is spouse of links dengan syarat reverse pair key adalah pair key dan is spouse of holds reversed adalah true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Setiap is spouse of links dianggap “spouse of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse of stated here” aktif atau is spouse of from is spouse of links reversed count lebih dari 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is spouse of links dianggap “spouse of holds” jika paling sedikit satu kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “spouse of stated here” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is spouse of from is spouse of links reversed count lebih dari 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is spouse of stated here atau is spouse of from is spouse of links reversed count lebih dari 0 maka true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Setiap is spouse of links dianggap “spouse of is concluded” jika semua kondisi berikut terpenuhi: penanda “spouse of holds” aktif dan penanda “stated” tidak aktif.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is spouse of links dianggap “spouse of is concluded” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “spouse of holds” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” tidak aktif"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is spouse of holds dan tidak benar bahwa is stated maka true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Untuk setiap is spouse of links, subject label adalah name dari subject yang tertaut pada is spouse of links tersebut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name dari subject yang tertaut"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Untuk setiap is spouse of links, object label adalah name dari object yang tertaut pada is spouse of links tersebut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name dari object yang tertaut"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Setiap is spouse of links dianggap “spouse of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is spouse of links dianggap “spouse of is stated and in” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “spouse of is in” aktif"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated dan is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, conclusion count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “spouse of is concluded” aktif;\n2. dalam semua kasus lainnya, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Untuk setiap is spouse of links, conclusion count ditentukan menurut urutan prioritas berikut:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "penanda “spouse of is concluded” aktif"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Jika is spouse of is concluded maka 1, selain itu 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, stated count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “spouse of is stated and in” aktif;\n2. dalam semua kasus lainnya, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Untuk setiap is spouse of links, stated count ditentukan menurut urutan prioritas berikut:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "penanda “spouse of is stated and in” aktif"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Jika is spouse of is stated and in maka 1, selain itu 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -50783,9 +51275,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -51443,6 +51935,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is building e empty building count è uguale a 0, allora true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is parent of as subject count è il numero di is parent of links dell'individual che sono parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is parent of links il cui subject è individual ID e is parent of holds è true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -51469,11 +51987,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Conteggio dei is sibling of links il cui subject è individual ID e is sibling of holds è true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is spouse of as subject count è il numero di is spouse of links dell'individual che sono spouse of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is spouse of links il cui subject è individual ID e is spouse of holds è true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual è considerato un person by domain se vale tutto quanto segue: l'indicatore “domain range is on” è attivo e vale almeno una delle seguenti: l'is sibling of as subject count è maggiore di 0; il has address ha un valore; il has favorite color ha un valore; o l'is juggler, seguito da una stringa vuota ha un valore.",
+        "rule": "Un individual è considerato un person by domain se vale tutto quanto segue: l'indicatore “domain range is on” è attivo e vale almeno una delle seguenti: l'is parent of as subject count è maggiore di 0; l'is sibling of as subject count è maggiore di 0; l'is spouse of as subject count è maggiore di 0; il has address ha un valore; il has favorite color ha un valore; o l'is juggler, seguito da una stringa vuota ha un valore.",
         "mechanical": false,
         "refs": [
           {
@@ -51483,8 +52027,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -51519,7 +52073,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "l'is parent of as subject count è maggiore di 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "l'is sibling of as subject count è maggiore di 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'is spouse of as subject count è maggiore di 0"
                     },
                     {
                       "kind": "leaf",
@@ -51539,7 +52101,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on e is sibling of as subject count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
+        "plain": "Domain range is on e is parent of as subject count è maggiore di 0, is sibling of as subject count è maggiore di 0, is spouse of as subject count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -52904,6 +53466,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Se is child of is stated and in, allora 1, altrimenti 0 più se is parent of is stated and in, allora 1, altrimenti 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un is spouse of links: name è calcolato come il subject label, seguito da « is spouse of », seguito da l'object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", unito a object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: is spouse of is in è vero quando il reasoning collegato è un spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il is spouse of is in del reasoning collegato"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Un is spouse of links è considerato un spouse of stated here se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “spouse of is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links è considerato un spouse of stated here se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “spouse of is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated e is spouse of is in, allora true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: symmetric is on è vero quando il reasoning collegato è on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il symmetric is on del reasoning collegato"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Un is spouse of links è considerato spouse of holds reversed se vale tutto quanto segue: l'indicatore “stated” è attivo; l'indicatore “spouse of is in” è attivo; l'indicatore “symmetric is on” è attivo; e il subject non è l'object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links è considerato spouse of holds reversed se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “spouse of is in” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “symmetric is on” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il subject non è l'object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated, is spouse of is in, symmetric is on, e subject non è object, allora true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Un is spouse of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", unito a object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Un is spouse of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", unito a subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count è il numero di is spouse of links dell'is spouse of links che sono spouse of holds reversed.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is spouse of links il cui reverse pair key è pair key e is spouse of holds reversed è true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Un is spouse of links è considerato un spouse of holds se vale almeno una delle seguenti: l'indicatore “spouse of stated here” è attivo o l'is spouse of from is spouse of links reversed count è maggiore di 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links è considerato un spouse of holds se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “spouse of stated here” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'is spouse of from is spouse of links reversed count è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is spouse of stated here o is spouse of from is spouse of links reversed count è maggiore di 0, allora true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Un is spouse of links è considerato spouse of is concluded se vale tutto quanto segue: l'indicatore “spouse of holds” è attivo e l'indicatore “stated” non è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links è considerato spouse of is concluded se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “spouse of holds” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” non è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is spouse of holds e non is stated, allora true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: subject label è il name del subject collegato.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il name del subject collegato"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Un is spouse of links: object label è il name del object collegato.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il name del object collegato"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Un is spouse of links è considerato un spouse of is stated and in se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “spouse of is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is spouse of links è considerato un spouse of is stated and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “spouse of is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated e is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Il campo “conclusion count” dell'is spouse of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “spouse of is concluded” è attivo;\n2. in tutti gli altri casi, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Il campo “conclusion count” dell'is spouse of links è determinato secondo la seguente priorità:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicatore “spouse of is concluded” è attivo"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is spouse of is concluded, allora 1, altrimenti 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Il campo “stated count” dell'is spouse of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “spouse of is stated and in” è attivo;\n2. in tutti gli altri casi, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Il campo “stated count” dell'is spouse of links è determinato secondo la seguente priorità:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicatore “spouse of is stated and in” è attivo"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is spouse of is stated and in, allora 1, altrimenti 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -53722,488 +54766,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Se is friend of is stated and in, allora 1, altrimenti 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un is spouse of links: name è calcolato come il subject label, seguito da « is spouse of », seguito da l'object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", unito a object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: is spouse of is in è vero quando il reasoning collegato è un spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il is spouse of is in del reasoning collegato"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Un is spouse of links è considerato un spouse of stated here se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “spouse of is in” è attivo.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links è considerato un spouse of stated here se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “spouse of is in” è attivo"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated e is spouse of is in, allora true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: symmetric is on è vero quando il reasoning collegato è on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il symmetric is on del reasoning collegato"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Un is spouse of links è considerato spouse of holds reversed se vale tutto quanto segue: l'indicatore “stated” è attivo; l'indicatore “spouse of is in” è attivo; l'indicatore “symmetric is on” è attivo; e il subject non è l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links è considerato spouse of holds reversed se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “spouse of is in” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “symmetric is on” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "il subject non è l'object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated, is spouse of is in, symmetric is on, e subject non è object, allora true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count è il numero di is spouse of links dell'is spouse of links che sono spouse of holds reversed.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Conteggio dei is spouse of links il cui reverse pair key è pair key e is spouse of holds reversed è true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Un is spouse of links è considerato un spouse of holds se vale almeno una delle seguenti: l'indicatore “spouse of stated here” è attivo o l'is spouse of from is spouse of links reversed count è maggiore di 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links è considerato un spouse of holds se vale almeno una delle seguenti:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “spouse of stated here” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'is spouse of from is spouse of links reversed count è maggiore di 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is spouse of stated here o is spouse of from is spouse of links reversed count è maggiore di 0, allora true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Un is spouse of links è considerato spouse of is concluded se vale tutto quanto segue: l'indicatore “spouse of holds” è attivo e l'indicatore “stated” non è attivo.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links è considerato spouse of is concluded se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “spouse of holds” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” non è attivo"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is spouse of holds e non is stated, allora true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: subject label è il name del subject collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il name del subject collegato"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Un is spouse of links: object label è il name del object collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il name del object collegato"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Un is spouse of links è considerato un spouse of is stated and in se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “spouse of is in” è attivo.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is spouse of links è considerato un spouse of is stated and in se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “spouse of is in” è attivo"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated e is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Il campo “conclusion count” dell'is spouse of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “spouse of is concluded” è attivo;\n2. in tutti gli altri casi, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Il campo “conclusion count” dell'is spouse of links è determinato secondo la seguente priorità:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicatore “spouse of is concluded” è attivo"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is spouse of is concluded, allora 1, altrimenti 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Il campo “stated count” dell'is spouse of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “spouse of is stated and in” è attivo;\n2. in tutti gli altri casi, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Il campo “stated count” dell'is spouse of links è determinato secondo la seguente priorità:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicatore “spouse of is stated and in” è attivo"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is spouse of is stated and in, allora 1, altrimenti 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -57947,9 +58509,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -58607,6 +59169,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is buildingおよびempty building count が 0 と等しいなら true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individualの「is parent of as subject count」は individualの「is parent of links」のうち、「Parent of Holds」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject が individual IDおよびis parent of holds が true() である「is parent of links」の件数"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -58633,11 +59221,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject が individual IDおよびis sibling of holds が true() である「is sibling of links」の件数"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individualの「is spouse of as subject count」は individualの「is spouse of links」のうち、「Spouse of Holds」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject が individual IDおよびis spouse of holds が true() である「is spouse of links」の件数"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is sibling of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -58647,8 +59261,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -58683,7 +59307,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is parent of as subject count が 0 より大きい"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is sibling of as subject count が 0 より大きい"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is spouse of as subject count が 0 より大きい"
                     },
                     {
                       "kind": "leaf",
@@ -58703,7 +59335,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is onおよびis sibling of as subject count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
+        "plain": "Domain range is onおよびis parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -60068,6 +60700,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Is child of is stated and inなら 1、そうでなければ 0 たす is parent of is stated and inなら 1、そうでなければ 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "is spouse of linksの「name」は subject label、続いて 「 is spouse of 」、続いて object label として計算されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label、\" is spouse of \"、と連結してobject label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "is spouse of linksの「is spouse of is in」は、リンクされた「reasoning」が「Spouse of is in」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の is spouse of is in"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of Stated Here」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of Stated Here」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「spouse of is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is statedおよびis spouse of is inなら true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "is spouse of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の symmetric is on"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「spouse of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「spouse of is in」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「symmetric is on」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject が object でない"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated、is spouse of is in、symmetric is on、およびsubject が object でないなら true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "is spouse of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject、\"|\"、と連結してobject"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "is spouse of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object、\"|\"、と連結してsubject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksの「is spouse of links」のうち、「Spouse of Holds Reversed」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Reverse pair key が pair keyおよびis spouse of holds reversed が true() である「is spouse of links」の件数"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "次のいずれかが成り立つ: フラグ「spouse of stated here」が設定されているまたはis spouse of from is spouse of links reversed count が 0 より大きい場合、is spouse of linksは「Spouse of Holds」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、is spouse of linksは「Spouse of Holds」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「spouse of stated here」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is spouse of from is spouse of links reversed count が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is spouse of stated hereまたはis spouse of from is spouse of links reversed count が 0 より大きいなら true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「spouse of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is spouse of linksは「Spouse of is Concluded」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of is Concluded」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「spouse of holds」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されていない"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is spouse of holdsおよびis stated でないなら true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "is spouse of linksの「subject label」は、リンクされた「subject」の「name」です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「subject」の name"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "is spouse of linksの「object label」は、リンクされた「object」の「name」です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「object」の name"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of is Stated and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of is Stated and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「spouse of is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is statedおよびis spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Is spouse of linksの「conclusion count」は、次の優先順位で決まります:\n1. フラグ「spouse of is concluded」が設定されている場合は 1;\n2. それ以外の場合は 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of linksの「conclusion count」は、次の優先順位で決まります:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "フラグ「spouse of is concluded」が設定されている"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is spouse of is concludedなら 1、そうでなければ 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Is spouse of linksの「stated count」は、次の優先順位で決まります:\n1. フラグ「spouse of is stated and in」が設定されている場合は 1;\n2. それ以外の場合は 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of linksの「stated count」は、次の優先順位で決まります:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "フラグ「spouse of is stated and in」が設定されている"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is spouse of is stated and inなら 1、そうでなければ 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -60886,488 +62000,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Is friend of is stated and inなら 1、そうでなければ 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "is spouse of linksの「name」は subject label、続いて 「 is spouse of 」、続いて object label として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label、\" is spouse of \"、と連結してobject label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "is spouse of linksの「is spouse of is in」は、リンクされた「reasoning」が「Spouse of is in」であるとき真になります。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「reasoning」の is spouse of is in"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of Stated Here」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of Stated Here」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「spouse of is in」が設定されている"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is statedおよびis spouse of is inなら true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "is spouse of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「reasoning」の symmetric is on"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「spouse of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「spouse of is in」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「symmetric is on」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject が object でない"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated、is spouse of is in、symmetric is on、およびsubject が object でないなら true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is spouse of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is spouse of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksの「is spouse of links」のうち、「Spouse of Holds Reversed」であるものの件数 です。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Reverse pair key が pair keyおよびis spouse of holds reversed が true() である「is spouse of links」の件数"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "次のいずれかが成り立つ: フラグ「spouse of stated here」が設定されているまたはis spouse of from is spouse of links reversed count が 0 より大きい場合、is spouse of linksは「Spouse of Holds」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のいずれかが成り立つ場合、is spouse of linksは「Spouse of Holds」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「spouse of stated here」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is spouse of from is spouse of links reversed count が 0 より大きい"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is spouse of stated hereまたはis spouse of from is spouse of links reversed count が 0 より大きいなら true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「spouse of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is spouse of linksは「Spouse of is Concluded」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of is Concluded」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「spouse of holds」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されていない"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is spouse of holdsおよびis stated でないなら true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "is spouse of linksの「subject label」は、リンクされた「subject」の「name」です。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「subject」の name"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "is spouse of linksの「object label」は、リンクされた「object」の「name」です。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「object」の name"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of is Stated and in」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is spouse of linksは「Spouse of is Stated and in」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「spouse of is in」が設定されている"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is statedおよびis spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Is spouse of linksの「conclusion count」は、次の優先順位で決まります:\n1. フラグ「spouse of is concluded」が設定されている場合は 1;\n2. それ以外の場合は 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of linksの「conclusion count」は、次の優先順位で決まります:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "フラグ「spouse of is concluded」が設定されている"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is spouse of is concludedなら 1、そうでなければ 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Is spouse of linksの「stated count」は、次の優先順位で決まります:\n1. フラグ「spouse of is stated and in」が設定されている場合は 1;\n2. それ以外の場合は 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of linksの「stated count」は、次の優先順位で決まります:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "フラグ「spouse of is stated and in」が設定されている"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is spouse of is stated and inなら 1、そうでなければ 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -65111,9 +65743,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -65771,6 +66403,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is building 및 empty building count 값이 0 값과 같음)이 성립하면 true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "‘individual’ 레코드의 ‘is parent of as subject count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘is parent of links’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(subject 값이 individual ID임 및 is parent of holds 값이 true()임)에 맞는 is parent of links 레코드의 개수"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -65797,11 +66455,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(subject 값이 individual ID임 및 is sibling of holds 값이 true()임)에 맞는 is sibling of links 레코드의 개수"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "‘individual’ 레코드의 ‘is spouse of as subject count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(subject 값이 individual ID임 및 is spouse of holds 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘is sibling of as subject count’ 값이 0보다 큰 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우 또는 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우)), ‘individual’ 레코드는 ‘person by domain’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘is parent of as subject count’ 값이 0보다 큰 경우, ‘is sibling of as subject count’ 값이 0보다 큰 경우, ‘is spouse of as subject count’ 값이 0보다 큰 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우 또는 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우)), ‘individual’ 레코드는 ‘person by domain’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -65811,8 +66495,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -65847,7 +66541,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "‘is parent of as subject count’ 값이 0보다 큰 경우"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "‘is sibling of as subject count’ 값이 0보다 큰 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘is spouse of as subject count’ 값이 0보다 큰 경우"
                     },
                     {
                       "kind": "leaf",
@@ -65867,7 +66569,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on 및 is sibling of as subject count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
+        "plain": "Domain range is on 및 is parent of as subject count 값이 0보다 큼, is sibling of as subject count 값이 0보다 큼, is spouse of as subject count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -67232,6 +67934,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(is child of is stated and in)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is parent of is stated and in)이 성립하면 1, 그렇지 않으면 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘is spouse of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is spouse of ”, 이어서 ‘object label’.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label 이어서 \" is spouse of \" 이어서 object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "‘is spouse of links’ 레코드의 ‘is spouse of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘spouse of is in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 is spouse of is in"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of stated here’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of stated here’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘spouse of is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is stated 및 is spouse of is in)이 성립하면 true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "‘is spouse of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 symmetric is on"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds reversed’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of holds reversed’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘spouse of is in’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘symmetric is on’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘subject’ 값이 ‘object’ 이외의 값인 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is stated, is spouse of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "‘is spouse of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject 이어서 \"|\" 이어서 object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "‘is spouse of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object 이어서 \"|\" 이어서 subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "‘is spouse of links’ 레코드의 ‘is spouse of from is spouse of links reversed count’ 값은 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds reversed’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reverse pair key 값이 pair key임 및 is spouse of holds reversed 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘spouse of stated here’ 플래그가 설정된 경우 또는 ‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of holds’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘spouse of stated here’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is spouse of stated here 또는 is spouse of from is spouse of links reversed count 값이 0보다 큼)이 성립하면 true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘spouse of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is spouse of links’ 레코드는 ‘spouse of is concluded’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of is concluded’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘spouse of holds’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정되지 않은 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is spouse of holds 및 조건(is stated)이 성립하지 않음)이 성립하면 true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "‘is spouse of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 subject 레코드의 name"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "‘is spouse of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 object 레코드의 name"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of is stated and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of is stated and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘spouse of is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated 및 is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "‘is spouse of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘spouse of is concluded’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "‘is spouse of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "‘spouse of is concluded’ 플래그가 설정된 경우"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "조건(is spouse of is concluded)이 성립하면 1, 그렇지 않으면 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "‘is spouse of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘spouse of is stated and in’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "‘is spouse of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "‘spouse of is stated and in’ 플래그가 설정된 경우"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "조건(is spouse of is stated and in)이 성립하면 1, 그렇지 않으면 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -68050,488 +69234,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "조건(is friend of is stated and in)이 성립하면 1, 그렇지 않으면 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is spouse of ”, 이어서 ‘object label’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label 이어서 \" is spouse of \" 이어서 object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "‘is spouse of links’ 레코드의 ‘is spouse of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘spouse of is in’에 해당하는 경우에 참입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 reasoning 레코드의 is spouse of is in"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of stated here’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of stated here’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘spouse of is in’ 플래그가 설정된 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is stated 및 is spouse of is in)이 성립하면 true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "‘is spouse of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 reasoning 레코드의 symmetric is on"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds reversed’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of holds reversed’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘spouse of is in’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘symmetric is on’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘subject’ 값이 ‘object’ 이외의 값인 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is stated, is spouse of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "‘is spouse of links’ 레코드의 ‘is spouse of from is spouse of links reversed count’ 값은 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds reversed’에 해당하는 것의 개수입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "조건(reverse pair key 값이 pair key임 및 is spouse of holds reversed 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "다음 중 하나 이상에 해당하는 경우(‘spouse of stated here’ 플래그가 설정된 경우 또는 ‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 중 하나 이상에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of holds’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘spouse of stated here’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is spouse of stated here 또는 is spouse of from is spouse of links reversed count 값이 0보다 큼)이 성립하면 true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘spouse of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is spouse of links’ 레코드는 ‘spouse of is concluded’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of is concluded’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘spouse of holds’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정되지 않은 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is spouse of holds 및 조건(is stated)이 성립하지 않음)이 성립하면 true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "‘is spouse of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 subject 레코드의 name"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "‘is spouse of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 object 레코드의 name"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of is stated and in’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is spouse of links’ 레코드는 ‘spouse of is stated and in’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘spouse of is in’ 플래그가 설정된 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated 및 is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘spouse of is concluded’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "‘is spouse of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "‘spouse of is concluded’ 플래그가 설정된 경우"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "조건(is spouse of is concluded)이 성립하면 1, 그렇지 않으면 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘spouse of is stated and in’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "‘is spouse of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "‘spouse of is stated and in’ 플래그가 설정된 경우"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "조건(is spouse of is stated and in)이 성립하면 1, 그렇지 않으면 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -72275,9 +72977,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -72935,6 +73637,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is building en empty building count is gelijk aan 0, dan true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Een individual: is parent of as subject count is het aantal is parent of links van de individual dat parent of holds zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is parent of links waarvan subject is individual ID en is parent of holds is true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -72961,11 +73689,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Aantal is sibling of links waarvan subject is individual ID en is sibling of holds is true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Een individual: is spouse of as subject count is het aantal is spouse of links van de individual dat spouse of holds zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is spouse of links waarvan subject is individual ID en is spouse of holds is true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is sibling of as subject count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
+        "rule": "Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
         "mechanical": false,
         "refs": [
           {
@@ -72975,8 +73729,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -73011,7 +73775,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "de is parent of as subject count groter is dan 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "de is sibling of as subject count groter is dan 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de is spouse of as subject count groter is dan 0"
                     },
                     {
                       "kind": "leaf",
@@ -73031,7 +73803,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on en is sibling of as subject count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
+        "plain": "Domain range is on en is parent of as subject count is groter dan 0, is sibling of as subject count is groter dan 0, is spouse of as subject count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -74396,6 +75168,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Als is child of is stated and in, dan 1, anders 0 plus als is parent of is stated and in, dan 1, anders 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een is spouse of links: name wordt berekend als de subject label, gevolgd door ‘ is spouse of ’, gevolgd door de object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", samengevoegd met object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Een is spouse of links: is spouse of is in is waar wanneer de gekoppelde reasoning is een spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De is spouse of is in van de gekoppelde reasoning"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Een is spouse of links geldt als een spouse of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is spouse of links geldt als een spouse of stated here als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘spouse of is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is stated en is spouse of is in, dan true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Een is spouse of links: symmetric is on geldt wanneer de gekoppelde reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De symmetric is on van de gekoppelde reasoning"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Een is spouse of links geldt als spouse of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘spouse of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is spouse of links geldt als spouse of holds reversed als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘spouse of is in’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘symmetric is on’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de subject niet de object is"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is stated, is spouse of is in, symmetric is on, en subject is niet object, dan true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Een is spouse of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", samengevoegd met object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Een is spouse of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", samengevoegd met subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Een is spouse of links: is spouse of from is spouse of links reversed count is het aantal is spouse of links van de is spouse of links dat spouse of holds reversed zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is spouse of links waarvan reverse pair key is pair key en is spouse of holds reversed is true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Een is spouse of links geldt als een spouse of holds als ten minste één van het volgende geldt: de vlag ‘spouse of stated here’ is gezet of de is spouse of from is spouse of links reversed count groter is dan 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is spouse of links geldt als een spouse of holds als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘spouse of stated here’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de is spouse of from is spouse of links reversed count groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is spouse of stated here of is spouse of from is spouse of links reversed count is groter dan 0, dan true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Een is spouse of links geldt als spouse of is concluded als al het volgende geldt: de vlag ‘spouse of holds’ is gezet en de vlag ‘stated’ niet is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is spouse of links geldt als spouse of is concluded als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘spouse of holds’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ niet is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is spouse of holds en niet is stated, dan true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Een is spouse of links: subject label is de name van de gekoppelde subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De name van de gekoppelde subject"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Een is spouse of links: object label is de name van de gekoppelde object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De name van de gekoppelde object"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Een is spouse of links geldt als een spouse of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is spouse of links geldt als een spouse of is stated and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘spouse of is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated en is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Het veld ‘conclusion count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘spouse of is concluded’ is gezet;\n2. in alle andere gevallen 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Het veld ‘conclusion count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "de vlag ‘spouse of is concluded’ is gezet"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Als is spouse of is concluded, dan 1, anders 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Het veld ‘stated count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘spouse of is stated and in’ is gezet;\n2. in alle andere gevallen 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Het veld ‘stated count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "de vlag ‘spouse of is stated and in’ is gezet"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Als is spouse of is stated and in, dan 1, anders 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -75214,488 +76468,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Als is friend of is stated and in, dan 1, anders 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Een is spouse of links: name wordt berekend als de subject label, gevolgd door ‘ is spouse of ’, gevolgd door de object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", samengevoegd met object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Een is spouse of links: is spouse of is in is waar wanneer de gekoppelde reasoning is een spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De is spouse of is in van de gekoppelde reasoning"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Een is spouse of links geldt als een spouse of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is spouse of links geldt als een spouse of stated here als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘spouse of is in’ is gezet"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is stated en is spouse of is in, dan true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Een is spouse of links: symmetric is on geldt wanneer de gekoppelde reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De symmetric is on van de gekoppelde reasoning"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Een is spouse of links geldt als spouse of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘spouse of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is spouse of links geldt als spouse of holds reversed als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘spouse of is in’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘symmetric is on’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de subject niet de object is"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is stated, is spouse of is in, symmetric is on, en subject is niet object, dan true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is spouse of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is spouse of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Een is spouse of links: is spouse of from is spouse of links reversed count is het aantal is spouse of links van de is spouse of links dat spouse of holds reversed zijn.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Aantal is spouse of links waarvan reverse pair key is pair key en is spouse of holds reversed is true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Een is spouse of links geldt als een spouse of holds als ten minste één van het volgende geldt: de vlag ‘spouse of stated here’ is gezet of de is spouse of from is spouse of links reversed count groter is dan 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is spouse of links geldt als een spouse of holds als ten minste één van het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘spouse of stated here’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de is spouse of from is spouse of links reversed count groter is dan 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is spouse of stated here of is spouse of from is spouse of links reversed count is groter dan 0, dan true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Een is spouse of links geldt als spouse of is concluded als al het volgende geldt: de vlag ‘spouse of holds’ is gezet en de vlag ‘stated’ niet is gezet.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is spouse of links geldt als spouse of is concluded als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘spouse of holds’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ niet is gezet"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is spouse of holds en niet is stated, dan true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Een is spouse of links: subject label is de name van de gekoppelde subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De name van de gekoppelde subject"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Een is spouse of links: object label is de name van de gekoppelde object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De name van de gekoppelde object"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Een is spouse of links geldt als een spouse of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is spouse of links geldt als een spouse of is stated and in als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘spouse of is in’ is gezet"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated en is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Het veld ‘conclusion count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘spouse of is concluded’ is gezet;\n2. in alle andere gevallen 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Het veld ‘conclusion count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "de vlag ‘spouse of is concluded’ is gezet"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Als is spouse of is concluded, dan 1, anders 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Het veld ‘stated count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘spouse of is stated and in’ is gezet;\n2. in alle andere gevallen 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Het veld ‘stated count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "de vlag ‘spouse of is stated and in’ is gezet"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Als is spouse of is stated and in, dan 1, anders 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -79439,9 +80211,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -80099,6 +80871,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is building e empty building count é igual a 0, então true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Um individual: is parent of as subject count é o número de is parent of links do individual que são parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is parent of links cujo subject é individual ID e is parent of holds é true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -80125,11 +80923,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Contagem de is sibling of links cujo subject é individual ID e is sibling of holds é true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Um individual: is spouse of as subject count é o número de is spouse of links do individual que são spouse of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is spouse of links cujo subject é individual ID e is spouse of holds é true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is sibling of as subject count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor.",
+        "rule": "Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor.",
         "mechanical": false,
         "refs": [
           {
@@ -80139,8 +80963,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -80175,7 +81009,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "o is parent of as subject count é maior que 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "o is sibling of as subject count é maior que 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o is spouse of as subject count é maior que 0"
                     },
                     {
                       "kind": "leaf",
@@ -80195,7 +81037,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on e is sibling of as subject count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
+        "plain": "Domain range is on e is parent of as subject count é maior que 0, is sibling of as subject count é maior que 0, is spouse of as subject count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -81560,6 +82402,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Se is child of is stated and in, então 1, caso contrário 0 mais se is parent of is stated and in, então 1, caso contrário 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um is spouse of links: name é calculado como o subject label, seguido de “ is spouse of ”, seguido de o object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", unido a object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Um is spouse of links: is spouse of is in é verdadeiro quando o reasoning vinculado é um spouse of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O is spouse of is in do reasoning vinculado"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Um is spouse of links é considerado um spouse of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is spouse of links é considerado um spouse of stated here se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “spouse of is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated e is spouse of is in, então true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Um is spouse of links: symmetric is on é verdadeiro quando o reasoning vinculado é on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O symmetric is on do reasoning vinculado"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Um is spouse of links é considerado spouse of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “spouse of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is spouse of links é considerado spouse of holds reversed se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “spouse of is in” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “symmetric is on” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o subject não é o object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated, is spouse of is in, symmetric is on, e subject não é object, então true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Um is spouse of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", unido a object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Um is spouse of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", unido a subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Um is spouse of links: is spouse of from is spouse of links reversed count é o número de is spouse of links do is spouse of links que são spouse of holds reversed.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is spouse of links cujo reverse pair key é pair key e is spouse of holds reversed é true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Um is spouse of links é considerado um spouse of holds se pelo menos uma das seguintes é verdadeira: o indicador “spouse of stated here” está ativado ou o is spouse of from is spouse of links reversed count é maior que 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is spouse of links é considerado um spouse of holds se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “spouse of stated here” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o is spouse of from is spouse of links reversed count é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is spouse of stated here ou is spouse of from is spouse of links reversed count é maior que 0, então true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Um is spouse of links é considerado spouse of is concluded se tudo o que segue é verdadeiro: o indicador “spouse of holds” está ativado e o indicador “stated” não está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is spouse of links é considerado spouse of is concluded se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “spouse of holds” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” não está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is spouse of holds e não is stated, então true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Um is spouse of links: subject label é o name do subject vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O name do subject vinculado"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Um is spouse of links: object label é o name do object vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O name do object vinculado"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Um is spouse of links é considerado um spouse of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is spouse of links é considerado um spouse of is stated and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “spouse of is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated e is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "O campo “conclusion count” do is spouse of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “spouse of is concluded” está ativado;\n2. em todos os outros casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "O campo “conclusion count” do is spouse of links é determinado pela seguinte prioridade:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "o indicador “spouse of is concluded” está ativado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is spouse of is concluded, então 1, caso contrário 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "O campo “stated count” do is spouse of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “spouse of is stated and in” está ativado;\n2. em todos os outros casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "O campo “stated count” do is spouse of links é determinado pela seguinte prioridade:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "o indicador “spouse of is stated and in” está ativado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is spouse of is stated and in, então 1, caso contrário 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -82378,488 +83702,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Se is friend of is stated and in, então 1, caso contrário 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Um is spouse of links: name é calculado como o subject label, seguido de “ is spouse of ”, seguido de o object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", unido a object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Um is spouse of links: is spouse of is in é verdadeiro quando o reasoning vinculado é um spouse of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O is spouse of is in do reasoning vinculado"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Um is spouse of links é considerado um spouse of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is spouse of links é considerado um spouse of stated here se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “spouse of is in” está ativado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated e is spouse of is in, então true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Um is spouse of links: symmetric is on é verdadeiro quando o reasoning vinculado é on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O symmetric is on do reasoning vinculado"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Um is spouse of links é considerado spouse of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “spouse of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is spouse of links é considerado spouse of holds reversed se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “spouse of is in” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “symmetric is on” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o subject não é o object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated, is spouse of is in, symmetric is on, e subject não é object, então true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is spouse of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is spouse of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Um is spouse of links: is spouse of from is spouse of links reversed count é o número de is spouse of links do is spouse of links que são spouse of holds reversed.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Contagem de is spouse of links cujo reverse pair key é pair key e is spouse of holds reversed é true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Um is spouse of links é considerado um spouse of holds se pelo menos uma das seguintes é verdadeira: o indicador “spouse of stated here” está ativado ou o is spouse of from is spouse of links reversed count é maior que 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is spouse of links é considerado um spouse of holds se pelo menos um dos seguintes for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “spouse of stated here” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o is spouse of from is spouse of links reversed count é maior que 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is spouse of stated here ou is spouse of from is spouse of links reversed count é maior que 0, então true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Um is spouse of links é considerado spouse of is concluded se tudo o que segue é verdadeiro: o indicador “spouse of holds” está ativado e o indicador “stated” não está ativado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is spouse of links é considerado spouse of is concluded se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “spouse of holds” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” não está ativado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is spouse of holds e não is stated, então true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Um is spouse of links: subject label é o name do subject vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O name do subject vinculado"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Um is spouse of links: object label é o name do object vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O name do object vinculado"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Um is spouse of links é considerado um spouse of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is spouse of links é considerado um spouse of is stated and in se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “spouse of is in” está ativado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated e is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "O campo “conclusion count” do is spouse of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “spouse of is concluded” está ativado;\n2. em todos os outros casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "O campo “conclusion count” do is spouse of links é determinado pela seguinte prioridade:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "o indicador “spouse of is concluded” está ativado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is spouse of is concluded, então 1, caso contrário 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "O campo “stated count” do is spouse of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “spouse of is stated and in” está ativado;\n2. em todos os outros casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "O campo “stated count” do is spouse of links é determinado pela seguinte prioridade:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "o indicador “spouse of is stated and in” está ativado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is spouse of is stated and in, então 1, caso contrário 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -86603,9 +87445,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -87263,6 +88105,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is building и empty building count равно 0, то true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Individual: «is parent of as subject count» — это число записей «is parent of links» (individual), которые являются «parent of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is parent of links», у которых subject равно individual ID и is parent of holds равно true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -87289,11 +88157,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Число «is sibling of links», у которых subject равно individual ID и is sibling of holds равно true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Individual: «is spouse of as subject count» — это число записей «is spouse of links» (individual), которые являются «spouse of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is spouse of links», у которых subject равно individual ID и is spouse of holds равно true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is sibling of as subject count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение.",
+        "rule": "Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение.",
         "mechanical": false,
         "refs": [
           {
@@ -87303,8 +88197,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -87339,7 +88243,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is parent of as subject count больше 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is sibling of as subject count больше 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is spouse of as subject count больше 0"
                     },
                     {
                       "kind": "leaf",
@@ -87359,7 +88271,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on и is sibling of as subject count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
+        "plain": "Domain range is on и is parent of as subject count больше 0, is sibling of as subject count больше 0, is spouse of as subject count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -88724,6 +89636,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Если is child of is stated and in, то 1, иначе 0 плюс если is parent of is stated and in, то 1, иначе 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Is spouse of links: «name» вычисляется как subject label, затем « is spouse of », затем object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \", соединено с object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Is spouse of links: «is spouse of is in» истинно, когда связанный «reasoning» является «spouse of is in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Is spouse of is in связанного «reasoning»"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Is spouse of links считается «spouse of stated here», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links считается «spouse of stated here», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «spouse of is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is stated и is spouse of is in, то true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Is spouse of links: «symmetric is on» истинно, когда связанный «reasoning» является «on».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Symmetric is on связанного «reasoning»"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Is spouse of links считается «spouse of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «spouse of is in» установлен; признак «symmetric is on» установлен; и subject не равно object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links считается «spouse of holds reversed», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «spouse of is in» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «symmetric is on» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject не равно object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is stated, is spouse of is in, symmetric is on, и subject не равно object, то true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Is spouse of links: «pair key» вычисляется как subject, затем «|», затем object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\", соединено с object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Is spouse of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\", соединено с subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Is spouse of links: «is spouse of from is spouse of links reversed count» — это число записей «is spouse of links» (is spouse of links), которые являются «spouse of holds reversed».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is spouse of links», у которых reverse pair key равно pair key и is spouse of holds reversed равно true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Is spouse of links считается «spouse of holds», если выполняется хотя бы одно из следующего: признак «spouse of stated here» установлен или is spouse of from is spouse of links reversed count больше 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links считается «spouse of holds», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «spouse of stated here» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is spouse of from is spouse of links reversed count больше 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is spouse of stated here или is spouse of from is spouse of links reversed count больше 0, то true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Is spouse of links считается «spouse of is concluded», если выполняется всё следующее: признак «spouse of holds» установлен и признак «stated» не установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links считается «spouse of is concluded», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «spouse of holds» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» не установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is spouse of holds и не is stated, то true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Is spouse of links: «subject label» — это «name» связанного «subject».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name связанного «subject»"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Is spouse of links: «object label» — это «name» связанного «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name связанного «object»"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Is spouse of links считается «spouse of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links считается «spouse of is stated and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «spouse of is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated и is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Поле «conclusion count» (Is spouse of links) определяется по следующему приоритету:\n1. 1, если признак «spouse of is concluded» установлен;\n2. во всех остальных случаях — 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Поле «conclusion count» (Is spouse of links) определяется по следующему приоритету:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "признак «spouse of is concluded» установлен"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Если is spouse of is concluded, то 1, иначе 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Поле «stated count» (Is spouse of links) определяется по следующему приоритету:\n1. 1, если признак «spouse of is stated and in» установлен;\n2. во всех остальных случаях — 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Поле «stated count» (Is spouse of links) определяется по следующему приоритету:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "признак «spouse of is stated and in» установлен"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Если is spouse of is stated and in, то 1, иначе 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -89542,488 +90936,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Если is friend of is stated and in, то 1, иначе 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Is spouse of links: «name» вычисляется как subject label, затем « is spouse of », затем object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \", соединено с object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Is spouse of links: «is spouse of is in» истинно, когда связанный «reasoning» является «spouse of is in».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Is spouse of is in связанного «reasoning»"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Is spouse of links считается «spouse of stated here», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links считается «spouse of stated here», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «spouse of is in» установлен"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is stated и is spouse of is in, то true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Is spouse of links: «symmetric is on» истинно, когда связанный «reasoning» является «on».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Symmetric is on связанного «reasoning»"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Is spouse of links считается «spouse of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «spouse of is in» установлен; признак «symmetric is on» установлен; и subject не равно object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links считается «spouse of holds reversed», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «spouse of is in» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «symmetric is on» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject не равно object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is stated, is spouse of is in, symmetric is on, и subject не равно object, то true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is spouse of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is spouse of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Is spouse of links: «is spouse of from is spouse of links reversed count» — это число записей «is spouse of links» (is spouse of links), которые являются «spouse of holds reversed».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Число «is spouse of links», у которых reverse pair key равно pair key и is spouse of holds reversed равно true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Is spouse of links считается «spouse of holds», если выполняется хотя бы одно из следующего: признак «spouse of stated here» установлен или is spouse of from is spouse of links reversed count больше 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links считается «spouse of holds», если выполняется хотя бы одно из следующего:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «spouse of stated here» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is spouse of from is spouse of links reversed count больше 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is spouse of stated here или is spouse of from is spouse of links reversed count больше 0, то true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Is spouse of links считается «spouse of is concluded», если выполняется всё следующее: признак «spouse of holds» установлен и признак «stated» не установлен.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links считается «spouse of is concluded», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «spouse of holds» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» не установлен"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is spouse of holds и не is stated, то true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Is spouse of links: «subject label» — это «name» связанного «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name связанного «subject»"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Is spouse of links: «object label» — это «name» связанного «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name связанного «object»"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Is spouse of links считается «spouse of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links считается «spouse of is stated and in», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «spouse of is in» установлен"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated и is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Поле «conclusion count» (Is spouse of links) определяется по следующему приоритету:\n1. 1, если признак «spouse of is concluded» установлен;\n2. во всех остальных случаях — 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Поле «conclusion count» (Is spouse of links) определяется по следующему приоритету:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "признак «spouse of is concluded» установлен"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Если is spouse of is concluded, то 1, иначе 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Поле «stated count» (Is spouse of links) определяется по следующему приоритету:\n1. 1, если признак «spouse of is stated and in» установлен;\n2. во всех остальных случаях — 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Поле «stated count» (Is spouse of links) определяется по следующему приоритету:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "признак «spouse of is stated and in» установлен"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Если is spouse of is stated and in, то 1, иначе 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -93767,9 +94679,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -94427,6 +95339,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is building ve empty building count, 0 değerine eşit ise true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "“individual” kaydının “is parent of as subject count” alanı, “individual” kaydıyla ilişkili, “parent of holds” olan “is parent of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject değeri individual ID ve is parent of holds değeri true() olan is parent of links kayıtlarının sayısı"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -94453,11 +95391,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject değeri individual ID ve is sibling of holds değeri true() olan is sibling of links kayıtlarının sayısı"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "“individual” kaydının “is spouse of as subject count” alanı, “individual” kaydıyla ilişkili, “spouse of holds” olan “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject değeri individual ID ve is spouse of holds değeri true() olan is spouse of links kayıtlarının sayısı"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "“individual” kaydı, “domain range is on” bayrağı etkin ve (“is sibling of as subject count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır.",
+        "rule": "“individual” kaydı, “domain range is on” bayrağı etkin ve (“is parent of as subject count” alanı 0 değerinden büyük; “is sibling of as subject count” alanı 0 değerinden büyük; “is spouse of as subject count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -94467,8 +95431,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -94503,7 +95477,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "“is parent of as subject count” alanı 0 değerinden büyük"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "“is sibling of as subject count” alanı 0 değerinden büyük"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“is spouse of as subject count” alanı 0 değerinden büyük"
                     },
                     {
                       "kind": "leaf",
@@ -94523,7 +95505,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on ve (is sibling of as subject count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
+        "plain": "Domain range is on ve (is parent of as subject count, 0 değerinden büyük; is sibling of as subject count, 0 değerinden büyük; is spouse of as subject count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -95888,6 +96870,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Is child of is stated and in ise 1, aksi takdirde 0 artı is parent of is stated and in ise 1, aksi takdirde 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydının “name” alanı, “subject label” alanı, ardından “ is spouse of ”, ardından “object label” alanı olarak hesaplanır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is spouse of \" ve ardından object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "“is spouse of links” kaydının “is spouse of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “spouse of is in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının is spouse of is in değeri"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of stated here” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of stated here” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated ve is spouse of is in ise true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "“is spouse of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının symmetric is on değeri"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydı, “stated” bayrağı etkin, “spouse of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “spouse of holds reversed” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of holds reversed” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of is in” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“symmetric is on” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“subject” alanı “object” alanı değerine eşit değil"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated; is spouse of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject, \"|\" ve ardından object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object, \"|\" ve ardından subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "“is spouse of links” kaydının “is spouse of from is spouse of links reversed count” alanı, “is spouse of links” kaydıyla ilişkili, “spouse of holds reversed” olan “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Reverse pair key değeri pair key ve is spouse of holds reversed değeri true() olan is spouse of links kayıtlarının sayısı"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydı, “spouse of stated here” bayrağı etkin veya “is spouse of from is spouse of links reversed count” alanı 0 değerinden büyük ise “spouse of holds” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydı, aşağıdakilerden en az biri sağlanıyor ise “spouse of holds” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of stated here” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“is spouse of from is spouse of links reversed count” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is spouse of stated here veya is spouse of from is spouse of links reversed count, 0 değerinden büyük ise true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydı, “spouse of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “spouse of is concluded” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of is concluded” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of holds” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin değil"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is spouse of holds ve (is stated) koşulu sağlanmıyor ise true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "“is spouse of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı subject kaydının name değeri"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "“is spouse of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı object kaydının name değeri"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of is stated and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of is stated and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“spouse of is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated ve is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “spouse of is concluded” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“spouse of is concluded” bayrağı etkin"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is spouse of is concluded ise 1, aksi takdirde 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "“is spouse of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “spouse of is stated and in” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is spouse of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“spouse of is stated and in” bayrağı etkin"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is spouse of is stated and in ise 1, aksi takdirde 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -96706,488 +98170,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Is friend of is stated and in ise 1, aksi takdirde 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “name” alanı, “subject label” alanı, ardından “ is spouse of ”, ardından “object label” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is spouse of \" ve ardından object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "“is spouse of links” kaydının “is spouse of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “spouse of is in” ise doğrudur.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı reasoning kaydının is spouse of is in değeri"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of stated here” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of stated here” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of is in” bayrağı etkin"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated ve is spouse of is in ise true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "“is spouse of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı reasoning kaydının symmetric is on değeri"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydı, “stated” bayrağı etkin, “spouse of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “spouse of holds reversed” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of holds reversed” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of is in” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“symmetric is on” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“subject” alanı “object” alanı değerine eşit değil"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated; is spouse of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "“is spouse of links” kaydının “is spouse of from is spouse of links reversed count” alanı, “is spouse of links” kaydıyla ilişkili, “spouse of holds reversed” olan “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Reverse pair key değeri pair key ve is spouse of holds reversed değeri true() olan is spouse of links kayıtlarının sayısı"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydı, “spouse of stated here” bayrağı etkin veya “is spouse of from is spouse of links reversed count” alanı 0 değerinden büyük ise “spouse of holds” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydı, aşağıdakilerden en az biri sağlanıyor ise “spouse of holds” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of stated here” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“is spouse of from is spouse of links reversed count” alanı 0 değerinden büyük"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is spouse of stated here veya is spouse of from is spouse of links reversed count, 0 değerinden büyük ise true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydı, “spouse of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “spouse of is concluded” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of is concluded” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of holds” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin değil"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is spouse of holds ve (is stated) koşulu sağlanmıyor ise true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "“is spouse of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı subject kaydının name değeri"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "“is spouse of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı object kaydının name değeri"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of is stated and in” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “spouse of is stated and in” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“spouse of is in” bayrağı etkin"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated ve is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “spouse of is concluded” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“spouse of is concluded” bayrağı etkin"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is spouse of is concluded ise 1, aksi takdirde 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “spouse of is stated and in” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is spouse of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“spouse of is stated and in” bayrağı etkin"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is spouse of is stated and in ise 1, aksi takdirde 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -100931,9 +101913,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -101591,6 +102573,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is building và empty building count bằng 0 thì true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Trường “is parent of as subject count” của mỗi individual là số lượng is parent of links liên quan đến individual đó, chỉ tính các bản ghi là “parent of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is parent of links có subject là individual ID và is parent of holds là true()"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -101617,11 +102625,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Số lượng is sibling of links có subject là individual ID và is sibling of holds là true()"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Trường “is spouse of as subject count” của mỗi individual là số lượng is spouse of links liên quan đến individual đó, chỉ tính các bản ghi là “spouse of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is spouse of links có subject là individual ID và is spouse of holds là true()"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is sibling of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị.",
+        "rule": "Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị.",
         "mechanical": false,
         "refs": [
           {
@@ -101631,8 +102665,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -101667,7 +102711,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is parent of as subject count lớn hơn 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is sibling of as subject count lớn hơn 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is spouse of as subject count lớn hơn 0"
                     },
                     {
                       "kind": "leaf",
@@ -101687,7 +102739,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on và is sibling of as subject count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
+        "plain": "Domain range is on và is parent of as subject count lớn hơn 0, is sibling of as subject count lớn hơn 0, is spouse of as subject count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -103052,6 +104104,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Nếu is child of is stated and in thì 1, nếu không thì 0 cộng nếu is parent of is stated and in thì 1, nếu không thì 0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi is spouse of links được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label nối với \" is spouse of \" nối với object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "Trường “is spouse of is in” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Is spouse of is in của bản ghi liên kết qua reasoning"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "Mỗi is spouse of links được coi là “spouse of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is spouse of links được coi là “spouse of stated here” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “spouse of is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is stated và is spouse of is in thì true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Trường “symmetric is on” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Symmetric is on của bản ghi liên kết qua reasoning"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Mỗi is spouse of links được coi là “spouse of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse of is in” được bật, cờ “symmetric is on” được bật và subject khác object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is spouse of links được coi là “spouse of holds reversed” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “spouse of is in” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “symmetric is on” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject khác object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is stated, is spouse of is in, symmetric is on và subject khác object thì true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "Trường “pair key” của mỗi is spouse of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject nối với \"|\" nối với object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "Trường “reverse pair key” của mỗi is spouse of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object nối với \"|\" nối với subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Trường “is spouse of from is spouse of links reversed count” của mỗi is spouse of links là số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is spouse of links có reverse pair key là pair key và is spouse of holds reversed là true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "Mỗi is spouse of links được coi là “spouse of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “spouse of stated here” được bật hoặc is spouse of from is spouse of links reversed count lớn hơn 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is spouse of links được coi là “spouse of holds” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “spouse of stated here” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is spouse of from is spouse of links reversed count lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is spouse of stated here hoặc is spouse of from is spouse of links reversed count lớn hơn 0 thì true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "Mỗi is spouse of links được coi là “spouse of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “spouse of holds” được bật và cờ “stated” không được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is spouse of links được coi là “spouse of is concluded” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “spouse of holds” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” không được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is spouse of holds và không phải is stated thì true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Trường “subject label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “subject”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name của bản ghi liên kết qua subject"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Trường “object label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “object”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name của bản ghi liên kết qua object"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Mỗi is spouse of links được coi là “spouse of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is spouse of links được coi là “spouse of is stated and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “spouse of is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated và is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Trường “conclusion count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “spouse of is concluded” được bật;\n2. trong mọi trường hợp còn lại, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Trường “conclusion count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "cờ “spouse of is concluded” được bật"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Nếu is spouse of is concluded thì 1, nếu không thì 0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Trường “stated count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “spouse of is stated and in” được bật;\n2. trong mọi trường hợp còn lại, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Trường “stated count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "cờ “spouse of is stated and in” được bật"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Nếu is spouse of is stated and in thì 1, nếu không thì 0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -103870,488 +105404,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Nếu is friend of is stated and in thì 1, nếu không thì 0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Trường “name” của mỗi is spouse of links được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label nối với \" is spouse of \" nối với object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "Trường “is spouse of is in” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Is spouse of is in của bản ghi liên kết qua reasoning"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "Mỗi is spouse of links được coi là “spouse of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is spouse of links được coi là “spouse of stated here” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “spouse of is in” được bật"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is stated và is spouse of is in thì true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Trường “symmetric is on” của mỗi is spouse of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Symmetric is on của bản ghi liên kết qua reasoning"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Mỗi is spouse of links được coi là “spouse of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse of is in” được bật, cờ “symmetric is on” được bật và subject khác object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is spouse of links được coi là “spouse of holds reversed” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “spouse of is in” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “symmetric is on” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject khác object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is stated, is spouse of is in, symmetric is on và subject khác object thì true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is spouse of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is spouse of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Trường “is spouse of from is spouse of links reversed count” của mỗi is spouse of links là số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Số lượng is spouse of links có reverse pair key là pair key và is spouse of holds reversed là true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "Mỗi is spouse of links được coi là “spouse of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “spouse of stated here” được bật hoặc is spouse of from is spouse of links reversed count lớn hơn 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is spouse of links được coi là “spouse of holds” nếu ít nhất một trong các điều kiện sau đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “spouse of stated here” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is spouse of from is spouse of links reversed count lớn hơn 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is spouse of stated here hoặc is spouse of from is spouse of links reversed count lớn hơn 0 thì true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "Mỗi is spouse of links được coi là “spouse of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “spouse of holds” được bật và cờ “stated” không được bật.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is spouse of links được coi là “spouse of is concluded” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “spouse of holds” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” không được bật"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is spouse of holds và không phải is stated thì true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Trường “subject label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “subject”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name của bản ghi liên kết qua subject"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Trường “object label” của mỗi is spouse of links là trường “name” của bản ghi liên kết qua trường “object”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name của bản ghi liên kết qua object"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Mỗi is spouse of links được coi là “spouse of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is spouse of links được coi là “spouse of is stated and in” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “spouse of is in” được bật"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated và is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Trường “conclusion count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “spouse of is concluded” được bật;\n2. trong mọi trường hợp còn lại, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Trường “conclusion count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "cờ “spouse of is concluded” được bật"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Nếu is spouse of is concluded thì 1, nếu không thì 0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Trường “stated count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “spouse of is stated and in” được bật;\n2. trong mọi trường hợp còn lại, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Trường “stated count” của mỗi is spouse of links được xác định theo thứ tự ưu tiên sau:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "cờ “spouse of is stated and in” được bật"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Nếu is spouse of is stated and in thì 1, nếu không thì 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -108095,9 +109147,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -108755,6 +109807,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is building且empty building count等于0,则true()"
       },
+      "Individuals.IsParentOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsParentOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individual的“is parent of as subject count”为 individual的“is parent of links”中是“Parent of Holds”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsParentOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "IsParentOfHolds",
+            "label": "is parent of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject为individual ID且is parent of holds为true()的“is parent of links”的数量"
+      },
       "Individuals.IsSiblingOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsSiblingOfAsSubjectCount",
@@ -108781,11 +109859,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject为individual ID且is sibling of holds为true()的“is sibling of links”的数量"
       },
+      "Individuals.IsSpouseOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsSpouseOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individual的“is spouse of as subject count”为 individual的“is spouse of links”中是“Spouse of Holds”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject为individual ID且is spouse of holds为true()的“is spouse of links”的数量"
+      },
       "Individuals.IsPersonByDomain": {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is sibling of as subject count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。",
+        "rule": "当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。",
         "mechanical": false,
         "refs": [
           {
@@ -108795,8 +109899,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
+            "field": "IsParentOfAsSubjectCount",
+            "label": "is parent of as subject count"
+          },
+          {
+            "table": "Individuals",
             "field": "IsSiblingOfAsSubjectCount",
             "label": "is sibling of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSpouseOfAsSubjectCount",
+            "label": "is spouse of as subject count"
           },
           {
             "table": "Individuals",
@@ -108831,7 +109945,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is parent of as subject count大于0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is sibling of as subject count大于0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is spouse of as subject count大于0"
                     },
                     {
                       "kind": "leaf",
@@ -108851,7 +109973,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on且is sibling of as subject count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
+        "plain": "Domain range is on且is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -110216,6 +111338,488 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "若is child of is stated and in,则1,否则0加若is parent of is stated and in,则1,否则0"
       },
+      "IsSpouseOfLinks.Name": {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "is spouse of links的“name”按 subject label,接着是“ is spouse of ”,接着是object label 计算。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label、\" is spouse of \",拼接object label"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsIn",
+        "kind": "lookup",
+        "rule": "is spouse of links的“is spouse of is in”在所关联的“reasoning”是“Spouse of is in”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的is spouse of is in"
+      },
+      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfStatedHere",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of Stated Here”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of Stated Here”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“spouse of is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is stated且is spouse of is in,则true()"
+      },
+      "IsSpouseOfLinks.SymmetricIsOn": {
+        "table": "IsSpouseOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "is spouse of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的symmetric is on"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHoldsReversed",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated”已设置、标志“spouse of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is spouse of links被视为“Spouse of Holds Reversed”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of Holds Reversed”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“spouse of is in”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“symmetric is on”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject不为object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is stated、is spouse of is in、symmetric is on,且subject不为object,则true()"
+      },
+      "IsSpouseOfLinks.PairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "is spouse of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject、\"|\",拼接object"
+      },
+      "IsSpouseOfLinks.ReversePairKey": {
+        "table": "IsSpouseOfLinks",
+        "field": "ReversePairKey",
+        "kind": "formula",
+        "rule": "is spouse of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null,
+        "plain": "Object、\"|\",拼接subject"
+      },
+      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "is spouse of links的“is spouse of from is spouse of links reversed count”为 is spouse of links的“is spouse of links”中是“Spouse of Holds Reversed”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "ReversePairKey",
+            "label": "reverse pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHoldsReversed",
+            "label": "is spouse of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Reverse pair key为pair key且is spouse of holds reversed为true()的“is spouse of links”的数量"
+      },
+      "IsSpouseOfLinks.IsSpouseOfHolds": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "kind": "formula",
+        "rule": "当以下至少一项成立:标志“spouse of stated here”已设置或is spouse of from is spouse of links reversed count大于0时,is spouse of links被视为“Spouse of Holds”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfStatedHere",
+            "label": "is spouse of stated here"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+            "label": "is spouse of from is spouse of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,is spouse of links被视为“Spouse of Holds”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“spouse of stated here”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is spouse of from is spouse of links reversed count大于0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is spouse of stated here或is spouse of from is spouse of links reversed count大于0,则true()"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“spouse of holds”已设置且标志“stated”未设置时,is spouse of links被视为“Spouse of is Concluded”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfHolds",
+            "label": "is spouse of holds"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of is Concluded”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“spouse of holds”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”未设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is spouse of holds且并非is stated,则true()"
+      },
+      "IsSpouseOfLinks.SubjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "is spouse of links的“subject label”是所关联的“subject”的“name”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“subject”的name"
+      },
+      "IsSpouseOfLinks.ObjectLabel": {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "is spouse of links的“object label”是所关联的“object”的“name”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“object”的name"
+      },
+      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of is Stated and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsIn",
+            "label": "is spouse of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of is Stated and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“spouse of is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated且is spouse of is in"
+      },
+      "IsSpouseOfLinks.ConclusionCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Is spouse of links的“conclusion count”按以下优先级确定:\n1. 当标志“spouse of is concluded”已设置时,取 1;\n2. 其余情况取 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsConcluded",
+            "label": "is spouse of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links的“conclusion count”按以下优先级确定:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "标志“spouse of is concluded”已设置"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "若is spouse of is concluded,则1,否则0"
+      },
+      "IsSpouseOfLinks.StatedCount": {
+        "table": "IsSpouseOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Is spouse of links的“stated count”按以下优先级确定:\n1. 当标志“spouse of is stated and in”已设置时,取 1;\n2. 其余情况取 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "IsSpouseOfIsStatedAndIn",
+            "label": "is spouse of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is spouse of links的“stated count”按以下优先级确定:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "标志“spouse of is stated and in”已设置"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "若is spouse of is stated and in,则1,否则0"
+      },
       "AttendsLinks.Name": {
         "table": "AttendsLinks",
         "field": "Name",
@@ -111034,488 +112638,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "若is friend of is stated and in,则1,否则0"
-      },
-      "IsSpouseOfLinks.Name": {
-        "table": "IsSpouseOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "is spouse of links的“name”按 subject label,接着是“ is spouse of ”,接着是object label 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label、\" is spouse of \",拼接object label"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsIn",
-        "kind": "lookup",
-        "rule": "is spouse of links的“is spouse of is in”在所关联的“reasoning”是“Spouse of is in”时为真。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“reasoning”的is spouse of is in"
-      },
-      "IsSpouseOfLinks.IsSpouseOfStatedHere": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfStatedHere",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of Stated Here”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of Stated Here”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“spouse of is in”已设置"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is stated且is spouse of is in,则true()"
-      },
-      "IsSpouseOfLinks.SymmetricIsOn": {
-        "table": "IsSpouseOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "is spouse of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“reasoning”的symmetric is on"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHoldsReversed": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHoldsReversed",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“stated”已设置、标志“spouse of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is spouse of links被视为“Spouse of Holds Reversed”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of Holds Reversed”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“spouse of is in”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“symmetric is on”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject不为object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is stated、is spouse of is in、symmetric is on,且subject不为object,则true()"
-      },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is spouse of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is spouse of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
-      "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "is spouse of links的“is spouse of from is spouse of links reversed count”为 is spouse of links的“is spouse of links”中是“Spouse of Holds Reversed”的数量。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHoldsReversed",
-            "label": "is spouse of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Reverse pair key为pair key且is spouse of holds reversed为true()的“is spouse of links”的数量"
-      },
-      "IsSpouseOfLinks.IsSpouseOfHolds": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfHolds",
-        "kind": "formula",
-        "rule": "当以下至少一项成立:标志“spouse of stated here”已设置或is spouse of from is spouse of links reversed count大于0时,is spouse of links被视为“Spouse of Holds”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfStatedHere",
-            "label": "is spouse of stated here"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
-            "label": "is spouse of from is spouse of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下任一成立时,is spouse of links被视为“Spouse of Holds”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“spouse of stated here”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is spouse of from is spouse of links reversed count大于0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is spouse of stated here或is spouse of from is spouse of links reversed count大于0,则true()"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsConcluded": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsConcluded",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“spouse of holds”已设置且标志“stated”未设置时,is spouse of links被视为“Spouse of is Concluded”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfHolds",
-            "label": "is spouse of holds"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of is Concluded”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“spouse of holds”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”未设置"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is spouse of holds且并非is stated,则true()"
-      },
-      "IsSpouseOfLinks.SubjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "is spouse of links的“subject label”是所关联的“subject”的“name”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“subject”的name"
-      },
-      "IsSpouseOfLinks.ObjectLabel": {
-        "table": "IsSpouseOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "is spouse of links的“object label”是所关联的“object”的“name”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“object”的name"
-      },
-      "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn": {
-        "table": "IsSpouseOfLinks",
-        "field": "IsSpouseOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时,is spouse of links被视为“Spouse of is Stated and in”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsIn",
-            "label": "is spouse of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is spouse of links被视为“Spouse of is Stated and in”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“spouse of is in”已设置"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated且is spouse of is in"
-      },
-      "IsSpouseOfLinks.ConclusionCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Is spouse of links的“conclusion count”按以下优先级确定:\n1. 当标志“spouse of is concluded”已设置时,取 1;\n2. 其余情况取 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsConcluded",
-            "label": "is spouse of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links的“conclusion count”按以下优先级确定:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "标志“spouse of is concluded”已设置"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "若is spouse of is concluded,则1,否则0"
-      },
-      "IsSpouseOfLinks.StatedCount": {
-        "table": "IsSpouseOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Is spouse of links的“stated count”按以下优先级确定:\n1. 当标志“spouse of is stated and in”已设置时,取 1;\n2. 其余情况取 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "IsSpouseOfIsStatedAndIn",
-            "label": "is spouse of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is spouse of links的“stated count”按以下优先级确定:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "标志“spouse of is stated and in”已设置"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "若is spouse of is stated and in,则1,否则0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -115259,9 +116381,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
       "IsFriendOfLinks": "is friend of links",
-      "IsSpouseOfLinks": "is spouse of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -115281,4 +116403,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "a4c4257e9bc8fccf" };
+}, stamp: "ed072d5fd19123a9" };

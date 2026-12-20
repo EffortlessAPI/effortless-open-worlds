@@ -18,6 +18,7 @@
       {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#", "JsonValue": null, "Name": "model_namespace"},
       {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns", "JsonValue": null, "Name": "model_iri"},
       {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "towns", "JsonValue": null, "Name": "model_prefix"},
+      {"MetaKey": "type-namespaces", "ValueType": "object", "StringValue": null, "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}}", "Name": "type-namespaces"},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note"},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Portraits are drawn by the app from each town's own description of its people and places.", "JsonValue": null, "Name": "image_credit"},
       {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"ClassDefinitions\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
@@ -138,7 +139,7 @@
     "Description": "is parent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {"name": "isParentOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
     "data": [
@@ -161,7 +162,7 @@
     "Description": "is spouse of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {"name": "isSpouseOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
     "data": [
