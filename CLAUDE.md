@@ -895,7 +895,9 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 - **`tools/build.sh` fails when the build could not be run, and a session's shell needs `dotnet` on its PATH** (2026-12-19). The `effortless` command
   is a .NET program; from a session's shell it died with "Failed to run CLI: Error: spawn dotnet ENOENT" before its first step, and the script said
   "built" and exited 0, because it read only the CLI's "FAILED: <step>" lines. It keeps the command's exit now and prints the log's last lines. Before
-  a build from a session: `export PATH="/usr/local/share/dotnet:$PATH"` (and node's and Postgres.app's folders).
+  a build from a session: `export PATH="/usr/local/share/dotnet:$PATH"` (and node's and Postgres.app's folders). The tests need the `python3` of
+  `/usr/local/bin` first on the PATH: it has `psycopg2`, `rdflib` and `owlrl`; `/usr/bin`'s has no `psycopg2` (Compare the engines fails with
+  "No module named 'psycopg2'") and Homebrew's has no `rdflib`.
   `node --test testing/app/build-says-when-it-did-not-run.test.mjs`.
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
