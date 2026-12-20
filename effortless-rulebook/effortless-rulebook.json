@@ -5543,7 +5543,33 @@
       { "TownTextId": "tree-lineage-ancestors", "Text": "Ancestors:", "Name": "tree-lineage-ancestors" },
       { "TownTextId": "tree-lineage-grandparents", "Text": "Grandparents:", "Name": "tree-lineage-grandparents" },
       { "TownTextId": "tree-lineage-descendants", "Text": "Descendants:", "Name": "tree-lineage-descendants" },
-      { "TownTextId": "tree-lineage-none", "Text": "none the world knows of", "Name": "tree-lineage-none" }
+      { "TownTextId": "tree-lineage-none", "Text": "none the world knows of", "Name": "tree-lineage-none" },
+      { "TownTextId": "hall-title", "Text": "Town Hall", "Name": "hall-title" },
+      { "TownTextId": "hall-lede", "Text": "A town's government drawn from the world's facts: the council in its chamber, the candidates on the results board with the world's own count of their votes, the town's notices, and the square with its wards, its residents and its businesses. Who is a council member, who is a candidate, each count, who is elected, who represents each resident and which business a regulation applies to are the world's conclusions. Drag somebody onto a candidate to cast their vote.", "Name": "hall-lede" },
+      { "TownTextId": "hall-none", "Text": "{world} has no town hall: nothing in it is stated or concluded to be a {capitol}, a {councillor}, a {candidate}, a {resident}, a {business} or a {regulation}. Everything it holds is carried, and listed at the side.", "Name": "hall-none" },
+      { "TownTextId": "hall-carried", "Text": "Not drawn here", "Name": "hall-carried" },
+      { "TownTextId": "hall-carried-title", "Text": "The Town Hall has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.", "Name": "hall-carried-title" },
+      { "TownTextId": "hall-carried-item", "Text": "{name}: the Town Hall has no drawing for this. Click to see its card.", "Name": "hall-carried-item" },
+      { "TownTextId": "hall-carried-kinds", "Text": "Carried facts", "Name": "hall-carried-kinds" },
+      { "TownTextId": "hall-carried-kinds-title", "Text": "Kinds of fact this world says that the Town Hall does not draw: kept, and shown by the other visualizers.", "Name": "hall-carried-kinds-title" },
+      { "TownTextId": "hall-chamber", "Text": "COUNCIL CHAMBER", "Name": "hall-chamber" },
+      { "TownTextId": "hall-mayor", "Text": "Mayor", "Name": "hall-mayor" },
+      { "TownTextId": "hall-results", "Text": "ELECTION RESULTS", "Name": "hall-results" },
+      { "TownTextId": "hall-elected", "Text": "ELECTED", "Name": "hall-elected" },
+      { "TownTextId": "hall-threshold", "Text": "{n} to be elected", "Name": "hall-threshold" },
+      { "TownTextId": "hall-no-count", "Text": "no count", "Name": "hall-no-count" },
+      { "TownTextId": "hall-ballot", "Text": "BALLOT", "Name": "hall-ballot" },
+      { "TownTextId": "hall-notices", "Text": "TOWN NOTICES", "Name": "hall-notices" },
+      { "TownTextId": "hall-in-force", "Text": "IN FORCE", "Name": "hall-in-force" },
+      { "TownTextId": "hall-from", "Text": "FROM {time}", "Name": "hall-from" },
+      { "TownTextId": "hall-applies", "Text": "applies in {wards}", "Name": "hall-applies" },
+      { "TownTextId": "hall-ward-councillor", "Text": "Councillor: {name}", "Name": "hall-ward-councillor" },
+      { "TownTextId": "hall-ward-no-councillor", "Text": "no councillor known", "Name": "hall-ward-no-councillor" },
+      { "TownTextId": "hall-represented", "Text": "represented by {name}", "Name": "hall-represented" },
+      { "TownTextId": "hall-vote-for", "Text": "votes for {name}", "Name": "hall-vote-for" },
+      { "TownTextId": "hall-drop", "Text": "{voter} votes for {candidate}", "Name": "hall-drop" },
+      { "TownTextId": "hall-drop-self", "Text": "Nobody votes for themselves", "Name": "hall-drop-self" },
+      { "TownTextId": "hall-clock", "Text": "The town's own clock: {time}", "Name": "hall-clock" }
     ]
   },
   "Engines": {
@@ -5708,7 +5734,9 @@
       { "TownTemplateId": "brake-job", "Label": "A Brake Job", "Description": "No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.", "File": "brake-job.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 9, "WorldType": "Process", "Name": "A Brake Job" },
       { "TownTemplateId": "family-fair", "Label": "Family Fair", "Description": "A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.", "File": "family-fair.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 10, "WorldType": "Town", "Name": "Family Fair" },
       { "TownTemplateId": "valley-line", "Label": "The Valley Line", "Description": "A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.", "File": "valley-line.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 11, "WorldType": "Town", "Name": "The Valley Line" },
-      { "TownTemplateId": "corner-kitchen", "Label": "The Corner Kitchen", "Description": "A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.", "File": "corner-kitchen.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 12, "WorldType": "Town", "Name": "The Corner Kitchen" }
+      { "TownTemplateId": "corner-kitchen", "Label": "The Corner Kitchen", "Description": "A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.", "File": "corner-kitchen.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 12, "WorldType": "Town", "Name": "The Corner Kitchen" },
+      { "TownTemplateId": "linden-family", "Label": "The Linden Family", "Description": "Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town's conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.", "File": "linden-family.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 13, "WorldType": "Town", "Name": "The Linden Family" },
+      { "TownTemplateId": "town-hall", "Label": "Town Hall", "Description": "Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.", "File": "town-hall.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 14, "WorldType": "Town", "Name": "Town Hall" }
     ]
   },
   "RulebookVersions": {
