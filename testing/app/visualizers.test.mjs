@@ -18,7 +18,7 @@ test('the default town: Street and Board can show it, each with its page, hostin
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow'], 'the hosted app shows no type of world yet, so it is no tab of a town');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen'], 'the hosted app shows no type of world yet, so it is no tab of a town');
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
     assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/v2/street/', 'in-page', true]);
     assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/v2/board/', 'in-page', true]);
@@ -32,7 +32,7 @@ test('the first stop has the tabs; Board shows the board in the left frame, the 
   const page = await openPage('http://127.0.0.1:43962/v2/?stop=street');
   try {
     await page.until(`document.querySelectorAll('#visualizer-tabs button').length === 4`, 'the tabs');
-    assert.equal(await page.run(`[...document.querySelectorAll('#visualizer-tabs button')].map((b) => b.textContent).join()`), 'Street,Board,Garage,Workflow');
+    assert.equal(await page.run(`[...document.querySelectorAll('#visualizer-tabs button')].map((b) => b.textContent).join()`), 'Street,Board,Garage,Workflow,Fair,Railway,Kitchen');
     assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Street', 'the first is selected');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/street\//);
     await page.run(`document.querySelector('#visualizer-tabs button[data-visualizer=Board]').click()`);

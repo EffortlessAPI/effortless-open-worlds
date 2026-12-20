@@ -21,7 +21,9 @@ test('plan.js and the widgets name no term of the town as a string', () => {
   const files = [path.join(STREET, 'plan.js'), path.join(STREET, 'street.js'), ...fs.readdirSync(path.join(STREET, 'widgets')).filter((f) => f.endsWith('.js')).map((f) => path.join(STREET, 'widgets', f))];
   const found = [];
   for (const file of files) fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
-    const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');      // a comment says words; only code is held to this
+    // A comment says words; only code is held to this. Nor is a widget's own id, where the code asks the catalog for that widget's role
+    // (term('Ride', 'bigStudent') names the Street's Ride widget, not a class Ride a world may have).
+    const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '').replace(/\bterm\((['"])\w+\1/g, 'term(');
     for (const term of terms) if (new RegExp(`(['"\`])${term}\\1`).test(code)) found.push(`${path.basename(file)}:${i + 1} ${term}`);
   });
   assert.deepEqual(found, [], 'a term of the town is the catalog\'s to name');

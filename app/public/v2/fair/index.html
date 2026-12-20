@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Fair</title>
+<link rel="stylesheet" href="fair.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Fair, a visualizer of a world of type Town: a fairground on a green drawn from the world's own answer (GET /api/town). Which classes and kinds of
+     fact it draws are the catalog's (GET /api/visualizers/Fair: its widgets and the terms each binds); plan.js works out where each thing is from the
+     facts that hold, and fair.js draws it and keeps it moving: the wheel turns, the coaster runs its loop, the carousel spins. It states nothing, except
+     when somebody is dragged onto a ride, onto a stand, or back onto the green. Every word it shows is a TownTexts row (fair-*). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- What the world holds that the Fair has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns fair-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <svg id="fair" role="img" aria-label="The fair: its rides and the people on them, its stands and their lines, and the green" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</main>
+<script type="module" src="fair.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "format": "effortless-town/1",
+  "type": "Town",
+  "id": "family-fair",
+  "name": "Family Fair",
+  "description": "A fair on the green for one afternoon: the Big Wheel, the Comet roller coaster and a merry-go-round, Dot's Dogs and the Cloud Nine candy cart, and the Quill family going from ride to ride. Only what each of them is and who is on what is stated: that the Comet is a ride, who a ride carries, who is with whom, who is watching which ride and which ride is busy are the town's own conclusions.",
+  "source": "The fair, its rides, its stands, the family and their pictures are invented for this project; nothing is taken from any other work. The pictures of the rides and the stands are standard Unicode emoji.",
+  "classes": [
+    { "id": "Ride", "label": "Ride" },
+    { "id": "FerrisWheel", "label": "Ferris wheel", "subClassOf": "Ride" },
+    { "id": "RollerCoaster", "label": "Roller coaster", "subClassOf": "Ride" },
+    { "id": "Carousel", "label": "Carousel", "subClassOf": "Ride" },
+    { "id": "Vendor", "label": "Vendor" },
+    { "id": "HotDogStand", "label": "Hot dog stand", "subClassOf": "Vendor" },
+    { "id": "CottonCandyCart", "label": "Cotton candy cart", "subClassOf": "Vendor" }
+  ],
+  "properties": [
+    { "id": "isRiding", "label": "is riding", "kind": "link", "domain": "Person" },
+    { "id": "isRiddenBy", "label": "is ridden by", "kind": "link" },
+    { "id": "isQueuingFor", "label": "is queuing for", "kind": "link", "domain": "Person" },
+    { "id": "boughtFrom", "label": "bought from", "kind": "link", "domain": "Person" },
+    { "id": "isWith", "label": "is with", "kind": "link", "symmetric": true, "domain": "Person" },
+    { "id": "isWatching", "label": "is watching", "kind": "link" },
+    { "id": "minHeight", "label": "minimum height (cm)", "kind": "value", "datatype": "integer", "single": true },
+    { "id": "heightCm", "label": "height (cm)", "kind": "value", "datatype": "integer", "single": true, "domain": "Person" }
+  ],
+  "axioms": [
+    { "id": "inverse:isRiding", "kind": "inverse", "property": "isRiding", "first": "isRiddenBy" },
+    { "id": "inverse:isRiddenBy", "kind": "inverse", "property": "isRiddenBy", "first": "isRiding" },
+    { "id": "chain:isWatching", "kind": "chain", "property": "isWatching", "first": "isWith", "second": "isRiding" }
+  ],
+  "definitions": [
+    { "ClassDefinitionId": "BusyRide", "Label": "Busy ride", "Meaning": "A ride at least two people are riding.", "IntersectionOf": "Ride", "OnProperty": "isRiding", "OnInverse": true, "MinCount": 2, "SortOrder": 40 },
+    { "ClassDefinitionId": "ThrillSeeker", "Label": "Thrill seeker", "Meaning": "Somebody riding a roller coaster.", "OnProperty": "isRiding", "SomeValuesFrom": "RollerCoaster", "SortOrder": 41 }
+  ],
+  "individuals": [
+    { "id": "BigWheel", "label": "Big Wheel", "name": "The Big Wheel", "portrait": { "emoji": "🎡" } },
+    { "id": "Comet", "label": "The Comet", "name": "The Comet", "portrait": { "emoji": "🎢" } },
+    { "id": "MerryGoRound", "label": "Merry-go-round", "name": "The merry-go-round", "portrait": { "emoji": "🎠" } },
+    { "id": "DotsDogs", "label": "Dot's Dogs", "name": "Dot's Dogs", "portrait": { "emoji": "🌭" } },
+    { "id": "CloudNine", "label": "Cloud Nine", "name": "Cloud Nine Candy", "portrait": { "emoji": "🍭" } },
+    { "id": "Nora", "label": "Nora", "name": "Nora Quill", "portrait": { "face": { "age": "adult", "hair": "long", "hairColor": "#8a5a2b", "skin": "#e9b996", "shirt": "#d94f70" } } },
+    { "id": "Theo", "label": "Theo", "name": "Theo Quill", "portrait": { "face": { "age": "adult", "hair": "short", "hairColor": "#2b1d14", "skin": "#c98e63", "shirt": "#2f7fd6", "glasses": true } } },
+    { "id": "Leo", "label": "Leo", "name": "Leo Quill", "portrait": { "face": { "age": "child", "hair": "spiky", "hairColor": "#5a3a22", "skin": "#d9a27a", "shirt": "#3aa776" } } },
+    { "id": "Ivy", "label": "Ivy", "name": "Ivy Quill", "portrait": { "face": { "age": "child", "hair": "braids", "hairColor": "#d8552b", "skin": "#f2c7a5", "shirt": "#f0b429" } } },
+    { "id": "Max", "label": "Max", "name": "Max Quill", "portrait": { "face": { "age": "child", "hair": "curly", "hairColor": "#1b1b1f", "skin": "#8d5a3b", "shirt": "#7a5bd6" } } }
+  ],
+  "portraits": [
+    { "id": "Pip", "name": "Pip Arbor", "portrait": { "face": { "age": "child", "hair": "cap", "skin": "#f6d3b3", "shirt": "#e07b39" } } },
+    { "id": "Gran", "name": "Gran Quill", "portrait": { "face": { "age": "elder", "hair": "bun", "skin": "#f2c7a5", "shirt": "#2fb5b0", "glasses": true } } }
+  ],
+  "facts": [
+    ["BigWheel", "isA", "FerrisWheel"],
+    ["Comet", "isA", "RollerCoaster"],
+    ["MerryGoRound", "isA", "Carousel"],
+    ["DotsDogs", "isA", "HotDogStand"],
+    ["CloudNine", "isA", "CottonCandyCart"],
+    ["BigWheel", "minHeight", 100],
+    ["Comet", "minHeight", 120],
+    ["MerryGoRound", "minHeight", 90],
+    ["Nora", "isSpouseOf", "Theo"],
+    ["Nora", "isParentOf", "Leo"],
+    ["Nora", "isParentOf", "Ivy"],
+    ["Nora", "isParentOf", "Max"],
+    ["Leo", "isSiblingOf", "Ivy"],
+    ["Ivy", "isSiblingOf", "Max"],
+    ["Nora", "heightCm", 168],
+    ["Theo", "heightCm", 181],
+    ["Leo", "heightCm", 132],
+    ["Ivy", "heightCm", 124],
+    ["Max", "heightCm", 104],
+    ["Leo", "isRiding", "Comet"],
+    ["Ivy", "isRiding", "Comet"],
+    ["Leo", "isWith", "Nora"],
+    ["Max", "isWith", "Theo"],
+    ["Nora", "boughtFrom", "DotsDogs"],
+    ["Theo", "boughtFrom", "DotsDogs"],
+    ["Max", "boughtFrom", "CloudNine"]
+  ],
+  "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
+  "uses": {
+    "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "hasFavoriteColor": false, "isJuggler": false,
+    "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "boughtFrom": true, "isWith": true, "isWatching": true, "minHeight": true, "heightCm": true
+  },
+  "settings": { "BigSchoolMinSize": 3 }
+}

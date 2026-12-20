@@ -14499,6 +14499,225 @@ VALUES ('garage-on-lift', 'up on the {lift}') ON CONFLICT (town_text_id) DO UPDA
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-waits', '{customer} waits by {bay}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-title', 'Kitchen') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-lede', 'A restaurant kitchen seen from the pass, drawn from the world''s facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers'' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world''s conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-none', '{world} has no kitchen: nothing in it is stated or concluded to be a {dish}, a {cook}, an {ingredient} or a {supplier}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-carried-title', 'The Kitchen has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-carried-item', '{name}: the Kitchen has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-carried-kinds-title', 'Kinds of fact this world says that the Kitchen does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-pantry', 'PANTRY') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-pass', 'THE PASS') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-delivery', 'DELIVERIES') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-order-up', 'ORDER UP') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-from', 'from {supplier}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-from-none', 'from nobody known') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-cook', 'cook: {cook}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-no-cook', 'no cook yet') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-no-table', 'no table') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-needs', 'needs') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-depends', 'depends on') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-depends-none', 'no supplier known') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-station', 'Station') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-mise', '{cook} needs') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-off-dish', 'Drop an ingredient here to take it off its dish') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-van-title', '{supplier}: click to see what is at risk if it is late') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-late', '{supplier}''s van is late: {dishes} at risk.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-late-cooks', 'Who relies on it: {cooks}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-late-nothing', '{supplier}''s van is late, and nothing on the pass depends on it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-late-close', 'Back on time') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-title', 'Railway') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-lede', 'A railway drawn from the world''s facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world''s conclusion, never the page''s: click a station and every station it can reach lights up. Click a piece of track to take it up; drag from one station to another to lay a new one.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-none', '{world} has no railway: nothing in it is stated or concluded to be a {station}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-carried-title', 'The Railway has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-carried-item', '{name}: the Railway has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-carried-kinds-title', 'Kinds of fact this world says that the Railway does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-hint', 'Click a station to see where it can reach.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-reach', '{station} can reach {count} of the other stations') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-reach-none', '{station} can reach no other station') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-reach-why', 'The world concludes it: {rules}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-reach-stated', 'Nothing is concluded: only the track that is stated.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-track-title', '{a} to {b}: {how}. Click to take this track up.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-track-both', 'stated both ways') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-track-mirrored', 'stated one way, and the way back concluded by {rules}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-track-one-way', 'holds one way only: nothing says the way back') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-one-way', 'ONE WAY') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-heads', 'to {station}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-cannot', 'can''t reach {station}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-there', 'at {station}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-no-destination', 'going nowhere') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-depot', 'Depot') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-depot-title', 'Trains the world says are at no station on the line wait here.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-departs', 'dep. {time}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-lay', 'Let go on another station to lay track to it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-open-card', 'Open the card of {name}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-concluded', 'concluded by {rules}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-title', 'Fair') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-lede', 'A fairground drawn from the world''s facts: each ride as what it is, carrying the riders the world says it is ridden by, each stand with its line, whoever is watching a ride at its fence, and the people who are together walking the green together. Drag somebody onto a ride to put them on it, onto a stand to buy something, or onto the green to take them off.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-none', '{world} has no fair: nothing in it is stated or concluded to be a {ride} or a {vendor}. Its people walk the green; everything else it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-no-rides', 'No rides today') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-carried-title', 'The Fair has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-carried-item', '{name}: the Fair has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-carried-kinds-title', 'Kinds of fact this world says that the Fair does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-busy', 'BUSY') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-tall', 'You must be this tall') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-cm', '{n} cm') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-queue', '{person} is in the line for {thing}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-green', 'The green') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-drop-ride', 'Let go to put {person} on {ride}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-drop-vendor', 'Let go for {person} to buy from {vendor}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-drop-green', 'Let go to take {person} off every ride and out of every line') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
@@ -14705,6 +14924,15 @@ VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mech
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.town.json', FALSE, FALSE, 9, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('family-fair', 'Family Fair', 'A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'family-fair.town.json', FALSE, FALSE, 10, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('valley-line', 'The Valley Line', 'A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line.town.json', FALSE, FALSE, 11, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('corner-kitchen', 'The Corner Kitchen', 'A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.', 'corner-kitchen.town.json', FALSE, FALSE, 12, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

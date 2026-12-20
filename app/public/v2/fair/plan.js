@@ -1,0 +1,96 @@
+// The Fair's plan: what of a world it draws, and where each thing is. Pure: the world's own answer (GET /api/town) and the catalog's bindings of the
+// Fair's widgets (GET /api/visualizers/Fair: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one of its
+// widgets, as the catalog binds it (towns/administration.town.json: `Midway binds ride=Ride`, ...). It concludes nothing either: who is of which class
+// and which links hold are the world's answer (stated, or concluded by a rule that is on), read as they are.
+//
+//   Midway      a ride (ride), drawn as what it most specifically is (a wheel, a coaster, a carousel, or a plain ride tent), carrying the riders the
+//               world says it is ridden by (riders), with its height board (minHeight) and a BUSY sign while it is of the busy class (busy)
+//   Concession  a vendor (vendor), drawn as a hot dog stand, a cotton candy cart or a plain booth; whoever bought from one (boughtFrom) holds what it sells
+//   RideQueue   whoever is queuing for a ride or a vendor (queuesFor) stands in its line
+//   Onlookers   whoever is watching a ride (watches) stands at its fence and waves
+//   Fairgoer    a person (person) of their height (height); those who are with each other (isWith) walk the green together; a thrill seeker (thrill)
+//               wears a badge; a person dragged onto a ride rides it (rides)
+//
+// Where a person is, is the first of: in a ride that carries them, in a line, at the fence of a ride they watch, on the green with the people they are
+// with. Each individual is drawn as ONE thing, the first of: ride, vendor, person. Whatever is none of them is carried: kept in the world as it is,
+// listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
+export const SEATS = { wheel: 8, coaster: 4, carousel: 6, ride: 4 };
+
+export function fairPlan(view, bindings) {
+  const term = (widget, role) => {
+    const t = bindings?.[widget]?.roles?.[role];
+    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+    return t;
+  };
+  const T = {
+    ride: term('Midway', 'ride'), wheel: term('Midway', 'wheel'), coaster: term('Midway', 'coaster'), carousel: term('Midway', 'carousel'),
+    riders: term('Midway', 'riders'), minHeight: term('Midway', 'minHeight'), busy: term('Midway', 'busy'),
+    vendor: term('Concession', 'vendor'), hotdog: term('Concession', 'hotdog'), candy: term('Concession', 'candy'), boughtFrom: term('Concession', 'boughtFrom'),
+    queuesFor: term('RideQueue', 'queuesFor'), watches: term('Onlookers', 'watches'),
+    person: term('Fairgoer', 'person'), isWith: term('Fairgoer', 'isWith'), height: term('Fairgoer', 'height'), rides: term('Fairgoer', 'rides'), thrill: term('Fairgoer', 'thrill'),
+  };
+  for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
+  const who = new Map(view.individuals.map((i) => [i.id, i]));
+  const classes = new Map();
+  for (const m of view.isA) { if (!classes.has(m.individual)) classes.set(m.individual, new Set()); classes.get(m.individual).add(m.class); }
+  const is = (id, c) => classes.get(id)?.has(c) === true;
+  const taken = new Set();
+  const claim = (c) => view.individuals.filter((i) => !taken.has(i.id) && is(i.id, c)).map((i) => { taken.add(i.id); return i.id; });
+  const objects = (property, subject) => view.links.filter((l) => l.property === property && l.subject === subject).map((l) => l.object);
+  const valueOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? v[v.length - 1].value : null; };
+  const number = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+  const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
+
+  const rides = claim(T.ride).map((id) => ({ ...face(id), kind: is(id, T.wheel) ? 'wheel' : is(id, T.coaster) ? 'coaster' : is(id, T.carousel) ? 'carousel' : 'ride',
+    minHeight: number(valueOf(T.minHeight, id)), busy: is(id, T.busy), riders: [], queue: [], watchers: [] }));
+  const vendors = claim(T.vendor).map((id) => ({ ...face(id), kind: is(id, T.hotdog) ? 'hotdog' : is(id, T.candy) ? 'candy' : 'vendor', queue: [], customers: [] }));
+  const ride = new Map(rides.map((r) => [r.id, r])), vendor = new Map(vendors.map((v) => [v.id, v]));
+  const personIds = claim(T.person);
+  const people = personIds.map((id) => ({ ...face(id), height: number(valueOf(T.height, id)), thrill: is(id, T.thrill), where: 'green', at: null, seat: null,
+    holds: objects(T.boughtFrom, id).filter((v) => vendor.has(v)).map((v) => vendor.get(v).kind), rides: objects(T.rides, id), group: null }));
+  const person = new Map(people.map((p) => [p.id, p]));
+  for (const v of vendors) v.customers = people.filter((p) => objects(T.boughtFrom, p.id).includes(v.id)).map((p) => p.id);
+
+  // In a ride: a ride carries whoever the world says it is ridden by, one to a seat, in the order the world lists them (a ride already full leaves the rest in its line).
+  for (const r of rides) for (const p of objects(T.riders, r.id)) {
+    const q = person.get(p);
+    if (!q || q.where !== 'green') continue;
+    if (r.riders.length < SEATS[r.kind]) { q.where = 'riding'; q.at = r.id; q.seat = r.riders.length; r.riders.push(p); }
+  }
+  // In a line, for a ride or a vendor; then at the fence of a ride one watches.
+  for (const q of people) {
+    if (q.where !== 'green') continue;
+    const line = objects(T.queuesFor, q.id).find((x) => ride.has(x) || vendor.has(x));
+    if (line) { q.where = 'queue'; q.at = line; (ride.get(line) ?? vendor.get(line)).queue.push(q.id); continue; }
+    const watched = objects(T.watches, q.id).find((x) => ride.has(x));
+    if (watched) { q.where = 'watching'; q.at = watched; ride.get(watched).watchers.push(q.id); }
+  }
+  for (const r of rides) for (const p of objects(T.riders, r.id)) { const q = person.get(p); if (q && q.where === 'green') { q.where = 'queue'; q.at = r.id; r.queue.push(p); } }
+  // On the green: those who are with each other walk together (a group is everybody reached by the links that hold, either way).
+  const green = people.filter((p) => p.where === 'green').map((p) => p.id);
+  const groups = [];
+  for (const id of green) {
+    if (person.get(id).group !== null) continue;
+    const group = [], todo = [id];
+    person.get(id).group = groups.length;
+    while (todo.length) {
+      const x = todo.shift(); group.push(x);
+      for (const l of view.links) {
+        if (l.property !== T.isWith) continue;
+        const other = l.subject === x ? l.object : l.object === x ? l.subject : null;
+        if (other && green.includes(other) && person.get(other).group === null) { person.get(other).group = groups.length; todo.push(other); }
+      }
+    }
+    groups.push(group.sort((a, b) => green.indexOf(a) - green.indexOf(b)));
+  }
+
+  const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
+  const read = new Set(Object.values(T));
+  const kinds = new Map();
+  for (const f of [...view.links, ...view.values]) {
+    if (read.has(f.property)) continue;
+    const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
+    k.count += 1; kinds.set(f.property, k);
+  }
+  return { terms: T, rides, vendors, people, groups, carried, carriedKinds: [...kinds.values()], none: rides.length === 0 && vendors.length === 0, drawn: [...taken] };
+}

@@ -51,7 +51,7 @@ repository alone runs the app (`app/platform/` carries what a published site nee
 there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
 `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, the first town out of every name.
 
-## Four visualizers, each a tab of stop 1 (2026-12-20)
+## Seven visualizers, each a tab of stop 1 (2026-12-20)
 
 Owner, 2026-12-19: "we need 1 or 2 others so that the concept of the visualizer per tab makes more sense", REAL ones, "like we've talked about for
 repair shops and some other workflow based thing". A visualizer is an individual of class Visualizer in the Administration world
@@ -59,7 +59,12 @@ repair shops and some other workflow based thing". A visualizer is an individual
 
 - **Street** (`/v2/street/`), **Board** (`/v2/board/`, any world as lanes by class; kept for now, the owner: "for now - keep both"),
   **Garage** (`/v2/garage/`, with Rosa's Garage, `towns/rosas-garage.town.json`) and **Workflow** (`/v2/workflow/`, with A Brake Job,
-  `towns/brake-job.town.json`: no people, no street).
+  `towns/brake-job.town.json`: no people, no street); the same day three more (owner: "That garage scenario is REALLY fucking cool ... With
+  more visualizers, it will just be more and more clear that the facts, the rules, and the visualizers are all working together"):
+  **Fair** (`/v2/fair/`, Family Fair: subclass, inverse, symmetric plus a chain, two defined classes a town file brings), **Railway**
+  (`/v2/railway/`, The Valley Line: symmetric track, a transitive reach over it, a chain for where a train can get) and **Kitchen**
+  (`/v2/kitchen/`, The Corner Kitchen: three chains, one over another, with subclass and inverse). Each test turns a rule off and shows the
+  picture change.
 - **Each reads only `GET /api/town` and its widgets' bindings** (`GET /api/visualizers/<id>`): the terms it draws are the catalog's `binds role=Term`,
   never typed into the drawing code (the Garage's `plan.js` and the Workflow's tests hold it). What a world has that a visualizer cannot draw is listed
   at its side as carried (`unknownsInto` in `street/widgets/unknowns.js`), and a world with none of its terms opens and says so.

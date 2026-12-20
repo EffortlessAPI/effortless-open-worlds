@@ -1,0 +1,92 @@
+{
+  "format": "effortless-town/1",
+  "type": "Town",
+  "id": "corner-kitchen",
+  "name": "The Corner Kitchen",
+  "description": "A restaurant kitchen on a busy night: Mara and Theo cook three dishes for the pass, each dish needs a few ingredients from the pantry, and two suppliers bring them. Which ingredients a cook needs and which suppliers a dish depends on are never stated: the kitchen works them out by property chains (cooks, then needs; needs, then comes from), and the inverse of supplies fills in where an ingredient comes from.",
+  "source": "The kitchen, its cooks, its dishes, its suppliers and their pictures are invented for this project; nothing is taken from any other work. The pictures of the dishes, the ingredients and the suppliers are standard Unicode emoji.",
+  "classes": [
+    { "id": "Cook", "label": "Cook", "subClassOf": "Person" },
+    { "id": "Chef", "label": "Chef", "subClassOf": "Cook" },
+    { "id": "LineCook", "label": "Line cook", "subClassOf": "Cook" },
+    { "id": "Dish", "label": "Dish" },
+    { "id": "Soup", "label": "Soup", "subClassOf": "Dish" },
+    { "id": "Main", "label": "Main", "subClassOf": "Dish" },
+    { "id": "Dessert", "label": "Dessert", "subClassOf": "Dish" },
+    { "id": "Ingredient", "label": "Ingredient" },
+    { "id": "Supplier", "label": "Supplier" },
+    { "id": "Farm", "label": "Farm", "subClassOf": "Supplier" },
+    { "id": "Bakery", "label": "Bakery", "subClassOf": "Supplier" }
+  ],
+  "properties": [
+    { "id": "cooks", "label": "cooks", "kind": "link" },
+    { "id": "isCookedBy", "label": "is cooked by", "kind": "link" },
+    { "id": "needs", "label": "needs", "kind": "link" },
+    { "id": "comesFrom", "label": "comes from", "kind": "link" },
+    { "id": "supplies", "label": "supplies", "kind": "link" },
+    { "id": "needsIngredient", "label": "needs the ingredient", "kind": "link" },
+    { "id": "dependsOn", "label": "depends on", "kind": "link" },
+    { "id": "reliesOn", "label": "relies on", "kind": "link" },
+    { "id": "worksStation", "label": "works the station", "kind": "value", "datatype": "string", "single": true },
+    { "id": "isForTable", "label": "is for table", "kind": "value", "datatype": "string", "single": true }
+  ],
+  "axioms": [
+    { "id": "inverse:cooks", "kind": "inverse", "property": "cooks", "first": "isCookedBy" },
+    { "id": "inverse:isCookedBy", "kind": "inverse", "property": "isCookedBy", "first": "cooks" },
+    { "id": "inverse:comesFrom", "kind": "inverse", "property": "comesFrom", "first": "supplies" },
+    { "id": "inverse:supplies", "kind": "inverse", "property": "supplies", "first": "comesFrom" },
+    { "id": "chain:needsIngredient", "kind": "chain", "property": "needsIngredient", "first": "cooks", "second": "needs" },
+    { "id": "chain:dependsOn", "kind": "chain", "property": "dependsOn", "first": "needs", "second": "comesFrom" },
+    { "id": "chain:reliesOn", "kind": "chain", "property": "reliesOn", "first": "needsIngredient", "second": "comesFrom" }
+  ],
+  "individuals": [
+    { "id": "Mara", "label": "Mara", "name": "Mara Quintero", "portrait": { "face": { "age": "adult", "hair": "bun", "hairColor": "#3b2414", "skin": "#c98e62", "shirt": "#f4f1e8" } } },
+    { "id": "Theo", "label": "Theo", "name": "Theo Brandt", "portrait": { "face": { "age": "adult", "hair": "short", "hairColor": "#c9902f", "skin": "#f2c7a5", "shirt": "#f4f1e8", "beard": true } } },
+    { "id": "TomatoSoup", "label": "Tomato soup", "name": "Tomato soup", "portrait": { "emoji": "🍲" } },
+    { "id": "Omelette", "label": "Herb omelette", "name": "Herb omelette", "portrait": { "emoji": "🍳" } },
+    { "id": "PlumTart", "label": "Plum tart", "name": "Plum tart", "portrait": { "emoji": "🥧" } },
+    { "id": "Tomatoes", "label": "Tomatoes", "name": "Tomatoes", "portrait": { "emoji": "🍅" } },
+    { "id": "Eggs", "label": "Eggs", "name": "Eggs", "portrait": { "emoji": "🥚" } },
+    { "id": "Pastry", "label": "Pastry", "name": "Pastry", "portrait": { "emoji": "🥐" } },
+    { "id": "GreenAcre", "label": "Green Acre Farm", "name": "Green Acre Farm", "portrait": { "emoji": "🚜" } },
+    { "id": "CrumbBakery", "label": "Crumb Bakery", "name": "Crumb Bakery", "portrait": { "emoji": "🥖" } }
+  ],
+  "portraits": [
+    { "id": "Ines", "name": "Ines Arvo", "portrait": { "face": { "age": "adult", "hair": "long", "hairColor": "#1c1c1c", "skin": "#8d5a3b", "shirt": "#f4f1e8" } } }
+  ],
+  "facts": [
+    ["Mara", "isA", "Chef"],
+    ["Theo", "isA", "LineCook"],
+    ["Mara", "worksStation", "Pastry and soup"],
+    ["Theo", "worksStation", "Grill"],
+    ["TomatoSoup", "isA", "Soup"],
+    ["Omelette", "isA", "Main"],
+    ["PlumTart", "isA", "Dessert"],
+    ["TomatoSoup", "isForTable", "Table 4"],
+    ["Omelette", "isForTable", "Table 2"],
+    ["PlumTart", "isForTable", "Table 4"],
+    ["Mara", "cooks", "TomatoSoup"],
+    ["Mara", "cooks", "PlumTart"],
+    ["Omelette", "isCookedBy", "Theo"],
+    ["Tomatoes", "isA", "Ingredient"],
+    ["Eggs", "isA", "Ingredient"],
+    ["Pastry", "isA", "Ingredient"],
+    ["TomatoSoup", "needs", "Tomatoes"],
+    ["Omelette", "needs", "Eggs"],
+    ["Omelette", "needs", "Tomatoes"],
+    ["PlumTart", "needs", "Pastry"],
+    ["PlumTart", "needs", "Eggs"],
+    ["GreenAcre", "isA", "Farm"],
+    ["CrumbBakery", "isA", "Bakery"],
+    ["Tomatoes", "comesFrom", "GreenAcre"],
+    ["Eggs", "comesFrom", "GreenAcre"],
+    ["CrumbBakery", "supplies", "Pastry"]
+  ],
+  "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
+  "uses": {
+    "isSiblingOf": false, "hasAddress": false, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "isJuggler": false,
+    "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true, "reliesOn": true,
+    "worksStation": true, "isForTable": true
+  },
+  "settings": { "BigSchoolMinSize": 3 }
+}

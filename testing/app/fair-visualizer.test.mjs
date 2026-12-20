@@ -1,0 +1,189 @@
+// The Fair (app/public/v2/fair/), a visualizer of a world of type Town: a fairground drawn from GET /api/town, with the terms it draws bound by the
+// platform's catalog (towns/administration.town.json: the Fair's widgets). The Family Fair (towns/family-fair.town.json) is the built-in town that shows it.
+// Run: node --test testing/app/fair-visualizer.test.mjs        (ports 44031-44039)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { fairPlan } from '../../app/public/v2/fair/plan.js';
+import { openPage } from './browser.mjs';
+
+const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/fair';
+
+// The Family Fair, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+function familyFair() {
+  const hubPath = path.join(tempDir('fair-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const plan = (page) => page.run('window.fair.plan()');
+const where = async (page, id) => { const p = (await plan(page)).people.find((x) => x.id === id); return p && [p.where, p.at]; };
+const shot = async (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); await page.shot(path.join(SHOTS, name), { width: 1500, height: 820 }); };
+
+// Where a person's head is drawn now, in the page's own pixels (to press the mouse on).
+const headOf = (page, id) => page.run(`(() => { const r = document.querySelector('.person[data-person="${id}"] .ring').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const zoneOf = (page, selector, fy = 0.5) => page.run(`(() => { const r = document.querySelector('${selector} .drop-zone').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * ${fy}]; })()`);
+
+test('the Family Fair: each ride drawn as what it is, carrying the riders the town concludes, whoever watches at its fence, the family on the green', { timeout: 300000 }, async () => {
+  const app = await startApp({ port: 44031, env: { RULEBOOK_PATH: familyFair() } });
+  const page = await openPage('http://127.0.0.1:44031/v2/fair/');
+  try {
+    await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the three rides and the five people');
+    const p = await plan(page);
+    // Subclass: the town states a Ferris wheel, a roller coaster and a carousel; that each is a Ride (and so drawn among the rides) is the Subclass rule's.
+    assert.deepEqual(p.rides.map((r) => [r.id, r.kind]), [['BigWheel', 'wheel'], ['Comet', 'coaster'], ['MerryGoRound', 'carousel']]);
+    assert.deepEqual(p.vendors.map((v) => [v.id, v.kind]), [['DotsDogs', 'hotdog'], ['CloudNine', 'candy']]);
+    const town = await app.api('GET', '/api/town');
+    assert.ok(town.isA.some((m) => m.individual === 'Comet' && m.class === 'Ride' && !m.stated), 'the Comet is a ride, concluded');
+    assert.ok(town.isA.some((m) => m.individual === 'Leo' && m.class === 'Person' && !m.stated), 'Leo is a person, concluded (Domain and range)');
+    // Inverse: a ride carries whoever it is ridden by, and nobody states that: it is the mirror of who is riding it.
+    assert.deepEqual(p.rides.map((r) => [r.id, r.riders]), [['BigWheel', []], ['Comet', ['Ivy', 'Leo']], ['MerryGoRound', []]]);
+    assert.ok(town.links.some((l) => l.subject === 'Comet' && l.property === 'isRiddenBy' && l.object === 'Leo' && !l.stated));
+    await page.until('window.fair.at("Leo")?.settled && window.fair.at("Ivy")?.settled', 'the riders in their seats');
+    // Symmetric, then the chain: Leo is with Nora (stated from Leo's end), so Nora is with Leo, so Nora is watching the ride Leo is on.
+    assert.deepEqual(await where(page, 'Nora'), ['watching', 'Comet']);
+    assert.ok(town.links.some((l) => l.subject === 'Nora' && l.property === 'isWatching' && l.object === 'Comet' && !l.stated), 'is watching, concluded');
+    // Max and Theo are on nothing: they stroll the green together.
+    assert.deepEqual([await where(page, 'Max'), await where(page, 'Theo')], [['green', null], ['green', null]]);
+    assert.deepEqual(p.groups, [['Theo', 'Max']]);
+    // Defined classes: a ride two are riding is busy (its sign is on), and whoever rides a roller coaster is a thrill seeker (they wear the badge).
+    assert.deepEqual(p.rides.filter((r) => r.busy).map((r) => r.id), ['Comet']);
+    assert.equal(await page.run('document.querySelectorAll(".busy-sign").length'), 1);
+    assert.deepEqual(p.people.filter((q) => q.thrill).map((q) => q.id).sort(), ['Ivy', 'Leo']);
+    assert.deepEqual(p.people.map((q) => [q.id, q.holds]).filter(([, h]) => h.length), [['Nora', ['hotdog']], ['Theo', ['hotdog']], ['Max', ['candy']]], 'what each holds is what the stand they bought from sells');
+    assert.equal(await page.run('document.querySelectorAll(".height-board").length'), 3, 'a height board at each ride the town gives a minimum height');
+    assert.deepEqual(p.carried, [], 'every individual is drawn');
+    assert.ok(p.carriedKinds.some((k) => k.property === 'isSiblingOf'), 'the family\'s own links are carried');
+    // Pointing at the Comet with the mouse draws its links: who is riding it (stated) and who is watching it (concluded).
+    const comet = await page.run(`(() => { const r = document.querySelector('.ride[data-ride="Comet"] .drop-zone').getBoundingClientRect(); return [r.x + r.width * 0.12, r.y + r.height * 0.1]; })()`);   // (high over the track, where no car passes)
+    await page.hover(comet[0], comet[1]);
+    await page.until('window.fair.related().length > 0', 'the Comet\'s links');
+    const related = await page.run('window.fair.related()');
+    assert.ok(related.some((l) => l.s === 'Leo' && l.o === 'Comet' && l.state === 'stated'), `Leo is riding the Comet, stated: ${JSON.stringify(related)}`);
+    assert.ok(related.some((l) => l.s === 'Nora' && l.o === 'Comet' && l.state === 'concluded'), 'Nora is watching it, concluded');
+    await page.hover(2, 2);
+    await page.until('window.fair.related().length === 0', 'the links gone');
+    await new Promise((r) => setTimeout(r, 2500));
+    await shot(page, 'fair.png');
+
+    // The rules, switched off and on from elsewhere, are drawn again within seconds. Symmetric off: nothing says Nora is with Leo, so she watches nothing.
+    const rule = (id, on) => app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: id, on }] });
+    await rule('symmetric', false);
+    await page.until('window.fair.plan().people.find((q) => q.id === "Nora").where === "green"', 'Nora off to the green');
+    await rule('symmetric', true);
+    await page.until('window.fair.plan().people.find((q) => q.id === "Nora").where === "watching"', 'Nora back at the fence');
+    // Inverse off: nothing says who a ride carries, so the cars run empty and the riders are back on the green. The Comet stays busy: two are riding it,
+    // and that is what its definition counts (who is riding it, stated), not who it is ridden by.
+    await rule('inverse', false);
+    await page.until('window.fair.plan().rides.every((r) => r.riders.length === 0) && window.fair.plan().people.find((q) => q.id === "Leo").where === "green"', 'the rides empty');
+    assert.equal(await page.run('document.querySelectorAll(".busy-sign").length'), 1);
+    await rule('inverse', true);
+    // Subclass off: nothing is known to be a ride or a stand. The fair has none, and says so.
+    await rule('subclass', false);
+    await page.until('window.fair.plan().none && !document.getElementById("note").hidden', 'no rides');
+    assert.equal(await page.run('document.querySelectorAll(".ride, .vendor").length'), 0);
+    await rule('subclass', true);
+    await page.until('document.querySelectorAll(".ride").length === 3 && window.fair.plan().rides.find((r) => r.id === "Comet").riders.length === 2', 'the rides back');
+
+    // A fact stated elsewhere: Max is in the line for the Big Wheel.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'isQueuingFor', object: 'BigWheel' }] });
+    await page.until('window.fair.plan().people.find((q) => q.id === "Max").where === "queue"', 'Max in the line');
+    await page.until('(() => { const a = window.fair.at("Max"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 1; })()', 'Max at the line');
+    // Dragged with the mouse from the line onto the wheel, Max rides it: stated, and out of the line. Theo, who is with him, now watches the wheel (the chain).
+    let [from, to] = [await headOf(page, 'Max'), await zoneOf(page, '.ride[data-ride="BigWheel"]', 0.4)];
+    await page.drag(from[0], from[1], to[0], to[1], { steps: 14 });
+    await page.until('window.fair.plan().rides.find((r) => r.id === "BigWheel").riders.includes("Max")', 'Max on the wheel');
+    let now = await app.api('GET', '/api/town');
+    assert.ok(now.links.some((l) => l.subject === 'Max' && l.property === 'isRiding' && l.object === 'BigWheel' && l.stated), 'stated in the town');
+    assert.ok(!now.links.some((l) => l.subject === 'Max' && l.property === 'isQueuingFor'), 'and out of the line');
+    await page.until('window.fair.plan().people.find((q) => q.id === "Theo").where === "watching"', 'Theo at the wheel\'s fence');
+    assert.ok(now.links.some((l) => l.subject === 'Theo' && l.property === 'isWatching' && l.object === 'BigWheel' && !l.stated), 'Theo is watching the wheel, concluded');
+    // Leo dragged off the coaster onto the green: off the ride (taken back), so the Comet is no longer busy, and Nora, who is with him, joins him on the green.
+    for (let tries = 0; tries < 4 && (await where(page, 'Leo'))[0] === 'riding'; tries++) {
+      [from, to] = [await headOf(page, 'Leo'), await zoneOf(page, '.green', 0.85)];
+      await page.drag(from[0], from[1], to[0], to[1], { steps: 10 });
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    await page.until('window.fair.plan().people.find((q) => q.id === "Leo").where === "green"', 'Leo on the green');
+    now = await app.api('GET', '/api/town');
+    assert.ok(!now.links.some((l) => l.subject === 'Leo' && l.property === 'isRiding'), 'Leo is riding nothing');
+    await page.until('!window.fair.plan().rides.find((r) => r.id === "Comet").busy && !document.querySelector(".busy-sign")', 'the Comet no longer busy');
+    await page.until('JSON.stringify(window.fair.plan().groups.find((g) => g.includes("Leo"))) === JSON.stringify(["Nora", "Leo"])', 'Nora with Leo on the green');
+    // Nora dragged onto the candy cart has bought from it: she holds a cotton candy beside her hot dog.
+    await page.until('(() => { const a = window.fair.at("Nora"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 2; })()', 'Nora on the green');
+    const holds = async () => (await plan(page)).people.find((q) => q.id === 'Nora').holds;
+    for (let tries = 0; tries < 4 && !(await holds()).includes('candy'); tries++) {        // (she strolls: pressed where she is drawn this moment)
+      [from, to] = [await headOf(page, 'Nora'), await zoneOf(page, '.vendor[data-vendor="CloudNine"]')];
+      await page.drag(from[0], from[1], to[0], to[1], { steps: 14 });
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    assert.deepEqual((await holds()).sort(), ['candy', 'hotdog'], 'Nora with a cotton candy beside her hot dog');
+    await page.hover(2, 2);
+    await new Promise((r) => setTimeout(r, 6000));
+    await shot(page, 'fair-after.png');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('a world with no rides or stands opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: 44032 });
+  const page = await openPage('http://127.0.0.1:44032/v2/fair/');
+  try {
+    const town = await app.api('GET', '/api/town');
+    await page.until('window.fair?.plan() && !document.getElementById("note").hidden', 'the note');
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no fair`));
+    assert.equal(await page.run('document.querySelectorAll(".ride, .vendor").length'), 0, 'nothing drawn as what it is not');
+    const p = await plan(page);
+    const people = town.isA.filter((m) => m.class === 'Person').map((m) => m.individual);
+    assert.deepEqual(p.people.map((q) => q.id).sort(), [...new Set(people)].sort(), 'its people walk the green');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length - p.people.length, 'everything else is listed as carried');
+    assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
+    await new Promise((r) => setTimeout(r, 1500));
+    await page.shot(path.join(SHOTS, 'fair-none.png'), { width: 1500, height: 900 });
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the Fair is a tab of the first stop for a world of type Town', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: 44033 });
+  const page = await openPage('http://127.0.0.1:44033/v2/?stop=street&visualizer=Fair');
+  try {
+    const { type, visualizers } = await app.api('GET', '/api/visualizers');
+    assert.equal(type, 'Town');
+    const fair = visualizers.find((v) => v.id === 'Fair');
+    assert.deepEqual([fair?.page, fair?.hosting, fair?.canShow], ['/v2/fair/', 'in-page', true]);
+    assert.ok(['Midway', 'Concession', 'RideQueue', 'Onlookers', 'Fairgoer', 'Unknowns', 'LinksOnHover'].every((w) => fair.implements.includes(w)));
+    assert.equal(fair.widgets.Midway.roles.coaster, 'RollerCoaster', 'the terms are the catalog\'s');
+    await page.until(`document.querySelector('#visualizer-tabs button[data-visualizer=Fair]')`, 'the Fair tab');
+    assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Fair');
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/fair\//);
+    await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.fair?.plan(); })()`, 'the fair in the left frame');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the plan reads only the terms the catalog binds: other terms, other drawing', () => {
+  const view = {
+    individuals: [{ id: 'Spin', label: 'Spin' }, { id: 'Pop', label: 'Pop' }, { id: 'Ann', label: 'Ann' }, { id: 'Bo', label: 'Bo' }, { id: 'Cat', label: 'Cat' }],
+    isA: [{ individual: 'Spin', class: 'Attraction' }, { individual: 'Spin', class: 'Whirl' }, { individual: 'Pop', class: 'Kiosk' }, { individual: 'Ann', class: 'Guest' }, { individual: 'Bo', class: 'Guest' }],
+    links: [{ subject: 'Spin', property: 'carries', object: 'Ann' }, { subject: 'Bo', property: 'accompanies', object: 'Ann' }, { subject: 'Bo', property: 'buysAt', object: 'Pop' },
+      { subject: 'Cat', property: 'likes', object: 'Spin', words: 'likes' }],
+    values: [{ individual: 'Spin', property: 'tallEnough', value: 110 }],
+  };
+  const roles = (r) => ({ roles: r });
+  const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed' }),
+    Concession: roles({ vendor: 'Kiosk', hotdog: 'Grill', candy: 'Sugar', boughtFrom: 'buysAt' }), RideQueue: roles({ queuesFor: 'linesUpFor' }), Onlookers: roles({ watches: 'looksAt' }),
+    Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil' }) };
+  const plan = fairPlan(view, bindings);
+  assert.deepEqual(plan.rides.map((r) => [r.id, r.kind, r.riders, r.minHeight]), [['Spin', 'wheel', ['Ann'], 110]]);
+  assert.deepEqual(plan.vendors.map((v) => [v.id, v.kind, v.customers]), [['Pop', 'vendor', ['Bo']]]);
+  assert.deepEqual(plan.people.map((q) => [q.id, q.where, q.holds]), [['Ann', 'riding', []], ['Bo', 'green', ['vendor']]]);
+  assert.deepEqual(plan.carried.map((c) => c.id), ['Cat']);
+  assert.deepEqual(plan.carriedKinds, [{ property: 'likes', words: 'likes', count: 1 }]);
+  assert.throws(() => fairPlan(view, { ...bindings, Onlookers: roles({}) }), /role watches of the widget Onlookers/);
+});
