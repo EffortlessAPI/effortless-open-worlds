@@ -31,7 +31,7 @@ test('the first stop has the tabs; Board shows the board in the left frame, the 
   const app = await startApp({ port: 43962 });
   const page = await openPage('http://127.0.0.1:43962/v2/?stop=street');
   try {
-    await page.until(`document.querySelectorAll('#visualizer-tabs button').length === 4`, 'the tabs');
+    await page.until(`document.querySelectorAll('#visualizer-tabs button').length === 7`, 'the tabs');
     assert.equal(await page.run(`[...document.querySelectorAll('#visualizer-tabs button')].map((b) => b.textContent).join()`), 'Street,Board,Garage,Workflow,Fair,Railway,Kitchen');
     assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Street', 'the first is selected');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/street\//);
