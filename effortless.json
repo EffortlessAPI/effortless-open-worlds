@@ -53,8 +53,8 @@
       "RelativePath": "/town-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.20.0420",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-20-0420-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0509",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-20-0509-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
@@ -91,8 +91,8 @@
       "RelativePath": "/town-tables/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.20.0414",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0506",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0506-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables as OWL and SHACL rules: what the rules engine runs when the town's tables are asked of it."
     },
     {
@@ -191,8 +191,8 @@
       "RelativePath": "/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.20.0414",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0506",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0506-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "OWL ontology, individuals and SHACL rules: the app's OWL engine and the conformance harness run them."
     },
     {
