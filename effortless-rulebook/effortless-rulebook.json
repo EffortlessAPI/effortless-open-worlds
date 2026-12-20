@@ -5360,7 +5360,24 @@
       { "TownTextId": "workflow-carried-kinds", "Text": "Kinds of fact carried", "Name": "workflow-carried-kinds" },
       { "TownTextId": "workflow-none", "Text": "This world has no workflow: nothing in it is a {class}. Everything it says is carried, and listed beside.", "Name": "workflow-none" },
       { "TownTextId": "workflow-cycle", "Text": "{steps} lead to each other in a circle, so they have no order: they are drawn last.", "Name": "workflow-cycle" },
-      { "TownTextId": "workflow-open-card", "Text": "Open the card of {step}", "Name": "workflow-open-card" }
+      { "TownTextId": "workflow-open-card", "Text": "Open the card of {step}", "Name": "workflow-open-card" },
+      { "TownTextId": "garage-title", "Text": "Garage", "Name": "garage-title" },
+      { "TownTextId": "garage-lede", "Text": "A repair shop drawn from the world's facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot.", "Name": "garage-lede" },
+      { "TownTextId": "garage-none", "Text": "{world} has no garage: nothing in it is stated or concluded to be a {garage}. Everything it holds is carried, and listed at the side.", "Name": "garage-none" },
+      { "TownTextId": "garage-carried", "Text": "Not drawn here", "Name": "garage-carried" },
+      { "TownTextId": "garage-carried-title", "Text": "The Garage has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.", "Name": "garage-carried-title" },
+      { "TownTextId": "garage-carried-item", "Text": "{name}: the Garage has no drawing for this. Click to see its card.", "Name": "garage-carried-item" },
+      { "TownTextId": "garage-carried-kinds", "Text": "Carried facts", "Name": "garage-carried-kinds" },
+      { "TownTextId": "garage-carried-kinds-title", "Text": "Kinds of fact this world says that the Garage does not draw: kept, and shown by the other visualizers.", "Name": "garage-carried-kinds-title" },
+      { "TownTextId": "garage-lot", "Text": "PARKING", "Name": "garage-lot" },
+      { "TownTextId": "garage-waiting", "Text": "Waiting room", "Name": "garage-waiting" },
+      { "TownTextId": "garage-open", "Text": "OPEN", "Name": "garage-open" },
+      { "TownTextId": "garage-workbench", "Text": "Workbench", "Name": "garage-workbench" },
+      { "TownTextId": "garage-free", "Text": "free", "Name": "garage-free" },
+      { "TownTextId": "garage-no-garage", "Text": "no garage has it", "Name": "garage-no-garage" },
+      { "TownTextId": "garage-repairing", "Text": "{mechanic} is repairing {vehicle}", "Name": "garage-repairing" },
+      { "TownTextId": "garage-on-lift", "Text": "up on the {lift}", "Name": "garage-on-lift" },
+      { "TownTextId": "garage-waits", "Text": "{customer} waits by {bay}", "Name": "garage-waits" }
     ]
   },
   "Engines": {
