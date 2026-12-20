@@ -4661,7 +4661,7 @@
       {"PageTextId": "stop-discuss-you", "Text": "You", "Name": "stop-discuss-you"},
       {"PageTextId": "stop-discuss-bot", "Text": "The town", "Name": "stop-discuss-bot"},
       {"PageTextId": "chat-open", "Text": "Discuss", "Name": "chat-open"},
-      {"PageTextId": "chat-hint", "Text": "Say in words what should change in the town and a language model changes it. Click anywhere else and this closes; the conversation is kept.", "Name": "chat-hint"},
+      {"PageTextId": "chat-hint", "Text": "Say in words what should change in the town and a language model changes it. It floats over the page: drag its title bar to move it out of the way, size it by its corner, and close it with its x; the conversation is kept.", "Name": "chat-hint"},
       {"PageTextId": "stop-drop", "Text": "Drop the workbook here, or click to choose it", "Name": "stop-drop"},
       {"PageTextId": "stop-file-hint", "Text": "Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.", "Name": "stop-file-hint"},
       {"PageTextId": "stop-owl-tab-owl", "Text": "OWL", "Name": "stop-owl-tab-owl"},

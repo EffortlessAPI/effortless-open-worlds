@@ -156,37 +156,82 @@ window.RulebookAdmin = (function () {
     if (!FRAME && !el.querySelector('.chat-wrap')) chatButton(el, S);
   }
 
-  // The conversation that changes the town: a button at the right end of the line and, under it, a small panel holding the
-  // chat page (/v2/stop-discuss.html, in a frame). The panel goes as soon as anything else is clicked (a click in another
-  // frame is the window losing its focus), and comes back as it was: the page stays loaded, hidden, and keeps its words.
+  // The chat button at the end of the line of stops opens Discuss as a window of its own over the page (owner, 2026-12-19:
+  // "The chat window should be floating, draggable, and closable ... I want to be able to position it out of the way as
+  // I talk to it"): its title bar drags it, its corner sizes it, its x (or the button again) closes it, and nothing else
+  // does, so the town can be clicked and edited while it is open. Where it stands and how big it is are the PERSON's
+  // (the browser's `towns.chat`), never the town's. Closed, the page stays loaded and keeps its conversation.
   function chatButton(el, S) {
     const wrap = document.createElement('span');
     wrap.className = 'chat-wrap';
     wrap.innerHTML = `<button type="button" class="chat-open" aria-haspopup="dialog" aria-expanded="false" title="${esc(S('chat-hint'))}" aria-label="${esc(S('chat-open'))}">` +
       '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H7l-3 3v-3H2z"/></svg>' +
-      `<span class="long">${esc(S('chat-open'))}</span></button><div class="chat-pop" role="dialog" aria-label="${esc(S('chat-open'))}" hidden></div>`;
+      `<span class="long">${esc(S('chat-open'))}</span></button>`;
     el.append(wrap);
-    const button = wrap.querySelector('button'), pop = wrap.querySelector('.chat-pop');
+    const pop = document.createElement('div');
+    pop.className = 'chat-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', S('chat-open'));
+    pop.hidden = true;
+    pop.innerHTML = `<div class="chat-bar" title="${esc(S('chat-hint'))}"><span class="chat-title">${esc(S('chat-open'))}</span>` +
+      `<button type="button" class="chat-x" aria-label="${esc(S('bar-close'))}" title="${esc(S('bar-close'))}">\u00d7</button></div><div class="chat-body"></div>`;
+    document.body.append(pop);     // on the page itself: nothing of the header's (its overflow, its stacking) holds it
+    const button = wrap.querySelector('button'), bar = pop.querySelector('.chat-bar'), body = pop.querySelector('.chat-body');
+    const KEY = 'towns.chat';
     let frame = null;
+    const fit = () => {
+      const r = pop.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const x = Math.min(Math.max(0, r.left), Math.max(0, W - 60)), y = Math.min(Math.max(0, r.top), Math.max(0, H - 40));
+      pop.style.left = `${x}px`; pop.style.top = `${y}px`;
+    };
+    const keep = () => {
+      const r = pop.getBoundingClientRect();
+      try { localStorage.setItem(KEY, JSON.stringify({ x: r.left, y: r.top, w: r.width, h: r.height })); } catch { /* a browser that keeps nothing */ }
+    };
+    const place = () => {
+      let at = null;
+      try { at = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { at = null; }
+      const w = Math.min(at?.w || 440, innerWidth - 16), h = Math.min(at?.h || 540, innerHeight - 16);
+      pop.style.width = `${w}px`; pop.style.height = `${h}px`;
+      const b = button.getBoundingClientRect();
+      pop.style.left = `${at ? at.x : Math.max(8, b.right - w)}px`;
+      pop.style.top = `${at ? at.y : b.bottom + 10}px`;
+      fit();
+    };
     const open = (on) => {
       if (on && !frame) {
         frame = document.createElement('iframe');
         frame.title = S('chat-open');
         frame.src = '/v2/stop-discuss.html?frame=editor';
-        pop.append(frame);
+        body.append(frame);
       }
+      const was = pop.hidden;
       pop.hidden = !on;
+      if (on && was) place();     // shown first: a hidden window has no box to keep on the screen
       button.setAttribute('aria-expanded', String(on));
       wrap.classList.toggle('open', on);
       if (on) frame.contentWindow?.postMessage({ type: 'erb-focus' }, location.origin);
     };
     button.addEventListener('click', () => open(pop.hidden));
-    document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !wrap.contains(e.target)) open(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { open(false); button.focus(); } });
-    // Focus moved into another frame (the graph, a stop's editor): that is a click away from the panel.
-    window.addEventListener('blur', () => setTimeout(() => { if (!pop.hidden && document.activeElement !== frame) open(false); }, 0));
+    pop.querySelector('.chat-x').addEventListener('click', () => { open(false); button.focus(); });
+    // The title bar drags it. The conversation's frame would swallow the pointer while it passes over it, so the
+    // window is marked as moving (the frame takes no pointer then) until the button is let go.
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('.chat-x')) return;
+      e.preventDefault();
+      const r = pop.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      pop.classList.add('moving');
+      bar.setPointerCapture(e.pointerId);
+      const move = (m) => { pop.style.left = `${m.clientX - dx}px`; pop.style.top = `${m.clientY - dy}px`; fit(); };
+      const up = () => { pop.classList.remove('moving'); bar.removeEventListener('pointermove', move); keep(); };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', up, { once: true });
+      bar.addEventListener('pointercancel', up, { once: true });
+    });
+    // Its corner sizes it (the stylesheet's resize): the size it is left at is kept.
+    new ResizeObserver(() => { if (!pop.hidden) keep(); }).observe(pop);
+    addEventListener('resize', () => { if (!pop.hidden) fit(); });
     window.addEventListener('message', (e) => {
-      if (e.origin === location.origin && e.data?.type === 'erb-pointer' && !pop.hidden && (!frame || e.source !== frame.contentWindow)) open(false);
       if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
       if (e.data?.type === 'erb-chat-close') { open(false); button.focus(); }
       if (e.data?.type === 'erb-chat-busy') wrap.classList.toggle('working', !!e.data.busy);
