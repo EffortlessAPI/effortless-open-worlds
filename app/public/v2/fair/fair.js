@@ -4,11 +4,12 @@
 // stored here and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
-// (../street/scene/card.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
+// (../street/scene/card.js) and its edit pencil (../street/scene/pencil.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
 // widget's unknownsInto, ../street/widgets/unknowns.js).
 import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
+import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { fairPlan, SEATS } from './plan.js';
@@ -211,6 +212,7 @@ function drawRide(r, s) {
   mk('rect', { x: s.x + 46, y: FLOOR + 26, width: s.w - 52, height: 4, rx: 2, fill: '#fff' }, fence);
   for (let x = s.x + 46; x <= s.x + s.w - 6; x += 24) mk('rect', { x: x - 2, y: FLOOR + 8, width: 4, height: 28, rx: 1.5, fill: '#fff', stroke: '#b7c0c8', 'stroke-width': 0.8 }, fence);
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
+  pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
   if (r.minHeight) heightBoard(g, s.x + 24, r.minHeight);
   if (r.busy) {
     const top = r.kind === 'wheel' ? FLOOR - HUB_UP - WHEEL_R - 26 : r.kind === 'coaster' ? FLOOR - 300 : FLOOR - 286;
@@ -439,6 +441,7 @@ function drawVendor(v, s) {
     }
     plate(g, cx, FLOOR - 24, v.label);
   }
+  pencil(g, { x: s.x + s.w - 16, y: FLOOR - 236, label: v.label, open: (el) => Card.show(v.id, el) });
   mk('title', {}, g).textContent = describe(v.id);
 }
 
@@ -457,6 +460,7 @@ function makePerson(q) {
   const thrill = mk('g', { class: 'thrill', transform: 'translate(13 11)' }, head);
   mk('circle', { r: 7.5 }, thrill); const z = mk('text', { y: 4.5 }, thrill); z.textContent = '⚡';
   const name = mk('text', { class: 'name', y: 56 }, figure); name.textContent = q.label;
+  pencil(head, { x: 15, y: -15, r: 8, label: q.label, open: (el) => Card.show(q.id, el) });
   mk('title', {}, g);
   return { g, figure, parts, thrill, hx: null, hy: null, s: 1, r: 0 };
 }
@@ -512,16 +516,36 @@ function describe(id) {
 }
 
 // ------------------------------------------------------------------------------------------------ pointing, clicking, dragging
-const Card = cardPopup({ engine, keepOpenOn: '.thing, .unknown', onChanged: () => { look(); tellParent(); } });
+const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 let hovered = null;
+// What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
+// thing - and it should have an edit pencil just like the main town graph"). A click picks a person, a ride or a stand, a click on it again or on the
+// ground lets it go, and the graph beside the stop picks the same one (erb-select, both ways, as the street does). Its card is its pencil's.
+let picked = null;
 function point(id) {
   hovered = id;
-  if (!id) return Links.show([], null);
-  const lines = linksOf(id);
-  Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o])]);
+  const at = id ?? picked;
+  if (!at) return Links.show([], null);
+  const lines = linksOf(at);
+  Links.show(lines, [at, ...lines.flatMap((l) => [l.s, l.o])]);
 }
+function syncPicked() {
+  for (const el of svg.querySelectorAll('.thing')) el.classList.toggle('picked', el.dataset.thing === picked);
+  point(hovered);
+}
+function pick(id, { quiet = false } = {}) {
+  picked = picked === id ? null : id;
+  syncPicked();
+  if (!quiet && window.parent !== window) window.parent.postMessage({ type: 'erb-select', id: picked, label: picked ? labelOf(picked) : null }, location.origin);
+}
+window.addEventListener('message', (e) => {
+  // (the page around this one says what the graph beside it picked; a card's frame inside this page says it too, of the one it shows, and is not heard)
+  if (e.origin !== location.origin || window.parent === window || e.source !== window.parent || e.data?.type !== 'erb-select') return;
+  picked = e.data.id ? String(e.data.id) : null;
+  syncPicked();
+});
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
 function wire(id, t) {
@@ -532,7 +556,12 @@ function wire(id, t) {
 // The rides and the stands are pointed at and opened too.
 svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && hovered !== el.dataset.thing) point(el.dataset.thing); });
 svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && !el.contains(e.relatedTarget)) point(null); });
-svg.addEventListener('click', (e) => { const el = e.target.closest?.('.ride, .vendor'); if (el && !e.target.closest('.person')) Card.show(el.dataset.thing, el); });
+// (a press on a person is held by the scene until it ends, so the click after it is the scene's own: that press picked, or was a drag)
+svg.addEventListener('click', (e) => {
+  if (e.target === svg || e.target.closest?.('.pencil, .person')) return;
+  const el = e.target.closest?.('.ride, .vendor');
+  if (el) pick(el.dataset.thing); else if (picked) pick(picked);
+});
 
 let drag = null;
 const hint = mk('text', { class: 'drop-hint' }, layers.hint);
@@ -567,7 +596,7 @@ async function endDrag(e) {
   for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
   t.g.classList.remove('dragging'); hint.textContent = '';
   drag = null;
-  if (!moved) { if (e.type === 'pointerup') Card.show(id, t.g); return; }
+  if (!moved) { if (e.type === 'pointerup') pick(id); return; }
   if (e.type !== 'pointerup') return;
   const d = dropAt(e);
   try { await moveTo(id, d); } catch (err) { console.error(err); say(err.message); }
@@ -634,7 +663,9 @@ async function look() {
   for (const [id, d] of keep) if (rides.get(id) && d !== undefined) rides.get(id).dist = d;
   for (const v of plan.vendors) { const el = svg.querySelector(`[data-vendor="${CSS.escape(v.id)}"] > title`); if (el) el.textContent = describe(v.id); }
   syncPeople(); carriedList();
-  if (hovered) point(things.has(hovered) || L.rides.has(hovered) || L.vendors.has(hovered) ? hovered : null);
+  if (picked && !(things.has(picked) || L.rides.has(picked) || L.vendors.has(picked))) picked = null;     // (gone from the world)
+  if (hovered) hovered = things.has(hovered) || L.rides.has(hovered) || L.vendors.has(hovered) ? hovered : null;
+  syncPicked();
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });

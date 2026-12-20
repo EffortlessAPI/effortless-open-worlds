@@ -62,6 +62,9 @@ h1 { margin: 0; font-size: 1.35rem; }
 .person .thrill circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
 .person .thrill text { font: 900 12px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; }
 .person.related .ring, .thing.related .ring { stroke: var(--accent); stroke-width: 4; }
+/* The one picked (a click): its ring, or the ride or stand outlined in the page's colour, and its pencil showing. */
+.thing.picked .ring { stroke: var(--accent); stroke-width: 4; }
+.thing.picked { filter: drop-shadow(0 0 6px var(--accent)); }
 
 /* Pointing at a thing: everything it is not linked to steps back (the links widget marks them). */
 .thing.stepback { opacity: 0.35; }

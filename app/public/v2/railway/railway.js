@@ -7,6 +7,7 @@
 // Shared with the Street and the Garage, never copied: the drawing helpers (../street/scene/svg.js), one individual's card (../street/scene/card.js), the
 // links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns widget's unknownsInto).
 import { mk, esc, clear } from '../street/scene/svg.js';
+import { pencil } from '../street/scene/pencil.js';
 import { cardPopup } from '../street/scene/card.js';
 import Links from '../street/widgets/links.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
@@ -247,10 +248,7 @@ function drawStation(s) {
     mk('rect', { x: -9, y: -9, width: 18, height: 18, transform: 'rotate(45)', fill: '#f4c430', stroke: '#1c2a3a', 'stroke-width': 1.8 }, j);
     const jt = mk('text', { y: 4.5 }, j); jt.textContent = classLabel(plan.terms.junction).slice(0, 1).toUpperCase();
   }
-  const pen = mk('g', { class: 'pencil', 'data-pencil': s.id, transform: `translate(${(bw / 2 + 4).toFixed(1)} -92)` }, g);
-  mk('circle', { r: 9 }, pen);
-  const pt = mk('text', { y: 4 }, pen); pt.textContent = '✎';
-  mk('title', {}, pen).textContent = words('railway-open-card', { name: s.label });
+  pencil(g, { x: +(bw / 2 + 4).toFixed(1), y: -92, r: 9, label: s.label, title: words('railway-open-card', { name: s.label }), open: (el) => Card.show(s.id, el) });
   mk('title', {}, g).textContent = describe(s.id);
 }
 // From a station, the way along which no track goes on (for a terminus' buffers): away from its one neighbour, or along the line when it has none.
@@ -525,8 +523,6 @@ svg.addEventListener('pointerout', (e) => {
 let drag = null;
 svg.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || drag) return;
-  const pen = e.target.closest?.('.pencil');
-  if (pen) { e.stopPropagation(); return Card.show(pen.dataset.pencil, pen); }
   const train = e.target.closest?.('.train'), box = e.target.closest?.('.signal-box');
   if (train || box) { const el = train ?? box; return Card.show(el.dataset.thing, el); }
   const hit = e.target.closest?.('.track-hit');
