@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Garage</title>
+<link rel="stylesheet" href="garage.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Garage, a visualizer of a world of type Town: a repair shop drawn from the world's own answer (GET /api/town). Which classes and kinds of fact it
+     draws are the catalog's (GET /api/visualizers/Garage: its widgets and the terms each binds); plan.js works out where each thing stands from the facts
+     that hold, and garage.js draws it and keeps it moving. It states nothing, except when a vehicle is dragged into another bay or out to the lot. -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- What the world holds that the Garage has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns garage-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <svg id="garage" role="img" aria-label="The garage: its bays, the vehicles in them, the mechanics and the customers" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</main>
+<script type="module" src="garage.js"></script>
+</body>
+</html>

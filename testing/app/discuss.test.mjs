@@ -294,7 +294,7 @@ test('without ANTHROPIC_API_KEY there is no conversation, and the error says why
   } finally { app.stop(); model.stop(); }
 });
 
-test('the chat button ends the line of stops: its panel opens under it, changes the town, and goes as soon as anything else is clicked', async () => {
+test('the chat button ends the line of stops: its window floats over the page, changes the town, stays while the town is clicked, moves by its title bar and closes by its x', async () => {
   const model = await fakeModel((req) => (lastResults(req).length ? says('Maya is Dax\'s child now.') : calls(use('a1', 'state_fact', { subject: 'Dax', property: 'isParentOf', object: 'Maya' }))));
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=postgres`);
@@ -322,23 +322,34 @@ test('the chat button ends the line of stops: its panel opens under it, changes 
     assert.match(await page.run(chat(`d.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Dax is parent of Maya/, 'what was changed is said under it');
     await page.until(right(`d.querySelector('#graph [data-node="Maya"]')`), 'Maya in the town\'s graph, without anybody touching it');
     assert.equal(await open(), true, 'still open while it is being used');
-    // A click in the editor beside it (another frame) puts it away; the button brings it back with the same words.
+    // It floats (owner, 2026-12-19): a click in the editor beside it, in the town's graph or on the page leaves it open, so the town
+    // can be worked on while it is talked to.
     await page.click(...await centre('#stop-editor'));
-    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel gone after a click in the editor');
-    await page.click(...await centre('.chat-open'));
-    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel again');
-    assert.equal(await page.run(chat(`d.querySelectorAll('.turn.user').length`)), 1, 'the same conversation');
-    // A click on the town's graph (a frame too: its left edge, which the panel does not cover), the page itself and Escape do the same.
     await page.click(...await page.run(`(() => { const r = document.getElementById('stop-town').getBoundingClientRect(); return [r.x + 30, r.y + 120]; })()`));
-    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel still gone after a click in the graph');
-    await page.click(...await centre('.chat-open'));
-    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel a third time');
     await page.click(...await centre('#stop-name'));
-    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel gone after a click on the page');
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(await open(), true, 'still open after clicks in the editor, the graph and the page');
+    // Its title bar drags it out of the way, and where it was left is where it opens next time.
+    const before = await page.run(`(() => { const r = document.querySelector('.chat-pop').getBoundingClientRect(); return [r.x, r.y]; })()`);
+    const [bx, by] = await page.run(`(() => { const r = document.querySelector('.chat-title').getBoundingClientRect(); return [r.x + 20, r.y + r.height / 2]; })()`);
+    await page.drag(bx, by, bx - 500, by + 150);
+    const after = await page.run(`(() => { const r = document.querySelector('.chat-pop').getBoundingClientRect(); return [r.x, r.y]; })()`);
+    assert.ok(Math.abs(after[0] - (before[0] - 500)) < 6 && Math.abs(after[1] - (before[1] + 150)) < 6, `moved by its title bar: ${before} -> ${after}`);
+    // Its x closes it; the button brings it back where it was left, with the same words.
+    await page.click(...await centre('.chat-x'));
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the window gone after its x');
     await page.click(...await centre('.chat-open'));
-    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel once more');
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the window again');
+    assert.equal(await page.run(chat(`d.querySelectorAll('.turn.user').length`)), 1, 'the same conversation');
+    const again = await page.run(`(() => { const r = document.querySelector('.chat-pop').getBoundingClientRect(); return [r.x, r.y]; })()`);
+    assert.ok(Math.abs(again[0] - after[0]) < 2 && Math.abs(again[1] - after[1]) < 2, 'where it was left');
+    // The button closes it too, and so does Escape inside the conversation.
+    await page.click(...await centre('.chat-open'));
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the window gone after the button');
+    await page.click(...await centre('.chat-open'));
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the window once more');
     await page.run(chat(`d.getElementById('said').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`));
-    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel gone after Escape');
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the window gone after Escape');
     // The conversation is kept for this tab: another stop and back is the same words.
     await page.run(`location.href = '/v2/?stop=docs'`);
     await page.until(`document.body.dataset.stop === 'docs' && document.querySelector('.chat-open')`, 'the Docs stop');

@@ -51,6 +51,26 @@ repository alone runs the app (`app/platform/` carries what a published site nee
 there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
 `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, the first town out of every name.
 
+## Four visualizers, each a tab of stop 1 (2026-12-20)
+
+Owner, 2026-12-19: "we need 1 or 2 others so that the concept of the visualizer per tab makes more sense", REAL ones, "like we've talked about for
+repair shops and some other workflow based thing". A visualizer is an individual of class Visualizer in the Administration world
+(`towns/administration.town.json`: `hasPage`, `hosting`, `shows`, `implements`), read by `app/lib/catalog.mjs`; stop 1 has one tab for each.
+
+- **Street** (`/v2/street/`), **Board** (`/v2/board/`, any world as lanes by class; kept for now, the owner: "for now - keep both"),
+  **Garage** (`/v2/garage/`, with Rosa's Garage, `towns/rosas-garage.town.json`) and **Workflow** (`/v2/workflow/`, with A Brake Job,
+  `towns/brake-job.town.json`: no people, no street).
+- **Each reads only `GET /api/town` and its widgets' bindings** (`GET /api/visualizers/<id>`): the terms it draws are the catalog's `binds role=Term`,
+  never typed into the drawing code (the Garage's `plan.js` and the Workflow's tests hold it). What a world has that a visualizer cannot draw is listed
+  at its side as carried (`unknownsInto` in `street/widgets/unknowns.js`), and a world with none of its terms opens and says so.
+- **Their pieces are shared, never copied**: the card that opens on a click (`street/scene/card.js`), a person's body (`street/scene/person.js`), the
+  links drawn on hover (`street/widgets/links.js`, with `anchorOf` for a scene of its own), the list of what is carried.
+- **What they show is concluded by the rules, not by the page**: the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
+  in); the Workflow's "comes before" is transitive with "leads to" under it (14 links from 6 stated). The Workflow's "ready" (every step before it is
+  done) is worked out in the page from those facts; it can become a rule.
+- Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
+  `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
+
 ## A town is a file, and the platform carries what it does not model (2026-12-17)
 
 Owner, 2026-12-17: the towns are data, never part of the platform ("ZERO references to any trademark IP in the public

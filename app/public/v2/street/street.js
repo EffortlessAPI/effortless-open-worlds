@@ -8,6 +8,8 @@ import { DY, H, WALK_Y, CURB_Y, LANE_Y, LAWN_Y, DOOR_Y, PARK_Y, HOUSE_TOP, DOWN_
 import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
 import { Music } from './scene/music.js';
+import { cardPopup } from './scene/card.js';
+import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
 // Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
 // A catalog that does not answer is an error, never a street with words of its own.
@@ -157,19 +159,6 @@ const termOf = (widget, role) => {
   }
 
 
-  const COATS = ['#e8573b', '#3b8ee8', '#46b36b', '#f0b429', '#a05bd6', '#2fb5b0', '#e86aa6', '#8a6d3b'];
-  function bodyOf(outer, id) {
-    const parent = mk('g', { class: 'torso' }, outer);
-    const sum = [...String(id)].reduce((n, c) => n + c.charCodeAt(0), 0), coat = COATS[sum % COATS.length], ink = { stroke: '#1c2a3a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' };
-    const limb = (name, x, y, rect, fill) => { const l = mk('g', { class: name, transform: `translate(${x} ${y})` }, parent); for (const r of rect) mk(r[0], { ...r[1], fill, ...ink }, l); return l; };
-    // legs first (behind the coat), then the coat, then the arms over it
-    const legL = limb('leg', -4, 33, [['rect', { x: -2.5, y: 0, width: 5, height: 9, rx: 1.5 }], ['rect', { x: -3.5, y: 8, width: 8, height: 4, rx: 2 }]], '#34495e');
-    const legR = limb('leg', 4, 33, [['rect', { x: -2.5, y: 0, width: 5, height: 9, rx: 1.5 }], ['rect', { x: -3.5, y: 8, width: 8, height: 4, rx: 2 }]], '#34495e');
-    mk('rect', { class: 'coat', x: -10, y: 14, width: 20, height: 22, rx: 7, fill: coat, ...ink }, parent);
-    const armL = limb('arm', -9, 17, [['rect', { x: -3, y: -1, width: 5, height: 13, rx: 2.5 }], ['circle', { cx: -0.5, cy: 13, r: 2.6 }]], coat);
-    const armR = limb('arm', 9, 17, [['rect', { x: -2, y: -1, width: 5, height: 13, rx: 2.5 }], ['circle', { cx: 0.5, cy: 13, r: 2.6 }]], coat);
-    return { torso: parent, legL, legR, armL, armR };
-  }
   function syncPeople() {
     for (const [id, p] of people) if (!plan.people.some((q) => q.id === id)) { p.wrap.remove(); people.delete(id); }
     for (const q of plan.people) {
@@ -424,40 +413,11 @@ const termOf = (widget, role) => {
     if (!ops.length) return;
     await postEdits(ops);
   }
-  // One individual's card, beside the avatar it is of: the town page in a frame (?frame=card), kept loaded and asked for the next by a message. It goes
-  // with its Close, Escape or a press anywhere else, and a change made in it is the street's to look at (and the stop's graph's).
-  let cardFrame = null, cardPop = null, cardReady = false, cardFor = null;
-  function showCard(id, g) {
-    if (!cardPop) {
-      cardPop = document.createElement('div');
-      cardPop.id = 'card-pop';
-      cardFrame = document.createElement('iframe');
-      cardFrame.title = 'A card';
-      cardFrame.src = `/v2/graph.html?frame=card${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
-      cardPop.append(cardFrame);
-      document.body.append(cardPop);
-      window.addEventListener('message', (e) => {
-        if (e.origin !== location.origin || e.source !== cardFrame.contentWindow) return;
-        if (e.data?.type === 'erb-card-ready') { cardReady = true; if (cardFor) cardFrame.contentWindow.postMessage({ type: 'erb-card', id: cardFor }, location.origin); }
-        if (e.data?.type === 'erb-card-close') hideCard();
-        if (e.data?.type === 'erb-changed') { guard(); if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); }
-      });
-      document.addEventListener('pointerdown', (e) => { if (cardPop && !cardPop.hidden && !cardPop.contains(e.target) && !e.target.closest('.pencil')) hideCard(); }, true);
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideCard(); });
-    }
-    cardFor = id;
-    const r = g.getBoundingClientRect(), w = Math.min(360, innerWidth - 16), h = Math.min(520, innerHeight - 16);
-    cardPop.style.width = `${w}px`; cardPop.style.height = `${h}px`;
-    cardPop.style.left = `${Math.max(8, r.right + 10 + w <= innerWidth ? r.right + 10 : Math.min(innerWidth - w - 8, r.left - 10 - w))}px`;
-    cardPop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, r.top - 20))}px`;
-    cardPop.hidden = false;
-    // Looking again first: a card that was last drawn a while ago is made from the town as it is now, not as it was.
-    if (cardReady) { cardFrame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); cardFrame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin); }
-  }
-  // The card on show looks again whenever anything of the town changed (the street asks the town every few seconds, and the stop's page
-  // says at once when the graph beside it changed something), so what it shows never lags what the rest of the page shows.
-  const lookAgainAtCard = () => { if (cardFrame && cardReady && cardPop && !cardPop.hidden) cardFrame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); };
-  function hideCard() { if (cardPop) cardPop.hidden = true; cardFor = null; }
+  // One individual's card, beside the avatar it is of: the town page in a frame (scene/card.js, shared with every visualizer that opens one). A change
+  // made in it is the street's to look at (and the stop's graph's).
+  const Card = cardPopup({ engine, keepOpenOn: '.pencil', onChanged: () => { guard(); if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); } });
+  const showCard = (id, g) => Card.show(id, g);
+  const lookAgainAtCard = () => Card.lookAgain();
   function highlight(id, on) {
     people.get(id)?.g.classList.toggle('lit', on);
     for (const li of document.querySelectorAll(`[data-lives~="${CSS.escape(id)}"]`)) li.classList.toggle('lit', on);

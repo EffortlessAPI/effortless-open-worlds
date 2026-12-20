@@ -27077,7 +27077,7 @@ effortless-towns:chat-open a effortless-towns:PageTexts ;
 effortless-towns:chat-hint a effortless-towns:PageTexts ;
     erb:key "chat-hint" ;
     effortless-towns:pageTextId "chat-hint" ;
-    effortless-towns:text "Say in words what should change in the town and a language model changes it. Click anywhere else and this closes; the conversation is kept." .
+    effortless-towns:text "Say in words what should change in the town and a language model changes it. It floats over the page: drag its title bar to move it out of the way, size it by its corner, and close it with its x; the conversation is kept." .
 
 effortless-towns:stop-drop a effortless-towns:PageTexts ;
     erb:key "stop-drop" ;
@@ -41935,6 +41935,28 @@ effortless-towns:administration a effortless-towns:TownTemplates ;
     effortless-towns:sortOrder 7 ;
     effortless-towns:worldType "Administration" .
 
+effortless-towns:rosas-garage a effortless-towns:TownTemplates ;
+    erb:key "rosas-garage" ;
+    effortless-towns:townTemplateId "rosas-garage" ;
+    effortless-towns:label "Rosa's Garage" ;
+    effortless-towns:description "A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried." ;
+    effortless-towns:file "rosas-garage.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 8 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:brake-job a effortless-towns:TownTemplates ;
+    erb:key "brake-job" ;
+    effortless-towns:townTemplateId "brake-job" ;
+    effortless-towns:label "A Brake Job" ;
+    effortless-towns:description "No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried." ;
+    effortless-towns:file "brake-job.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 9 ;
+    effortless-towns:worldType "Town" .
+
 # === Individuals: TownTexts ===
 
 effortless-towns:TownTexts-title a effortless-towns:TownTexts ;
@@ -43836,6 +43858,221 @@ effortless-towns:music-track-night a effortless-towns:TownTexts ;
     erb:key "music-track-night" ;
     effortless-towns:townTextId "music-track-night" ;
     effortless-towns:text "Night" .
+
+effortless-towns:workflow-title a effortless-towns:TownTexts ;
+    erb:key "workflow-title" ;
+    effortless-towns:townTextId "workflow-title" ;
+    effortless-towns:text "Workflow" .
+
+effortless-towns:workflow-lede a effortless-towns:TownTexts ;
+    erb:key "workflow-lede" ;
+    effortless-towns:townTextId "workflow-lede" ;
+    effortless-towns:text "The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done." .
+
+effortless-towns:workflow-progress a effortless-towns:TownTexts ;
+    erb:key "workflow-progress" ;
+    effortless-towns:townTextId "workflow-progress" ;
+    effortless-towns:text "{done} of {count} steps done" .
+
+effortless-towns:workflow-minutes a effortless-towns:TownTexts ;
+    erb:key "workflow-minutes" ;
+    effortless-towns:townTextId "workflow-minutes" ;
+    effortless-towns:text "{left} of {total} minutes of work left" .
+
+effortless-towns:workflow-state-done a effortless-towns:TownTexts ;
+    erb:key "workflow-state-done" ;
+    effortless-towns:townTextId "workflow-state-done" ;
+    effortless-towns:text "Done" .
+
+effortless-towns:workflow-state-ready a effortless-towns:TownTexts ;
+    erb:key "workflow-state-ready" ;
+    effortless-towns:townTextId "workflow-state-ready" ;
+    effortless-towns:text "Ready" .
+
+effortless-towns:workflow-state-waiting a effortless-towns:TownTexts ;
+    erb:key "workflow-state-waiting" ;
+    effortless-towns:townTextId "workflow-state-waiting" ;
+    effortless-towns:text "Waiting" .
+
+effortless-towns:workflow-waiting-for a effortless-towns:TownTexts ;
+    erb:key "workflow-waiting-for" ;
+    effortless-towns:townTextId "workflow-waiting-for" ;
+    effortless-towns:text "Waiting for {steps}" .
+
+effortless-towns:workflow-ready-hint a effortless-towns:TownTexts ;
+    erb:key "workflow-ready-hint" ;
+    effortless-towns:townTextId "workflow-ready-hint" ;
+    effortless-towns:text "Every step before it is done: it can start." .
+
+effortless-towns:workflow-mark-done a effortless-towns:TownTexts ;
+    erb:key "workflow-mark-done" ;
+    effortless-towns:townTextId "workflow-mark-done" ;
+    effortless-towns:text "Mark {step} done" .
+
+effortless-towns:workflow-mark-undone a effortless-towns:TownTexts ;
+    erb:key "workflow-mark-undone" ;
+    effortless-towns:townTextId "workflow-mark-undone" ;
+    effortless-towns:text "Mark {step} not done" .
+
+effortless-towns:workflow-minutes-chip a effortless-towns:TownTexts ;
+    erb:key "workflow-minutes-chip" ;
+    effortless-towns:townTextId "workflow-minutes-chip" ;
+    effortless-towns:text "{minutes} min" .
+
+effortless-towns:workflow-skills-title a effortless-towns:TownTexts ;
+    erb:key "workflow-skills-title" ;
+    effortless-towns:townTextId "workflow-skills-title" ;
+    effortless-towns:text "Skills" .
+
+effortless-towns:workflow-skills-hint a effortless-towns:TownTexts ;
+    erb:key "workflow-skills-hint" ;
+    effortless-towns:townTextId "workflow-skills-hint" ;
+    effortless-towns:text "Click a skill to light the steps that need it." .
+
+effortless-towns:workflow-skill-needed a effortless-towns:TownTexts ;
+    erb:key "workflow-skill-needed" ;
+    effortless-towns:townTextId "workflow-skill-needed" ;
+    effortless-towns:text "needed by {count}" .
+
+effortless-towns:workflow-focus-hint a effortless-towns:TownTexts ;
+    erb:key "workflow-focus-hint" ;
+    effortless-towns:townTextId "workflow-focus-hint" ;
+    effortless-towns:text "Point at a step to see what comes before it and after it. Click it to open its card." .
+
+effortless-towns:workflow-before a effortless-towns:TownTexts ;
+    erb:key "workflow-before" ;
+    effortless-towns:townTextId "workflow-before" ;
+    effortless-towns:text "Comes before it" .
+
+effortless-towns:workflow-after a effortless-towns:TownTexts ;
+    erb:key "workflow-after" ;
+    effortless-towns:townTextId "workflow-after" ;
+    effortless-towns:text "Comes after it" .
+
+effortless-towns:workflow-nothing a effortless-towns:TownTexts ;
+    erb:key "workflow-nothing" ;
+    effortless-towns:townTextId "workflow-nothing" ;
+    effortless-towns:text "Nothing" .
+
+effortless-towns:workflow-concluded a effortless-towns:TownTexts ;
+    erb:key "workflow-concluded" ;
+    effortless-towns:townTextId "workflow-concluded" ;
+    effortless-towns:text "concluded by {rules}" .
+
+effortless-towns:workflow-carried-title a effortless-towns:TownTexts ;
+    erb:key "workflow-carried-title" ;
+    effortless-towns:townTextId "workflow-carried-title" ;
+    effortless-towns:text "Carried, not drawn here" .
+
+effortless-towns:workflow-carried-hint a effortless-towns:TownTexts ;
+    erb:key "workflow-carried-hint" ;
+    effortless-towns:townTextId "workflow-carried-hint" ;
+    effortless-towns:text "This world says these too. The Workflow has no drawing for them: they are kept with the world and go out with it. Click one to open its card." .
+
+effortless-towns:workflow-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "workflow-carried-kinds" ;
+    effortless-towns:townTextId "workflow-carried-kinds" ;
+    effortless-towns:text "Kinds of fact carried" .
+
+effortless-towns:workflow-none a effortless-towns:TownTexts ;
+    erb:key "workflow-none" ;
+    effortless-towns:townTextId "workflow-none" ;
+    effortless-towns:text "This world has no workflow: nothing in it is a {class}. Everything it says is carried, and listed below." .
+
+effortless-towns:workflow-cycle a effortless-towns:TownTexts ;
+    erb:key "workflow-cycle" ;
+    effortless-towns:townTextId "workflow-cycle" ;
+    effortless-towns:text "{steps} lead to each other in a circle, so they have no order: they are drawn last." .
+
+effortless-towns:workflow-open-card a effortless-towns:TownTexts ;
+    erb:key "workflow-open-card" ;
+    effortless-towns:townTextId "workflow-open-card" ;
+    effortless-towns:text "Open the card of {step}" .
+
+effortless-towns:garage-title a effortless-towns:TownTexts ;
+    erb:key "garage-title" ;
+    effortless-towns:townTextId "garage-title" ;
+    effortless-towns:text "Garage" .
+
+effortless-towns:garage-lede a effortless-towns:TownTexts ;
+    erb:key "garage-lede" ;
+    effortless-towns:townTextId "garage-lede" ;
+    effortless-towns:text "A repair shop drawn from the world's facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot." .
+
+effortless-towns:garage-none a effortless-towns:TownTexts ;
+    erb:key "garage-none" ;
+    effortless-towns:townTextId "garage-none" ;
+    effortless-towns:text "{world} has no garage: nothing in it is stated or concluded to be a {garage}. Everything it holds is carried, and listed at the side." .
+
+effortless-towns:garage-carried a effortless-towns:TownTexts ;
+    erb:key "garage-carried" ;
+    effortless-towns:townTextId "garage-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:garage-carried-title a effortless-towns:TownTexts ;
+    erb:key "garage-carried-title" ;
+    effortless-towns:townTextId "garage-carried-title" ;
+    effortless-towns:text "The Garage has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:garage-carried-item a effortless-towns:TownTexts ;
+    erb:key "garage-carried-item" ;
+    effortless-towns:townTextId "garage-carried-item" ;
+    effortless-towns:text "{name}: the Garage has no drawing for this. Click to see its card." .
+
+effortless-towns:garage-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "garage-carried-kinds" ;
+    effortless-towns:townTextId "garage-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:garage-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "garage-carried-kinds-title" ;
+    effortless-towns:townTextId "garage-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Garage does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:garage-lot a effortless-towns:TownTexts ;
+    erb:key "garage-lot" ;
+    effortless-towns:townTextId "garage-lot" ;
+    effortless-towns:text "PARKING" .
+
+effortless-towns:garage-waiting a effortless-towns:TownTexts ;
+    erb:key "garage-waiting" ;
+    effortless-towns:townTextId "garage-waiting" ;
+    effortless-towns:text "Waiting room" .
+
+effortless-towns:garage-open a effortless-towns:TownTexts ;
+    erb:key "garage-open" ;
+    effortless-towns:townTextId "garage-open" ;
+    effortless-towns:text "OPEN" .
+
+effortless-towns:garage-workbench a effortless-towns:TownTexts ;
+    erb:key "garage-workbench" ;
+    effortless-towns:townTextId "garage-workbench" ;
+    effortless-towns:text "Workbench" .
+
+effortless-towns:garage-free a effortless-towns:TownTexts ;
+    erb:key "garage-free" ;
+    effortless-towns:townTextId "garage-free" ;
+    effortless-towns:text "free" .
+
+effortless-towns:garage-no-garage a effortless-towns:TownTexts ;
+    erb:key "garage-no-garage" ;
+    effortless-towns:townTextId "garage-no-garage" ;
+    effortless-towns:text "no garage has it" .
+
+effortless-towns:garage-repairing a effortless-towns:TownTexts ;
+    erb:key "garage-repairing" ;
+    effortless-towns:townTextId "garage-repairing" ;
+    effortless-towns:text "{mechanic} is repairing {vehicle}" .
+
+effortless-towns:garage-on-lift a effortless-towns:TownTexts ;
+    erb:key "garage-on-lift" ;
+    effortless-towns:townTextId "garage-on-lift" ;
+    effortless-towns:text "up on the {lift}" .
+
+effortless-towns:garage-waits a effortless-towns:TownTexts ;
+    erb:key "garage-waits" ;
+    effortless-towns:townTextId "garage-waits" ;
+    effortless-towns:text "{customer} waits by {bay}" .
 
 # === Individuals: Vocabularies ===
 

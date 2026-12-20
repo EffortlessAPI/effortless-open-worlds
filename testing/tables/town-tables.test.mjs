@@ -101,6 +101,18 @@ function same(tables, hub, where, defs = DEFINED) {
   assert.equal(tables.conclusions - defined, hub.conclusions, `${where}: the conclusions counted (${defined} of the tables' are members of defined classes)`);
 }
 
+// A kind of link a town brings (Properties.IsCarried) has no candidate rows in the stored rulebook, so its own engine concludes nothing for it, while
+// the tables, where every property is a table like any other, apply its axioms (CLAUDE.md: "A carried kind of link gets its rules in the tables ...
+// where the two differ, the tables are right"; A Brake Job's comes before is transitive over leads to). So the links of a carried kind are held to
+// the reasoner, every rule on; every other link and class, and the count of conclusions less the carried ones, to the stored rulebook's engine.
+function sameExceptCarried(tables, hub, where, defs, carried, reasoner) {
+  const isCarried = (l) => carried.has(l.split('|')[0]);
+  const keep = (set, want) => new Set([...set].filter((l) => isCarried(l) === want));
+  const extra = keep(tables.links, true).size - keep(hub.links, true).size;
+  same({ ...tables, links: keep(tables.links, false), conclusions: tables.conclusions - extra }, { ...hub, links: keep(hub.links, false) }, where, defs);
+  if (reasoner) assert.deepEqual(differ(keep(tables.links, true), keep(reasoner.links, true), 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${where}: a carried kind's links against the reasoner`);
+}
+
 const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'town-tables', 'effortless-typescript', 'dist', 'erb_sdk.js')).href);
 
 // The classes the stored rulebook DEFINES: its ClassDefinitions rows.
@@ -249,12 +261,13 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     const stepByStep = rows.Things.filter((thing) => thing.Kind === 'individual').length <= stepByStepUpTo(ws);
     const tables = tablesSay(sdk, model);
     const byReasoner = { links: new Set(reasoner.links.filter(([, a, b]) => a !== b).map((l) => l.join('|'))), classes: new Set(reasoner.classes.map((c) => c.join('|'))) };
+    const carried = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     if (stepByStep) {
-      same(tables, everyRule, `${id}, every rule on`, defs);
+      sameExceptCarried(tables, everyRule, `${id}, every rule on`, defs, carried, byReasoner);
       // The town's own switches, and one rule off: the same engine, the tables' switches being rows.
       for (const [where, with_] of [[`${id}, the rules as its file has them`, rows], [`${id}, symmetric off`, withRules(rows, (r) => r.RuleId !== 'symmetric')]]) {
         const hub = await stored(with_);
-        same(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs);
+        sameExceptCarried(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs, carried, null);
       }
     } else {
       assert.deepEqual(differ(tables.links, byReasoner.links, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${id}, every rule on: the tables against the reasoner`);

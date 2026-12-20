@@ -15,12 +15,12 @@ The tables of the ontology rulebook, [`effortless-rulebook/effortless-rulebook.j
 | `ClassDefinitions` | 3 | The classes that are defined, never stated: a big school (a school that at least so many students attend, the number being the setting `Graphs.BigSchoolMinSize`), somebody at one, and an empty building (a school nobody attends, counted over the facts in hand). The platform writes each row as a formula of the town's tables |
 | `Vocabularies`, `VocabularyLinks` | 3, 9 | The outside vocabularies, and which term is linked to which of theirs |
 | `Statements` | 808 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 2468 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `Firings` | 2558 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 90 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 13, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 670 | Every string the pages show |
-| `TownTexts` | about 365 | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards) |
+| `TownTexts` | about 425 | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards) |
 | `PickGroups`, `PickLinks` | 4, 14 | The groups of the town's panel, and how its picks are connected where no axiom says it (a defined class counts a relationship, reads a setting, needs a rule) |
 | `StreetFeatures`, `StreetFeatureGroups` | 10, 3 | What the street can draw, a row each; its switch is a field of the one `Graphs` row, so which drawings are on is the town's |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |

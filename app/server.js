@@ -1150,6 +1150,14 @@ async function takeFiles(engine) {
       taking = { form: 'concept', hash: w.hash };
       const document = conceptFileText();
       const base = conceptFileVersion;
+      // A file that says what the rows say is level with them, whatever version it was written from (a build writes it from the rulebook
+      // file it was handed, a moment before or after the app took that file in): there is nothing for the reader to choose (owner, 2026-12-19).
+      if (base !== ws.rulebookVersion()) {
+        const before = ws.snapshot();
+        let level = false;
+        try { await concepts.lay(engine, document); level = ws.changes().total === 0; } catch (e) { console.error(`concept rulebook file: ${e.message}`); } finally { ws.restore(before); }
+        if (level) { conceptFileSeen = w.hash; conceptFileHeld = null; conceptFileVersion = ws.rulebookVersion(); return; }
+      }
       if (base === null) return wait(w, 'concept', changedText(hold(w.hash, fill(explainer.text('file-held-earlier'), { file: hubName }))));
       if (base !== ws.rulebookVersion()) {
         return wait(w, 'concept', changedText(hold(w.hash, fill(explainer.text('file-held-base'), { base, number: ws.rulebookVersion() }))));

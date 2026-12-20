@@ -202,6 +202,22 @@
       }
     },
     {
+      "id": "Garage",
+      "label": "Garage",
+      "name": "Garage",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
+      "id": "Workflow",
+      "label": "Workflow",
+      "name": "Workflow",
+      "portrait": {
+        "emoji": "🧭"
+      }
+    },
+    {
       "id": "HostedApp",
       "label": "Hosted app",
       "name": "Hosted app",
@@ -322,6 +338,30 @@
       }
     },
     {
+      "id": "StepCard",
+      "label": "StepCard",
+      "name": "StepCard",
+      "portrait": {
+        "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "FlowArrows",
+      "label": "FlowArrows",
+      "name": "FlowArrows",
+      "portrait": {
+        "emoji": "➡️"
+      }
+    },
+    {
+      "id": "SkillChips",
+      "label": "SkillChips",
+      "name": "SkillChips",
+      "portrait": {
+        "emoji": "🏷️"
+      }
+    },
+    {
       "id": "Families",
       "label": "Families",
       "name": "Families",
@@ -384,6 +424,62 @@
       "portrait": {
         "emoji": "🦉"
       }
+    },
+    {
+      "id": "Workshop",
+      "label": "Workshop",
+      "name": "Workshop",
+      "portrait": {
+        "emoji": "🏭"
+      }
+    },
+    {
+      "id": "ParkedVehicle",
+      "label": "Parked vehicle",
+      "name": "Parked vehicle",
+      "portrait": {
+        "emoji": "🚗"
+      }
+    },
+    {
+      "id": "Repair",
+      "label": "Repair",
+      "name": "Repair",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
+      "id": "Hoist",
+      "label": "Hoist",
+      "name": "Hoist",
+      "portrait": {
+        "emoji": "🏗️"
+      }
+    },
+    {
+      "id": "WaitingRoom",
+      "label": "Waiting room",
+      "name": "Waiting room",
+      "portrait": {
+        "emoji": "🪑"
+      }
+    },
+    {
+      "id": "CarRepairs",
+      "label": "Car repairs",
+      "name": "Car repairs",
+      "portrait": {
+        "emoji": "🧰"
+      }
+    },
+    {
+      "id": "WorkProcesses",
+      "label": "Work processes",
+      "name": "Work processes",
+      "portrait": {
+        "emoji": "🗂️"
+      }
     }
   ],
   "facts": [
@@ -413,6 +509,16 @@
       "Visualizer"
     ],
     [
+      "Garage",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Workflow",
+      "isA",
+      "Visualizer"
+    ],
+    [
       "Street",
       "hasPage",
       "/v2/street/"
@@ -421,6 +527,16 @@
       "Board",
       "hasPage",
       "/v2/board/"
+    ],
+    [
+      "Garage",
+      "hasPage",
+      "/v2/garage/"
+    ],
+    [
+      "Workflow",
+      "hasPage",
+      "/v2/workflow/"
     ],
     [
       "Street",
@@ -438,6 +554,16 @@
       "external"
     ],
     [
+      "Garage",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Workflow",
+      "hosting",
+      "in-page"
+    ],
+    [
       "Street",
       "shows",
       "Town"
@@ -451,6 +577,16 @@
       "Board",
       "shows",
       "Administration"
+    ],
+    [
+      "Garage",
+      "shows",
+      "Town"
+    ],
+    [
+      "Workflow",
+      "shows",
+      "Town"
     ],
     [
       "Street",
@@ -971,6 +1107,426 @@
       "OWL",
       "computes",
       "Administration"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "StepCard"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "FlowArrows"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "SkillChips"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "StepCard",
+      "isA",
+      "Widget"
+    ],
+    [
+      "StepCard",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Step"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isDone"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#takesMinutes"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "step=Step"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "done=isDone"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "minutes=takesMinutes"
+    ],
+    [
+      "FlowArrows",
+      "isA",
+      "Widget"
+    ],
+    [
+      "FlowArrows",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#leadsTo"
+    ],
+    [
+      "FlowArrows",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#comesBefore"
+    ],
+    [
+      "FlowArrows",
+      "binds",
+      "next=leadsTo"
+    ],
+    [
+      "FlowArrows",
+      "binds",
+      "before=comesBefore"
+    ],
+    [
+      "SkillChips",
+      "isA",
+      "Widget"
+    ],
+    [
+      "SkillChips",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#needsSkill"
+    ],
+    [
+      "SkillChips",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Skill"
+    ],
+    [
+      "SkillChips",
+      "binds",
+      "needs=needsSkill"
+    ],
+    [
+      "SkillChips",
+      "binds",
+      "skill=Skill"
+    ],
+    [
+      "Workshop",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Workshop",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Garage"
+    ],
+    [
+      "Workshop",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Bay"
+    ],
+    [
+      "Workshop",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasBay"
+    ],
+    [
+      "Workshop",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#worksAt"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "garage=Garage"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "bay=Bay"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "hasBay=hasBay"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "worksAt=worksAt"
+    ],
+    [
+      "ParkedVehicle",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ParkedVehicle",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Vehicle"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParkedIn"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Car"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Truck"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasPlate"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasProblem"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "vehicle=Vehicle"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "car=Car"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "truck=Truck"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "parkedIn=isParkedIn"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "plate=hasPlate"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "problem=hasProblem"
+    ],
+    [
+      "Repair",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Repair",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Mechanic"
+    ],
+    [
+      "Repair",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRepairing"
+    ],
+    [
+      "Repair",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#usesTool"
+    ],
+    [
+      "Repair",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Tool"
+    ],
+    [
+      "Repair",
+      "binds",
+      "mechanic=Mechanic"
+    ],
+    [
+      "Repair",
+      "binds",
+      "repairs=isRepairing"
+    ],
+    [
+      "Repair",
+      "binds",
+      "uses=usesTool"
+    ],
+    [
+      "Repair",
+      "binds",
+      "tool=Tool"
+    ],
+    [
+      "Hoist",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Hoist",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#CarLift"
+    ],
+    [
+      "Hoist",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#usesTool"
+    ],
+    [
+      "Hoist",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRepairing"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "lift=CarLift"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "uses=usesTool"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "repairs=isRepairing"
+    ],
+    [
+      "WaitingRoom",
+      "isA",
+      "Widget"
+    ],
+    [
+      "WaitingRoom",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Customer"
+    ],
+    [
+      "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#waitsBy"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "customer=Customer"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "waitsBy=waitsBy"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Workshop"
+    ],
+    [
+      "Garage",
+      "implements",
+      "ParkedVehicle"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Repair"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Hoist"
+    ],
+    [
+      "Garage",
+      "implements",
+      "WaitingRoom"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Garage",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "CarRepairs",
+      "isA",
+      "Story"
+    ],
+    [
+      "CarRepairs",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Workshop"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "ParkedVehicle"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Repair"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Hoist"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "WaitingRoom"
+    ],
+    [
+      "WorkProcesses",
+      "isA",
+      "Story"
+    ],
+    [
+      "WorkProcesses",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "StepCard"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "FlowArrows"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "SkillChips"
     ]
   ],
   "rules": {

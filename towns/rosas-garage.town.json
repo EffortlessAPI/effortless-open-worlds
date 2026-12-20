@@ -1,0 +1,91 @@
+{
+  "format": "effortless-town/1",
+  "type": "Town",
+  "id": "rosas-garage",
+  "name": "Rosa's Garage",
+  "description": "A repair shop with two bays: Rosa and Sam fix Ann's car and Ben's truck while their owners wait, and Sam has the truck up on the lift. Who serves whom and where each customer waits is not stated: the town works it out from who owns what, what is parked where and who is repairing it.",
+  "source": "The garage, its people, its vehicles and its pictures are invented for this project; nothing is taken from any other work. The pictures of the vehicles and the lift are standard Unicode emoji.",
+  "classes": [
+    { "id": "Garage", "label": "Garage", "subClassOf": "Building" },
+    { "id": "Bay", "label": "Bay" },
+    { "id": "Mechanic", "label": "Mechanic", "subClassOf": "Person" },
+    { "id": "Customer", "label": "Customer", "subClassOf": "Person" },
+    { "id": "Vehicle", "label": "Vehicle" },
+    { "id": "Car", "label": "Car", "subClassOf": "Vehicle" },
+    { "id": "Truck", "label": "Truck", "subClassOf": "Vehicle" },
+    { "id": "Tool", "label": "Tool" },
+    { "id": "CarLift", "label": "Car lift", "subClassOf": "Tool" }
+  ],
+  "properties": [
+    { "id": "worksAt", "label": "works at", "kind": "link", "domain": "Mechanic", "range": "Garage" },
+    { "id": "hasBay", "label": "has bay", "kind": "link", "domain": "Garage", "range": "Bay" },
+    { "id": "owns", "label": "owns", "kind": "link", "domain": "Customer", "range": "Vehicle" },
+    { "id": "isOwnedBy", "label": "is owned by", "kind": "link", "domain": "Vehicle", "range": "Customer" },
+    { "id": "isParkedIn", "label": "is parked in", "kind": "link", "domain": "Vehicle", "range": "Bay" },
+    { "id": "isRepairing", "label": "is repairing", "kind": "link", "domain": "Mechanic", "range": "Vehicle" },
+    { "id": "isRepairedBy", "label": "is repaired by", "kind": "link", "domain": "Vehicle", "range": "Mechanic" },
+    { "id": "usesTool", "label": "uses tool", "kind": "link", "domain": "Mechanic", "range": "Tool" },
+    { "id": "isServedBy", "label": "is served by", "kind": "link", "domain": "Customer", "range": "Mechanic" },
+    { "id": "waitsBy", "label": "waits by", "kind": "link", "domain": "Customer", "range": "Bay" },
+    { "id": "hasProblem", "label": "has problem", "kind": "value", "datatype": "string", "single": true, "domain": "Vehicle" },
+    { "id": "hasPlate", "label": "has plate", "kind": "value", "datatype": "string", "single": true, "domain": "Vehicle" }
+  ],
+  "axioms": [
+    { "id": "inverse:owns", "kind": "inverse", "property": "owns", "first": "isOwnedBy" },
+    { "id": "inverse:isOwnedBy", "kind": "inverse", "property": "isOwnedBy", "first": "owns" },
+    { "id": "inverse:isRepairing", "kind": "inverse", "property": "isRepairing", "first": "isRepairedBy" },
+    { "id": "inverse:isRepairedBy", "kind": "inverse", "property": "isRepairedBy", "first": "isRepairing" },
+    { "id": "chain:isServedBy", "kind": "chain", "property": "isServedBy", "first": "owns", "second": "isRepairedBy" },
+    { "id": "chain:waitsBy", "kind": "chain", "property": "waitsBy", "first": "owns", "second": "isParkedIn" }
+  ],
+  "individuals": [
+    { "id": "RosasGarage", "label": "Rosa's Garage", "name": "Rosa's Garage", "portrait": { "building": "hall", "color": "#c8553d" } },
+    { "id": "Bay1", "label": "Bay 1", "name": "Bay 1", "portrait": { "emoji": "1️⃣" } },
+    { "id": "Bay2", "label": "Bay 2", "name": "Bay 2", "portrait": { "emoji": "2️⃣" } },
+    { "id": "Rosa", "label": "Rosa", "name": "Rosa Ferreira", "portrait": { "face": { "age": "adult", "hair": "bun", "hairColor": "#2b1b12", "skin": "#d9a27a", "shirt": "#2f6fb0" } } },
+    { "id": "Sam", "label": "Sam", "name": "Sam Okafor", "portrait": { "face": { "age": "adult", "hair": "cap", "hairColor": "#1c1c1c", "skin": "#8d5a3b", "shirt": "#d9822b", "beard": true } } },
+    { "id": "Ann", "label": "Ann", "name": "Ann Whitlow", "portrait": { "face": { "age": "adult", "hair": "long", "hairColor": "#c9902f", "skin": "#f6d3b3", "shirt": "#7a4fb0" } } },
+    { "id": "Ben", "label": "Ben", "name": "Ben Lindqvist", "portrait": { "face": { "age": "elder", "hair": "bald", "skin": "#f2c7a5", "shirt": "#4f8a5a", "glasses": true } } },
+    { "id": "AnnsCar", "label": "Ann's car", "name": "Ann's car", "portrait": { "emoji": "🚗" } },
+    { "id": "BensTruck", "label": "Ben's truck", "name": "Ben's truck", "portrait": { "emoji": "🛻" } },
+    { "id": "Lift", "label": "Lift", "name": "The lift", "portrait": { "emoji": "🛠️" } }
+  ],
+  "portraits": [
+    { "id": "Dee", "name": "Dee Marsh", "portrait": { "face": { "age": "adult", "hair": "curly", "hairColor": "#3b2414", "skin": "#b97a56", "shirt": "#c23b5a" } } }
+  ],
+  "facts": [
+    ["RosasGarage", "isA", "Garage"],
+    ["Bay1", "isA", "Bay"],
+    ["Bay2", "isA", "Bay"],
+    ["RosasGarage", "hasBay", "Bay1"],
+    ["RosasGarage", "hasBay", "Bay2"],
+    ["Rosa", "isA", "Mechanic"],
+    ["Sam", "isA", "Mechanic"],
+    ["Rosa", "worksAt", "RosasGarage"],
+    ["Sam", "worksAt", "RosasGarage"],
+    ["Ann", "isA", "Customer"],
+    ["Ben", "isA", "Customer"],
+    ["AnnsCar", "isA", "Car"],
+    ["BensTruck", "isA", "Truck"],
+    ["Ann", "owns", "AnnsCar"],
+    ["Ben", "owns", "BensTruck"],
+    ["AnnsCar", "hasPlate", "7KQ 214"],
+    ["AnnsCar", "hasProblem", "Squealing brakes"],
+    ["BensTruck", "hasPlate", "TRK 889"],
+    ["BensTruck", "hasProblem", "Won't start in the cold"],
+    ["AnnsCar", "isParkedIn", "Bay1"],
+    ["BensTruck", "isParkedIn", "Bay2"],
+    ["Rosa", "isRepairing", "AnnsCar"],
+    ["Sam", "isRepairing", "BensTruck"],
+    ["Lift", "isA", "CarLift"],
+    ["Sam", "usesTool", "Lift"],
+    ["Ann", "isFriendOf", "Ben"]
+  ],
+  "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
+  "uses": {
+    "isSiblingOf": true, "hasAddress": true, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "isJuggler": false,
+    "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isRepairing": true, "isRepairedBy": true, "usesTool": true,
+    "isServedBy": true, "waitsBy": true, "hasProblem": true, "hasPlate": true
+  },
+  "settings": { "BigSchoolMinSize": 3 }
+}
