@@ -91,6 +91,7 @@ function draw() {
     }
     arrows.push({ link: l, d, lx, ly, concluded, path: null, label: null });
   }
+  document.getElementById('world-type').textContent = `${town.world.Label} \u2014 a world of type ${town.world.WorldType ?? 'Town'}`;
   document.getElementById('totals').textContent = `${town.individuals.length} individuals · ${town.totals.CountOfStatedFacts} stated facts · ${town.totals.CountOfConclusions} conclusions · ${arrows.length} arrows`;
   document.getElementById('note').textContent = all ? '' : `This world has ${town.individuals.length} individuals: arrows are drawn only for the box pointed at or picked.`;
   refreshLit();

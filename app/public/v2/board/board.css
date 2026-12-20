@@ -24,3 +24,9 @@ path.arrow { fill: none; stroke: #447; stroke-width: 1.3; opacity: .55; }
 path.arrow.concluded { stroke-dasharray: 5 4; stroke: #07a; }
 path.arrow.lit { opacity: 1; stroke-width: 2.2; }
 text.arrow-label { font-size: 10px; fill: #335; paint-order: stroke; stroke: #f6f7fb; stroke-width: 3px; pointer-events: none; }
+.world-type { margin: 2px 0; font-weight: 600; color: #334; }
+/* Inside a stop's left frame: no heading, the board fills the frame. */
+html.in-frame body { background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1 { display: none; }
+html.in-frame main { height: calc(100vh - 60px); }

@@ -38,6 +38,7 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     const isA = (i, c) => town.isA.find((m) => m.individual === i && m.class === c);
     const value = (i, p) => town.values.filter((v) => v.individual === i && v.property === p).map((v) => v.value).sort();
 
+    assert.equal(town.world.WorldType, 'Administration', 'the world row says the world is of type Administration');
     assert.ok(link('Street', 'implements', 'Dwelling')?.stated, 'Street implements Dwelling, stated');
     assert.ok(link('Dwelling', 'implementedBy', 'Street')?.concluded, 'Dwelling is implemented by Street, concluded (the inverse)');
     assert.ok(link('Families', 'uses', 'Quarrel')?.stated && link('Families', 'uses', 'Ride') === undefined);

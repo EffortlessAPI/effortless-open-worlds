@@ -25,7 +25,7 @@ const XSD = { string: 'xsd:string', integer: 'xsd:integer', boolean: 'xsd:boolea
 const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // The fields of the world row that are the page's own wording, the number of rounds the build was made with, and the
 // town's name and file: every other stored field of it is a setting a town may say.
-const NOT_SETTINGS = ['Label', 'TownId', 'TownDescription', 'TownSource', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
+const NOT_SETTINGS = ['Label', 'TownId', 'TownDescription', 'TownSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
 export const WORLD_TYPES = ['Town', 'Administration'];
 const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random'];
 
@@ -184,7 +184,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   for (const name of Object.keys(settings)) {
     if (!fields.stored.includes(name) || name === fields.key || NOT_SETTINGS.includes(name)) fail(`sets ${name}, which is no setting of a town (a town's settings are ${fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f)).join(', ')})`);
   }
-  town.Graphs = [{ ...world, ...settings, Label: file.name, TownId: file.id, TownDescription: file.description ?? null, TownSource: file.source ?? null }];
+  town.Graphs = [{ ...world, ...settings, Label: file.name, TownId: file.id, TownDescription: file.description ?? null, TownSource: file.source ?? null, WorldType: file.type ?? 'Town' }];
 
   // The facts, each stated in the order the file says them.
   const typeProperty = town.Properties.find((p) => p.PropertyKind === 'type').PropertyId;
@@ -240,7 +240,7 @@ export function townFile(ws, as = {}) {
   const own = (p) => p.IsCarried === true || (p.IsCarried !== false && !platforms.has(p.PropertyId) && p.PropertyKind !== 'type');
   const file = {
     format: FORMAT,
-    ...(as.type && as.type !== 'Town' ? { type: as.type } : {}),
+    ...((as.type ?? world.WorldType) && (as.type ?? world.WorldType) !== 'Town' ? { type: as.type ?? world.WorldType } : {}),
     id: as.id ?? world.TownId ?? (String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'town'),
     name,
     description: as.description ?? world.TownDescription ?? undefined,

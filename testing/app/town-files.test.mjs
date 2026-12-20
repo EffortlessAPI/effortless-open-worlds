@@ -44,6 +44,18 @@ test('the platform ships its built-in towns: each TownTemplates row has its file
   }
 });
 
+test('a world remembers its type: townRows lays it in the world row and townFile says it again', () => {
+  for (const t of TOWNS) {
+    const file = t.read(), type = file.type ?? 'Town';
+    const rows = townRows(file, HUB, { random: seeded(7) });
+    assert.equal(rows.Graphs[0].WorldType, type, `${t.id}: the world row says the type of the file`);
+    const out = townFile(holding(rows));
+    assert.equal(out.type, type === 'Town' ? undefined : type, `${t.id}: the file that goes out says the type (a Town says none)`);
+    assert.equal(readTownFile(out).type ?? 'Town', type, `${t.id}: and reads back as the same type`);
+  }
+  assert.ok(TOWNS.some((t) => t.worldType === 'Administration'), 'there is a world of type Administration to hold this to');
+});
+
 test('every built-in town lays over this build: small enough to reason about, every fact stated, something carried', () => {
   for (const t of TOWNS) {
     const file = drawTown(t.read(), seeded(7));
