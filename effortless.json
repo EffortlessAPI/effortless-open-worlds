@@ -111,8 +111,8 @@
       "RelativePath": "/town-tables/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook.rulebook.json -p languages=all",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.18.1726",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-18-1726-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0238",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-20-0238-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The explainer of the generated tables: what the graph beside a stop, the cards and the Postgres stop open behind a concluded fact (the rule, and the values it came from)."
     },
     {
@@ -221,8 +221,8 @@
       "RelativePath": "/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/effortless-rulebook.json -p languages=all",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.18.1726",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-18-1726-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0238",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-20-0238-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Explainer: every derived value's rule and witness down to ground truth, in 16 languages."
     },
     {
@@ -279,8 +279,8 @@
       "RelativePath": "/concept-rulebook/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../talismans-towns-concepts.json -p languages=all",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.18.1726",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-18-1726-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0238",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-20-0238-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The concept rulebook's own explainer: the same tool as rulebooktoexplainerdag, on the concept rulebook. The concept form's tools panel links to it."
     },
     {
