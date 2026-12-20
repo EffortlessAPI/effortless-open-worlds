@@ -354,6 +354,42 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT teaches_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_reasoning_clock_instant
+-- Helper function: Get ClockInstant from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_clock_instant(p_reasoning_id TEXT)
+RETURNS TIMESTAMPTZ AS $$
+  SELECT (SELECT clock_instant FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_clock_set_at
+-- Helper function: Get ClockSetAt from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_clock_set_at(p_reasoning_id TEXT)
+RETURNS TIMESTAMPTZ AS $$
+  SELECT (SELECT clock_set_at FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_clock_is_running
+-- Helper function: Get ClockIsRunning from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_clock_is_running(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT clock_is_running FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_clock_speed
+-- Helper function: Get ClockSpeed from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_clock_speed(p_reasoning_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT clock_speed FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_big_school_min_size
 -- Helper function: Get BigSchoolMinSize from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
@@ -1005,7 +1041,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_parent_of_links_contradiction_count(p_is_parent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_parent_of_links_stated_count
@@ -1139,7 +1175,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_conclusion_count(p_is_spouse_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_concluded(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_spouse_of_links_stated_count
@@ -1149,7 +1185,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_stated_count(p_is_spouse_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(p_is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_attends_links_attends_is_in
@@ -1254,7 +1290,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_attends_links_conclusion_count(p_attends_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_attends_links_attends_is_concluded(p_attends_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_attends_links_attends_is_concluded(p_attends_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_attends_links_stated_count
@@ -1264,7 +1300,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_attends_links_stated_count(p_attends_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_attends_links_attends_is_stated_and_in(p_attends_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_attends_links_attends_is_stated_and_in(p_attends_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_friend_of_links_is_friend_of_is_in
@@ -1388,7 +1424,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_friend_of_links_conclusion_count(p_is_friend_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_friend_of_links_stated_count
@@ -1398,7 +1434,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_friend_of_links_stated_count(p_is_friend_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_is_grandparent_of_is_in
@@ -1501,7 +1537,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_conclusion_count(p_is_grandparent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_concluded(p_is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_concluded(p_is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_stated_count
@@ -1511,7 +1547,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_stated_count(p_is_grandparent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_stated_and_in(p_is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_stated_and_in(p_is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_sibling_of_links_is_sibling_of_is_in
@@ -1635,7 +1671,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_conclusion_count(p_is_sibling_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_concluded(p_is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_concluded(p_is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_sibling_of_links_stated_count
@@ -1645,7 +1681,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_stated_count(p_is_sibling_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_stated_and_in(p_is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_stated_and_in(p_is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_ancestor_of_links_is_ancestor_of_is_in
@@ -1779,7 +1815,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_conclusion_count(p_is_ancestor_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_concluded(p_is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_concluded(p_is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_ancestor_of_links_stated_count
@@ -1789,7 +1825,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_stated_count(p_is_ancestor_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_stated_and_in(p_is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_stated_and_in(p_is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_classmate_of_links_is_classmate_of_is_in
@@ -1913,7 +1949,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_conclusion_count(p_is_classmate_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_concluded(p_is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_concluded(p_is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_classmate_of_links_stated_count
@@ -1923,7 +1959,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_stated_count(p_is_classmate_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_stated_and_in(p_is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_stated_and_in(p_is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_plays_at_links_plays_at_is_in
@@ -2006,7 +2042,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_plays_at_links_conclusion_count(p_plays_at_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_plays_at_links_plays_at_is_concluded(p_plays_at_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_plays_at_links_plays_at_is_concluded(p_plays_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_plays_at_links_stated_count
@@ -2016,7 +2052,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_plays_at_links_stated_count(p_plays_at_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_plays_at_links_plays_at_is_stated_and_in(p_plays_at_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_plays_at_links_plays_at_is_stated_and_in(p_plays_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_teaches_links_teaches_is_in
@@ -2099,7 +2135,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_teaches_links_conclusion_count(p_teaches_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_teaches_links_teaches_is_concluded(p_teaches_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_teaches_links_teaches_is_concluded(p_teaches_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_teaches_links_stated_count
@@ -2109,7 +2145,17 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_teaches_links_stated_count(p_teaches_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_teaches_links_teaches_is_stated_and_in(p_teaches_links_id) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_teaches_links_teaches_is_stated_and_in(p_teaches_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_world_now
+-- Field: Reasoning.WorldNow
+-- Type: calculated | DataType: datetime | Returns: TIMESTAMPTZ
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_world_now(p_reasoning_id TEXT)
+RETURNS TIMESTAMPTZ AS $$
+  SELECT (CASE WHEN (((SELECT clock_instant::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id)) IS NOT NULL AND ((SELECT clock_instant::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id))::text <> '') THEN (CASE WHEN (COALESCE(COALESCE((SELECT clock_is_running FROM reasoning WHERE reasoning_id = p_reasoning_id), FALSE), FALSE) AND COALESCE((((SELECT clock_set_at::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id)) IS NOT NULL AND ((SELECT clock_set_at::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id))::text <> ''), FALSE)) THEN ((((SELECT clock_instant::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id))::timestamptz + ((ROUND(((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (EXTRACT(EPOCH FROM ((COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz, CURRENT_TIMESTAMP))::timestamptz - ((SELECT clock_set_at::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id))::timestamptz))) AS v OFFSET 0) __safe_numeric), 0) * COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT clock_speed FROM reasoning WHERE reasoning_id = p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0)))::NUMERIC, (0)::INTEGER))::numeric * INTERVAL '1 second')))::text ELSE (NULLIF(erb_datetime_text(((SELECT clock_instant::timestamptz FROM reasoning WHERE reasoning_id = p_reasoning_id))::timestamptz), ''))::text END)::text ELSE (NULL)::text END)::timestamptz;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_attends_links_conclusion_count
@@ -2119,7 +2165,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_attends_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_attends_links_attends_is_concluded(erb_r1.attends_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM attends_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_attends_links_attends_is_concluded(erb_r1.attends_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM attends_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_attends_links_stated_count
@@ -2129,7 +2175,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_attends_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_attends_links_attends_is_stated_and_in(erb_r1.attends_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM attends_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_attends_links_attends_is_stated_and_in(erb_r1.attends_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM attends_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_individuals_conclusion_count
@@ -2159,7 +2205,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_ancestor_of_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_concluded(erb_r1.is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_ancestor_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_concluded(erb_r1.is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_ancestor_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_ancestor_of_links_stated_count
@@ -2169,7 +2215,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_ancestor_of_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_stated_and_in(erb_r1.is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_ancestor_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_stated_and_in(erb_r1.is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_ancestor_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_classmate_of_links_conclusion_count
@@ -2179,7 +2225,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_classmate_of_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_concluded(erb_r1.is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_classmate_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_concluded(erb_r1.is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_classmate_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_classmate_of_links_stated_count
@@ -2189,7 +2235,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_classmate_of_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_stated_and_in(erb_r1.is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_classmate_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_stated_and_in(erb_r1.is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_classmate_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_friend_of_links_conclusion_count
@@ -2199,7 +2245,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_friend_of_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(erb_r1.is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_friend_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(erb_r1.is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_friend_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_friend_of_links_stated_count
@@ -2209,7 +2255,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_friend_of_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(erb_r1.is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_friend_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(erb_r1.is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_friend_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_grandparent_of_links_conclusion_count
@@ -2219,7 +2265,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_grandparent_of_links_conclu_2efb3eec__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_concluded(erb_r1.is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_grandparent_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_concluded(erb_r1.is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_grandparent_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_grandparent_of_links_stated_count
@@ -2229,7 +2275,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_grandparent_of_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_stated_and_in(erb_r1.is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_grandparent_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_grandparent_of_links_is_grandparent_of_is_stated_and_in(erb_r1.is_grandparent_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_grandparent_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_parent_of_links_conclusion_count
@@ -2249,7 +2295,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_parent_of_links_contradiction_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of(erb_r1.is_parent_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_parent_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of(erb_r1.is_parent_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_parent_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_parent_of_links_stated_count
@@ -2269,7 +2315,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_sibling_of_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_concluded(erb_r1.is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_sibling_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_concluded(erb_r1.is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_sibling_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_sibling_of_links_stated_count
@@ -2279,7 +2325,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_sibling_of_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_stated_and_in(erb_r1.is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_sibling_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_stated_and_in(erb_r1.is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_sibling_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_spouse_of_links_conclusion_count
@@ -2289,7 +2335,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_spouse_of_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_concluded(erb_r1.is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_spouse_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_concluded(erb_r1.is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_spouse_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_spouse_of_links_stated_count
@@ -2299,7 +2345,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_spouse_of_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(erb_r1.is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM is_spouse_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_spouse_of_links_is_spouse_of_is_stated_and_in(erb_r1.is_spouse_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_spouse_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_plays_at_links_conclusion_count
@@ -2309,7 +2355,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_plays_at_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_plays_at_links_plays_at_is_concluded(erb_r1.plays_at_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM plays_at_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_plays_at_links_plays_at_is_concluded(erb_r1.plays_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM plays_at_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_plays_at_links_stated_count
@@ -2319,7 +2365,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_plays_at_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_plays_at_links_plays_at_is_stated_and_in(erb_r1.plays_at_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM plays_at_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_plays_at_links_plays_at_is_stated_and_in(erb_r1.plays_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM plays_at_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_teaches_links_conclusion_count
@@ -2329,7 +2375,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_teaches_links_conclusion_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_teaches_links_teaches_is_concluded(erb_r1.teaches_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM teaches_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_teaches_links_teaches_is_concluded(erb_r1.teaches_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM teaches_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_teaches_links_stated_count
@@ -2339,7 +2385,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_teaches_links_stated_count__compute(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_teaches_links_teaches_is_stated_and_in(erb_r1.teaches_links_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM teaches_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_teaches_links_teaches_is_stated_and_in(erb_r1.teaches_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM teaches_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_stated_facts

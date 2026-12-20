@@ -69,14 +69,43 @@ a courthouse, who teaches whom).
 - **`classes`** and **`properties`**: ONLY the ones the platform does not have (see below). They are the carried
   kinds. A property is `"kind": "link"` (between two individuals; `"symmetric": true` says it holds both ways, which
   is kept as a statement about the kind: no rule concludes anything for a kind the platform does not model) or
-  `"kind": "value"` with `"datatype": "string" | "integer" | "boolean"`.
+  `"kind": "value"` with `"datatype": "string" | "integer" | "number" | "boolean" | "datetime"` (a datetime is an
+  ISO-8601 instant, `"2026-12-20T14:00:00Z"`). A value may be **worked out by a formula** instead of stated (below).
 - **`rules`**: which of the platform's rules are on. Leave one out and it is off.
 - **`uses`**: which kinds of fact are part of this town's ontology. Every kind the platform has is in unless the town
   says `false`; a kind the town brought (`properties`) is out unless the town says `true`, so it arrives switched
   off. A kind that is out keeps its facts; none of them is in effect, and one tick in the town's panel brings it in.
 - **`settings`**: fields of the town's one world row, by name. `BigSchoolMinSize` (a school with at least this many
-  students is big), `StreetSpeed` (1, 2, 4 or 10) and the street's switches (`StreetJugglerIsOn`, ...).
+  students is big), `StreetSpeed` (1, 2, 4 or 10), the street's switches (`StreetJugglerIsOn`, ...) and **the world's
+  own clock**: `ClockInstant` (the time it showed when it was last set), `ClockSetAt` (the time outside when it was
+  set), `ClockIsRunning` and `ClockSpeed` (world seconds per second outside). A town without them has the build's.
 - **`portraits`**: optional. More faces than there are people: each can be added to the town later with one click.
+
+### A value worked out by a formula, and the world's clock
+
+A value property may say `"formula"`: the town works the value out for every individual, and nobody states it (a fact
+of it is refused). The formula is the rulebook's formula language (`IF`, `AND`, arithmetic, `ROUND`,
+`DATEADD(x, n, "seconds")`, `DATETIME_DIFF(end, start, "seconds")`, `CONCAT`...) over the ontology's own names:
+
+| Name | Is |
+| --- | --- |
+| `{{heightCm}}` | the individual's own value of a value property (a value worked out by a formula too) |
+| `{{isRiding.rideSeconds}}` | the number at the other end of one of its links (a link read its own way; an inverse by its own id): blank when no link of the kind, or several, reach one |
+| `SUM({{link.value}})`, `MIN(...)`, `MAX(...)` | over every link of the kind that holds (SUM of none is 0; MIN and MAX of none are blank) |
+| `COUNT({{link}})` | how many links of the kind hold |
+| `NOW()` | the world's now, from its own clock: never the time outside it (`TODAY()` is refused: write `NOW()`) |
+
+A value is blank while any value it reads is blank (an unknown start has no end), except a SUM or a COUNT, which read
+the facts in hand. A defined class can read it (`"OnProperty": "rideIsOn", "HasValue": "true"`), so whoever has it is
+concluded, and follows the clock: the Family Fair works out `rideEndsAt` (its start and the ride's length),
+`secondsLeft` (to the world's now) and `rideIsOn`, and concludes `StillRiding` and `FinishedRide` from it. Stop the
+clock and every ride stands still, speed it up and they run faster, wind it back and the riders are back on.
+
+The platform writes each as formulas of the town's tables (rulebook-to-ontology's `reasoning.py`), so every engine
+computes it; the world's now is the tables' `Reasoning.WorldNow` (the clock's instant, and while it runs, the seconds
+since it was set times its speed), and each engine's own `NOW()` in it is pinned by the app to the instant of the look.
+In OWL a formula is carried as `erb:valueFormula`, never an axiom, and a class defined on one is no OWL (a reasoner
+computes no value).
 
 ### What the platform understands
 

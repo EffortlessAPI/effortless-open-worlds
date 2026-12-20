@@ -688,6 +688,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsSpouseOfIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
       {"name": "PlaysAtIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
       {"name": "TeachesIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
+      {"name": "ClockInstant", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)."},
+      {"name": "ClockSetAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "The time outside the world (the engine's NOW()) when the clock was last set."},
+      {"name": "ClockIsRunning", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the world's clock runs. Stopped, the world's now stays at ClockInstant."},
+      {"name": "ClockSpeed", "datatype": "number", "type": "raw", "nullable": true, "Description": "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)."},
+      {"name": "WorldNow", "datatype": "datetime", "type": "calculated", "nullable": true, "Description": "The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it.", "formula": "=IF({{ClockInstant}} <> \"\", IF(AND({{ClockIsRunning}}, {{ClockSetAt}} <> \"\"), DATEADD({{ClockInstant}}, ROUND(DATETIME_DIFF(NOW(), {{ClockSetAt}}, \"seconds\") * {{ClockSpeed}}, 0), \"seconds\"), {{ClockInstant}}))"},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "raw", "nullable": true, "Description": "A setting: the least number that makes a BigSchool."},
       {"name": "AttendsLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of AttendsLinks.", "formula": "=SUMIFS(AttendsLinks!{{ConclusionCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
       {"name": "AttendsLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of AttendsLinks.", "formula": "=SUMIFS(AttendsLinks!{{StatedCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
@@ -719,7 +724,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when nothing that must not hold does.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"}
     ],
     "data": [
-      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "PlaysAtIsIn": false, "TeachesIsIn": false, "BigSchoolMinSize": 3}
+      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "PlaysAtIsIn": false, "TeachesIsIn": false, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolMinSize": 3}
     ]
   },
   "IsGrandparentOfPaths": {
@@ -6363,6 +6368,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         }
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "A reasoning's world now is computed as the number of seconds from the clock set at to the current date and time times the clock speed rounded to 0 decimal place(s) seconds after the clock instant if all of the following hold: the clock is running flag is set and the clock set at has a value, in all other cases the clock instant if the clock instant has a value, in all other cases no value.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -13283,6 +13318,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "إذا تحقق أنّ teaches is stated and in فالناتج 1، وإلا فالناتج 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "حقل «world now» في سجل «reasoning» يُحسب على النحو الآتي: حقل «clock instant» مضافًا إليه عدد الثواني من حقل «clock set at» إلى التاريخ والوقت الحاليان مضروبًا في حقل «clock speed» مقرّبًا إلى 0 من المنازل العشرية من الثواني إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «clock is running» مفعّلة وحقل «clock set at» له قيمة، وفي سائر الحالات حقل «clock instant» إذا تحقق أنّ حقل «clock instant» له قيمة، وفي سائر الحالات قيمة فارغة.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "إذا تحقق أنّ clock instant لا يساوي \"\" فالناتج إذا تحقق أنّ clock is running وclock set at لا يساوي \"\" فالناتج clock instant مضافًا إليه (datetime_diff(الآن, clock set at, \"seconds\") ضرب clock speed) مقرّبًا إلى 0 من المنازل العشرية من الثواني، وإلا فالناتج clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -20247,6 +20313,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Teaches is Stated and in, dann 1, andernfalls 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Ein Reasoning: World Now wird berechnet als die Anzahl der Sekunden von der Clock Set At bis das aktuelle Datum und die aktuelle Uhrzeit mal der Clock Speed auf 0 Dezimalstellen gerundet Sekunden nach der Clock Instant, wenn alles Folgende gilt: das Kennzeichen „Clock is Running“ gesetzt ist und der Clock Set At einen Wert hat, andernfalls der Clock Instant, wenn der Clock Instant einen Wert hat, andernfalls kein Wert.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Wenn Clock Instant nicht \"\" ist, dann wenn Clock is Running und Clock Set At nicht \"\" ist, dann (datetime_diff(jetzt, Clock Set At, \"seconds\") mal Clock Speed) auf 0 Dezimalstellen gerundet Sekunden nach Clock Instant, andernfalls Clock Instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -27209,6 +27306,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Si teaches is stated and in, entonces 1, de lo contrario 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Un reasoning: world now se calcula como el número de segundos desde el clock set at hasta la fecha y hora actuales por el clock speed redondeado a 0 decimal(es) segundos después de el clock instant si se cumple todo lo siguiente: el indicador «clock is running» está activado y el clock set at tiene valor, en todos los demás casos el clock instant si el clock instant tiene valor, en todos los demás casos ningún valor.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Si clock instant no es \"\", entonces si clock is running y clock set at no es \"\", entonces (datetime_diff(ahora, clock set at, \"seconds\") por clock speed) redondeado a 0 decimales segundos después de clock instant, de lo contrario clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -34173,6 +34301,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si teaches is stated and in, alors 1, sinon 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Un reasoning : world now est calculé comme le nombre de secondes de le clock set at à la date et l'heure actuelles multiplié par le clock speed arrondi à 0 décimale(s) secondes après le clock instant si tout ce qui suit est vrai : l'indicateur « clock is running » est activé et le clock set at a une valeur, dans tous les autres cas le clock instant si le clock instant a une valeur, dans tous les autres cas aucune valeur.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Si clock instant n'est pas \"\", alors si clock is running et clock set at n'est pas \"\", alors (datetime_diff(maintenant, clock set at, \"seconds\") fois clock speed) arrondi à 0 décimales secondes après clock instant, sinon clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -41135,6 +41294,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "यदि teaches is stated and in, तो 1, अन्यथा 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "reasoning का “world now” clock instant के clock set at से वर्तमान तारीख और समय तक सेकंडों की संख्या गुणा clock speed, 0 दशमलव स्थानों तक पूर्णांकित सेकंडों बाद, यदि निम्नलिखित सभी सही हैं: “clock is running” ध्वज लगा हुआ है और clock set at में कोई मान है; अन्य सभी स्थितियों में clock instant, यदि clock instant में कोई मान है; अन्य सभी स्थितियों में कोई मान नहीं के रूप में गणना किया जाता है।",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "यदि clock instant \"\" नहीं है, तो यदि clock is running और clock set at \"\" नहीं है, तो clock instant के (datetime_diff(अभी, clock set at, \"seconds\") गुणा clock speed), 0 दशमलव स्थानों तक पूर्णांकित सेकंडों बाद, अन्यथा clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -48099,6 +48289,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika teaches is stated and in maka 1, selain itu 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Untuk setiap reasoning, world now dihitung sebagai jumlah detik dari clock set at hingga tanggal dan waktu saat ini dikali clock speed dibulatkan hingga 0 angka di belakang koma detik setelah clock instant jika semua kondisi berikut terpenuhi: penanda “clock is running” aktif dan clock set at memiliki nilai, dan dalam semua kasus lainnya clock instant jika clock instant memiliki nilai, dan dalam semua kasus lainnya nilai kosong.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Jika clock instant tidak sama dengan \"\" maka jika clock is running dan clock set at tidak sama dengan \"\" maka (datetime_diff(saat ini, clock set at, \"seconds\") dikali clock speed) dibulatkan hingga 0 angka di belakang koma detik setelah clock instant, selain itu clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -55061,6 +55282,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Se teaches is stated and in, allora 1, altrimenti 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Un reasoning: world now è calcolato come il numero di secondi da il clock set at a la data e l'ora correnti per il clock speed arrotondato a 0 decimale/i secondi dopo il clock instant se vale tutto quanto segue: l'indicatore “clock is running” è attivo e il clock set at ha un valore, in tutti gli altri casi il clock instant se il clock instant ha un valore, in tutti gli altri casi nessun valore.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Se clock instant non è \"\", allora se clock is running e clock set at non è \"\", allora (datetime_diff(adesso, clock set at, \"seconds\") per clock speed) arrotondato a 0 decimali secondi dopo clock instant, altrimenti clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -62025,6 +62277,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Teaches is stated and inなら 1、そうでなければ 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "reasoningの「world now」は clock instant に値がある場合は 次のすべてが成り立つ: フラグ「clock is running」が設定されているおよびclock set at に値がある場合は clock instant の clock set at から 現在の日時 までの秒数 かける clock speed を小数第 0 位に丸めたもの 秒後、それ以外の場合は clock instant、それ以外の場合は 値なし として計算されます。",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Clock instant が \"\" でないなら clock is runningおよびclock set at が \"\" でないなら clock instant の (datetime_diff(現在, clock set at, \"seconds\") かける clock speed) を小数第 0 位に丸めたもの 秒後、そうでなければ clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -68987,6 +69270,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "조건(teaches is stated and in)이 성립하면 1, 그렇지 않으면 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "‘reasoning’ 레코드의 ‘world now’ 값은 다음과 같이 계산됩니다: ‘clock instant’ 값이 있는 경우에는 다음 모두에 해당하는 경우(‘clock is running’ 플래그가 설정된 경우 및 ‘clock set at’ 값이 있는 경우)에는 ‘clock instant’에서 ‘clock set at’부터 현재 날짜 및 시각까지의 기간(초 단위) 곱하기 ‘clock speed’의 소수점 이하 0자리 반올림 결과초 후, 그 밖의 경우에는 ‘clock instant’, 그 밖의 경우에는 값 없음.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(clock instant 값이 \"\" 값과 다름)이 성립하면 조건(clock is running 및 clock set at 값이 \"\" 값과 다름)이 성립하면 clock instant에서 (datetime_diff(현재 시각, clock set at, \"seconds\") 곱하기 clock speed)의 소수점 이하 0자리 반올림 결과초 후, 그렇지 않으면 clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -75951,6 +76265,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als teaches is stated and in, dan 1, anders 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Een reasoning: world now wordt berekend als het aantal seconden van de clock set at tot de huidige datum en tijd maal de clock speed afgerond op 0 decimalen seconden na de clock instant als al het volgende geldt: de vlag ‘clock is running’ is gezet en de clock set at een waarde heeft, in alle andere gevallen de clock instant als de clock instant een waarde heeft, in alle andere gevallen geen waarde.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Als clock instant is niet \"\", dan als clock is running en clock set at is niet \"\", dan (datetime_diff(nu, clock set at, \"seconds\") maal clock speed) afgerond op 0 decimalen seconden na clock instant, anders clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -82913,6 +83258,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Se teaches is stated and in, então 1, caso contrário 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Um reasoning: world now é calculado como o número de segundos de o clock set at até a data e hora atuais vezes o clock speed arredondado para 0 casa(s) decimal(is) segundos depois de o clock instant se tudo o que segue é verdadeiro: o indicador “clock is running” está ativado e o clock set at tem valor, em todos os outros casos o clock instant se o clock instant tem valor, em todos os outros casos nenhum valor.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Se clock instant não é \"\", então se clock is running e clock set at não é \"\", então (datetime_diff(agora, clock set at, \"seconds\") vezes clock speed) arredondado para 0 casas decimais segundos depois de clock instant, caso contrário clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -89877,6 +90253,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если teaches is stated and in, то 1, иначе 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Reasoning: «world now» вычисляется как число секунд от clock set at до текущие дата и время умножить на clock speed, округлённое до 0 знаков после запятой секунд после clock instant, если выполняется всё следующее: признак «clock is running» установлен и clock set at имеет значение, во всех остальных случаях — clock instant, если clock instant имеет значение, во всех остальных случаях — нет значения.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Если clock instant не равно \"\", то если clock is running и clock set at не равно \"\", то (datetime_diff(сейчас, clock set at, \"seconds\") умножить на clock speed), округлённое до 0 знаков секунд после clock instant, иначе clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -96839,6 +97246,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Teaches is stated and in ise 1, aksi takdirde 0"
+      },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "“reasoning” kaydının “world now” alanı, “clock instant” alanı boş değil ise “clock is running” bayrağı etkin ve “clock set at” alanı boş değil ise “clock instant” alanı değerinden 0 ondalık basamağa yuvarlanmış “clock set at” alanı ile geçerli tarih ve saat arasındaki saniye sayısı çarpı “clock speed” alanı saniye sonrası, diğer tüm durumlarda “clock instant” alanı, diğer tüm durumlarda boş değer olarak hesaplanır.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Clock instant, \"\" değerine eşit değil ise clock is running ve clock set at, \"\" değerine eşit değil ise clock instant değerinden 0 ondalık basamağa yuvarlanmış (datetime_diff(şimdi, clock set at, \"seconds\") çarpı clock speed) saniye sonrası, aksi takdirde clock instant"
       },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
@@ -103803,6 +104241,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu teaches is stated and in thì 1, nếu không thì 0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "Trường “world now” của mỗi reasoning được tính bằng thời điểm số giây tính từ clock set at đến ngày giờ hiện tại nhân clock speed làm tròn đến 0 chữ số thập phân giây sau clock instant nếu tất cả các điều kiện sau đều đúng: cờ “clock is running” được bật và clock set at có giá trị, trong mọi trường hợp còn lại là clock instant nếu clock instant có giá trị, trong mọi trường hợp còn lại là giá trị trống.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "Nếu clock instant khác \"\" thì nếu clock is running và clock set at khác \"\" thì (datetime_diff(thời điểm hiện tại, clock set at, \"seconds\") nhân clock speed) làm tròn đến 0 chữ số thập phân giây sau clock instant, nếu không thì clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -110766,6 +111235,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若teaches is stated and in,则1,否则0"
       },
+      "Reasoning.WorldNow": {
+        "table": "Reasoning",
+        "field": "WorldNow",
+        "kind": "formula",
+        "rule": "reasoning的“world now”按 当clock instant有值时为 当以下全部成立:标志“clock is running”已设置且clock set at有值时为 clock instant之后从clock set at到当前日期和时间的秒数乘clock speed四舍五入到0位小数秒,其余情况为 clock instant,其余情况为 无值 计算。",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "ClockInstant",
+            "label": "clock instant"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockIsRunning",
+            "label": "clock is running"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSetAt",
+            "label": "clock set at"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ClockSpeed",
+            "label": "clock speed"
+          }
+        ],
+        "structure": null,
+        "plain": "若clock instant不为\"\",则若clock is running且clock set at不为\"\",则clock instant之后(datetime_diff(现在, clock set at, \"seconds\")乘clock speed)四舍五入到0位小数秒,否则clock instant"
+      },
       "Reasoning.AttendsLinksConclusionCount": {
         "table": "Reasoning",
         "field": "AttendsLinksConclusionCount",
@@ -112057,4 +112557,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "2c3711d0c2fe398e" };
+}, stamp: "e8aa49e4e4a386f0" };

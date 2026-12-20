@@ -526,6 +526,11 @@ _ƒ signale une colonne calculée._
 | Is Spouse of is in | Vrai lorsque une chaîne vide. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Vrai lorsque une chaîne vide. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | Vrai lorsque une chaîne vide. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Clock Instant | Un attribut défini. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
+| Clock Set At | Un attribut défini. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
+| Clock is Running | Vrai lorsque une chaîne vide. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock Speed | Un attribut défini. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
+| World Now | Calculé comme le nombre de secondes de le clock set at à la date et l'heure actuelles multiplié par le clock speed arrondi à 0 décimale(s) secondes après le clock instant si tout ce qui suit est vrai : l'indicateur « clock is running » est activé et le clock set at a une valeur, dans tous les autres cas le clock instant si le clock instant a une valeur, dans tous les autres cas aucune valeur. ⚠︎ mécanique <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | Un attribut défini. | _A setting: the least number that makes a BigSchool._ |
 | Attends Links Conclusion Count | Le total de conclusion count sur les attends links liés à le reasoning. | _How many conclusions are counted on this row, over every row of AttendsLinks._ |
 | Attends Links Stated Count | Le total de stated count sur les attends links liés à le reasoning. | _How many facts this row states, over every row of AttendsLinks._ |
@@ -559,9 +564,9 @@ _ƒ signale une colonne calculée._
 <details open>
 <summary>Données d'exemple</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
 
 _ƒ signale une colonne calculée._
 
@@ -887,49 +892,50 @@ lourde — un signal pour une reformulation optionnelle, pas un défaut._
 | **DR-160 Teaches is Stated and in** | Un teaches link est considéré comme satisfaisant : is stated and in si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « teaches is in » est activé. |
 | **DR-161 Conclusion Count** | Le champ « conclusion count » du teaches link est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « teaches is concluded » est activé ;<br>2. dans tous les autres cas, 0. |
 | **DR-162 Stated Count** | Le champ « stated count » du teaches link est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « teaches is stated and in » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-163 Attends Links Conclusion Count** | Un reasoning : attends links conclusion count est le total de conclusion count sur les attends links liés à le reasoning. |
-| **DR-164 Attends Links Stated Count** | Un reasoning : attends links stated count est le total de stated count sur les attends links liés à le reasoning. |
-| **DR-165 Individuals Conclusion Count** | Un reasoning : individuals conclusion count est le total de conclusion count sur les individuals liés à le reasoning. |
-| **DR-166 Individuals Stated Count** | Un reasoning : individuals stated count est le total de stated count sur les individuals liés à le reasoning. |
-| **DR-167 Is Ancestor of Links Conclusion Count** | Un reasoning : is ancestor of links conclusion count est le total de conclusion count sur les is ancestor of links liés à le reasoning. |
-| **DR-168 Is Ancestor of Links Stated Count** | Un reasoning : is ancestor of links stated count est le total de stated count sur les is ancestor of links liés à le reasoning. |
-| **DR-169 Is Classmate of Links Conclusion Count** | Un reasoning : is classmate of links conclusion count est le total de conclusion count sur les is classmate of links liés à le reasoning. |
-| **DR-170 Is Classmate of Links Stated Count** | Un reasoning : is classmate of links stated count est le total de stated count sur les is classmate of links liés à le reasoning. |
-| **DR-171 Is Friend of Links Conclusion Count** | Un reasoning : is friend of links conclusion count est le total de conclusion count sur les is friend of links liés à le reasoning. |
-| **DR-172 Is Friend of Links Stated Count** | Un reasoning : is friend of links stated count est le total de stated count sur les is friend of links liés à le reasoning. |
-| **DR-173 Is Grandparent of Links Conclusion Count** | Un reasoning : is grandparent of links conclusion count est le total de conclusion count sur les is grandparent of links liés à le reasoning. |
-| **DR-174 Is Grandparent of Links Stated Count** | Un reasoning : is grandparent of links stated count est le total de stated count sur les is grandparent of links liés à le reasoning. |
-| **DR-175 Is Parent of Links Conclusion Count** | Un reasoning : is parent of links conclusion count est le total de conclusion count sur les is parent of links liés à le reasoning. |
-| **DR-176 Is Parent of Links Contradiction Count** | Un reasoning : is parent of links contradiction count est le total de contradiction count sur les is parent of links liés à le reasoning. |
-| **DR-177 Is Parent of Links Stated Count** | Un reasoning : is parent of links stated count est le total de stated count sur les is parent of links liés à le reasoning. |
-| **DR-178 Is Sibling of Links Conclusion Count** | Un reasoning : is sibling of links conclusion count est le total de conclusion count sur les is sibling of links liés à le reasoning. |
-| **DR-179 Is Sibling of Links Stated Count** | Un reasoning : is sibling of links stated count est le total de stated count sur les is sibling of links liés à le reasoning. |
-| **DR-180 Is Spouse of Links Conclusion Count** | Un reasoning : is spouse of links conclusion count est le total de conclusion count sur les is spouse of links liés à le reasoning. |
-| **DR-181 Is Spouse of Links Stated Count** | Un reasoning : is spouse of links stated count est le total de stated count sur les is spouse of links liés à le reasoning. |
-| **DR-182 Plays At Links Conclusion Count** | Un reasoning : plays at links conclusion count est le total de conclusion count sur les plays at links liés à le reasoning. |
-| **DR-183 Plays At Links Stated Count** | Un reasoning : plays at links stated count est le total de stated count sur les plays at links liés à le reasoning. |
-| **DR-184 Teaches Links Conclusion Count** | Un reasoning : teaches links conclusion count est le total de conclusion count sur les teaches links liés à le reasoning. |
-| **DR-185 Teaches Links Stated Count** | Un reasoning : teaches links stated count est le total de stated count sur les teaches links liés à le reasoning. |
-| **DR-186 Count of Stated Facts** | Un reasoning : count of stated facts est calculé comme l'attends links stated count plus l'individuals stated count plus l'is ancestor of links stated count plus l'is classmate of links stated count plus l'is friend of links stated count plus l'is grandparent of links stated count plus l'is parent of links stated count plus l'is sibling of links stated count plus l'is spouse of links stated count plus le plays at links stated count plus le teaches links stated count. |
-| **DR-187 Count of Conclusions** | Un reasoning : count of conclusions est calculé comme l'attends links conclusion count plus l'individuals conclusion count plus l'is ancestor of links conclusion count plus l'is classmate of links conclusion count plus l'is friend of links conclusion count plus l'is grandparent of links conclusion count plus l'is parent of links conclusion count plus l'is sibling of links conclusion count plus l'is spouse of links conclusion count plus le plays at links conclusion count plus le teaches links conclusion count. |
-| **DR-188 Count of Contradictions** | Un reasoning : count of contradictions est identique à is parent of links contradiction count. |
-| **DR-189 Count of Violations** | Un reasoning : count of violations est calculé comme 0. |
-| **DR-190 Is Consistent** | Un reasoning est considéré comme consistent si tout ce qui suit est vrai : le count of contradictions est 0 et le count of violations est 0. |
-| **DR-191 Name** | Un is grandparent of paths : name est calculé comme le path start label, suivi de « is grandparent of », suivi de le path end label, suivi de « through », suivi de le middle label. |
-| **DR-192 Path Start** | Un is grandparent of paths : path start est le subject du upper lié. |
-| **DR-193 Middle** | Un is grandparent of paths : middle est le object du upper lié. |
-| **DR-194 Lower Start** | Un is grandparent of paths : lower start est le subject du lower lié. |
-| **DR-195 Path End** | Un is grandparent of paths : path end est le object du lower lié. |
-| **DR-196 Upper Holds** | Un is grandparent of paths : upper holds est vrai lorsque le upper lié est un parent of holds. |
-| **DR-197 Lower Holds** | Un is grandparent of paths : lower holds est vrai lorsque le lower lié est un parent of holds. |
-| **DR-198 Meets** | Un is grandparent of paths est considéré comme satisfaisant : si tout ce qui suit est vrai : le middle est le lower start et le path start n'est pas le path end. |
-| **DR-199 Chain is on** | Un is grandparent of paths : chain is on est vrai lorsque le reasoning lié est on. |
-| **DR-200 Holds** | Un is grandparent of paths est considéré comme satisfaisant : si tout ce qui suit est vrai : l'indicateur « meets » est activé; l'indicateur « chain is on » est activé; l'indicateur « upper holds » est activé; et l'indicateur « lower holds » est activé. |
-| **DR-201 Is Grandparent of is in** | Un is grandparent of paths : is grandparent of is in est vrai lorsque le reasoning lié est un grandparent of is in. |
-| **DR-202 Is Grandparent of Holds** | Un is grandparent of paths est considéré comme un grandparent of holds si tout ce qui suit est vrai : l'indicateur « holds » est activé et l'indicateur « grandparent of is in » est activé. |
-| **DR-203 Path Start Label** | Un is grandparent of paths : path start label est le subject label du upper lié. |
-| **DR-204 Middle Label** | Un is grandparent of paths : middle label est le object label du upper lié. |
-| **DR-205 Path End Label** | Un is grandparent of paths : path end label est le object label du lower lié. |
+| **DR-163 World Now** | Un reasoning : world now est calculé comme le nombre de secondes de le clock set at à la date et l'heure actuelles multiplié par le clock speed arrondi à 0 décimale(s) secondes après le clock instant si tout ce qui suit est vrai : l'indicateur « clock is running » est activé et le clock set at a une valeur, dans tous les autres cas le clock instant si le clock instant a une valeur, dans tous les autres cas aucune valeur. ⚠︎ mécanique <!-- rulespeak:reword --> |
+| **DR-164 Attends Links Conclusion Count** | Un reasoning : attends links conclusion count est le total de conclusion count sur les attends links liés à le reasoning. |
+| **DR-165 Attends Links Stated Count** | Un reasoning : attends links stated count est le total de stated count sur les attends links liés à le reasoning. |
+| **DR-166 Individuals Conclusion Count** | Un reasoning : individuals conclusion count est le total de conclusion count sur les individuals liés à le reasoning. |
+| **DR-167 Individuals Stated Count** | Un reasoning : individuals stated count est le total de stated count sur les individuals liés à le reasoning. |
+| **DR-168 Is Ancestor of Links Conclusion Count** | Un reasoning : is ancestor of links conclusion count est le total de conclusion count sur les is ancestor of links liés à le reasoning. |
+| **DR-169 Is Ancestor of Links Stated Count** | Un reasoning : is ancestor of links stated count est le total de stated count sur les is ancestor of links liés à le reasoning. |
+| **DR-170 Is Classmate of Links Conclusion Count** | Un reasoning : is classmate of links conclusion count est le total de conclusion count sur les is classmate of links liés à le reasoning. |
+| **DR-171 Is Classmate of Links Stated Count** | Un reasoning : is classmate of links stated count est le total de stated count sur les is classmate of links liés à le reasoning. |
+| **DR-172 Is Friend of Links Conclusion Count** | Un reasoning : is friend of links conclusion count est le total de conclusion count sur les is friend of links liés à le reasoning. |
+| **DR-173 Is Friend of Links Stated Count** | Un reasoning : is friend of links stated count est le total de stated count sur les is friend of links liés à le reasoning. |
+| **DR-174 Is Grandparent of Links Conclusion Count** | Un reasoning : is grandparent of links conclusion count est le total de conclusion count sur les is grandparent of links liés à le reasoning. |
+| **DR-175 Is Grandparent of Links Stated Count** | Un reasoning : is grandparent of links stated count est le total de stated count sur les is grandparent of links liés à le reasoning. |
+| **DR-176 Is Parent of Links Conclusion Count** | Un reasoning : is parent of links conclusion count est le total de conclusion count sur les is parent of links liés à le reasoning. |
+| **DR-177 Is Parent of Links Contradiction Count** | Un reasoning : is parent of links contradiction count est le total de contradiction count sur les is parent of links liés à le reasoning. |
+| **DR-178 Is Parent of Links Stated Count** | Un reasoning : is parent of links stated count est le total de stated count sur les is parent of links liés à le reasoning. |
+| **DR-179 Is Sibling of Links Conclusion Count** | Un reasoning : is sibling of links conclusion count est le total de conclusion count sur les is sibling of links liés à le reasoning. |
+| **DR-180 Is Sibling of Links Stated Count** | Un reasoning : is sibling of links stated count est le total de stated count sur les is sibling of links liés à le reasoning. |
+| **DR-181 Is Spouse of Links Conclusion Count** | Un reasoning : is spouse of links conclusion count est le total de conclusion count sur les is spouse of links liés à le reasoning. |
+| **DR-182 Is Spouse of Links Stated Count** | Un reasoning : is spouse of links stated count est le total de stated count sur les is spouse of links liés à le reasoning. |
+| **DR-183 Plays At Links Conclusion Count** | Un reasoning : plays at links conclusion count est le total de conclusion count sur les plays at links liés à le reasoning. |
+| **DR-184 Plays At Links Stated Count** | Un reasoning : plays at links stated count est le total de stated count sur les plays at links liés à le reasoning. |
+| **DR-185 Teaches Links Conclusion Count** | Un reasoning : teaches links conclusion count est le total de conclusion count sur les teaches links liés à le reasoning. |
+| **DR-186 Teaches Links Stated Count** | Un reasoning : teaches links stated count est le total de stated count sur les teaches links liés à le reasoning. |
+| **DR-187 Count of Stated Facts** | Un reasoning : count of stated facts est calculé comme l'attends links stated count plus l'individuals stated count plus l'is ancestor of links stated count plus l'is classmate of links stated count plus l'is friend of links stated count plus l'is grandparent of links stated count plus l'is parent of links stated count plus l'is sibling of links stated count plus l'is spouse of links stated count plus le plays at links stated count plus le teaches links stated count. |
+| **DR-188 Count of Conclusions** | Un reasoning : count of conclusions est calculé comme l'attends links conclusion count plus l'individuals conclusion count plus l'is ancestor of links conclusion count plus l'is classmate of links conclusion count plus l'is friend of links conclusion count plus l'is grandparent of links conclusion count plus l'is parent of links conclusion count plus l'is sibling of links conclusion count plus l'is spouse of links conclusion count plus le plays at links conclusion count plus le teaches links conclusion count. |
+| **DR-189 Count of Contradictions** | Un reasoning : count of contradictions est identique à is parent of links contradiction count. |
+| **DR-190 Count of Violations** | Un reasoning : count of violations est calculé comme 0. |
+| **DR-191 Is Consistent** | Un reasoning est considéré comme consistent si tout ce qui suit est vrai : le count of contradictions est 0 et le count of violations est 0. |
+| **DR-192 Name** | Un is grandparent of paths : name est calculé comme le path start label, suivi de « is grandparent of », suivi de le path end label, suivi de « through », suivi de le middle label. |
+| **DR-193 Path Start** | Un is grandparent of paths : path start est le subject du upper lié. |
+| **DR-194 Middle** | Un is grandparent of paths : middle est le object du upper lié. |
+| **DR-195 Lower Start** | Un is grandparent of paths : lower start est le subject du lower lié. |
+| **DR-196 Path End** | Un is grandparent of paths : path end est le object du lower lié. |
+| **DR-197 Upper Holds** | Un is grandparent of paths : upper holds est vrai lorsque le upper lié est un parent of holds. |
+| **DR-198 Lower Holds** | Un is grandparent of paths : lower holds est vrai lorsque le lower lié est un parent of holds. |
+| **DR-199 Meets** | Un is grandparent of paths est considéré comme satisfaisant : si tout ce qui suit est vrai : le middle est le lower start et le path start n'est pas le path end. |
+| **DR-200 Chain is on** | Un is grandparent of paths : chain is on est vrai lorsque le reasoning lié est on. |
+| **DR-201 Holds** | Un is grandparent of paths est considéré comme satisfaisant : si tout ce qui suit est vrai : l'indicateur « meets » est activé; l'indicateur « chain is on » est activé; l'indicateur « upper holds » est activé; et l'indicateur « lower holds » est activé. |
+| **DR-202 Is Grandparent of is in** | Un is grandparent of paths : is grandparent of is in est vrai lorsque le reasoning lié est un grandparent of is in. |
+| **DR-203 Is Grandparent of Holds** | Un is grandparent of paths est considéré comme un grandparent of holds si tout ce qui suit est vrai : l'indicateur « holds » est activé et l'indicateur « grandparent of is in » est activé. |
+| **DR-204 Path Start Label** | Un is grandparent of paths : path start label est le subject label du upper lié. |
+| **DR-205 Middle Label** | Un is grandparent of paths : middle label est le object label du upper lié. |
+| **DR-206 Path End Label** | Un is grandparent of paths : path end label est le object label du lower lié. |
 
 ## 5 Traçabilité vers le schéma
 
@@ -1100,6 +1106,7 @@ la même logique que stocke le livre de règles, écrite pour un lecteur métier
 | **TeachesLinks.TeachesIsStatedAndIn** | formule | `And(IsStated, TeachesIsIn)` |
 | **TeachesLinks.ConclusionCount** | formule | `If(TeachesIsConcluded, 1, 0)` |
 | **TeachesLinks.StatedCount** | formule | `If(TeachesIsStatedAndIn, 1, 0)` |
+| **Reasoning.WorldNow** | formule | `If(ClockInstant <> "", If(And(ClockIsRunning, ClockSetAt <> ""), DateAdd(ClockInstant, Round(DaysBetween(Now(), ClockSetAt) * ClockSpeed, 0), "seconds"), ClockInstant))` |
 | **Reasoning.AttendsLinksConclusionCount** | agrégat | `Sum(AttendsLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.AttendsLinksStatedCount** | agrégat | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | agrégat | `Sum(Individuals.ConclusionCount via Reasoning)` |

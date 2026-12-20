@@ -526,6 +526,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Is Spouse of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Clock Instant | एक परिभाषित विशेषता। | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
+| Clock Set At | एक परिभाषित विशेषता। | _The time outside the world (the engine's NOW()) when the clock was last set._ |
+| Clock is Running | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock Speed | एक परिभाषित विशेषता। | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
+| World Now | clock instant के clock set at से वर्तमान तारीख और समय तक सेकंडों की संख्या गुणा clock speed, 0 दशमलव स्थानों तक पूर्णांकित सेकंडों बाद, यदि निम्नलिखित सभी सही हैं: “clock is running” ध्वज लगा हुआ है और clock set at में कोई मान है; अन्य सभी स्थितियों में clock instant, यदि clock instant में कोई मान है; अन्य सभी स्थितियों में कोई मान नहीं के रूप में गणना किया जाता है। ⚠︎ यांत्रिक <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | एक परिभाषित विशेषता। | _A setting: the least number that makes a BigSchool._ |
 | Attends Links Conclusion Count | Reasoning से संबंधित “attends links” पर कुल “conclusion count”। | _How many conclusions are counted on this row, over every row of AttendsLinks._ |
 | Attends Links Stated Count | Reasoning से संबंधित “attends links” पर कुल “stated count”। | _How many facts this row states, over every row of AttendsLinks._ |
@@ -559,9 +564,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -887,49 +892,50 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-160 Teaches is Stated and in** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “teaches is in” ध्वज लगा हुआ है, तो teaches link “is stated and in” की शर्त पूरी करने वाला माना जाता है। |
 | **DR-161 Conclusion Count** | Teaches link का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “teaches is concluded” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
 | **DR-162 Stated Count** | Teaches link का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “teaches is stated and in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-163 Attends Links Conclusion Count** | reasoning का “attends links conclusion count” reasoning से संबंधित “attends links” पर कुल “conclusion count” है। |
-| **DR-164 Attends Links Stated Count** | reasoning का “attends links stated count” reasoning से संबंधित “attends links” पर कुल “stated count” है। |
-| **DR-165 Individuals Conclusion Count** | reasoning का “individuals conclusion count” reasoning से संबंधित “individuals” पर कुल “conclusion count” है। |
-| **DR-166 Individuals Stated Count** | reasoning का “individuals stated count” reasoning से संबंधित “individuals” पर कुल “stated count” है। |
-| **DR-167 Is Ancestor of Links Conclusion Count** | reasoning का “is ancestor of links conclusion count” reasoning से संबंधित “is ancestor of links” पर कुल “conclusion count” है। |
-| **DR-168 Is Ancestor of Links Stated Count** | reasoning का “is ancestor of links stated count” reasoning से संबंधित “is ancestor of links” पर कुल “stated count” है। |
-| **DR-169 Is Classmate of Links Conclusion Count** | reasoning का “is classmate of links conclusion count” reasoning से संबंधित “is classmate of links” पर कुल “conclusion count” है। |
-| **DR-170 Is Classmate of Links Stated Count** | reasoning का “is classmate of links stated count” reasoning से संबंधित “is classmate of links” पर कुल “stated count” है। |
-| **DR-171 Is Friend of Links Conclusion Count** | reasoning का “is friend of links conclusion count” reasoning से संबंधित “is friend of links” पर कुल “conclusion count” है। |
-| **DR-172 Is Friend of Links Stated Count** | reasoning का “is friend of links stated count” reasoning से संबंधित “is friend of links” पर कुल “stated count” है। |
-| **DR-173 Is Grandparent of Links Conclusion Count** | reasoning का “is grandparent of links conclusion count” reasoning से संबंधित “is grandparent of links” पर कुल “conclusion count” है। |
-| **DR-174 Is Grandparent of Links Stated Count** | reasoning का “is grandparent of links stated count” reasoning से संबंधित “is grandparent of links” पर कुल “stated count” है। |
-| **DR-175 Is Parent of Links Conclusion Count** | reasoning का “is parent of links conclusion count” reasoning से संबंधित “is parent of links” पर कुल “conclusion count” है। |
-| **DR-176 Is Parent of Links Contradiction Count** | reasoning का “is parent of links contradiction count” reasoning से संबंधित “is parent of links” पर कुल “contradiction count” है। |
-| **DR-177 Is Parent of Links Stated Count** | reasoning का “is parent of links stated count” reasoning से संबंधित “is parent of links” पर कुल “stated count” है। |
-| **DR-178 Is Sibling of Links Conclusion Count** | reasoning का “is sibling of links conclusion count” reasoning से संबंधित “is sibling of links” पर कुल “conclusion count” है। |
-| **DR-179 Is Sibling of Links Stated Count** | reasoning का “is sibling of links stated count” reasoning से संबंधित “is sibling of links” पर कुल “stated count” है। |
-| **DR-180 Is Spouse of Links Conclusion Count** | reasoning का “is spouse of links conclusion count” reasoning से संबंधित “is spouse of links” पर कुल “conclusion count” है। |
-| **DR-181 Is Spouse of Links Stated Count** | reasoning का “is spouse of links stated count” reasoning से संबंधित “is spouse of links” पर कुल “stated count” है। |
-| **DR-182 Plays At Links Conclusion Count** | reasoning का “plays at links conclusion count” reasoning से संबंधित “plays at links” पर कुल “conclusion count” है। |
-| **DR-183 Plays At Links Stated Count** | reasoning का “plays at links stated count” reasoning से संबंधित “plays at links” पर कुल “stated count” है। |
-| **DR-184 Teaches Links Conclusion Count** | reasoning का “teaches links conclusion count” reasoning से संबंधित “teaches links” पर कुल “conclusion count” है। |
-| **DR-185 Teaches Links Stated Count** | reasoning का “teaches links stated count” reasoning से संबंधित “teaches links” पर कुल “stated count” है। |
-| **DR-186 Count of Stated Facts** | reasoning का “count of stated facts” attends links stated count जोड़ individuals stated count जोड़ is ancestor of links stated count जोड़ is classmate of links stated count जोड़ is friend of links stated count जोड़ is grandparent of links stated count जोड़ is parent of links stated count जोड़ is sibling of links stated count जोड़ is spouse of links stated count जोड़ plays at links stated count जोड़ teaches links stated count के रूप में गणना किया जाता है। |
-| **DR-187 Count of Conclusions** | reasoning का “count of conclusions” attends links conclusion count जोड़ individuals conclusion count जोड़ is ancestor of links conclusion count जोड़ is classmate of links conclusion count जोड़ is friend of links conclusion count जोड़ is grandparent of links conclusion count जोड़ is parent of links conclusion count जोड़ is sibling of links conclusion count जोड़ is spouse of links conclusion count जोड़ plays at links conclusion count जोड़ teaches links conclusion count के रूप में गणना किया जाता है। |
-| **DR-188 Count of Contradictions** | reasoning का “count of contradictions” उसके “is parent of links contradiction count” के समान है। |
-| **DR-189 Count of Violations** | reasoning का “count of violations” 0 के रूप में गणना किया जाता है। |
-| **DR-190 Is Consistent** | यदि निम्नलिखित सभी सही हैं: count of contradictions 0 है और count of violations 0 है, तो reasoning “consistent” माना जाता है। |
-| **DR-191 Name** | is grandparent of paths का “name” path start label, उसके बाद “ is grandparent of ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-192 Path Start** | is grandparent of paths का “path start” लिंक किए गए “upper” का “subject” है। |
-| **DR-193 Middle** | is grandparent of paths का “middle” लिंक किए गए “upper” का “object” है। |
-| **DR-194 Lower Start** | is grandparent of paths का “lower start” लिंक किए गए “lower” का “subject” है। |
-| **DR-195 Path End** | is grandparent of paths का “path end” लिंक किए गए “lower” का “object” है। |
-| **DR-196 Upper Holds** | is grandparent of paths का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “parent of holds” है। |
-| **DR-197 Lower Holds** | is grandparent of paths का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “parent of holds” है। |
-| **DR-198 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-199 Chain is on** | is grandparent of paths का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-200 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-201 Is Grandparent of is in** | is grandparent of paths का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
-| **DR-202 Is Grandparent of Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of paths “grandparent of holds” माना जाता है। |
-| **DR-203 Path Start Label** | is grandparent of paths का “path start label” लिंक किए गए “upper” का “subject label” है। |
-| **DR-204 Middle Label** | is grandparent of paths का “middle label” लिंक किए गए “upper” का “object label” है। |
-| **DR-205 Path End Label** | is grandparent of paths का “path end label” लिंक किए गए “lower” का “object label” है। |
+| **DR-163 World Now** | reasoning का “world now” clock instant के clock set at से वर्तमान तारीख और समय तक सेकंडों की संख्या गुणा clock speed, 0 दशमलव स्थानों तक पूर्णांकित सेकंडों बाद, यदि निम्नलिखित सभी सही हैं: “clock is running” ध्वज लगा हुआ है और clock set at में कोई मान है; अन्य सभी स्थितियों में clock instant, यदि clock instant में कोई मान है; अन्य सभी स्थितियों में कोई मान नहीं के रूप में गणना किया जाता है। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
+| **DR-164 Attends Links Conclusion Count** | reasoning का “attends links conclusion count” reasoning से संबंधित “attends links” पर कुल “conclusion count” है। |
+| **DR-165 Attends Links Stated Count** | reasoning का “attends links stated count” reasoning से संबंधित “attends links” पर कुल “stated count” है। |
+| **DR-166 Individuals Conclusion Count** | reasoning का “individuals conclusion count” reasoning से संबंधित “individuals” पर कुल “conclusion count” है। |
+| **DR-167 Individuals Stated Count** | reasoning का “individuals stated count” reasoning से संबंधित “individuals” पर कुल “stated count” है। |
+| **DR-168 Is Ancestor of Links Conclusion Count** | reasoning का “is ancestor of links conclusion count” reasoning से संबंधित “is ancestor of links” पर कुल “conclusion count” है। |
+| **DR-169 Is Ancestor of Links Stated Count** | reasoning का “is ancestor of links stated count” reasoning से संबंधित “is ancestor of links” पर कुल “stated count” है। |
+| **DR-170 Is Classmate of Links Conclusion Count** | reasoning का “is classmate of links conclusion count” reasoning से संबंधित “is classmate of links” पर कुल “conclusion count” है। |
+| **DR-171 Is Classmate of Links Stated Count** | reasoning का “is classmate of links stated count” reasoning से संबंधित “is classmate of links” पर कुल “stated count” है। |
+| **DR-172 Is Friend of Links Conclusion Count** | reasoning का “is friend of links conclusion count” reasoning से संबंधित “is friend of links” पर कुल “conclusion count” है। |
+| **DR-173 Is Friend of Links Stated Count** | reasoning का “is friend of links stated count” reasoning से संबंधित “is friend of links” पर कुल “stated count” है। |
+| **DR-174 Is Grandparent of Links Conclusion Count** | reasoning का “is grandparent of links conclusion count” reasoning से संबंधित “is grandparent of links” पर कुल “conclusion count” है। |
+| **DR-175 Is Grandparent of Links Stated Count** | reasoning का “is grandparent of links stated count” reasoning से संबंधित “is grandparent of links” पर कुल “stated count” है। |
+| **DR-176 Is Parent of Links Conclusion Count** | reasoning का “is parent of links conclusion count” reasoning से संबंधित “is parent of links” पर कुल “conclusion count” है। |
+| **DR-177 Is Parent of Links Contradiction Count** | reasoning का “is parent of links contradiction count” reasoning से संबंधित “is parent of links” पर कुल “contradiction count” है। |
+| **DR-178 Is Parent of Links Stated Count** | reasoning का “is parent of links stated count” reasoning से संबंधित “is parent of links” पर कुल “stated count” है। |
+| **DR-179 Is Sibling of Links Conclusion Count** | reasoning का “is sibling of links conclusion count” reasoning से संबंधित “is sibling of links” पर कुल “conclusion count” है। |
+| **DR-180 Is Sibling of Links Stated Count** | reasoning का “is sibling of links stated count” reasoning से संबंधित “is sibling of links” पर कुल “stated count” है। |
+| **DR-181 Is Spouse of Links Conclusion Count** | reasoning का “is spouse of links conclusion count” reasoning से संबंधित “is spouse of links” पर कुल “conclusion count” है। |
+| **DR-182 Is Spouse of Links Stated Count** | reasoning का “is spouse of links stated count” reasoning से संबंधित “is spouse of links” पर कुल “stated count” है। |
+| **DR-183 Plays At Links Conclusion Count** | reasoning का “plays at links conclusion count” reasoning से संबंधित “plays at links” पर कुल “conclusion count” है। |
+| **DR-184 Plays At Links Stated Count** | reasoning का “plays at links stated count” reasoning से संबंधित “plays at links” पर कुल “stated count” है। |
+| **DR-185 Teaches Links Conclusion Count** | reasoning का “teaches links conclusion count” reasoning से संबंधित “teaches links” पर कुल “conclusion count” है। |
+| **DR-186 Teaches Links Stated Count** | reasoning का “teaches links stated count” reasoning से संबंधित “teaches links” पर कुल “stated count” है। |
+| **DR-187 Count of Stated Facts** | reasoning का “count of stated facts” attends links stated count जोड़ individuals stated count जोड़ is ancestor of links stated count जोड़ is classmate of links stated count जोड़ is friend of links stated count जोड़ is grandparent of links stated count जोड़ is parent of links stated count जोड़ is sibling of links stated count जोड़ is spouse of links stated count जोड़ plays at links stated count जोड़ teaches links stated count के रूप में गणना किया जाता है। |
+| **DR-188 Count of Conclusions** | reasoning का “count of conclusions” attends links conclusion count जोड़ individuals conclusion count जोड़ is ancestor of links conclusion count जोड़ is classmate of links conclusion count जोड़ is friend of links conclusion count जोड़ is grandparent of links conclusion count जोड़ is parent of links conclusion count जोड़ is sibling of links conclusion count जोड़ is spouse of links conclusion count जोड़ plays at links conclusion count जोड़ teaches links conclusion count के रूप में गणना किया जाता है। |
+| **DR-189 Count of Contradictions** | reasoning का “count of contradictions” उसके “is parent of links contradiction count” के समान है। |
+| **DR-190 Count of Violations** | reasoning का “count of violations” 0 के रूप में गणना किया जाता है। |
+| **DR-191 Is Consistent** | यदि निम्नलिखित सभी सही हैं: count of contradictions 0 है और count of violations 0 है, तो reasoning “consistent” माना जाता है। |
+| **DR-192 Name** | is grandparent of paths का “name” path start label, उसके बाद “ is grandparent of ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-193 Path Start** | is grandparent of paths का “path start” लिंक किए गए “upper” का “subject” है। |
+| **DR-194 Middle** | is grandparent of paths का “middle” लिंक किए गए “upper” का “object” है। |
+| **DR-195 Lower Start** | is grandparent of paths का “lower start” लिंक किए गए “lower” का “subject” है। |
+| **DR-196 Path End** | is grandparent of paths का “path end” लिंक किए गए “lower” का “object” है। |
+| **DR-197 Upper Holds** | is grandparent of paths का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “parent of holds” है। |
+| **DR-198 Lower Holds** | is grandparent of paths का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “parent of holds” है। |
+| **DR-199 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-200 Chain is on** | is grandparent of paths का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-201 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-202 Is Grandparent of is in** | is grandparent of paths का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
+| **DR-203 Is Grandparent of Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of paths “grandparent of holds” माना जाता है। |
+| **DR-204 Path Start Label** | is grandparent of paths का “path start label” लिंक किए गए “upper” का “subject label” है। |
+| **DR-205 Middle Label** | is grandparent of paths का “middle label” लिंक किए गए “upper” का “object label” है। |
+| **DR-206 Path End Label** | is grandparent of paths का “path end label” लिंक किए गए “lower” का “object label” है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1100,6 +1106,7 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **TeachesLinks.TeachesIsStatedAndIn** | सूत्र | `And(IsStated, TeachesIsIn)` |
 | **TeachesLinks.ConclusionCount** | सूत्र | `If(TeachesIsConcluded, 1, 0)` |
 | **TeachesLinks.StatedCount** | सूत्र | `If(TeachesIsStatedAndIn, 1, 0)` |
+| **Reasoning.WorldNow** | सूत्र | `If(ClockInstant <> "", If(And(ClockIsRunning, ClockSetAt <> ""), DateAdd(ClockInstant, Round(DaysBetween(Now(), ClockSetAt) * ClockSpeed, 0), "seconds"), ClockInstant))` |
 | **Reasoning.AttendsLinksConclusionCount** | समुच्चय | `Sum(AttendsLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.AttendsLinksStatedCount** | समुच्चय | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | समुच्चय | `Sum(Individuals.ConclusionCount via Reasoning)` |

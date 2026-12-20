@@ -11,8 +11,10 @@
 //   RideQueue   whoever is queuing for a ride or a vendor (queuesFor) stands in its line
 //   Onlookers   whoever is watching a ride (watches) stands at its fence and waves
 //   Fairgoer    a person (person) of their height (height); those who are with each other (isWith) walk the green together; a thrill seeker (thrill)
-//               wears a badge; a person dragged onto a ride rides it (rides) from the time the world says they started (startedAt), and the rides
-//               they have ridden (hasRidden) are listed
+//               wears a badge; a person dragged onto a ride rides it (rides) from the time the world says they started (startedAt): the world
+//               works out when the ride ends (endsAt) and the seconds left on it at the world's own clock (secondsLeft), and concludes who is
+//               still riding (stillRiding) and who has finished (finished); a rider who has finished steps off onto the green, and the rides
+//               they have ridden (hasRidden, and the one they finished) are listed
 //
 // Where a person is, is the first of: turned away beside a ride they are riding and are too short or too tall for, in a ride that carries them, in a
 // line, at the fence of a ride they watch, on the green with the people they are
@@ -34,6 +36,7 @@ export function fairPlan(view, bindings) {
     queuesFor: term('RideQueue', 'queuesFor'), watches: term('Onlookers', 'watches'),
     person: term('Fairgoer', 'person'), isWith: term('Fairgoer', 'isWith'), height: term('Fairgoer', 'height'), rides: term('Fairgoer', 'rides'), thrill: term('Fairgoer', 'thrill'),
     startedAt: term('Fairgoer', 'startedAt'), hasRidden: term('Fairgoer', 'hasRidden'),
+    endsAt: term('Fairgoer', 'endsAt'), secondsLeft: term('Fairgoer', 'secondsLeft'), stillRiding: term('Fairgoer', 'stillRiding'), finished: term('Fairgoer', 'finished'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -55,8 +58,15 @@ export function fairPlan(view, bindings) {
   const personIds = claim(T.person);
   const people = personIds.map((id) => ({ ...face(id), height: number(valueOf(T.height, id)), thrill: is(id, T.thrill), where: 'green', at: null, seat: null,
     holds: objects(T.boughtFrom, id).filter((v) => vendor.has(v)).map((v) => vendor.get(v).kind), rides: objects(T.rides, id), group: null,
-    tooShort: is(id, T.tooShort), tooTall: is(id, T.tooTall), startedAt: valueOf(T.startedAt, id), ridden: objects(T.hasRidden, id).filter((r) => ride.has(r)) }));
+    tooShort: is(id, T.tooShort), tooTall: is(id, T.tooTall), startedAt: valueOf(T.startedAt, id), ridden: objects(T.hasRidden, id).filter((r) => ride.has(r)),
+    endsAt: valueOf(T.endsAt, id), secondsLeft: number(valueOf(T.secondsLeft, id)), stillRiding: is(id, T.stillRiding), finished: is(id, T.finished), rode: null }));
   const person = new Map(people.map((p) => [p.id, p]));
+  // Finished: whoever the world concludes has finished their ride (its end is behind the world's clock) is off it, on the green, and has ridden it.
+  // (The class says their ride is over; the ride is the one they are riding: the page works out no time.)
+  for (const q of people) {
+    const at = q.finished && objects(T.rides, q.id).find((x) => ride.has(x));
+    if (at) { q.rode = at; if (!q.ridden.includes(at)) q.ridden.push(at); }
+  }
   for (const v of vendors) v.customers = people.filter((p) => objects(T.boughtFrom, p.id).includes(v.id)).map((p) => p.id);
 
   // Turned away: whoever the world says is too short (or too tall) to ride, and is riding a ride, waits beside it under its sign and is not put on it.
@@ -69,7 +79,7 @@ export function fairPlan(view, bindings) {
   // In a ride: a ride carries whoever the world says it is ridden by, one to a seat, in the order the world lists them (a ride already full leaves the rest in its line).
   for (const r of rides) for (const p of objects(T.riders, r.id)) {
     const q = person.get(p);
-    if (!q || q.where !== 'green') continue;
+    if (!q || q.where !== 'green' || q.rode === r.id) continue;
     if (r.riders.length < SEATS[r.kind]) { q.where = 'riding'; q.at = r.id; q.seat = r.riders.length; r.riders.push(p); }
   }
   // In a line, for a ride or a vendor; then at the fence of a ride one watches.
@@ -80,7 +90,7 @@ export function fairPlan(view, bindings) {
     const watched = objects(T.watches, q.id).find((x) => ride.has(x));
     if (watched) { q.where = 'watching'; q.at = watched; ride.get(watched).watchers.push(q.id); }
   }
-  for (const r of rides) for (const p of objects(T.riders, r.id)) { const q = person.get(p); if (q && q.where === 'green') { q.where = 'queue'; q.at = r.id; r.queue.push(p); } }
+  for (const r of rides) for (const p of objects(T.riders, r.id)) { const q = person.get(p); if (q && q.where === 'green' && q.rode !== r.id) { q.where = 'queue'; q.at = r.id; r.queue.push(p); } }
   // On the green: those who are with each other walk together (a group is everybody reached by the links that hold, either way).
   const green = people.filter((p) => p.where === 'green').map((p) => p.id);
   const groups = [];

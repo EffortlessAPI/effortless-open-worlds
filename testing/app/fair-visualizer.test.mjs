@@ -181,7 +181,8 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed',
     maxHeight: 'shortEnough', rideSeconds: 'lasts', tooShort: 'Tiny', tooTall: 'Giant' }),
     Concession: roles({ vendor: 'Kiosk', hotdog: 'Grill', candy: 'Sugar', boughtFrom: 'buysAt' }), RideQueue: roles({ queuesFor: 'linesUpFor' }), Onlookers: roles({ watches: 'looksAt' }),
-    Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil', startedAt: 'since', hasRidden: 'rode' }) };
+    Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil', startedAt: 'since', hasRidden: 'rode',
+      endsAt: 'until', secondsLeft: 'left', stillRiding: 'StillOn', finished: 'Done' }) };
   const plan = fairPlan(view, bindings);
   assert.deepEqual(plan.rides.map((r) => [r.id, r.kind, r.riders, r.minHeight]), [['Spin', 'wheel', ['Ann'], 110]]);
   assert.deepEqual(plan.vendors.map((v) => [v.id, v.kind, v.customers]), [['Pop', 'vendor', ['Bo']]]);

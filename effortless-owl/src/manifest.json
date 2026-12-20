@@ -54,6 +54,10 @@
         "StreetEmptySchoolIsOn": "https://example.org/effortless-towns#streetEmptySchoolIsOn",
         "StreetSpeed": "https://example.org/effortless-towns#streetSpeed",
         "StreetNoteIsClosed": "https://example.org/effortless-towns#streetNoteIsClosed",
+        "ClockInstant": "https://example.org/effortless-towns#clockInstant",
+        "ClockSetAt": "https://example.org/effortless-towns#clockSetAt",
+        "ClockIsRunning": "https://example.org/effortless-towns#clockIsRunning",
+        "ClockSpeed": "https://example.org/effortless-towns#clockSpeed",
         "Name": "https://example.org/effortless-towns#name",
         "CountOfStatedFacts": "https://example.org/effortless-towns#countOfStatedFacts",
         "CountOfConclusions": "https://example.org/effortless-towns#countOfConclusions",
@@ -175,6 +179,7 @@
         "InputName": "https://example.org/effortless-towns#inputName",
         "RecordKind": "https://example.org/effortless-towns#recordKind",
         "RecordOrder": "https://example.org/effortless-towns#recordOrder",
+        "ValueFormula": "https://example.org/effortless-towns#valueFormula",
         "Name": "https://example.org/effortless-towns#name"
       }
     },
@@ -1978,5 +1983,9 @@
       }
     ]
   },
-  "closures": []
+  "closures": [],
+  "now": {
+    "pinnedAt": null,
+    "timezone": "UTC"
+  }
 }

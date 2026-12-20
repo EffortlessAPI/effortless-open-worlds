@@ -371,6 +371,34 @@
         "Description": "Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version."
       },
       {
+        "name": "ClockInstant",
+        "datatype": "datetime",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it."
+      },
+      {
+        "name": "ClockSetAt",
+        "datatype": "datetime",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)."
+      },
+      {
+        "name": "ClockIsRunning",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it."
+      },
+      {
+        "name": "ClockSpeed",
+        "datatype": "number",
+        "type": "raw",
+        "nullable": true,
+        "Description": "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)."
+      },
+      {
         "name": "Name",
         "datatype": "string",
         "type": "calculated",
@@ -537,6 +565,10 @@
         "StreetEmptySchoolIsOn": true,
         "StreetSpeed": 2,
         "StreetNoteIsClosed": true,
+        "ClockInstant": "2026-12-20T12:00:00Z",
+        "ClockSetAt": "2026-12-20T12:00:00Z",
+        "ClockIsRunning": true,
+        "ClockSpeed": 1,
         "Name": "Bremen Musician Town",
         "CountOfStatedFacts": 28,
         "CountOfConclusions": 22,
@@ -1966,6 +1998,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "Position of this property in the current-record summary."
+      },
+      {
+        "name": "ValueFormula",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it."
       },
       {
         "name": "Name",
@@ -192518,6 +192557,81 @@
         "PageTextId": "jsonfile-heading-tables-live",
         "Text": "The town's tables, written from the rows here",
         "Name": "jsonfile-heading-tables-live"
+      },
+      {
+        "PageTextId": "clock-title",
+        "Text": "The world's clock",
+        "Name": "clock-title"
+      },
+      {
+        "PageTextId": "clock-hint",
+        "Text": "What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it.",
+        "Name": "clock-hint"
+      },
+      {
+        "PageTextId": "clock-none",
+        "Text": "no clock",
+        "Name": "clock-none"
+      },
+      {
+        "PageTextId": "clock-stopped",
+        "Text": "stopped",
+        "Name": "clock-stopped"
+      },
+      {
+        "PageTextId": "clock-speed",
+        "Text": "Speed",
+        "Name": "clock-speed"
+      },
+      {
+        "PageTextId": "clock-speed-n",
+        "Text": "{n}×",
+        "Name": "clock-speed-n"
+      },
+      {
+        "PageTextId": "clock-wind",
+        "Text": "Wind",
+        "Name": "clock-wind"
+      },
+      {
+        "PageTextId": "clock-step-s",
+        "Text": "{sign}{n} s",
+        "Name": "clock-step-s"
+      },
+      {
+        "PageTextId": "clock-step-min",
+        "Text": "{sign}{n} min",
+        "Name": "clock-step-min"
+      },
+      {
+        "PageTextId": "clock-set",
+        "Text": "Set to",
+        "Name": "clock-set"
+      },
+      {
+        "PageTextId": "clock-set-go",
+        "Text": "Set",
+        "Name": "clock-set-go"
+      },
+      {
+        "PageTextId": "clock-run",
+        "Text": "Run",
+        "Name": "clock-run"
+      },
+      {
+        "PageTextId": "clock-stop",
+        "Text": "Stop",
+        "Name": "clock-stop"
+      },
+      {
+        "PageTextId": "clock-runs",
+        "Text": "Running, {n}× as fast as outside the world.",
+        "Name": "clock-runs"
+      },
+      {
+        "PageTextId": "clock-is-stopped",
+        "Text": "Stopped: the world's time stands still, and everything worked out from it.",
+        "Name": "clock-is-stopped"
       }
     ]
   },

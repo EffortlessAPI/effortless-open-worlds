@@ -53,8 +53,8 @@
       "RelativePath": "/town-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.20.0319",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-20-0319-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0420",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-20-0420-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
@@ -63,8 +63,8 @@
       "RelativePath": "/town-tables/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2251",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0412",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-20-0412-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables' TypeScript, where every engine of the platform looks for it (town-tables/ is laid out like any project the engines run: lib/tables-engine.mjs)."
     },
     {
@@ -81,8 +81,8 @@
       "RelativePath": "/town-tables/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook.rulebook.json -p stage=dev -p database=erb_town_tables -p memo_closures=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.19.2325",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-19-2325-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0417",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-20-0417-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables as a Postgres database: its tables, the vw_* views that compute every formula, and the script that loads them. The running app loads it into a database of its own when the town's tables are asked of Postgres (lib/tables-engine.mjs); no build step loads one."
     },
     {
@@ -91,8 +91,8 @@
       "RelativePath": "/town-tables/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2305",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-03-2305-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0414",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables as OWL and SHACL rules: what the rules engine runs when the town's tables are asked of it."
     },
     {
@@ -121,8 +121,8 @@
       "RelativePath": "/town-tables/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2251",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0412",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-20-0412-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables' TypeScript beside their explainer, which computes a value's witness in the browser with it."
     },
     {
@@ -151,8 +151,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_towns -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.19.2325",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-19-2325-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0417",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-20-0417-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Postgres schema, vw_* views and seed data from the rulebook."
     },
     {
@@ -161,8 +161,8 @@
       "RelativePath": "/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2251",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0412",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-20-0412-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "TypeScript substrate: the app's TypeScript engine and the conformance harness run it."
     },
     {
@@ -191,8 +191,8 @@
       "RelativePath": "/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2305",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-03-2305-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0414",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "OWL ontology, individuals and SHACL rules: the app's OWL engine and the conformance harness run them."
     },
     {
@@ -231,8 +231,8 @@
       "RelativePath": "/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2251",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0412",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-20-0412-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "A second copy of the TypeScript substrate inside the explainer's folder, where the explainer looks for it to compute witnesses in the page."
     },
     {
@@ -289,8 +289,8 @@
       "RelativePath": "/concept-rulebook/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../talismans-towns-concepts.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2251",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.20.0412",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-20-0412-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The TypeScript substrate of the concept rulebook inside its explainer's folder, where the explainer looks for it to compute witnesses in the page (as explainertypescript does for the rulebook)."
     },
     {

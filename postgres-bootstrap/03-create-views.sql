@@ -103,6 +103,10 @@ SELECT
   t.street_empty_school_is_on,                                                  -- Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
   t.street_speed,                                                               -- How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
   t.street_note_is_closed,                                                      -- Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
+  t.clock_instant,                                                              -- The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it.
+  t.clock_set_at,                                                               -- The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow).
+  t.clock_is_running,                                                           -- Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it.
+  t.clock_speed,                                                                -- How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast).
   calc_graphs_name(t.graph_id) AS name,                                         -- Order 1. Display name of the graph.
   calc_graphs_count_of_stated_facts(t.graph_id) AS count_of_stated_facts,       -- Order 5. Facts that are switched on and in effect.
   calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 18. Facts that hold only because an enabled rule concluded them.
@@ -242,6 +246,7 @@ SELECT
   t.input_name,                                                                 -- How the integer check names this property's value, as in 'for grade level'.
   t.record_kind,                                                                -- The word the current-record summary uses for this property's values: role, grade or school.
   t.record_order,                                                               -- Position of this property in the current-record summary.
+  t.value_formula,                                                              -- A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.
   calc_properties_name(t.property_id) AS name                                   -- Order 1. The property's wording.
 FROM properties t;
 

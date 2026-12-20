@@ -87,8 +87,13 @@ function tablesSay(sdk, model) {
     if (row[s.HoldsField] !== true) continue;
     if (s.Kind === 'class') classes.add(`${s.Term}|${row[s.SubjectField]}`); else links.add(`${s.Term}|${row[s.SubjectField]}|${row[s.ObjectField]}`);
   }
+  // Each derived value the tables compute (a value property worked out by a formula: an ERBFields row with a ValueFormula), by property and individual.
+  const derived = new Map();
+  for (const f of model.ERBFields.data.filter((x) => x.ERBTable === 'Individuals' && x.OntologyRole === 'property' && x.ValueFormula)) {
+    derived.set(f.OntologyLabel, new Map(answer.Individuals.map((r) => [r.IndividualId, r[f.FieldName]])));
+  }
   const world = answer.Reasoning[0];
-  return { links, classes, stated: Number(world.CountOfStatedFacts), conclusions: Number(world.CountOfConclusions) };
+  return { links, classes, derived, stated: Number(world.CountOfStatedFacts), conclusions: Number(world.CountOfConclusions) };
 }
 
 const differ = (a, b, what) => [...[...a].filter((x) => !b.has(x)).map((x) => `only the tables: ${what} ${x}`), ...[...b].filter((x) => !a.has(x)).map((x) => `only the stored rulebook: ${what} ${x}`)];
@@ -214,12 +219,12 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
 // open world. It is held to what it says, read from the stored rulebook's own answer.
 // (Until 2026-12-18 the answer key was the model written by hand, whose OWL said the definitions; they are the stored rulebook's rows now.)
 // Gives how many members the tables found, or null when HermiT cannot be asked here (the reason is the skip's).
-async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false, defs = DEFINED } = {}) {
+async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false, defs = DEFINED, all = { derived: new Map() } } = {}) {
   const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
-  const compared = comparedIn(defs);
-  const closed = [...new Set([...closedIn(defs), ...compared])];
-  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...closed].sort(), `${where}: only the closed-world and the comparing definitions are left out of the OWL`);
+  const compared = comparedIn(defs), overDerived = derivedIn(defs, all);
+  const closed = [...new Set([...closedIn(defs), ...compared, ...overDerived])];
+  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...closed].sort(), `${where}: only the closed-world, the comparing definitions and those over a derived value are left out of the OWL`);
   let members = 0;
   for (const name of Object.keys(defs).filter((n) => !closed.includes(n))) {
     assert.deepEqual([...tables[name]].sort(), hermit.classes[name], `${where}: ${name}, the tables against HermiT`);
@@ -228,7 +233,8 @@ async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDis
   // A closed-world definition, by what it says (Empty building: a Building, which a school is by the Subclass rule, that no attends link names; in a town
   // that defines it again, whatever that town's definition says).
   const says = closedWorldSays(defs, hub);
-  for (const name of closed.filter((n) => !compared.includes(n))) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
+  for (const name of closed.filter((n) => !compared.includes(n) && !overDerived.includes(n))) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
+  for (const name of overDerived) assert.deepEqual([...tables[name]].sort(), [...derivedSays(defs[name], all)].sort(), `${where}: ${name} is what its definition says of the derived value`);
   for (const name of compared) assert.deepEqual([...tables[name]].sort(), [...comparisonSays(defs[name], hub)].sort(), `${where}: ${name} is what its comparison says of the values in hand`);
   return { members, hermit };
 }
@@ -237,6 +243,18 @@ async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDis
 // OWL cannot compare two individuals' values (the tool leaves it out, by name). It is held to what it says: every x with a link that holds to some y
 // (OnInverse: from y to x) where x's value stands in CompareOp to y's, both values stated numbers. This test knows only definitions made of that alone.
 const comparedIn = (defs) => Object.keys(defs).filter((n) => defs[n].CompareOp);
+// A definition over a derived value (OnProperty a value worked out by a formula, HasValue: Family Fair's StillRiding and FinishedRide) is no OWL: a
+// reasoner computes no derived value. The stored rulebook's own engine computes none either (it holds no formula for one: the platform writes it as the
+// tables' formulas), so the one honest answer for the value is the tables' own engine; what the definition says is then read off that value: whoever
+// has the value said, and equal to HasValue. (The value itself is held elsewhere: every engine alike, testing/app/world-clock.test.mjs and
+// tables-engines.test.mjs; against a direct computation on random worlds, rulebook-to-ontology's tests/test_reasoning.py.)
+const derivedIn = (defs, all) => Object.keys(defs).filter((n) => all.derived?.has(defs[n].OnProperty));
+function derivedSays(def, all) {
+  for (const column of ['IntersectionOf', 'SomeValuesFrom', 'MinCount', 'MinCountFrom', 'MaxCount', 'OnClass', 'CompareOp'])
+    assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} reads a derived value and also says ${column}: this test knows only a value alone`);
+  const wanted = String(def.HasValue).toLowerCase();
+  return new Set([...all.derived.get(def.OnProperty)].filter(([, v]) => v !== null && v !== undefined && v !== '' && String(v).toLowerCase() === wanted).map(([x]) => x));
+}
 function comparisonSays(def, hub) {
   for (const column of ['IntersectionOf', 'SomeValuesFrom', 'HasValue', 'MinCount', 'MinCountFrom', 'MaxCount', 'OnClass'])
     assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} compares and also says ${column}: this test knows only a comparison alone`);
@@ -262,7 +280,8 @@ test('the committed town: the classes the stored rulebook defines are what Hermi
   for (const size of [1, 2, 3, 5]) {
     const hub = await stored(withSize(withRules(ws.data, () => true), size));
     const { from, model } = await tablesOf(hub.doc, 'committed-defined');
-    const held = await definedAsHermitSays(t, definedBy(tablesSay(sdk, model).classes), hub, from, `when a big school has at least ${size} students`, { alsoWithoutDistinct: size === 2 });
+    const all = tablesSay(sdk, model);
+    const held = await definedAsHermitSays(t, definedBy(all.classes), hub, from, `when a big school has at least ${size} students`, { alsoWithoutDistinct: size === 2, all });
     if (!held) return;
     members += held.members;
     if (size === 2) {
@@ -318,6 +337,7 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     const of = await tablesOf(sized.doc, `${id}-sized`);
     // (what a closed-world definition says is read off what holds: the stored rulebook's answer for a small world, the reasoner's for a large one)
     const holding = stepByStep ? sized : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
-    if (!(await definedAsHermitSays(t, definedBy(tablesSay(sdk, of.model).classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs }))) return;
+    const all = tablesSay(sdk, of.model);
+    if (!(await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all }))) return;
   }
 });

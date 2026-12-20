@@ -293,6 +293,8 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   function stateFact(next, subjectId, prop, objectId, value) {
     const about = ws.need('Things', subjectId);
     if (about.Kind !== 'individual') throw new Error(`${about.Label} is a ${about.Kind}, not somebody or something in town: a fact is stated of an individual`);
+    // A derived value is computed by its formula (Properties.ValueFormula): nobody states one.
+    if (prop.ValueFormula != null && String(prop.ValueFormula).trim() !== '') throw new Error(`"${prop.Label}" is worked out by its formula (${prop.ValueFormula}): it is never stated`);
     if (objectId != null) {
       const object = ws.need('Things', objectId);
       if (prop.PropertyKind === 'type' && object.Kind !== 'class') throw notAClass(object.Label);

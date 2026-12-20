@@ -1,6 +1,7 @@
 @prefix effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#> .
 @prefix erb: <https://effortlessapi.com/ns/erb#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # === Individuals: AttendsLinks ===
 
@@ -2150,6 +2151,10 @@ effortless-towns-with-a-rulebook-underneath:world a effortless-towns-with-a-rule
     effortless-towns-with-a-rulebook-underneath:isSpouseOfIsIn true ;
     effortless-towns-with-a-rulebook-underneath:playsAtIsIn false ;
     effortless-towns-with-a-rulebook-underneath:teachesIsIn false ;
+    effortless-towns-with-a-rulebook-underneath:clockInstant "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
+    effortless-towns-with-a-rulebook-underneath:clockSetAt "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
+    effortless-towns-with-a-rulebook-underneath:clockIsRunning true ;
+    effortless-towns-with-a-rulebook-underneath:clockSpeed 1 ;
     effortless-towns-with-a-rulebook-underneath:bigSchoolMinSize 3 .
 
 # === Individuals: Vocabularies ===

@@ -21,7 +21,7 @@ import { portraitImage, portraitSpec } from './portraits.mjs';
 
 export const FORMAT = 'effortless-town/1';
 const ID = /^[A-Za-z][A-Za-z0-9]*$/, TOWN_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const XSD = { string: 'xsd:string', integer: 'xsd:integer', boolean: 'xsd:boolean' };
+const XSD = { string: 'xsd:string', integer: 'xsd:integer', number: 'xsd:decimal', boolean: 'xsd:boolean', datetime: 'xsd:dateTime' };
 const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // The fields of the world row that are the page's own wording, the number of rounds the build was made with, and the
 // town's name and file: every other stored field of it is a setting a town may say.
@@ -55,6 +55,8 @@ export function readTownFile(given) {
     once(p?.id, 'a property');
     if (!['link', 'value'].includes(p.kind)) fail(`says the property ${p.id} is of kind ${JSON.stringify(p.kind)}: a property is a "link" between two individuals or a "value"`);
     if (p.kind === 'value' && !XSD[p.datatype]) fail(`says the value ${p.id} has the datatype ${JSON.stringify(p.datatype)}: it is ${Object.keys(XSD).join(', ')}`);
+    // (a value worked out by a formula, in the ontology's own names: towns/README.md, "A value worked out by a formula")
+    if (p.formula !== undefined && (p.kind !== 'value' || typeof p.formula !== 'string' || !p.formula.trim())) fail(`gives ${p.id} a formula: a formula is the text that works out a value, and only a "value" has one`);
   }
   for (const i of list(file.individuals, 'individuals')) { once(i?.id, 'an individual'); if (typeof i.label !== 'string' || !i.label.trim()) fail(`has no "label" for ${i.id}`); }
   for (const p of list(file.portraits, 'portraits')) once(p?.id, 'a spare portrait');
@@ -152,7 +154,8 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
     ...platformProperties.map((p) => ({ ...p, IsOutOfOntology: uses[p.PropertyId] === false, IsCarried: false })),
     ...their.properties.map((p, n) => ({ ...blankRow, PropertyId: p.id, Label: p.label ?? p.id, PropertyKind: p.kind === 'link' ? 'object' : 'datatype', Datatype: p.kind === 'link' ? null : XSD[p.datatype],
       IsUserAddable: true, HasOneCurrentValue: p.single === true, IsSymmetric: p.symmetric === true, IsTransitive: p.transitive === true, DomainClass: classOf(p, 'domain'), RangeClass: classOf(p, 'range'),
-      IsOutOfOntology: uses[p.id] !== true, IsCarried: true, SortOrder: last + n + 1 })),
+      IsOutOfOntology: uses[p.id] !== true, IsCarried: true, SortOrder: last + n + 1,
+      ...('ValueFormula' in blankRow ? { ValueFormula: p.formula ?? null } : p.formula !== undefined ? fail(`gives ${p.id} a formula, and this build's Properties has no ValueFormula to hold it`) : {}) })),
   ];
   const property = new Map(town.Properties.map((p) => [p.PropertyId, p]));
   // The axioms: the platform's own (this build's rows no town wrote) between kinds of fact the town has, and the town's own, each a row marked so.
@@ -198,9 +201,11 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
     if (p === typeProperty) { if (!classIds.has(o)) fail(`states ${words}, and ${o} is no class of the platform's or of the town's (a class the platform lacks is listed under "classes")`); row.ObjectThing = o; }
     else if (kind.PropertyKind === 'object') { if (!people.has(o)) fail(`states ${words}, and ${o} is no individual of the town`); if (o === s) fail(`states ${words}: a link is between two individuals`); row.ObjectThing = o; }
     else {
+      if (kind.ValueFormula) fail(`states ${words}, and ${p} is worked out by its formula (${kind.ValueFormula}): nobody states it`);
       const datatype = fromXsd[kind.Datatype] ?? 'string';
-      const fits = datatype === 'integer' ? Number.isInteger(o) : datatype === 'boolean' ? typeof o === 'boolean' : typeof o === 'string' && o.trim() !== '';
-      if (!fits) fail(`states ${words}, and ${p} takes ${datatype === 'integer' ? 'a whole number' : datatype === 'boolean' ? 'true or false' : 'text'}`);
+      const fits = datatype === 'integer' ? Number.isInteger(o) : datatype === 'number' ? typeof o === 'number' && Number.isFinite(o) : datatype === 'boolean' ? typeof o === 'boolean'
+        : datatype === 'datetime' ? typeof o === 'string' && !Number.isNaN(Date.parse(o)) && /^\d{4}-\d{2}-\d{2}T/.test(o) : typeof o === 'string' && o.trim() !== '';
+      if (!fits) fail(`states ${words}, and ${p} takes ${{ integer: 'a whole number', number: 'a number', boolean: 'true or false', datetime: 'a time (2026-12-20T15:30:00Z)' }[datatype] ?? 'text'}`);
       row.ObjectValue = String(o);
     }
     row.StatementId = [s, p, row.ObjectThing ?? row.ObjectValue].join('|');
@@ -230,7 +235,8 @@ export function townFile(ws, as = {}) {
   const valueOf = (row) => {
     if (row.ObjectThing != null) return row.ObjectThing;
     const datatype = fromXsd[property.get(row.Property)?.Datatype];
-    return datatype === 'integer' && /^-?\d+$/.test(row.ObjectValue) ? Number(row.ObjectValue) : datatype === 'boolean' && /^(true|false)$/.test(row.ObjectValue) ? row.ObjectValue === 'true' : row.ObjectValue;
+    return datatype === 'integer' && /^-?\d+$/.test(row.ObjectValue) ? Number(row.ObjectValue) : datatype === 'number' && Number.isFinite(Number(row.ObjectValue)) && row.ObjectValue !== '' ? Number(row.ObjectValue)
+      : datatype === 'boolean' && /^(true|false)$/.test(row.ObjectValue) ? row.ObjectValue === 'true' : row.ObjectValue;
   };
   const fields = ws.table('Graphs');
   // A kind of fact is the town's own when a town file brought it (IsCarried) or somebody added it while the town ran (a row the platform's
@@ -248,7 +254,7 @@ export function townFile(ws, as = {}) {
     classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}) })),
     properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
       ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }
-      : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}) }),
+      : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}) }),
       ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) })),
     axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}) })),
     definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort)

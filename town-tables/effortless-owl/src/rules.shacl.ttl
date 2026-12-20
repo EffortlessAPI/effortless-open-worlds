@@ -3457,6 +3457,29 @@ effortless-towns-with-a-rulebook-underneath-shapes:PlaysAtLinks_StatedCount a sh
     ] .
 
 # === Rules for Reasoning ===
+effortless-towns-with-a-rulebook-underneath-shapes:Reasoning_WorldNow a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Reasoning ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_WorldNow" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:worldNow ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Reasoning .
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:clockInstant ?clock_instant . OPTIONAL { ?clock_instant erb:key ?clock_instant__key . } }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:clockIsRunning ?clock_is_running . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:clockSetAt ?clock_set_at . OPTIONAL { ?clock_set_at erb:key ?clock_set_at__key . } }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:clockSpeed ?clock_speed . }
+                BIND(IF(COALESCE((COALESCE(?clock_instant__key, COALESCE(IF(isIRI(?clock_instant), REPLACE(STR(?clock_instant), "^.*[#/]", ""), STR(?clock_instant)), "")) != ""), false), IF(COALESCE((COALESCE(?clock_is_running, false) && COALESCE((COALESCE(?clock_set_at__key, COALESCE(IF(isIRI(?clock_set_at), REPLACE(STR(?clock_set_at), "^.*[#/]", ""), STR(?clock_set_at)), "")) != ""), false)), false), (?clock_instant - STRDT(CONCAT(IF(xsd:decimal(((ROUND(((((DAY(NOW()) + FLOOR((153 * (MONTH(NOW()) + 12 * FLOOR((14 - MONTH(NOW())) / 12) - 3) + 2) / 5) + 365 * (YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) + FLOOR((YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) / 4) - FLOOR((YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) / 100) + FLOOR((YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) / 400) - 32045) - (DAY(?clock_set_at) + FLOOR((153 * (MONTH(?clock_set_at) + 12 * FLOOR((14 - MONTH(?clock_set_at)) / 12) - 3) + 2) / 5) + 365 * (YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) + FLOOR((YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) / 4) - FLOOR((YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) / 100) + FLOOR((YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) / 400) - 32045)) * 86400 + (HOURS(NOW()) * 3600 + MINUTES(NOW()) * 60 + SECONDS(NOW())) - (HOURS(?clock_set_at) * 3600 + MINUTES(?clock_set_at) * 60 + SECONDS(?clock_set_at))) * COALESCE(?clock_speed, 0)) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))) * 1) > 0, "-", ""), "PT", STR(ABS(xsd:decimal(((ROUND(((((DAY(NOW()) + FLOOR((153 * (MONTH(NOW()) + 12 * FLOOR((14 - MONTH(NOW())) / 12) - 3) + 2) / 5) + 365 * (YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) + FLOOR((YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) / 4) - FLOOR((YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) / 100) + FLOOR((YEAR(NOW()) + 4800 - FLOOR((14 - MONTH(NOW())) / 12)) / 400) - 32045) - (DAY(?clock_set_at) + FLOOR((153 * (MONTH(?clock_set_at) + 12 * FLOOR((14 - MONTH(?clock_set_at)) / 12) - 3) + 2) / 5) + 365 * (YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) + FLOOR((YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) / 4) - FLOOR((YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) / 100) + FLOOR((YEAR(?clock_set_at) + 4800 - FLOOR((14 - MONTH(?clock_set_at)) / 12)) / 400) - 32045)) * 86400 + (HOURS(NOW()) * 3600 + MINUTES(NOW()) * 60 + SECONDS(NOW())) - (HOURS(?clock_set_at) * 3600 + MINUTES(?clock_set_at) * 60 + SECONDS(?clock_set_at))) * COALESCE(?clock_speed, 0)) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))) * 1))), "S"), xsd:dayTimeDuration)), ?clock_instant), "") AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Reasoning_AttendsLinksConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Reasoning ;
     sh:order 5 ;
@@ -4482,4 +4505,4 @@ effortless-towns-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:NodeSha
         """ ;
     ] .
 
-# Generated 205 SHACL rules
+# Generated 206 SHACL rules

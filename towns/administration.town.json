@@ -2539,6 +2539,46 @@
       "hasRidden=hasRidden"
     ],
     [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#rideEndsAt"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#secondsLeft"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#StillRiding"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#FinishedRide"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "endsAt=rideEndsAt"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "secondsLeft=secondsLeft"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "stillRiding=StillRiding"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "finished=FinishedRide"
+    ],
+    [
       "Fair",
       "implements",
       "Midway"
