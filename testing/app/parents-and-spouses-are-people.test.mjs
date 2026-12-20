@@ -66,3 +66,45 @@ test('the street: a parent with nothing else said of them is in a house, not in 
     assert.ok(await page.run(`street.layout().houses.some((h) => h.members.includes('Milo'))`), 'in a house');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-19, of Tiny Town (saved that morning, before is parent of had a domain, with is parent of kept and Domain and range off): Otto and Clara
+// were stated parents and stayed unknown until every setting was ticked. "Domain and range needs to be turned on so that personhood can be inferred", and
+// "Let's have domain and range having a dependency with parent of." Is parent of needs Domain and range (its domain is a class: the picks read it from the
+// tables' rows, TownTools.picks), and a town that is opened with a kind of fact on and a rule it needs off has the rule switched on as it opens: the same
+// change ticking that kind of fact makes on the street. It is laid with the town, as the domain itself is (laytown.mjs).
+test('a town opened with is parent of kept and Domain and range off has the rule switched on, and its parents are people', async () => {
+  const PORT = 43888, TOKEN = 'the-front-says-this-to-the-copy-0002';
+  const env = { RUN_AS: 'town', TOWN_TOKEN: TOKEN, TOWN_TICKET: 'the-browser-shows-this-ticket-0002', TOWN_FRONT_ORIGIN: 'http://localhost:43889' };
+  const asFront = async (method, url, body) => {
+    const r = await fetch(`http://localhost:${PORT}${url}`, { method, headers: { 'content-type': 'application/json', 'X-Town-Token': TOKEN, 'X-ERB-Backend': 'typescript' }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json(); if (!r.ok) throw new Error(`${method} ${url}: ${j.error}`); return j;
+  };
+  const town = fixture();
+  for (const r of town.Rules.data) r.IsEnabled = r.RuleId === 'disjoint' || r.RuleId === 'subclass';
+  for (const p of town.Properties.data) p.IsOutOfOntology = p.PropertyId !== 'isParentOf';
+  town.Statements.data = town.Statements.data.filter((s) => s.Property !== 'isA');      // nobody is stated to be anything: a parent is a Person only by the rule
+  const app = await startApp({ engine: 'typescript', port: PORT, env });
+  try {
+    await asFront('POST', '/api/town', { town });
+    const t = await asFront('GET', '/api/town');
+    assert.equal(t.rules.find((r) => r.RuleId === 'domain').IsEnabled, true, 'Domain and range is on');
+    const parents = [...new Set(t.links.filter((l) => l.property === 'isParentOf' && l.stated).map((l) => l.subject))];
+    assert.ok(parents.length, 'the town states who is a parent');
+    for (const p of parents) assert.ok(are(t, 'Person').includes(p), `${p}, a parent, is concluded a Person`);
+    assert.equal(t.rules.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'a rule nothing kept needs stays as the town said');
+  } finally { app.stop(); }
+});
+
+test('a town that named the domain itself and switched Domain and range off is laid as it says; one that keeps no parent link needs no rule', () => {
+  const own = fixture();
+  for (const r of own.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
+  for (const p of own.Properties.data) if (LINKS.includes(p.PropertyId)) p.DomainClass = 'Person';
+  assert.equal(laid(own).get('Rules', 'domain').IsEnabled, false, 'the town\'s own say');
+  const none = fixture();
+  for (const r of none.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
+  for (const p of none.Properties.data) if (LINKS.includes(p.PropertyId)) p.IsOutOfOntology = true;
+  assert.equal(laid(none).get('Rules', 'domain').IsEnabled, false, 'nothing kept needs it');
+  const before = fixture();
+  for (const r of before.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
+  assert.equal(laid(before).get('Rules', 'domain').IsEnabled, true, 'saved before the domain: laid with the rule');
+});

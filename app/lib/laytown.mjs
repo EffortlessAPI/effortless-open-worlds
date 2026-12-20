@@ -86,14 +86,23 @@ export function layTownInto(ws, town) {
   // town's own row names no class (owner, 2026-12-19: "Parent of should be a subclass of person", and the spouse link the same): a town saved before
   // the platform said that whoever is a parent or a spouse is a Person is laid with it, as a town file is (townfile.mjs takes the platform's kinds of
   // fact from the build). A class the town's row does name is the town's own say and stands; a kind of fact the town brought (IsCarried) is the town's.
+  // And with the rule that reads it (owner, 2026-12-19, of a town saved that morning with is parent of kept and Domain and range off, whose parents stayed
+  // unknown: "Domain and range needs to be turned on so that personhood can be inferred", and "Let's have domain and range having a dependency with parent
+  // of"): a domain or a range laid here on a kind of fact the town keeps (not out of its ontology) switches on each required rule whose AxiomColumn names
+  // that column, as ticking that kind of fact on the street does (TownTools.pickOps). A rule the town switched off beside a class its own row named stands.
   {
     const t = ws.table('Properties'), none = (v) => v === null || v === undefined || v === '';
     const mine = new Map((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried !== true).map((p) => [p[t.key], p]));
+    const laidColumns = new Set();
     rows.Properties = rows.Properties.map((p) => {
       const ours = mine.get(p[t.key]);
       if (!ours || p.IsCarried === true) return p;
-      return { ...p, DomainClass: none(p.DomainClass) ? ours.DomainClass ?? null : p.DomainClass, RangeClass: none(p.RangeClass) ? ours.RangeClass ?? null : p.RangeClass };
+      const laid = { ...p, DomainClass: none(p.DomainClass) ? ours.DomainClass ?? null : p.DomainClass, RangeClass: none(p.RangeClass) ? ours.RangeClass ?? null : p.RangeClass };
+      if (p.IsOutOfOntology !== true) for (const c of ['DomainClass', 'RangeClass']) if (none(p[c]) && !none(laid[c])) laidColumns.add(c);
+      return laid;
     });
+    const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
+    if (laidColumns.size) rows.Rules = rows.Rules.map((r) => (r.IsRequired === true && r.IsEnabled !== true && list(r.AxiomColumn).some((c) => laidColumns.has(c)) ? { ...r, IsEnabled: true } : r));
   }
   // The classes a town works out (ClassDefinitions) are the platform's, as this build's file has them, with the town's OWN laid over them: a
   // definition the town wrote or changed is marked IsCarried and wins; one it did not touch is this build's, whatever the build the town was
