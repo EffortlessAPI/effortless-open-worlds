@@ -302,7 +302,7 @@ const termOf = (widget, role) => {
     for (const [id, p] of people) p.g.classList.toggle('picked', id === picked);
     for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('picked', !!picked && placeIdOf(el) === picked);
     whyRefresh();
-    drawFacts();
+    renderFacts();                 // the lists follow the one picked (renderFacts draws the links too)
   }
   // ---- the popup that says WHY (hover on an indicator). It is a small card of the scene's own with an arrow pointing at the indicator; it stays while the pointer is on the
   // indicator or in it, so what it holds can be used: a school's carries the size that makes a school big, and changing that makes the school big or small there and then.
@@ -850,7 +850,10 @@ const termOf = (widget, role) => {
       const [kind, title] = FACTS.find((x) => x[0] === factsOpen), all = factsNow[kind];
       const used = kind === 'follows' ? [...new Map(all.flatMap((f) => f.rules).map((r) => [r.id, r])).values()] : [];
       for (const id of [...ruleFilter]) if (!used.some((r) => r.id === id)) ruleFilter.delete(id);
-      const rows = kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all;
+      // The lists follow the one picked (on the street or on the graph beside it; owner, 2026-12-19: "The conclusions and stated facts are not following the
+      // currently selected thing"): while somebody or something is picked, each list is the facts that name it; let go, the whole town again.
+      const rows = (kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all)
+        .filter((f) => !picked || f.subject === picked || (f.kind !== 'value' && f.object === picked));
       const chips = used.length > 1 ? `<span class="rule-chips">${used.map((r) => `<button type="button" class="rule-chip${ruleFilter.has(r.id) ? ' on' : ''}" data-rule-filter="${esc(r.id)}" aria-pressed="${ruleFilter.has(r.id)}" title="${esc(`${r.label}: ${r.explanation}`)}">${esc(r.glyph || r.label)}</button>`).join('')}</span>` : '';
       const by = (f) => (kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
