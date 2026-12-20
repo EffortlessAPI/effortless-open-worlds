@@ -7,6 +7,7 @@ import { CLOCK, GO, ARRIVE, IN_CLASS, BELL, HOME_BY, hourOf, clamp01, NIGHT_PACE
 import { DY, H, WALK_Y, CURB_Y, LANE_Y, LAWN_Y, DOOR_Y, PARK_Y, HOUSE_TOP, DOWN_Y, INSIDE, WINDOW_ROW_Y, PALETTE } from './scene/constants.js';
 import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
+import { Music } from './scene/music.js';
 import { WIDGETS, byId } from './widgets/index.js';
   const $ = (id) => document.getElementById(id);
   const Tools = window.TownTools;              // what the town offers to change it with, read from its own answer (../town-tools.js)
@@ -68,7 +69,9 @@ import { WIDGETS, byId } from './widgets/index.js';
     const workplaces = [...schools, ...buildings.filter((b) => b.teachers.length)];
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
     workplaces.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries([...s.students, ...s.teachers].map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
-    const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
+    // The street's right side runs down at RX, and the picture ends where that road ends (owner, 2026-12-19: "This right margin can be clipped"): the roads
+    // along the rows run off its left edge, so the road down the right is its right edge.
+    const RX = Math.max(560, row1End, x) + 36, W = RX + 26;
     L = { pads: [], W, RX, DY, words, park, players: new Map(), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     Dwelling.settle();
     Trip.layout();
@@ -499,6 +502,7 @@ import { WIDGETS, byId } from './widgets/index.js';
       if (t.mode === 'home') home.add(L.home.get(id).i);
       // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
       // come out of it, growing a body as they do; to go home they walk to the door and shrink back in. (Where they are, `where`, is the
+    musicSays(Music.follow(u));
       // street's; this is how they are drawn getting there.)
       const house = L.home.get(id), nest = house.nests[id], door = { x: house.cx, y: DOOR_Y - 2 };
       if (!p.cur) { p.cur = t.mode === 'home' ? { ...nest } : { x: t.x, y: t.y }; p.inside = t.mode === 'home'; }
@@ -972,6 +976,19 @@ import { WIDGETS, byId } from './widgets/index.js';
     pause(on = true) { paused = on; setSpeed(); },
     time: () => u,
     // a pace the clock offers, or (for a film timing the day to its words, or a test) any other: then the day goes at exactly that, and nothing is saved
+  // The music: a tune for each part of the day (scene/music.js). The note button switches it; what it says is the town's page text, with the tune now playing.
+  let musicSaid = null;
+  function musicSays(part) {
+    if (!lastView?.texts) return;
+    const key = `${Music.on()}|${part}`;
+    if (key === musicSaid) return;
+    musicSaid = key;
+    const b = $('street-music'), label = Music.on() ? words('music-on', { track: words(`music-track-${part}`) }) : words('music-off');
+    b.hidden = false; b.title = label; b.setAttribute('aria-label', label); b.setAttribute('aria-pressed', String(Music.on())); b.dataset.part = part;
+  }
+  Music.restore();
+  $('street-music').addEventListener('click', () => { Music.toggle(); musicSays(Music.follow(u)); });
+  document.addEventListener('visibilitychange', () => Music.hush(document.hidden));
     setPace(x) { handPace = SPEEDS.includes(x) || !(x > 0) ? null : x; level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
     jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
     resume() { playing = true; paused = false; setSpeed(); },
@@ -992,6 +1009,7 @@ import { WIDGETS, byId } from './widgets/index.js';
       const me = stops.find((st) => st.EditorPath.split('?')[0] === location.pathname);
       if (!me) throw new Error(`No stop shows ${location.pathname}`);
       stopWords = { title: `${me.Number} ${me.Label}`, text: me.Shows };
+    music: () => Music.state(),
       frameElement?.closest('.stop-pane')?.classList.add('own-label');
       if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); }       // the row has one more place now
     }).catch((e) => { console.error(e); say(e.message); });

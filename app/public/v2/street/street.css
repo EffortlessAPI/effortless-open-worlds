@@ -150,6 +150,9 @@ html.in-frame .rules-row { margin: 8px 12px 0; }
 html.in-frame .scene-tools { right: 54px; }
 .gear { position: relative; flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid #1c2a3a; color: #1c2a3a; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); cursor: pointer; }
 .gear[hidden] { display: none; }
+/* The music's button: a note, struck through while the music is off, filled while it plays. */
+.gear.music[aria-pressed="true"] { background: #4b32c3; border-color: #4b32c3; color: #fff; }
+.gear.music[aria-pressed="true"] .music-off { display: none; }
 .gear:hover, .gear[aria-expanded="true"] { background: #1c2a3a; color: #fff; }
 .gear-count { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #c2410c; color: #fff; border: 1.5px solid #fff; font: 700 11px/14px Figtree, system-ui, sans-serif; font-style: normal; text-align: center; }
 .gear-count[hidden] { display: none; }

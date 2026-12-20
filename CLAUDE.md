@@ -246,6 +246,14 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   the build (a house opened, a copy handed its town, the tests' fixture) gets this build's rows of `Things` for the classes no town
   brought (`Kind` class, `IsCarried` not true), whatever its own rows say of them and whether or not it has them, as a town file does.
   A town saved before the platform had Building is laid with it, and with School as a kind of it.
+- **Whoever is a parent or a spouse is a Person** (owner, 2026-12-19, of a town whose parents and spouses waited in the list of unknowns: "Parent of
+  should be a subclass of person", "same for spouse of"). `Properties.DomainClass` of `isParentOf` and `isSpouseOf` is `Person`, so the Domain and range
+  rule concludes it (a child link stated from the child's end gets there through the Inverse rule first), and by the tables' rows both links now need
+  Domain and range, as a sibling link does. Nothing is said of the OTHER end (a child, the one married to): ask before adding a range.
+  **A town's own row wins where it says something, and the build's fills where it says nothing**: `layTownInto` lays this build's `DomainClass` and
+  `RangeClass` on a kind of fact of the platform's own whose row in the town names no class, so a town saved before a domain was given is laid with it
+  (as a town file is). The price: a town that TOOK a platform property's domain away gets it back when the house is opened again.
+  `node --test testing/app/parents-and-spouses-are-people.test.mjs`.
 - **The street is the first page on it** (`app/public/v2/street/`, served at `/v2/street/`; it was a page of the
   hand-written model's folder until this date). `plan.js` asks which links hold and who is of which class; it may name
   a property or a class (it is a page made for this town), never a table.
@@ -884,6 +892,11 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   saved versions; they were put back from the copy `tools/build.sh` had made ten minutes earlier, `$TMPDIR/towns-saved-<time>.sql`).
   Whatever the change, the only command is `tools/build.sh`; in the town model's folder a bare `effortless build` is safe (that
   database holds nothing of anybody's).
+- **`tools/build.sh` fails when the build could not be run, and a session's shell needs `dotnet` on its PATH** (2026-12-19). The `effortless` command
+  is a .NET program; from a session's shell it died with "Failed to run CLI: Error: spawn dotnet ENOENT" before its first step, and the script said
+  "built" and exited 0, because it read only the CLI's "FAILED: <step>" lines. It keeps the command's exit now and prints the log's last lines. Before
+  a build from a session: `export PATH="/usr/local/share/dotnet:$PATH"` (and node's and Postgres.app's folders).
+  `node --test testing/app/build-says-when-it-did-not-run.test.mjs`.
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
@@ -1046,6 +1059,16 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **The night goes by 1.5 times as fast as the day (2026-12-13; owner: "have the nighttime go 1.5x as fast as it does right now")**: `advance` in `street.js` is the clock's one
   step, and for the hours the picture is dark (`isNight`, the same test `render` darkens by) it goes `NIGHT_PACE` times as far. At 2x a day is about 28 s, not 30.
   `node --test testing/app/street-night.test.mjs`.
+- **The picture ends at the road down its right side (2026-12-19; owner: "This right margin can be clipped")**: `layout` in `street.js` makes the picture
+  `RX + 26` wide, the right edge of that road, as the roads along the rows run off its left edge. The list of unknowns and the tools stand over the picture's
+  top right corner, so they now stand a little further over the row of houses.
+- **The street has music, a tune for each part of its day (2026-12-19; owner: "Let's give the UI music. A track for each part of the day.")**:
+  `app/public/v2/street/scene/music.js`. Six parts (`partOf(u)`: waking, the walk to school, the school day, the walk home, the evening, the night),
+  each a track of four bars written there as notes and played by the browser's own synthesiser (Web Audio): no recording is loaded, so nothing is
+  anybody else's, and a new tune is notes in `TRACKS`. A day is half a minute at 2x, so every track keeps ONE pulse and one key and the tune changes at
+  the next half bar, in time. A browser plays nothing unasked: the music is off until the note button (`#street-music`, beside the clock) is pressed, and
+  whether it is on is the PERSON's (`towns.music` in the browser), never a row of the town. Its words are `TownTexts` `music-on`, `music-off` and
+  `music-track-<part>`. `window.street.music()` says what plays. `node --test testing/app/street-music.test.mjs`.
 - **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
   by a hundredth). Small trees and shrubs (`drawPlants`) fill the yard behind the second row and beside the buildings, deterministic for a street's width,
   never in the alley beside a building (`zx`), in front of a building or in its playground. Since 2026-12-17 (owner: "very repetitive and not realistic at all, even for a cartoon") they grow in groves with clearings between them (a density over a few grove centres, never a grid): spruces, firs, bare winter trees, bushes, rocks and tufts, each of its own size, green, lean and snow, smaller further back.

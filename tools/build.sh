@@ -38,7 +38,11 @@ if [[ "$(psql -d postgres -qAt -c "SELECT 1 FROM pg_database WHERE datname = '$D
 fi
 
 LOG="${TMPDIR:-/tmp}/towns-build-$(date +%Y%m%d-%H%M%S).log"
-(cd "$PROJECT" && effortless build -continueOnError) > "$LOG" 2>&1 || true
+# The command's own exit is kept: with -continueOnError the CLI exits 0 when a step failed (so a failed step is read from its summary, below), but a
+# command that could not run at all exits with an error and prints no summary. Until 2026-12-19 that was "built": the CLI died on "spawn dotnet ENOENT"
+# before its first step and this script said everything was built (testing/app/build-says-when-it-did-not-run.test.mjs).
+STATUS=0
+(cd "$PROJECT" && effortless build -continueOnError) > "$LOG" 2>&1 || STATUS=$?
 FAILED="$(grep -E '^\[cli\]   FAILED:' "$LOG" || true)"
 
 if [[ -n "$KEEP" ]]; then
@@ -47,4 +51,5 @@ if [[ -n "$KEEP" ]]; then
   echo "put back: $(psql -d "$DB" -qAt -c 'SELECT count(*) FROM towns') towns, $(psql -d "$DB" -qAt -c 'SELECT count(*) FROM rulebook_versions') versions"
 fi
 if [[ -n "$FAILED" ]]; then echo "the build finished with failed steps (log: $LOG):" >&2; echo "$FAILED" >&2; exit 1; fi
+if [[ $STATUS -ne 0 ]]; then echo "the build did not run to its end: effortless exited $STATUS (log: $LOG). Its last lines:" >&2; tail -n 12 "$LOG" >&2; exit 1; fi
 echo "built (log: $LOG)"
