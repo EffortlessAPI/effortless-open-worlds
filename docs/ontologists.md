@@ -200,8 +200,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2288 rule applications; an
-  eleventh adds 166 and 722. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2468 rule applications; an
+  eleventh adds 166 and 762. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One town in memory per running designer.** On the published site each person who signs in has a designer of

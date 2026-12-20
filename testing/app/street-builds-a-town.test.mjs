@@ -52,10 +52,12 @@ test('what the town offers to change it with is read from its own answer: who co
     assert.ok(off.follows.every((x) => x.rules.every((r) => r.id !== 'inverse')));
     await edit(app, [{ op: 'rule', rule: 'inverse', on: true }]);
 
-    // what a pick needs is read from rows: a child link is the Inverse rule's other end, a parent link needs nothing; a friend link is symmetric;
-    // a class the town works out needs what it reads
+    // what a pick needs is read from rows: a child link is the Inverse rule's other end, and a parent link does not need Inverse; a friend link is
+    // symmetric; a class the town works out needs what it reads. A link whose subject is of a class needs Domain and range: attends, and since
+    // 2026-12-19 (owner: "Parent of should be a subclass of person", "same for spouse of") a parent link and a spouse link, whose domain is Person.
     const P = Tools.picks(view), needs = (id) => P.byId.get(id).needs.slice().sort();
-    assert.deepEqual(needs('isParentOf'), []);
+    assert.deepEqual(needs('isParentOf'), ['rule:domain']);
+    assert.deepEqual(needs('isSpouseOf'), ['rule:domain', 'rule:symmetric']);
     assert.deepEqual(needs('isChildOf'), ['rule:inverse']);
     assert.deepEqual(needs('isFriendOf'), ['rule:symmetric']);
     assert.deepEqual(needs('attends'), ['rule:domain']);
