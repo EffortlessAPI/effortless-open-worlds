@@ -102,10 +102,11 @@
     return { all, groups, byId, CARRIED };
   }
   // Picks switched on or off, as one change. On: with everything they need (a friend link brings Symmetric; Big school brings attends and Domain and
-  // range). Off: a rule they needed follows them off when nothing still on needs it (owner, 2026-12-15: "the rules follow along from their
-  // properties, automatically"); a kind of fact or a class stays as the reader left it. `also` names what came with them.
+  // range). Off: only what was unticked; every rule stays as it is (owner, 2026-12-19, reversing "the rules follow along from their properties" of
+  // 2026-12-15 for the way off: "Turning off isAncestorOf turns of the subProperty - which breaks the empty flag. Can we have all of the types of rules
+  // enabled by default?"). A rule is switched off by its own tick. `also` names what came with them.
   function pickOps(view, ids, on) {
-    const { byId, all } = picks(view), ops = [], values = {}, also = [], done = new Set();
+    const { byId } = picks(view), ops = [], values = {}, also = [], done = new Set();
     const apply = (id, value, mainly) => {
       const p = byId.get(id);
       if (!p || done.has(id)) return;
@@ -119,13 +120,6 @@
     for (const id of ids) if (!byId.has(id)) throw new Error(`The town has no pick ${id}`);
     for (const id of ids) apply(id, on, true);
     if (on) for (const id of ids) for (const r of byId.get(id).needs) apply(r, true, false);
-    else {
-      const leaving = new Set(ids), still = all.filter((p) => p.on && !leaving.has(p.id));
-      for (const id of ids) for (const r of byId.get(id).needs) {
-        if (byId.get(r).kind !== 'rule' || leaving.has(r)) continue;
-        if (!still.some((p) => p.id !== r && p.needs.includes(r))) apply(r, false, false);
-      }
-    }
     if (Object.keys(values).length) ops.push({ op: 'set', values });
     return { ops, also };
   }
