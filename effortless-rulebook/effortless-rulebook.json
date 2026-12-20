@@ -4669,6 +4669,7 @@
       { "PageTextId": "line-view-remove", "Text": "Remove from this world", "Name": "line-view-remove" },
       { "PageTextId": "line-view-last", "Text": "A world is shown in at least one view.", "Name": "line-view-last" },
       { "PageTextId": "view-missing", "Text": "This world names the view {id}, and the platform's catalog has no visualizer of that name: it is carried with the world, and shown once the catalog has one.", "Name": "view-missing" },
+      { "PageTextId": "view-not-shown", "Text": "This world is not shown in the view {id}: pick one of its views in the line, or add one with its +.", "Name": "view-not-shown" },
       { "PageTextId": "bar-administration", "Text": "Administration", "Name": "bar-administration" },
       { "PageTextId": "bar-administration-hint", "Text": "The Platform: the platform's own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.", "Name": "bar-administration-hint" },
       { "PageTextId": "administration-admins-only", "Text": "Administration is for administrators.", "Name": "administration-admins-only" },
