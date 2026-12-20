@@ -203,6 +203,7 @@ test('every built-in town starts with every rule on, and with grandparent and an
     const town = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'));
     assert.deepEqual(rules.filter((id) => town.rules?.[id] !== true), [], `${file}: every rule on`);
     // (Transitive Town is the ancestor link's own town: everybody's ancestors are the Transitive rule's, so it keeps the link)
+    assert.notEqual(town.uses?.isA, false, `${file}: "is a" is kept (owner, 2026-12-19: "isA should also be on by default")`);
     for (const id of ['isGrandparentOf', 'isAncestorOf']) if (!(file === 'transitive-town.town.json' && id === 'isAncestorOf')) assert.equal(town.uses?.[id], false, `${file}: ${id} off`);
   }
 });
