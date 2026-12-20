@@ -4,16 +4,22 @@ import { esc } from '../scene/svg.js';
 
 let S;
 
+// The list itself, a face and a name each under a heading, for any visualizer that lists what it does not draw (the Street's unknowns, what the
+// Workflow carries): `items` are { id, label, image }; `onPress(button, event)` is what a press on one does. The words are the caller's (no heading: none drawn).
+export function unknownsInto(box, items, { heading, headingTitle = '', itemTitle = () => '', onPress }) {
+  box.hidden = !items.length;
+  const face = (p, blank) => (p.image ? `<img src="${esc(p.image)}" alt="">` : `<span class="face">${blank}</span>`);
+  box.innerHTML = (items.length ? (heading ? `<h3 title="${esc(headingTitle)}">${esc(heading)}</h3>` : '')
+    + items.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="${esc(itemTitle(p))}">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '');
+  for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => onPress(b, e));
+}
 // Whoever nothing is known about has no house: they wait in a list at the right side of the street, a face and a name each, and a click opens
 // their card to say something about them (then they move in).
 function unknownsList() {
-  const { plan } = S;
-  const box = document.getElementById('unknowns');
-  box.hidden = !plan.unknowns.length;
-  const face = (p, blank) => (p.image ? `<img src="${esc(p.image)}" alt="">` : `<span class="face">${blank}</span>`);
-  box.innerHTML = (plan.unknowns.length ? `<h3 title="Nothing is known about them yet: no link, no school, no address. Say something about one of them and they move into the street.">Unknown</h3>`
-    + plan.unknowns.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="Nothing is known about ${esc(p.label)} yet. Click to say something about them.">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '');
-  for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => fromList(b, e));
+  unknownsInto(document.getElementById('unknowns'), S.plan.unknowns, {
+    heading: 'Unknown', headingTitle: 'Nothing is known about them yet: no link, no school, no address. Say something about one of them and they move into the street.',
+    itemTitle: (p) => `Nothing is known about ${p.label} yet. Click to say something about them.`, onPress: fromList,
+  });
 }
 // Somebody in the list is dragged out of it the way a person on the street is: onto a school or a building they attend it, onto a house with a grown-up
 // who has no spouse they marry them; either is something known, so they move in. A press that does not move opens their card.

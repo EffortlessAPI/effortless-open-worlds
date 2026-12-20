@@ -37,7 +37,11 @@ function showRelated(links, focus) {
   drawRelated();
 }
 // Where a link ends: a person's head as drawn now (and how far its edge is from the middle), or the front of a school or building.
+// A visualizer that draws other things than the street's (the Garage's vehicles and bays) says where each of its things is: scene.anchorOf(id) answers
+// { x, y, r } or null, and the street's own reading is used where a scene says nothing (undefined).
 function anchorOf(id) {
+  const own = S.anchorOf?.(id);
+  if (own !== undefined) return own;
   const L = S.L;
   const p = people.get(id);
   if (p?.cur) return { x: p.cur.x, y: p.cur.y, r: 17 * (p.size ?? 1) + 2 };

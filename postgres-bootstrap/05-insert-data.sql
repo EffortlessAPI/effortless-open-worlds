@@ -12376,7 +12376,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('chat-open', 'Discuss') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('chat-hint', 'Say in words what should change in the town and a language model changes it. Click anywhere else and this closes; the conversation is kept.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('chat-hint', 'Say in words what should change in the town and a language model changes it. It floats over the page: drag its title bar to move it out of the way, size it by its corner, and close it with its x; the conversation is kept.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-drop', 'Drop the workbook here, or click to choose it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14370,6 +14370,135 @@ VALUES ('music-track-evening', 'Evening at home') ON CONFLICT (town_text_id) DO 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('music-track-night', 'Night') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-title', 'Workflow') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-lede', 'The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-progress', '{done} of {count} steps done') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-minutes', '{left} of {total} minutes of work left') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-state-done', 'Done') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-state-ready', 'Ready') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-state-waiting', 'Waiting') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-waiting-for', 'Waiting for {steps}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-ready-hint', 'Every step before it is done: it can start.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-mark-done', 'Mark {step} done') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-mark-undone', 'Mark {step} not done') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-minutes-chip', '{minutes} min') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-skills-title', 'Skills') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-skills-hint', 'Click a skill to light the steps that need it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-skill-needed', 'needed by {count}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-focus-hint', 'Point at a step to see what comes before it and after it. Click it to open its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-before', 'Comes before it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-after', 'Comes after it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-nothing', 'Nothing') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-concluded', 'concluded by {rules}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-carried-title', 'Carried, not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-carried-hint', 'This world says these too. The Workflow has no drawing for them: they are kept with the world and go out with it. Click one to open its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-carried-kinds', 'Kinds of fact carried') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-none', 'This world has no workflow: nothing in it is a {class}. Everything it says is carried, and listed below.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-cycle', '{steps} lead to each other in a circle, so they have no order: they are drawn last.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-open-card', 'Open the card of {step}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-title', 'Garage') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-lede', 'A repair shop drawn from the world''s facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-none', '{world} has no garage: nothing in it is stated or concluded to be a {garage}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-carried-title', 'The Garage has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-carried-item', '{name}: the Garage has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-carried-kinds-title', 'Kinds of fact this world says that the Garage does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-lot', 'PARKING') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-waiting', 'Waiting room') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-open', 'OPEN') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-workbench', 'Workbench') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-free', 'free') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-no-garage', 'no garage has it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-repairing', '{mechanic} is repairing {vehicle}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-on-lift', 'up on the {lift}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-waits', '{customer} waits by {bay}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
@@ -14570,6 +14699,12 @@ VALUES ('transitive-town', 'Transitive Town', 'Five generations of one family on
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.town.json', FALSE, FALSE, 7, 'Administration') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.town.json', FALSE, FALSE, 8, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.town.json', FALSE, FALSE, 9, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
