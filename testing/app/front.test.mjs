@@ -502,6 +502,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.ok((await page.run(ticks('[data-person]'))).every(Boolean) && (await page.run(ticks('[data-kind]'))).every(Boolean), 'its people and every kind of its facts are ticked');
     assert.ok((await page.run(ticks('[data-kind]'))).length > 0);
     assert.deepEqual(await page.run(ticks('[data-settings]')), [false], 'its settings are not: the rules are the house dropped on\'s');
+    assert.deepEqual(await page.run(ticks('[data-view]')), [false], 'how it is shown is not either');
     await page.run(`document.querySelector('#drop-pop [data-kind]').click()`);
     const left = await page.run(`document.querySelector('#drop-pop [data-kind]').dataset.kind`);
     await page.run(`(() => { window.sent = null; const real = window.fetch; window.fetch = (url, o) => { if (url === '/api/houses/open') { window.sent = JSON.parse(o.body); return Promise.reject(new Error('held by the test')); } return real(url, o); }; document.getElementById('drop-go').click(); })()`);
