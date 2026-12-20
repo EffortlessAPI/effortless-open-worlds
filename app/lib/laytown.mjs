@@ -98,6 +98,9 @@ export function layTownInto(ws, town) {
       const ours = mine.get(p[t.key]);
       if (!ours || p.IsCarried === true) return p;
       const laid = { ...p, DomainClass: none(p.DomainClass) ? ours.DomainClass ?? null : p.DomainClass, RangeClass: none(p.RangeClass) ? ours.RangeClass ?? null : p.RangeClass };
+      // How the pages show it (Lineage: which end of the link stands a generation above on the graph; InverseWording) is this build's the same way:
+      // a house saved with them blank (owner, 2026-12-19: "Now it's just a grid with every arrow going every which way") stands by generation again.
+      for (const c of ['Lineage', 'InverseWording']) if (none(laid[c])) laid[c] = ours[c] ?? null;
       if (p.IsOutOfOntology !== true) for (const c of ['DomainClass', 'RangeClass']) if (none(p[c]) && !none(laid[c])) laidColumns.add(c);
       return laid;
     });
