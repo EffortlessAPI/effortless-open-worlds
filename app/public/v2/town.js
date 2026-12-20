@@ -40,6 +40,11 @@ window.townDoor = true;        // the town's own pages stop here when they look 
   let here = inner(asked[3] ? decodeURIComponent(asked[3]) : '', location.search);
   const keepAddress = () => { const to = outer(new URL(here, location.origin).pathname, new URL(here, location.origin).search); if (to && to !== location.pathname + location.search) history.replaceState(null, '', to); };
 
+  // Which visualizer each town was last shown in (owner, 2026-12-19: "It also needs to remember which visualizer is active - per town"), kept in this
+  // browser by the town's name in the address, like the rest of how the screen is laid out: the town's pages say it in the address they are at.
+  const VISUALIZER = () => `towns.visualizer.${at.town}`;
+  const remembered = () => { try { return localStorage.getItem(VISUALIZER()); } catch { return null; } };
+  const keepVisualizer = () => { const v = new URL(here, location.origin).searchParams.get('visualizer'); if (v) try { localStorage.setItem(VISUALIZER(), v); } catch { /* a private window: not kept */ } };
   let open;
   try { open = await post('/api/houses/open', { at }); } catch (e) { $('opening').textContent = e.message; setTimeout(() => location.replace('/towns'), 4000); return; }
   at = open.at;
@@ -56,7 +61,9 @@ window.townDoor = true;        // the town's own pages stop here when they look 
   window.addEventListener('message', async (e) => {
     if (e.origin !== origin || e.source !== frame.contentWindow) return;
     try {
-      if (e.data?.type === 'town-at' && typeof e.data.path === 'string') { here = e.data.path; keepAddress(); }
+      if (e.data?.type === 'town-at' && typeof e.data.path === 'string') { here = e.data.path; keepAddress(); keepVisualizer(); }
+      // The stop that shows the town in a visualizer asks which one this town was last shown in, when its address names none.
+      if (e.data?.type === 'town-visualizer?') e.source.postMessage({ type: 'town-visualizer', id: remembered() }, e.origin);
       if (e.data?.type === 'town-saved') {
         const pulled = await post(`/api/copies/${open.copy}/pull`);
         if (pulled.at?.number) { at = pulled.at; keepAddress(); }
