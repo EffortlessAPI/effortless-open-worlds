@@ -105,8 +105,15 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
   // A part is kept for as long as it was made by the command that would make it now: the command is written beside it (.made-by), and a part made
   // by another (a parameter added since: memo_closures, 2026-12-19, when a part made before it went on answering in minutes for a world the
   // new one answers in a second) is made again. The build's own parts are the build's to make.
+  // Which version of a catalog tool the build last ran: the LastUrl the CLI records on the project's step that runs it (effortless.json). A part made
+  // for other fields says it beside the command, so a tool published since (the build then runs the new one) has the part made again: until
+  // 2026-12-19 a part made once was kept for ever, and a fix to the explainer reached the build's town and never a town with a kind of fact added.
+  const toolOfBuild = (tool) => {
+    const steps = JSON.parse(fs.readFileSync(path.join(projectDir, 'effortless.json'), 'utf8')).ProjectTranspilers ?? [];
+    return steps.find((t) => String(t.RelativePath ?? '').startsWith('/town-tables') && String(t.CommandLine ?? '').split(/\s+/)[0] === tool)?.LastUrl ?? null;
+  };
   async function generate(h, folder, proof, command, after = () => {}) {
-    const place = path.join(h.dir, folder), madeBy = path.join(place, '.made-by'), said = JSON.stringify(command);
+    const place = path.join(h.dir, folder), madeBy = path.join(place, '.made-by'), said = JSON.stringify([...command, toolOfBuild(command[0])]);
     const made = fs.existsSync(path.join(place, proof));
     if (made && (h.isBuild || (fs.existsSync(madeBy) && fs.readFileSync(madeBy, 'utf8') === said))) return place;
     if (h.isBuild) throw new Error(`town-tables/${folder}/${proof} is not there: the build writes it (tools/build.sh)`);
