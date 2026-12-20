@@ -315,6 +315,12 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   In the page a rule's switch is `input[data-rule="<RuleId>"]`, a class's is `input[data-world="<its SwitchField>"]`,
   a pick is `rel:<PropertyId>`, `rule:<RuleId>` or `class:<ClassDefinitionId>`, a class chip is `data-class` (stated
   or concluded) or `data-defined`, a value box `data-value`, the name `data-name`.
+- **The graph lays out any kind of world** (2026-12-19; owner: "make it generic ... I want to be able to tackle lots of different domains"; `layout`
+  in `v2/graph.js`): a stated link points down the picture (its subject a row above its object; `Properties.Lineage` 'below' turns it round, a
+  symmetric property puts both ends on one row), things of one type (the narrowest class each is of) share a row where no link runs between them
+  and stand together in it, the classes stand under everybody (a broader class under its kinds), each row is ordered to cross the fewest lines, and
+  the picture's viewBox holds every line and label drawn (a line between two of the top row bows above it). Until then only Lineage placed anybody
+  and any other world stood in a grid. `node --test testing/app/graph-any-world.test.mjs` (Rosa's Garage), `graph-layout.test.mjs` (a family).
 - **The explainer of the town's tables** is `town-tables/explainer/` (the steps `towntablesexplainerdag` and
   `towntablesexplainertypescript`, served at `/town-tables/explainer/`): what the page's marks open, with the witness
   computed from the tables' rows as they are (`GET /api/tables/rows`). **It is the explainer of the fields the town has
