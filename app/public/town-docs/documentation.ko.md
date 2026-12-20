@@ -90,11 +90,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Ancestor of is in | 연결된 ‘reasoning’ 레코드가 ‘ancestor of is in’에 해당하는 경우에 참입니다. | _Whether isAncestorOf is part of the ontology._ |
 | Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
 | Is Ancestor of Holds | 다음 중 하나 이상에 해당하는 경우(다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘ancestor of is in’ 플래그가 설정된 경우, ‘parent of is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우) 또는 다음 모두에 해당하는 경우(‘stated as inverse’ 플래그가 설정된 경우, ‘ancestor of is in’ 플래그가 설정된 경우, ‘child of is in’ 플래그가 설정된 경우, ‘parent of is in’ 플래그가 설정된 경우, ‘inverse is on’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우))에 참입니다. | _TRUE when this row makes isAncestorOf true from Subject to Object: stated, or concluded by the rules inverse, subproperty._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
 | Is Child of is Concluded Reversed | 다음 모두에 해당하는 경우(‘child of holds reversed’ 플래그가 설정된 경우 및 ‘stated as inverse’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isChildOf holds on this row and nobody stated it: a conclusion._ |
 | Is Parent of is Concluded | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isParentOf holds on this row and nobody stated it: a conclusion._ |
-| Is Parent of Meets is Spouse of Count | 해당 ‘is parent of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds’에 해당하는 것의 개수. | _How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads._ |
+| Is Parent of Meets is Spouse of Count | 해당 ‘is parent of links’ 레코드에 연결된 ‘is spouse of links’ 레코드의 개수. | _How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads._ |
 | Disjoint is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Is Parent of Clashes is Spouse of | 다음 모두에 해당하는 경우(‘disjoint is on’ 플래그가 설정된 경우, ‘parent of holds’ 플래그가 설정된 경우 및 ‘is parent of meets is spouse of count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isParentOf and isSpouseOf, which are disjoint, both hold between this row's two ends, and the Disjoint rule is on: a contradiction._ |
 | Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
@@ -108,11 +106,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Is Stated | Is Stated As Inverse | Is Child of is in ƒ | Is Parent of is in ƒ | Inverse is on ƒ | Is Child of Holds Reversed ƒ | Is Parent of Holds ƒ | Is Ancestor of is in ƒ | Subproperty is on ƒ | Is Ancestor of Holds ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Child of is Concluded Reversed ƒ | Is Parent of is Concluded ƒ | Is Parent of Meets is Spouse of Count ƒ | Disjoint is on ƒ | Is Parent of Clashes is Spouse of ƒ | Subject Label ƒ | Object Label ƒ | Is Child of is Stated and in ƒ | Is Parent of is Stated and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is parent of Donny | true | false | true | true | true | true | true | false | true | — | Martin\|Donny | Donny\|Martin | true | — | 0 | true | — | Martin | Donny | false | true | 1 | 0 | 1 |
-| Ms. Carter is parent of Cleo | true | false | true | true | true | true | true | false | true | — | MsCarter\|Cleo | Cleo\|MsCarter | true | — | 0 | true | — | Ms. Carter | Cleo | false | true | 1 | 0 | 1 |
-| Ms. Carter is parent of Rory | true | false | true | true | true | true | true | false | true | — | MsCarter\|Rory | Rory\|MsCarter | true | — | 0 | true | — | Ms. Carter | Rory | false | true | 1 | 0 | 1 |
+| Name ƒ | Is Stated | Is Stated As Inverse | Is Child of is in ƒ | Is Parent of is in ƒ | Inverse is on ƒ | Is Child of Holds Reversed ƒ | Is Parent of Holds ƒ | Is Ancestor of is in ƒ | Subproperty is on ƒ | Is Ancestor of Holds ƒ | Is Child of is Concluded Reversed ƒ | Is Parent of is Concluded ƒ | Is Parent of Meets is Spouse of Count ƒ | Disjoint is on ƒ | Is Parent of Clashes is Spouse of ƒ | Subject Label ƒ | Object Label ƒ | Is Child of is Stated and in ƒ | Is Parent of is Stated and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is parent of Donny | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Martin | Donny | false | true | 1 | 0 | 1 |
+| Ms. Carter is parent of Cleo | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Ms. Carter | Cleo | false | true | 1 | 0 | 1 |
+| Ms. Carter is parent of Rory | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Ms. Carter | Rory | false | true | 1 | 0 | 1 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -130,9 +128,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Spouse of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSpouseOf from Subject to Object._ |
 | Symmetric is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Spouse of Holds Reversed | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
-| Is Spouse of From is Spouse of Links Reversed Count | 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds reversed’에 해당하는 것의 개수. | _How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends._ |
+| Is Spouse of From is Spouse of Links Reversed Count | 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드의 개수. | _How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends._ |
 | Is Spouse of Holds | 다음 중 하나 이상에 해당하는 경우(‘spouse of stated here’ 플래그가 설정된 경우 또는 ‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Spouse of is Concluded | 다음 모두에 해당하는 경우(‘spouse of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
@@ -144,10 +140,10 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Is Stated | Is Spouse of is in ƒ | Is Spouse of Stated Here ƒ | Symmetric is on ƒ | Is Spouse of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Spouse of From is Spouse of Links Reversed Count ƒ | Is Spouse of Holds ƒ | Is Spouse of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is spouse of Clara | true | true | true | true | true | Martin\|Clara | Clara\|Martin | 0 | true | — | Martin | Clara | true | 0 | 1 |
-| Clara is spouse of Martin | false | true | — | true | — | Clara\|Martin | Martin\|Clara | 1 | true | true | Clara | Martin | false | 1 | 0 |
+| Name ƒ | Is Stated | Is Spouse of is in ƒ | Is Spouse of Stated Here ƒ | Symmetric is on ƒ | Is Spouse of Holds Reversed ƒ | Is Spouse of From is Spouse of Links Reversed Count ƒ | Is Spouse of Holds ƒ | Is Spouse of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is spouse of Clara | true | true | true | true | true | 0 | true | — | Martin | Clara | true | 0 | 1 |
+| Clara is spouse of Martin | false | true | — | true | — | 1 | true | true | Clara | Martin | false | 1 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -197,9 +193,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Friend of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isFriendOf from Subject to Object._ |
 | Symmetric is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Friend of Holds Reversed | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘friend of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
-| Is Friend of From is Friend of Links Reversed Count | 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드 중 ‘friend of holds reversed’에 해당하는 것의 개수. | _How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends._ |
+| Is Friend of From is Friend of Links Reversed Count | 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드의 개수. | _How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends._ |
 | Is Friend of Holds | 다음 중 하나 이상에 해당하는 경우(‘friend of stated here’ 플래그가 설정된 경우 또는 ‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Friend of is Concluded | 다음 모두에 해당하는 경우(‘friend of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isFriendOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
@@ -211,11 +205,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Is Stated | Is Friend of is in ƒ | Is Friend of Stated Here ƒ | Symmetric is on ƒ | Is Friend of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Friend of From is Friend of Links Reversed Count ƒ | Is Friend of Holds ƒ | Is Friend of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Friend of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is friend of Rory | true | true | true | true | true | Cleo\|Rory | Rory\|Cleo | 0 | true | — | Cleo | Rory | true | 0 | 1 |
-| Donny is friend of Cleo | true | true | true | true | true | Donny\|Cleo | Cleo\|Donny | 0 | true | — | Donny | Cleo | true | 0 | 1 |
-| Donny is friend of Dax | true | true | true | true | true | Donny\|Dax | Dax\|Donny | 0 | true | — | Donny | Dax | true | 0 | 1 |
+| Name ƒ | Is Stated | Is Friend of is in ƒ | Is Friend of Stated Here ƒ | Symmetric is on ƒ | Is Friend of Holds Reversed ƒ | Is Friend of From is Friend of Links Reversed Count ƒ | Is Friend of Holds ƒ | Is Friend of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Friend of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo is friend of Rory | true | true | true | true | true | 0 | true | — | Cleo | Rory | true | 0 | 1 |
+| Donny is friend of Cleo | true | true | true | true | true | 0 | true | — | Donny | Cleo | true | 0 | 1 |
+| Donny is friend of Dax | true | true | true | true | true | 0 | true | — | Donny | Dax | true | 0 | 1 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -231,9 +225,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
-| Is Grandparent of From is Grandparent of Paths Count | 해당 ‘is grandparent of links’ 레코드에 연결된 ‘is grandparent of paths’ 레코드 중 ‘grandparent of holds’에 해당하는 것의 개수. | _How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends._ |
+| Is Grandparent of From is Grandparent of Paths Count | 해당 ‘is grandparent of links’ 레코드에 연결된 ‘is grandparent of paths’ 레코드의 개수. | _How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends._ |
 | Is Grandparent of Holds | 다음 중 하나 이상에 해당하는 경우(‘grandparent of stated here’ 플래그가 설정된 경우 또는 ‘is grandparent of from is grandparent of paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Grandparent of is Concluded | 다음 모두에 해당하는 경우(‘grandparent of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isGrandparentOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
@@ -245,9 +237,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Is Stated | Is Grandparent of is in ƒ | Is Grandparent of Stated Here ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Grandparent of From is Grandparent of Paths Count ƒ | Is Grandparent of Holds ƒ | Is Grandparent of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Grandparent of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto is grandparent of Donny | false | false | — | Otto\|Donny | Donny\|Otto | 0 | — | — | Otto | Donny | false | 0 | 0 |
+| Name ƒ | Is Stated | Is Grandparent of is in ƒ | Is Grandparent of Stated Here ƒ | Is Grandparent of From is Grandparent of Paths Count ƒ | Is Grandparent of Holds ƒ | Is Grandparent of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Grandparent of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto is grandparent of Donny | false | false | — | 0 | — | — | Otto | Donny | false | 0 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -265,9 +257,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Sibling of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘sibling of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSiblingOf from Subject to Object._ |
 | Symmetric is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Sibling of Holds Reversed | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘sibling of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes isSiblingOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
-| Is Sibling of From is Sibling of Links Reversed Count | 해당 ‘is sibling of links’ 레코드에 연결된 ‘is sibling of links’ 레코드 중 ‘sibling of holds reversed’에 해당하는 것의 개수. | _How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends._ |
+| Is Sibling of From is Sibling of Links Reversed Count | 해당 ‘is sibling of links’ 레코드에 연결된 ‘is sibling of links’ 레코드의 개수. | _How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends._ |
 | Is Sibling of Holds | 다음 중 하나 이상에 해당하는 경우(‘sibling of stated here’ 플래그가 설정된 경우 또는 ‘is sibling of from is sibling of links reversed count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Sibling of is Concluded | 다음 모두에 해당하는 경우(‘sibling of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isSiblingOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
@@ -279,10 +269,10 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Is Stated | Is Sibling of is in ƒ | Is Sibling of Stated Here ƒ | Symmetric is on ƒ | Is Sibling of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Sibling of From is Sibling of Links Reversed Count ƒ | Is Sibling of Holds ƒ | Is Sibling of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Sibling of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is sibling of Rory | true | true | true | true | true | Cleo\|Rory | Rory\|Cleo | 0 | true | — | Cleo | Rory | true | 0 | 1 |
-| Rory is sibling of Cleo | false | true | — | true | — | Rory\|Cleo | Cleo\|Rory | 1 | true | true | Rory | Cleo | false | 1 | 0 |
+| Name ƒ | Is Stated | Is Sibling of is in ƒ | Is Sibling of Stated Here ƒ | Symmetric is on ƒ | Is Sibling of Holds Reversed ƒ | Is Sibling of From is Sibling of Links Reversed Count ƒ | Is Sibling of Holds ƒ | Is Sibling of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Sibling of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo is sibling of Rory | true | true | true | true | true | 0 | true | — | Cleo | Rory | true | 0 | 1 |
+| Rory is sibling of Cleo | false | true | — | true | — | 1 | true | true | Rory | Cleo | false | 1 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -298,9 +288,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | 연결된 ‘reasoning’ 레코드가 ‘ancestor of is in’에 해당하는 경우에 참입니다. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isAncestorOf from Subject to Object._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
-| Is Ancestor of From is Parent of Links Count | 해당 ‘is ancestor of links’ 레코드에 연결된 ‘is parent of links’ 레코드 중 ‘ancestor of holds’에 해당하는 것의 개수. | _How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends._ |
+| Is Ancestor of From is Parent of Links Count | 해당 ‘is ancestor of links’ 레코드에 연결된 ‘is parent of links’ 레코드의 개수. | _How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends._ |
 | Holds Directly | 다음 중 하나 이상에 해당하는 경우(‘ancestor of stated here’ 플래그가 설정된 경우 또는 ‘is ancestor of from is parent of links count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
 | Is Ancestor of Closure | 정의된 속성입니다. | _The transitive closure of isAncestorOf: every pair joined by one or more direct links._ |
 | Is Ancestor of Reach Count | 해당 ‘is ancestor of links’ 레코드에 연결된 ‘vw is ancestor of links closure where holds directly’ 레코드의 개수. | _1 when the closure of isAncestorOf joins this row's two ends, by any number of links._ |
@@ -316,11 +304,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is ancestor of Donny | false | false | — | Martin\|Donny | Donny\|Martin | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
-| Ms. Carter is ancestor of Cleo | false | false | — | MsCarter\|Cleo | Cleo\|MsCarter | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
-| Ms. Carter is ancestor of Rory | false | false | — | MsCarter\|Rory | Rory\|MsCarter | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
+| Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is ancestor of Donny | false | false | — | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
+| Ms. Carter is ancestor of Cleo | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
+| Ms. Carter is ancestor of Rory | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -338,9 +326,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Classmate of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isClassmateOf from Subject to Object._ |
 | Symmetric is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Classmate of Holds Reversed | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘classmate of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes isClassmateOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. | _The row's two ends the other way round._ |
-| Is Classmate of From is Classmate of Links Reversed Count | 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드 중 ‘classmate of holds reversed’에 해당하는 것의 개수. | _How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends._ |
+| Is Classmate of From is Classmate of Links Reversed Count | 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드의 개수. | _How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends._ |
 | Is Classmate of Holds | 다음 중 하나 이상에 해당하는 경우(‘classmate of stated here’ 플래그가 설정된 경우 또는 ‘is classmate of from is classmate of links reversed count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Classmate of is Concluded | 다음 모두에 해당하는 경우(‘classmate of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isClassmateOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
@@ -597,8 +583,6 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Holds | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this path makes isGrandparentOf true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
 | Is Grandparent of is in | 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isGrandparentOf from PathStart to PathEnd._ |
-| Pair Key | 다음과 같이 계산됩니다: ‘path start’, 이어서 “|”, 이어서 ‘path end’. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | 다음과 같이 계산됩니다: ‘path end’, 이어서 “|”, 이어서 ‘path start’. | _The row's two ends the other way round._ |
 | Path Start Label | 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. | _The name of the individual the path begins at._ |
 | Middle Label | 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. | _The name of the individual the path passes through._ |
 | Path End Label | 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. | _The name of the individual the path ends at._ |
@@ -606,9 +590,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Is Grandparent of is in ƒ | Is Grandparent of Holds ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto is grandparent of Donny through Martin | Otto | Martin | Martin | Donny | true | true | true | true | true | false | — | Otto\|Donny | Donny\|Otto | Otto | Martin | Donny |
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Is Grandparent of is in ƒ | Is Grandparent of Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto is grandparent of Donny through Martin | Otto | Martin | Martin | Donny | true | true | true | true | true | false | — | Otto | Martin | Donny |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -778,183 +762,167 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-41 Is Ancestor of is in** | ‘is parent of links’ 레코드의 ‘is ancestor of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘ancestor of is in’에 해당하는 경우에 참입니다. |
 | **DR-42 Subproperty is on** | ‘is parent of links’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
 | **DR-43 Is Ancestor of Holds** | 다음 중 하나 이상에 해당하는 경우(다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘ancestor of is in’ 플래그가 설정된 경우, ‘parent of is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우) 또는 다음 모두에 해당하는 경우(‘stated as inverse’ 플래그가 설정된 경우, ‘ancestor of is in’ 플래그가 설정된 경우, ‘child of is in’ 플래그가 설정된 경우, ‘parent of is in’ 플래그가 설정된 경우, ‘inverse is on’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)), ‘is parent of links’ 레코드는 ‘ancestor of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-44 Pair Key** | ‘is parent of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-45 Reverse Pair Key** | ‘is parent of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-46 Is Child of is Concluded Reversed** | 다음 모두에 해당하는 경우(‘child of holds reversed’ 플래그가 설정된 경우 및 ‘stated as inverse’ 플래그가 설정되지 않은 경우), ‘is parent of links’ 레코드는 ‘child of is concluded reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-47 Is Parent of is Concluded** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is parent of links’ 레코드는 ‘parent of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-48 Is Parent of Meets is Spouse of Count** | ‘is parent of links’ 레코드의 ‘is parent of meets is spouse of count’ 값은 해당 ‘is parent of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds’에 해당하는 것의 개수입니다. |
-| **DR-49 Disjoint is on** | ‘is parent of links’ 레코드의 ‘disjoint is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-50 Is Parent of Clashes is Spouse of** | 다음 모두에 해당하는 경우(‘disjoint is on’ 플래그가 설정된 경우, ‘parent of holds’ 플래그가 설정된 경우 및 ‘is parent of meets is spouse of count’ 값이 0보다 큰 경우), ‘is parent of links’ 레코드는 ‘parent of clashes is spouse of’에 해당하는 것으로 간주됩니다. |
-| **DR-51 Subject Label** | ‘is parent of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-52 Object Label** | ‘is parent of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-53 Is Child of is Stated and in** | 다음 모두에 해당하는 경우(‘stated as inverse’ 플래그가 설정된 경우 및 ‘child of is in’ 플래그가 설정된 경우), ‘is parent of links’ 레코드는 ‘child of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-54 Is Parent of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘parent of is in’ 플래그가 설정된 경우), ‘is parent of links’ 레코드는 ‘parent of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-55 Conclusion Count** | ‘is parent of links’ 레코드의 ‘conclusion count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘child of is concluded reversed’ 플래그가 설정된 경우 및 ‘parent of is concluded’ 플래그가 설정된 경우). |
-| **DR-56 Contradiction Count** | ‘is parent of links’ 레코드의 ‘contradiction count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘parent of clashes is spouse of’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-57 Stated Count** | ‘is parent of links’ 레코드의 ‘stated count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘child of is stated and in’ 플래그가 설정된 경우 및 ‘parent of is stated and in’ 플래그가 설정된 경우). |
-| **DR-58 Name** | ‘is spouse of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is spouse of ”, 이어서 ‘object label’. |
-| **DR-59 Is Spouse of is in** | ‘is spouse of links’ 레코드의 ‘is spouse of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘spouse of is in’에 해당하는 경우에 참입니다. |
-| **DR-60 Is Spouse of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-61 Symmetric is on** | ‘is spouse of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-62 Is Spouse of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-63 Pair Key** | ‘is spouse of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-64 Reverse Pair Key** | ‘is spouse of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-65 Is Spouse of From is Spouse of Links Reversed Count** | ‘is spouse of links’ 레코드의 ‘is spouse of from is spouse of links reversed count’ 값은 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds reversed’에 해당하는 것의 개수입니다. |
-| **DR-66 Is Spouse of Holds** | 다음 중 하나 이상에 해당하는 경우(‘spouse of stated here’ 플래그가 설정된 경우 또는 ‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-67 Is Spouse of is Concluded** | 다음 모두에 해당하는 경우(‘spouse of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is spouse of links’ 레코드는 ‘spouse of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-68 Subject Label** | ‘is spouse of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-69 Object Label** | ‘is spouse of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-70 Is Spouse of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-71 Conclusion Count** | ‘is spouse of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-72 Stated Count** | ‘is spouse of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-73 Name** | ‘attends link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ attends ”, 이어서 ‘object label’. |
-| **DR-74 Attends is in** | ‘attends link’ 레코드의 ‘attends is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-75 Attends Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘attends is in’ 플래그가 설정된 경우), ‘attends link’ 레코드는 ‘attends holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-76 Subject is Student** | ‘attends link’ 레코드의 ‘subject is student’ 값은 연결된 ‘subject’ 레코드가 ‘student’에 해당하는 경우에 참입니다. |
-| **DR-77 Object is Big School** | ‘attends link’ 레코드의 ‘object is big school’ 값은 연결된 ‘object’ 레코드가 ‘big school’에 해당하는 경우에 참입니다. |
-| **DR-78 Attends is Concluded** | 다음 모두에 해당하는 경우(‘attends holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘attends link’ 레코드는 ‘attends is concluded’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-79 Subject Label** | ‘attends link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-80 Object Label** | ‘attends link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-81 Attends is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘attends is in’ 플래그가 설정된 경우), ‘attends link’ 레코드는 ‘attends is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-82 Conclusion Count** | ‘attends link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘attends is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-83 Stated Count** | ‘attends link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘attends is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-84 Name** | ‘is friend of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is friend of ”, 이어서 ‘object label’. |
-| **DR-85 Is Friend of is in** | ‘is friend of links’ 레코드의 ‘is friend of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘friend of is in’에 해당하는 경우에 참입니다. |
-| **DR-86 Is Friend of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-87 Symmetric is on** | ‘is friend of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-88 Is Friend of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘friend of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is friend of links’ 레코드는 ‘friend of holds reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-89 Pair Key** | ‘is friend of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-90 Reverse Pair Key** | ‘is friend of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-91 Is Friend of From is Friend of Links Reversed Count** | ‘is friend of links’ 레코드의 ‘is friend of from is friend of links reversed count’ 값은 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드 중 ‘friend of holds reversed’에 해당하는 것의 개수입니다. |
-| **DR-92 Is Friend of Holds** | 다음 중 하나 이상에 해당하는 경우(‘friend of stated here’ 플래그가 설정된 경우 또는 ‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우), ‘is friend of links’ 레코드는 ‘friend of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-93 Is Friend of is Concluded** | 다음 모두에 해당하는 경우(‘friend of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is friend of links’ 레코드는 ‘friend of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-94 Subject Label** | ‘is friend of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-95 Object Label** | ‘is friend of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-96 Is Friend of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-97 Conclusion Count** | ‘is friend of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘friend of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-98 Stated Count** | ‘is friend of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘friend of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-99 Name** | ‘is grandparent of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is grandparent of ”, 이어서 ‘object label’. |
-| **DR-100 Is Grandparent of is in** | ‘is grandparent of links’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
-| **DR-101 Is Grandparent of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-102 Pair Key** | ‘is grandparent of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-103 Reverse Pair Key** | ‘is grandparent of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-104 Is Grandparent of From is Grandparent of Paths Count** | ‘is grandparent of links’ 레코드의 ‘is grandparent of from is grandparent of paths count’ 값은 해당 ‘is grandparent of links’ 레코드에 연결된 ‘is grandparent of paths’ 레코드 중 ‘grandparent of holds’에 해당하는 것의 개수입니다. |
-| **DR-105 Is Grandparent of Holds** | 다음 중 하나 이상에 해당하는 경우(‘grandparent of stated here’ 플래그가 설정된 경우 또는 ‘is grandparent of from is grandparent of paths count’ 값이 0보다 큰 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-106 Is Grandparent of is Concluded** | 다음 모두에 해당하는 경우(‘grandparent of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-107 Subject Label** | ‘is grandparent of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-108 Object Label** | ‘is grandparent of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-109 Is Grandparent of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-110 Conclusion Count** | ‘is grandparent of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘grandparent of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-111 Stated Count** | ‘is grandparent of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘grandparent of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-112 Name** | ‘is sibling of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is sibling of ”, 이어서 ‘object label’. |
-| **DR-113 Is Sibling of is in** | ‘is sibling of links’ 레코드의 ‘is sibling of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘sibling of is in’에 해당하는 경우에 참입니다. |
-| **DR-114 Is Sibling of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘sibling of is in’ 플래그가 설정된 경우), ‘is sibling of links’ 레코드는 ‘sibling of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-115 Symmetric is on** | ‘is sibling of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-116 Is Sibling of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘sibling of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is sibling of links’ 레코드는 ‘sibling of holds reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-117 Pair Key** | ‘is sibling of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-118 Reverse Pair Key** | ‘is sibling of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-119 Is Sibling of From is Sibling of Links Reversed Count** | ‘is sibling of links’ 레코드의 ‘is sibling of from is sibling of links reversed count’ 값은 해당 ‘is sibling of links’ 레코드에 연결된 ‘is sibling of links’ 레코드 중 ‘sibling of holds reversed’에 해당하는 것의 개수입니다. |
-| **DR-120 Is Sibling of Holds** | 다음 중 하나 이상에 해당하는 경우(‘sibling of stated here’ 플래그가 설정된 경우 또는 ‘is sibling of from is sibling of links reversed count’ 값이 0보다 큰 경우), ‘is sibling of links’ 레코드는 ‘sibling of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-121 Is Sibling of is Concluded** | 다음 모두에 해당하는 경우(‘sibling of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is sibling of links’ 레코드는 ‘sibling of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-122 Subject Label** | ‘is sibling of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-123 Object Label** | ‘is sibling of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-124 Is Sibling of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘sibling of is in’ 플래그가 설정된 경우), ‘is sibling of links’ 레코드는 ‘sibling of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-125 Conclusion Count** | ‘is sibling of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘sibling of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-126 Stated Count** | ‘is sibling of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘sibling of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-127 Name** | ‘is ancestor of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is ancestor of ”, 이어서 ‘object label’. |
-| **DR-128 Is Ancestor of is in** | ‘is ancestor of links’ 레코드의 ‘is ancestor of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘ancestor of is in’에 해당하는 경우에 참입니다. |
-| **DR-129 Is Ancestor of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-130 Pair Key** | ‘is ancestor of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-131 Reverse Pair Key** | ‘is ancestor of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-132 Is Ancestor of From is Parent of Links Count** | ‘is ancestor of links’ 레코드의 ‘is ancestor of from is parent of links count’ 값은 해당 ‘is ancestor of links’ 레코드에 연결된 ‘is parent of links’ 레코드 중 ‘ancestor of holds’에 해당하는 것의 개수입니다. |
-| **DR-133 Holds Directly** | 다음 중 하나 이상에 해당하는 경우(‘ancestor of stated here’ 플래그가 설정된 경우 또는 ‘is ancestor of from is parent of links count’ 값이 0보다 큰 경우), ‘is ancestor of links’ 레코드는 ‘holds directly’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-134 Is Ancestor of Reach Count** | ‘is ancestor of links’ 레코드의 ‘is ancestor of reach count’ 값은 해당 ‘is ancestor of links’ 레코드에 연결된 ‘vw is ancestor of links closure where holds directly’ 레코드의 개수입니다. |
-| **DR-135 Transitive is on** | ‘is ancestor of links’ 레코드의 ‘transitive is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-136 Is Ancestor of Holds** | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우 및 ‘is ancestor of reach count’ 값이 0보다 큰 경우)), ‘is ancestor of links’ 레코드는 ‘ancestor of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-137 Is Ancestor of is Concluded** | 다음 모두에 해당하는 경우(‘ancestor of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-138 Subject Label** | ‘is ancestor of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-139 Object Label** | ‘is ancestor of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-140 Is Ancestor of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-141 Conclusion Count** | ‘is ancestor of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘ancestor of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-142 Stated Count** | ‘is ancestor of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘ancestor of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-143 Name** | ‘is classmate of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is classmate of ”, 이어서 ‘object label’. |
-| **DR-144 Is Classmate of is in** | ‘is classmate of links’ 레코드의 ‘is classmate of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘classmate of is in’에 해당하는 경우에 참입니다. |
-| **DR-145 Is Classmate of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-146 Symmetric is on** | ‘is classmate of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-147 Is Classmate of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘classmate of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-148 Pair Key** | ‘is classmate of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’. |
-| **DR-149 Reverse Pair Key** | ‘is classmate of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-150 Is Classmate of From is Classmate of Links Reversed Count** | ‘is classmate of links’ 레코드의 ‘is classmate of from is classmate of links reversed count’ 값은 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드 중 ‘classmate of holds reversed’에 해당하는 것의 개수입니다. |
-| **DR-151 Is Classmate of Holds** | 다음 중 하나 이상에 해당하는 경우(‘classmate of stated here’ 플래그가 설정된 경우 또는 ‘is classmate of from is classmate of links reversed count’ 값이 0보다 큰 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-152 Is Classmate of is Concluded** | 다음 모두에 해당하는 경우(‘classmate of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is classmate of links’ 레코드는 ‘classmate of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-153 Subject Label** | ‘is classmate of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-154 Object Label** | ‘is classmate of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-155 Is Classmate of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-156 Conclusion Count** | ‘is classmate of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-157 Stated Count** | ‘is classmate of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-158 Name** | ‘plays at link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ plays at ”, 이어서 ‘object label’. |
-| **DR-159 Plays At is in** | ‘plays at link’ 레코드의 ‘plays at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-160 Plays At Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘plays at is in’ 플래그가 설정된 경우), ‘plays at link’ 레코드는 ‘plays at holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-161 Plays At is Concluded** | 다음 모두에 해당하는 경우(‘plays at holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘plays at link’ 레코드는 ‘plays at is concluded’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-162 Subject Label** | ‘plays at link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-163 Object Label** | ‘plays at link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-164 Plays At is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘plays at is in’ 플래그가 설정된 경우), ‘plays at link’ 레코드는 ‘plays at is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-165 Conclusion Count** | ‘plays at link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘plays at is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-166 Stated Count** | ‘plays at link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘plays at is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-167 Name** | ‘teaches link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ teaches ”, 이어서 ‘object label’. |
-| **DR-168 Teaches is in** | ‘teaches link’ 레코드의 ‘teaches is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-169 Teaches Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘teaches is in’ 플래그가 설정된 경우), ‘teaches link’ 레코드는 ‘teaches holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-170 Teaches is Concluded** | 다음 모두에 해당하는 경우(‘teaches holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘teaches link’ 레코드는 ‘teaches is concluded’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-171 Subject Label** | ‘teaches link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-172 Object Label** | ‘teaches link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-173 Teaches is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘teaches is in’ 플래그가 설정된 경우), ‘teaches link’ 레코드는 ‘teaches is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-174 Conclusion Count** | ‘teaches link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘teaches is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-175 Stated Count** | ‘teaches link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘teaches is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-176 Attends Links Conclusion Count** | ‘reasoning’ 레코드의 ‘attends links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘attends links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-177 Attends Links Stated Count** | ‘reasoning’ 레코드의 ‘attends links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘attends links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-178 Individuals Conclusion Count** | ‘reasoning’ 레코드의 ‘individuals conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-179 Individuals Stated Count** | ‘reasoning’ 레코드의 ‘individuals stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘stated count’입니다. |
-| **DR-180 Is Ancestor of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is ancestor of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-181 Is Ancestor of Links Stated Count** | ‘reasoning’ 레코드의 ‘is ancestor of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-182 Is Classmate of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is classmate of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-183 Is Classmate of Links Stated Count** | ‘reasoning’ 레코드의 ‘is classmate of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-184 Is Friend of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is friend of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is friend of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-185 Is Friend of Links Stated Count** | ‘reasoning’ 레코드의 ‘is friend of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is friend of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-186 Is Grandparent of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is grandparent of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is grandparent of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-187 Is Grandparent of Links Stated Count** | ‘reasoning’ 레코드의 ‘is grandparent of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is grandparent of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-188 Is Parent of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is parent of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-189 Is Parent of Links Contradiction Count** | ‘reasoning’ 레코드의 ‘is parent of links contradiction count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘contradiction count’입니다. |
-| **DR-190 Is Parent of Links Stated Count** | ‘reasoning’ 레코드의 ‘is parent of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-191 Is Sibling of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is sibling of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-192 Is Sibling of Links Stated Count** | ‘reasoning’ 레코드의 ‘is sibling of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-193 Is Spouse of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is spouse of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-194 Is Spouse of Links Stated Count** | ‘reasoning’ 레코드의 ‘is spouse of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-195 Plays At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘plays at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-196 Plays At Links Stated Count** | ‘reasoning’ 레코드의 ‘plays at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-197 Teaches Links Conclusion Count** | ‘reasoning’ 레코드의 ‘teaches links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-198 Teaches Links Stated Count** | ‘reasoning’ 레코드의 ‘teaches links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-199 Count of Stated Facts** | ‘reasoning’ 레코드의 ‘count of stated facts’ 값은 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches links stated count’. |
-| **DR-200 Count of Conclusions** | ‘reasoning’ 레코드의 ‘count of conclusions’ 값은 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches links conclusion count’. |
-| **DR-201 Count of Contradictions** | ‘reasoning’ 레코드의 ‘count of contradictions’ 값은 같은 레코드의 ‘is parent of links contradiction count’ 값과 같습니다. |
-| **DR-202 Count of Violations** | ‘reasoning’ 레코드의 ‘count of violations’ 값은 다음과 같이 계산됩니다: 0. |
-| **DR-203 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
-| **DR-204 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-205 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-206 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-207 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-208 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-209 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-210 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-211 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-212 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-213 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-214 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
-| **DR-215 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-216 Pair Key** | ‘is grandparent of paths’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘path start’, 이어서 “|”, 이어서 ‘path end’. |
-| **DR-217 Reverse Pair Key** | ‘is grandparent of paths’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘path end’, 이어서 “|”, 이어서 ‘path start’. |
-| **DR-218 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-219 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-220 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
+| **DR-44 Is Child of is Concluded Reversed** | 다음 모두에 해당하는 경우(‘child of holds reversed’ 플래그가 설정된 경우 및 ‘stated as inverse’ 플래그가 설정되지 않은 경우), ‘is parent of links’ 레코드는 ‘child of is concluded reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-45 Is Parent of is Concluded** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is parent of links’ 레코드는 ‘parent of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-46 Is Parent of Meets is Spouse of Count** | ‘is parent of links’ 레코드의 ‘is parent of meets is spouse of count’ 값은 해당 ‘is parent of links’ 레코드에 연결된 ‘is spouse of links’ 레코드의 개수입니다. |
+| **DR-47 Disjoint is on** | ‘is parent of links’ 레코드의 ‘disjoint is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-48 Is Parent of Clashes is Spouse of** | 다음 모두에 해당하는 경우(‘disjoint is on’ 플래그가 설정된 경우, ‘parent of holds’ 플래그가 설정된 경우 및 ‘is parent of meets is spouse of count’ 값이 0보다 큰 경우), ‘is parent of links’ 레코드는 ‘parent of clashes is spouse of’에 해당하는 것으로 간주됩니다. |
+| **DR-49 Subject Label** | ‘is parent of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-50 Object Label** | ‘is parent of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-51 Is Child of is Stated and in** | 다음 모두에 해당하는 경우(‘stated as inverse’ 플래그가 설정된 경우 및 ‘child of is in’ 플래그가 설정된 경우), ‘is parent of links’ 레코드는 ‘child of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-52 Is Parent of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘parent of is in’ 플래그가 설정된 경우), ‘is parent of links’ 레코드는 ‘parent of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-53 Conclusion Count** | ‘is parent of links’ 레코드의 ‘conclusion count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘child of is concluded reversed’ 플래그가 설정된 경우 및 ‘parent of is concluded’ 플래그가 설정된 경우). |
+| **DR-54 Contradiction Count** | ‘is parent of links’ 레코드의 ‘contradiction count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘parent of clashes is spouse of’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-55 Stated Count** | ‘is parent of links’ 레코드의 ‘stated count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘child of is stated and in’ 플래그가 설정된 경우 및 ‘parent of is stated and in’ 플래그가 설정된 경우). |
+| **DR-56 Name** | ‘is spouse of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is spouse of ”, 이어서 ‘object label’. |
+| **DR-57 Is Spouse of is in** | ‘is spouse of links’ 레코드의 ‘is spouse of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘spouse of is in’에 해당하는 경우에 참입니다. |
+| **DR-58 Is Spouse of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-59 Symmetric is on** | ‘is spouse of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-60 Is Spouse of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-61 Is Spouse of From is Spouse of Links Reversed Count** | ‘is spouse of links’ 레코드의 ‘is spouse of from is spouse of links reversed count’ 값은 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드의 개수입니다. |
+| **DR-62 Is Spouse of Holds** | 다음 중 하나 이상에 해당하는 경우(‘spouse of stated here’ 플래그가 설정된 경우 또는 ‘is spouse of from is spouse of links reversed count’ 값이 0보다 큰 경우), ‘is spouse of links’ 레코드는 ‘spouse of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-63 Is Spouse of is Concluded** | 다음 모두에 해당하는 경우(‘spouse of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is spouse of links’ 레코드는 ‘spouse of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-64 Subject Label** | ‘is spouse of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-65 Object Label** | ‘is spouse of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-66 Is Spouse of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우), ‘is spouse of links’ 레코드는 ‘spouse of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-67 Conclusion Count** | ‘is spouse of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-68 Stated Count** | ‘is spouse of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-69 Name** | ‘attends link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ attends ”, 이어서 ‘object label’. |
+| **DR-70 Attends is in** | ‘attends link’ 레코드의 ‘attends is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-71 Attends Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘attends is in’ 플래그가 설정된 경우), ‘attends link’ 레코드는 ‘attends holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-72 Subject is Student** | ‘attends link’ 레코드의 ‘subject is student’ 값은 연결된 ‘subject’ 레코드가 ‘student’에 해당하는 경우에 참입니다. |
+| **DR-73 Object is Big School** | ‘attends link’ 레코드의 ‘object is big school’ 값은 연결된 ‘object’ 레코드가 ‘big school’에 해당하는 경우에 참입니다. |
+| **DR-74 Attends is Concluded** | 다음 모두에 해당하는 경우(‘attends holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘attends link’ 레코드는 ‘attends is concluded’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-75 Subject Label** | ‘attends link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-76 Object Label** | ‘attends link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-77 Attends is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘attends is in’ 플래그가 설정된 경우), ‘attends link’ 레코드는 ‘attends is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-78 Conclusion Count** | ‘attends link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘attends is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-79 Stated Count** | ‘attends link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘attends is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-80 Name** | ‘is friend of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is friend of ”, 이어서 ‘object label’. |
+| **DR-81 Is Friend of is in** | ‘is friend of links’ 레코드의 ‘is friend of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘friend of is in’에 해당하는 경우에 참입니다. |
+| **DR-82 Is Friend of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-83 Symmetric is on** | ‘is friend of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-84 Is Friend of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘friend of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is friend of links’ 레코드는 ‘friend of holds reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-85 Is Friend of From is Friend of Links Reversed Count** | ‘is friend of links’ 레코드의 ‘is friend of from is friend of links reversed count’ 값은 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드의 개수입니다. |
+| **DR-86 Is Friend of Holds** | 다음 중 하나 이상에 해당하는 경우(‘friend of stated here’ 플래그가 설정된 경우 또는 ‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우), ‘is friend of links’ 레코드는 ‘friend of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-87 Is Friend of is Concluded** | 다음 모두에 해당하는 경우(‘friend of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is friend of links’ 레코드는 ‘friend of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-88 Subject Label** | ‘is friend of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-89 Object Label** | ‘is friend of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-90 Is Friend of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-91 Conclusion Count** | ‘is friend of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘friend of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-92 Stated Count** | ‘is friend of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘friend of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-93 Name** | ‘is grandparent of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is grandparent of ”, 이어서 ‘object label’. |
+| **DR-94 Is Grandparent of is in** | ‘is grandparent of links’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
+| **DR-95 Is Grandparent of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-96 Is Grandparent of From is Grandparent of Paths Count** | ‘is grandparent of links’ 레코드의 ‘is grandparent of from is grandparent of paths count’ 값은 해당 ‘is grandparent of links’ 레코드에 연결된 ‘is grandparent of paths’ 레코드의 개수입니다. |
+| **DR-97 Is Grandparent of Holds** | 다음 중 하나 이상에 해당하는 경우(‘grandparent of stated here’ 플래그가 설정된 경우 또는 ‘is grandparent of from is grandparent of paths count’ 값이 0보다 큰 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-98 Is Grandparent of is Concluded** | 다음 모두에 해당하는 경우(‘grandparent of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-99 Subject Label** | ‘is grandparent of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-100 Object Label** | ‘is grandparent of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-101 Is Grandparent of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-102 Conclusion Count** | ‘is grandparent of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘grandparent of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-103 Stated Count** | ‘is grandparent of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘grandparent of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-104 Name** | ‘is sibling of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is sibling of ”, 이어서 ‘object label’. |
+| **DR-105 Is Sibling of is in** | ‘is sibling of links’ 레코드의 ‘is sibling of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘sibling of is in’에 해당하는 경우에 참입니다. |
+| **DR-106 Is Sibling of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘sibling of is in’ 플래그가 설정된 경우), ‘is sibling of links’ 레코드는 ‘sibling of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-107 Symmetric is on** | ‘is sibling of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-108 Is Sibling of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘sibling of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is sibling of links’ 레코드는 ‘sibling of holds reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-109 Is Sibling of From is Sibling of Links Reversed Count** | ‘is sibling of links’ 레코드의 ‘is sibling of from is sibling of links reversed count’ 값은 해당 ‘is sibling of links’ 레코드에 연결된 ‘is sibling of links’ 레코드의 개수입니다. |
+| **DR-110 Is Sibling of Holds** | 다음 중 하나 이상에 해당하는 경우(‘sibling of stated here’ 플래그가 설정된 경우 또는 ‘is sibling of from is sibling of links reversed count’ 값이 0보다 큰 경우), ‘is sibling of links’ 레코드는 ‘sibling of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-111 Is Sibling of is Concluded** | 다음 모두에 해당하는 경우(‘sibling of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is sibling of links’ 레코드는 ‘sibling of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-112 Subject Label** | ‘is sibling of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-113 Object Label** | ‘is sibling of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-114 Is Sibling of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘sibling of is in’ 플래그가 설정된 경우), ‘is sibling of links’ 레코드는 ‘sibling of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-115 Conclusion Count** | ‘is sibling of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘sibling of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-116 Stated Count** | ‘is sibling of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘sibling of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-117 Name** | ‘is ancestor of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is ancestor of ”, 이어서 ‘object label’. |
+| **DR-118 Is Ancestor of is in** | ‘is ancestor of links’ 레코드의 ‘is ancestor of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘ancestor of is in’에 해당하는 경우에 참입니다. |
+| **DR-119 Is Ancestor of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-120 Is Ancestor of From is Parent of Links Count** | ‘is ancestor of links’ 레코드의 ‘is ancestor of from is parent of links count’ 값은 해당 ‘is ancestor of links’ 레코드에 연결된 ‘is parent of links’ 레코드의 개수입니다. |
+| **DR-121 Holds Directly** | 다음 중 하나 이상에 해당하는 경우(‘ancestor of stated here’ 플래그가 설정된 경우 또는 ‘is ancestor of from is parent of links count’ 값이 0보다 큰 경우), ‘is ancestor of links’ 레코드는 ‘holds directly’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-122 Is Ancestor of Reach Count** | ‘is ancestor of links’ 레코드의 ‘is ancestor of reach count’ 값은 해당 ‘is ancestor of links’ 레코드에 연결된 ‘vw is ancestor of links closure where holds directly’ 레코드의 개수입니다. |
+| **DR-123 Transitive is on** | ‘is ancestor of links’ 레코드의 ‘transitive is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-124 Is Ancestor of Holds** | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우 및 ‘is ancestor of reach count’ 값이 0보다 큰 경우)), ‘is ancestor of links’ 레코드는 ‘ancestor of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-125 Is Ancestor of is Concluded** | 다음 모두에 해당하는 경우(‘ancestor of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-126 Subject Label** | ‘is ancestor of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-127 Object Label** | ‘is ancestor of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-128 Is Ancestor of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-129 Conclusion Count** | ‘is ancestor of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘ancestor of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-130 Stated Count** | ‘is ancestor of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘ancestor of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-131 Name** | ‘is classmate of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is classmate of ”, 이어서 ‘object label’. |
+| **DR-132 Is Classmate of is in** | ‘is classmate of links’ 레코드의 ‘is classmate of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘classmate of is in’에 해당하는 경우에 참입니다. |
+| **DR-133 Is Classmate of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-134 Symmetric is on** | ‘is classmate of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-135 Is Classmate of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘classmate of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-136 Is Classmate of From is Classmate of Links Reversed Count** | ‘is classmate of links’ 레코드의 ‘is classmate of from is classmate of links reversed count’ 값은 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드의 개수입니다. |
+| **DR-137 Is Classmate of Holds** | 다음 중 하나 이상에 해당하는 경우(‘classmate of stated here’ 플래그가 설정된 경우 또는 ‘is classmate of from is classmate of links reversed count’ 값이 0보다 큰 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-138 Is Classmate of is Concluded** | 다음 모두에 해당하는 경우(‘classmate of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is classmate of links’ 레코드는 ‘classmate of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-139 Subject Label** | ‘is classmate of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-140 Object Label** | ‘is classmate of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-141 Is Classmate of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-142 Conclusion Count** | ‘is classmate of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-143 Stated Count** | ‘is classmate of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-144 Name** | ‘plays at link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ plays at ”, 이어서 ‘object label’. |
+| **DR-145 Plays At is in** | ‘plays at link’ 레코드의 ‘plays at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-146 Plays At Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘plays at is in’ 플래그가 설정된 경우), ‘plays at link’ 레코드는 ‘plays at holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-147 Plays At is Concluded** | 다음 모두에 해당하는 경우(‘plays at holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘plays at link’ 레코드는 ‘plays at is concluded’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-148 Subject Label** | ‘plays at link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-149 Object Label** | ‘plays at link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-150 Plays At is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘plays at is in’ 플래그가 설정된 경우), ‘plays at link’ 레코드는 ‘plays at is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-151 Conclusion Count** | ‘plays at link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘plays at is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-152 Stated Count** | ‘plays at link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘plays at is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-153 Name** | ‘teaches link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ teaches ”, 이어서 ‘object label’. |
+| **DR-154 Teaches is in** | ‘teaches link’ 레코드의 ‘teaches is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-155 Teaches Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘teaches is in’ 플래그가 설정된 경우), ‘teaches link’ 레코드는 ‘teaches holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-156 Teaches is Concluded** | 다음 모두에 해당하는 경우(‘teaches holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘teaches link’ 레코드는 ‘teaches is concluded’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-157 Subject Label** | ‘teaches link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-158 Object Label** | ‘teaches link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-159 Teaches is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘teaches is in’ 플래그가 설정된 경우), ‘teaches link’ 레코드는 ‘teaches is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-160 Conclusion Count** | ‘teaches link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘teaches is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-161 Stated Count** | ‘teaches link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘teaches is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-162 Attends Links Conclusion Count** | ‘reasoning’ 레코드의 ‘attends links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘attends links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-163 Attends Links Stated Count** | ‘reasoning’ 레코드의 ‘attends links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘attends links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-164 Individuals Conclusion Count** | ‘reasoning’ 레코드의 ‘individuals conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-165 Individuals Stated Count** | ‘reasoning’ 레코드의 ‘individuals stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘stated count’입니다. |
+| **DR-166 Is Ancestor of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is ancestor of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-167 Is Ancestor of Links Stated Count** | ‘reasoning’ 레코드의 ‘is ancestor of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-168 Is Classmate of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is classmate of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-169 Is Classmate of Links Stated Count** | ‘reasoning’ 레코드의 ‘is classmate of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-170 Is Friend of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is friend of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is friend of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-171 Is Friend of Links Stated Count** | ‘reasoning’ 레코드의 ‘is friend of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is friend of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-172 Is Grandparent of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is grandparent of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is grandparent of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-173 Is Grandparent of Links Stated Count** | ‘reasoning’ 레코드의 ‘is grandparent of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is grandparent of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-174 Is Parent of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is parent of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-175 Is Parent of Links Contradiction Count** | ‘reasoning’ 레코드의 ‘is parent of links contradiction count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘contradiction count’입니다. |
+| **DR-176 Is Parent of Links Stated Count** | ‘reasoning’ 레코드의 ‘is parent of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-177 Is Sibling of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is sibling of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-178 Is Sibling of Links Stated Count** | ‘reasoning’ 레코드의 ‘is sibling of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-179 Is Spouse of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is spouse of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-180 Is Spouse of Links Stated Count** | ‘reasoning’ 레코드의 ‘is spouse of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-181 Plays At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘plays at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-182 Plays At Links Stated Count** | ‘reasoning’ 레코드의 ‘plays at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-183 Teaches Links Conclusion Count** | ‘reasoning’ 레코드의 ‘teaches links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-184 Teaches Links Stated Count** | ‘reasoning’ 레코드의 ‘teaches links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-185 Count of Stated Facts** | ‘reasoning’ 레코드의 ‘count of stated facts’ 값은 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches links stated count’. |
+| **DR-186 Count of Conclusions** | ‘reasoning’ 레코드의 ‘count of conclusions’ 값은 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches links conclusion count’. |
+| **DR-187 Count of Contradictions** | ‘reasoning’ 레코드의 ‘count of contradictions’ 값은 같은 레코드의 ‘is parent of links contradiction count’ 값과 같습니다. |
+| **DR-188 Count of Violations** | ‘reasoning’ 레코드의 ‘count of violations’ 값은 다음과 같이 계산됩니다: 0. |
+| **DR-189 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
+| **DR-190 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-191 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-192 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-193 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-194 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-195 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-196 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-197 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-198 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-199 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-200 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
+| **DR-201 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-202 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-203 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-204 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
 
 ## 5 스키마 추적성
 
@@ -1006,11 +974,9 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsParentOfLinks.IsAncestorOfIsIn** | 조회 | `Lookup(Reasoning.IsAncestorOfIsIn via Reasoning)` |
 | **IsParentOfLinks.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
 | **IsParentOfLinks.IsAncestorOfHolds** | 수식 | `If(Or(And(IsStated, IsAncestorOfIsIn, IsParentOfIsIn, SubpropertyIsOn, Subject <> Object), And(IsStatedAsInverse, IsAncestorOfIsIn, IsChildOfIsIn, IsParentOfIsIn, InverseIsOn, SubpropertyIsOn, Subject <> Object)), True())` |
-| **IsParentOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsParentOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
 | **IsParentOfLinks.IsChildOfIsConcludedReversed** | 수식 | `If(And(IsChildOfHoldsReversed, Not(IsStatedAsInverse)), True())` |
 | **IsParentOfLinks.IsParentOfIsConcluded** | 수식 | `If(And(IsParentOfHolds, Not(IsStated)), True())` |
-| **IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount** | 집계 | `Count(IsSpouseOfLinks via PairKey)` |
+| **IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount** | 집계 | `Count(IsSpouseOfLinks via Subject)` |
 | **IsParentOfLinks.DisjointIsOn** | 조회 | `Lookup(Reasoning.DisjointIsOn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfClashesIsSpouseOf** | 수식 | `If(And(DisjointIsOn, IsParentOfHolds, IsParentOfMeetsIsSpouseOfCount > 0), True())` |
 | **IsParentOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
@@ -1025,9 +991,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsSpouseOfLinks.IsSpouseOfStatedHere** | 수식 | `If(And(IsStated, IsSpouseOfIsIn), True())` |
 | **IsSpouseOfLinks.SymmetricIsOn** | 조회 | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsSpouseOfLinks.IsSpouseOfHoldsReversed** | 수식 | `If(And(IsStated, IsSpouseOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsSpouseOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsSpouseOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
-| **IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount** | 집계 | `Count(IsSpouseOfLinks via ReversePairKey)` |
+| **IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount** | 집계 | `Count(IsSpouseOfLinks via Object)` |
 | **IsSpouseOfLinks.IsSpouseOfHolds** | 수식 | `If(Or(IsSpouseOfStatedHere, IsSpouseOfFromIsSpouseOfLinksReversedCount > 0), True())` |
 | **IsSpouseOfLinks.IsSpouseOfIsConcluded** | 수식 | `If(And(IsSpouseOfHolds, Not(IsStated)), True())` |
 | **IsSpouseOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
@@ -1051,9 +1015,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsFriendOfLinks.IsFriendOfStatedHere** | 수식 | `If(And(IsStated, IsFriendOfIsIn), True())` |
 | **IsFriendOfLinks.SymmetricIsOn** | 조회 | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsFriendOfLinks.IsFriendOfHoldsReversed** | 수식 | `If(And(IsStated, IsFriendOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsFriendOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsFriendOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
-| **IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount** | 집계 | `Count(IsFriendOfLinks via ReversePairKey)` |
+| **IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount** | 집계 | `Count(IsFriendOfLinks via Object)` |
 | **IsFriendOfLinks.IsFriendOfHolds** | 수식 | `If(Or(IsFriendOfStatedHere, IsFriendOfFromIsFriendOfLinksReversedCount > 0), True())` |
 | **IsFriendOfLinks.IsFriendOfIsConcluded** | 수식 | `If(And(IsFriendOfHolds, Not(IsStated)), True())` |
 | **IsFriendOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
@@ -1064,9 +1026,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsGrandparentOfLinks.Name** | 수식 | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | 조회 | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | 수식 | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
-| **IsGrandparentOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsGrandparentOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
-| **IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount** | 집계 | `Count(IsGrandparentOfPaths via PairKey)` |
+| **IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount** | 집계 | `Count(IsGrandparentOfPaths via PathStart)` |
 | **IsGrandparentOfLinks.IsGrandparentOfHolds** | 수식 | `If(Or(IsGrandparentOfStatedHere, IsGrandparentOfFromIsGrandparentOfPathsCount > 0), True())` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsConcluded** | 수식 | `If(And(IsGrandparentOfHolds, Not(IsStated)), True())` |
 | **IsGrandparentOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
@@ -1079,9 +1039,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsSiblingOfLinks.IsSiblingOfStatedHere** | 수식 | `If(And(IsStated, IsSiblingOfIsIn), True())` |
 | **IsSiblingOfLinks.SymmetricIsOn** | 조회 | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsSiblingOfLinks.IsSiblingOfHoldsReversed** | 수식 | `If(And(IsStated, IsSiblingOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsSiblingOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsSiblingOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
-| **IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount** | 집계 | `Count(IsSiblingOfLinks via ReversePairKey)` |
+| **IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount** | 집계 | `Count(IsSiblingOfLinks via Object)` |
 | **IsSiblingOfLinks.IsSiblingOfHolds** | 수식 | `If(Or(IsSiblingOfStatedHere, IsSiblingOfFromIsSiblingOfLinksReversedCount > 0), True())` |
 | **IsSiblingOfLinks.IsSiblingOfIsConcluded** | 수식 | `If(And(IsSiblingOfHolds, Not(IsStated)), True())` |
 | **IsSiblingOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
@@ -1092,9 +1050,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsAncestorOfLinks.Name** | 수식 | `Concat(SubjectLabel, " is ancestor of ", ObjectLabel)` |
 | **IsAncestorOfLinks.IsAncestorOfIsIn** | 조회 | `Lookup(Reasoning.IsAncestorOfIsIn via Reasoning)` |
 | **IsAncestorOfLinks.IsAncestorOfStatedHere** | 수식 | `If(And(IsStated, IsAncestorOfIsIn), True())` |
-| **IsAncestorOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsAncestorOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
-| **IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount** | 집계 | `Count(IsParentOfLinks via PairKey)` |
+| **IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount** | 집계 | `Count(IsParentOfLinks via Subject)` |
 | **IsAncestorOfLinks.HoldsDirectly** | 수식 | `If(Or(IsAncestorOfStatedHere, IsAncestorOfFromIsParentOfLinksCount > 0), True())` |
 | **IsAncestorOfLinks.IsAncestorOfReachCount** | 집계 | `Count(vw_is_ancestor_of_links_closure_where_holds_directly via FromId)` |
 | **IsAncestorOfLinks.TransitiveIsOn** | 조회 | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
@@ -1110,9 +1066,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | 수식 | `If(And(IsStated, IsClassmateOfIsIn), True())` |
 | **IsClassmateOfLinks.SymmetricIsOn** | 조회 | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfHoldsReversed** | 수식 | `If(And(IsStated, IsClassmateOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsClassmateOfLinks.PairKey** | 수식 | `Concat(Subject, "\|", Object)` |
-| **IsClassmateOfLinks.ReversePairKey** | 수식 | `Concat(Object, "\|", Subject)` |
-| **IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount** | 집계 | `Count(IsClassmateOfLinks via ReversePairKey)` |
+| **IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount** | 집계 | `Count(IsClassmateOfLinks via Object)` |
 | **IsClassmateOfLinks.IsClassmateOfHolds** | 수식 | `If(Or(IsClassmateOfStatedHere, IsClassmateOfFromIsClassmateOfLinksReversedCount > 0), True())` |
 | **IsClassmateOfLinks.IsClassmateOfIsConcluded** | 수식 | `If(And(IsClassmateOfHolds, Not(IsStated)), True())` |
 | **IsClassmateOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
@@ -1178,8 +1132,6 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsGrandparentOfPaths.Holds** | 수식 | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **IsGrandparentOfPaths.IsGrandparentOfIsIn** | 조회 | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfPaths.IsGrandparentOfHolds** | 수식 | `If(And(Holds, IsGrandparentOfIsIn), True())` |
-| **IsGrandparentOfPaths.PairKey** | 수식 | `Concat(PathStart, "\|", PathEnd)` |
-| **IsGrandparentOfPaths.ReversePairKey** | 수식 | `Concat(PathEnd, "\|", PathStart)` |
 | **IsGrandparentOfPaths.PathStartLabel** | 조회 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | 조회 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | 조회 | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |

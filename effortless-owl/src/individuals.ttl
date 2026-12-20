@@ -28268,6 +28268,7 @@ effortless-towns:isParentOf a effortless-towns:Properties ;
     effortless-towns:pickGroup "family" ;
     effortless-towns:lineage "above" ;
     effortless-towns:domainClass effortless-towns:Person ;
+    effortless-towns:rangeClass effortless-towns:Person ;
     effortless-towns:sortOrder 1 .
 
 effortless-towns:isChildOf a effortless-towns:Properties ;

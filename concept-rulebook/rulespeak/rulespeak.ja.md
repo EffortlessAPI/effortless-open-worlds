@@ -302,7 +302,6 @@ _ƒ は計算列を示します。_
 - **teacher**は**thing**をちょうど 1 件参照します
 - **bandstand**は**thing**をちょうど 1 件参照します
 - **is parent of**は**person**をちょうど 1 件参照します
-- **is parent of**は**thing**をちょうど 1 件参照します
 - **is child of**は**thing**をちょうど 1 件参照します
 - **is spouse of**は**person**をちょうど 1 件参照します
 - **is spouse of**は**thing**をちょうど 1 件参照します
@@ -343,7 +342,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - bandstandは「thing」をちょうど 1 件参照し**なければなりません**。
 - bandstandは 「Asserted」であるかどうかを記録し**なければなりません**。
 - is parent ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
-- is parent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is parent ofは、objectとして「person」をちょうど 1 件参照し**なければなりません**。
 - is child ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is child ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is spouse ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。

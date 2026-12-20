@@ -141,7 +141,7 @@
     "schema": [
       {"name": "isParentOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
-      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
+      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Person"}
     ],
     "data": [
       {"isParentOfId": "Otto|isParentOf|Martin", "Subject": "Otto", "Object": "Martin"},

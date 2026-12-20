@@ -664,7 +664,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "Person"
       }
     ],
     "data": [

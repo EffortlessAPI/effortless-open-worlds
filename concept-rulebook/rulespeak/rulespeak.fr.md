@@ -303,7 +303,6 @@ _ƒ signale une colonne calculée._
 - un **teacher** référence exactement un **thing**
 - un **bandstand** référence exactement un **thing**
 - un **is parent of** référence exactement un **person**
-- un **is parent of** référence exactement un **thing**
 - un **is child of** référence exactement un **thing**
 - un **is spouse of** référence exactement un **person**
 - un **is spouse of** référence exactement un **thing**
@@ -344,7 +343,7 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un bandstand **doit** référencer exactement un thing.
 - Un bandstand **doit** consigner si il est asserted.
 - Un is parent of **doit** référencer exactement un person comme son subject.
-- Un is parent of **doit** référencer exactement un thing comme son object.
+- Un is parent of **doit** référencer exactement un person comme son object.
 - Un is child of **doit** référencer exactement un thing comme son subject.
 - Un is child of **doit** référencer exactement un thing comme son object.
 - Un is spouse of **doit** référencer exactement un person comme son subject.

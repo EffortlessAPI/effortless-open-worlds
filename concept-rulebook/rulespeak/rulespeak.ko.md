@@ -302,7 +302,6 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **teacher** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **bandstand** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is parent of** 레코드는 **person** 레코드를 정확히 하나 참조합니다
-- **is parent of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is child of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is spouse of** 레코드는 **person** 레코드를 정확히 하나 참조합니다
 - **is spouse of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
@@ -343,7 +342,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘bandstand’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘bandstand’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘is parent of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is child of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is child of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is spouse of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.

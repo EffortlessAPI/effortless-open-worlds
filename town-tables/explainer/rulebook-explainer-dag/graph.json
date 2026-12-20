@@ -192,7 +192,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many attends facts hold with this individual as their object.",
-        "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"
+        "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "DomainRangeIsOn",
@@ -200,7 +201,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes.",
-        "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSchoolByDomain",
@@ -225,7 +227,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many attends facts hold with this individual as their subject.",
-        "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"
+        "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsStudentByDomain",
@@ -250,7 +253,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The setting BigSchoolMinSize, from the one row of Reasoning.",
-        "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "BigSchoolCount",
@@ -258,7 +262,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many attends facts to it whose other end is a Student hold: what BigSchool is defined by.",
-        "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{SubjectIsStudent}}, TRUE())"
+        "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{SubjectIsStudent}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsBigSchool",
@@ -275,7 +280,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.",
-        "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{ObjectIsBigSchool}}, TRUE())"
+        "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{ObjectIsBigSchool}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsBigSchoolStudent",
@@ -292,7 +298,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.",
-        "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsBuildingBySubclass",
@@ -317,7 +324,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.",
-        "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"
+        "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsEmptyBuilding",
@@ -334,7 +342,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many isParentOf facts hold with this individual as their subject.",
-        "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())"
+        "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfAsSubjectCount",
@@ -342,7 +351,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many isSiblingOf facts hold with this individual as their subject.",
-        "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())"
+        "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfAsSubjectCount",
@@ -350,7 +360,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many isSpouseOf facts hold with this individual as their subject.",
-        "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())"
+        "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsPersonByDomain",
@@ -687,7 +698,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isChildOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsChildOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsChildOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsParentOfIsIn",
@@ -695,7 +707,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isParentOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsParentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsParentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "InverseIsOn",
@@ -703,7 +716,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Inverse: a fact of a property is the fact of its inverse read the other way.",
-        "formula": "=INDEX(Reasoning!{{InverseIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{InverseIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsChildOfHoldsReversed",
@@ -729,7 +743,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isAncestorOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "SubpropertyIsOn",
@@ -737,7 +752,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.",
-        "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfHolds",
@@ -746,22 +762,6 @@
         "nullable": true,
         "Description": "TRUE when this row makes isAncestorOf true from Subject to Object: stated, or concluded by the rules inverse, subproperty.",
         "formula": "=IF(OR(AND({{IsStated}}, {{IsAncestorOfIsIn}}, {{IsParentOfIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), AND({{IsStatedAsInverse}}, {{IsAncestorOfIsIn}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}})), TRUE())"
-      },
-      {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
       },
       {
         "name": "IsChildOfIsConcludedReversed",
@@ -787,7 +787,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads.",
-        "formula": "=COUNTIFS(IsSpouseOfLinks!{{PairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())"
+        "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, {{Subject}}, IsSpouseOfLinks!{{Object}}, {{Object}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "DisjointIsOn",
@@ -795,7 +796,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.",
-        "formula": "=INDEX(Reasoning!{{DisjointIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{DisjointIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsParentOfClashesIsSpouseOf",
@@ -811,7 +813,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -819,7 +822,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsChildOfIsStatedAndIn",
@@ -948,7 +952,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isSpouseOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfStatedHere",
@@ -964,7 +969,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
-        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfHoldsReversed",
@@ -975,28 +981,13 @@
         "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
         "name": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsSpouseOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())"
+        "formula": "=COUNTIFS(IsSpouseOfLinks!{{Object}}, {{Subject}}, IsSpouseOfLinks!{{Subject}}, {{Object}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfHolds",
@@ -1022,7 +1013,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -1030,7 +1022,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfIsStatedAndIn",
@@ -1125,7 +1118,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether attends is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{AttendsIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{AttendsIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "AttendsHolds",
@@ -1142,7 +1136,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the individual at Subject is a Student.",
-        "formula": "=INDEX(Individuals!{{IsStudent}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{IsStudent}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectIsBigSchool",
@@ -1150,7 +1145,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the individual at Object is a BigSchool.",
-        "formula": "=INDEX(Individuals!{{IsBigSchool}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{IsBigSchool}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "AttendsIsConcluded",
@@ -1167,7 +1163,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -1175,7 +1172,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "AttendsIsStatedAndIn",
@@ -1284,7 +1282,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isFriendOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsFriendOfStatedHere",
@@ -1300,7 +1299,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
-        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsFriendOfHoldsReversed",
@@ -1311,28 +1311,13 @@
         "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
         "name": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsFriendOfLinks!{{ReversePairKey}}, {{PairKey}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())"
+        "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, {{Subject}}, IsFriendOfLinks!{{Subject}}, {{Object}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsFriendOfHolds",
@@ -1358,7 +1343,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -1366,7 +1352,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsFriendOfIsStatedAndIn",
@@ -1489,7 +1476,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isGrandparentOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfStatedHere",
@@ -1500,28 +1488,13 @@
         "formula": "=IF(AND({{IsStated}}, {{IsGrandparentOfIsIn}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
         "name": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsGrandparentOfPaths!{{PairKey}}, {{PairKey}}, IsGrandparentOfPaths!{{IsGrandparentOfHolds}}, TRUE())"
+        "formula": "=COUNTIFS(IsGrandparentOfPaths!{{PathStart}}, {{Subject}}, IsGrandparentOfPaths!{{PathEnd}}, {{Object}}, IsGrandparentOfPaths!{{IsGrandparentOfHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfHolds",
@@ -1547,7 +1520,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -1555,7 +1529,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfIsStatedAndIn",
@@ -1643,7 +1618,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isSiblingOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsSiblingOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsSiblingOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfStatedHere",
@@ -1659,7 +1635,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
-        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfHoldsReversed",
@@ -1670,28 +1647,13 @@
         "formula": "=IF(AND({{IsStated}}, {{IsSiblingOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
         "name": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsSiblingOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSiblingOfLinks!{{IsSiblingOfHoldsReversed}}, TRUE())"
+        "formula": "=COUNTIFS(IsSiblingOfLinks!{{Object}}, {{Subject}}, IsSiblingOfLinks!{{Subject}}, {{Object}}, IsSiblingOfLinks!{{IsSiblingOfHoldsReversed}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfHolds",
@@ -1717,7 +1679,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -1725,7 +1688,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfIsStatedAndIn",
@@ -1820,7 +1784,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isAncestorOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfStatedHere",
@@ -1831,28 +1796,13 @@
         "formula": "=IF(AND({{IsStated}}, {{IsAncestorOfIsIn}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
         "name": "IsAncestorOfFromIsParentOfLinksCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsParentOfLinks!{{PairKey}}, {{PairKey}}, IsParentOfLinks!{{IsAncestorOfHolds}}, TRUE())"
+        "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, {{Subject}}, IsParentOfLinks!{{Object}}, {{Object}}, IsParentOfLinks!{{IsAncestorOfHolds}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "HoldsDirectly",
@@ -1880,7 +1830,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "1 when the closure of isAncestorOf joins this row's two ends, by any number of links.",
-        "formula": "=COUNTIFS(vw_is_ancestor_of_links_closure_where_holds_directly!{{FromId}}, {{Subject}}, vw_is_ancestor_of_links_closure_where_holds_directly!{{ToId}}, {{Object}})"
+        "formula": "=COUNTIFS(vw_is_ancestor_of_links_closure_where_holds_directly!{{FromId}}, {{Subject}}, vw_is_ancestor_of_links_closure_where_holds_directly!{{ToId}}, {{Object}})",
+        "Cache": true
       },
       {
         "name": "TransitiveIsOn",
@@ -1888,7 +1839,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.",
-        "formula": "=INDEX(Reasoning!{{TransitiveIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{TransitiveIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfHolds",
@@ -1914,7 +1866,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -1922,7 +1875,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfIsStatedAndIn",
@@ -2038,7 +1992,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isClassmateOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsClassmateOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsClassmateOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfStatedHere",
@@ -2054,7 +2009,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
-        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfHoldsReversed",
@@ -2065,28 +2021,13 @@
         "formula": "=IF(AND({{IsStated}}, {{IsClassmateOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"
-      },
-      {
         "name": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
         "Description": "How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsClassmateOfLinks!{{ReversePairKey}}, {{PairKey}}, IsClassmateOfLinks!{{IsClassmateOfHoldsReversed}}, TRUE())"
+        "formula": "=COUNTIFS(IsClassmateOfLinks!{{Object}}, {{Subject}}, IsClassmateOfLinks!{{Subject}}, {{Object}}, IsClassmateOfLinks!{{IsClassmateOfHoldsReversed}}, TRUE())",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfHolds",
@@ -2112,7 +2053,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -2120,7 +2062,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfIsStatedAndIn",
@@ -2200,7 +2143,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether playsAt is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{PlaysAtIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{PlaysAtIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "PlaysAtHolds",
@@ -2226,7 +2170,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -2234,7 +2179,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "PlaysAtIsStatedAndIn",
@@ -2314,7 +2260,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether teaches is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{TeachesIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{TeachesIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "TeachesHolds",
@@ -2340,7 +2287,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "ObjectLabel",
@@ -2348,7 +2296,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
       },
       {
         "name": "TeachesIsStatedAndIn",
@@ -3635,60 +3584,6 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "IsSpouseOfLinks.PairKey",
-        "ERBTable": "IsSpouseOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsSpouseOfLinks.ReversePairKey",
-        "ERBTable": "IsSpouseOfLinks",
-        "FieldName": "ReversePairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
         "ERBFieldId": "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "ERBTable": "IsSpouseOfLinks",
         "FieldName": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
@@ -3854,60 +3749,6 @@
         "ERBFieldId": "IsSiblingOfLinks.IsSiblingOfHoldsReversed",
         "ERBTable": "IsSiblingOfLinks",
         "FieldName": "IsSiblingOfHoldsReversed",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsSiblingOfLinks.PairKey",
-        "ERBTable": "IsSiblingOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsSiblingOfLinks.ReversePairKey",
-        "ERBTable": "IsSiblingOfLinks",
-        "FieldName": "ReversePairKey",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -4121,60 +3962,6 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "IsFriendOfLinks.PairKey",
-        "ERBTable": "IsFriendOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsFriendOfLinks.ReversePairKey",
-        "ERBTable": "IsFriendOfLinks",
-        "FieldName": "ReversePairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
         "ERBFieldId": "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount",
         "ERBTable": "IsFriendOfLinks",
         "FieldName": "IsFriendOfFromIsFriendOfLinksReversedCount",
@@ -4340,60 +4127,6 @@
         "ERBFieldId": "IsClassmateOfLinks.IsClassmateOfHoldsReversed",
         "ERBTable": "IsClassmateOfLinks",
         "FieldName": "IsClassmateOfHoldsReversed",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsClassmateOfLinks.PairKey",
-        "ERBTable": "IsClassmateOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsClassmateOfLinks.ReversePairKey",
-        "ERBTable": "IsClassmateOfLinks",
-        "FieldName": "ReversePairKey",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -4715,60 +4448,6 @@
         "OnClass": null
       },
       {
-        "ERBFieldId": "IsGrandparentOfLinks.PairKey",
-        "ERBTable": "IsGrandparentOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsGrandparentOfLinks.ReversePairKey",
-        "ERBTable": "IsGrandparentOfLinks",
-        "FieldName": "ReversePairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
         "ERBFieldId": "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount",
         "ERBTable": "IsGrandparentOfLinks",
         "FieldName": "IsGrandparentOfFromIsGrandparentOfPathsCount",
@@ -4961,114 +4640,6 @@
         "ERBFieldId": "IsParentOfLinks.IsAncestorOfHolds",
         "ERBTable": "IsParentOfLinks",
         "FieldName": "IsAncestorOfHolds",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsAncestorOfLinks.PairKey",
-        "ERBTable": "IsAncestorOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsAncestorOfLinks.ReversePairKey",
-        "ERBTable": "IsAncestorOfLinks",
-        "FieldName": "ReversePairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsParentOfLinks.PairKey",
-        "ERBTable": "IsParentOfLinks",
-        "FieldName": "PairKey",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsParentOfLinks.ReversePairKey",
-        "ERBTable": "IsParentOfLinks",
-        "FieldName": "ReversePairKey",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -8779,7 +8350,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of AttendsLinks.",
-        "formula": "=SUMIFS(AttendsLinks!{{ConclusionCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(AttendsLinks!{{ConclusionCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "AttendsLinksStatedCount",
@@ -8787,7 +8359,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of AttendsLinks.",
-        "formula": "=SUMIFS(AttendsLinks!{{StatedCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(AttendsLinks!{{StatedCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IndividualsConclusionCount",
@@ -8795,7 +8368,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of Individuals.",
-        "formula": "=SUMIFS(Individuals!{{ConclusionCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(Individuals!{{ConclusionCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IndividualsStatedCount",
@@ -8803,7 +8377,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of Individuals.",
-        "formula": "=SUMIFS(Individuals!{{StatedCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(Individuals!{{StatedCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfLinksConclusionCount",
@@ -8811,7 +8386,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsAncestorOfLinks.",
-        "formula": "=SUMIFS(IsAncestorOfLinks!{{ConclusionCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsAncestorOfLinks!{{ConclusionCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsAncestorOfLinksStatedCount",
@@ -8819,7 +8395,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsAncestorOfLinks.",
-        "formula": "=SUMIFS(IsAncestorOfLinks!{{StatedCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsAncestorOfLinks!{{StatedCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfLinksConclusionCount",
@@ -8827,7 +8404,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsClassmateOfLinks.",
-        "formula": "=SUMIFS(IsClassmateOfLinks!{{ConclusionCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsClassmateOfLinks!{{ConclusionCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsClassmateOfLinksStatedCount",
@@ -8835,7 +8413,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsClassmateOfLinks.",
-        "formula": "=SUMIFS(IsClassmateOfLinks!{{StatedCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsClassmateOfLinks!{{StatedCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsFriendOfLinksConclusionCount",
@@ -8843,7 +8422,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsFriendOfLinks.",
-        "formula": "=SUMIFS(IsFriendOfLinks!{{ConclusionCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsFriendOfLinks!{{ConclusionCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsFriendOfLinksStatedCount",
@@ -8851,7 +8431,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsFriendOfLinks.",
-        "formula": "=SUMIFS(IsFriendOfLinks!{{StatedCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsFriendOfLinks!{{StatedCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfLinksConclusionCount",
@@ -8859,7 +8440,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsGrandparentOfLinks.",
-        "formula": "=SUMIFS(IsGrandparentOfLinks!{{ConclusionCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsGrandparentOfLinks!{{ConclusionCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfLinksStatedCount",
@@ -8867,7 +8449,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsGrandparentOfLinks.",
-        "formula": "=SUMIFS(IsGrandparentOfLinks!{{StatedCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsGrandparentOfLinks!{{StatedCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsParentOfLinksConclusionCount",
@@ -8875,7 +8458,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsParentOfLinks.",
-        "formula": "=SUMIFS(IsParentOfLinks!{{ConclusionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsParentOfLinks!{{ConclusionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsParentOfLinksContradictionCount",
@@ -8883,7 +8467,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many contradictions this row shows, over every row of IsParentOfLinks.",
-        "formula": "=SUMIFS(IsParentOfLinks!{{ContradictionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsParentOfLinks!{{ContradictionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsParentOfLinksStatedCount",
@@ -8891,7 +8476,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsParentOfLinks.",
-        "formula": "=SUMIFS(IsParentOfLinks!{{StatedCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsParentOfLinks!{{StatedCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfLinksConclusionCount",
@@ -8899,7 +8485,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsSiblingOfLinks.",
-        "formula": "=SUMIFS(IsSiblingOfLinks!{{ConclusionCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsSiblingOfLinks!{{ConclusionCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsSiblingOfLinksStatedCount",
@@ -8907,7 +8494,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsSiblingOfLinks.",
-        "formula": "=SUMIFS(IsSiblingOfLinks!{{StatedCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsSiblingOfLinks!{{StatedCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfLinksConclusionCount",
@@ -8915,7 +8503,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of IsSpouseOfLinks.",
-        "formula": "=SUMIFS(IsSpouseOfLinks!{{ConclusionCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsSpouseOfLinks!{{ConclusionCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "IsSpouseOfLinksStatedCount",
@@ -8923,7 +8512,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of IsSpouseOfLinks.",
-        "formula": "=SUMIFS(IsSpouseOfLinks!{{StatedCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(IsSpouseOfLinks!{{StatedCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "PlaysAtLinksConclusionCount",
@@ -8931,7 +8521,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of PlaysAtLinks.",
-        "formula": "=SUMIFS(PlaysAtLinks!{{ConclusionCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(PlaysAtLinks!{{ConclusionCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "PlaysAtLinksStatedCount",
@@ -8939,7 +8530,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of PlaysAtLinks.",
-        "formula": "=SUMIFS(PlaysAtLinks!{{StatedCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(PlaysAtLinks!{{StatedCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "TeachesLinksConclusionCount",
@@ -8947,7 +8539,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many conclusions are counted on this row, over every row of TeachesLinks.",
-        "formula": "=SUMIFS(TeachesLinks!{{ConclusionCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(TeachesLinks!{{ConclusionCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "TeachesLinksStatedCount",
@@ -8955,7 +8548,8 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "How many facts this row states, over every row of TeachesLinks.",
-        "formula": "=SUMIFS(TeachesLinks!{{StatedCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+        "formula": "=SUMIFS(TeachesLinks!{{StatedCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})",
+        "Cache": true
       },
       {
         "name": "CountOfStatedFacts",
@@ -9064,7 +8658,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Where the path begins: who the isParentOf fact is said of.",
-        "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "Middle",
@@ -9072,7 +8667,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Where the isParentOf fact ends.",
-        "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "LowerStart",
@@ -9080,7 +8676,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Where the isParentOf fact begins.",
-        "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "PathEnd",
@@ -9088,7 +8685,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Where the path ends: what the isParentOf fact links to.",
-        "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "UpperHolds",
@@ -9096,7 +8694,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the isParentOf fact holds.",
-        "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "LowerHolds",
@@ -9104,7 +8703,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the isParentOf fact holds.",
-        "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "Reasoning",
@@ -9128,7 +8728,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether the rule is switched on. Property chain: a property follows from one link then another.",
-        "formula": "=INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "Holds",
@@ -9144,7 +8745,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "Whether isGrandparentOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+        "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
       },
       {
         "name": "IsGrandparentOfHolds",
@@ -9155,28 +8757,13 @@
         "formula": "=IF(AND({{Holds}}, {{IsGrandparentOfIsIn}}), TRUE())"
       },
       {
-        "name": "PairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends, as one value other rows are matched on.",
-        "formula": "=CONCAT({{PathStart}}, \"|\", {{PathEnd}})"
-      },
-      {
-        "name": "ReversePairKey",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row's two ends the other way round.",
-        "formula": "=CONCAT({{PathEnd}}, \"|\", {{PathStart}})"
-      },
-      {
         "name": "PathStartLabel",
         "datatype": "string",
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the path begins at.",
-        "formula": "=INDEX(IsParentOfLinks!{{SubjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{SubjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "MiddleLabel",
@@ -9184,7 +8771,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the path passes through.",
-        "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       },
       {
         "name": "PathEndLabel",
@@ -9192,7 +8780,8 @@
         "type": "lookup",
         "nullable": true,
         "Description": "The name of the individual the path ends at.",
-        "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"
+        "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))",
+        "Cache": true
       }
     ],
     "data": [

@@ -91,11 +91,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Ancestor of is in | Wahr, wenn der zugehörige Reasoning des Is Parent of Links ist ein Ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
 | Subproperty is on | Wahr, wenn der zugehörige Reasoning des Is Parent of Links ist on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
 | Is Ancestor of Holds | Wahr, wenn mindestens eines des Folgenden gilt: alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Ancestor of is in“ gesetzt ist; das Kennzeichen „Is Parent of is in“ gesetzt ist; das Kennzeichen „Subproperty is on“ gesetzt ist; und der Subject nicht der Object ist oder alles Folgende gilt: das Kennzeichen „Is Stated As Inverse“ gesetzt ist; das Kennzeichen „Is Ancestor of is in“ gesetzt ist; das Kennzeichen „Is Child of is in“ gesetzt ist; das Kennzeichen „Is Parent of is in“ gesetzt ist; das Kennzeichen „Inverse is on“ gesetzt ist; das Kennzeichen „Subproperty is on“ gesetzt ist; und der Subject nicht der Object ist. | _TRUE when this row makes isAncestorOf true from Subject to Object: stated, or concluded by the rules inverse, subproperty._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
 | Is Child of is Concluded Reversed | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Child of Holds Reversed“ gesetzt ist und das Kennzeichen „Is Stated As Inverse“ nicht gesetzt ist. | _TRUE when isChildOf holds on this row and nobody stated it: a conclusion._ |
 | Is Parent of is Concluded | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Parent of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. | _TRUE when isParentOf holds on this row and nobody stated it: a conclusion._ |
-| Is Parent of Meets is Spouse of Count | Die Anzahl der Is Spouse of Links des Is Parent of Links, die spouse of holds sind. | _How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads._ |
+| Is Parent of Meets is Spouse of Count | Die Anzahl der mit dem Is Parent of Links verbundenen Is Spouse of Links. | _How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads._ |
 | Disjoint is on | Wahr, wenn der zugehörige Reasoning des Is Parent of Links ist on. | _Whether the rule is switched on. Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Is Parent of Clashes is Spouse of | Wahr, wenn alles Folgende gilt: das Kennzeichen „Disjoint is on“ gesetzt ist; das Kennzeichen „Is Parent of Holds“ gesetzt ist; und der Is Parent of Meets is Spouse of Count größer ist als 0. | _TRUE when isParentOf and isSpouseOf, which are disjoint, both hold between this row's two ends, and the Disjoint rule is on: a contradiction._ |
 | Subject Label | Der Name des zugehörigen Subject des Is Parent of Links. | _The name of the individual the row begins at._ |
@@ -109,11 +107,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Is Stated | Is Stated As Inverse | Is Child of is in ƒ | Is Parent of is in ƒ | Inverse is on ƒ | Is Child of Holds Reversed ƒ | Is Parent of Holds ƒ | Is Ancestor of is in ƒ | Subproperty is on ƒ | Is Ancestor of Holds ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Child of is Concluded Reversed ƒ | Is Parent of is Concluded ƒ | Is Parent of Meets is Spouse of Count ƒ | Disjoint is on ƒ | Is Parent of Clashes is Spouse of ƒ | Subject Label ƒ | Object Label ƒ | Is Child of is Stated and in ƒ | Is Parent of is Stated and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is parent of Donny | true | false | true | true | true | true | true | false | true | — | Martin\|Donny | Donny\|Martin | true | — | 0 | true | — | Martin | Donny | false | true | 1 | 0 | 1 |
-| Ms. Carter is parent of Cleo | true | false | true | true | true | true | true | false | true | — | MsCarter\|Cleo | Cleo\|MsCarter | true | — | 0 | true | — | Ms. Carter | Cleo | false | true | 1 | 0 | 1 |
-| Ms. Carter is parent of Rory | true | false | true | true | true | true | true | false | true | — | MsCarter\|Rory | Rory\|MsCarter | true | — | 0 | true | — | Ms. Carter | Rory | false | true | 1 | 0 | 1 |
+| Name ƒ | Is Stated | Is Stated As Inverse | Is Child of is in ƒ | Is Parent of is in ƒ | Inverse is on ƒ | Is Child of Holds Reversed ƒ | Is Parent of Holds ƒ | Is Ancestor of is in ƒ | Subproperty is on ƒ | Is Ancestor of Holds ƒ | Is Child of is Concluded Reversed ƒ | Is Parent of is Concluded ƒ | Is Parent of Meets is Spouse of Count ƒ | Disjoint is on ƒ | Is Parent of Clashes is Spouse of ƒ | Subject Label ƒ | Object Label ƒ | Is Child of is Stated and in ƒ | Is Parent of is Stated and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is parent of Donny | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Martin | Donny | false | true | 1 | 0 | 1 |
+| Ms. Carter is parent of Cleo | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Ms. Carter | Cleo | false | true | 1 | 0 | 1 |
+| Ms. Carter is parent of Rory | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Ms. Carter | Rory | false | true | 1 | 0 | 1 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -131,9 +129,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Spouse of Stated Here | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist. | _TRUE when this row states isSpouseOf from Subject to Object._ |
 | Symmetric is on | Wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist on. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Spouse of Holds Reversed | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Spouse of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. | _TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
-| Is Spouse of From is Spouse of Links Reversed Count | Die Anzahl der Is Spouse of Links des Is Spouse of Links, die spouse of holds reversed sind. | _How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends._ |
+| Is Spouse of From is Spouse of Links Reversed Count | Die Anzahl der mit dem Is Spouse of Links verbundenen Is Spouse of Links. | _How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends._ |
 | Is Spouse of Holds | Wahr, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist oder der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0. | _TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Spouse of is Concluded | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Spouse of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. | _TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | Der Name des zugehörigen Subject des Is Spouse of Links. | _The name of the individual the row begins at._ |
@@ -145,10 +141,10 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Is Stated | Is Spouse of is in ƒ | Is Spouse of Stated Here ƒ | Symmetric is on ƒ | Is Spouse of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Spouse of From is Spouse of Links Reversed Count ƒ | Is Spouse of Holds ƒ | Is Spouse of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is spouse of Clara | true | true | true | true | true | Martin\|Clara | Clara\|Martin | 0 | true | — | Martin | Clara | true | 0 | 1 |
-| Clara is spouse of Martin | false | true | — | true | — | Clara\|Martin | Martin\|Clara | 1 | true | true | Clara | Martin | false | 1 | 0 |
+| Name ƒ | Is Stated | Is Spouse of is in ƒ | Is Spouse of Stated Here ƒ | Symmetric is on ƒ | Is Spouse of Holds Reversed ƒ | Is Spouse of From is Spouse of Links Reversed Count ƒ | Is Spouse of Holds ƒ | Is Spouse of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is spouse of Clara | true | true | true | true | true | 0 | true | — | Martin | Clara | true | 0 | 1 |
+| Clara is spouse of Martin | false | true | — | true | — | 1 | true | true | Clara | Martin | false | 1 | 0 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -198,9 +194,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Friend of Stated Here | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist. | _TRUE when this row states isFriendOf from Subject to Object._ |
 | Symmetric is on | Wahr, wenn der zugehörige Reasoning des Is Friend of Links ist on. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Friend of Holds Reversed | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Friend of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. | _TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
-| Is Friend of From is Friend of Links Reversed Count | Die Anzahl der Is Friend of Links des Is Friend of Links, die friend of holds reversed sind. | _How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends._ |
+| Is Friend of From is Friend of Links Reversed Count | Die Anzahl der mit dem Is Friend of Links verbundenen Is Friend of Links. | _How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends._ |
 | Is Friend of Holds | Wahr, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Friend of Stated Here“ gesetzt ist oder der Is Friend of From is Friend of Links Reversed Count größer ist als 0. | _TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Friend of is Concluded | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Friend of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. | _TRUE when isFriendOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | Der Name des zugehörigen Subject des Is Friend of Links. | _The name of the individual the row begins at._ |
@@ -212,11 +206,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Is Stated | Is Friend of is in ƒ | Is Friend of Stated Here ƒ | Symmetric is on ƒ | Is Friend of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Friend of From is Friend of Links Reversed Count ƒ | Is Friend of Holds ƒ | Is Friend of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Friend of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is friend of Rory | true | true | true | true | true | Cleo\|Rory | Rory\|Cleo | 0 | true | — | Cleo | Rory | true | 0 | 1 |
-| Donny is friend of Cleo | true | true | true | true | true | Donny\|Cleo | Cleo\|Donny | 0 | true | — | Donny | Cleo | true | 0 | 1 |
-| Donny is friend of Dax | true | true | true | true | true | Donny\|Dax | Dax\|Donny | 0 | true | — | Donny | Dax | true | 0 | 1 |
+| Name ƒ | Is Stated | Is Friend of is in ƒ | Is Friend of Stated Here ƒ | Symmetric is on ƒ | Is Friend of Holds Reversed ƒ | Is Friend of From is Friend of Links Reversed Count ƒ | Is Friend of Holds ƒ | Is Friend of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Friend of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo is friend of Rory | true | true | true | true | true | 0 | true | — | Cleo | Rory | true | 0 | 1 |
+| Donny is friend of Cleo | true | true | true | true | true | 0 | true | — | Donny | Cleo | true | 0 | 1 |
+| Donny is friend of Dax | true | true | true | true | true | 0 | true | — | Donny | Dax | true | 0 | 1 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -232,9 +226,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Reasoning | Ein definiertes Attribut. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | Wahr, wenn der zugehörige Reasoning des Is Grandparent of Links ist ein Grandparent of is in. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
-| Is Grandparent of From is Grandparent of Paths Count | Die Anzahl der Is Grandparent of Paths des Is Grandparent of Links, die grandparent of holds sind. | _How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends._ |
+| Is Grandparent of From is Grandparent of Paths Count | Die Anzahl der mit dem Is Grandparent of Links verbundenen Is Grandparent of Paths. | _How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends._ |
 | Is Grandparent of Holds | Wahr, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Grandparent of Stated Here“ gesetzt ist oder der Is Grandparent of From is Grandparent of Paths Count größer ist als 0. | _TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Grandparent of is Concluded | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Grandparent of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. | _TRUE when isGrandparentOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | Der Name des zugehörigen Subject des Is Grandparent of Links. | _The name of the individual the row begins at._ |
@@ -246,9 +238,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Is Stated | Is Grandparent of is in ƒ | Is Grandparent of Stated Here ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Grandparent of From is Grandparent of Paths Count ƒ | Is Grandparent of Holds ƒ | Is Grandparent of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Grandparent of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto is grandparent of Donny | false | false | — | Otto\|Donny | Donny\|Otto | 0 | — | — | Otto | Donny | false | 0 | 0 |
+| Name ƒ | Is Stated | Is Grandparent of is in ƒ | Is Grandparent of Stated Here ƒ | Is Grandparent of From is Grandparent of Paths Count ƒ | Is Grandparent of Holds ƒ | Is Grandparent of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Grandparent of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto is grandparent of Donny | false | false | — | 0 | — | — | Otto | Donny | false | 0 | 0 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -266,9 +258,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Sibling of Stated Here | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Sibling of is in“ gesetzt ist. | _TRUE when this row states isSiblingOf from Subject to Object._ |
 | Symmetric is on | Wahr, wenn der zugehörige Reasoning des Is Sibling of Links ist on. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Sibling of Holds Reversed | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Sibling of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. | _TRUE when this row makes isSiblingOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
-| Is Sibling of From is Sibling of Links Reversed Count | Die Anzahl der Is Sibling of Links des Is Sibling of Links, die sibling of holds reversed sind. | _How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends._ |
+| Is Sibling of From is Sibling of Links Reversed Count | Die Anzahl der mit dem Is Sibling of Links verbundenen Is Sibling of Links. | _How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends._ |
 | Is Sibling of Holds | Wahr, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Sibling of Stated Here“ gesetzt ist oder der Is Sibling of From is Sibling of Links Reversed Count größer ist als 0. | _TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Sibling of is Concluded | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Sibling of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. | _TRUE when isSiblingOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | Der Name des zugehörigen Subject des Is Sibling of Links. | _The name of the individual the row begins at._ |
@@ -280,10 +270,10 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Is Stated | Is Sibling of is in ƒ | Is Sibling of Stated Here ƒ | Symmetric is on ƒ | Is Sibling of Holds Reversed ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Sibling of From is Sibling of Links Reversed Count ƒ | Is Sibling of Holds ƒ | Is Sibling of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Sibling of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is sibling of Rory | true | true | true | true | true | Cleo\|Rory | Rory\|Cleo | 0 | true | — | Cleo | Rory | true | 0 | 1 |
-| Rory is sibling of Cleo | false | true | — | true | — | Rory\|Cleo | Cleo\|Rory | 1 | true | true | Rory | Cleo | false | 1 | 0 |
+| Name ƒ | Is Stated | Is Sibling of is in ƒ | Is Sibling of Stated Here ƒ | Symmetric is on ƒ | Is Sibling of Holds Reversed ƒ | Is Sibling of From is Sibling of Links Reversed Count ƒ | Is Sibling of Holds ƒ | Is Sibling of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Sibling of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo is sibling of Rory | true | true | true | true | true | 0 | true | — | Cleo | Rory | true | 0 | 1 |
+| Rory is sibling of Cleo | false | true | — | true | — | 1 | true | true | Rory | Cleo | false | 1 | 0 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -299,9 +289,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Reasoning | Ein definiertes Attribut. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | Wahr, wenn der zugehörige Reasoning des Is Ancestor of Links ist ein Ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Ancestor of is in“ gesetzt ist. | _TRUE when this row states isAncestorOf from Subject to Object._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
-| Is Ancestor of From is Parent of Links Count | Die Anzahl der Is Parent of Links des Is Ancestor of Links, die ancestor of holds sind. | _How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends._ |
+| Is Ancestor of From is Parent of Links Count | Die Anzahl der mit dem Is Ancestor of Links verbundenen Is Parent of Links. | _How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends._ |
 | Holds Directly | Wahr, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Ancestor of Stated Here“ gesetzt ist oder der Is Ancestor of From is Parent of Links Count größer ist als 0. | _TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
 | Is Ancestor of Closure | Ein definiertes Attribut. | _The transitive closure of isAncestorOf: every pair joined by one or more direct links._ |
 | Is Ancestor of Reach Count | Die Anzahl der mit dem Is Ancestor of Links verbundenen vw is ancestor of links closure where holds directly. | _1 when the closure of isAncestorOf joins this row's two ends, by any number of links._ |
@@ -317,11 +305,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is ancestor of Donny | false | false | — | Martin\|Donny | Donny\|Martin | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
-| Ms. Carter is ancestor of Cleo | false | false | — | MsCarter\|Cleo | Cleo\|MsCarter | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
-| Ms. Carter is ancestor of Rory | false | false | — | MsCarter\|Rory | Rory\|MsCarter | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
+| Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is ancestor of Donny | false | false | — | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
+| Ms. Carter is ancestor of Cleo | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
+| Ms. Carter is ancestor of Rory | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -339,9 +327,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Classmate of Stated Here | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Classmate of is in“ gesetzt ist. | _TRUE when this row states isClassmateOf from Subject to Object._ |
 | Symmetric is on | Wahr, wenn der zugehörige Reasoning des Is Classmate of Links ist on. | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
 | Is Classmate of Holds Reversed | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Classmate of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. | _TRUE when this row makes isClassmateOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Pair Key | Berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. | _The row's two ends the other way round._ |
-| Is Classmate of From is Classmate of Links Reversed Count | Die Anzahl der Is Classmate of Links des Is Classmate of Links, die classmate of holds reversed sind. | _How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends._ |
+| Is Classmate of From is Classmate of Links Reversed Count | Die Anzahl der mit dem Is Classmate of Links verbundenen Is Classmate of Links. | _How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends._ |
 | Is Classmate of Holds | Wahr, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Classmate of Stated Here“ gesetzt ist oder der Is Classmate of From is Classmate of Links Reversed Count größer ist als 0. | _TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Is Classmate of is Concluded | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is Classmate of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. | _TRUE when isClassmateOf holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | Der Name des zugehörigen Subject des Is Classmate of Links. | _The name of the individual the row begins at._ |
@@ -598,8 +584,6 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Holds | Wahr, wenn alles Folgende gilt: das Kennzeichen „Meets“ gesetzt ist; das Kennzeichen „Chain is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; und das Kennzeichen „Lower Holds“ gesetzt ist. | _TRUE when this path makes isGrandparentOf true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
 | Is Grandparent of is in | Wahr, wenn der zugehörige Reasoning des Is Grandparent of Paths ist ein Grandparent of is in. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Holds | Wahr, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. | _TRUE when this row states isGrandparentOf from PathStart to PathEnd._ |
-| Pair Key | Berechnet als der Path Start, gefolgt von „|“, gefolgt von der Path End. | _The row's two ends, as one value other rows are matched on._ |
-| Reverse Pair Key | Berechnet als der Path End, gefolgt von „|“, gefolgt von der Path Start. | _The row's two ends the other way round._ |
 | Path Start Label | Der Subject Label des zugehörigen Upper des Is Grandparent of Paths. | _The name of the individual the path begins at._ |
 | Middle Label | Der Object Label des zugehörigen Upper des Is Grandparent of Paths. | _The name of the individual the path passes through._ |
 | Path End Label | Der Object Label des zugehörigen Lower des Is Grandparent of Paths. | _The name of the individual the path ends at._ |
@@ -607,9 +591,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Is Grandparent of is in ƒ | Is Grandparent of Holds ƒ | Pair Key ƒ | Reverse Pair Key ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto is grandparent of Donny through Martin | Otto | Martin | Martin | Donny | true | true | true | true | true | false | — | Otto\|Donny | Donny\|Otto | Otto | Martin | Donny |
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Is Grandparent of is in ƒ | Is Grandparent of Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto is grandparent of Donny through Martin | Otto | Martin | Martin | Donny | true | true | true | true | true | false | — | Otto | Martin | Donny |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -780,183 +764,167 @@ aber hölzern ist — ein Signal für eine optionale Umformulierung, kein Fehler
 | **DR-41 Is Ancestor of is in** | Ein Is Parent of Links: Is Ancestor of is in ist wahr, wenn der zugehörige Reasoning des Is Parent of Links ist ein Ancestor of is in. |
 | **DR-42 Subproperty is on** | Ein Is Parent of Links: Subproperty is on ist wahr, wenn der zugehörige Reasoning des Is Parent of Links ist on. |
 | **DR-43 Is Ancestor of Holds** | Ein Is Parent of Links gilt als ein Ancestor of Holds, wenn mindestens eines des Folgenden gilt: alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Ancestor of is in“ gesetzt ist; das Kennzeichen „Is Parent of is in“ gesetzt ist; das Kennzeichen „Subproperty is on“ gesetzt ist; und der Subject nicht der Object ist oder alles Folgende gilt: das Kennzeichen „Is Stated As Inverse“ gesetzt ist; das Kennzeichen „Is Ancestor of is in“ gesetzt ist; das Kennzeichen „Is Child of is in“ gesetzt ist; das Kennzeichen „Is Parent of is in“ gesetzt ist; das Kennzeichen „Inverse is on“ gesetzt ist; das Kennzeichen „Subproperty is on“ gesetzt ist; und der Subject nicht der Object ist. |
-| **DR-44 Pair Key** | Ein Is Parent of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-45 Reverse Pair Key** | Ein Is Parent of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-46 Is Child of is Concluded Reversed** | Ein Is Parent of Links gilt als child of is concluded reversed, wenn alles Folgende gilt: das Kennzeichen „Is Child of Holds Reversed“ gesetzt ist und das Kennzeichen „Is Stated As Inverse“ nicht gesetzt ist. |
-| **DR-47 Is Parent of is Concluded** | Ein Is Parent of Links gilt als parent of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Parent of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-48 Is Parent of Meets is Spouse of Count** | Ein Is Parent of Links: Is Parent of Meets is Spouse of Count ist die Anzahl der Is Spouse of Links des Is Parent of Links, die spouse of holds sind. |
-| **DR-49 Disjoint is on** | Ein Is Parent of Links: Disjoint is on ist wahr, wenn der zugehörige Reasoning des Is Parent of Links ist on. |
-| **DR-50 Is Parent of Clashes is Spouse of** | Ein Is Parent of Links gilt als ein Parent of Clashes is Spouse of, wenn alles Folgende gilt: das Kennzeichen „Disjoint is on“ gesetzt ist; das Kennzeichen „Is Parent of Holds“ gesetzt ist; und der Is Parent of Meets is Spouse of Count größer ist als 0. |
-| **DR-51 Subject Label** | Ein Is Parent of Links: Subject Label ist der Name des zugehörigen Subject des Is Parent of Links. |
-| **DR-52 Object Label** | Ein Is Parent of Links: Object Label ist der Name des zugehörigen Object des Is Parent of Links. |
-| **DR-53 Is Child of is Stated and in** | Ein Is Parent of Links gilt als ein Child of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated As Inverse“ gesetzt ist und das Kennzeichen „Is Child of is in“ gesetzt ist. |
-| **DR-54 Is Parent of is Stated and in** | Ein Is Parent of Links gilt als ein Parent of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Parent of is in“ gesetzt ist. |
-| **DR-55 Conclusion Count** | Ein Is Parent of Links: Conclusion Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Child of is Concluded Reversed“ gesetzt ist und das Kennzeichen „Is Parent of is Concluded“ gesetzt ist. |
-| **DR-56 Contradiction Count** | Das Feld „Contradiction Count“ des Is Parent of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Parent of Clashes is Spouse of“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-57 Stated Count** | Ein Is Parent of Links: Stated Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Child of is Stated and in“ gesetzt ist und das Kennzeichen „Is Parent of is Stated and in“ gesetzt ist. |
-| **DR-58 Name** | Ein Is Spouse of Links: Name wird berechnet als der Subject Label, gefolgt von „ is spouse of “, gefolgt von der Object Label. |
-| **DR-59 Is Spouse of is in** | Ein Is Spouse of Links: Is Spouse of is in ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist ein Spouse of is in. |
-| **DR-60 Is Spouse of Stated Here** | Ein Is Spouse of Links gilt als eine Spouse of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist. |
-| **DR-61 Symmetric is on** | Ein Is Spouse of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist on. |
-| **DR-62 Is Spouse of Holds Reversed** | Ein Is Spouse of Links gilt als spouse of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Spouse of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
-| **DR-63 Pair Key** | Ein Is Spouse of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-64 Reverse Pair Key** | Ein Is Spouse of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-65 Is Spouse of From is Spouse of Links Reversed Count** | Ein Is Spouse of Links: Is Spouse of From is Spouse of Links Reversed Count ist die Anzahl der Is Spouse of Links des Is Spouse of Links, die spouse of holds reversed sind. |
-| **DR-66 Is Spouse of Holds** | Ein Is Spouse of Links gilt als ein Spouse of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist oder der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0. |
-| **DR-67 Is Spouse of is Concluded** | Ein Is Spouse of Links gilt als spouse of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Spouse of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-68 Subject Label** | Ein Is Spouse of Links: Subject Label ist der Name des zugehörigen Subject des Is Spouse of Links. |
-| **DR-69 Object Label** | Ein Is Spouse of Links: Object Label ist der Name des zugehörigen Object des Is Spouse of Links. |
-| **DR-70 Is Spouse of is Stated and in** | Ein Is Spouse of Links gilt als ein Spouse of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist. |
-| **DR-71 Conclusion Count** | Das Feld „Conclusion Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Spouse of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-72 Stated Count** | Das Feld „Stated Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Spouse of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-73 Name** | Ein Attends Link: Name wird berechnet als der Subject Label, gefolgt von „ attends “, gefolgt von der Object Label. |
-| **DR-74 Attends is in** | Ein Attends Link: Attends is in ist wahr, wenn der zugehörige Reasoning des Attends Link ist in. |
-| **DR-75 Attends Holds** | Ein Attends Link gilt als Holds erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Attends is in“ gesetzt ist. |
-| **DR-76 Subject is Student** | Ein Attends Link: Subject is Student ist wahr, wenn der zugehörige Subject des Attends Link ist ein Student. |
-| **DR-77 Object is Big School** | Ein Attends Link: Object is Big School ist wahr, wenn der zugehörige Object des Attends Link ist ein Big School. |
-| **DR-78 Attends is Concluded** | Ein Attends Link gilt als Is Concluded erfüllend, wenn alles Folgende gilt: das Kennzeichen „Attends Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-79 Subject Label** | Ein Attends Link: Subject Label ist der Name des zugehörigen Subject des Attends Link. |
-| **DR-80 Object Label** | Ein Attends Link: Object Label ist der Name des zugehörigen Object des Attends Link. |
-| **DR-81 Attends is Stated and in** | Ein Attends Link gilt als Is Stated and in erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Attends is in“ gesetzt ist. |
-| **DR-82 Conclusion Count** | Das Feld „Conclusion Count“ des Attends Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Attends is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-83 Stated Count** | Das Feld „Stated Count“ des Attends Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Attends is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-84 Name** | Ein Is Friend of Links: Name wird berechnet als der Subject Label, gefolgt von „ is friend of “, gefolgt von der Object Label. |
-| **DR-85 Is Friend of is in** | Ein Is Friend of Links: Is Friend of is in ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist ein Friend of is in. |
-| **DR-86 Is Friend of Stated Here** | Ein Is Friend of Links gilt als eine Friend of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist. |
-| **DR-87 Symmetric is on** | Ein Is Friend of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist on. |
-| **DR-88 Is Friend of Holds Reversed** | Ein Is Friend of Links gilt als friend of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Friend of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
-| **DR-89 Pair Key** | Ein Is Friend of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-90 Reverse Pair Key** | Ein Is Friend of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-91 Is Friend of From is Friend of Links Reversed Count** | Ein Is Friend of Links: Is Friend of From is Friend of Links Reversed Count ist die Anzahl der Is Friend of Links des Is Friend of Links, die friend of holds reversed sind. |
-| **DR-92 Is Friend of Holds** | Ein Is Friend of Links gilt als ein Friend of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Friend of Stated Here“ gesetzt ist oder der Is Friend of From is Friend of Links Reversed Count größer ist als 0. |
-| **DR-93 Is Friend of is Concluded** | Ein Is Friend of Links gilt als friend of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Friend of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-94 Subject Label** | Ein Is Friend of Links: Subject Label ist der Name des zugehörigen Subject des Is Friend of Links. |
-| **DR-95 Object Label** | Ein Is Friend of Links: Object Label ist der Name des zugehörigen Object des Is Friend of Links. |
-| **DR-96 Is Friend of is Stated and in** | Ein Is Friend of Links gilt als ein Friend of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist. |
-| **DR-97 Conclusion Count** | Das Feld „Conclusion Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Friend of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-98 Stated Count** | Das Feld „Stated Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Friend of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-99 Name** | Ein Is Grandparent of Links: Name wird berechnet als der Subject Label, gefolgt von „ is grandparent of “, gefolgt von der Object Label. |
-| **DR-100 Is Grandparent of is in** | Ein Is Grandparent of Links: Is Grandparent of is in ist wahr, wenn der zugehörige Reasoning des Is Grandparent of Links ist ein Grandparent of is in. |
-| **DR-101 Is Grandparent of Stated Here** | Ein Is Grandparent of Links gilt als eine Grandparent of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. |
-| **DR-102 Pair Key** | Ein Is Grandparent of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-103 Reverse Pair Key** | Ein Is Grandparent of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-104 Is Grandparent of From is Grandparent of Paths Count** | Ein Is Grandparent of Links: Is Grandparent of From is Grandparent of Paths Count ist die Anzahl der Is Grandparent of Paths des Is Grandparent of Links, die grandparent of holds sind. |
-| **DR-105 Is Grandparent of Holds** | Ein Is Grandparent of Links gilt als ein Grandparent of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Grandparent of Stated Here“ gesetzt ist oder der Is Grandparent of From is Grandparent of Paths Count größer ist als 0. |
-| **DR-106 Is Grandparent of is Concluded** | Ein Is Grandparent of Links gilt als grandparent of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Grandparent of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-107 Subject Label** | Ein Is Grandparent of Links: Subject Label ist der Name des zugehörigen Subject des Is Grandparent of Links. |
-| **DR-108 Object Label** | Ein Is Grandparent of Links: Object Label ist der Name des zugehörigen Object des Is Grandparent of Links. |
-| **DR-109 Is Grandparent of is Stated and in** | Ein Is Grandparent of Links gilt als ein Grandparent of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. |
-| **DR-110 Conclusion Count** | Das Feld „Conclusion Count“ des Is Grandparent of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Grandparent of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-111 Stated Count** | Das Feld „Stated Count“ des Is Grandparent of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Grandparent of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-112 Name** | Ein Is Sibling of Links: Name wird berechnet als der Subject Label, gefolgt von „ is sibling of “, gefolgt von der Object Label. |
-| **DR-113 Is Sibling of is in** | Ein Is Sibling of Links: Is Sibling of is in ist wahr, wenn der zugehörige Reasoning des Is Sibling of Links ist ein Sibling of is in. |
-| **DR-114 Is Sibling of Stated Here** | Ein Is Sibling of Links gilt als eine Sibling of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Sibling of is in“ gesetzt ist. |
-| **DR-115 Symmetric is on** | Ein Is Sibling of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Sibling of Links ist on. |
-| **DR-116 Is Sibling of Holds Reversed** | Ein Is Sibling of Links gilt als sibling of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Sibling of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
-| **DR-117 Pair Key** | Ein Is Sibling of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-118 Reverse Pair Key** | Ein Is Sibling of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-119 Is Sibling of From is Sibling of Links Reversed Count** | Ein Is Sibling of Links: Is Sibling of From is Sibling of Links Reversed Count ist die Anzahl der Is Sibling of Links des Is Sibling of Links, die sibling of holds reversed sind. |
-| **DR-120 Is Sibling of Holds** | Ein Is Sibling of Links gilt als ein Sibling of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Sibling of Stated Here“ gesetzt ist oder der Is Sibling of From is Sibling of Links Reversed Count größer ist als 0. |
-| **DR-121 Is Sibling of is Concluded** | Ein Is Sibling of Links gilt als sibling of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Sibling of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-122 Subject Label** | Ein Is Sibling of Links: Subject Label ist der Name des zugehörigen Subject des Is Sibling of Links. |
-| **DR-123 Object Label** | Ein Is Sibling of Links: Object Label ist der Name des zugehörigen Object des Is Sibling of Links. |
-| **DR-124 Is Sibling of is Stated and in** | Ein Is Sibling of Links gilt als ein Sibling of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Sibling of is in“ gesetzt ist. |
-| **DR-125 Conclusion Count** | Das Feld „Conclusion Count“ des Is Sibling of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Sibling of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-126 Stated Count** | Das Feld „Stated Count“ des Is Sibling of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Sibling of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-127 Name** | Ein Is Ancestor of Links: Name wird berechnet als der Subject Label, gefolgt von „ is ancestor of “, gefolgt von der Object Label. |
-| **DR-128 Is Ancestor of is in** | Ein Is Ancestor of Links: Is Ancestor of is in ist wahr, wenn der zugehörige Reasoning des Is Ancestor of Links ist ein Ancestor of is in. |
-| **DR-129 Is Ancestor of Stated Here** | Ein Is Ancestor of Links gilt als eine Ancestor of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Ancestor of is in“ gesetzt ist. |
-| **DR-130 Pair Key** | Ein Is Ancestor of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-131 Reverse Pair Key** | Ein Is Ancestor of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-132 Is Ancestor of From is Parent of Links Count** | Ein Is Ancestor of Links: Is Ancestor of From is Parent of Links Count ist die Anzahl der Is Parent of Links des Is Ancestor of Links, die ancestor of holds sind. |
-| **DR-133 Holds Directly** | Ein Is Ancestor of Links gilt als Directly haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Ancestor of Stated Here“ gesetzt ist oder der Is Ancestor of From is Parent of Links Count größer ist als 0. |
-| **DR-134 Is Ancestor of Reach Count** | Ein Is Ancestor of Links: Is Ancestor of Reach Count ist die Anzahl der mit dem Is Ancestor of Links verbundenen vw is ancestor of links closure where holds directly. |
-| **DR-135 Transitive is on** | Ein Is Ancestor of Links: Transitive is on ist wahr, wenn der zugehörige Reasoning des Is Ancestor of Links ist on. |
-| **DR-136 Is Ancestor of Holds** | Ein Is Ancestor of Links gilt als ein Ancestor of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds Directly“ gesetzt ist oder alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist und der Is Ancestor of Reach Count größer ist als 0. |
-| **DR-137 Is Ancestor of is Concluded** | Ein Is Ancestor of Links gilt als ancestor of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Ancestor of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-138 Subject Label** | Ein Is Ancestor of Links: Subject Label ist der Name des zugehörigen Subject des Is Ancestor of Links. |
-| **DR-139 Object Label** | Ein Is Ancestor of Links: Object Label ist der Name des zugehörigen Object des Is Ancestor of Links. |
-| **DR-140 Is Ancestor of is Stated and in** | Ein Is Ancestor of Links gilt als ein Ancestor of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Ancestor of is in“ gesetzt ist. |
-| **DR-141 Conclusion Count** | Das Feld „Conclusion Count“ des Is Ancestor of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Ancestor of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-142 Stated Count** | Das Feld „Stated Count“ des Is Ancestor of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Ancestor of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-143 Name** | Ein Is Classmate of Links: Name wird berechnet als der Subject Label, gefolgt von „ is classmate of “, gefolgt von der Object Label. |
-| **DR-144 Is Classmate of is in** | Ein Is Classmate of Links: Is Classmate of is in ist wahr, wenn der zugehörige Reasoning des Is Classmate of Links ist ein Classmate of is in. |
-| **DR-145 Is Classmate of Stated Here** | Ein Is Classmate of Links gilt als eine Classmate of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Classmate of is in“ gesetzt ist. |
-| **DR-146 Symmetric is on** | Ein Is Classmate of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Classmate of Links ist on. |
-| **DR-147 Is Classmate of Holds Reversed** | Ein Is Classmate of Links gilt als classmate of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Classmate of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
-| **DR-148 Pair Key** | Ein Is Classmate of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object. |
-| **DR-149 Reverse Pair Key** | Ein Is Classmate of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-150 Is Classmate of From is Classmate of Links Reversed Count** | Ein Is Classmate of Links: Is Classmate of From is Classmate of Links Reversed Count ist die Anzahl der Is Classmate of Links des Is Classmate of Links, die classmate of holds reversed sind. |
-| **DR-151 Is Classmate of Holds** | Ein Is Classmate of Links gilt als ein Classmate of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Classmate of Stated Here“ gesetzt ist oder der Is Classmate of From is Classmate of Links Reversed Count größer ist als 0. |
-| **DR-152 Is Classmate of is Concluded** | Ein Is Classmate of Links gilt als classmate of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Classmate of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-153 Subject Label** | Ein Is Classmate of Links: Subject Label ist der Name des zugehörigen Subject des Is Classmate of Links. |
-| **DR-154 Object Label** | Ein Is Classmate of Links: Object Label ist der Name des zugehörigen Object des Is Classmate of Links. |
-| **DR-155 Is Classmate of is Stated and in** | Ein Is Classmate of Links gilt als ein Classmate of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Classmate of is in“ gesetzt ist. |
-| **DR-156 Conclusion Count** | Das Feld „Conclusion Count“ des Is Classmate of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Classmate of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-157 Stated Count** | Das Feld „Stated Count“ des Is Classmate of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Classmate of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-158 Name** | Ein Plays At Link: Name wird berechnet als der Subject Label, gefolgt von „ plays at “, gefolgt von der Object Label. |
-| **DR-159 Plays At is in** | Ein Plays At Link: Plays At is in ist wahr, wenn der zugehörige Reasoning des Plays At Link ist in. |
-| **DR-160 Plays At Holds** | Ein Plays At Link gilt als At Holds erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Plays At is in“ gesetzt ist. |
-| **DR-161 Plays At is Concluded** | Ein Plays At Link gilt als At is Concluded erfüllend, wenn alles Folgende gilt: das Kennzeichen „Plays At Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-162 Subject Label** | Ein Plays At Link: Subject Label ist der Name des zugehörigen Subject des Plays At Link. |
-| **DR-163 Object Label** | Ein Plays At Link: Object Label ist der Name des zugehörigen Object des Plays At Link. |
-| **DR-164 Plays At is Stated and in** | Ein Plays At Link gilt als At is Stated and in erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Plays At is in“ gesetzt ist. |
-| **DR-165 Conclusion Count** | Das Feld „Conclusion Count“ des Plays At Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Plays At is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-166 Stated Count** | Das Feld „Stated Count“ des Plays At Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Plays At is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-167 Name** | Ein Teaches Link: Name wird berechnet als der Subject Label, gefolgt von „ teaches “, gefolgt von der Object Label. |
-| **DR-168 Teaches is in** | Ein Teaches Link: Teaches is in ist wahr, wenn der zugehörige Reasoning des Teaches Link ist in. |
-| **DR-169 Teaches Holds** | Ein Teaches Link gilt als Holds erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Teaches is in“ gesetzt ist. |
-| **DR-170 Teaches is Concluded** | Ein Teaches Link gilt als Is Concluded erfüllend, wenn alles Folgende gilt: das Kennzeichen „Teaches Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-171 Subject Label** | Ein Teaches Link: Subject Label ist der Name des zugehörigen Subject des Teaches Link. |
-| **DR-172 Object Label** | Ein Teaches Link: Object Label ist der Name des zugehörigen Object des Teaches Link. |
-| **DR-173 Teaches is Stated and in** | Ein Teaches Link gilt als Is Stated and in erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Teaches is in“ gesetzt ist. |
-| **DR-174 Conclusion Count** | Das Feld „Conclusion Count“ des Teaches Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Teaches is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-175 Stated Count** | Das Feld „Stated Count“ des Teaches Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Teaches is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-176 Attends Links Conclusion Count** | Ein Reasoning: Attends Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Attends Links. |
-| **DR-177 Attends Links Stated Count** | Ein Reasoning: Attends Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Attends Links. |
-| **DR-178 Individuals Conclusion Count** | Ein Reasoning: Individuals Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Individuals. |
-| **DR-179 Individuals Stated Count** | Ein Reasoning: Individuals Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Individuals. |
-| **DR-180 Is Ancestor of Links Conclusion Count** | Ein Reasoning: Is Ancestor of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Ancestor of Links. |
-| **DR-181 Is Ancestor of Links Stated Count** | Ein Reasoning: Is Ancestor of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Ancestor of Links. |
-| **DR-182 Is Classmate of Links Conclusion Count** | Ein Reasoning: Is Classmate of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Classmate of Links. |
-| **DR-183 Is Classmate of Links Stated Count** | Ein Reasoning: Is Classmate of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Classmate of Links. |
-| **DR-184 Is Friend of Links Conclusion Count** | Ein Reasoning: Is Friend of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Friend of Links. |
-| **DR-185 Is Friend of Links Stated Count** | Ein Reasoning: Is Friend of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Friend of Links. |
-| **DR-186 Is Grandparent of Links Conclusion Count** | Ein Reasoning: Is Grandparent of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Grandparent of Links. |
-| **DR-187 Is Grandparent of Links Stated Count** | Ein Reasoning: Is Grandparent of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Grandparent of Links. |
-| **DR-188 Is Parent of Links Conclusion Count** | Ein Reasoning: Is Parent of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Parent of Links. |
-| **DR-189 Is Parent of Links Contradiction Count** | Ein Reasoning: Is Parent of Links Contradiction Count ist die Gesamtsumme von Contradiction Count über die mit dem Reasoning verbundenen Is Parent of Links. |
-| **DR-190 Is Parent of Links Stated Count** | Ein Reasoning: Is Parent of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Parent of Links. |
-| **DR-191 Is Sibling of Links Conclusion Count** | Ein Reasoning: Is Sibling of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Sibling of Links. |
-| **DR-192 Is Sibling of Links Stated Count** | Ein Reasoning: Is Sibling of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Sibling of Links. |
-| **DR-193 Is Spouse of Links Conclusion Count** | Ein Reasoning: Is Spouse of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Spouse of Links. |
-| **DR-194 Is Spouse of Links Stated Count** | Ein Reasoning: Is Spouse of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Spouse of Links. |
-| **DR-195 Plays At Links Conclusion Count** | Ein Reasoning: Plays At Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Plays At Links. |
-| **DR-196 Plays At Links Stated Count** | Ein Reasoning: Plays At Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Plays At Links. |
-| **DR-197 Teaches Links Conclusion Count** | Ein Reasoning: Teaches Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Teaches Links. |
-| **DR-198 Teaches Links Stated Count** | Ein Reasoning: Teaches Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Teaches Links. |
-| **DR-199 Count of Stated Facts** | Ein Reasoning: Count of Stated Facts wird berechnet als der Attends Links Stated Count plus der Individuals Stated Count plus der Is Ancestor of Links Stated Count plus der Is Classmate of Links Stated Count plus der Is Friend of Links Stated Count plus der Is Grandparent of Links Stated Count plus der Is Parent of Links Stated Count plus der Is Sibling of Links Stated Count plus der Is Spouse of Links Stated Count plus der Plays At Links Stated Count plus der Teaches Links Stated Count. |
-| **DR-200 Count of Conclusions** | Ein Reasoning: Count of Conclusions wird berechnet als der Attends Links Conclusion Count plus der Individuals Conclusion Count plus der Is Ancestor of Links Conclusion Count plus der Is Classmate of Links Conclusion Count plus der Is Friend of Links Conclusion Count plus der Is Grandparent of Links Conclusion Count plus der Is Parent of Links Conclusion Count plus der Is Sibling of Links Conclusion Count plus der Is Spouse of Links Conclusion Count plus der Plays At Links Conclusion Count plus der Teaches Links Conclusion Count. |
-| **DR-201 Count of Contradictions** | Ein Reasoning: Count of Contradictions entspricht Is Parent of Links Contradiction Count. |
-| **DR-202 Count of Violations** | Ein Reasoning: Count of Violations wird berechnet als 0. |
-| **DR-203 Is Consistent** | Ein Reasoning gilt als ein Consistent, wenn alles Folgende gilt: der Count of Contradictions 0 ist und der Count of Violations 0 ist. |
-| **DR-204 Name** | Ein Is Grandparent of Paths: Name wird berechnet als der Path Start Label, gefolgt von „ is grandparent of “, gefolgt von der Path End Label, gefolgt von „ through “, gefolgt von der Middle Label. |
-| **DR-205 Path Start** | Ein Is Grandparent of Paths: Path Start ist der Subject des zugehörigen Upper des Is Grandparent of Paths. |
-| **DR-206 Middle** | Ein Is Grandparent of Paths: Middle ist der Object des zugehörigen Upper des Is Grandparent of Paths. |
-| **DR-207 Lower Start** | Ein Is Grandparent of Paths: Lower Start ist der Subject des zugehörigen Lower des Is Grandparent of Paths. |
-| **DR-208 Path End** | Ein Is Grandparent of Paths: Path End ist der Object des zugehörigen Lower des Is Grandparent of Paths. |
-| **DR-209 Upper Holds** | Ein Is Grandparent of Paths: Upper Holds ist wahr, wenn der zugehörige Upper des Is Grandparent of Paths ist ein Parent of Holds. |
-| **DR-210 Lower Holds** | Ein Is Grandparent of Paths: Lower Holds ist wahr, wenn der zugehörige Lower des Is Grandparent of Paths ist ein Parent of Holds. |
-| **DR-211 Meets** | Ein Is Grandparent of Paths gilt als erfüllend, wenn alles Folgende gilt: die Middle der Lower Start ist und der Path Start nicht der Path End ist. |
-| **DR-212 Chain is on** | Ein Is Grandparent of Paths: Chain is on ist wahr, wenn der zugehörige Reasoning des Is Grandparent of Paths ist on. |
-| **DR-213 Holds** | Ein Is Grandparent of Paths gilt als haltend, wenn alles Folgende gilt: das Kennzeichen „Meets“ gesetzt ist; das Kennzeichen „Chain is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; und das Kennzeichen „Lower Holds“ gesetzt ist. |
-| **DR-214 Is Grandparent of is in** | Ein Is Grandparent of Paths: Is Grandparent of is in ist wahr, wenn der zugehörige Reasoning des Is Grandparent of Paths ist ein Grandparent of is in. |
-| **DR-215 Is Grandparent of Holds** | Ein Is Grandparent of Paths gilt als ein Grandparent of Holds, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. |
-| **DR-216 Pair Key** | Ein Is Grandparent of Paths: Pair Key wird berechnet als der Path Start, gefolgt von „|“, gefolgt von der Path End. |
-| **DR-217 Reverse Pair Key** | Ein Is Grandparent of Paths: Reverse Pair Key wird berechnet als der Path End, gefolgt von „|“, gefolgt von der Path Start. |
-| **DR-218 Path Start Label** | Ein Is Grandparent of Paths: Path Start Label ist der Subject Label des zugehörigen Upper des Is Grandparent of Paths. |
-| **DR-219 Middle Label** | Ein Is Grandparent of Paths: Middle Label ist der Object Label des zugehörigen Upper des Is Grandparent of Paths. |
-| **DR-220 Path End Label** | Ein Is Grandparent of Paths: Path End Label ist der Object Label des zugehörigen Lower des Is Grandparent of Paths. |
+| **DR-44 Is Child of is Concluded Reversed** | Ein Is Parent of Links gilt als child of is concluded reversed, wenn alles Folgende gilt: das Kennzeichen „Is Child of Holds Reversed“ gesetzt ist und das Kennzeichen „Is Stated As Inverse“ nicht gesetzt ist. |
+| **DR-45 Is Parent of is Concluded** | Ein Is Parent of Links gilt als parent of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Parent of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-46 Is Parent of Meets is Spouse of Count** | Ein Is Parent of Links: Is Parent of Meets is Spouse of Count ist die Anzahl der mit dem Is Parent of Links verbundenen Is Spouse of Links. |
+| **DR-47 Disjoint is on** | Ein Is Parent of Links: Disjoint is on ist wahr, wenn der zugehörige Reasoning des Is Parent of Links ist on. |
+| **DR-48 Is Parent of Clashes is Spouse of** | Ein Is Parent of Links gilt als ein Parent of Clashes is Spouse of, wenn alles Folgende gilt: das Kennzeichen „Disjoint is on“ gesetzt ist; das Kennzeichen „Is Parent of Holds“ gesetzt ist; und der Is Parent of Meets is Spouse of Count größer ist als 0. |
+| **DR-49 Subject Label** | Ein Is Parent of Links: Subject Label ist der Name des zugehörigen Subject des Is Parent of Links. |
+| **DR-50 Object Label** | Ein Is Parent of Links: Object Label ist der Name des zugehörigen Object des Is Parent of Links. |
+| **DR-51 Is Child of is Stated and in** | Ein Is Parent of Links gilt als ein Child of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated As Inverse“ gesetzt ist und das Kennzeichen „Is Child of is in“ gesetzt ist. |
+| **DR-52 Is Parent of is Stated and in** | Ein Is Parent of Links gilt als ein Parent of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Parent of is in“ gesetzt ist. |
+| **DR-53 Conclusion Count** | Ein Is Parent of Links: Conclusion Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Child of is Concluded Reversed“ gesetzt ist und das Kennzeichen „Is Parent of is Concluded“ gesetzt ist. |
+| **DR-54 Contradiction Count** | Das Feld „Contradiction Count“ des Is Parent of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Parent of Clashes is Spouse of“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-55 Stated Count** | Ein Is Parent of Links: Stated Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Child of is Stated and in“ gesetzt ist und das Kennzeichen „Is Parent of is Stated and in“ gesetzt ist. |
+| **DR-56 Name** | Ein Is Spouse of Links: Name wird berechnet als der Subject Label, gefolgt von „ is spouse of “, gefolgt von der Object Label. |
+| **DR-57 Is Spouse of is in** | Ein Is Spouse of Links: Is Spouse of is in ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist ein Spouse of is in. |
+| **DR-58 Is Spouse of Stated Here** | Ein Is Spouse of Links gilt als eine Spouse of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist. |
+| **DR-59 Symmetric is on** | Ein Is Spouse of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Spouse of Links ist on. |
+| **DR-60 Is Spouse of Holds Reversed** | Ein Is Spouse of Links gilt als spouse of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Spouse of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
+| **DR-61 Is Spouse of From is Spouse of Links Reversed Count** | Ein Is Spouse of Links: Is Spouse of From is Spouse of Links Reversed Count ist die Anzahl der mit dem Is Spouse of Links verbundenen Is Spouse of Links. |
+| **DR-62 Is Spouse of Holds** | Ein Is Spouse of Links gilt als ein Spouse of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Spouse of Stated Here“ gesetzt ist oder der Is Spouse of From is Spouse of Links Reversed Count größer ist als 0. |
+| **DR-63 Is Spouse of is Concluded** | Ein Is Spouse of Links gilt als spouse of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Spouse of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-64 Subject Label** | Ein Is Spouse of Links: Subject Label ist der Name des zugehörigen Subject des Is Spouse of Links. |
+| **DR-65 Object Label** | Ein Is Spouse of Links: Object Label ist der Name des zugehörigen Object des Is Spouse of Links. |
+| **DR-66 Is Spouse of is Stated and in** | Ein Is Spouse of Links gilt als ein Spouse of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Spouse of is in“ gesetzt ist. |
+| **DR-67 Conclusion Count** | Das Feld „Conclusion Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Spouse of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-68 Stated Count** | Das Feld „Stated Count“ des Is Spouse of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Spouse of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-69 Name** | Ein Attends Link: Name wird berechnet als der Subject Label, gefolgt von „ attends “, gefolgt von der Object Label. |
+| **DR-70 Attends is in** | Ein Attends Link: Attends is in ist wahr, wenn der zugehörige Reasoning des Attends Link ist in. |
+| **DR-71 Attends Holds** | Ein Attends Link gilt als Holds erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Attends is in“ gesetzt ist. |
+| **DR-72 Subject is Student** | Ein Attends Link: Subject is Student ist wahr, wenn der zugehörige Subject des Attends Link ist ein Student. |
+| **DR-73 Object is Big School** | Ein Attends Link: Object is Big School ist wahr, wenn der zugehörige Object des Attends Link ist ein Big School. |
+| **DR-74 Attends is Concluded** | Ein Attends Link gilt als Is Concluded erfüllend, wenn alles Folgende gilt: das Kennzeichen „Attends Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-75 Subject Label** | Ein Attends Link: Subject Label ist der Name des zugehörigen Subject des Attends Link. |
+| **DR-76 Object Label** | Ein Attends Link: Object Label ist der Name des zugehörigen Object des Attends Link. |
+| **DR-77 Attends is Stated and in** | Ein Attends Link gilt als Is Stated and in erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Attends is in“ gesetzt ist. |
+| **DR-78 Conclusion Count** | Das Feld „Conclusion Count“ des Attends Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Attends is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-79 Stated Count** | Das Feld „Stated Count“ des Attends Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Attends is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-80 Name** | Ein Is Friend of Links: Name wird berechnet als der Subject Label, gefolgt von „ is friend of “, gefolgt von der Object Label. |
+| **DR-81 Is Friend of is in** | Ein Is Friend of Links: Is Friend of is in ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist ein Friend of is in. |
+| **DR-82 Is Friend of Stated Here** | Ein Is Friend of Links gilt als eine Friend of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist. |
+| **DR-83 Symmetric is on** | Ein Is Friend of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist on. |
+| **DR-84 Is Friend of Holds Reversed** | Ein Is Friend of Links gilt als friend of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Friend of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
+| **DR-85 Is Friend of From is Friend of Links Reversed Count** | Ein Is Friend of Links: Is Friend of From is Friend of Links Reversed Count ist die Anzahl der mit dem Is Friend of Links verbundenen Is Friend of Links. |
+| **DR-86 Is Friend of Holds** | Ein Is Friend of Links gilt als ein Friend of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Friend of Stated Here“ gesetzt ist oder der Is Friend of From is Friend of Links Reversed Count größer ist als 0. |
+| **DR-87 Is Friend of is Concluded** | Ein Is Friend of Links gilt als friend of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Friend of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-88 Subject Label** | Ein Is Friend of Links: Subject Label ist der Name des zugehörigen Subject des Is Friend of Links. |
+| **DR-89 Object Label** | Ein Is Friend of Links: Object Label ist der Name des zugehörigen Object des Is Friend of Links. |
+| **DR-90 Is Friend of is Stated and in** | Ein Is Friend of Links gilt als ein Friend of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist. |
+| **DR-91 Conclusion Count** | Das Feld „Conclusion Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Friend of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-92 Stated Count** | Das Feld „Stated Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Friend of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-93 Name** | Ein Is Grandparent of Links: Name wird berechnet als der Subject Label, gefolgt von „ is grandparent of “, gefolgt von der Object Label. |
+| **DR-94 Is Grandparent of is in** | Ein Is Grandparent of Links: Is Grandparent of is in ist wahr, wenn der zugehörige Reasoning des Is Grandparent of Links ist ein Grandparent of is in. |
+| **DR-95 Is Grandparent of Stated Here** | Ein Is Grandparent of Links gilt als eine Grandparent of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. |
+| **DR-96 Is Grandparent of From is Grandparent of Paths Count** | Ein Is Grandparent of Links: Is Grandparent of From is Grandparent of Paths Count ist die Anzahl der mit dem Is Grandparent of Links verbundenen Is Grandparent of Paths. |
+| **DR-97 Is Grandparent of Holds** | Ein Is Grandparent of Links gilt als ein Grandparent of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Grandparent of Stated Here“ gesetzt ist oder der Is Grandparent of From is Grandparent of Paths Count größer ist als 0. |
+| **DR-98 Is Grandparent of is Concluded** | Ein Is Grandparent of Links gilt als grandparent of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Grandparent of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-99 Subject Label** | Ein Is Grandparent of Links: Subject Label ist der Name des zugehörigen Subject des Is Grandparent of Links. |
+| **DR-100 Object Label** | Ein Is Grandparent of Links: Object Label ist der Name des zugehörigen Object des Is Grandparent of Links. |
+| **DR-101 Is Grandparent of is Stated and in** | Ein Is Grandparent of Links gilt als ein Grandparent of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. |
+| **DR-102 Conclusion Count** | Das Feld „Conclusion Count“ des Is Grandparent of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Grandparent of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-103 Stated Count** | Das Feld „Stated Count“ des Is Grandparent of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Grandparent of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-104 Name** | Ein Is Sibling of Links: Name wird berechnet als der Subject Label, gefolgt von „ is sibling of “, gefolgt von der Object Label. |
+| **DR-105 Is Sibling of is in** | Ein Is Sibling of Links: Is Sibling of is in ist wahr, wenn der zugehörige Reasoning des Is Sibling of Links ist ein Sibling of is in. |
+| **DR-106 Is Sibling of Stated Here** | Ein Is Sibling of Links gilt als eine Sibling of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Sibling of is in“ gesetzt ist. |
+| **DR-107 Symmetric is on** | Ein Is Sibling of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Sibling of Links ist on. |
+| **DR-108 Is Sibling of Holds Reversed** | Ein Is Sibling of Links gilt als sibling of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Sibling of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
+| **DR-109 Is Sibling of From is Sibling of Links Reversed Count** | Ein Is Sibling of Links: Is Sibling of From is Sibling of Links Reversed Count ist die Anzahl der mit dem Is Sibling of Links verbundenen Is Sibling of Links. |
+| **DR-110 Is Sibling of Holds** | Ein Is Sibling of Links gilt als ein Sibling of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Sibling of Stated Here“ gesetzt ist oder der Is Sibling of From is Sibling of Links Reversed Count größer ist als 0. |
+| **DR-111 Is Sibling of is Concluded** | Ein Is Sibling of Links gilt als sibling of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Sibling of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-112 Subject Label** | Ein Is Sibling of Links: Subject Label ist der Name des zugehörigen Subject des Is Sibling of Links. |
+| **DR-113 Object Label** | Ein Is Sibling of Links: Object Label ist der Name des zugehörigen Object des Is Sibling of Links. |
+| **DR-114 Is Sibling of is Stated and in** | Ein Is Sibling of Links gilt als ein Sibling of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Sibling of is in“ gesetzt ist. |
+| **DR-115 Conclusion Count** | Das Feld „Conclusion Count“ des Is Sibling of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Sibling of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-116 Stated Count** | Das Feld „Stated Count“ des Is Sibling of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Sibling of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-117 Name** | Ein Is Ancestor of Links: Name wird berechnet als der Subject Label, gefolgt von „ is ancestor of “, gefolgt von der Object Label. |
+| **DR-118 Is Ancestor of is in** | Ein Is Ancestor of Links: Is Ancestor of is in ist wahr, wenn der zugehörige Reasoning des Is Ancestor of Links ist ein Ancestor of is in. |
+| **DR-119 Is Ancestor of Stated Here** | Ein Is Ancestor of Links gilt als eine Ancestor of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Ancestor of is in“ gesetzt ist. |
+| **DR-120 Is Ancestor of From is Parent of Links Count** | Ein Is Ancestor of Links: Is Ancestor of From is Parent of Links Count ist die Anzahl der mit dem Is Ancestor of Links verbundenen Is Parent of Links. |
+| **DR-121 Holds Directly** | Ein Is Ancestor of Links gilt als Directly haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Ancestor of Stated Here“ gesetzt ist oder der Is Ancestor of From is Parent of Links Count größer ist als 0. |
+| **DR-122 Is Ancestor of Reach Count** | Ein Is Ancestor of Links: Is Ancestor of Reach Count ist die Anzahl der mit dem Is Ancestor of Links verbundenen vw is ancestor of links closure where holds directly. |
+| **DR-123 Transitive is on** | Ein Is Ancestor of Links: Transitive is on ist wahr, wenn der zugehörige Reasoning des Is Ancestor of Links ist on. |
+| **DR-124 Is Ancestor of Holds** | Ein Is Ancestor of Links gilt als ein Ancestor of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds Directly“ gesetzt ist oder alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist und der Is Ancestor of Reach Count größer ist als 0. |
+| **DR-125 Is Ancestor of is Concluded** | Ein Is Ancestor of Links gilt als ancestor of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Ancestor of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-126 Subject Label** | Ein Is Ancestor of Links: Subject Label ist der Name des zugehörigen Subject des Is Ancestor of Links. |
+| **DR-127 Object Label** | Ein Is Ancestor of Links: Object Label ist der Name des zugehörigen Object des Is Ancestor of Links. |
+| **DR-128 Is Ancestor of is Stated and in** | Ein Is Ancestor of Links gilt als ein Ancestor of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Ancestor of is in“ gesetzt ist. |
+| **DR-129 Conclusion Count** | Das Feld „Conclusion Count“ des Is Ancestor of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Ancestor of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-130 Stated Count** | Das Feld „Stated Count“ des Is Ancestor of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Ancestor of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-131 Name** | Ein Is Classmate of Links: Name wird berechnet als der Subject Label, gefolgt von „ is classmate of “, gefolgt von der Object Label. |
+| **DR-132 Is Classmate of is in** | Ein Is Classmate of Links: Is Classmate of is in ist wahr, wenn der zugehörige Reasoning des Is Classmate of Links ist ein Classmate of is in. |
+| **DR-133 Is Classmate of Stated Here** | Ein Is Classmate of Links gilt als eine Classmate of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Classmate of is in“ gesetzt ist. |
+| **DR-134 Symmetric is on** | Ein Is Classmate of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Classmate of Links ist on. |
+| **DR-135 Is Classmate of Holds Reversed** | Ein Is Classmate of Links gilt als classmate of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Classmate of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist. |
+| **DR-136 Is Classmate of From is Classmate of Links Reversed Count** | Ein Is Classmate of Links: Is Classmate of From is Classmate of Links Reversed Count ist die Anzahl der mit dem Is Classmate of Links verbundenen Is Classmate of Links. |
+| **DR-137 Is Classmate of Holds** | Ein Is Classmate of Links gilt als ein Classmate of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Classmate of Stated Here“ gesetzt ist oder der Is Classmate of From is Classmate of Links Reversed Count größer ist als 0. |
+| **DR-138 Is Classmate of is Concluded** | Ein Is Classmate of Links gilt als classmate of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Classmate of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-139 Subject Label** | Ein Is Classmate of Links: Subject Label ist der Name des zugehörigen Subject des Is Classmate of Links. |
+| **DR-140 Object Label** | Ein Is Classmate of Links: Object Label ist der Name des zugehörigen Object des Is Classmate of Links. |
+| **DR-141 Is Classmate of is Stated and in** | Ein Is Classmate of Links gilt als ein Classmate of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Classmate of is in“ gesetzt ist. |
+| **DR-142 Conclusion Count** | Das Feld „Conclusion Count“ des Is Classmate of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Classmate of is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-143 Stated Count** | Das Feld „Stated Count“ des Is Classmate of Links wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Is Classmate of is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-144 Name** | Ein Plays At Link: Name wird berechnet als der Subject Label, gefolgt von „ plays at “, gefolgt von der Object Label. |
+| **DR-145 Plays At is in** | Ein Plays At Link: Plays At is in ist wahr, wenn der zugehörige Reasoning des Plays At Link ist in. |
+| **DR-146 Plays At Holds** | Ein Plays At Link gilt als At Holds erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Plays At is in“ gesetzt ist. |
+| **DR-147 Plays At is Concluded** | Ein Plays At Link gilt als At is Concluded erfüllend, wenn alles Folgende gilt: das Kennzeichen „Plays At Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-148 Subject Label** | Ein Plays At Link: Subject Label ist der Name des zugehörigen Subject des Plays At Link. |
+| **DR-149 Object Label** | Ein Plays At Link: Object Label ist der Name des zugehörigen Object des Plays At Link. |
+| **DR-150 Plays At is Stated and in** | Ein Plays At Link gilt als At is Stated and in erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Plays At is in“ gesetzt ist. |
+| **DR-151 Conclusion Count** | Das Feld „Conclusion Count“ des Plays At Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Plays At is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-152 Stated Count** | Das Feld „Stated Count“ des Plays At Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Plays At is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-153 Name** | Ein Teaches Link: Name wird berechnet als der Subject Label, gefolgt von „ teaches “, gefolgt von der Object Label. |
+| **DR-154 Teaches is in** | Ein Teaches Link: Teaches is in ist wahr, wenn der zugehörige Reasoning des Teaches Link ist in. |
+| **DR-155 Teaches Holds** | Ein Teaches Link gilt als Holds erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Teaches is in“ gesetzt ist. |
+| **DR-156 Teaches is Concluded** | Ein Teaches Link gilt als Is Concluded erfüllend, wenn alles Folgende gilt: das Kennzeichen „Teaches Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-157 Subject Label** | Ein Teaches Link: Subject Label ist der Name des zugehörigen Subject des Teaches Link. |
+| **DR-158 Object Label** | Ein Teaches Link: Object Label ist der Name des zugehörigen Object des Teaches Link. |
+| **DR-159 Teaches is Stated and in** | Ein Teaches Link gilt als Is Stated and in erfüllend, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Teaches is in“ gesetzt ist. |
+| **DR-160 Conclusion Count** | Das Feld „Conclusion Count“ des Teaches Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Teaches is Concluded“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-161 Stated Count** | Das Feld „Stated Count“ des Teaches Link wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Teaches is Stated and in“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-162 Attends Links Conclusion Count** | Ein Reasoning: Attends Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Attends Links. |
+| **DR-163 Attends Links Stated Count** | Ein Reasoning: Attends Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Attends Links. |
+| **DR-164 Individuals Conclusion Count** | Ein Reasoning: Individuals Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Individuals. |
+| **DR-165 Individuals Stated Count** | Ein Reasoning: Individuals Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Individuals. |
+| **DR-166 Is Ancestor of Links Conclusion Count** | Ein Reasoning: Is Ancestor of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Ancestor of Links. |
+| **DR-167 Is Ancestor of Links Stated Count** | Ein Reasoning: Is Ancestor of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Ancestor of Links. |
+| **DR-168 Is Classmate of Links Conclusion Count** | Ein Reasoning: Is Classmate of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Classmate of Links. |
+| **DR-169 Is Classmate of Links Stated Count** | Ein Reasoning: Is Classmate of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Classmate of Links. |
+| **DR-170 Is Friend of Links Conclusion Count** | Ein Reasoning: Is Friend of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Friend of Links. |
+| **DR-171 Is Friend of Links Stated Count** | Ein Reasoning: Is Friend of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Friend of Links. |
+| **DR-172 Is Grandparent of Links Conclusion Count** | Ein Reasoning: Is Grandparent of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Grandparent of Links. |
+| **DR-173 Is Grandparent of Links Stated Count** | Ein Reasoning: Is Grandparent of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Grandparent of Links. |
+| **DR-174 Is Parent of Links Conclusion Count** | Ein Reasoning: Is Parent of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Parent of Links. |
+| **DR-175 Is Parent of Links Contradiction Count** | Ein Reasoning: Is Parent of Links Contradiction Count ist die Gesamtsumme von Contradiction Count über die mit dem Reasoning verbundenen Is Parent of Links. |
+| **DR-176 Is Parent of Links Stated Count** | Ein Reasoning: Is Parent of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Parent of Links. |
+| **DR-177 Is Sibling of Links Conclusion Count** | Ein Reasoning: Is Sibling of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Sibling of Links. |
+| **DR-178 Is Sibling of Links Stated Count** | Ein Reasoning: Is Sibling of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Sibling of Links. |
+| **DR-179 Is Spouse of Links Conclusion Count** | Ein Reasoning: Is Spouse of Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Is Spouse of Links. |
+| **DR-180 Is Spouse of Links Stated Count** | Ein Reasoning: Is Spouse of Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Is Spouse of Links. |
+| **DR-181 Plays At Links Conclusion Count** | Ein Reasoning: Plays At Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Plays At Links. |
+| **DR-182 Plays At Links Stated Count** | Ein Reasoning: Plays At Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Plays At Links. |
+| **DR-183 Teaches Links Conclusion Count** | Ein Reasoning: Teaches Links Conclusion Count ist die Gesamtsumme von Conclusion Count über die mit dem Reasoning verbundenen Teaches Links. |
+| **DR-184 Teaches Links Stated Count** | Ein Reasoning: Teaches Links Stated Count ist die Gesamtsumme von Stated Count über die mit dem Reasoning verbundenen Teaches Links. |
+| **DR-185 Count of Stated Facts** | Ein Reasoning: Count of Stated Facts wird berechnet als der Attends Links Stated Count plus der Individuals Stated Count plus der Is Ancestor of Links Stated Count plus der Is Classmate of Links Stated Count plus der Is Friend of Links Stated Count plus der Is Grandparent of Links Stated Count plus der Is Parent of Links Stated Count plus der Is Sibling of Links Stated Count plus der Is Spouse of Links Stated Count plus der Plays At Links Stated Count plus der Teaches Links Stated Count. |
+| **DR-186 Count of Conclusions** | Ein Reasoning: Count of Conclusions wird berechnet als der Attends Links Conclusion Count plus der Individuals Conclusion Count plus der Is Ancestor of Links Conclusion Count plus der Is Classmate of Links Conclusion Count plus der Is Friend of Links Conclusion Count plus der Is Grandparent of Links Conclusion Count plus der Is Parent of Links Conclusion Count plus der Is Sibling of Links Conclusion Count plus der Is Spouse of Links Conclusion Count plus der Plays At Links Conclusion Count plus der Teaches Links Conclusion Count. |
+| **DR-187 Count of Contradictions** | Ein Reasoning: Count of Contradictions entspricht Is Parent of Links Contradiction Count. |
+| **DR-188 Count of Violations** | Ein Reasoning: Count of Violations wird berechnet als 0. |
+| **DR-189 Is Consistent** | Ein Reasoning gilt als ein Consistent, wenn alles Folgende gilt: der Count of Contradictions 0 ist und der Count of Violations 0 ist. |
+| **DR-190 Name** | Ein Is Grandparent of Paths: Name wird berechnet als der Path Start Label, gefolgt von „ is grandparent of “, gefolgt von der Path End Label, gefolgt von „ through “, gefolgt von der Middle Label. |
+| **DR-191 Path Start** | Ein Is Grandparent of Paths: Path Start ist der Subject des zugehörigen Upper des Is Grandparent of Paths. |
+| **DR-192 Middle** | Ein Is Grandparent of Paths: Middle ist der Object des zugehörigen Upper des Is Grandparent of Paths. |
+| **DR-193 Lower Start** | Ein Is Grandparent of Paths: Lower Start ist der Subject des zugehörigen Lower des Is Grandparent of Paths. |
+| **DR-194 Path End** | Ein Is Grandparent of Paths: Path End ist der Object des zugehörigen Lower des Is Grandparent of Paths. |
+| **DR-195 Upper Holds** | Ein Is Grandparent of Paths: Upper Holds ist wahr, wenn der zugehörige Upper des Is Grandparent of Paths ist ein Parent of Holds. |
+| **DR-196 Lower Holds** | Ein Is Grandparent of Paths: Lower Holds ist wahr, wenn der zugehörige Lower des Is Grandparent of Paths ist ein Parent of Holds. |
+| **DR-197 Meets** | Ein Is Grandparent of Paths gilt als erfüllend, wenn alles Folgende gilt: die Middle der Lower Start ist und der Path Start nicht der Path End ist. |
+| **DR-198 Chain is on** | Ein Is Grandparent of Paths: Chain is on ist wahr, wenn der zugehörige Reasoning des Is Grandparent of Paths ist on. |
+| **DR-199 Holds** | Ein Is Grandparent of Paths gilt als haltend, wenn alles Folgende gilt: das Kennzeichen „Meets“ gesetzt ist; das Kennzeichen „Chain is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; und das Kennzeichen „Lower Holds“ gesetzt ist. |
+| **DR-200 Is Grandparent of is in** | Ein Is Grandparent of Paths: Is Grandparent of is in ist wahr, wenn der zugehörige Reasoning des Is Grandparent of Paths ist ein Grandparent of is in. |
+| **DR-201 Is Grandparent of Holds** | Ein Is Grandparent of Paths gilt als ein Grandparent of Holds, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is Grandparent of is in“ gesetzt ist. |
+| **DR-202 Path Start Label** | Ein Is Grandparent of Paths: Path Start Label ist der Subject Label des zugehörigen Upper des Is Grandparent of Paths. |
+| **DR-203 Middle Label** | Ein Is Grandparent of Paths: Middle Label ist der Object Label des zugehörigen Upper des Is Grandparent of Paths. |
+| **DR-204 Path End Label** | Ein Is Grandparent of Paths: Path End Label ist der Object Label des zugehörigen Lower des Is Grandparent of Paths. |
 
 ## 5 Rückverfolgbarkeit zum Schema
 
@@ -1008,11 +976,9 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsParentOfLinks.IsAncestorOfIsIn** | Nachschlagewert | `Lookup(Reasoning.IsAncestorOfIsIn via Reasoning)` |
 | **IsParentOfLinks.SubpropertyIsOn** | Nachschlagewert | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
 | **IsParentOfLinks.IsAncestorOfHolds** | Formel | `If(Or(And(IsStated, IsAncestorOfIsIn, IsParentOfIsIn, SubpropertyIsOn, Subject <> Object), And(IsStatedAsInverse, IsAncestorOfIsIn, IsChildOfIsIn, IsParentOfIsIn, InverseIsOn, SubpropertyIsOn, Subject <> Object)), True())` |
-| **IsParentOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsParentOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
 | **IsParentOfLinks.IsChildOfIsConcludedReversed** | Formel | `If(And(IsChildOfHoldsReversed, Not(IsStatedAsInverse)), True())` |
 | **IsParentOfLinks.IsParentOfIsConcluded** | Formel | `If(And(IsParentOfHolds, Not(IsStated)), True())` |
-| **IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount** | Rollup | `Count(IsSpouseOfLinks via PairKey)` |
+| **IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount** | Rollup | `Count(IsSpouseOfLinks via Subject)` |
 | **IsParentOfLinks.DisjointIsOn** | Nachschlagewert | `Lookup(Reasoning.DisjointIsOn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfClashesIsSpouseOf** | Formel | `If(And(DisjointIsOn, IsParentOfHolds, IsParentOfMeetsIsSpouseOfCount > 0), True())` |
 | **IsParentOfLinks.SubjectLabel** | Nachschlagewert | `Lookup(Individuals.Name via Subject)` |
@@ -1027,9 +993,7 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsSpouseOfLinks.IsSpouseOfStatedHere** | Formel | `If(And(IsStated, IsSpouseOfIsIn), True())` |
 | **IsSpouseOfLinks.SymmetricIsOn** | Nachschlagewert | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsSpouseOfLinks.IsSpouseOfHoldsReversed** | Formel | `If(And(IsStated, IsSpouseOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsSpouseOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsSpouseOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
-| **IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount** | Rollup | `Count(IsSpouseOfLinks via ReversePairKey)` |
+| **IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount** | Rollup | `Count(IsSpouseOfLinks via Object)` |
 | **IsSpouseOfLinks.IsSpouseOfHolds** | Formel | `If(Or(IsSpouseOfStatedHere, IsSpouseOfFromIsSpouseOfLinksReversedCount > 0), True())` |
 | **IsSpouseOfLinks.IsSpouseOfIsConcluded** | Formel | `If(And(IsSpouseOfHolds, Not(IsStated)), True())` |
 | **IsSpouseOfLinks.SubjectLabel** | Nachschlagewert | `Lookup(Individuals.Name via Subject)` |
@@ -1053,9 +1017,7 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsFriendOfLinks.IsFriendOfStatedHere** | Formel | `If(And(IsStated, IsFriendOfIsIn), True())` |
 | **IsFriendOfLinks.SymmetricIsOn** | Nachschlagewert | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsFriendOfLinks.IsFriendOfHoldsReversed** | Formel | `If(And(IsStated, IsFriendOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsFriendOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsFriendOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
-| **IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount** | Rollup | `Count(IsFriendOfLinks via ReversePairKey)` |
+| **IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount** | Rollup | `Count(IsFriendOfLinks via Object)` |
 | **IsFriendOfLinks.IsFriendOfHolds** | Formel | `If(Or(IsFriendOfStatedHere, IsFriendOfFromIsFriendOfLinksReversedCount > 0), True())` |
 | **IsFriendOfLinks.IsFriendOfIsConcluded** | Formel | `If(And(IsFriendOfHolds, Not(IsStated)), True())` |
 | **IsFriendOfLinks.SubjectLabel** | Nachschlagewert | `Lookup(Individuals.Name via Subject)` |
@@ -1066,9 +1028,7 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsGrandparentOfLinks.Name** | Formel | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | Nachschlagewert | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | Formel | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
-| **IsGrandparentOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsGrandparentOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
-| **IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount** | Rollup | `Count(IsGrandparentOfPaths via PairKey)` |
+| **IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount** | Rollup | `Count(IsGrandparentOfPaths via PathStart)` |
 | **IsGrandparentOfLinks.IsGrandparentOfHolds** | Formel | `If(Or(IsGrandparentOfStatedHere, IsGrandparentOfFromIsGrandparentOfPathsCount > 0), True())` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsConcluded** | Formel | `If(And(IsGrandparentOfHolds, Not(IsStated)), True())` |
 | **IsGrandparentOfLinks.SubjectLabel** | Nachschlagewert | `Lookup(Individuals.Name via Subject)` |
@@ -1081,9 +1041,7 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsSiblingOfLinks.IsSiblingOfStatedHere** | Formel | `If(And(IsStated, IsSiblingOfIsIn), True())` |
 | **IsSiblingOfLinks.SymmetricIsOn** | Nachschlagewert | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsSiblingOfLinks.IsSiblingOfHoldsReversed** | Formel | `If(And(IsStated, IsSiblingOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsSiblingOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsSiblingOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
-| **IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount** | Rollup | `Count(IsSiblingOfLinks via ReversePairKey)` |
+| **IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount** | Rollup | `Count(IsSiblingOfLinks via Object)` |
 | **IsSiblingOfLinks.IsSiblingOfHolds** | Formel | `If(Or(IsSiblingOfStatedHere, IsSiblingOfFromIsSiblingOfLinksReversedCount > 0), True())` |
 | **IsSiblingOfLinks.IsSiblingOfIsConcluded** | Formel | `If(And(IsSiblingOfHolds, Not(IsStated)), True())` |
 | **IsSiblingOfLinks.SubjectLabel** | Nachschlagewert | `Lookup(Individuals.Name via Subject)` |
@@ -1094,9 +1052,7 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsAncestorOfLinks.Name** | Formel | `Concat(SubjectLabel, " is ancestor of ", ObjectLabel)` |
 | **IsAncestorOfLinks.IsAncestorOfIsIn** | Nachschlagewert | `Lookup(Reasoning.IsAncestorOfIsIn via Reasoning)` |
 | **IsAncestorOfLinks.IsAncestorOfStatedHere** | Formel | `If(And(IsStated, IsAncestorOfIsIn), True())` |
-| **IsAncestorOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsAncestorOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
-| **IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount** | Rollup | `Count(IsParentOfLinks via PairKey)` |
+| **IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount** | Rollup | `Count(IsParentOfLinks via Subject)` |
 | **IsAncestorOfLinks.HoldsDirectly** | Formel | `If(Or(IsAncestorOfStatedHere, IsAncestorOfFromIsParentOfLinksCount > 0), True())` |
 | **IsAncestorOfLinks.IsAncestorOfReachCount** | Rollup | `Count(vw_is_ancestor_of_links_closure_where_holds_directly via FromId)` |
 | **IsAncestorOfLinks.TransitiveIsOn** | Nachschlagewert | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
@@ -1112,9 +1068,7 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | Formel | `If(And(IsStated, IsClassmateOfIsIn), True())` |
 | **IsClassmateOfLinks.SymmetricIsOn** | Nachschlagewert | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfHoldsReversed** | Formel | `If(And(IsStated, IsClassmateOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsClassmateOfLinks.PairKey** | Formel | `Concat(Subject, "\|", Object)` |
-| **IsClassmateOfLinks.ReversePairKey** | Formel | `Concat(Object, "\|", Subject)` |
-| **IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount** | Rollup | `Count(IsClassmateOfLinks via ReversePairKey)` |
+| **IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount** | Rollup | `Count(IsClassmateOfLinks via Object)` |
 | **IsClassmateOfLinks.IsClassmateOfHolds** | Formel | `If(Or(IsClassmateOfStatedHere, IsClassmateOfFromIsClassmateOfLinksReversedCount > 0), True())` |
 | **IsClassmateOfLinks.IsClassmateOfIsConcluded** | Formel | `If(And(IsClassmateOfHolds, Not(IsStated)), True())` |
 | **IsClassmateOfLinks.SubjectLabel** | Nachschlagewert | `Lookup(Individuals.Name via Subject)` |
@@ -1180,8 +1134,6 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **IsGrandparentOfPaths.Holds** | Formel | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **IsGrandparentOfPaths.IsGrandparentOfIsIn** | Nachschlagewert | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfPaths.IsGrandparentOfHolds** | Formel | `If(And(Holds, IsGrandparentOfIsIn), True())` |
-| **IsGrandparentOfPaths.PairKey** | Formel | `Concat(PathStart, "\|", PathEnd)` |
-| **IsGrandparentOfPaths.ReversePairKey** | Formel | `Concat(PathEnd, "\|", PathStart)` |
 | **IsGrandparentOfPaths.PathStartLabel** | Nachschlagewert | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | Nachschlagewert | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | Nachschlagewert | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |

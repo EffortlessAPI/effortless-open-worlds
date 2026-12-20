@@ -303,7 +303,6 @@ _ƒ menandai kolom terhitung._
 - Setiap **teacher** merujuk pada tepat satu **thing**
 - Setiap **bandstand** merujuk pada tepat satu **thing**
 - Setiap **is parent of** merujuk pada tepat satu **person**
-- Setiap **is parent of** merujuk pada tepat satu **thing**
 - Setiap **is child of** merujuk pada tepat satu **thing**
 - Setiap **is spouse of** merujuk pada tepat satu **person**
 - Setiap **is spouse of** merujuk pada tepat satu **thing**
@@ -344,7 +343,7 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap bandstand **harus** merujuk pada tepat satu thing.
 - Setiap bandstand **harus** menyatakan apakah tergolong “asserted”.
 - Setiap is parent of **harus** merujuk pada tepat satu person sebagai subject.
-- Setiap is parent of **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap is parent of **harus** merujuk pada tepat satu person sebagai object.
 - Setiap is child of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is child of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is spouse of **harus** merujuk pada tepat satu person sebagai subject.

@@ -17,9 +17,25 @@ const LINKS = ['isParentOf', 'isSpouseOf'];
 const fixture = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8'));
 const laid = (town) => { const hub = path.join(tempDir('towns-people-'), 'effortless-rulebook.json'); fs.copyFileSync(committedHub(), hub); layTown({ hubPath: hub, town }); return new Workspace(hub); };
 
-test('the platform says the subject of is parent of and of is spouse of is a Person', () => {
+test('the platform says the subject of is parent of and of is spouse of is a Person, and so is a parent\'s child', () => {
   const ws = new Workspace(committedHub());
   for (const id of LINKS) assert.equal(ws.get('Properties', id).DomainClass, 'Person', `${id}: its domain`);
+  // (owner, 2026-12-19, of Tiny Town, Otto parent of Clara parent of Tessa: Tessa, only ever a child, stayed unknown, and Clara, a parent too, had a house
+  // of her own with nobody in it: "There is a parent/child - and they are in different houses." A child is a Person: the range of is parent of.)
+  assert.equal(ws.get('Properties', 'isParentOf').RangeClass, 'Person', 'isParentOf: its range');
+});
+
+test('the street: a grandparent, a parent and a child stated with nothing else; the child is a person and lives with the parent', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43879 });
+  const page = await openPage('http://127.0.0.1:43879/v2/street/');
+  try {
+    await change(app, { op: 'join', label: 'Milo' }, { op: 'join', label: 'Maya' }, { op: 'join', label: 'Liam' });
+    await change(app, { op: 'state', subject: 'Milo', property: 'isParentOf', object: 'Maya' }, { op: 'state', subject: 'Maya', property: 'isParentOf', object: 'Liam' });
+    const t = await townOf(app);
+    for (const who of ['Milo', 'Maya', 'Liam']) assert.ok(are(t, 'Person').includes(who), `${who} is a Person`);
+    await page.until(`window.street && ['Milo', 'Maya', 'Liam'].every((id) => street.plan().people.some((p) => p.id === id))`, 'all three on the street');
+    assert.ok(await page.run(`street.layout().houses.some((h) => h.members.includes('Maya') && h.members.includes('Liam'))`), 'the child lives with the parent');
+  } finally { await page.close(); app.stop(); }
 });
 
 test('a town saved before the platform said so is laid with it; a class the town\'s own row names stands', () => {

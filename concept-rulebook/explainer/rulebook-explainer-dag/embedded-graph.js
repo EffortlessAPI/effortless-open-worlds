@@ -142,7 +142,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "schema": [
       {"name": "isParentOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
-      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
+      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Person"}
     ],
     "data": [
       {"isParentOfId": "Otto|isParentOf|Martin", "Subject": "Otto", "Object": "Martin"},
@@ -570,7 +570,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "An is parent of **must** reference exactly one person as its subject.",
-        "An is parent of **must** reference exactly one thing as its object."
+        "An is parent of **must** reference exactly one person as its object."
       ],
       "isChildOf": [
         "An is child of **must** reference exactly one thing as its subject.",
@@ -697,7 +697,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "**يجب أن** يشير كل سجل «is parent of» إلى سجل «person» واحد فقط عبر حقل «subject».",
-        "**يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «object»."
+        "**يجب أن** يشير كل سجل «is parent of» إلى سجل «person» واحد فقط عبر حقل «object»."
       ],
       "isChildOf": [
         "**يجب أن** يشير كل سجل «is child of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
@@ -824,7 +824,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Ein is Parent of **muss** auf genau einen Person als seinen Subject verweisen.",
-        "Ein is Parent of **muss** auf genau einen Thing als seinen Object verweisen."
+        "Ein is Parent of **muss** auf genau einen Person als seinen Object verweisen."
       ],
       "isChildOf": [
         "Ein is Child of **muss** auf genau einen Thing als seinen Subject verweisen.",
@@ -951,7 +951,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Un is parent of **debe** referenciar exactamente un person como su subject.",
-        "Un is parent of **debe** referenciar exactamente un thing como su object."
+        "Un is parent of **debe** referenciar exactamente un person como su object."
       ],
       "isChildOf": [
         "Un is child of **debe** referenciar exactamente un thing como su subject.",
@@ -1078,7 +1078,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Un is parent of **doit** référencer exactement un person comme son subject.",
-        "Un is parent of **doit** référencer exactement un thing comme son object."
+        "Un is parent of **doit** référencer exactement un person comme son object."
       ],
       "isChildOf": [
         "Un is child of **doit** référencer exactement un thing comme son subject.",
@@ -1205,7 +1205,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "is parent of को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।",
-        "is parent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
+        "is parent of को अपने “object” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।"
       ],
       "isChildOf": [
         "is child of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
@@ -1332,7 +1332,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Setiap is parent of **harus** merujuk pada tepat satu person sebagai subject.",
-        "Setiap is parent of **harus** merujuk pada tepat satu thing sebagai object."
+        "Setiap is parent of **harus** merujuk pada tepat satu person sebagai object."
       ],
       "isChildOf": [
         "Setiap is child of **harus** merujuk pada tepat satu thing sebagai subject.",
@@ -1459,7 +1459,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Un is parent of **deve** referenziare esattamente un person come suo subject.",
-        "Un is parent of **deve** referenziare esattamente un thing come suo object."
+        "Un is parent of **deve** referenziare esattamente un person come suo object."
       ],
       "isChildOf": [
         "Un is child of **deve** referenziare esattamente un thing come suo subject.",
@@ -1586,7 +1586,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "is parent ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。",
-        "is parent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
+        "is parent ofは、objectとして「person」をちょうど 1 件参照し**なければなりません**。"
       ],
       "isChildOf": [
         "is child ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
@@ -1713,7 +1713,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "‘is parent of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
+        "‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "isChildOf": [
         "‘is child of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -1840,7 +1840,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Een is parent of **moet** naar precies één person verwijzen als zijn subject.",
-        "Een is parent of **moet** naar precies één thing verwijzen als zijn object."
+        "Een is parent of **moet** naar precies één person verwijzen als zijn object."
       ],
       "isChildOf": [
         "Een is child of **moet** naar precies één thing verwijzen als zijn subject.",
@@ -1967,7 +1967,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Um is parent of **deve** referenciar exatamente um person como seu subject.",
-        "Um is parent of **deve** referenciar exatamente um thing como seu object."
+        "Um is parent of **deve** referenciar exatamente um person como seu object."
       ],
       "isChildOf": [
         "Um is child of **deve** referenciar exatamente um thing como seu subject.",
@@ -2094,7 +2094,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Is parent of **обязан** ссылаться ровно на один «person» в роли «subject».",
-        "Is parent of **обязан** ссылаться ровно на один «thing» в роли «object»."
+        "Is parent of **обязан** ссылаться ровно на один «person» в роли «object»."
       ],
       "isChildOf": [
         "Is child of **обязан** ссылаться ровно на один «thing» в роли «subject».",
@@ -2221,7 +2221,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "“is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.",
-        "“is parent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
+        "“is parent of” kaydı, “object” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**."
       ],
       "isChildOf": [
         "“is child of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
@@ -2348,7 +2348,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "Mỗi is parent of **phải** tham chiếu đến đúng một person với vai trò subject.",
-        "Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò object."
+        "Mỗi is parent of **phải** tham chiếu đến đúng một person với vai trò object."
       ],
       "isChildOf": [
         "Mỗi is child of **phải** tham chiếu đến đúng một thing với vai trò subject.",
@@ -2475,7 +2475,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "isParentOf": [
         "is parent of**必须**恰好引用一个“person”作为其subject。",
-        "is parent of**必须**恰好引用一个“thing”作为其object。"
+        "is parent of**必须**恰好引用一个“person”作为其object。"
       ],
       "isChildOf": [
         "is child of**必须**恰好引用一个“thing”作为其subject。",
@@ -2552,4 +2552,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "e65f84930a7398c2" };
+}, stamp: "fed59cc372017668" };

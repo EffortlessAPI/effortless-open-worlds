@@ -267,8 +267,6 @@ const isParentOfLinksFieldTypes = {
     is_ancestor_of_is_in: "*bool",
     subproperty_is_on: "*bool",
     is_ancestor_of_holds: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_child_of_is_concluded_reversed: "*bool",
     is_parent_of_is_concluded: "*bool",
     is_parent_of_meets_is_spouse_of_count: "*int",
@@ -305,18 +303,6 @@ export function calcIsParentOfLinksIsParentOfHolds(tc) {
  *  Formula: =IF(OR(AND({{IsStated}}, {{IsAncestorOfIsIn}}, {{IsParentOfIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), AND({{IsStatedAsInverse}}, {{IsAncestorOfIsIn}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}})), TRUE()) */
 export function calcIsParentOfLinksIsAncestorOfHolds(tc) {
     return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_ancestor_of_is_in)), erbBool3(vBool(tc.is_parent_of_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated_as_inverse)), erbBool3(vBool(tc.is_ancestor_of_is_in)), erbBool3(vBool(tc.is_child_of_is_in)), erbBool3(vBool(tc.is_parent_of_is_in)), erbBool3(vBool(tc.inverse_is_on)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsParentOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsParentOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the IsChildOfIsConcludedReversed calculated field.
  *  TRUE when isChildOf holds on this row and nobody stated it: a conclusion.
@@ -373,8 +359,6 @@ export function computeIsParentOfLinks(tc) {
     calcGuard(tc, isParentOfLinksFieldTypes, "is_child_of_holds_reversed", () => { tc.is_child_of_holds_reversed = calcIsParentOfLinksIsChildOfHoldsReversed(tc); });
     calcGuard(tc, isParentOfLinksFieldTypes, "is_parent_of_holds", () => { tc.is_parent_of_holds = calcIsParentOfLinksIsParentOfHolds(tc); });
     calcGuard(tc, isParentOfLinksFieldTypes, "is_ancestor_of_holds", () => { tc.is_ancestor_of_holds = calcIsParentOfLinksIsAncestorOfHolds(tc); });
-    calcGuard(tc, isParentOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsParentOfLinksPairKey(tc); });
-    calcGuard(tc, isParentOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsParentOfLinksReversePairKey(tc); });
     calcGuard(tc, isParentOfLinksFieldTypes, "is_child_of_is_stated_and_in", () => { tc.is_child_of_is_stated_and_in = calcIsParentOfLinksIsChildOfIsStatedAndIn(tc); });
     calcGuard(tc, isParentOfLinksFieldTypes, "is_parent_of_is_stated_and_in", () => { tc.is_parent_of_is_stated_and_in = calcIsParentOfLinksIsParentOfIsStatedAndIn(tc); });
     // Level 2
@@ -402,8 +386,6 @@ const isSpouseOfLinksFieldTypes = {
     is_spouse_of_stated_here: "*bool",
     symmetric_is_on: "*bool",
     is_spouse_of_holds_reversed: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_spouse_of_from_is_spouse_of_links_reversed_count: "*int",
     is_spouse_of_holds: "*bool",
     is_spouse_of_is_concluded: "*bool",
@@ -430,18 +412,6 @@ export function calcIsSpouseOfLinksIsSpouseOfStatedHere(tc) {
  *  Formula: =IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
 export function calcIsSpouseOfLinksIsSpouseOfHoldsReversed(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_spouse_of_is_in)), erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsSpouseOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsSpouseOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the IsSpouseOfHolds calculated field.
  *  TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.
@@ -479,8 +449,6 @@ export function computeIsSpouseOfLinks(tc) {
     calcGuard(tc, isSpouseOfLinksFieldTypes, "name", () => { tc.name = calcIsSpouseOfLinksName(tc); });
     calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_stated_here", () => { tc.is_spouse_of_stated_here = calcIsSpouseOfLinksIsSpouseOfStatedHere(tc); });
     calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_holds_reversed", () => { tc.is_spouse_of_holds_reversed = calcIsSpouseOfLinksIsSpouseOfHoldsReversed(tc); });
-    calcGuard(tc, isSpouseOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsSpouseOfLinksPairKey(tc); });
-    calcGuard(tc, isSpouseOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsSpouseOfLinksReversePairKey(tc); });
     calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_is_stated_and_in", () => { tc.is_spouse_of_is_stated_and_in = calcIsSpouseOfLinksIsSpouseOfIsStatedAndIn(tc); });
     // Level 2
     calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_holds", () => { tc.is_spouse_of_holds = calcIsSpouseOfLinksIsSpouseOfHolds(tc); });
@@ -577,8 +545,6 @@ const isFriendOfLinksFieldTypes = {
     is_friend_of_stated_here: "*bool",
     symmetric_is_on: "*bool",
     is_friend_of_holds_reversed: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_friend_of_from_is_friend_of_links_reversed_count: "*int",
     is_friend_of_holds: "*bool",
     is_friend_of_is_concluded: "*bool",
@@ -605,18 +571,6 @@ export function calcIsFriendOfLinksIsFriendOfStatedHere(tc) {
  *  Formula: =IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
 export function calcIsFriendOfLinksIsFriendOfHoldsReversed(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in)), erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsFriendOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsFriendOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the IsFriendOfHolds calculated field.
  *  TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
@@ -654,8 +608,6 @@ export function computeIsFriendOfLinks(tc) {
     calcGuard(tc, isFriendOfLinksFieldTypes, "name", () => { tc.name = calcIsFriendOfLinksName(tc); });
     calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_stated_here", () => { tc.is_friend_of_stated_here = calcIsFriendOfLinksIsFriendOfStatedHere(tc); });
     calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds_reversed", () => { tc.is_friend_of_holds_reversed = calcIsFriendOfLinksIsFriendOfHoldsReversed(tc); });
-    calcGuard(tc, isFriendOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsFriendOfLinksPairKey(tc); });
-    calcGuard(tc, isFriendOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsFriendOfLinksReversePairKey(tc); });
     calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_stated_and_in", () => { tc.is_friend_of_is_stated_and_in = calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc); });
     // Level 2
     calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds", () => { tc.is_friend_of_holds = calcIsFriendOfLinksIsFriendOfHolds(tc); });
@@ -679,8 +631,6 @@ const isGrandparentOfLinksFieldTypes = {
     reasoning: "*string",
     is_grandparent_of_is_in: "*bool",
     is_grandparent_of_stated_here: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_grandparent_of_from_is_grandparent_of_paths_count: "*int",
     is_grandparent_of_holds: "*bool",
     is_grandparent_of_is_concluded: "*bool",
@@ -701,18 +651,6 @@ export function calcIsGrandparentOfLinksName(tc) {
  *  Formula: =IF(AND({{IsStated}}, {{IsGrandparentOfIsIn}}), TRUE()) */
 export function calcIsGrandparentOfLinksIsGrandparentOfStatedHere(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_grandparent_of_is_in)))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsGrandparentOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsGrandparentOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the IsGrandparentOfHolds calculated field.
  *  TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table.
@@ -749,8 +687,6 @@ export function computeIsGrandparentOfLinks(tc) {
     // Level 1
     calcGuard(tc, isGrandparentOfLinksFieldTypes, "name", () => { tc.name = calcIsGrandparentOfLinksName(tc); });
     calcGuard(tc, isGrandparentOfLinksFieldTypes, "is_grandparent_of_stated_here", () => { tc.is_grandparent_of_stated_here = calcIsGrandparentOfLinksIsGrandparentOfStatedHere(tc); });
-    calcGuard(tc, isGrandparentOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsGrandparentOfLinksPairKey(tc); });
-    calcGuard(tc, isGrandparentOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsGrandparentOfLinksReversePairKey(tc); });
     calcGuard(tc, isGrandparentOfLinksFieldTypes, "is_grandparent_of_is_stated_and_in", () => { tc.is_grandparent_of_is_stated_and_in = calcIsGrandparentOfLinksIsGrandparentOfIsStatedAndIn(tc); });
     // Level 2
     calcGuard(tc, isGrandparentOfLinksFieldTypes, "is_grandparent_of_holds", () => { tc.is_grandparent_of_holds = calcIsGrandparentOfLinksIsGrandparentOfHolds(tc); });
@@ -776,8 +712,6 @@ const isSiblingOfLinksFieldTypes = {
     is_sibling_of_stated_here: "*bool",
     symmetric_is_on: "*bool",
     is_sibling_of_holds_reversed: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_sibling_of_from_is_sibling_of_links_reversed_count: "*int",
     is_sibling_of_holds: "*bool",
     is_sibling_of_is_concluded: "*bool",
@@ -804,18 +738,6 @@ export function calcIsSiblingOfLinksIsSiblingOfStatedHere(tc) {
  *  Formula: =IF(AND({{IsStated}}, {{IsSiblingOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
 export function calcIsSiblingOfLinksIsSiblingOfHoldsReversed(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_sibling_of_is_in)), erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsSiblingOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsSiblingOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the IsSiblingOfHolds calculated field.
  *  TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table.
@@ -853,8 +775,6 @@ export function computeIsSiblingOfLinks(tc) {
     calcGuard(tc, isSiblingOfLinksFieldTypes, "name", () => { tc.name = calcIsSiblingOfLinksName(tc); });
     calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_stated_here", () => { tc.is_sibling_of_stated_here = calcIsSiblingOfLinksIsSiblingOfStatedHere(tc); });
     calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_holds_reversed", () => { tc.is_sibling_of_holds_reversed = calcIsSiblingOfLinksIsSiblingOfHoldsReversed(tc); });
-    calcGuard(tc, isSiblingOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsSiblingOfLinksPairKey(tc); });
-    calcGuard(tc, isSiblingOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsSiblingOfLinksReversePairKey(tc); });
     calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_is_stated_and_in", () => { tc.is_sibling_of_is_stated_and_in = calcIsSiblingOfLinksIsSiblingOfIsStatedAndIn(tc); });
     // Level 2
     calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_holds", () => { tc.is_sibling_of_holds = calcIsSiblingOfLinksIsSiblingOfHolds(tc); });
@@ -878,8 +798,6 @@ const isAncestorOfLinksFieldTypes = {
     reasoning: "*string",
     is_ancestor_of_is_in: "*bool",
     is_ancestor_of_stated_here: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_ancestor_of_from_is_parent_of_links_count: "*int",
     holds_directly: "*bool",
     is_ancestor_of_closure: "any",
@@ -904,18 +822,6 @@ export function calcIsAncestorOfLinksName(tc) {
  *  Formula: =IF(AND({{IsStated}}, {{IsAncestorOfIsIn}}), TRUE()) */
 export function calcIsAncestorOfLinksIsAncestorOfStatedHere(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_ancestor_of_is_in)))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsAncestorOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsAncestorOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the HoldsDirectly calculated field.
  *  TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
@@ -958,8 +864,6 @@ export function computeIsAncestorOfLinks(tc) {
     // Level 1
     calcGuard(tc, isAncestorOfLinksFieldTypes, "name", () => { tc.name = calcIsAncestorOfLinksName(tc); });
     calcGuard(tc, isAncestorOfLinksFieldTypes, "is_ancestor_of_stated_here", () => { tc.is_ancestor_of_stated_here = calcIsAncestorOfLinksIsAncestorOfStatedHere(tc); });
-    calcGuard(tc, isAncestorOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsAncestorOfLinksPairKey(tc); });
-    calcGuard(tc, isAncestorOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsAncestorOfLinksReversePairKey(tc); });
     calcGuard(tc, isAncestorOfLinksFieldTypes, "is_ancestor_of_is_stated_and_in", () => { tc.is_ancestor_of_is_stated_and_in = calcIsAncestorOfLinksIsAncestorOfIsStatedAndIn(tc); });
     // Level 2
     calcGuard(tc, isAncestorOfLinksFieldTypes, "holds_directly", () => { tc.holds_directly = calcIsAncestorOfLinksHoldsDirectly(tc); });
@@ -987,8 +891,6 @@ const isClassmateOfLinksFieldTypes = {
     is_classmate_of_stated_here: "*bool",
     symmetric_is_on: "*bool",
     is_classmate_of_holds_reversed: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     is_classmate_of_from_is_classmate_of_links_reversed_count: "*int",
     is_classmate_of_holds: "*bool",
     is_classmate_of_is_concluded: "*bool",
@@ -1015,18 +917,6 @@ export function calcIsClassmateOfLinksIsClassmateOfStatedHere(tc) {
  *  Formula: =IF(AND({{IsStated}}, {{IsClassmateOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
 export function calcIsClassmateOfLinksIsClassmateOfHoldsReversed(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_classmate_of_is_in)), erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{Subject}}, "|", {{Object}}) */
-export function calcIsClassmateOfLinksPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject)), vS("|"), erbText(vStr(tc.object))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{Object}}, "|", {{Subject}}) */
-export function calcIsClassmateOfLinksReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.object)), vS("|"), erbText(vStr(tc.subject))));
 }
 /** Computes the IsClassmateOfHolds calculated field.
  *  TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table.
@@ -1064,8 +954,6 @@ export function computeIsClassmateOfLinks(tc) {
     calcGuard(tc, isClassmateOfLinksFieldTypes, "name", () => { tc.name = calcIsClassmateOfLinksName(tc); });
     calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_stated_here", () => { tc.is_classmate_of_stated_here = calcIsClassmateOfLinksIsClassmateOfStatedHere(tc); });
     calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_holds_reversed", () => { tc.is_classmate_of_holds_reversed = calcIsClassmateOfLinksIsClassmateOfHoldsReversed(tc); });
-    calcGuard(tc, isClassmateOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsClassmateOfLinksPairKey(tc); });
-    calcGuard(tc, isClassmateOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsClassmateOfLinksReversePairKey(tc); });
     calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_is_stated_and_in", () => { tc.is_classmate_of_is_stated_and_in = calcIsClassmateOfLinksIsClassmateOfIsStatedAndIn(tc); });
     // Level 2
     calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_holds", () => { tc.is_classmate_of_holds = calcIsClassmateOfLinksIsClassmateOfHolds(tc); });
@@ -1445,8 +1333,6 @@ const isGrandparentOfPathsFieldTypes = {
     holds: "*bool",
     is_grandparent_of_is_in: "*bool",
     is_grandparent_of_holds: "*bool",
-    pair_key: "*string",
-    reverse_pair_key: "*string",
     path_start_label: "*string",
     middle_label: "*string",
     path_end_label: "*string",
@@ -1475,25 +1361,11 @@ export function calcIsGrandparentOfPathsHolds(tc) {
 export function calcIsGrandparentOfPathsIsGrandparentOfHolds(tc) {
     return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.is_grandparent_of_is_in)))), () => vB(true), () => Null));
 }
-/** Computes the PairKey calculated field.
- *  The row's two ends, as one value other rows are matched on.
- *  Formula: =CONCAT({{PathStart}}, "|", {{PathEnd}}) */
-export function calcIsGrandparentOfPathsPairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.path_start)), vS("|"), erbText(vStr(tc.path_end))));
-}
-/** Computes the ReversePairKey calculated field.
- *  The row's two ends the other way round.
- *  Formula: =CONCAT({{PathEnd}}, "|", {{PathStart}}) */
-export function calcIsGrandparentOfPathsReversePairKey(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.path_end)), vS("|"), erbText(vStr(tc.path_start))));
-}
 /** Computes every calculated field of the row in dependency order. */
 export function computeIsGrandparentOfPaths(tc) {
     // Level 1
     calcGuard(tc, isGrandparentOfPathsFieldTypes, "name", () => { tc.name = calcIsGrandparentOfPathsName(tc); });
     calcGuard(tc, isGrandparentOfPathsFieldTypes, "meets", () => { tc.meets = calcIsGrandparentOfPathsMeets(tc); });
-    calcGuard(tc, isGrandparentOfPathsFieldTypes, "pair_key", () => { tc.pair_key = calcIsGrandparentOfPathsPairKey(tc); });
-    calcGuard(tc, isGrandparentOfPathsFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsGrandparentOfPathsReversePairKey(tc); });
     // Level 2
     calcGuard(tc, isGrandparentOfPathsFieldTypes, "holds", () => { tc.holds = calcIsGrandparentOfPathsHolds(tc); });
     // Level 3
@@ -1578,7 +1450,7 @@ export function loadClassDefinitionsRows(file) {
     return loadRows(file, { fields: classDefinitionsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 125;
+export const calculatedFieldCount = 109;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 7, fields: __meta__FieldTypes,
@@ -1633,7 +1505,7 @@ export const erbTables = [
             { field: "is_spouse_of_as_subject_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "subject", kind: "field", field: "individual_id" }, { range: "is_spouse_of_holds", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsParentOfLinks", file: "is_parent_of_links", rulebookRows: 4, fields: isParentOfLinksFieldTypes,
-        columns: { is_parent_of_links_id: "IsParentOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", is_stated_as_inverse: "IsStatedAsInverse", reasoning: "Reasoning", is_child_of_is_in: "IsChildOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", inverse_is_on: "InverseIsOn", is_child_of_holds_reversed: "IsChildOfHoldsReversed", is_parent_of_holds: "IsParentOfHolds", is_ancestor_of_is_in: "IsAncestorOfIsIn", subproperty_is_on: "SubpropertyIsOn", is_ancestor_of_holds: "IsAncestorOfHolds", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_child_of_is_concluded_reversed: "IsChildOfIsConcludedReversed", is_parent_of_is_concluded: "IsParentOfIsConcluded", is_parent_of_meets_is_spouse_of_count: "IsParentOfMeetsIsSpouseOfCount", disjoint_is_on: "DisjointIsOn", is_parent_of_clashes_is_spouse_of: "IsParentOfClashesIsSpouseOf", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_child_of_is_stated_and_in: "IsChildOfIsStatedAndIn", is_parent_of_is_stated_and_in: "IsParentOfIsStatedAndIn", conclusion_count: "ConclusionCount", contradiction_count: "ContradictionCount", stated_count: "StatedCount" },
+        columns: { is_parent_of_links_id: "IsParentOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", is_stated_as_inverse: "IsStatedAsInverse", reasoning: "Reasoning", is_child_of_is_in: "IsChildOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", inverse_is_on: "InverseIsOn", is_child_of_holds_reversed: "IsChildOfHoldsReversed", is_parent_of_holds: "IsParentOfHolds", is_ancestor_of_is_in: "IsAncestorOfIsIn", subproperty_is_on: "SubpropertyIsOn", is_ancestor_of_holds: "IsAncestorOfHolds", is_child_of_is_concluded_reversed: "IsChildOfIsConcludedReversed", is_parent_of_is_concluded: "IsParentOfIsConcluded", is_parent_of_meets_is_spouse_of_count: "IsParentOfMeetsIsSpouseOfCount", disjoint_is_on: "DisjointIsOn", is_parent_of_clashes_is_spouse_of: "IsParentOfClashesIsSpouseOf", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_child_of_is_stated_and_in: "IsChildOfIsStatedAndIn", is_parent_of_is_stated_and_in: "IsParentOfIsStatedAndIn", conclusion_count: "ConclusionCount", contradiction_count: "ContradictionCount", stated_count: "StatedCount" },
         stored: ["is_parent_of_links_id", "subject", "object", "is_stated", "is_stated_as_inverse", "reasoning"],
         compute: (row) => computeIsParentOfLinks(row),
         calcs: [
@@ -1641,8 +1513,6 @@ export const erbTables = [
             { field: "is_child_of_holds_reversed", deps: ["is_stated", "is_child_of_is_in", "is_parent_of_is_in", "inverse_is_on", "subject", "object", "is_stated_as_inverse"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "is_child_of_holds_reversed", () => { tc.is_child_of_holds_reversed = calcIsParentOfLinksIsChildOfHoldsReversed(tc); }) },
             { field: "is_parent_of_holds", deps: ["is_stated", "is_parent_of_is_in", "is_stated_as_inverse", "is_child_of_is_in", "inverse_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "is_parent_of_holds", () => { tc.is_parent_of_holds = calcIsParentOfLinksIsParentOfHolds(tc); }) },
             { field: "is_ancestor_of_holds", deps: ["is_stated", "is_ancestor_of_is_in", "is_parent_of_is_in", "subproperty_is_on", "subject", "object", "is_stated_as_inverse", "is_child_of_is_in", "inverse_is_on"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "is_ancestor_of_holds", () => { tc.is_ancestor_of_holds = calcIsParentOfLinksIsAncestorOfHolds(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsParentOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsParentOfLinksReversePairKey(tc); }) },
             { field: "is_child_of_is_stated_and_in", deps: ["is_stated_as_inverse", "is_child_of_is_in"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "is_child_of_is_stated_and_in", () => { tc.is_child_of_is_stated_and_in = calcIsParentOfLinksIsChildOfIsStatedAndIn(tc); }) },
             { field: "is_parent_of_is_stated_and_in", deps: ["is_stated", "is_parent_of_is_in"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "is_parent_of_is_stated_and_in", () => { tc.is_parent_of_is_stated_and_in = calcIsParentOfLinksIsParentOfIsStatedAndIn(tc); }) },
             { field: "is_child_of_is_concluded_reversed", deps: ["is_child_of_holds_reversed", "is_stated_as_inverse"], run: (tc) => calcGuard(tc, isParentOfLinksFieldTypes, "is_child_of_is_concluded_reversed", () => { tc.is_child_of_is_concluded_reversed = calcIsParentOfLinksIsChildOfIsConcludedReversed(tc); }) },
@@ -1663,18 +1533,16 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_parent_of_meets_is_spouse_of_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "is_spouse_of_holds", kind: "literal", literal: vB(true) }] },
+            { field: "is_parent_of_meets_is_spouse_of_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "is_spouse_of_holds", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsSpouseOfLinks", file: "is_spouse_of_links", rulebookRows: 2, fields: isSpouseOfLinksFieldTypes,
-        columns: { is_spouse_of_links_id: "IsSpouseOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_spouse_of_is_in: "IsSpouseOfIsIn", is_spouse_of_stated_here: "IsSpouseOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_spouse_of_holds_reversed: "IsSpouseOfHoldsReversed", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_spouse_of_from_is_spouse_of_links_reversed_count: "IsSpouseOfFromIsSpouseOfLinksReversedCount", is_spouse_of_holds: "IsSpouseOfHolds", is_spouse_of_is_concluded: "IsSpouseOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_spouse_of_is_stated_and_in: "IsSpouseOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { is_spouse_of_links_id: "IsSpouseOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_spouse_of_is_in: "IsSpouseOfIsIn", is_spouse_of_stated_here: "IsSpouseOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_spouse_of_holds_reversed: "IsSpouseOfHoldsReversed", is_spouse_of_from_is_spouse_of_links_reversed_count: "IsSpouseOfFromIsSpouseOfLinksReversedCount", is_spouse_of_holds: "IsSpouseOfHolds", is_spouse_of_is_concluded: "IsSpouseOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_spouse_of_is_stated_and_in: "IsSpouseOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_spouse_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsSpouseOfLinks(row),
         calcs: [
             { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "name", () => { tc.name = calcIsSpouseOfLinksName(tc); }) },
             { field: "is_spouse_of_stated_here", deps: ["is_stated", "is_spouse_of_is_in"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_stated_here", () => { tc.is_spouse_of_stated_here = calcIsSpouseOfLinksIsSpouseOfStatedHere(tc); }) },
             { field: "is_spouse_of_holds_reversed", deps: ["is_stated", "is_spouse_of_is_in", "symmetric_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_holds_reversed", () => { tc.is_spouse_of_holds_reversed = calcIsSpouseOfLinksIsSpouseOfHoldsReversed(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsSpouseOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsSpouseOfLinksReversePairKey(tc); }) },
             { field: "is_spouse_of_is_stated_and_in", deps: ["is_stated", "is_spouse_of_is_in"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_is_stated_and_in", () => { tc.is_spouse_of_is_stated_and_in = calcIsSpouseOfLinksIsSpouseOfIsStatedAndIn(tc); }) },
             { field: "is_spouse_of_holds", deps: ["is_spouse_of_stated_here", "is_spouse_of_from_is_spouse_of_links_reversed_count"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "is_spouse_of_holds", () => { tc.is_spouse_of_holds = calcIsSpouseOfLinksIsSpouseOfHolds(tc); }) },
             { field: "stated_count", deps: ["is_spouse_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isSpouseOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsSpouseOfLinksStatedCount(tc); }) },
@@ -1688,7 +1556,7 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_spouse_of_from_is_spouse_of_links_reversed_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "reverse_pair_key", kind: "field", field: "pair_key" }, { range: "is_spouse_of_holds_reversed", kind: "literal", literal: vB(true) }] },
+            { field: "is_spouse_of_from_is_spouse_of_links_reversed_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_spouse_of_holds_reversed", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "AttendsLinks", file: "attends_links", rulebookRows: 4, fields: attendsLinksFieldTypes,
         columns: { attends_links_id: "AttendsLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", attends_is_in: "AttendsIsIn", attends_holds: "AttendsHolds", subject_is_student: "SubjectIsStudent", object_is_big_school: "ObjectIsBigSchool", attends_is_concluded: "AttendsIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", attends_is_stated_and_in: "AttendsIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
@@ -1711,15 +1579,13 @@ export const erbTables = [
         ],
         aggregations: [] },
     { name: "IsFriendOfLinks", file: "is_friend_of_links", rulebookRows: 6, fields: isFriendOfLinksFieldTypes,
-        columns: { is_friend_of_links_id: "IsFriendOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_friend_of_is_in: "IsFriendOfIsIn", is_friend_of_stated_here: "IsFriendOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_friend_of_holds_reversed: "IsFriendOfHoldsReversed", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_friend_of_from_is_friend_of_links_reversed_count: "IsFriendOfFromIsFriendOfLinksReversedCount", is_friend_of_holds: "IsFriendOfHolds", is_friend_of_is_concluded: "IsFriendOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_friend_of_is_stated_and_in: "IsFriendOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { is_friend_of_links_id: "IsFriendOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_friend_of_is_in: "IsFriendOfIsIn", is_friend_of_stated_here: "IsFriendOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_friend_of_holds_reversed: "IsFriendOfHoldsReversed", is_friend_of_from_is_friend_of_links_reversed_count: "IsFriendOfFromIsFriendOfLinksReversedCount", is_friend_of_holds: "IsFriendOfHolds", is_friend_of_is_concluded: "IsFriendOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_friend_of_is_stated_and_in: "IsFriendOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_friend_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsFriendOfLinks(row),
         calcs: [
             { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "name", () => { tc.name = calcIsFriendOfLinksName(tc); }) },
             { field: "is_friend_of_stated_here", deps: ["is_stated", "is_friend_of_is_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_stated_here", () => { tc.is_friend_of_stated_here = calcIsFriendOfLinksIsFriendOfStatedHere(tc); }) },
             { field: "is_friend_of_holds_reversed", deps: ["is_stated", "is_friend_of_is_in", "symmetric_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds_reversed", () => { tc.is_friend_of_holds_reversed = calcIsFriendOfLinksIsFriendOfHoldsReversed(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsFriendOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsFriendOfLinksReversePairKey(tc); }) },
             { field: "is_friend_of_is_stated_and_in", deps: ["is_stated", "is_friend_of_is_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_stated_and_in", () => { tc.is_friend_of_is_stated_and_in = calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc); }) },
             { field: "is_friend_of_holds", deps: ["is_friend_of_stated_here", "is_friend_of_from_is_friend_of_links_reversed_count"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds", () => { tc.is_friend_of_holds = calcIsFriendOfLinksIsFriendOfHolds(tc); }) },
             { field: "stated_count", deps: ["is_friend_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsFriendOfLinksStatedCount(tc); }) },
@@ -1733,17 +1599,15 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_friend_of_from_is_friend_of_links_reversed_count", op: "COUNTIFS", table: "is_friend_of_links", criteria: [{ range: "reverse_pair_key", kind: "field", field: "pair_key" }, { range: "is_friend_of_holds_reversed", kind: "literal", literal: vB(true) }] },
+            { field: "is_friend_of_from_is_friend_of_links_reversed_count", op: "COUNTIFS", table: "is_friend_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_friend_of_holds_reversed", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsGrandparentOfLinks", file: "is_grandparent_of_links", rulebookRows: 1, fields: isGrandparentOfLinksFieldTypes,
-        columns: { is_grandparent_of_links_id: "IsGrandparentOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_stated_here: "IsGrandparentOfStatedHere", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_grandparent_of_from_is_grandparent_of_paths_count: "IsGrandparentOfFromIsGrandparentOfPathsCount", is_grandparent_of_holds: "IsGrandparentOfHolds", is_grandparent_of_is_concluded: "IsGrandparentOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_grandparent_of_is_stated_and_in: "IsGrandparentOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { is_grandparent_of_links_id: "IsGrandparentOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_stated_here: "IsGrandparentOfStatedHere", is_grandparent_of_from_is_grandparent_of_paths_count: "IsGrandparentOfFromIsGrandparentOfPathsCount", is_grandparent_of_holds: "IsGrandparentOfHolds", is_grandparent_of_is_concluded: "IsGrandparentOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_grandparent_of_is_stated_and_in: "IsGrandparentOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_grandparent_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsGrandparentOfLinks(row),
         calcs: [
             { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "name", () => { tc.name = calcIsGrandparentOfLinksName(tc); }) },
             { field: "is_grandparent_of_stated_here", deps: ["is_stated", "is_grandparent_of_is_in"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "is_grandparent_of_stated_here", () => { tc.is_grandparent_of_stated_here = calcIsGrandparentOfLinksIsGrandparentOfStatedHere(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsGrandparentOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsGrandparentOfLinksReversePairKey(tc); }) },
             { field: "is_grandparent_of_is_stated_and_in", deps: ["is_stated", "is_grandparent_of_is_in"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "is_grandparent_of_is_stated_and_in", () => { tc.is_grandparent_of_is_stated_and_in = calcIsGrandparentOfLinksIsGrandparentOfIsStatedAndIn(tc); }) },
             { field: "is_grandparent_of_holds", deps: ["is_grandparent_of_stated_here", "is_grandparent_of_from_is_grandparent_of_paths_count"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "is_grandparent_of_holds", () => { tc.is_grandparent_of_holds = calcIsGrandparentOfLinksIsGrandparentOfHolds(tc); }) },
             { field: "stated_count", deps: ["is_grandparent_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isGrandparentOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsGrandparentOfLinksStatedCount(tc); }) },
@@ -1756,18 +1620,16 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_grandparent_of_from_is_grandparent_of_paths_count", op: "COUNTIFS", table: "is_grandparent_of_paths", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "is_grandparent_of_holds", kind: "literal", literal: vB(true) }] },
+            { field: "is_grandparent_of_from_is_grandparent_of_paths_count", op: "COUNTIFS", table: "is_grandparent_of_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "is_grandparent_of_holds", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsSiblingOfLinks", file: "is_sibling_of_links", rulebookRows: 2, fields: isSiblingOfLinksFieldTypes,
-        columns: { is_sibling_of_links_id: "IsSiblingOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_sibling_of_is_in: "IsSiblingOfIsIn", is_sibling_of_stated_here: "IsSiblingOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_sibling_of_holds_reversed: "IsSiblingOfHoldsReversed", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_sibling_of_from_is_sibling_of_links_reversed_count: "IsSiblingOfFromIsSiblingOfLinksReversedCount", is_sibling_of_holds: "IsSiblingOfHolds", is_sibling_of_is_concluded: "IsSiblingOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_sibling_of_is_stated_and_in: "IsSiblingOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { is_sibling_of_links_id: "IsSiblingOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_sibling_of_is_in: "IsSiblingOfIsIn", is_sibling_of_stated_here: "IsSiblingOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_sibling_of_holds_reversed: "IsSiblingOfHoldsReversed", is_sibling_of_from_is_sibling_of_links_reversed_count: "IsSiblingOfFromIsSiblingOfLinksReversedCount", is_sibling_of_holds: "IsSiblingOfHolds", is_sibling_of_is_concluded: "IsSiblingOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_sibling_of_is_stated_and_in: "IsSiblingOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_sibling_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsSiblingOfLinks(row),
         calcs: [
             { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "name", () => { tc.name = calcIsSiblingOfLinksName(tc); }) },
             { field: "is_sibling_of_stated_here", deps: ["is_stated", "is_sibling_of_is_in"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_stated_here", () => { tc.is_sibling_of_stated_here = calcIsSiblingOfLinksIsSiblingOfStatedHere(tc); }) },
             { field: "is_sibling_of_holds_reversed", deps: ["is_stated", "is_sibling_of_is_in", "symmetric_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_holds_reversed", () => { tc.is_sibling_of_holds_reversed = calcIsSiblingOfLinksIsSiblingOfHoldsReversed(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsSiblingOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsSiblingOfLinksReversePairKey(tc); }) },
             { field: "is_sibling_of_is_stated_and_in", deps: ["is_stated", "is_sibling_of_is_in"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_is_stated_and_in", () => { tc.is_sibling_of_is_stated_and_in = calcIsSiblingOfLinksIsSiblingOfIsStatedAndIn(tc); }) },
             { field: "is_sibling_of_holds", deps: ["is_sibling_of_stated_here", "is_sibling_of_from_is_sibling_of_links_reversed_count"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "is_sibling_of_holds", () => { tc.is_sibling_of_holds = calcIsSiblingOfLinksIsSiblingOfHolds(tc); }) },
             { field: "stated_count", deps: ["is_sibling_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isSiblingOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsSiblingOfLinksStatedCount(tc); }) },
@@ -1781,17 +1643,15 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_sibling_of_from_is_sibling_of_links_reversed_count", op: "COUNTIFS", table: "is_sibling_of_links", criteria: [{ range: "reverse_pair_key", kind: "field", field: "pair_key" }, { range: "is_sibling_of_holds_reversed", kind: "literal", literal: vB(true) }] },
+            { field: "is_sibling_of_from_is_sibling_of_links_reversed_count", op: "COUNTIFS", table: "is_sibling_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_sibling_of_holds_reversed", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsAncestorOfLinks", file: "is_ancestor_of_links", rulebookRows: 5, fields: isAncestorOfLinksFieldTypes,
-        columns: { is_ancestor_of_links_id: "IsAncestorOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_ancestor_of_stated_here: "IsAncestorOfStatedHere", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_ancestor_of_from_is_parent_of_links_count: "IsAncestorOfFromIsParentOfLinksCount", holds_directly: "HoldsDirectly", is_ancestor_of_closure: "IsAncestorOfClosure", is_ancestor_of_reach_count: "IsAncestorOfReachCount", transitive_is_on: "TransitiveIsOn", is_ancestor_of_holds: "IsAncestorOfHolds", is_ancestor_of_is_concluded: "IsAncestorOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_ancestor_of_is_stated_and_in: "IsAncestorOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { is_ancestor_of_links_id: "IsAncestorOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_ancestor_of_stated_here: "IsAncestorOfStatedHere", is_ancestor_of_from_is_parent_of_links_count: "IsAncestorOfFromIsParentOfLinksCount", holds_directly: "HoldsDirectly", is_ancestor_of_closure: "IsAncestorOfClosure", is_ancestor_of_reach_count: "IsAncestorOfReachCount", transitive_is_on: "TransitiveIsOn", is_ancestor_of_holds: "IsAncestorOfHolds", is_ancestor_of_is_concluded: "IsAncestorOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_ancestor_of_is_stated_and_in: "IsAncestorOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_ancestor_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsAncestorOfLinks(row),
         calcs: [
             { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "name", () => { tc.name = calcIsAncestorOfLinksName(tc); }) },
             { field: "is_ancestor_of_stated_here", deps: ["is_stated", "is_ancestor_of_is_in"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "is_ancestor_of_stated_here", () => { tc.is_ancestor_of_stated_here = calcIsAncestorOfLinksIsAncestorOfStatedHere(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsAncestorOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsAncestorOfLinksReversePairKey(tc); }) },
             { field: "is_ancestor_of_is_stated_and_in", deps: ["is_stated", "is_ancestor_of_is_in"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "is_ancestor_of_is_stated_and_in", () => { tc.is_ancestor_of_is_stated_and_in = calcIsAncestorOfLinksIsAncestorOfIsStatedAndIn(tc); }) },
             { field: "holds_directly", deps: ["is_ancestor_of_stated_here", "is_ancestor_of_from_is_parent_of_links_count"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "holds_directly", () => { tc.holds_directly = calcIsAncestorOfLinksHoldsDirectly(tc); }) },
             { field: "stated_count", deps: ["is_ancestor_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isAncestorOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsAncestorOfLinksStatedCount(tc); }) },
@@ -1806,19 +1666,17 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_ancestor_of_from_is_parent_of_links_count", op: "COUNTIFS", table: "is_parent_of_links", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "is_ancestor_of_holds", kind: "literal", literal: vB(true) }] },
+            { field: "is_ancestor_of_from_is_parent_of_links_count", op: "COUNTIFS", table: "is_parent_of_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "is_ancestor_of_holds", kind: "literal", literal: vB(true) }] },
             { field: "is_ancestor_of_reach_count", op: "COUNTIFS", table: "vw_is_ancestor_of_links_closure_where_holds_directly", criteria: [{ range: "from_id", kind: "field", field: "subject" }, { range: "to_id", kind: "field", field: "object" }] },
         ] },
     { name: "IsClassmateOfLinks", file: "is_classmate_of_links", rulebookRows: 0, fields: isClassmateOfLinksFieldTypes,
-        columns: { is_classmate_of_links_id: "IsClassmateOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_classmate_of_is_in: "IsClassmateOfIsIn", is_classmate_of_stated_here: "IsClassmateOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_classmate_of_holds_reversed: "IsClassmateOfHoldsReversed", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", is_classmate_of_from_is_classmate_of_links_reversed_count: "IsClassmateOfFromIsClassmateOfLinksReversedCount", is_classmate_of_holds: "IsClassmateOfHolds", is_classmate_of_is_concluded: "IsClassmateOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_classmate_of_is_stated_and_in: "IsClassmateOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { is_classmate_of_links_id: "IsClassmateOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_classmate_of_is_in: "IsClassmateOfIsIn", is_classmate_of_stated_here: "IsClassmateOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_classmate_of_holds_reversed: "IsClassmateOfHoldsReversed", is_classmate_of_from_is_classmate_of_links_reversed_count: "IsClassmateOfFromIsClassmateOfLinksReversedCount", is_classmate_of_holds: "IsClassmateOfHolds", is_classmate_of_is_concluded: "IsClassmateOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_classmate_of_is_stated_and_in: "IsClassmateOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_classmate_of_links_id", "subject", "object", "is_stated", "reasoning"],
         compute: (row) => computeIsClassmateOfLinks(row),
         calcs: [
             { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "name", () => { tc.name = calcIsClassmateOfLinksName(tc); }) },
             { field: "is_classmate_of_stated_here", deps: ["is_stated", "is_classmate_of_is_in"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_stated_here", () => { tc.is_classmate_of_stated_here = calcIsClassmateOfLinksIsClassmateOfStatedHere(tc); }) },
             { field: "is_classmate_of_holds_reversed", deps: ["is_stated", "is_classmate_of_is_in", "symmetric_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_holds_reversed", () => { tc.is_classmate_of_holds_reversed = calcIsClassmateOfLinksIsClassmateOfHoldsReversed(tc); }) },
-            { field: "pair_key", deps: ["subject", "object"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "pair_key", () => { tc.pair_key = calcIsClassmateOfLinksPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["object", "subject"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsClassmateOfLinksReversePairKey(tc); }) },
             { field: "is_classmate_of_is_stated_and_in", deps: ["is_stated", "is_classmate_of_is_in"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_is_stated_and_in", () => { tc.is_classmate_of_is_stated_and_in = calcIsClassmateOfLinksIsClassmateOfIsStatedAndIn(tc); }) },
             { field: "is_classmate_of_holds", deps: ["is_classmate_of_stated_here", "is_classmate_of_from_is_classmate_of_links_reversed_count"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "is_classmate_of_holds", () => { tc.is_classmate_of_holds = calcIsClassmateOfLinksIsClassmateOfHolds(tc); }) },
             { field: "stated_count", deps: ["is_classmate_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isClassmateOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsClassmateOfLinksStatedCount(tc); }) },
@@ -1832,7 +1690,7 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [
-            { field: "is_classmate_of_from_is_classmate_of_links_reversed_count", op: "COUNTIFS", table: "is_classmate_of_links", criteria: [{ range: "reverse_pair_key", kind: "field", field: "pair_key" }, { range: "is_classmate_of_holds_reversed", kind: "literal", literal: vB(true) }] },
+            { field: "is_classmate_of_from_is_classmate_of_links_reversed_count", op: "COUNTIFS", table: "is_classmate_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_classmate_of_holds_reversed", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "PlaysAtLinks", file: "plays_at_links", rulebookRows: 0, fields: playsAtLinksFieldTypes,
         columns: { plays_at_links_id: "PlaysAtLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", plays_at_is_in: "PlaysAtIsIn", plays_at_holds: "PlaysAtHolds", plays_at_is_concluded: "PlaysAtIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", plays_at_is_stated_and_in: "PlaysAtIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
@@ -1877,7 +1735,7 @@ export const erbTables = [
         calcs: [],
         lookups: [],
         aggregations: [] },
-    { name: "ERBFields", file: "erb_fields", rulebookRows: 200, fields: eRBFieldsFieldTypes,
+    { name: "ERBFields", file: "erb_fields", rulebookRows: 186, fields: eRBFieldsFieldTypes,
         columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", rdfs_label: "RdfsLabel", disjoint_classes: "DisjointClasses", rows_are_distinct: "RowsAreDistinct", is_functional: "IsFunctional", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", domain_class: "DomainClass", range_class: "RangeClass", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", on_class: "OnClass" },
         stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "rdfs_label", "disjoint_classes", "rows_are_distinct", "is_functional", "is_symmetric", "is_transitive", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "domain_class", "range_class", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "on_class"],
         compute: (row) => computeERBFields(row),
@@ -1943,14 +1801,12 @@ export const erbTables = [
             { field: "teaches_links_stated_count", op: "SUM", table: "teaches_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
         ] },
     { name: "IsGrandparentOfPaths", file: "is_grandparent_of_paths", rulebookRows: 1, fields: isGrandparentOfPathsFieldTypes,
-        columns: { is_grandparent_of_paths_id: "IsGrandparentOfPathsId", name: "Name", upper: "Upper", lower: "Lower", path_start: "PathStart", middle: "Middle", lower_start: "LowerStart", path_end: "PathEnd", upper_holds: "UpperHolds", lower_holds: "LowerHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", holds: "Holds", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_holds: "IsGrandparentOfHolds", pair_key: "PairKey", reverse_pair_key: "ReversePairKey", path_start_label: "PathStartLabel", middle_label: "MiddleLabel", path_end_label: "PathEndLabel" },
+        columns: { is_grandparent_of_paths_id: "IsGrandparentOfPathsId", name: "Name", upper: "Upper", lower: "Lower", path_start: "PathStart", middle: "Middle", lower_start: "LowerStart", path_end: "PathEnd", upper_holds: "UpperHolds", lower_holds: "LowerHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", holds: "Holds", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_holds: "IsGrandparentOfHolds", path_start_label: "PathStartLabel", middle_label: "MiddleLabel", path_end_label: "PathEndLabel" },
         stored: ["is_grandparent_of_paths_id", "upper", "lower", "reasoning"],
         compute: (row) => computeIsGrandparentOfPaths(row),
         calcs: [
             { field: "name", deps: ["path_start_label", "path_end_label", "middle_label"], run: (tc) => calcGuard(tc, isGrandparentOfPathsFieldTypes, "name", () => { tc.name = calcIsGrandparentOfPathsName(tc); }) },
             { field: "meets", deps: ["middle", "lower_start", "path_start", "path_end"], run: (tc) => calcGuard(tc, isGrandparentOfPathsFieldTypes, "meets", () => { tc.meets = calcIsGrandparentOfPathsMeets(tc); }) },
-            { field: "pair_key", deps: ["path_start", "path_end"], run: (tc) => calcGuard(tc, isGrandparentOfPathsFieldTypes, "pair_key", () => { tc.pair_key = calcIsGrandparentOfPathsPairKey(tc); }) },
-            { field: "reverse_pair_key", deps: ["path_end", "path_start"], run: (tc) => calcGuard(tc, isGrandparentOfPathsFieldTypes, "reverse_pair_key", () => { tc.reverse_pair_key = calcIsGrandparentOfPathsReversePairKey(tc); }) },
             { field: "holds", deps: ["meets", "chain_is_on", "upper_holds", "lower_holds"], run: (tc) => calcGuard(tc, isGrandparentOfPathsFieldTypes, "holds", () => { tc.holds = calcIsGrandparentOfPathsHolds(tc); }) },
             { field: "is_grandparent_of_holds", deps: ["holds", "is_grandparent_of_is_in"], run: (tc) => calcGuard(tc, isGrandparentOfPathsFieldTypes, "is_grandparent_of_holds", () => { tc.is_grandparent_of_holds = calcIsGrandparentOfPathsIsGrandparentOfHolds(tc); }) },
         ],

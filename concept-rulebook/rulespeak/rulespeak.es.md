@@ -303,7 +303,6 @@ _ƒ indica una columna calculada._
 - un **teacher** referencia exactamente un **thing**
 - un **bandstand** referencia exactamente un **thing**
 - un **is parent of** referencia exactamente un **person**
-- un **is parent of** referencia exactamente un **thing**
 - un **is child of** referencia exactamente un **thing**
 - un **is spouse of** referencia exactamente un **person**
 - un **is spouse of** referencia exactamente un **thing**
@@ -344,7 +343,7 @@ que el libro de reglas ya calcula (referenciado como DR-N en las reglas definito
 - Un bandstand **debe** referenciar exactamente un thing.
 - Un bandstand **debe** registrar si es asserted.
 - Un is parent of **debe** referenciar exactamente un person como su subject.
-- Un is parent of **debe** referenciar exactamente un thing como su object.
+- Un is parent of **debe** referenciar exactamente un person como su object.
 - Un is child of **debe** referenciar exactamente un thing como su subject.
 - Un is child of **debe** referenciar exactamente un thing como su object.
 - Un is spouse of **debe** referenciar exactamente un person como su subject.

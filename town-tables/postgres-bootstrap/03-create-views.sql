@@ -113,8 +113,6 @@ SELECT
   calc_is_parent_of_links_is_ancestor_of_is_in(t.is_parent_of_links_id) AS is_ancestor_of_is_in,-- Whether isAncestorOf is part of the ontology.
   calc_is_parent_of_links_subproperty_is_on(t.is_parent_of_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
   calc_is_parent_of_links_is_ancestor_of_holds(t.is_parent_of_links_id) AS is_ancestor_of_holds,-- TRUE when this row makes isAncestorOf true from Subject to Object: stated, or concluded by the rules inverse, subproperty.
-  calc_is_parent_of_links_pair_key(t.is_parent_of_links_id) AS pair_key,        -- The row's two ends, as one value other rows are matched on.
-  calc_is_parent_of_links_reverse_pair_key(t.is_parent_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_parent_of_links_is_child_of_is_concluded_reversed(t.is_parent_of_links_id) AS is_child_of_is_concluded_reversed,-- TRUE when isChildOf holds on this row and nobody stated it: a conclusion.
   calc_is_parent_of_links_is_parent_of_is_concluded(t.is_parent_of_links_id) AS is_parent_of_is_concluded,-- TRUE when isParentOf holds on this row and nobody stated it: a conclusion.
   calc_is_parent_of_links_is_parent_of_meets_is_spouse_of_count(t.is_parent_of_links_id) AS is_parent_of_meets_is_spouse_of_count,-- How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads.
@@ -146,8 +144,6 @@ SELECT
   calc_is_spouse_of_links_is_spouse_of_stated_here(t.is_spouse_of_links_id) AS is_spouse_of_stated_here,-- TRUE when this row states isSpouseOf from Subject to Object.
   calc_is_spouse_of_links_symmetric_is_on(t.is_spouse_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_spouse_of_links_is_spouse_of_holds_reversed(t.is_spouse_of_links_id) AS is_spouse_of_holds_reversed,-- TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_spouse_of_links_pair_key(t.is_spouse_of_links_id) AS pair_key,        -- The row's two ends, as one value other rows are matched on.
-  calc_is_spouse_of_links_reverse_pair_key(t.is_spouse_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(t.is_spouse_of_links_id) AS is_spouse_of_from_is_spouse_of_links_reversed_count,-- How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.
   calc_is_spouse_of_links_is_spouse_of_holds(t.is_spouse_of_links_id) AS is_spouse_of_holds,-- TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_spouse_of_links_is_spouse_of_is_concluded(t.is_spouse_of_links_id) AS is_spouse_of_is_concluded,-- TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.
@@ -200,8 +196,6 @@ SELECT
   calc_is_friend_of_links_is_friend_of_stated_here(t.is_friend_of_links_id) AS is_friend_of_stated_here,-- TRUE when this row states isFriendOf from Subject to Object.
   calc_is_friend_of_links_symmetric_is_on(t.is_friend_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_friend_of_links_is_friend_of_holds_reversed(t.is_friend_of_links_id) AS is_friend_of_holds_reversed,-- TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_friend_of_links_pair_key(t.is_friend_of_links_id) AS pair_key,        -- The row's two ends, as one value other rows are matched on.
-  calc_is_friend_of_links_reverse_pair_key(t.is_friend_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(t.is_friend_of_links_id) AS is_friend_of_from_is_friend_of_links_reversed_count,-- How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.
   calc_is_friend_of_links_is_friend_of_holds(t.is_friend_of_links_id) AS is_friend_of_holds,-- TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_friend_of_links_is_friend_of_is_concluded(t.is_friend_of_links_id) AS is_friend_of_is_concluded,-- TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
@@ -227,8 +221,6 @@ SELECT
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
   calc_is_grandparent_of_links_is_grandparent_of_is_in(t.is_grandparent_of_links_id) AS is_grandparent_of_is_in,-- Whether isGrandparentOf is part of the ontology.
   calc_is_grandparent_of_links_is_grandparent_of_stated_here(t.is_grandparent_of_links_id) AS is_grandparent_of_stated_here,-- TRUE when this row states isGrandparentOf from Subject to Object.
-  calc_is_grandparent_of_links_pair_key(t.is_grandparent_of_links_id) AS pair_key,-- The row's two ends, as one value other rows are matched on.
-  calc_is_grandparent_of_links_reverse_pair_key(t.is_grandparent_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_grandparent_of_links_is_grandparent_of_from_is_grandpar(t.is_grandparent_of_links_id) AS is_grandparent_of_from_is_grandparent_of_paths_count,-- How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends.
   calc_is_grandparent_of_links_is_grandparent_of_holds(t.is_grandparent_of_links_id) AS is_grandparent_of_holds,-- TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_grandparent_of_links_is_grandparent_of_is_concluded(t.is_grandparent_of_links_id) AS is_grandparent_of_is_concluded,-- TRUE when isGrandparentOf holds on this row and nobody stated it: a conclusion.
@@ -256,8 +248,6 @@ SELECT
   calc_is_sibling_of_links_is_sibling_of_stated_here(t.is_sibling_of_links_id) AS is_sibling_of_stated_here,-- TRUE when this row states isSiblingOf from Subject to Object.
   calc_is_sibling_of_links_symmetric_is_on(t.is_sibling_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_sibling_of_links_is_sibling_of_holds_reversed(t.is_sibling_of_links_id) AS is_sibling_of_holds_reversed,-- TRUE when this row makes isSiblingOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_sibling_of_links_pair_key(t.is_sibling_of_links_id) AS pair_key,      -- The row's two ends, as one value other rows are matched on.
-  calc_is_sibling_of_links_reverse_pair_key(t.is_sibling_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links(t.is_sibling_of_links_id) AS is_sibling_of_from_is_sibling_of_links_reversed_count,-- How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends.
   calc_is_sibling_of_links_is_sibling_of_holds(t.is_sibling_of_links_id) AS is_sibling_of_holds,-- TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_sibling_of_links_is_sibling_of_is_concluded(t.is_sibling_of_links_id) AS is_sibling_of_is_concluded,-- TRUE when isSiblingOf holds on this row and nobody stated it: a conclusion.
@@ -283,8 +273,6 @@ SELECT
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
   calc_is_ancestor_of_links_is_ancestor_of_is_in(t.is_ancestor_of_links_id) AS is_ancestor_of_is_in,-- Whether isAncestorOf is part of the ontology.
   calc_is_ancestor_of_links_is_ancestor_of_stated_here(t.is_ancestor_of_links_id) AS is_ancestor_of_stated_here,-- TRUE when this row states isAncestorOf from Subject to Object.
-  calc_is_ancestor_of_links_pair_key(t.is_ancestor_of_links_id) AS pair_key,    -- The row's two ends, as one value other rows are matched on.
-  calc_is_ancestor_of_links_reverse_pair_key(t.is_ancestor_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_link(t.is_ancestor_of_links_id) AS is_ancestor_of_from_is_parent_of_links_count,-- How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends.
   calc_is_ancestor_of_links_holds_directly(t.is_ancestor_of_links_id) AS holds_directly,-- TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
   calc_is_ancestor_of_links_is_ancestor_of_reach_count(t.is_ancestor_of_links_id) AS is_ancestor_of_reach_count,-- 1 when the closure of isAncestorOf joins this row's two ends, by any number of links.
@@ -315,8 +303,6 @@ SELECT
   calc_is_classmate_of_links_is_classmate_of_stated_here(t.is_classmate_of_links_id) AS is_classmate_of_stated_here,-- TRUE when this row states isClassmateOf from Subject to Object.
   calc_is_classmate_of_links_symmetric_is_on(t.is_classmate_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_classmate_of_links_is_classmate_of_holds_reversed(t.is_classmate_of_links_id) AS is_classmate_of_holds_reversed,-- TRUE when this row makes isClassmateOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_classmate_of_links_pair_key(t.is_classmate_of_links_id) AS pair_key,  -- The row's two ends, as one value other rows are matched on.
-  calc_is_classmate_of_links_reverse_pair_key(t.is_classmate_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_classmate_of_links_is_classmate_of_from_is_classmate_of(t.is_classmate_of_links_id) AS is_classmate_of_from_is_classmate_of_links_reversed_count,-- How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends.
   calc_is_classmate_of_links_is_classmate_of_holds(t.is_classmate_of_links_id) AS is_classmate_of_holds,-- TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_classmate_of_links_is_classmate_of_is_concluded(t.is_classmate_of_links_id) AS is_classmate_of_is_concluded,-- TRUE when isClassmateOf holds on this row and nobody stated it: a conclusion.
@@ -563,8 +549,6 @@ SELECT
   calc_is_grandparent_of_paths_holds(t.is_grandparent_of_paths_id) AS holds,    -- TRUE when this path makes isGrandparentOf true from PathStart to PathEnd: both facts hold and the Property chain rule is on.
   calc_is_grandparent_of_paths_is_grandparent_of_is_in(t.is_grandparent_of_paths_id) AS is_grandparent_of_is_in,-- Whether isGrandparentOf is part of the ontology.
   calc_is_grandparent_of_paths_is_grandparent_of_holds(t.is_grandparent_of_paths_id) AS is_grandparent_of_holds,-- TRUE when this row states isGrandparentOf from PathStart to PathEnd.
-  calc_is_grandparent_of_paths_pair_key(t.is_grandparent_of_paths_id) AS pair_key,-- The row's two ends, as one value other rows are matched on.
-  calc_is_grandparent_of_paths_reverse_pair_key(t.is_grandparent_of_paths_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_grandparent_of_paths_path_start_label(t.is_grandparent_of_paths_id) AS path_start_label,-- The name of the individual the path begins at.
   calc_is_grandparent_of_paths_middle_label(t.is_grandparent_of_paths_id) AS middle_label,-- The name of the individual the path passes through.
   calc_is_grandparent_of_paths_path_end_label(t.is_grandparent_of_paths_id) AS path_end_label-- The name of the individual the path ends at.

@@ -303,7 +303,6 @@ _ƒ marks a computed column._
 - a **teacher** references exactly one **thing**
 - a **bandstand** references exactly one **thing**
 - an **is parent of** references exactly one **person**
-- an **is parent of** references exactly one **thing**
 - an **is child of** references exactly one **thing**
 - an **is spouse of** references exactly one **person**
 - an **is spouse of** references exactly one **thing**
@@ -344,7 +343,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A bandstand **must** reference exactly one thing.
 - A bandstand **must** record whether it is asserted.
 - An is parent of **must** reference exactly one person as its subject.
-- An is parent of **must** reference exactly one thing as its object.
+- An is parent of **must** reference exactly one person as its object.
 - An is child of **must** reference exactly one thing as its subject.
 - An is child of **must** reference exactly one thing as its object.
 - An is spouse of **must** reference exactly one person as its subject.

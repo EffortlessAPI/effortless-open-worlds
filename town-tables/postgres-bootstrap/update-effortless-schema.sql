@@ -1037,7 +1037,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r2 WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND ((SELECT (SELECT calc_individuals_is_student(individual_id) FROM individuals WHERE individual_id = erb_r2.subject)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND calc_attends_links_subject_is_student(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_big_school
@@ -1057,7 +1057,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_student_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM attends_links erb_r2 WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND ((SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = erb_r2.object)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM attends_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_attends_links_attends_holds(attends_links_id) = TRUE AND calc_attends_links_object_is_big_school(attends_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_big_school_student
@@ -1505,26 +1505,6 @@ RETURNS BOOLEAN AS $$
   WITH __erb_dedup_v1 AS (SELECT calc_is_parent_of_links_is_ancestor_of_is_in(p_is_parent_of_links_id) AS val), __erb_dedup_v2 AS (SELECT calc_is_parent_of_links_is_parent_of_is_in(p_is_parent_of_links_id) AS val), __erb_dedup_v3 AS (SELECT calc_is_parent_of_links_subproperty_is_on(p_is_parent_of_links_id) AS val) SELECT (CASE WHEN (COALESCE((COALESCE(COALESCE((SELECT is_stated FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v3), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), ''), FALSE)), FALSE) OR COALESCE((COALESCE(COALESCE((SELECT is_stated_as_inverse FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE(calc_is_parent_of_links_is_child_of_is_in(p_is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE) AND COALESCE(calc_is_parent_of_links_inverse_is_on(p_is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v3), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), ''), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_parent_of_links_pair_key
--- Field: IsParentOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_parent_of_links_pair_key(p_is_parent_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_parent_of_links_reverse_pair_key
--- Field: IsParentOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_parent_of_links_reverse_pair_key(p_is_parent_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_parent_of_links_is_child_of_is_concluded_reversed
 -- Field: IsParentOfLinks.IsChildOfIsConcludedReversed
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1552,7 +1532,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_parent_of_links_is_parent_of_meets_is_spouse_of_count(p_is_parent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.object, '')))::text))::text = (SELECT calc_is_parent_of_links_pair_key(p_is_parent_of_links_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(erb_r1.is_spouse_of_links_id) = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links WHERE subject = (SELECT (SELECT NULLIF(subject, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id)) AND object = (SELECT (SELECT NULLIF(object, '') FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_parent_of_links_is_parent_of_clashes_is_spouse_of
@@ -1689,26 +1669,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(p_is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_of_links_pair_key
--- Field: IsSpouseOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_pair_key(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_of_links_reverse_pair_key
--- Field: IsSpouseOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_reverse_pair_key(p_is_spouse_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re
 -- Field: IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -1716,7 +1676,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(p_is_spouse_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.object, ''), '|', NULLIF(erb_r1.subject, '')))::text))::text = (SELECT calc_is_spouse_of_links_pair_key(p_is_spouse_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_spouse_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_spouse_of_links_is_spouse_of_is_in(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(calc_is_spouse_of_links_symmetric_is_on(erb_r1.is_spouse_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_spouse_of_links_is_spouse_of_holds
@@ -1958,26 +1918,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_friend_of_links_pair_key
--- Field: IsFriendOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_pair_key(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_reverse_pair_key
--- Field: IsFriendOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_reverse_pair_key(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re
 -- Field: IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -1985,7 +1925,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_friend_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.object, ''), '|', NULLIF(erb_r1.subject, '')))::text))::text = (SELECT calc_is_friend_of_links_pair_key(p_is_friend_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_friend_of_links_is_friend_of_holds
@@ -2091,26 +2031,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_grandparent_of_links_is_grandparent_of_is_in(p_is_grandparent_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_grandparent_of_links_pair_key
--- Field: IsGrandparentOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_pair_key(p_is_grandparent_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_grandparent_of_links_reverse_pair_key
--- Field: IsGrandparentOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_reverse_pair_key(p_is_grandparent_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_grandparent_of_links_is_grandparent_of_from_is_grandpar
 -- Field: IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -2118,7 +2038,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_grandparent_of_links_is_grandparent_of_from_is_grandpar(p_is_grandparent_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_grandparent_of_paths erb_r1 WHERE ((SELECT (CONCAT(calc_is_grandparent_of_paths_path_start(erb_r1.is_grandparent_of_paths_id), '|', calc_is_grandparent_of_paths_path_end(erb_r1.is_grandparent_of_paths_id)))::text))::text = (SELECT calc_is_grandparent_of_links_pair_key(p_is_grandparent_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_grandparent_of_paths_holds(erb_r1.is_grandparent_of_paths_id), FALSE) AND COALESCE(calc_is_grandparent_of_paths_is_grandparent_of_is_in(erb_r1.is_grandparent_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_grandparent_of_paths erb_r3 WHERE calc_is_grandparent_of_paths_path_start(is_grandparent_of_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id)) AND calc_is_grandparent_of_paths_path_end(is_grandparent_of_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM is_grandparent_of_links WHERE is_grandparent_of_links_id = p_is_grandparent_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_grandparent_of_paths_holds(erb_r3.is_grandparent_of_paths_id), FALSE) AND COALESCE(calc_is_grandparent_of_paths_is_grandparent_of_is_in(erb_r3.is_grandparent_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_is_grandparent_of_holds
@@ -2245,26 +2165,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_sibling_of_links_is_sibling_of_is_in(p_is_sibling_of_links_id), FALSE) AND COALESCE(calc_is_sibling_of_links_symmetric_is_on(p_is_sibling_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_sibling_of_links_pair_key
--- Field: IsSiblingOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_pair_key(p_is_sibling_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_sibling_of_links_reverse_pair_key
--- Field: IsSiblingOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_reverse_pair_key(p_is_sibling_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links
 -- Field: IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -2272,7 +2172,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links(p_is_sibling_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_sibling_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.object, ''), '|', NULLIF(erb_r1.subject, '')))::text))::text = (SELECT calc_is_sibling_of_links_pair_key(p_is_sibling_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_sibling_of_links_is_sibling_of_is_in(erb_r1.is_sibling_of_links_id), FALSE) AND COALESCE(calc_is_sibling_of_links_symmetric_is_on(erb_r1.is_sibling_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_sibling_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_sibling_of_links WHERE is_sibling_of_links_id = p_is_sibling_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_sibling_of_links_is_sibling_of_is_in(erb_r1.is_sibling_of_links_id), FALSE) AND COALESCE(calc_is_sibling_of_links_symmetric_is_on(erb_r1.is_sibling_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_sibling_of_links_is_sibling_of_holds
@@ -2389,26 +2289,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_ancestor_of_links_is_ancestor_of_is_in(p_is_ancestor_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_ancestor_of_links_pair_key
--- Field: IsAncestorOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_pair_key(p_is_ancestor_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_ancestor_of_links_reverse_pair_key
--- Field: IsAncestorOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_reverse_pair_key(p_is_ancestor_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_link
 -- Field: IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -2416,7 +2296,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_link(p_is_ancestor_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_parent_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.object, '')))::text))::text = (SELECT calc_is_ancestor_of_links_pair_key(p_is_ancestor_of_links_id)) AND ((WITH __erb_dedup_v1 AS (SELECT calc_is_parent_of_links_is_ancestor_of_is_in(erb_r1.is_parent_of_links_id) AS val), __erb_dedup_v2 AS (SELECT calc_is_parent_of_links_is_parent_of_is_in(erb_r1.is_parent_of_links_id) AS val), __erb_dedup_v3 AS (SELECT calc_is_parent_of_links_subproperty_is_on(erb_r1.is_parent_of_links_id) AS val) SELECT (CASE WHEN (COALESCE((COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v3), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)), FALSE) OR COALESCE((COALESCE(COALESCE(erb_r1.is_stated_as_inverse, FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE(calc_is_parent_of_links_is_child_of_is_in(erb_r1.is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE) AND COALESCE(calc_is_parent_of_links_inverse_is_on(erb_r1.is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v3), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_parent_of_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(subject, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id)) AND object = (SELECT (SELECT NULLIF(object, '') FROM is_ancestor_of_links WHERE is_ancestor_of_links_id = p_is_ancestor_of_links_id)) AND ((WITH __erb_dedup_v1 AS (SELECT calc_is_parent_of_links_is_ancestor_of_is_in(erb_r1.is_parent_of_links_id) AS val), __erb_dedup_v2 AS (SELECT calc_is_parent_of_links_is_parent_of_is_in(erb_r1.is_parent_of_links_id) AS val), __erb_dedup_v3 AS (SELECT calc_is_parent_of_links_subproperty_is_on(erb_r1.is_parent_of_links_id) AS val) SELECT (CASE WHEN (COALESCE((COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v3), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)), FALSE) OR COALESCE((COALESCE(COALESCE(erb_r1.is_stated_as_inverse, FALSE), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE(calc_is_parent_of_links_is_child_of_is_in(erb_r1.is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE) AND COALESCE(calc_is_parent_of_links_inverse_is_on(erb_r1.is_parent_of_links_id), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v3), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_ancestor_of_links_holds_directly
@@ -2563,26 +2443,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_classmate_of_links_is_classmate_of_is_in(p_is_classmate_of_links_id), FALSE) AND COALESCE(calc_is_classmate_of_links_symmetric_is_on(p_is_classmate_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_classmate_of_links_pair_key
--- Field: IsClassmateOfLinks.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_pair_key(p_is_classmate_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(subject, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id), '|', (SELECT NULLIF(object, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_classmate_of_links_reverse_pair_key
--- Field: IsClassmateOfLinks.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_reverse_pair_key(p_is_classmate_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(object, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id), '|', (SELECT NULLIF(subject, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_classmate_of_links_is_classmate_of_from_is_classmate_of
 -- Field: IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -2590,7 +2450,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_is_classmate_of_from_is_classmate_of(p_is_classmate_of_links_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_classmate_of_links erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.object, ''), '|', NULLIF(erb_r1.subject, '')))::text))::text = (SELECT calc_is_classmate_of_links_pair_key(p_is_classmate_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_classmate_of_links_is_classmate_of_is_in(erb_r1.is_classmate_of_links_id), FALSE) AND COALESCE(calc_is_classmate_of_links_symmetric_is_on(erb_r1.is_classmate_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM is_classmate_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_classmate_of_links WHERE is_classmate_of_links_id = p_is_classmate_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_classmate_of_links_is_classmate_of_is_in(erb_r1.is_classmate_of_links_id), FALSE) AND COALESCE(calc_is_classmate_of_links_symmetric_is_on(erb_r1.is_classmate_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_classmate_of_links_is_classmate_of_holds
@@ -3286,26 +3146,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_grandparent_of_paths_holds(p_is_grandparent_of_paths_id), FALSE) AND COALESCE(calc_is_grandparent_of_paths_is_grandparent_of_is_in(p_is_grandparent_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_grandparent_of_paths_pair_key
--- Field: IsGrandparentOfPaths.PairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_grandparent_of_paths_pair_key(p_is_grandparent_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_grandparent_of_paths_path_start(p_is_grandparent_of_paths_id), '|', calc_is_grandparent_of_paths_path_end(p_is_grandparent_of_paths_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_grandparent_of_paths_reverse_pair_key
--- Field: IsGrandparentOfPaths.ReversePairKey
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_grandparent_of_paths_reverse_pair_key(p_is_grandparent_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_grandparent_of_paths_path_end(p_is_grandparent_of_paths_id), '|', calc_is_grandparent_of_paths_path_start(p_is_grandparent_of_paths_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- ============================================================================
 -- MANY-SIDE RELATIONSHIP FUNCTIONS
 -- These functions aggregate child records for many-side relationships
@@ -3437,8 +3277,6 @@ SELECT
   calc_is_parent_of_links_is_ancestor_of_is_in(t.is_parent_of_links_id) AS is_ancestor_of_is_in,-- Whether isAncestorOf is part of the ontology.
   calc_is_parent_of_links_subproperty_is_on(t.is_parent_of_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
   calc_is_parent_of_links_is_ancestor_of_holds(t.is_parent_of_links_id) AS is_ancestor_of_holds,-- TRUE when this row makes isAncestorOf true from Subject to Object: stated, or concluded by the rules inverse, subproperty.
-  calc_is_parent_of_links_pair_key(t.is_parent_of_links_id) AS pair_key,        -- The row's two ends, as one value other rows are matched on.
-  calc_is_parent_of_links_reverse_pair_key(t.is_parent_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_parent_of_links_is_child_of_is_concluded_reversed(t.is_parent_of_links_id) AS is_child_of_is_concluded_reversed,-- TRUE when isChildOf holds on this row and nobody stated it: a conclusion.
   calc_is_parent_of_links_is_parent_of_is_concluded(t.is_parent_of_links_id) AS is_parent_of_is_concluded,-- TRUE when isParentOf holds on this row and nobody stated it: a conclusion.
   calc_is_parent_of_links_is_parent_of_meets_is_spouse_of_count(t.is_parent_of_links_id) AS is_parent_of_meets_is_spouse_of_count,-- How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads.
@@ -3470,8 +3308,6 @@ SELECT
   calc_is_spouse_of_links_is_spouse_of_stated_here(t.is_spouse_of_links_id) AS is_spouse_of_stated_here,-- TRUE when this row states isSpouseOf from Subject to Object.
   calc_is_spouse_of_links_symmetric_is_on(t.is_spouse_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_spouse_of_links_is_spouse_of_holds_reversed(t.is_spouse_of_links_id) AS is_spouse_of_holds_reversed,-- TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_spouse_of_links_pair_key(t.is_spouse_of_links_id) AS pair_key,        -- The row's two ends, as one value other rows are matched on.
-  calc_is_spouse_of_links_reverse_pair_key(t.is_spouse_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_re(t.is_spouse_of_links_id) AS is_spouse_of_from_is_spouse_of_links_reversed_count,-- How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.
   calc_is_spouse_of_links_is_spouse_of_holds(t.is_spouse_of_links_id) AS is_spouse_of_holds,-- TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_spouse_of_links_is_spouse_of_is_concluded(t.is_spouse_of_links_id) AS is_spouse_of_is_concluded,-- TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.
@@ -3524,8 +3360,6 @@ SELECT
   calc_is_friend_of_links_is_friend_of_stated_here(t.is_friend_of_links_id) AS is_friend_of_stated_here,-- TRUE when this row states isFriendOf from Subject to Object.
   calc_is_friend_of_links_symmetric_is_on(t.is_friend_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_friend_of_links_is_friend_of_holds_reversed(t.is_friend_of_links_id) AS is_friend_of_holds_reversed,-- TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_friend_of_links_pair_key(t.is_friend_of_links_id) AS pair_key,        -- The row's two ends, as one value other rows are matched on.
-  calc_is_friend_of_links_reverse_pair_key(t.is_friend_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(t.is_friend_of_links_id) AS is_friend_of_from_is_friend_of_links_reversed_count,-- How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.
   calc_is_friend_of_links_is_friend_of_holds(t.is_friend_of_links_id) AS is_friend_of_holds,-- TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_friend_of_links_is_friend_of_is_concluded(t.is_friend_of_links_id) AS is_friend_of_is_concluded,-- TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
@@ -3551,8 +3385,6 @@ SELECT
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
   calc_is_grandparent_of_links_is_grandparent_of_is_in(t.is_grandparent_of_links_id) AS is_grandparent_of_is_in,-- Whether isGrandparentOf is part of the ontology.
   calc_is_grandparent_of_links_is_grandparent_of_stated_here(t.is_grandparent_of_links_id) AS is_grandparent_of_stated_here,-- TRUE when this row states isGrandparentOf from Subject to Object.
-  calc_is_grandparent_of_links_pair_key(t.is_grandparent_of_links_id) AS pair_key,-- The row's two ends, as one value other rows are matched on.
-  calc_is_grandparent_of_links_reverse_pair_key(t.is_grandparent_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_grandparent_of_links_is_grandparent_of_from_is_grandpar(t.is_grandparent_of_links_id) AS is_grandparent_of_from_is_grandparent_of_paths_count,-- How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends.
   calc_is_grandparent_of_links_is_grandparent_of_holds(t.is_grandparent_of_links_id) AS is_grandparent_of_holds,-- TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_grandparent_of_links_is_grandparent_of_is_concluded(t.is_grandparent_of_links_id) AS is_grandparent_of_is_concluded,-- TRUE when isGrandparentOf holds on this row and nobody stated it: a conclusion.
@@ -3580,8 +3412,6 @@ SELECT
   calc_is_sibling_of_links_is_sibling_of_stated_here(t.is_sibling_of_links_id) AS is_sibling_of_stated_here,-- TRUE when this row states isSiblingOf from Subject to Object.
   calc_is_sibling_of_links_symmetric_is_on(t.is_sibling_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_sibling_of_links_is_sibling_of_holds_reversed(t.is_sibling_of_links_id) AS is_sibling_of_holds_reversed,-- TRUE when this row makes isSiblingOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_sibling_of_links_pair_key(t.is_sibling_of_links_id) AS pair_key,      -- The row's two ends, as one value other rows are matched on.
-  calc_is_sibling_of_links_reverse_pair_key(t.is_sibling_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links(t.is_sibling_of_links_id) AS is_sibling_of_from_is_sibling_of_links_reversed_count,-- How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends.
   calc_is_sibling_of_links_is_sibling_of_holds(t.is_sibling_of_links_id) AS is_sibling_of_holds,-- TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_sibling_of_links_is_sibling_of_is_concluded(t.is_sibling_of_links_id) AS is_sibling_of_is_concluded,-- TRUE when isSiblingOf holds on this row and nobody stated it: a conclusion.
@@ -3607,8 +3437,6 @@ SELECT
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
   calc_is_ancestor_of_links_is_ancestor_of_is_in(t.is_ancestor_of_links_id) AS is_ancestor_of_is_in,-- Whether isAncestorOf is part of the ontology.
   calc_is_ancestor_of_links_is_ancestor_of_stated_here(t.is_ancestor_of_links_id) AS is_ancestor_of_stated_here,-- TRUE when this row states isAncestorOf from Subject to Object.
-  calc_is_ancestor_of_links_pair_key(t.is_ancestor_of_links_id) AS pair_key,    -- The row's two ends, as one value other rows are matched on.
-  calc_is_ancestor_of_links_reverse_pair_key(t.is_ancestor_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_link(t.is_ancestor_of_links_id) AS is_ancestor_of_from_is_parent_of_links_count,-- How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends.
   calc_is_ancestor_of_links_holds_directly(t.is_ancestor_of_links_id) AS holds_directly,-- TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
   calc_is_ancestor_of_links_is_ancestor_of_reach_count(t.is_ancestor_of_links_id) AS is_ancestor_of_reach_count,-- 1 when the closure of isAncestorOf joins this row's two ends, by any number of links.
@@ -3639,8 +3467,6 @@ SELECT
   calc_is_classmate_of_links_is_classmate_of_stated_here(t.is_classmate_of_links_id) AS is_classmate_of_stated_here,-- TRUE when this row states isClassmateOf from Subject to Object.
   calc_is_classmate_of_links_symmetric_is_on(t.is_classmate_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
   calc_is_classmate_of_links_is_classmate_of_holds_reversed(t.is_classmate_of_links_id) AS is_classmate_of_holds_reversed,-- TRUE when this row makes isClassmateOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_classmate_of_links_pair_key(t.is_classmate_of_links_id) AS pair_key,  -- The row's two ends, as one value other rows are matched on.
-  calc_is_classmate_of_links_reverse_pair_key(t.is_classmate_of_links_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_classmate_of_links_is_classmate_of_from_is_classmate_of(t.is_classmate_of_links_id) AS is_classmate_of_from_is_classmate_of_links_reversed_count,-- How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends.
   calc_is_classmate_of_links_is_classmate_of_holds(t.is_classmate_of_links_id) AS is_classmate_of_holds,-- TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table.
   calc_is_classmate_of_links_is_classmate_of_is_concluded(t.is_classmate_of_links_id) AS is_classmate_of_is_concluded,-- TRUE when isClassmateOf holds on this row and nobody stated it: a conclusion.
@@ -3887,8 +3713,6 @@ SELECT
   calc_is_grandparent_of_paths_holds(t.is_grandparent_of_paths_id) AS holds,    -- TRUE when this path makes isGrandparentOf true from PathStart to PathEnd: both facts hold and the Property chain rule is on.
   calc_is_grandparent_of_paths_is_grandparent_of_is_in(t.is_grandparent_of_paths_id) AS is_grandparent_of_is_in,-- Whether isGrandparentOf is part of the ontology.
   calc_is_grandparent_of_paths_is_grandparent_of_holds(t.is_grandparent_of_paths_id) AS is_grandparent_of_holds,-- TRUE when this row states isGrandparentOf from PathStart to PathEnd.
-  calc_is_grandparent_of_paths_pair_key(t.is_grandparent_of_paths_id) AS pair_key,-- The row's two ends, as one value other rows are matched on.
-  calc_is_grandparent_of_paths_reverse_pair_key(t.is_grandparent_of_paths_id) AS reverse_pair_key,-- The row's two ends the other way round.
   calc_is_grandparent_of_paths_path_start_label(t.is_grandparent_of_paths_id) AS path_start_label,-- The name of the individual the path begins at.
   calc_is_grandparent_of_paths_middle_label(t.is_grandparent_of_paths_id) AS middle_label,-- The name of the individual the path passes through.
   calc_is_grandparent_of_paths_path_end_label(t.is_grandparent_of_paths_id) AS path_end_label-- The name of the individual the path ends at.

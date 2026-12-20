@@ -38,26 +38,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsJuggler", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "isJuggler."},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
       {"name": "IsBandstand", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Bandstand: stated, or concluded.", "formula": "=IF({{IsStatedBandstand}}, TRUE())", "Cache": true},
-      {"name": "AttendsAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts hold with this individual as their object.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"},
-      {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes.", "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "AttendsAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts hold with this individual as their object.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
+      {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes.", "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsSchoolByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is School is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, {{AttendsAsObjectCount}} > 0)"},
       {"name": "IsSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a School: stated, or concluded.", "formula": "=IF(OR({{IsStatedSchool}}, {{IsSchoolByDomain}}), TRUE())", "Cache": true},
-      {"name": "AttendsAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts hold with this individual as their subject.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"},
+      {"name": "AttendsAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts hold with this individual as their subject.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
       {"name": "IsStudentByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Student is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{AttendsAsSubjectCount}} > 0, {{HasGradeLevel}} <> \"\", {{HasRole}} <> \"\"))"},
       {"name": "IsStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Student: stated, or concluded.", "formula": "=IF(OR({{IsStatedStudent}}, {{IsStudentByDomain}}), TRUE())", "Cache": true},
-      {"name": "BigSchoolMinSize", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "The setting BigSchoolMinSize, from the one row of Reasoning.", "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "BigSchoolCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it whose other end is a Student hold: what BigSchool is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{SubjectIsStudent}}, TRUE())"},
+      {"name": "BigSchoolMinSize", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "The setting BigSchoolMinSize, from the one row of Reasoning.", "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "BigSchoolCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it whose other end is a Student hold: what BigSchool is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{SubjectIsStudent}}, TRUE())", "Cache": true},
       {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchool is defined as.", "formula": "=IF(AND({{IsSchool}}, {{BigSchoolCount}} >= {{BigSchoolMinSize}}), TRUE())", "Cache": true},
-      {"name": "BigSchoolStudentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{ObjectIsBigSchool}}, TRUE())"},
+      {"name": "BigSchoolStudentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{ObjectIsBigSchool}}, TRUE())", "Cache": true},
       {"name": "IsBigSchoolStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchoolStudent is defined as.", "formula": "=IF({{BigSchoolStudentCount}} > 0, TRUE())", "Cache": true},
-      {"name": "SubclassIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.", "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "SubclassIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.", "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsBuildingBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsSchool}})"},
       {"name": "IsBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building: stated, or concluded.", "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())", "Cache": true},
-      {"name": "EmptyBuildingCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())"},
+      {"name": "EmptyBuildingCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
       {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())", "Cache": true},
-      {"name": "IsParentOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())"},
-      {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())"},
-      {"name": "IsSpouseOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSpouseOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())"},
+      {"name": "IsParentOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
+      {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())", "Cache": true},
+      {"name": "IsSpouseOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSpouseOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
       {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"},
       {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())", "Cache": true},
@@ -94,23 +94,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "IsStatedAsInverse", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsChildOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isChildOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsChildOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "IsParentOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isParentOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsParentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "InverseIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Inverse: a fact of a property is the fact of its inverse read the other way.", "formula": "=INDEX(Reasoning!{{InverseIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsChildOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isChildOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsChildOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsParentOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isParentOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsParentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "InverseIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Inverse: a fact of a property is the fact of its inverse read the other way.", "formula": "=INDEX(Reasoning!{{InverseIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsChildOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isChildOf true from Object to Subject: stated, or concluded by the rules inverse.", "formula": "=IF(OR(AND({{IsStated}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{Subject}} <> {{Object}}), AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}})), TRUE())", "Cache": true},
       {"name": "IsParentOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isParentOf true from Subject to Object: stated, or concluded by the rules inverse.", "formula": "=IF(OR(AND({{IsStated}}, {{IsParentOfIsIn}}), AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{Subject}} <> {{Object}})), TRUE())", "Cache": true},
-      {"name": "IsAncestorOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isAncestorOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "SubpropertyIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.", "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsAncestorOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isAncestorOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "SubpropertyIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.", "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsAncestorOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isAncestorOf true from Subject to Object: stated, or concluded by the rules inverse, subproperty.", "formula": "=IF(OR(AND({{IsStated}}, {{IsAncestorOfIsIn}}, {{IsParentOfIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), AND({{IsStatedAsInverse}}, {{IsAncestorOfIsIn}}, {{IsChildOfIsIn}}, {{IsParentOfIsIn}}, {{InverseIsOn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}})), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
       {"name": "IsChildOfIsConcludedReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isChildOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsChildOfHoldsReversed}}, NOT({{IsStatedAsInverse}})), TRUE())", "Cache": true},
       {"name": "IsParentOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isParentOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsParentOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "IsParentOfMeetsIsSpouseOfCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{PairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())"},
-      {"name": "DisjointIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.", "formula": "=INDEX(Reasoning!{{DisjointIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsParentOfMeetsIsSpouseOfCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between the ends this check reads.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, {{Subject}}, IsSpouseOfLinks!{{Object}}, {{Object}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())", "Cache": true},
+      {"name": "DisjointIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.", "formula": "=INDEX(Reasoning!{{DisjointIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsParentOfClashesIsSpouseOf", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isParentOf and isSpouseOf, which are disjoint, both hold between this row's two ends, and the Disjoint rule is on: a contradiction.", "formula": "=IF(AND({{DisjointIsOn}}, {{IsParentOfHolds}}, {{IsParentOfMeetsIsSpouseOfCount}} > 0), TRUE())"},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsChildOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isChildOf and isChildOf is part of the ontology.", "formula": "=AND({{IsStatedAsInverse}}, {{IsChildOfIsIn}})"},
       {"name": "IsParentOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isParentOf and isParentOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsParentOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsChildOfIsConcludedReversed}}, 1, 0) + IF({{IsParentOfIsConcluded}}, 1, 0)"},
@@ -133,17 +131,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsSpouseOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isSpouseOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsSpouseOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isSpouseOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsSpouseOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsSpouseOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSpouseOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}), TRUE())"},
-      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsSpouseOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isSpouseOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsSpouseOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsSpouseOfFromIsSpouseOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())"},
+      {"name": "IsSpouseOfFromIsSpouseOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSpouseOfLinks make isSpouseOf true between this row's two ends.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Object}}, {{Subject}}, IsSpouseOfLinks!{{Subject}}, {{Object}}, IsSpouseOfLinks!{{IsSpouseOfHoldsReversed}}, TRUE())", "Cache": true},
       {"name": "IsSpouseOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSpouseOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsSpouseOfStatedHere}}, {{IsSpouseOfFromIsSpouseOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
       {"name": "IsSpouseOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSpouseOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsSpouseOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsSpouseOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSpouseOf and isSpouseOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsSpouseOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsSpouseOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsSpouseOfIsStatedAndIn}}, 1, 0)"}
@@ -162,13 +158,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "AttendsIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether attends is part of the ontology.", "formula": "=INDEX(Reasoning!{{AttendsIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "AttendsIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether attends is part of the ontology.", "formula": "=INDEX(Reasoning!{{AttendsIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "AttendsHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states attends from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{AttendsIsIn}}), TRUE())", "Cache": true},
-      {"name": "SubjectIsStudent", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the individual at Subject is a Student.", "formula": "=INDEX(Individuals!{{IsStudent}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectIsBigSchool", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the individual at Object is a BigSchool.", "formula": "=INDEX(Individuals!{{IsBigSchool}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectIsStudent", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the individual at Subject is a Student.", "formula": "=INDEX(Individuals!{{IsStudent}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectIsBigSchool", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the individual at Object is a BigSchool.", "formula": "=INDEX(Individuals!{{IsBigSchool}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "AttendsIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when attends holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{AttendsHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "AttendsIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states attends and attends is part of the ontology.", "formula": "=AND({{IsStated}}, {{AttendsIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{AttendsIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{AttendsIsStatedAndIn}}, 1, 0)"}
@@ -189,17 +185,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsFriendOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isFriendOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsFriendOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isFriendOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsFriendOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isFriendOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE())"},
-      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsFriendOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsFriendOfFromIsFriendOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.", "formula": "=COUNTIFS(IsFriendOfLinks!{{ReversePairKey}}, {{PairKey}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())"},
+      {"name": "IsFriendOfFromIsFriendOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.", "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, {{Subject}}, IsFriendOfLinks!{{Subject}}, {{Object}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())", "Cache": true},
       {"name": "IsFriendOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
       {"name": "IsFriendOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsFriendOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isFriendOf and isFriendOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsFriendOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsFriendOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsFriendOfIsStatedAndIn}}, 1, 0)"}
@@ -222,15 +216,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsGrandparentOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isGrandparentOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsGrandparentOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isGrandparentOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsGrandparentOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isGrandparentOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsGrandparentOfIsIn}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsGrandparentOfFromIsGrandparentOfPathsCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends.", "formula": "=COUNTIFS(IsGrandparentOfPaths!{{PairKey}}, {{PairKey}}, IsGrandparentOfPaths!{{IsGrandparentOfHolds}}, TRUE())"},
+      {"name": "IsGrandparentOfFromIsGrandparentOfPathsCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsGrandparentOfPaths make isGrandparentOf true between this row's two ends.", "formula": "=COUNTIFS(IsGrandparentOfPaths!{{PathStart}}, {{Subject}}, IsGrandparentOfPaths!{{PathEnd}}, {{Object}}, IsGrandparentOfPaths!{{IsGrandparentOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsGrandparentOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isGrandparentOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsGrandparentOfStatedHere}}, {{IsGrandparentOfFromIsGrandparentOfPathsCount}} > 0), TRUE())", "Cache": true},
       {"name": "IsGrandparentOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isGrandparentOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsGrandparentOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsGrandparentOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isGrandparentOf and isGrandparentOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsGrandparentOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsGrandparentOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsGrandparentOfIsStatedAndIn}}, 1, 0)"}
@@ -248,17 +240,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsSiblingOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isSiblingOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsSiblingOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsSiblingOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isSiblingOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsSiblingOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsSiblingOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSiblingOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsSiblingOfIsIn}}), TRUE())"},
-      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsSiblingOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isSiblingOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsSiblingOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsSiblingOfFromIsSiblingOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{ReversePairKey}}, {{PairKey}}, IsSiblingOfLinks!{{IsSiblingOfHoldsReversed}}, TRUE())"},
+      {"name": "IsSiblingOfFromIsSiblingOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsSiblingOfLinks make isSiblingOf true between this row's two ends.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Object}}, {{Subject}}, IsSiblingOfLinks!{{Subject}}, {{Object}}, IsSiblingOfLinks!{{IsSiblingOfHoldsReversed}}, TRUE())", "Cache": true},
       {"name": "IsSiblingOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSiblingOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsSiblingOfStatedHere}}, {{IsSiblingOfFromIsSiblingOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
       {"name": "IsSiblingOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isSiblingOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsSiblingOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsSiblingOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isSiblingOf and isSiblingOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsSiblingOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsSiblingOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsSiblingOfIsStatedAndIn}}, 1, 0)"}
@@ -277,19 +267,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsAncestorOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isAncestorOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsAncestorOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isAncestorOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsAncestorOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsAncestorOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isAncestorOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsAncestorOfIsIn}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsAncestorOfFromIsParentOfLinksCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends.", "formula": "=COUNTIFS(IsParentOfLinks!{{PairKey}}, {{PairKey}}, IsParentOfLinks!{{IsAncestorOfHolds}}, TRUE())"},
+      {"name": "IsAncestorOfFromIsParentOfLinksCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, {{Subject}}, IsParentOfLinks!{{Object}}, {{Object}}, IsParentOfLinks!{{IsAncestorOfHolds}}, TRUE())", "Cache": true},
       {"name": "HoldsDirectly", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.", "formula": "=IF(OR({{IsAncestorOfStatedHere}}, {{IsAncestorOfFromIsParentOfLinksCount}} > 0), TRUE())", "Cache": true},
       {"name": "IsAncestorOfClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "The transitive closure of isAncestorOf: every pair joined by one or more direct links.", "EdgeTable": "IsAncestorOfLinks", "FromColumn": "Subject", "ToColumn": "Object", "EdgeFilterColumn": "HoldsDirectly"},
-      {"name": "IsAncestorOfReachCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "1 when the closure of isAncestorOf joins this row's two ends, by any number of links.", "formula": "=COUNTIFS(vw_is_ancestor_of_links_closure_where_holds_directly!{{FromId}}, {{Subject}}, vw_is_ancestor_of_links_closure_where_holds_directly!{{ToId}}, {{Object}})"},
-      {"name": "TransitiveIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.", "formula": "=INDEX(Reasoning!{{TransitiveIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsAncestorOfReachCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "1 when the closure of isAncestorOf joins this row's two ends, by any number of links.", "formula": "=COUNTIFS(vw_is_ancestor_of_links_closure_where_holds_directly!{{FromId}}, {{Subject}}, vw_is_ancestor_of_links_closure_where_holds_directly!{{ToId}}, {{Object}})", "Cache": true},
+      {"name": "TransitiveIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.", "formula": "=INDEX(Reasoning!{{TransitiveIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsAncestorOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isAncestorOf holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.", "formula": "=IF(OR({{HoldsDirectly}}, AND({{TransitiveIsOn}}, {{IsAncestorOfReachCount}} > 0)), TRUE())", "Cache": true},
       {"name": "IsAncestorOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isAncestorOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsAncestorOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsAncestorOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isAncestorOf and isAncestorOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsAncestorOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsAncestorOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsAncestorOfIsStatedAndIn}}, 1, 0)"}
@@ -311,17 +299,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsClassmateOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isClassmateOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsClassmateOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsClassmateOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isClassmateOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsClassmateOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsClassmateOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isClassmateOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsClassmateOfIsIn}}), TRUE())"},
-      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsClassmateOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isClassmateOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsClassmateOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{Subject}}, \"|\", {{Object}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{Object}}, \"|\", {{Subject}})"},
-      {"name": "IsClassmateOfFromIsClassmateOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends.", "formula": "=COUNTIFS(IsClassmateOfLinks!{{ReversePairKey}}, {{PairKey}}, IsClassmateOfLinks!{{IsClassmateOfHoldsReversed}}, TRUE())"},
+      {"name": "IsClassmateOfFromIsClassmateOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsClassmateOfLinks make isClassmateOf true between this row's two ends.", "formula": "=COUNTIFS(IsClassmateOfLinks!{{Object}}, {{Subject}}, IsClassmateOfLinks!{{Subject}}, {{Object}}, IsClassmateOfLinks!{{IsClassmateOfHoldsReversed}}, TRUE())", "Cache": true},
       {"name": "IsClassmateOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isClassmateOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsClassmateOfStatedHere}}, {{IsClassmateOfFromIsClassmateOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
       {"name": "IsClassmateOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isClassmateOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsClassmateOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "IsClassmateOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsClassmateOfIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsClassmateOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsClassmateOfIsStatedAndIn}}, 1, 0)"}
@@ -337,11 +323,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "PlaysAtIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether playsAt is part of the ontology.", "formula": "=INDEX(Reasoning!{{PlaysAtIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "PlaysAtIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether playsAt is part of the ontology.", "formula": "=INDEX(Reasoning!{{PlaysAtIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "PlaysAtHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states playsAt from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{PlaysAtIsIn}}), TRUE())", "Cache": true},
       {"name": "PlaysAtIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when playsAt holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{PlaysAtHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "PlaysAtIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states playsAt and playsAt is part of the ontology.", "formula": "=AND({{IsStated}}, {{PlaysAtIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{PlaysAtIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{PlaysAtIsStatedAndIn}}, 1, 0)"}
@@ -357,11 +343,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
       {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "TeachesIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether teaches is part of the ontology.", "formula": "=INDEX(Reasoning!{{TeachesIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "TeachesIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether teaches is part of the ontology.", "formula": "=INDEX(Reasoning!{{TeachesIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "TeachesHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states teaches from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{TeachesIsIn}}), TRUE())", "Cache": true},
       {"name": "TeachesIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when teaches holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{TeachesHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
       {"name": "TeachesIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states teaches and teaches is part of the ontology.", "formula": "=AND({{IsStated}}, {{TeachesIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{TeachesIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{TeachesIsStatedAndIn}}, 1, 0)"}
@@ -463,8 +449,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsSpouseOfLinks.IsSpouseOfStatedHere", "ERBTable": "IsSpouseOfLinks", "FieldName": "IsSpouseOfStatedHere", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.SymmetricIsOn", "ERBTable": "IsSpouseOfLinks", "FieldName": "SymmetricIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.IsSpouseOfHoldsReversed", "ERBTable": "IsSpouseOfLinks", "FieldName": "IsSpouseOfHoldsReversed", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSpouseOfLinks.PairKey", "ERBTable": "IsSpouseOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSpouseOfLinks.ReversePairKey", "ERBTable": "IsSpouseOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount", "ERBTable": "IsSpouseOfLinks", "FieldName": "IsSpouseOfFromIsSpouseOfLinksReversedCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.IsSpouseOfHolds", "ERBTable": "IsSpouseOfLinks", "FieldName": "IsSpouseOfHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSiblingOfLinks.Reasoning", "ERBTable": "IsSiblingOfLinks", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -472,8 +456,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsSiblingOfLinks.IsSiblingOfStatedHere", "ERBTable": "IsSiblingOfLinks", "FieldName": "IsSiblingOfStatedHere", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSiblingOfLinks.SymmetricIsOn", "ERBTable": "IsSiblingOfLinks", "FieldName": "SymmetricIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSiblingOfLinks.IsSiblingOfHoldsReversed", "ERBTable": "IsSiblingOfLinks", "FieldName": "IsSiblingOfHoldsReversed", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSiblingOfLinks.PairKey", "ERBTable": "IsSiblingOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsSiblingOfLinks.ReversePairKey", "ERBTable": "IsSiblingOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount", "ERBTable": "IsSiblingOfLinks", "FieldName": "IsSiblingOfFromIsSiblingOfLinksReversedCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSiblingOfLinks.IsSiblingOfHolds", "ERBTable": "IsSiblingOfLinks", "FieldName": "IsSiblingOfHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.Reasoning", "ERBTable": "IsFriendOfLinks", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -481,8 +463,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsFriendOfLinks.IsFriendOfStatedHere", "ERBTable": "IsFriendOfLinks", "FieldName": "IsFriendOfStatedHere", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.SymmetricIsOn", "ERBTable": "IsFriendOfLinks", "FieldName": "SymmetricIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.IsFriendOfHoldsReversed", "ERBTable": "IsFriendOfLinks", "FieldName": "IsFriendOfHoldsReversed", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsFriendOfLinks.PairKey", "ERBTable": "IsFriendOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsFriendOfLinks.ReversePairKey", "ERBTable": "IsFriendOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount", "ERBTable": "IsFriendOfLinks", "FieldName": "IsFriendOfFromIsFriendOfLinksReversedCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsFriendOfLinks.IsFriendOfHolds", "ERBTable": "IsFriendOfLinks", "FieldName": "IsFriendOfHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsClassmateOfLinks.Reasoning", "ERBTable": "IsClassmateOfLinks", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -490,8 +470,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsClassmateOfLinks.IsClassmateOfStatedHere", "ERBTable": "IsClassmateOfLinks", "FieldName": "IsClassmateOfStatedHere", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsClassmateOfLinks.SymmetricIsOn", "ERBTable": "IsClassmateOfLinks", "FieldName": "SymmetricIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsClassmateOfLinks.IsClassmateOfHoldsReversed", "ERBTable": "IsClassmateOfLinks", "FieldName": "IsClassmateOfHoldsReversed", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsClassmateOfLinks.PairKey", "ERBTable": "IsClassmateOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsClassmateOfLinks.ReversePairKey", "ERBTable": "IsClassmateOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount", "ERBTable": "IsClassmateOfLinks", "FieldName": "IsClassmateOfFromIsClassmateOfLinksReversedCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsClassmateOfLinks.IsClassmateOfHolds", "ERBTable": "IsClassmateOfLinks", "FieldName": "IsClassmateOfHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.Reasoning", "ERBTable": "IsParentOfLinks", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -503,8 +481,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsGrandparentOfLinks.Reasoning", "ERBTable": "IsGrandparentOfLinks", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.IsGrandparentOfIsIn", "ERBTable": "IsGrandparentOfLinks", "FieldName": "IsGrandparentOfIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.IsGrandparentOfStatedHere", "ERBTable": "IsGrandparentOfLinks", "FieldName": "IsGrandparentOfStatedHere", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsGrandparentOfLinks.PairKey", "ERBTable": "IsGrandparentOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsGrandparentOfLinks.ReversePairKey", "ERBTable": "IsGrandparentOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount", "ERBTable": "IsGrandparentOfLinks", "FieldName": "IsGrandparentOfFromIsGrandparentOfPathsCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.IsGrandparentOfHolds", "ERBTable": "IsGrandparentOfLinks", "FieldName": "IsGrandparentOfHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsAncestorOfLinks.Reasoning", "ERBTable": "IsAncestorOfLinks", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -513,10 +489,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsParentOfLinks.IsAncestorOfIsIn", "ERBTable": "IsParentOfLinks", "FieldName": "IsAncestorOfIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.SubpropertyIsOn", "ERBTable": "IsParentOfLinks", "FieldName": "SubpropertyIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.IsAncestorOfHolds", "ERBTable": "IsParentOfLinks", "FieldName": "IsAncestorOfHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsAncestorOfLinks.PairKey", "ERBTable": "IsAncestorOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsAncestorOfLinks.ReversePairKey", "ERBTable": "IsAncestorOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsParentOfLinks.PairKey", "ERBTable": "IsParentOfLinks", "FieldName": "PairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsParentOfLinks.ReversePairKey", "ERBTable": "IsParentOfLinks", "FieldName": "ReversePairKey", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount", "ERBTable": "IsAncestorOfLinks", "FieldName": "IsAncestorOfFromIsParentOfLinksCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsAncestorOfLinks.HoldsDirectly", "ERBTable": "IsAncestorOfLinks", "FieldName": "HoldsDirectly", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsAncestorOfLinks.IsAncestorOfClosure", "ERBTable": "IsAncestorOfLinks", "FieldName": "IsAncestorOfClosure", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -715,29 +687,29 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "PlaysAtIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
       {"name": "TeachesIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "raw", "nullable": true, "Description": "A setting: the least number that makes a BigSchool."},
-      {"name": "AttendsLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of AttendsLinks.", "formula": "=SUMIFS(AttendsLinks!{{ConclusionCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "AttendsLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of AttendsLinks.", "formula": "=SUMIFS(AttendsLinks!{{StatedCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IndividualsConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of Individuals.", "formula": "=SUMIFS(Individuals!{{ConclusionCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IndividualsStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of Individuals.", "formula": "=SUMIFS(Individuals!{{StatedCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsAncestorOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsAncestorOfLinks.", "formula": "=SUMIFS(IsAncestorOfLinks!{{ConclusionCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsAncestorOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsAncestorOfLinks.", "formula": "=SUMIFS(IsAncestorOfLinks!{{StatedCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsClassmateOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsClassmateOfLinks.", "formula": "=SUMIFS(IsClassmateOfLinks!{{ConclusionCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsClassmateOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsClassmateOfLinks.", "formula": "=SUMIFS(IsClassmateOfLinks!{{StatedCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsFriendOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsFriendOfLinks.", "formula": "=SUMIFS(IsFriendOfLinks!{{ConclusionCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsFriendOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsFriendOfLinks.", "formula": "=SUMIFS(IsFriendOfLinks!{{StatedCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsGrandparentOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsGrandparentOfLinks.", "formula": "=SUMIFS(IsGrandparentOfLinks!{{ConclusionCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsGrandparentOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsGrandparentOfLinks.", "formula": "=SUMIFS(IsGrandparentOfLinks!{{StatedCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsParentOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsParentOfLinks.", "formula": "=SUMIFS(IsParentOfLinks!{{ConclusionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsParentOfLinksContradictionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many contradictions this row shows, over every row of IsParentOfLinks.", "formula": "=SUMIFS(IsParentOfLinks!{{ContradictionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsParentOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsParentOfLinks.", "formula": "=SUMIFS(IsParentOfLinks!{{StatedCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsSiblingOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsSiblingOfLinks.", "formula": "=SUMIFS(IsSiblingOfLinks!{{ConclusionCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsSiblingOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsSiblingOfLinks.", "formula": "=SUMIFS(IsSiblingOfLinks!{{StatedCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsSpouseOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsSpouseOfLinks.", "formula": "=SUMIFS(IsSpouseOfLinks!{{ConclusionCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "IsSpouseOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsSpouseOfLinks.", "formula": "=SUMIFS(IsSpouseOfLinks!{{StatedCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "PlaysAtLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of PlaysAtLinks.", "formula": "=SUMIFS(PlaysAtLinks!{{ConclusionCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "PlaysAtLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of PlaysAtLinks.", "formula": "=SUMIFS(PlaysAtLinks!{{StatedCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "TeachesLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of TeachesLinks.", "formula": "=SUMIFS(TeachesLinks!{{ConclusionCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "TeachesLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of TeachesLinks.", "formula": "=SUMIFS(TeachesLinks!{{StatedCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
+      {"name": "AttendsLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of AttendsLinks.", "formula": "=SUMIFS(AttendsLinks!{{ConclusionCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "AttendsLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of AttendsLinks.", "formula": "=SUMIFS(AttendsLinks!{{StatedCount}}, AttendsLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IndividualsConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of Individuals.", "formula": "=SUMIFS(Individuals!{{ConclusionCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IndividualsStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of Individuals.", "formula": "=SUMIFS(Individuals!{{StatedCount}}, Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsAncestorOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsAncestorOfLinks.", "formula": "=SUMIFS(IsAncestorOfLinks!{{ConclusionCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsAncestorOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsAncestorOfLinks.", "formula": "=SUMIFS(IsAncestorOfLinks!{{StatedCount}}, IsAncestorOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsClassmateOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsClassmateOfLinks.", "formula": "=SUMIFS(IsClassmateOfLinks!{{ConclusionCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsClassmateOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsClassmateOfLinks.", "formula": "=SUMIFS(IsClassmateOfLinks!{{StatedCount}}, IsClassmateOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsFriendOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsFriendOfLinks.", "formula": "=SUMIFS(IsFriendOfLinks!{{ConclusionCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsFriendOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsFriendOfLinks.", "formula": "=SUMIFS(IsFriendOfLinks!{{StatedCount}}, IsFriendOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsGrandparentOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsGrandparentOfLinks.", "formula": "=SUMIFS(IsGrandparentOfLinks!{{ConclusionCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsGrandparentOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsGrandparentOfLinks.", "formula": "=SUMIFS(IsGrandparentOfLinks!{{StatedCount}}, IsGrandparentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsParentOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsParentOfLinks.", "formula": "=SUMIFS(IsParentOfLinks!{{ConclusionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsParentOfLinksContradictionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many contradictions this row shows, over every row of IsParentOfLinks.", "formula": "=SUMIFS(IsParentOfLinks!{{ContradictionCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsParentOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsParentOfLinks.", "formula": "=SUMIFS(IsParentOfLinks!{{StatedCount}}, IsParentOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsSiblingOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsSiblingOfLinks.", "formula": "=SUMIFS(IsSiblingOfLinks!{{ConclusionCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsSiblingOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsSiblingOfLinks.", "formula": "=SUMIFS(IsSiblingOfLinks!{{StatedCount}}, IsSiblingOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsSpouseOfLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of IsSpouseOfLinks.", "formula": "=SUMIFS(IsSpouseOfLinks!{{ConclusionCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "IsSpouseOfLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of IsSpouseOfLinks.", "formula": "=SUMIFS(IsSpouseOfLinks!{{StatedCount}}, IsSpouseOfLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "PlaysAtLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of PlaysAtLinks.", "formula": "=SUMIFS(PlaysAtLinks!{{ConclusionCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "PlaysAtLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of PlaysAtLinks.", "formula": "=SUMIFS(PlaysAtLinks!{{StatedCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "TeachesLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of TeachesLinks.", "formula": "=SUMIFS(TeachesLinks!{{ConclusionCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "TeachesLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of TeachesLinks.", "formula": "=SUMIFS(TeachesLinks!{{StatedCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
       {"name": "CountOfStatedFacts", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts are stated.", "formula": "={{AttendsLinksStatedCount}} + {{IndividualsStatedCount}} + {{IsAncestorOfLinksStatedCount}} + {{IsClassmateOfLinksStatedCount}} + {{IsFriendOfLinksStatedCount}} + {{IsGrandparentOfLinksStatedCount}} + {{IsParentOfLinksStatedCount}} + {{IsSiblingOfLinksStatedCount}} + {{IsSpouseOfLinksStatedCount}} + {{PlaysAtLinksStatedCount}} + {{TeachesLinksStatedCount}}"},
       {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts hold that nobody stated, each counted once.", "formula": "={{AttendsLinksConclusionCount}} + {{IndividualsConclusionCount}} + {{IsAncestorOfLinksConclusionCount}} + {{IsClassmateOfLinksConclusionCount}} + {{IsFriendOfLinksConclusionCount}} + {{IsGrandparentOfLinksConclusionCount}} + {{IsParentOfLinksConclusionCount}} + {{IsSiblingOfLinksConclusionCount}} + {{IsSpouseOfLinksConclusionCount}} + {{PlaysAtLinksConclusionCount}} + {{TeachesLinksConclusionCount}}"},
       {"name": "CountOfContradictions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many times two disjoint properties, or two disjoint classes, both hold.", "formula": "={{IsParentOfLinksContradictionCount}}"},
@@ -755,23 +727,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row in words.", "formula": "=CONCAT({{PathStartLabel}}, \" is grandparent of \", {{PathEndLabel}}, \" through \", {{MiddleLabel}})"},
       {"name": "Upper", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row that makes isParentOf true.", "RelatedTo": "IsParentOfLinks"},
       {"name": "Lower", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row that makes isParentOf true.", "RelatedTo": "IsParentOfLinks"},
-      {"name": "PathStart", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the path begins: who the isParentOf fact is said of.", "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "Middle", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the isParentOf fact ends.", "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "LowerStart", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the isParentOf fact begins.", "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "PathEnd", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the path ends: what the isParentOf fact links to.", "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "UpperHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the isParentOf fact holds.", "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "LowerHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the isParentOf fact holds.", "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
+      {"name": "PathStart", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the path begins: who the isParentOf fact is said of.", "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "Middle", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the isParentOf fact ends.", "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "LowerStart", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the isParentOf fact begins.", "formula": "=INDEX(IsParentOfLinks!{{Subject}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "PathEnd", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Where the path ends: what the isParentOf fact links to.", "formula": "=INDEX(IsParentOfLinks!{{Object}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "UpperHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the isParentOf fact holds.", "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "LowerHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the isParentOf fact holds.", "formula": "=INDEX(IsParentOfLinks!{{IsParentOfHolds}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
       {"name": "Meets", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Whether the first fact ends where the second begins, and the path does not come back to where it began.", "formula": "=AND({{Middle}} = {{LowerStart}}, {{PathStart}} <> {{PathEnd}})"},
-      {"name": "ChainIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Property chain: a property follows from one link then another.", "formula": "=INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "ChainIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Property chain: a property follows from one link then another.", "formula": "=INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "Holds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this path makes isGrandparentOf true from PathStart to PathEnd: both facts hold and the Property chain rule is on.", "formula": "=IF(AND({{Meets}}, {{ChainIsOn}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())"},
-      {"name": "IsGrandparentOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isGrandparentOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "IsGrandparentOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isGrandparentOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsGrandparentOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsGrandparentOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isGrandparentOf from PathStart to PathEnd.", "formula": "=IF(AND({{Holds}}, {{IsGrandparentOfIsIn}}), TRUE())"},
-      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends, as one value other rows are matched on.", "formula": "=CONCAT({{PathStart}}, \"|\", {{PathEnd}})"},
-      {"name": "ReversePairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row's two ends the other way round.", "formula": "=CONCAT({{PathEnd}}, \"|\", {{PathStart}})"},
-      {"name": "PathStartLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path begins at.", "formula": "=INDEX(IsParentOfLinks!{{SubjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "MiddleLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path passes through.", "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"},
-      {"name": "PathEndLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path ends at.", "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))"}
+      {"name": "PathStartLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path begins at.", "formula": "=INDEX(IsParentOfLinks!{{SubjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "MiddleLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path passes through.", "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Upper}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true},
+      {"name": "PathEndLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path ends at.", "formula": "=INDEX(IsParentOfLinks!{{ObjectLabel}}, MATCH({{Lower}}, IsParentOfLinks!{{IsParentOfLinksId}}, 0))", "Cache": true}
     ],
     "data": [
       {"IsGrandparentOfPathsId": "Otto|isParentOf|Martin~Martin|isParentOf|Donny", "Upper": "Otto|isParentOf|Martin", "Lower": "Martin|isParentOf|Donny", "Reasoning": "world"}
@@ -2575,46 +2545,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is parent of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is parent of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -2697,18 +2627,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "An is parent of links's is parent of meets is spouse of count is the number of the is parent of links's is spouse of links that are spouse of holdses.",
+        "rule": "An is parent of links's is parent of meets is spouse of count is the number of is spouse of links related to the is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -3162,62 +3102,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is spouse of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is spouse of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "An is spouse of links's is spouse of from is spouse of links reversed count is the number of the is spouse of links's is spouse of links that are spouse-of-holds-reversed.",
+        "rule": "An is spouse of links's is spouse of from is spouse of links reversed count is the number of is spouse of links related to the is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -3955,62 +3855,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is friend of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is friend of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "An is friend of links's is friend of from is friend of links reversed count is the number of the is friend of links's is friend of links that are friend-of-holds-reversed.",
+        "rule": "An is friend of links's is friend of from is friend of links reversed count is the number of is friend of links related to the is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -4335,62 +4195,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is grandparent of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is grandparent of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "An is grandparent of links's is grandparent of from is grandparent of paths count is the number of the is grandparent of links's is grandparent of paths that are grandparent of holdses.",
+        "rule": "An is grandparent of links's is grandparent of from is grandparent of paths count is the number of is grandparent of paths related to the is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -4802,62 +4632,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is sibling of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is sibling of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "An is sibling of links's is sibling of from is sibling of links reversed count is the number of the is sibling of links's is sibling of links that are sibling-of-holds-reversed.",
+        "rule": "An is sibling of links's is sibling of from is sibling of links reversed count is the number of is sibling of links related to the is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -5182,62 +4972,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is ancestor of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is ancestor of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "An is ancestor of links's is ancestor of from is parent of links count is the number of the is ancestor of links's is parent of links that are ancestor of holdses.",
+        "rule": "An is ancestor of links's is ancestor of from is parent of links count is the number of is parent of links related to the is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -5757,62 +5517,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is classmate of links's pair key is computed as the subject, followed by “|”, followed by the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is classmate of links's reverse pair key is computed as the object, followed by “|”, followed by the subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "An is classmate of links's is classmate of from is classmate of links reversed count is the number of the is classmate of links's is classmate of links that are classmate-of-holds-reversed.",
+        "rule": "An is classmate of links's is classmate of from is classmate of links reversed count is the number of is classmate of links related to the is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -7743,46 +7463,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "An is grandparent of paths's pair key is computed as the path start, followed by “|”, followed by the path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "An is grandparent of paths's reverse pair key is computed as the path end, followed by “|”, followed by the path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -9632,48 +9312,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated، وis ancestor of is in، وis parent of is in، وsubproperty is on، وsubject لا يساوي object؛ أو is stated as inverse، وis ancestor of is in، وis child of is in، وis parent of is in، وinverse is on، وsubproperty is on، وsubject لا يساوي object فالناتج true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is parent of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is parent of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -9758,18 +9396,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "حقل «is parent of meets is spouse of count» في سجل «is parent of links» هو عدد سجلات «is spouse of links» المرتبطة بسجل «is parent of links» التي تُصنّف على أنها «spouse of holds».",
+        "rule": "حقل «is parent of meets is spouse of count» في سجل «is parent of links» هو عدد سجلات «is spouse of links» المرتبطة بسجل «is parent of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -9778,7 +9426,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «pair key» يساوي pair key وحقل «is spouse of holds» يساوي true()"
+        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «subject» يساوي subject، وحقل «object» يساوي object، وحقل «is spouse of holds» يساوي true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -10238,64 +9886,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated، وis spouse of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is spouse of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "حقل «is spouse of from is spouse of links reversed count» في سجل «is spouse of links» هو عدد سجلات «is spouse of links» المرتبطة بسجل «is spouse of links» التي تُصنّف على أنها «spouse of holds reversed».",
+        "rule": "حقل «is spouse of from is spouse of links reversed count» في سجل «is spouse of links» هو عدد سجلات «is spouse of links» المرتبطة بسجل «is spouse of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -10304,7 +9910,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «reverse pair key» يساوي pair key وحقل «is spouse of holds reversed» يساوي true()"
+        "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «object» يساوي subject، وحقل «subject» يساوي object، وحقل «is spouse of holds reversed» يساوي true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -11057,64 +10663,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated، وis friend of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is friend of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is friend of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "حقل «is friend of from is friend of links reversed count» في سجل «is friend of links» هو عدد سجلات «is friend of links» المرتبطة بسجل «is friend of links» التي تُصنّف على أنها «friend of holds reversed».",
+        "rule": "حقل «is friend of from is friend of links reversed count» في سجل «is friend of links» هو عدد سجلات «is friend of links» المرتبطة بسجل «is friend of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -11123,7 +10687,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is friend of links» التي يتحقق فيها أنّ حقل «reverse pair key» يساوي pair key وحقل «is friend of holds reversed» يساوي true()"
+        "plain": "عدد سجلات «is friend of links» التي يتحقق فيها أنّ حقل «object» يساوي subject، وحقل «subject» يساوي object، وحقل «is friend of holds reversed» يساوي true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -11450,64 +11014,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated وis grandparent of is in فالناتج true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is grandparent of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is grandparent of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "حقل «is grandparent of from is grandparent of paths count» في سجل «is grandparent of links» هو عدد سجلات «is grandparent of paths» المرتبطة بسجل «is grandparent of links» التي تُصنّف على أنها «grandparent of holds».",
+        "rule": "حقل «is grandparent of from is grandparent of paths count» في سجل «is grandparent of links» هو عدد سجلات «is grandparent of paths» المرتبطة بسجل «is grandparent of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -11516,7 +11048,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is grandparent of paths» التي يتحقق فيها أنّ حقل «pair key» يساوي pair key وحقل «is grandparent of holds» يساوي true()"
+        "plain": "عدد سجلات «is grandparent of paths» التي يتحقق فيها أنّ حقل «path start» يساوي subject، وحقل «path end» يساوي object، وحقل «is grandparent of holds» يساوي true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -11932,64 +11464,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated، وis sibling of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is sibling of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is sibling of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "حقل «is sibling of from is sibling of links reversed count» في سجل «is sibling of links» هو عدد سجلات «is sibling of links» المرتبطة بسجل «is sibling of links» التي تُصنّف على أنها «sibling of holds reversed».",
+        "rule": "حقل «is sibling of from is sibling of links reversed count» في سجل «is sibling of links» هو عدد سجلات «is sibling of links» المرتبطة بسجل «is sibling of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -11998,7 +11488,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is sibling of links» التي يتحقق فيها أنّ حقل «reverse pair key» يساوي pair key وحقل «is sibling of holds reversed» يساوي true()"
+        "plain": "عدد سجلات «is sibling of links» التي يتحقق فيها أنّ حقل «object» يساوي subject، وحقل «subject» يساوي object، وحقل «is sibling of holds reversed» يساوي true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -12325,64 +11815,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated وis ancestor of is in فالناتج true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is ancestor of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is ancestor of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "حقل «is ancestor of from is parent of links count» في سجل «is ancestor of links» هو عدد سجلات «is parent of links» المرتبطة بسجل «is ancestor of links» التي تُصنّف على أنها «ancestor of holds».",
+        "rule": "حقل «is ancestor of from is parent of links count» في سجل «is ancestor of links» هو عدد سجلات «is parent of links» المرتبطة بسجل «is ancestor of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -12391,7 +11849,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is parent of links» التي يتحقق فيها أنّ حقل «pair key» يساوي pair key وحقل «is ancestor of holds» يساوي true()"
+        "plain": "عدد سجلات «is parent of links» التي يتحقق فيها أنّ حقل «subject» يساوي subject، وحقل «object» يساوي object، وحقل «is ancestor of holds» يساوي true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -12918,64 +12376,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is stated، وis classmate of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is classmate of links» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject، ثم \"|\"، ثم object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is classmate of links» يُحسب على النحو الآتي: حقل «object»، ثم «|»، ثم حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object، ثم \"|\"، ثم subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "حقل «is classmate of from is classmate of links reversed count» في سجل «is classmate of links» هو عدد سجلات «is classmate of links» المرتبطة بسجل «is classmate of links» التي تُصنّف على أنها «classmate of holds reversed».",
+        "rule": "حقل «is classmate of from is classmate of links reversed count» في سجل «is classmate of links» هو عدد سجلات «is classmate of links» المرتبطة بسجل «is classmate of links».",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -12984,7 +12400,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «is classmate of links» التي يتحقق فيها أنّ حقل «reverse pair key» يساوي pair key وحقل «is classmate of holds reversed» يساوي true()"
+        "plain": "عدد سجلات «is classmate of links» التي يتحقق فيها أنّ حقل «object» يساوي subject، وحقل «subject» يساوي object، وحقل «is classmate of holds reversed» يساوي true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -14972,48 +14388,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ holds وis grandparent of is in فالناتج true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "حقل «pair key» في سجل «is grandparent of paths» يُحسب على النحو الآتي: حقل «path start»، ثم «|»، ثم حقل «path end».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start، ثم \"|\"، ثم path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "حقل «reverse pair key» في سجل «is grandparent of paths» يُحسب على النحو الآتي: حقل «path end»، ثم «|»، ثم حقل «path start».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end، ثم \"|\"، ثم path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -16866,48 +16240,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated, Is Ancestor of is in, Is Parent of is in, Subproperty is on, und Subject nicht Object ist oder Is Stated As Inverse, Is Ancestor of is in, Is Child of is in, Is Parent of is in, Inverse is on, Subproperty is on, und Subject nicht Object ist, dann true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Parent of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Parent of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -16992,18 +16324,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Ein Is Parent of Links: Is Parent of Meets is Spouse of Count ist die Anzahl der Is Spouse of Links des Is Parent of Links, die spouse of holds sind.",
+        "rule": "Ein Is Parent of Links: Is Parent of Meets is Spouse of Count ist die Anzahl der mit dem Is Parent of Links verbundenen Is Spouse of Links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -17012,7 +16354,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Spouse of Links, deren Pair Key ist Pair Key und Is Spouse of Holds ist true()"
+        "plain": "Anzahl der Is Spouse of Links, deren Subject ist Subject, Object ist Object, und Is Spouse of Holds ist true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -17472,64 +16814,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated, Is Spouse of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Spouse of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Ein Is Spouse of Links: Is Spouse of From is Spouse of Links Reversed Count ist die Anzahl der Is Spouse of Links des Is Spouse of Links, die spouse of holds reversed sind.",
+        "rule": "Ein Is Spouse of Links: Is Spouse of From is Spouse of Links Reversed Count ist die Anzahl der mit dem Is Spouse of Links verbundenen Is Spouse of Links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -17538,7 +16838,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Spouse of Links, deren Reverse Pair Key ist Pair Key und Is Spouse of Holds Reversed ist true()"
+        "plain": "Anzahl der Is Spouse of Links, deren Object ist Subject, Subject ist Object, und Is Spouse of Holds Reversed ist true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -18291,64 +17591,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated, Is Friend of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Ein Is Friend of Links: Is Friend of From is Friend of Links Reversed Count ist die Anzahl der Is Friend of Links des Is Friend of Links, die friend of holds reversed sind.",
+        "rule": "Ein Is Friend of Links: Is Friend of From is Friend of Links Reversed Count ist die Anzahl der mit dem Is Friend of Links verbundenen Is Friend of Links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -18357,7 +17615,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Friend of Links, deren Reverse Pair Key ist Pair Key und Is Friend of Holds Reversed ist true()"
+        "plain": "Anzahl der Is Friend of Links, deren Object ist Subject, Subject ist Object, und Is Friend of Holds Reversed ist true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -18684,64 +17942,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated und Is Grandparent of is in, dann true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Grandparent of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Grandparent of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Ein Is Grandparent of Links: Is Grandparent of From is Grandparent of Paths Count ist die Anzahl der Is Grandparent of Paths des Is Grandparent of Links, die grandparent of holds sind.",
+        "rule": "Ein Is Grandparent of Links: Is Grandparent of From is Grandparent of Paths Count ist die Anzahl der mit dem Is Grandparent of Links verbundenen Is Grandparent of Paths.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -18750,7 +17976,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Grandparent of Paths, deren Pair Key ist Pair Key und Is Grandparent of Holds ist true()"
+        "plain": "Anzahl der Is Grandparent of Paths, deren Path Start ist Subject, Path End ist Object, und Is Grandparent of Holds ist true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -19166,64 +18392,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated, Is Sibling of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Sibling of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Sibling of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Ein Is Sibling of Links: Is Sibling of From is Sibling of Links Reversed Count ist die Anzahl der Is Sibling of Links des Is Sibling of Links, die sibling of holds reversed sind.",
+        "rule": "Ein Is Sibling of Links: Is Sibling of From is Sibling of Links Reversed Count ist die Anzahl der mit dem Is Sibling of Links verbundenen Is Sibling of Links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -19232,7 +18416,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Sibling of Links, deren Reverse Pair Key ist Pair Key und Is Sibling of Holds Reversed ist true()"
+        "plain": "Anzahl der Is Sibling of Links, deren Object ist Subject, Subject ist Object, und Is Sibling of Holds Reversed ist true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -19559,64 +18743,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated und Is Ancestor of is in, dann true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Ancestor of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Ancestor of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Ein Is Ancestor of Links: Is Ancestor of From is Parent of Links Count ist die Anzahl der Is Parent of Links des Is Ancestor of Links, die ancestor of holds sind.",
+        "rule": "Ein Is Ancestor of Links: Is Ancestor of From is Parent of Links Count ist die Anzahl der mit dem Is Ancestor of Links verbundenen Is Parent of Links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -19625,7 +18777,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Parent of Links, deren Pair Key ist Pair Key und Is Ancestor of Holds ist true()"
+        "plain": "Anzahl der Is Parent of Links, deren Subject ist Subject, Object ist Object, und Is Ancestor of Holds ist true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -20152,64 +19304,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Stated, Is Classmate of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Classmate of Links: Pair Key wird berechnet als der Subject, gefolgt von „|“, gefolgt von der Object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", verbunden mit Object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Classmate of Links: Reverse Pair Key wird berechnet als der Object, gefolgt von „|“, gefolgt von der Subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", verbunden mit Subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Ein Is Classmate of Links: Is Classmate of From is Classmate of Links Reversed Count ist die Anzahl der Is Classmate of Links des Is Classmate of Links, die classmate of holds reversed sind.",
+        "rule": "Ein Is Classmate of Links: Is Classmate of From is Classmate of Links Reversed Count ist die Anzahl der mit dem Is Classmate of Links verbundenen Is Classmate of Links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -20218,7 +19328,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Is Classmate of Links, deren Reverse Pair Key ist Pair Key und Is Classmate of Holds Reversed ist true()"
+        "plain": "Anzahl der Is Classmate of Links, deren Object ist Subject, Subject ist Object, und Is Classmate of Holds Reversed ist true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -22206,48 +21316,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Holds und Is Grandparent of is in, dann true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Ein Is Grandparent of Paths: Pair Key wird berechnet als der Path Start, gefolgt von „|“, gefolgt von der Path End.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path Start, \"|\", verbunden mit Path End"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Ein Is Grandparent of Paths: Reverse Pair Key wird berechnet als der Path End, gefolgt von „|“, gefolgt von der Path Start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path End, \"|\", verbunden mit Path Start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -24100,48 +23168,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is ancestor of is in, is parent of is in, subproperty is on, y subject no es object o is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, y subject no es object, entonces true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is parent of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is parent of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -24226,18 +23252,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Un is parent of links: is parent of meets is spouse of count es el número de is spouse of links del is parent of links que son spouse of holds.",
+        "rule": "Un is parent of links: is parent of meets is spouse of count es el número de is spouse of links relacionados con el is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -24246,7 +23282,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is spouse of links cuyo pair key es pair key y is spouse of holds es true()"
+        "plain": "Recuento de is spouse of links cuyo subject es subject, object es object, y is spouse of holds es true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -24706,64 +23742,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is spouse of is in, symmetric is on, y subject no es object, entonces true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count es el número de is spouse of links del is spouse of links que son spouse of holds reversed.",
+        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count es el número de is spouse of links relacionados con el is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -24772,7 +23766,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is spouse of links cuyo reverse pair key es pair key y is spouse of holds reversed es true()"
+        "plain": "Recuento de is spouse of links cuyo object es subject, subject es object, y is spouse of holds reversed es true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -25525,64 +24519,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is friend of is in, symmetric is on, y subject no es object, entonces true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is friend of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is friend of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is friend of links: is friend of from is friend of links reversed count es el número de is friend of links del is friend of links que son friend of holds reversed.",
+        "rule": "Un is friend of links: is friend of from is friend of links reversed count es el número de is friend of links relacionados con el is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -25591,7 +24543,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is friend of links cuyo reverse pair key es pair key y is friend of holds reversed es true()"
+        "plain": "Recuento de is friend of links cuyo object es subject, subject es object, y is friend of holds reversed es true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -25918,64 +24870,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated y is grandparent of is in, entonces true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Un is grandparent of links: is grandparent of from is grandparent of paths count es el número de is grandparent of paths del is grandparent of links que son grandparent of holds.",
+        "rule": "Un is grandparent of links: is grandparent of from is grandparent of paths count es el número de is grandparent of paths relacionados con el is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -25984,7 +24904,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is grandparent of paths cuyo pair key es pair key y is grandparent of holds es true()"
+        "plain": "Recuento de is grandparent of paths cuyo path start es subject, path end es object, y is grandparent of holds es true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -26400,64 +25320,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is sibling of is in, symmetric is on, y subject no es object, entonces true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is sibling of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is sibling of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is sibling of links: is sibling of from is sibling of links reversed count es el número de is sibling of links del is sibling of links que son sibling of holds reversed.",
+        "rule": "Un is sibling of links: is sibling of from is sibling of links reversed count es el número de is sibling of links relacionados con el is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -26466,7 +25344,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is sibling of links cuyo reverse pair key es pair key y is sibling of holds reversed es true()"
+        "plain": "Recuento de is sibling of links cuyo object es subject, subject es object, y is sibling of holds reversed es true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -26793,64 +25671,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated y is ancestor of is in, entonces true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is ancestor of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is ancestor of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Un is ancestor of links: is ancestor of from is parent of links count es el número de is parent of links del is ancestor of links que son ancestor of holds.",
+        "rule": "Un is ancestor of links: is ancestor of from is parent of links count es el número de is parent of links relacionados con el is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -26859,7 +25705,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is parent of links cuyo pair key es pair key y is ancestor of holds es true()"
+        "plain": "Recuento de is parent of links cuyo subject es subject, object es object, y is ancestor of holds es true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -27386,64 +26232,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is classmate of is in, symmetric is on, y subject no es object, entonces true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is classmate of links: pair key se calcula como el subject, seguido de «|», seguido de el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido con object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is classmate of links: reverse pair key se calcula como el object, seguido de «|», seguido de el subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido con subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is classmate of links: is classmate of from is classmate of links reversed count es el número de is classmate of links del is classmate of links que son classmate of holds reversed.",
+        "rule": "Un is classmate of links: is classmate of from is classmate of links reversed count es el número de is classmate of links relacionados con el is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -27452,7 +26256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de is classmate of links cuyo reverse pair key es pair key y is classmate of holds reversed es true()"
+        "plain": "Recuento de is classmate of links cuyo object es subject, subject es object, y is classmate of holds reversed es true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -29440,48 +28244,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si holds y is grandparent of is in, entonces true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of paths: pair key se calcula como el path start, seguido de «|», seguido de el path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", unido con path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of paths: reverse pair key se calcula como el path end, seguido de «|», seguido de el path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", unido con path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -31334,48 +30096,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is ancestor of is in, is parent of is in, subproperty is on, et subject n'est pas object ou is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, et subject n'est pas object, alors true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is parent of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is parent of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -31460,18 +30180,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Un is parent of links : is parent of meets is spouse of count est le nombre de is spouse of links de l'is parent of links qui sont spouse of holds.",
+        "rule": "Un is parent of links : is parent of meets is spouse of count est le nombre de is spouse of links liés à l'is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -31480,7 +30210,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is spouse of links dont pair key est pair key et is spouse of holds est true()"
+        "plain": "Décompte des is spouse of links dont subject est subject, object est object, et is spouse of holds est true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -31940,64 +30670,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is spouse of is in, symmetric is on, et subject n'est pas object, alors true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is spouse of links : is spouse of from is spouse of links reversed count est le nombre de is spouse of links de l'is spouse of links qui sont spouse of holds reversed.",
+        "rule": "Un is spouse of links : is spouse of from is spouse of links reversed count est le nombre de is spouse of links liés à l'is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -32006,7 +30694,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is spouse of links dont reverse pair key est pair key et is spouse of holds reversed est true()"
+        "plain": "Décompte des is spouse of links dont object est subject, subject est object, et is spouse of holds reversed est true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -32759,64 +31447,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is friend of is in, symmetric is on, et subject n'est pas object, alors true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is friend of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is friend of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is friend of links : is friend of from is friend of links reversed count est le nombre de is friend of links de l'is friend of links qui sont friend of holds reversed.",
+        "rule": "Un is friend of links : is friend of from is friend of links reversed count est le nombre de is friend of links liés à l'is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -32825,7 +31471,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is friend of links dont reverse pair key est pair key et is friend of holds reversed est true()"
+        "plain": "Décompte des is friend of links dont object est subject, subject est object, et is friend of holds reversed est true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -33152,64 +31798,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated et is grandparent of is in, alors true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Un is grandparent of links : is grandparent of from is grandparent of paths count est le nombre de is grandparent of paths de l'is grandparent of links qui sont grandparent of holds.",
+        "rule": "Un is grandparent of links : is grandparent of from is grandparent of paths count est le nombre de is grandparent of paths liés à l'is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -33218,7 +31832,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is grandparent of paths dont pair key est pair key et is grandparent of holds est true()"
+        "plain": "Décompte des is grandparent of paths dont path start est subject, path end est object, et is grandparent of holds est true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -33634,64 +32248,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is sibling of is in, symmetric is on, et subject n'est pas object, alors true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is sibling of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is sibling of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is sibling of links : is sibling of from is sibling of links reversed count est le nombre de is sibling of links de l'is sibling of links qui sont sibling of holds reversed.",
+        "rule": "Un is sibling of links : is sibling of from is sibling of links reversed count est le nombre de is sibling of links liés à l'is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -33700,7 +32272,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is sibling of links dont reverse pair key est pair key et is sibling of holds reversed est true()"
+        "plain": "Décompte des is sibling of links dont object est subject, subject est object, et is sibling of holds reversed est true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -34027,64 +32599,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated et is ancestor of is in, alors true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is ancestor of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is ancestor of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Un is ancestor of links : is ancestor of from is parent of links count est le nombre de is parent of links de l'is ancestor of links qui sont ancestor of holds.",
+        "rule": "Un is ancestor of links : is ancestor of from is parent of links count est le nombre de is parent of links liés à l'is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -34093,7 +32633,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is parent of links dont pair key est pair key et is ancestor of holds est true()"
+        "plain": "Décompte des is parent of links dont subject est subject, object est object, et is ancestor of holds est true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -34620,64 +33160,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is stated, is classmate of is in, symmetric is on, et subject n'est pas object, alors true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is classmate of links : pair key est calculé comme le subject, suivi de « | », suivi de l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", joint à object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is classmate of links : reverse pair key est calculé comme l'object, suivi de « | », suivi de le subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", joint à subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is classmate of links : is classmate of from is classmate of links reversed count est le nombre de is classmate of links de l'is classmate of links qui sont classmate of holds reversed.",
+        "rule": "Un is classmate of links : is classmate of from is classmate of links reversed count est le nombre de is classmate of links liés à l'is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -34686,7 +33184,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des is classmate of links dont reverse pair key est pair key et is classmate of holds reversed est true()"
+        "plain": "Décompte des is classmate of links dont object est subject, subject est object, et is classmate of holds reversed est true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -36674,48 +35172,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si holds et is grandparent of is in, alors true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of paths : pair key est calculé comme le path start, suivi de « | », suivi de le path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", joint à path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of paths : reverse pair key est calculé comme le path end, suivi de « | », suivi de le path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", joint à path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -38568,48 +37024,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated, is ancestor of is in, is parent of is in, subproperty is on और subject object नहीं है या is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on और subject object नहीं है, तो true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is parent of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is parent of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -38694,18 +37108,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "is parent of links का “is parent of meets is spouse of count” is parent of links के उन “is spouse of links” की संख्या, जो “spouse of holds” हैं है।",
+        "rule": "is parent of links का “is parent of meets is spouse of count” is parent of links से संबंधित “is spouse of links” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -38714,7 +37138,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is spouse of links” की संख्या, जिनका pair key pair key है और is spouse of holds true() है"
+        "plain": "उन “is spouse of links” की संख्या, जिनका subject subject है, object object है और is spouse of holds true() है"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -39174,64 +37598,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated, is spouse of is in, symmetric is on और subject object नहीं है, तो true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is spouse of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is spouse of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is spouse of links का “is spouse of from is spouse of links reversed count” is spouse of links के उन “is spouse of links” की संख्या, जो “spouse of holds reversed” हैं है।",
+        "rule": "is spouse of links का “is spouse of from is spouse of links reversed count” is spouse of links से संबंधित “is spouse of links” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -39240,7 +37622,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is spouse of links” की संख्या, जिनका reverse pair key pair key है और is spouse of holds reversed true() है"
+        "plain": "उन “is spouse of links” की संख्या, जिनका object subject है, subject object है और is spouse of holds reversed true() है"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -39993,64 +38375,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated, is friend of is in, symmetric is on और subject object नहीं है, तो true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is friend of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is friend of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is friend of links का “is friend of from is friend of links reversed count” is friend of links के उन “is friend of links” की संख्या, जो “friend of holds reversed” हैं है।",
+        "rule": "is friend of links का “is friend of from is friend of links reversed count” is friend of links से संबंधित “is friend of links” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -40059,7 +38399,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is friend of links” की संख्या, जिनका reverse pair key pair key है और is friend of holds reversed true() है"
+        "plain": "उन “is friend of links” की संख्या, जिनका object subject है, subject object है और is friend of holds reversed true() है"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -40386,64 +38726,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated और is grandparent of is in, तो true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is grandparent of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is grandparent of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "is grandparent of links का “is grandparent of from is grandparent of paths count” is grandparent of links के उन “is grandparent of paths” की संख्या, जो “grandparent of holds” हैं है।",
+        "rule": "is grandparent of links का “is grandparent of from is grandparent of paths count” is grandparent of links से संबंधित “is grandparent of paths” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -40452,7 +38760,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is grandparent of paths” की संख्या, जिनका pair key pair key है और is grandparent of holds true() है"
+        "plain": "उन “is grandparent of paths” की संख्या, जिनका path start subject है, path end object है और is grandparent of holds true() है"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -40868,64 +39176,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated, is sibling of is in, symmetric is on और subject object नहीं है, तो true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is sibling of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is sibling of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is sibling of links का “is sibling of from is sibling of links reversed count” is sibling of links के उन “is sibling of links” की संख्या, जो “sibling of holds reversed” हैं है।",
+        "rule": "is sibling of links का “is sibling of from is sibling of links reversed count” is sibling of links से संबंधित “is sibling of links” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -40934,7 +39200,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is sibling of links” की संख्या, जिनका reverse pair key pair key है और is sibling of holds reversed true() है"
+        "plain": "उन “is sibling of links” की संख्या, जिनका object subject है, subject object है और is sibling of holds reversed true() है"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -41261,64 +39527,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated और is ancestor of is in, तो true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is ancestor of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is ancestor of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "is ancestor of links का “is ancestor of from is parent of links count” is ancestor of links के उन “is parent of links” की संख्या, जो “ancestor of holds” हैं है।",
+        "rule": "is ancestor of links का “is ancestor of from is parent of links count” is ancestor of links से संबंधित “is parent of links” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -41327,7 +39561,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is parent of links” की संख्या, जिनका pair key pair key है और is ancestor of holds true() है"
+        "plain": "उन “is parent of links” की संख्या, जिनका subject subject है, object object है और is ancestor of holds true() है"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -41854,64 +40088,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is stated, is classmate of is in, symmetric is on और subject object नहीं है, तो true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is classmate of links का “pair key” subject, उसके बाद “|”, उसके बाद object के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" से जुड़ा हुआ object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is classmate of links का “reverse pair key” object, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" से जुड़ा हुआ subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is classmate of links का “is classmate of from is classmate of links reversed count” is classmate of links के उन “is classmate of links” की संख्या, जो “classmate of holds reversed” हैं है।",
+        "rule": "is classmate of links का “is classmate of from is classmate of links reversed count” is classmate of links से संबंधित “is classmate of links” की संख्या है।",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -41920,7 +40112,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “is classmate of links” की संख्या, जिनका reverse pair key pair key है और is classmate of holds reversed true() है"
+        "plain": "उन “is classmate of links” की संख्या, जिनका object subject है, subject object है और is classmate of holds reversed true() है"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -43908,48 +42100,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि holds और is grandparent of is in, तो true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is grandparent of paths का “pair key” path start, उसके बाद “|”, उसके बाद path end के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\" से जुड़ा हुआ path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is grandparent of paths का “reverse pair key” path end, उसके बाद “|”, उसके बाद path start के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\" से जुड़ा हुआ path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -45802,48 +43952,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated, is ancestor of is in, is parent of is in, subproperty is on, dan subject tidak sama dengan object atau is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, dan subject tidak sama dengan object maka true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is parent of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is parent of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -45928,18 +44036,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is parent of links, is parent of meets is spouse of count adalah jumlah is spouse of links dari is parent of links tersebut yang tergolong “spouse of holds”.",
+        "rule": "Untuk setiap is parent of links, is parent of meets is spouse of count adalah jumlah is spouse of links yang terkait dengan is parent of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -45948,7 +44066,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is spouse of links dengan syarat pair key adalah pair key dan is spouse of holds adalah true()"
+        "plain": "Jumlah is spouse of links dengan syarat subject adalah subject, object adalah object, dan is spouse of holds adalah true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -46408,64 +44526,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated, is spouse of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is spouse of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is spouse of links, is spouse of from is spouse of links reversed count adalah jumlah is spouse of links dari is spouse of links tersebut yang tergolong “spouse of holds reversed”.",
+        "rule": "Untuk setiap is spouse of links, is spouse of from is spouse of links reversed count adalah jumlah is spouse of links yang terkait dengan is spouse of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -46474,7 +44550,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is spouse of links dengan syarat reverse pair key adalah pair key dan is spouse of holds reversed adalah true()"
+        "plain": "Jumlah is spouse of links dengan syarat object adalah subject, subject adalah object, dan is spouse of holds reversed adalah true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -47227,64 +45303,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated, is friend of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is friend of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is friend of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is friend of links, is friend of from is friend of links reversed count adalah jumlah is friend of links dari is friend of links tersebut yang tergolong “friend of holds reversed”.",
+        "rule": "Untuk setiap is friend of links, is friend of from is friend of links reversed count adalah jumlah is friend of links yang terkait dengan is friend of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -47293,7 +45327,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is friend of links dengan syarat reverse pair key adalah pair key dan is friend of holds reversed adalah true()"
+        "plain": "Jumlah is friend of links dengan syarat object adalah subject, subject adalah object, dan is friend of holds reversed adalah true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -47620,64 +45654,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated dan is grandparent of is in maka true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is grandparent of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is grandparent of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is grandparent of links, is grandparent of from is grandparent of paths count adalah jumlah is grandparent of paths dari is grandparent of links tersebut yang tergolong “grandparent of holds”.",
+        "rule": "Untuk setiap is grandparent of links, is grandparent of from is grandparent of paths count adalah jumlah is grandparent of paths yang terkait dengan is grandparent of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -47686,7 +45688,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is grandparent of paths dengan syarat pair key adalah pair key dan is grandparent of holds adalah true()"
+        "plain": "Jumlah is grandparent of paths dengan syarat path start adalah subject, path end adalah object, dan is grandparent of holds adalah true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -48102,64 +46104,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated, is sibling of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is sibling of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is sibling of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is sibling of links, is sibling of from is sibling of links reversed count adalah jumlah is sibling of links dari is sibling of links tersebut yang tergolong “sibling of holds reversed”.",
+        "rule": "Untuk setiap is sibling of links, is sibling of from is sibling of links reversed count adalah jumlah is sibling of links yang terkait dengan is sibling of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -48168,7 +46128,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is sibling of links dengan syarat reverse pair key adalah pair key dan is sibling of holds reversed adalah true()"
+        "plain": "Jumlah is sibling of links dengan syarat object adalah subject, subject adalah object, dan is sibling of holds reversed adalah true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -48495,64 +46455,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated dan is ancestor of is in maka true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is ancestor of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is ancestor of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is ancestor of links, is ancestor of from is parent of links count adalah jumlah is parent of links dari is ancestor of links tersebut yang tergolong “ancestor of holds”.",
+        "rule": "Untuk setiap is ancestor of links, is ancestor of from is parent of links count adalah jumlah is parent of links yang terkait dengan is ancestor of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -48561,7 +46489,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is parent of links dengan syarat pair key adalah pair key dan is ancestor of holds adalah true()"
+        "plain": "Jumlah is parent of links dengan syarat subject adalah subject, object adalah object, dan is ancestor of holds adalah true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -49088,64 +47016,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is stated, is classmate of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is classmate of links, pair key dihitung sebagai subject, diikuti “|”, diikuti object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", digabung dengan object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is classmate of links, reverse pair key dihitung sebagai object, diikuti “|”, diikuti subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", digabung dengan subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Untuk setiap is classmate of links, is classmate of from is classmate of links reversed count adalah jumlah is classmate of links dari is classmate of links tersebut yang tergolong “classmate of holds reversed”.",
+        "rule": "Untuk setiap is classmate of links, is classmate of from is classmate of links reversed count adalah jumlah is classmate of links yang terkait dengan is classmate of links tersebut.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -49154,7 +47040,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah is classmate of links dengan syarat reverse pair key adalah pair key dan is classmate of holds reversed adalah true()"
+        "plain": "Jumlah is classmate of links dengan syarat object adalah subject, subject adalah object, dan is classmate of holds reversed adalah true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -51142,48 +49028,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika holds dan is grandparent of is in maka true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is grandparent of paths, pair key dihitung sebagai path start, diikuti “|”, diikuti path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", digabung dengan path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Untuk setiap is grandparent of paths, reverse pair key dihitung sebagai path end, diikuti “|”, diikuti path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", digabung dengan path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -53036,48 +50880,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is ancestor of is in, is parent of is in, subproperty is on, e subject non è object o is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, e subject non è object, allora true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is parent of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is parent of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -53162,18 +50964,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Un is parent of links: is parent of meets is spouse of count è il numero di is spouse of links dell'is parent of links che sono spouse of holds.",
+        "rule": "Un is parent of links: is parent of meets is spouse of count è il numero di is spouse of links collegati a l'is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -53182,7 +50994,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is spouse of links il cui pair key è pair key e is spouse of holds è true()"
+        "plain": "Conteggio dei is spouse of links il cui subject è subject, object è object, e is spouse of holds è true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -53642,64 +51454,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is spouse of is in, symmetric is on, e subject non è object, allora true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is spouse of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count è il numero di is spouse of links dell'is spouse of links che sono spouse of holds reversed.",
+        "rule": "Un is spouse of links: is spouse of from is spouse of links reversed count è il numero di is spouse of links collegati a l'is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -53708,7 +51478,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is spouse of links il cui reverse pair key è pair key e is spouse of holds reversed è true()"
+        "plain": "Conteggio dei is spouse of links il cui object è subject, subject è object, e is spouse of holds reversed è true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -54461,64 +52231,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is friend of is in, symmetric is on, e subject non è object, allora true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is friend of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is friend of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is friend of links: is friend of from is friend of links reversed count è il numero di is friend of links dell'is friend of links che sono friend of holds reversed.",
+        "rule": "Un is friend of links: is friend of from is friend of links reversed count è il numero di is friend of links collegati a l'is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -54527,7 +52255,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is friend of links il cui reverse pair key è pair key e is friend of holds reversed è true()"
+        "plain": "Conteggio dei is friend of links il cui object è subject, subject è object, e is friend of holds reversed è true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -54854,64 +52582,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated e is grandparent of is in, allora true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Un is grandparent of links: is grandparent of from is grandparent of paths count è il numero di is grandparent of paths dell'is grandparent of links che sono grandparent of holds.",
+        "rule": "Un is grandparent of links: is grandparent of from is grandparent of paths count è il numero di is grandparent of paths collegati a l'is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -54920,7 +52616,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is grandparent of paths il cui pair key è pair key e is grandparent of holds è true()"
+        "plain": "Conteggio dei is grandparent of paths il cui path start è subject, path end è object, e is grandparent of holds è true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -55336,64 +53032,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is sibling of is in, symmetric is on, e subject non è object, allora true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is sibling of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is sibling of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is sibling of links: is sibling of from is sibling of links reversed count è il numero di is sibling of links dell'is sibling of links che sono sibling of holds reversed.",
+        "rule": "Un is sibling of links: is sibling of from is sibling of links reversed count è il numero di is sibling of links collegati a l'is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -55402,7 +53056,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is sibling of links il cui reverse pair key è pair key e is sibling of holds reversed è true()"
+        "plain": "Conteggio dei is sibling of links il cui object è subject, subject è object, e is sibling of holds reversed è true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -55729,64 +53383,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated e is ancestor of is in, allora true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is ancestor of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is ancestor of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Un is ancestor of links: is ancestor of from is parent of links count è il numero di is parent of links dell'is ancestor of links che sono ancestor of holds.",
+        "rule": "Un is ancestor of links: is ancestor of from is parent of links count è il numero di is parent of links collegati a l'is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -55795,7 +53417,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is parent of links il cui pair key è pair key e is ancestor of holds è true()"
+        "plain": "Conteggio dei is parent of links il cui subject è subject, object è object, e is ancestor of holds è true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -56322,64 +53944,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is classmate of is in, symmetric is on, e subject non è object, allora true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is classmate of links: pair key è calcolato come il subject, seguito da «|», seguito da l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unito a object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is classmate of links: reverse pair key è calcolato come l'object, seguito da «|», seguito da il subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unito a subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Un is classmate of links: is classmate of from is classmate of links reversed count è il numero di is classmate of links dell'is classmate of links che sono classmate of holds reversed.",
+        "rule": "Un is classmate of links: is classmate of from is classmate of links reversed count è il numero di is classmate of links collegati a l'is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -56388,7 +53968,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei is classmate of links il cui reverse pair key è pair key e is classmate of holds reversed è true()"
+        "plain": "Conteggio dei is classmate of links il cui object è subject, subject è object, e is classmate of holds reversed è true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -58376,48 +55956,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se holds e is grandparent of is in, allora true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of paths: pair key è calcolato come il path start, seguito da «|», seguito da il path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", unito a path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Un is grandparent of paths: reverse pair key è calcolato come il path end, seguito da «|», seguito da il path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", unito a path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -60270,48 +57808,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated、is ancestor of is in、is parent of is in、subproperty is on、およびsubject が object でないまたはis stated as inverse、is ancestor of is in、is child of is in、is parent of is in、inverse is on、subproperty is on、およびsubject が object でないなら true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is parent of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is parent of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -60396,18 +57892,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "is parent of linksの「is parent of meets is spouse of count」は is parent of linksの「is spouse of links」のうち、「Spouse of Holds」であるものの件数 です。",
+        "rule": "is parent of linksの「is parent of meets is spouse of count」は is parent of linksに関連する「is spouse of links」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -60416,7 +57922,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key が pair keyおよびis spouse of holds が true() である「is spouse of links」の件数"
+        "plain": "Subject が subject、object が object、およびis spouse of holds が true() である「is spouse of links」の件数"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -60876,64 +58382,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated、is spouse of is in、symmetric is on、およびsubject が object でないなら true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is spouse of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is spouse of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksの「is spouse of links」のうち、「Spouse of Holds Reversed」であるものの件数 です。",
+        "rule": "is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksに関連する「is spouse of links」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -60942,7 +58406,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key が pair keyおよびis spouse of holds reversed が true() である「is spouse of links」の件数"
+        "plain": "Object が subject、subject が object、およびis spouse of holds reversed が true() である「is spouse of links」の件数"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -61695,64 +59159,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated、is friend of is in、symmetric is on、およびsubject が object でないなら true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is friend of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is friend of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksの「is friend of links」のうち、「Friend of Holds Reversed」であるものの件数 です。",
+        "rule": "is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -61761,7 +59183,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key が pair keyおよびis friend of holds reversed が true() である「is friend of links」の件数"
+        "plain": "Object が subject、subject が object、およびis friend of holds reversed が true() である「is friend of links」の件数"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -62088,64 +59510,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is statedおよびis grandparent of is inなら true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is grandparent of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is grandparent of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "is grandparent of linksの「is grandparent of from is grandparent of paths count」は is grandparent of linksの「is grandparent of paths」のうち、「Grandparent of Holds」であるものの件数 です。",
+        "rule": "is grandparent of linksの「is grandparent of from is grandparent of paths count」は is grandparent of linksに関連する「is grandparent of paths」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -62154,7 +59544,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key が pair keyおよびis grandparent of holds が true() である「is grandparent of paths」の件数"
+        "plain": "Path start が subject、path end が object、およびis grandparent of holds が true() である「is grandparent of paths」の件数"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -62570,64 +59960,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated、is sibling of is in、symmetric is on、およびsubject が object でないなら true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is sibling of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is sibling of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is sibling of linksの「is sibling of from is sibling of links reversed count」は is sibling of linksの「is sibling of links」のうち、「Sibling of Holds Reversed」であるものの件数 です。",
+        "rule": "is sibling of linksの「is sibling of from is sibling of links reversed count」は is sibling of linksに関連する「is sibling of links」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -62636,7 +59984,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key が pair keyおよびis sibling of holds reversed が true() である「is sibling of links」の件数"
+        "plain": "Object が subject、subject が object、およびis sibling of holds reversed が true() である「is sibling of links」の件数"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -62963,64 +60311,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is statedおよびis ancestor of is inなら true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is ancestor of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is ancestor of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "is ancestor of linksの「is ancestor of from is parent of links count」は is ancestor of linksの「is parent of links」のうち、「Ancestor of Holds」であるものの件数 です。",
+        "rule": "is ancestor of linksの「is ancestor of from is parent of links count」は is ancestor of linksに関連する「is parent of links」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -63029,7 +60345,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key が pair keyおよびis ancestor of holds が true() である「is parent of links」の件数"
+        "plain": "Subject が subject、object が object、およびis ancestor of holds が true() である「is parent of links」の件数"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -63556,64 +60872,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated、is classmate of is in、symmetric is on、およびsubject が object でないなら true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is classmate of linksの「pair key」は subject、続いて 「|」、続いて object として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\"、と連結してobject"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is classmate of linksの「reverse pair key」は object、続いて 「|」、続いて subject として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\"、と連結してsubject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is classmate of linksの「is classmate of from is classmate of links reversed count」は is classmate of linksの「is classmate of links」のうち、「Classmate of Holds Reversed」であるものの件数 です。",
+        "rule": "is classmate of linksの「is classmate of from is classmate of links reversed count」は is classmate of linksに関連する「is classmate of links」の件数 です。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -63622,7 +60896,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key が pair keyおよびis classmate of holds reversed が true() である「is classmate of links」の件数"
+        "plain": "Object が subject、subject が object、およびis classmate of holds reversed が true() である「is classmate of links」の件数"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -65610,48 +62884,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Holdsおよびis grandparent of is inなら true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is grandparent of pathsの「pair key」は path start、続いて 「|」、続いて path end として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start、\"|\"、と連結してpath end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is grandparent of pathsの「reverse pair key」は path end、続いて 「|」、続いて path start として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end、\"|\"、と連結してpath start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -67504,48 +64736,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated, is ancestor of is in, is parent of is in, subproperty is on 및 subject 값이 object 값과 다름 또는 is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is parent of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is parent of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -67630,18 +64820,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "‘is parent of links’ 레코드의 ‘is parent of meets is spouse of count’ 값은 해당 ‘is parent of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds’에 해당하는 것의 개수입니다.",
+        "rule": "‘is parent of links’ 레코드의 ‘is parent of meets is spouse of count’ 값은 해당 ‘is parent of links’ 레코드에 연결된 ‘is spouse of links’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -67650,7 +64850,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(pair key 값이 pair key임 및 is spouse of holds 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
+        "plain": "조건(subject 값이 subject임, object 값이 object임 및 is spouse of holds 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -68110,64 +65310,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated, is spouse of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is spouse of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "‘is spouse of links’ 레코드의 ‘is spouse of from is spouse of links reversed count’ 값은 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드 중 ‘spouse of holds reversed’에 해당하는 것의 개수입니다.",
+        "rule": "‘is spouse of links’ 레코드의 ‘is spouse of from is spouse of links reversed count’ 값은 해당 ‘is spouse of links’ 레코드에 연결된 ‘is spouse of links’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -68176,7 +65334,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(reverse pair key 값이 pair key임 및 is spouse of holds reversed 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
+        "plain": "조건(object 값이 subject임, subject 값이 object임 및 is spouse of holds reversed 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -68929,64 +66087,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated, is friend of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is friend of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is friend of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "‘is friend of links’ 레코드의 ‘is friend of from is friend of links reversed count’ 값은 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드 중 ‘friend of holds reversed’에 해당하는 것의 개수입니다.",
+        "rule": "‘is friend of links’ 레코드의 ‘is friend of from is friend of links reversed count’ 값은 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -68995,7 +66111,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(reverse pair key 값이 pair key임 및 is friend of holds reversed 값이 true()임)에 맞는 is friend of links 레코드의 개수"
+        "plain": "조건(object 값이 subject임, subject 값이 object임 및 is friend of holds reversed 값이 true()임)에 맞는 is friend of links 레코드의 개수"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -69322,64 +66438,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated 및 is grandparent of is in)이 성립하면 true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is grandparent of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is grandparent of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "‘is grandparent of links’ 레코드의 ‘is grandparent of from is grandparent of paths count’ 값은 해당 ‘is grandparent of links’ 레코드에 연결된 ‘is grandparent of paths’ 레코드 중 ‘grandparent of holds’에 해당하는 것의 개수입니다.",
+        "rule": "‘is grandparent of links’ 레코드의 ‘is grandparent of from is grandparent of paths count’ 값은 해당 ‘is grandparent of links’ 레코드에 연결된 ‘is grandparent of paths’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -69388,7 +66472,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(pair key 값이 pair key임 및 is grandparent of holds 값이 true()임)에 맞는 is grandparent of paths 레코드의 개수"
+        "plain": "조건(path start 값이 subject임, path end 값이 object임 및 is grandparent of holds 값이 true()임)에 맞는 is grandparent of paths 레코드의 개수"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -69804,64 +66888,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated, is sibling of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is sibling of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is sibling of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "‘is sibling of links’ 레코드의 ‘is sibling of from is sibling of links reversed count’ 값은 해당 ‘is sibling of links’ 레코드에 연결된 ‘is sibling of links’ 레코드 중 ‘sibling of holds reversed’에 해당하는 것의 개수입니다.",
+        "rule": "‘is sibling of links’ 레코드의 ‘is sibling of from is sibling of links reversed count’ 값은 해당 ‘is sibling of links’ 레코드에 연결된 ‘is sibling of links’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -69870,7 +66912,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(reverse pair key 값이 pair key임 및 is sibling of holds reversed 값이 true()임)에 맞는 is sibling of links 레코드의 개수"
+        "plain": "조건(object 값이 subject임, subject 값이 object임 및 is sibling of holds reversed 값이 true()임)에 맞는 is sibling of links 레코드의 개수"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -70197,64 +67239,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated 및 is ancestor of is in)이 성립하면 true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is ancestor of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is ancestor of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "‘is ancestor of links’ 레코드의 ‘is ancestor of from is parent of links count’ 값은 해당 ‘is ancestor of links’ 레코드에 연결된 ‘is parent of links’ 레코드 중 ‘ancestor of holds’에 해당하는 것의 개수입니다.",
+        "rule": "‘is ancestor of links’ 레코드의 ‘is ancestor of from is parent of links count’ 값은 해당 ‘is ancestor of links’ 레코드에 연결된 ‘is parent of links’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -70263,7 +67273,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(pair key 값이 pair key임 및 is ancestor of holds 값이 true()임)에 맞는 is parent of links 레코드의 개수"
+        "plain": "조건(subject 값이 subject임, object 값이 object임 및 is ancestor of holds 값이 true()임)에 맞는 is parent of links 레코드의 개수"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -70790,64 +67800,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is stated, is classmate of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is classmate of links’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘object’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject 이어서 \"|\" 이어서 object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is classmate of links’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘object’, 이어서 “|”, 이어서 ‘subject’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object 이어서 \"|\" 이어서 subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "‘is classmate of links’ 레코드의 ‘is classmate of from is classmate of links reversed count’ 값은 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드 중 ‘classmate of holds reversed’에 해당하는 것의 개수입니다.",
+        "rule": "‘is classmate of links’ 레코드의 ‘is classmate of from is classmate of links reversed count’ 값은 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -70856,7 +67824,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(reverse pair key 값이 pair key임 및 is classmate of holds reversed 값이 true()임)에 맞는 is classmate of links 레코드의 개수"
+        "plain": "조건(object 값이 subject임, subject 값이 object임 및 is classmate of holds reversed 값이 true()임)에 맞는 is classmate of links 레코드의 개수"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -72844,48 +69812,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(holds 및 is grandparent of is in)이 성립하면 true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "‘is grandparent of paths’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘path start’, 이어서 “|”, 이어서 ‘path end’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start 이어서 \"|\" 이어서 path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "‘is grandparent of paths’ 레코드의 ‘reverse pair key’ 값은 다음과 같이 계산됩니다: ‘path end’, 이어서 “|”, 이어서 ‘path start’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end 이어서 \"|\" 이어서 path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -74738,48 +71664,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated, is ancestor of is in, is parent of is in, subproperty is on, en subject is niet object of is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, en subject is niet object, dan true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is parent of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is parent of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -74864,18 +71748,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Een is parent of links: is parent of meets is spouse of count is het aantal is spouse of links van de is parent of links dat spouse of holds zijn.",
+        "rule": "Een is parent of links: is parent of meets is spouse of count is het aantal is spouse of links dat is gekoppeld aan de is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -74884,7 +71778,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is spouse of links waarvan pair key is pair key en is spouse of holds is true()"
+        "plain": "Aantal is spouse of links waarvan subject is subject, object is object, en is spouse of holds is true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -75344,64 +72238,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated, is spouse of is in, symmetric is on, en subject is niet object, dan true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is spouse of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is spouse of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Een is spouse of links: is spouse of from is spouse of links reversed count is het aantal is spouse of links van de is spouse of links dat spouse of holds reversed zijn.",
+        "rule": "Een is spouse of links: is spouse of from is spouse of links reversed count is het aantal is spouse of links dat is gekoppeld aan de is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -75410,7 +72262,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is spouse of links waarvan reverse pair key is pair key en is spouse of holds reversed is true()"
+        "plain": "Aantal is spouse of links waarvan object is subject, subject is object, en is spouse of holds reversed is true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -76163,64 +73015,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated, is friend of is in, symmetric is on, en subject is niet object, dan true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is friend of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is friend of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Een is friend of links: is friend of from is friend of links reversed count is het aantal is friend of links van de is friend of links dat friend of holds reversed zijn.",
+        "rule": "Een is friend of links: is friend of from is friend of links reversed count is het aantal is friend of links dat is gekoppeld aan de is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -76229,7 +73039,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is friend of links waarvan reverse pair key is pair key en is friend of holds reversed is true()"
+        "plain": "Aantal is friend of links waarvan object is subject, subject is object, en is friend of holds reversed is true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -76556,64 +73366,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated en is grandparent of is in, dan true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is grandparent of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is grandparent of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Een is grandparent of links: is grandparent of from is grandparent of paths count is het aantal is grandparent of paths van de is grandparent of links dat grandparent of holds zijn.",
+        "rule": "Een is grandparent of links: is grandparent of from is grandparent of paths count is het aantal is grandparent of paths dat is gekoppeld aan de is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -76622,7 +73400,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is grandparent of paths waarvan pair key is pair key en is grandparent of holds is true()"
+        "plain": "Aantal is grandparent of paths waarvan path start is subject, path end is object, en is grandparent of holds is true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -77038,64 +73816,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated, is sibling of is in, symmetric is on, en subject is niet object, dan true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is sibling of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is sibling of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Een is sibling of links: is sibling of from is sibling of links reversed count is het aantal is sibling of links van de is sibling of links dat sibling of holds reversed zijn.",
+        "rule": "Een is sibling of links: is sibling of from is sibling of links reversed count is het aantal is sibling of links dat is gekoppeld aan de is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -77104,7 +73840,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is sibling of links waarvan reverse pair key is pair key en is sibling of holds reversed is true()"
+        "plain": "Aantal is sibling of links waarvan object is subject, subject is object, en is sibling of holds reversed is true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -77431,64 +74167,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated en is ancestor of is in, dan true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is ancestor of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is ancestor of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Een is ancestor of links: is ancestor of from is parent of links count is het aantal is parent of links van de is ancestor of links dat ancestor of holds zijn.",
+        "rule": "Een is ancestor of links: is ancestor of from is parent of links count is het aantal is parent of links dat is gekoppeld aan de is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -77497,7 +74201,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is parent of links waarvan pair key is pair key en is ancestor of holds is true()"
+        "plain": "Aantal is parent of links waarvan subject is subject, object is object, en is ancestor of holds is true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -78024,64 +74728,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is stated, is classmate of is in, symmetric is on, en subject is niet object, dan true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is classmate of links: pair key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", samengevoegd met object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is classmate of links: reverse pair key wordt berekend als de object, gevolgd door ‘|’, gevolgd door de subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", samengevoegd met subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Een is classmate of links: is classmate of from is classmate of links reversed count is het aantal is classmate of links van de is classmate of links dat classmate of holds reversed zijn.",
+        "rule": "Een is classmate of links: is classmate of from is classmate of links reversed count is het aantal is classmate of links dat is gekoppeld aan de is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -78090,7 +74752,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal is classmate of links waarvan reverse pair key is pair key en is classmate of holds reversed is true()"
+        "plain": "Aantal is classmate of links waarvan object is subject, subject is object, en is classmate of holds reversed is true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -80078,48 +76740,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als holds en is grandparent of is in, dan true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Een is grandparent of paths: pair key wordt berekend als de path start, gevolgd door ‘|’, gevolgd door de path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", samengevoegd met path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Een is grandparent of paths: reverse pair key wordt berekend als de path end, gevolgd door ‘|’, gevolgd door de path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", samengevoegd met path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -81972,48 +78592,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is ancestor of is in, is parent of is in, subproperty is on, e subject não é object ou is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, e subject não é object, então true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is parent of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is parent of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -82098,18 +78676,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Um is parent of links: is parent of meets is spouse of count é o número de is spouse of links do is parent of links que são spouse of holds.",
+        "rule": "Um is parent of links: is parent of meets is spouse of count é o número de is spouse of links relacionados a o is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -82118,7 +78706,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is spouse of links cujo pair key é pair key e is spouse of holds é true()"
+        "plain": "Contagem de is spouse of links cujo subject é subject, object é object, e is spouse of holds é true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -82578,64 +79166,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is spouse of is in, symmetric is on, e subject não é object, então true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is spouse of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is spouse of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Um is spouse of links: is spouse of from is spouse of links reversed count é o número de is spouse of links do is spouse of links que são spouse of holds reversed.",
+        "rule": "Um is spouse of links: is spouse of from is spouse of links reversed count é o número de is spouse of links relacionados a o is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -82644,7 +79190,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is spouse of links cujo reverse pair key é pair key e is spouse of holds reversed é true()"
+        "plain": "Contagem de is spouse of links cujo object é subject, subject é object, e is spouse of holds reversed é true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -83397,64 +79943,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is friend of is in, symmetric is on, e subject não é object, então true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is friend of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is friend of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Um is friend of links: is friend of from is friend of links reversed count é o número de is friend of links do is friend of links que são friend of holds reversed.",
+        "rule": "Um is friend of links: is friend of from is friend of links reversed count é o número de is friend of links relacionados a o is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -83463,7 +79967,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is friend of links cujo reverse pair key é pair key e is friend of holds reversed é true()"
+        "plain": "Contagem de is friend of links cujo object é subject, subject é object, e is friend of holds reversed é true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -83790,64 +80294,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated e is grandparent of is in, então true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is grandparent of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is grandparent of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Um is grandparent of links: is grandparent of from is grandparent of paths count é o número de is grandparent of paths do is grandparent of links que são grandparent of holds.",
+        "rule": "Um is grandparent of links: is grandparent of from is grandparent of paths count é o número de is grandparent of paths relacionados a o is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -83856,7 +80328,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is grandparent of paths cujo pair key é pair key e is grandparent of holds é true()"
+        "plain": "Contagem de is grandparent of paths cujo path start é subject, path end é object, e is grandparent of holds é true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -84272,64 +80744,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is sibling of is in, symmetric is on, e subject não é object, então true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is sibling of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is sibling of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Um is sibling of links: is sibling of from is sibling of links reversed count é o número de is sibling of links do is sibling of links que são sibling of holds reversed.",
+        "rule": "Um is sibling of links: is sibling of from is sibling of links reversed count é o número de is sibling of links relacionados a o is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -84338,7 +80768,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is sibling of links cujo reverse pair key é pair key e is sibling of holds reversed é true()"
+        "plain": "Contagem de is sibling of links cujo object é subject, subject é object, e is sibling of holds reversed é true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -84665,64 +81095,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated e is ancestor of is in, então true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is ancestor of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is ancestor of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Um is ancestor of links: is ancestor of from is parent of links count é o número de is parent of links do is ancestor of links que são ancestor of holds.",
+        "rule": "Um is ancestor of links: is ancestor of from is parent of links count é o número de is parent of links relacionados a o is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -84731,7 +81129,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is parent of links cujo pair key é pair key e is ancestor of holds é true()"
+        "plain": "Contagem de is parent of links cujo subject é subject, object é object, e is ancestor of holds é true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -85258,64 +81656,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is stated, is classmate of is in, symmetric is on, e subject não é object, então true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is classmate of links: pair key é calculado como o subject, seguido de “|”, seguido de o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", unido a object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is classmate of links: reverse pair key é calculado como o object, seguido de “|”, seguido de o subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", unido a subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Um is classmate of links: is classmate of from is classmate of links reversed count é o número de is classmate of links do is classmate of links que são classmate of holds reversed.",
+        "rule": "Um is classmate of links: is classmate of from is classmate of links reversed count é o número de is classmate of links relacionados a o is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -85324,7 +81680,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de is classmate of links cujo reverse pair key é pair key e is classmate of holds reversed é true()"
+        "plain": "Contagem de is classmate of links cujo object é subject, subject é object, e is classmate of holds reversed é true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -87312,48 +83668,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se holds e is grandparent of is in, então true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Um is grandparent of paths: pair key é calculado como o path start, seguido de “|”, seguido de o path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", unido a path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Um is grandparent of paths: reverse pair key é calculado como o path end, seguido de “|”, seguido de o path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", unido a path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -89206,48 +85520,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated, is ancestor of is in, is parent of is in, subproperty is on, и subject не равно object или is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on, и subject не равно object, то true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is parent of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is parent of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -89332,18 +85604,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Is parent of links: «is parent of meets is spouse of count» — это число записей «is spouse of links» (is parent of links), которые являются «spouse of holds».",
+        "rule": "Is parent of links: «is parent of meets is spouse of count» — это число записей «is spouse of links», связанных с is parent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -89352,7 +85634,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is spouse of links», у которых pair key равно pair key и is spouse of holds равно true()"
+        "plain": "Число «is spouse of links», у которых subject равно subject, object равно object, и is spouse of holds равно true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -89812,64 +86094,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated, is spouse of is in, symmetric is on, и subject не равно object, то true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is spouse of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is spouse of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Is spouse of links: «is spouse of from is spouse of links reversed count» — это число записей «is spouse of links» (is spouse of links), которые являются «spouse of holds reversed».",
+        "rule": "Is spouse of links: «is spouse of from is spouse of links reversed count» — это число записей «is spouse of links», связанных с is spouse of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -89878,7 +86118,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is spouse of links», у которых reverse pair key равно pair key и is spouse of holds reversed равно true()"
+        "plain": "Число «is spouse of links», у которых object равно subject, subject равно object, и is spouse of holds reversed равно true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -90631,64 +86871,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated, is friend of is in, symmetric is on, и subject не равно object, то true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is friend of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is friend of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Is friend of links: «is friend of from is friend of links reversed count» — это число записей «is friend of links» (is friend of links), которые являются «friend of holds reversed».",
+        "rule": "Is friend of links: «is friend of from is friend of links reversed count» — это число записей «is friend of links», связанных с is friend of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -90697,7 +86895,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is friend of links», у которых reverse pair key равно pair key и is friend of holds reversed равно true()"
+        "plain": "Число «is friend of links», у которых object равно subject, subject равно object, и is friend of holds reversed равно true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -91024,64 +87222,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated и is grandparent of is in, то true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is grandparent of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is grandparent of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Is grandparent of links: «is grandparent of from is grandparent of paths count» — это число записей «is grandparent of paths» (is grandparent of links), которые являются «grandparent of holds».",
+        "rule": "Is grandparent of links: «is grandparent of from is grandparent of paths count» — это число записей «is grandparent of paths», связанных с is grandparent of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -91090,7 +87256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is grandparent of paths», у которых pair key равно pair key и is grandparent of holds равно true()"
+        "plain": "Число «is grandparent of paths», у которых path start равно subject, path end равно object, и is grandparent of holds равно true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -91506,64 +87672,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated, is sibling of is in, symmetric is on, и subject не равно object, то true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is sibling of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is sibling of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Is sibling of links: «is sibling of from is sibling of links reversed count» — это число записей «is sibling of links» (is sibling of links), которые являются «sibling of holds reversed».",
+        "rule": "Is sibling of links: «is sibling of from is sibling of links reversed count» — это число записей «is sibling of links», связанных с is sibling of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -91572,7 +87696,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is sibling of links», у которых reverse pair key равно pair key и is sibling of holds reversed равно true()"
+        "plain": "Число «is sibling of links», у которых object равно subject, subject равно object, и is sibling of holds reversed равно true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -91899,64 +88023,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated и is ancestor of is in, то true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is ancestor of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is ancestor of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Is ancestor of links: «is ancestor of from is parent of links count» — это число записей «is parent of links» (is ancestor of links), которые являются «ancestor of holds».",
+        "rule": "Is ancestor of links: «is ancestor of from is parent of links count» — это число записей «is parent of links», связанных с is ancestor of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -91965,7 +88057,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is parent of links», у которых pair key равно pair key и is ancestor of holds равно true()"
+        "plain": "Число «is parent of links», у которых subject равно subject, object равно object, и is ancestor of holds равно true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -92492,64 +88584,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is stated, is classmate of is in, symmetric is on, и subject не равно object, то true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is classmate of links: «pair key» вычисляется как subject, затем «|», затем object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\", соединено с object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is classmate of links: «reverse pair key» вычисляется как object, затем «|», затем subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\", соединено с subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Is classmate of links: «is classmate of from is classmate of links reversed count» — это число записей «is classmate of links» (is classmate of links), которые являются «classmate of holds reversed».",
+        "rule": "Is classmate of links: «is classmate of from is classmate of links reversed count» — это число записей «is classmate of links», связанных с is classmate of links.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -92558,7 +88608,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «is classmate of links», у которых reverse pair key равно pair key и is classmate of holds reversed равно true()"
+        "plain": "Число «is classmate of links», у которых object равно subject, subject равно object, и is classmate of holds reversed равно true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -94546,48 +90596,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если holds и is grandparent of is in, то true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Is grandparent of paths: «pair key» вычисляется как path start, затем «|», затем path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\", соединено с path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Is grandparent of paths: «reverse pair key» вычисляется как path end, затем «|», затем path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\", соединено с path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -96440,48 +92448,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "(is stated; is ancestor of is in; is parent of is in; subproperty is on ve subject, object değerine eşit değil) veya (is stated as inverse; is ancestor of is in; is child of is in; is parent of is in; inverse is on; subproperty is on ve subject, object değerine eşit değil) ise true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is parent of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is parent of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -96566,18 +92532,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "“is parent of links” kaydının “is parent of meets is spouse of count” alanı, “is parent of links” kaydıyla ilişkili, “spouse of holds” olan “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is parent of links” kaydının “is parent of meets is spouse of count” alanı, “is parent of links” kaydıyla ilişkili “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -96586,7 +92562,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key değeri pair key ve is spouse of holds değeri true() olan is spouse of links kayıtlarının sayısı"
+        "plain": "Subject değeri subject, object değeri object ve is spouse of holds değeri true() olan is spouse of links kayıtlarının sayısı"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -97046,64 +93022,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated; is spouse of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is spouse of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "“is spouse of links” kaydının “is spouse of from is spouse of links reversed count” alanı, “is spouse of links” kaydıyla ilişkili, “spouse of holds reversed” olan “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is spouse of links” kaydının “is spouse of from is spouse of links reversed count” alanı, “is spouse of links” kaydıyla ilişkili “is spouse of links” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -97112,7 +93046,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key değeri pair key ve is spouse of holds reversed değeri true() olan is spouse of links kayıtlarının sayısı"
+        "plain": "Object değeri subject, subject değeri object ve is spouse of holds reversed değeri true() olan is spouse of links kayıtlarının sayısı"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -97865,64 +93799,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated; is friend of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "“is friend of links” kaydının “is friend of from is friend of links reversed count” alanı, “is friend of links” kaydıyla ilişkili, “friend of holds reversed” olan “is friend of links” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is friend of links” kaydının “is friend of from is friend of links reversed count” alanı, “is friend of links” kaydıyla ilişkili “is friend of links” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -97931,7 +93823,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key değeri pair key ve is friend of holds reversed değeri true() olan is friend of links kayıtlarının sayısı"
+        "plain": "Object değeri subject, subject değeri object ve is friend of holds reversed değeri true() olan is friend of links kayıtlarının sayısı"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -98258,64 +94150,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated ve is grandparent of is in ise true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is grandparent of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is grandparent of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "“is grandparent of links” kaydının “is grandparent of from is grandparent of paths count” alanı, “is grandparent of links” kaydıyla ilişkili, “grandparent of holds” olan “is grandparent of paths” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is grandparent of links” kaydının “is grandparent of from is grandparent of paths count” alanı, “is grandparent of links” kaydıyla ilişkili “is grandparent of paths” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -98324,7 +94184,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key değeri pair key ve is grandparent of holds değeri true() olan is grandparent of paths kayıtlarının sayısı"
+        "plain": "Path start değeri subject, path end değeri object ve is grandparent of holds değeri true() olan is grandparent of paths kayıtlarının sayısı"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -98740,64 +94600,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated; is sibling of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is sibling of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is sibling of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "“is sibling of links” kaydının “is sibling of from is sibling of links reversed count” alanı, “is sibling of links” kaydıyla ilişkili, “sibling of holds reversed” olan “is sibling of links” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is sibling of links” kaydının “is sibling of from is sibling of links reversed count” alanı, “is sibling of links” kaydıyla ilişkili “is sibling of links” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -98806,7 +94624,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key değeri pair key ve is sibling of holds reversed değeri true() olan is sibling of links kayıtlarının sayısı"
+        "plain": "Object değeri subject, subject değeri object ve is sibling of holds reversed değeri true() olan is sibling of links kayıtlarının sayısı"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -99133,64 +94951,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated ve is ancestor of is in ise true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is ancestor of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is ancestor of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "“is ancestor of links” kaydının “is ancestor of from is parent of links count” alanı, “is ancestor of links” kaydıyla ilişkili, “ancestor of holds” olan “is parent of links” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is ancestor of links” kaydının “is ancestor of from is parent of links count” alanı, “is ancestor of links” kaydıyla ilişkili “is parent of links” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -99199,7 +94985,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key değeri pair key ve is ancestor of holds değeri true() olan is parent of links kayıtlarının sayısı"
+        "plain": "Subject değeri subject, object değeri object ve is ancestor of holds değeri true() olan is parent of links kayıtlarının sayısı"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -99726,64 +95512,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is stated; is classmate of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is classmate of links” kaydının “pair key” alanı, “subject” alanı, ardından “|”, ardından “object” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject, \"|\" ve ardından object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is classmate of links” kaydının “reverse pair key” alanı, “object” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object, \"|\" ve ardından subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "“is classmate of links” kaydının “is classmate of from is classmate of links reversed count” alanı, “is classmate of links” kaydıyla ilişkili, “classmate of holds reversed” olan “is classmate of links” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“is classmate of links” kaydının “is classmate of from is classmate of links reversed count” alanı, “is classmate of links” kaydıyla ilişkili “is classmate of links” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -99792,7 +95536,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key değeri pair key ve is classmate of holds reversed değeri true() olan is classmate of links kayıtlarının sayısı"
+        "plain": "Object değeri subject, subject değeri object ve is classmate of holds reversed değeri true() olan is classmate of links kayıtlarının sayısı"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -101780,48 +97524,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Holds ve is grandparent of is in ise true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "“is grandparent of paths” kaydının “pair key” alanı, “path start” alanı, ardından “|”, ardından “path end” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start, \"|\" ve ardından path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "“is grandparent of paths” kaydının “reverse pair key” alanı, “path end” alanı, ardından “|”, ardından “path start” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end, \"|\" ve ardından path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -103674,48 +99376,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated, is ancestor of is in, is parent of is in, subproperty is on và subject khác object hoặc is stated as inverse, is ancestor of is in, is child of is in, is parent of is in, inverse is on, subproperty is on và subject khác object thì true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is parent of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is parent of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -103800,18 +99460,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "Trường “is parent of meets is spouse of count” của mỗi is parent of links là số lượng is spouse of links liên quan đến is parent of links đó, chỉ tính các bản ghi là “spouse of holds”.",
+        "rule": "Trường “is parent of meets is spouse of count” của mỗi is parent of links là số lượng is spouse of links liên quan đến is parent of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -103820,7 +99490,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is spouse of links có pair key là pair key và is spouse of holds là true()"
+        "plain": "Số lượng is spouse of links có subject là subject, object là object và is spouse of holds là true()"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -104280,64 +99950,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated, is spouse of is in, symmetric is on và subject khác object thì true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is spouse of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is spouse of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Trường “is spouse of from is spouse of links reversed count” của mỗi is spouse of links là số lượng is spouse of links liên quan đến is spouse of links đó, chỉ tính các bản ghi là “spouse of holds reversed”.",
+        "rule": "Trường “is spouse of from is spouse of links reversed count” của mỗi is spouse of links là số lượng is spouse of links liên quan đến is spouse of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -104346,7 +99974,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is spouse of links có reverse pair key là pair key và is spouse of holds reversed là true()"
+        "plain": "Số lượng is spouse of links có object là subject, subject là object và is spouse of holds reversed là true()"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -105099,64 +100727,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated, is friend of is in, symmetric is on và subject khác object thì true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is friend of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is friend of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Trường “is friend of from is friend of links reversed count” của mỗi is friend of links là số lượng is friend of links liên quan đến is friend of links đó, chỉ tính các bản ghi là “friend of holds reversed”.",
+        "rule": "Trường “is friend of from is friend of links reversed count” của mỗi is friend of links là số lượng is friend of links liên quan đến is friend of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -105165,7 +100751,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is friend of links có reverse pair key là pair key và is friend of holds reversed là true()"
+        "plain": "Số lượng is friend of links có object là subject, subject là object và is friend of holds reversed là true()"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -105492,64 +101078,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated và is grandparent of is in thì true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is grandparent of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is grandparent of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "Trường “is grandparent of from is grandparent of paths count” của mỗi is grandparent of links là số lượng is grandparent of paths liên quan đến is grandparent of links đó, chỉ tính các bản ghi là “grandparent of holds”.",
+        "rule": "Trường “is grandparent of from is grandparent of paths count” của mỗi is grandparent of links là số lượng is grandparent of paths liên quan đến is grandparent of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -105558,7 +101112,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is grandparent of paths có pair key là pair key và is grandparent of holds là true()"
+        "plain": "Số lượng is grandparent of paths có path start là subject, path end là object và is grandparent of holds là true()"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -105974,64 +101528,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated, is sibling of is in, symmetric is on và subject khác object thì true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is sibling of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is sibling of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Trường “is sibling of from is sibling of links reversed count” của mỗi is sibling of links là số lượng is sibling of links liên quan đến is sibling of links đó, chỉ tính các bản ghi là “sibling of holds reversed”.",
+        "rule": "Trường “is sibling of from is sibling of links reversed count” của mỗi is sibling of links là số lượng is sibling of links liên quan đến is sibling of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -106040,7 +101552,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is sibling of links có reverse pair key là pair key và is sibling of holds reversed là true()"
+        "plain": "Số lượng is sibling of links có object là subject, subject là object và is sibling of holds reversed là true()"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -106367,64 +101879,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated và is ancestor of is in thì true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is ancestor of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is ancestor of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "Trường “is ancestor of from is parent of links count” của mỗi is ancestor of links là số lượng is parent of links liên quan đến is ancestor of links đó, chỉ tính các bản ghi là “ancestor of holds”.",
+        "rule": "Trường “is ancestor of from is parent of links count” của mỗi is ancestor of links là số lượng is parent of links liên quan đến is ancestor of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -106433,7 +101913,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is parent of links có pair key là pair key và is ancestor of holds là true()"
+        "plain": "Số lượng is parent of links có subject là subject, object là object và is ancestor of holds là true()"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -106960,64 +102440,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is stated, is classmate of is in, symmetric is on và subject khác object thì true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is classmate of links được tính bằng subject, tiếp theo là “|”, tiếp theo là object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject nối với \"|\" nối với object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is classmate of links được tính bằng object, tiếp theo là “|”, tiếp theo là subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object nối với \"|\" nối với subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "Trường “is classmate of from is classmate of links reversed count” của mỗi is classmate of links là số lượng is classmate of links liên quan đến is classmate of links đó, chỉ tính các bản ghi là “classmate of holds reversed”.",
+        "rule": "Trường “is classmate of from is classmate of links reversed count” của mỗi is classmate of links là số lượng is classmate of links liên quan đến is classmate of links đó.",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -107026,7 +102464,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng is classmate of links có reverse pair key là pair key và is classmate of holds reversed là true()"
+        "plain": "Số lượng is classmate of links có object là subject, subject là object và is classmate of holds reversed là true()"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -109014,48 +104452,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu holds và is grandparent of is in thì true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "Trường “pair key” của mỗi is grandparent of paths được tính bằng path start, tiếp theo là “|”, tiếp theo là path end.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start nối với \"|\" nối với path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "Trường “reverse pair key” của mỗi is grandparent of paths được tính bằng path end, tiếp theo là “|”, tiếp theo là path start.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end nối với \"|\" nối với path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -110908,48 +106304,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated、is ancestor of is in、is parent of is in、subproperty is on,且subject不为object或is stated as inverse、is ancestor of is in、is child of is in、is parent of is in、inverse is on、subproperty is on,且subject不为object,则true()"
       },
-      "IsParentOfLinks.PairKey": {
-        "table": "IsParentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is parent of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsParentOfLinks.ReversePairKey": {
-        "table": "IsParentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is parent of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsParentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsParentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsParentOfLinks.IsChildOfIsConcludedReversed": {
         "table": "IsParentOfLinks",
         "field": "IsChildOfIsConcludedReversed",
@@ -111034,18 +106388,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "IsParentOfLinks",
         "field": "IsParentOfMeetsIsSpouseOfCount",
         "kind": "rollup",
-        "rule": "is parent of links的“is parent of meets is spouse of count”为 is parent of links的“is spouse of links”中是“Spouse of Holds”的数量。",
+        "rule": "is parent of links的“is parent of meets is spouse of count”为 与is parent of links相关的“is spouse of links”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsSpouseOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -111054,7 +106418,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key为pair key且is spouse of holds为true()的“is spouse of links”的数量"
+        "plain": "Subject为subject、object为object,且is spouse of holds为true()的“is spouse of links”的数量"
       },
       "IsParentOfLinks.DisjointIsOn": {
         "table": "IsParentOfLinks",
@@ -111514,64 +106878,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated、is spouse of is in、symmetric is on,且subject不为object,则true()"
       },
-      "IsSpouseOfLinks.PairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is spouse of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsSpouseOfLinks.ReversePairKey": {
-        "table": "IsSpouseOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is spouse of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSpouseOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount": {
         "table": "IsSpouseOfLinks",
         "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is spouse of links的“is spouse of from is spouse of links reversed count”为 is spouse of links的“is spouse of links”中是“Spouse of Holds Reversed”的数量。",
+        "rule": "is spouse of links的“is spouse of from is spouse of links reversed count”为 与is spouse of links相关的“is spouse of links”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSpouseOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSpouseOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSpouseOfLinks",
@@ -111580,7 +106902,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key为pair key且is spouse of holds reversed为true()的“is spouse of links”的数量"
+        "plain": "Object为subject、subject为object,且is spouse of holds reversed为true()的“is spouse of links”的数量"
       },
       "IsSpouseOfLinks.IsSpouseOfHolds": {
         "table": "IsSpouseOfLinks",
@@ -112333,64 +107655,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated、is friend of is in、symmetric is on,且subject不为object,则true()"
       },
-      "IsFriendOfLinks.PairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is friend of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsFriendOfLinks.ReversePairKey": {
-        "table": "IsFriendOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is friend of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
         "table": "IsFriendOfLinks",
         "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is friend of links的“is friend of from is friend of links reversed count”为 is friend of links的“is friend of links”中是“Friend of Holds Reversed”的数量。",
+        "rule": "is friend of links的“is friend of from is friend of links reversed count”为 与is friend of links相关的“is friend of links”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsFriendOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsFriendOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsFriendOfLinks",
@@ -112399,7 +107679,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key为pair key且is friend of holds reversed为true()的“is friend of links”的数量"
+        "plain": "Object为subject、subject为object,且is friend of holds reversed为true()的“is friend of links”的数量"
       },
       "IsFriendOfLinks.IsFriendOfHolds": {
         "table": "IsFriendOfLinks",
@@ -112726,64 +108006,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated且is grandparent of is in,则true()"
       },
-      "IsGrandparentOfLinks.PairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is grandparent of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsGrandparentOfLinks.ReversePairKey": {
-        "table": "IsGrandparentOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is grandparent of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsGrandparentOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount": {
         "table": "IsGrandparentOfLinks",
         "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
         "kind": "rollup",
-        "rule": "is grandparent of links的“is grandparent of from is grandparent of paths count”为 is grandparent of links的“is grandparent of paths”中是“Grandparent of Holds”的数量。",
+        "rule": "is grandparent of links的“is grandparent of from is grandparent of paths count”为 与is grandparent of links相关的“is grandparent of paths”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsGrandparentOfPaths",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "PathStart",
+            "label": "path start"
           },
           {
             "table": "IsGrandparentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsGrandparentOfPaths",
+            "field": "PathEnd",
+            "label": "path end"
+          },
+          {
+            "table": "IsGrandparentOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsGrandparentOfPaths",
@@ -112792,7 +108040,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key为pair key且is grandparent of holds为true()的“is grandparent of paths”的数量"
+        "plain": "Path start为subject、path end为object,且is grandparent of holds为true()的“is grandparent of paths”的数量"
       },
       "IsGrandparentOfLinks.IsGrandparentOfHolds": {
         "table": "IsGrandparentOfLinks",
@@ -113208,64 +108456,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated、is sibling of is in、symmetric is on,且subject不为object,则true()"
       },
-      "IsSiblingOfLinks.PairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is sibling of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsSiblingOfLinks.ReversePairKey": {
-        "table": "IsSiblingOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is sibling of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsSiblingOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount": {
         "table": "IsSiblingOfLinks",
         "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is sibling of links的“is sibling of from is sibling of links reversed count”为 is sibling of links的“is sibling of links”中是“Sibling of Holds Reversed”的数量。",
+        "rule": "is sibling of links的“is sibling of from is sibling of links reversed count”为 与is sibling of links相关的“is sibling of links”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsSiblingOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsSiblingOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsSiblingOfLinks",
@@ -113274,7 +108480,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key为pair key且is sibling of holds reversed为true()的“is sibling of links”的数量"
+        "plain": "Object为subject、subject为object,且is sibling of holds reversed为true()的“is sibling of links”的数量"
       },
       "IsSiblingOfLinks.IsSiblingOfHolds": {
         "table": "IsSiblingOfLinks",
@@ -113601,64 +108807,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated且is ancestor of is in,则true()"
       },
-      "IsAncestorOfLinks.PairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is ancestor of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsAncestorOfLinks.ReversePairKey": {
-        "table": "IsAncestorOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is ancestor of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsAncestorOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount": {
         "table": "IsAncestorOfLinks",
         "field": "IsAncestorOfFromIsParentOfLinksCount",
         "kind": "rollup",
-        "rule": "is ancestor of links的“is ancestor of from is parent of links count”为 is ancestor of links的“is parent of links”中是“Ancestor of Holds”的数量。",
+        "rule": "is ancestor of links的“is ancestor of from is parent of links count”为 与is ancestor of links相关的“is parent of links”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsParentOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsAncestorOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsParentOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsAncestorOfLinks",
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsParentOfLinks",
@@ -113667,7 +108841,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Pair key为pair key且is ancestor of holds为true()的“is parent of links”的数量"
+        "plain": "Subject为subject、object为object,且is ancestor of holds为true()的“is parent of links”的数量"
       },
       "IsAncestorOfLinks.HoldsDirectly": {
         "table": "IsAncestorOfLinks",
@@ -114194,64 +109368,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is stated、is classmate of is in、symmetric is on,且subject不为object,则true()"
       },
-      "IsClassmateOfLinks.PairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is classmate of links的“pair key”按 subject,接着是“|”,接着是object 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject、\"|\",拼接object"
-      },
-      "IsClassmateOfLinks.ReversePairKey": {
-        "table": "IsClassmateOfLinks",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is classmate of links的“reverse pair key”按 object,接着是“|”,接着是subject 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsClassmateOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          }
-        ],
-        "structure": null,
-        "plain": "Object、\"|\",拼接subject"
-      },
       "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount": {
         "table": "IsClassmateOfLinks",
         "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
         "kind": "rollup",
-        "rule": "is classmate of links的“is classmate of from is classmate of links reversed count”为 is classmate of links的“is classmate of links”中是“Classmate of Holds Reversed”的数量。",
+        "rule": "is classmate of links的“is classmate of from is classmate of links reversed count”为 与is classmate of links相关的“is classmate of links”的数量。",
         "mechanical": false,
         "refs": [
           {
             "table": "IsClassmateOfLinks",
-            "field": "ReversePairKey",
-            "label": "reverse pair key"
+            "field": "Object",
+            "label": "object"
           },
           {
             "table": "IsClassmateOfLinks",
-            "field": "PairKey",
-            "label": "pair key"
+            "field": "Subject",
+            "label": "subject"
           },
           {
             "table": "IsClassmateOfLinks",
@@ -114260,7 +109392,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Reverse pair key为pair key且is classmate of holds reversed为true()的“is classmate of links”的数量"
+        "plain": "Object为subject、subject为object,且is classmate of holds reversed为true()的“is classmate of links”的数量"
       },
       "IsClassmateOfLinks.IsClassmateOfHolds": {
         "table": "IsClassmateOfLinks",
@@ -116248,48 +111380,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若holds且is grandparent of is in,则true()"
       },
-      "IsGrandparentOfPaths.PairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "PairKey",
-        "kind": "formula",
-        "rule": "is grandparent of paths的“pair key”按 path start,接着是“|”,接着是path end 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          }
-        ],
-        "structure": null,
-        "plain": "Path start、\"|\",拼接path end"
-      },
-      "IsGrandparentOfPaths.ReversePairKey": {
-        "table": "IsGrandparentOfPaths",
-        "field": "ReversePairKey",
-        "kind": "formula",
-        "rule": "is grandparent of paths的“reverse pair key”按 path end,接着是“|”,接着是path start 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathEnd",
-            "label": "path end"
-          },
-          {
-            "table": "IsGrandparentOfPaths",
-            "field": "PathStart",
-            "label": "path start"
-          }
-        ],
-        "structure": null,
-        "plain": "Path end、\"|\",拼接path start"
-      },
       "IsGrandparentOfPaths.PathStartLabel": {
         "table": "IsGrandparentOfPaths",
         "field": "PathStartLabel",
@@ -116403,4 +111493,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "ed072d5fd19123a9" };
+}, stamp: "7eb0008bffd99d03" };

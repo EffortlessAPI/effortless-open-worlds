@@ -303,7 +303,6 @@ _ƒ markeert een berekende kolom._
 - een **teacher** verwijst naar precies één **thing**
 - een **bandstand** verwijst naar precies één **thing**
 - een **is parent of** verwijst naar precies één **person**
-- een **is parent of** verwijst naar precies één **thing**
 - een **is child of** verwijst naar precies één **thing**
 - een **is spouse of** verwijst naar precies één **person**
 - een **is spouse of** verwijst naar precies één **thing**
@@ -344,7 +343,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een bandstand **moet** naar precies één thing verwijzen.
 - Een bandstand **moet** vastleggen of het is asserted.
 - Een is parent of **moet** naar precies één person verwijzen als zijn subject.
-- Een is parent of **moet** naar precies één thing verwijzen als zijn object.
+- Een is parent of **moet** naar precies één person verwijzen als zijn object.
 - Een is child of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is child of **moet** naar precies één thing verwijzen als zijn object.
 - Een is spouse of **moet** naar precies één person verwijzen als zijn subject.

@@ -249,7 +249,7 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
 - **Whoever is a parent or a spouse is a Person** (owner, 2026-12-19, of a town whose parents and spouses waited in the list of unknowns: "Parent of
   should be a subclass of person", "same for spouse of"). `Properties.DomainClass` of `isParentOf` and `isSpouseOf` is `Person`, so the Domain and range
   rule concludes it (a child link stated from the child's end gets there through the Inverse rule first), and by the tables' rows both links now need
-  Domain and range, as a sibling link does. Nothing is said of the OTHER end (a child, the one married to): ask before adding a range.
+  Domain and range, as a sibling link does. A parent's child is a Person too (`RangeClass` of `isParentOf`, owner 2026-12-19: Tiny Town's grandchild, only ever a child, stayed unknown and her parent had a house with nobody in it). Nothing is said of the one married to beyond the symmetric mirror.
   **A town's own row wins where it says something, and the build's fills where it says nothing**: `layTownInto` lays this build's `DomainClass` and
   `RangeClass` on a kind of fact of the platform's own whose row in the town names no class, so a town saved before a domain was given is laid with it
   (as a town file is). The price: a town that TOOK a platform property's domain away gets it back when the house is opened again.
