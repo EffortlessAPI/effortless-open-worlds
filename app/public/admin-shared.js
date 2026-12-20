@@ -564,7 +564,7 @@ window.RulebookAdmin = (function () {
         <div id="message" class="form-message" role="status" aria-live="polite"></div>
         <div id="conflict" class="conflict effortless-note" role="alert" hidden></div>
         <div id="conformance" role="status" aria-live="polite"></div>
-        <p id="file-note" class="file-note" hidden><span id="file-note-text"></span> <button type="button" id="write-file" data-h="concepts-write-file"></button></p>
+        <p id="file-note" class="file-note" hidden><span id="file-note-text"></span> <button type="button" id="note-load-file" data-h="concepts-load-file"></button> <button type="button" id="write-file" data-h="concepts-write-file"></button></p>
         <pre id="buildlog" hidden></pre>
       </div>`;
     // The page's own content starts below the header while it stays in view.
@@ -663,12 +663,13 @@ window.RulebookAdmin = (function () {
       $('version').innerHTML = `<span class="long">${esc(T('version-label', { number: s.version }))}</span><span class="short">${esc(T('version-label-short', { number: s.version }))}</span>`;
       $('version').title = T(total ? 'version-label-unsaved' : 'version-hint', { number: s.version });
       $('version').classList.toggle('dirty', total > 0);
-      showConflict($('conflict'), s.conflict, { api, say, done: again });
+      // A page inside a stop leaves the conflict and the file's note to the stop's page, whose header has the same form: they were said twice (owner, 2026-12-19).
+      showConflict($('conflict'), FRAME ? null : s.conflict, { api, say, done: again });
       if (form === 'concept') {
         $('load-file').disabled = !s.file.exists;
         $('load-file').classList.toggle('primary', s.file.changedOnDisk);
         $('more-menu').classList.toggle('news', s.file.changedOnDisk);
-        $('file-note').hidden = !s.file.changedOnDisk;
+        $('file-note').hidden = !s.file.changedOnDisk || !!FRAME;
         $('file-note-text').textContent = s.file.changedOnDisk ? [T('concepts-file-changed', { file: s.file.file }), s.file.why].filter(Boolean).join(' ') : '';
       }
       // Each tab remembers the rows it last showed; a tab that has not seen these rows is marked.
@@ -922,7 +923,7 @@ window.RulebookAdmin = (function () {
       jobsHere.start(`${linkmlImportKind}?name=${encodeURIComponent(file.name)}`, body);
     });
     if (form === 'ontology') $('rebuild').addEventListener('click', () => { $('more-menu').open = false; jobsHere.start('rebuild'); });
-    for (const [id, url] of [['load-file', '/api/concepts/load-file'], ['write-file', '/api/concepts/write-file']]) {
+    for (const [id, url] of [['load-file', '/api/concepts/load-file'], ['note-load-file', '/api/concepts/load-file'], ['write-file', '/api/concepts/write-file']]) {
       if ($(id)) $(id).addEventListener('click', () => act(async () => { $('more-menu').open = false; const r = await api('POST', url); await again(); say(r.message); }));
     }
 
