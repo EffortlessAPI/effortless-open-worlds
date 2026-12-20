@@ -20,7 +20,7 @@ const NS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
 test('the file is read with its type, and a type that is no type is refused', () => {
   const file = readTownFile(fs.readFileSync(FILE, 'utf8'));
   assert.equal(file.type, 'Administration');
-  assert.equal(file.individuals.length, 27);
+  assert.equal(file.individuals.length, 39);   // 2026-12-20: the Garage and the Workflow, their widgets and their two stories
   assert.throws(() => readTownFile({ ...file, type: 'Planet' }), /type is "Planet"/);
   assert.equal(readTownFile({ ...file, type: undefined }).type, undefined, 'a file that says no type is a Town');
 });
@@ -54,6 +54,6 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'hasAddress', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)
     assert.deepEqual(town.isA.filter((m) => m.class === 'UnusedWidget').map((m) => m.individual), ['LinksOnHover']);
-    assert.equal(town.individuals.length, 27);
+    assert.equal(town.individuals.length, 39);
   } finally { app.stop(); }
 });

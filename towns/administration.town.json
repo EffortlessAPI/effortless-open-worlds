@@ -472,6 +472,14 @@
       "portrait": {
         "emoji": "🧰"
       }
+    },
+    {
+      "id": "WorkProcesses",
+      "label": "Work processes",
+      "name": "Work processes",
+      "portrait": {
+        "emoji": "🗂️"
+      }
     }
   ],
   "facts": [
@@ -1494,6 +1502,31 @@
       "CarRepairs",
       "uses",
       "WaitingRoom"
+    ],
+    [
+      "WorkProcesses",
+      "isA",
+      "Story"
+    ],
+    [
+      "WorkProcesses",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "StepCard"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "FlowArrows"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "SkillChips"
     ]
   ],
   "rules": {
