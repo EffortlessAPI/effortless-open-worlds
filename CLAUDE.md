@@ -166,8 +166,11 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   At a big school, Empty building. The columns are OWL's (`IntersectionOf`, `OnProperty`, `OnInverse`, `HasValue`,
   `SomeValuesFrom`, `MinCount`, `OnClass`) and two that OWL cannot say: `MinCountFrom` names the setting that holds the
   number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
-  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). A new defined class is
-  a row there, never a formula typed anywhere.
+  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). Since 2026-12-20 a row
+  may also compare two values across its link (`CompareValue`, `CompareOp` `<` `<=` `>` `>=`, `CompareToValue`: the
+  Fair's Too short to ride is `isRiding` with `heightCm` `<` `minHeight`); a blank on either end never makes a member, and
+  OWL cannot say it, so it is never written as OWL and a file read back keeps the row (`reasoning.py` `comparable`).
+  A new defined class is a row there, never a formula typed anywhere.
 - **The tables are a form of the running app too** (`FORMS.tables` in `app/server.js`, `app/lib/tables.mjs`): written
   from the live rows by the platform on request (the same call as the build step; `GET /api/tables/rulebook.json`),
   kept nowhere. Excel and LinkML go out and come back for it through the same loop as the other three forms (the jobs

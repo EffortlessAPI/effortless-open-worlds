@@ -48,13 +48,14 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the to
     // Symmetric, then the chain: Leo is with Nora (stated from Leo's end), so Nora is with Leo, so Nora is watching the ride Leo is on.
     assert.deepEqual(await where(page, 'Nora'), ['watching', 'Comet']);
     assert.ok(town.links.some((l) => l.subject === 'Nora' && l.property === 'isWatching' && l.object === 'Comet' && !l.stated), 'is watching, concluded');
-    // Max and Theo are on nothing: they stroll the green together.
-    assert.deepEqual([await where(page, 'Max'), await where(page, 'Theo')], [['green', null], ['green', null]]);
-    assert.deepEqual(p.groups, [['Theo', 'Max']]);
+    // Max (104 cm) is riding the Comet (at least 120 cm) and Theo (181 cm) the merry-go-round (at most 140 cm): the town concludes each is too short, or
+    // too tall, to ride, so they wait in a line beside the ride, not in a seat (fair-heights.test.mjs holds the rest).
+    assert.deepEqual([await where(page, 'Max'), await where(page, 'Theo')], [['too-short', 'Comet'], ['too-tall', 'MerryGoRound']]);
+    assert.deepEqual(p.groups, []);
     // Defined classes: a ride two are riding is busy (its sign is on), and whoever rides a roller coaster is a thrill seeker (they wear the badge).
     assert.deepEqual(p.rides.filter((r) => r.busy).map((r) => r.id), ['Comet']);
     assert.equal(await page.run('document.querySelectorAll(".busy-sign").length'), 1);
-    assert.deepEqual(p.people.filter((q) => q.thrill).map((q) => q.id).sort(), ['Ivy', 'Leo']);
+    assert.deepEqual(p.people.filter((q) => q.thrill).map((q) => q.id).sort(), ['Ivy', 'Leo', 'Max'], 'riding a roller coaster, whether or not one is let on');
     assert.deepEqual(p.people.map((q) => [q.id, q.holds]).filter(([, h]) => h.length), [['Nora', ['hotdog']], ['Theo', ['hotdog']], ['Max', ['candy']]], 'what each holds is what the stand they bought from sells');
     assert.equal(await page.run('document.querySelectorAll(".height-board").length'), 3, 'a height board at each ride the town gives a minimum height');
     assert.deepEqual(p.carried, [], 'every individual is drawn');
@@ -90,7 +91,8 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the to
     await rule('subclass', true);
     await page.until('document.querySelectorAll(".ride").length === 3 && window.fair.plan().rides.find((r) => r.id === "Comet").riders.length === 2', 'the rides back');
 
-    // A fact stated elsewhere: Max is in the line for the Big Wheel.
+    // The two who were turned away leave their rides (taken back elsewhere), and a fact stated elsewhere: Max is in the line for the Big Wheel.
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'unstate', subject: 'Max', property: 'isRiding', object: 'Comet' }, { op: 'unstate', subject: 'Theo', property: 'isRiding', object: 'MerryGoRound' }] });
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'isQueuingFor', object: 'BigWheel' }] });
     await page.until('window.fair.plan().people.find((q) => q.id === "Max").where === "queue"', 'Max in the line');
     await page.until('(() => { const a = window.fair.at("Max"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 1; })()', 'Max at the line');
@@ -176,9 +178,10 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
     values: [{ individual: 'Spin', property: 'tallEnough', value: 110 }],
   };
   const roles = (r) => ({ roles: r });
-  const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed' }),
+  const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed',
+    maxHeight: 'shortEnough', rideSeconds: 'lasts', tooShort: 'Tiny', tooTall: 'Giant' }),
     Concession: roles({ vendor: 'Kiosk', hotdog: 'Grill', candy: 'Sugar', boughtFrom: 'buysAt' }), RideQueue: roles({ queuesFor: 'linesUpFor' }), Onlookers: roles({ watches: 'looksAt' }),
-    Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil' }) };
+    Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil', startedAt: 'since', hasRidden: 'rode' }) };
   const plan = fairPlan(view, bindings);
   assert.deepEqual(plan.rides.map((r) => [r.id, r.kind, r.riders, r.minHeight]), [['Spin', 'wheel', ['Ann'], 110]]);
   assert.deepEqual(plan.vendors.map((v) => [v.id, v.kind, v.customers]), [['Pop', 'vendor', ['Bo']]]);

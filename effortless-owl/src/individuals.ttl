@@ -44472,6 +44472,76 @@ effortless-towns:fair-drop-green a effortless-towns:TownTexts ;
     effortless-towns:townTextId "fair-drop-green" ;
     effortless-towns:text "Let go to take {person} off every ride and out of every line" .
 
+effortless-towns:fair-too-short a effortless-towns:TownTexts ;
+    erb:key "fair-too-short" ;
+    effortless-towns:townTextId "fair-too-short" ;
+    effortless-towns:text "Too short to ride" .
+
+effortless-towns:fair-too-tall a effortless-towns:TownTexts ;
+    erb:key "fair-too-tall" ;
+    effortless-towns:townTextId "fair-too-tall" ;
+    effortless-towns:text "Too tall to ride" .
+
+effortless-towns:fair-too-short-title a effortless-towns:TownTexts ;
+    erb:key "fair-too-short-title" ;
+    effortless-towns:townTextId "fair-too-short-title" ;
+    effortless-towns:text "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride." .
+
+effortless-towns:fair-too-tall-title a effortless-towns:TownTexts ;
+    erb:key "fair-too-tall-title" ;
+    effortless-towns:townTextId "fair-too-tall-title" ;
+    effortless-towns:text "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride." .
+
+effortless-towns:fair-max a effortless-towns:TownTexts ;
+    erb:key "fair-max" ;
+    effortless-towns:townTextId "fair-max" ;
+    effortless-towns:text "max {n} cm" .
+
+effortless-towns:fair-ride-seconds a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds" ;
+    effortless-towns:townTextId "fair-ride-seconds" ;
+    effortless-towns:text "{n} s" .
+
+effortless-towns:fair-ride-seconds-none a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-none" ;
+    effortless-towns:townTextId "fair-ride-seconds-none" ;
+    effortless-towns:text "no timer" .
+
+effortless-towns:fair-ride-seconds-title a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-title" ;
+    effortless-towns:townTextId "fair-ride-seconds-title" ;
+    effortless-towns:text "A ride on {ride} lasts {n} seconds: the ride's own setting. − and + change it." .
+
+effortless-towns:fair-ride-seconds-less a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-less" ;
+    effortless-towns:townTextId "fair-ride-seconds-less" ;
+    effortless-towns:text "A shorter ride" .
+
+effortless-towns:fair-ride-seconds-more a effortless-towns:TownTexts ;
+    erb:key "fair-ride-seconds-more" ;
+    effortless-towns:townTextId "fair-ride-seconds-more" ;
+    effortless-towns:text "A longer ride" .
+
+effortless-towns:fair-countdown-title a effortless-towns:TownTexts ;
+    erb:key "fair-countdown-title" ;
+    effortless-towns:townTextId "fair-countdown-title" ;
+    effortless-towns:text "{person} is riding {ride}: {n} s to go" .
+
+effortless-towns:fair-rode a effortless-towns:TownTexts ;
+    erb:key "fair-rode" ;
+    effortless-towns:townTextId "fair-rode" ;
+    effortless-towns:text "Rode {ride} ✓" .
+
+effortless-towns:fair-ridden a effortless-towns:TownTexts ;
+    erb:key "fair-ridden" ;
+    effortless-towns:townTextId "fair-ridden" ;
+    effortless-towns:text "Has ridden" .
+
+effortless-towns:fair-ridden-title a effortless-towns:TownTexts ;
+    erb:key "fair-ridden-title" ;
+    effortless-towns:townTextId "fair-ridden-title" ;
+    effortless-towns:text "Who has ridden what: stated by the fair when a ride's time is up." .
+
 # === Individuals: Vocabularies ===
 
 effortless-towns:schema a effortless-towns:Vocabularies ;

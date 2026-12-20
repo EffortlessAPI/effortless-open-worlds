@@ -3,6 +3,12 @@
 // cars run the loop with theirs, the carousel spins, the lines shuffle, the onlookers wave, and the people who are together stroll the green. Nothing is
 // stored here and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
+// Heights are the world's: whoever it concludes is too short or too tall to ride (classes defined by comparing their height with the ride's limits)
+// waits in a line beside the ride under its sign, never in a seat. A ride is timed: put on a ride by a drag, a rider is stated to have started riding
+// then (startedAt), a ring counts down the ride's own rideSeconds over them, and when it runs out the ride is completed: hasRidden is stated, riding and
+// the start are taken back, and the rider steps off. Only one open page completes a ride: it reads the world again first and completes it only while
+// the same start is still stated. A rider with no start in the world (one the world file states riding) rides with no countdown.
+//
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
 // (../street/scene/card.js) and its edit pencil (../street/scene/pencil.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
 // widget's unknownsInto, ../street/widgets/unknowns.js).
@@ -28,7 +34,7 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const H = 600, FLOOR = 432, QUEUE_Y = 510, FENCE_Y = 488, GREEN_TOP = 548, GREEN_BOTTOM = 586, ARCH_W = 180, GAP = 22;
+const H = 600, FLOOR = 432, QUEUE_Y = 510, TURNED_Y = 540, FENCE_Y = 488, GREEN_TOP = 548, GREEN_BOTTOM = 586, ARCH_W = 180, GAP = 22;
 const SLOT_W = { wheel: 300, coaster: 470, carousel: 290, ride: 220, hotdog: 200, candy: 180, vendor: 180 };
 const PERSON = 1.3, CM = (62 * PERSON) / 165;     // a person of 165 cm is drawn at size PERSON, the top of their head 62 * PERSON over their feet; the height boards use the same measure
 const WHEEL_R = 132, HUB_UP = 196;
@@ -38,7 +44,7 @@ const headAbove = (s) => 45 * s + 2;               // from a person's feet to th
 
 const svg = $('fair');
 const layers = {};
-for (const name of ['back', 'lights', 'rides', 'ride-mid', 'people', 'ride-front', 'front', 'links', 'link-words', 'hint']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+for (const name of ['back', 'lights', 'rides', 'ride-mid', 'people', 'ride-front', 'front', 'timers', 'links', 'link-words', 'hint']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
 const defs = mk('defs', {}, svg);
 mk('circle', { r: 16 }, mk('clipPath', { id: 'face' }, defs));
 for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {       // the arrowheads of the links widget (the graph's own)
@@ -82,6 +88,7 @@ function layout() {
     const s = L.rides.get(r.id);
     r.queue.forEach((id, k) => stand.set(id, { x: s.x + 78 + k * 34, y: QUEUE_Y }));
     r.watchers.forEach((id, k) => stand.set(id, { x: s.x + s.w - 36 - k * 40, y: FENCE_Y, watching: true }));
+    [...r.tooShort, ...r.tooTall].forEach((id, k) => stand.set(id, { x: s.x + 62 + k * 34, y: TURNED_Y }));
   }
   for (const v of plan.vendors) { const s = L.vendors.get(v.id); v.queue.forEach((id, k) => stand.set(id, { x: s.cx - 20 + k * 34, y: QUEUE_Y })); }
   L.stand = stand;
@@ -213,7 +220,15 @@ function drawRide(r, s) {
   for (let x = s.x + 46; x <= s.x + s.w - 6; x += 24) mk('rect', { x: x - 2, y: FLOOR + 8, width: 4, height: 28, rx: 1.5, fill: '#fff', stroke: '#b7c0c8', 'stroke-width': 0.8 }, fence);
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
-  if (r.minHeight) heightBoard(g, s.x + 24, r.minHeight);
+  if (r.minHeight || r.maxHeight) heightBoard(g, s.x + 24, r.minHeight, r.maxHeight);
+  for (const [who, key] of [[r.tooShort, 'fair-too-short'], [r.tooTall, 'fair-too-tall']]) {
+    if (!who.length) continue;
+    const at = s.x + 62 + (key === 'fair-too-tall' ? r.tooShort.length * 34 : 0) + ((who.length - 1) * 34) / 2;
+    const sign = plate(layers.front, at, TURNED_Y + 36, words(key), `turned-sign ${key === 'fair-too-short' ? 'short' : 'tall'}`);
+    sign.dataset.turned = key === 'fair-too-short' ? 'short' : 'tall'; sign.dataset.ride = r.id;
+    mk('title', {}, sign).textContent = words(`${key}-title`, { person: who.map(labelOf).join(', '), ride: r.label });
+  }
+  rideTimer(r, s);
   if (r.busy) {
     const top = r.kind === 'wheel' ? FLOOR - HUB_UP - WHEEL_R - 26 : r.kind === 'coaster' ? FLOOR - 300 : FLOOR - 286;
     const sign = mk('g', { class: 'busy-sign flicker', transform: `translate(${s.cx + (r.kind === 'wheel' ? 0 : 40)} ${top})` }, layers.front);
@@ -224,20 +239,50 @@ function drawRide(r, s) {
   mk('title', {}, g).textContent = describe(r.id);
 }
 
-// "You must be this tall": a board at the gate with a hand at the height the world says, on the same measure the people are drawn on.
-function heightBoard(parent, x, cm) {
-  const g = mk('g', { class: 'height-board', transform: `translate(${x} ${QUEUE_Y})` }, parent), top = -cm * CM;
+// How long a ride lasts, the ride's own setting (rideSeconds), on a plate on top of its fence over its name: − and + state a new value of it.
+function rideTimer(r, s) {
+  const g = mk('g', { class: 'ride-timer', 'data-timer': r.id, transform: `translate(${s.cx} ${FLOOR - 7})` }, layers.front);
+  mk('rect', { x: -44, y: -13, width: 88, height: 26, rx: 13 }, g);
+  const t = mk('text', { class: 'secs', y: 4.5 }, g);
+  t.textContent = `⏱ ${r.rideSeconds ? words('fair-ride-seconds', { n: r.rideSeconds }) : words('fair-ride-seconds-none')}`;
+  mk('title', {}, g).textContent = r.rideSeconds ? words('fair-ride-seconds-title', { ride: r.label, n: r.rideSeconds }) : `${r.label}: ${words('fair-ride-seconds-none')}`;
+  for (const [dx, sign, key] of [[-33, '−', 'less'], [33, '+', 'more']]) {
+    const b = mk('g', { class: `step ${key}`, 'data-seconds': key, transform: `translate(${dx} 0)` }, g);
+    mk('circle', { r: 9 }, b); const x = mk('text', { y: 4.5 }, b); x.textContent = sign;
+    mk('title', {}, b).textContent = words(`fair-ride-seconds-${key}`);
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const now = r.rideSeconds, next = key === 'more' ? (now ? now + (now < 5 ? 1 : 5) : 10) : now ? Math.max(1, now - (now <= 5 ? 1 : 5)) : null;
+      if (next && next !== now) setSeconds(r.id, next).catch((err) => { console.error(err); say(err.message); });
+    });
+  }
+}
+async function setSeconds(ride, n) { await edit([{ op: 'state', subject: ride, property: plan.terms.rideSeconds, value: n }]); }
+
+// "You must be this tall": a board at the gate with a hand at the height the world says, on the same measure the people are drawn on; a mark higher
+// up, where the world gives a most height too.
+function heightBoard(parent, x, cm, most) {
+  const g = mk('g', { class: 'height-board', transform: `translate(${x} ${QUEUE_Y})` }, parent);
+  const hand = cm ? -cm * CM : null, cap = most ? -most * CM : null, top = Math.min(hand ?? 0, cap ?? 0);     // the board's sign is over the highest mark
   mk('rect', { x: -3.5, y: top - 70, width: 7, height: -top + 70, fill: '#a0703f', stroke: '#6b4a2b', 'stroke-width': 1 }, g);
-  for (let c = 20; c < cm; c += 20) mk('line', { x1: -3.5, x2: 1, y1: -c * CM, y2: -c * CM, stroke: '#3e2a17', 'stroke-width': 1 }, g);
+  for (let c = 20; c < (cm || most); c += 20) mk('line', { x1: -3.5, x2: 1, y1: -c * CM, y2: -c * CM, stroke: '#3e2a17', 'stroke-width': 1 }, g);
   mk('rect', { x: -32, y: top - 68, width: 64, height: 56, rx: 9, fill: '#ffd23f', stroke: '#1c2a3a', 'stroke-width': 1.8 }, g);
   const lines = String(words('fair-tall')).split(' ');
   const half = Math.ceil(lines.length / 2);
   [lines.slice(0, half).join(' '), lines.slice(half).join(' ')].forEach((l, i) => { const t = mk('text', { y: top - 52 + i * 11 }, g); t.textContent = l; });
-  const cmText = mk('text', { class: 'cm', y: top - 19 }, g); cmText.textContent = words('fair-cm', { n: cm });
-  // the hand at the height, pointing at whoever stands in the line
-  mk('path', { d: `M3 ${top - 3}h16a3 3 0 0 1 0 6h-16z`, fill: '#e23b4b', stroke: '#1c2a3a', 'stroke-width': 1.2 }, g);
-  mk('circle', { cx: 21, cy: top, r: 4, fill: '#f6d3b3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, g);
-  mk('line', { x1: 24, x2: 33, y1: top, y2: top, stroke: '#1c2a3a', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
+  const cmText = mk('text', { class: 'cm', y: top - 19 }, g); cmText.textContent = cm ? words('fair-cm', { n: cm }) : words('fair-max', { n: most });
+  if (hand !== null) {
+    // the hand at the least height, pointing at whoever stands in the line
+    mk('path', { d: `M3 ${hand - 3}h16a3 3 0 0 1 0 6h-16z`, fill: '#e23b4b', stroke: '#1c2a3a', 'stroke-width': 1.2 }, g);
+    mk('circle', { cx: 21, cy: hand, r: 4, fill: '#f6d3b3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, g);
+    mk('line', { x1: 24, x2: 33, y1: hand, y2: hand, stroke: '#1c2a3a', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
+  }
+  if (cap !== null) {
+    // a bar across the post at the most height, with its number
+    mk('line', { x1: -10, x2: 14, y1: cap, y2: cap, stroke: '#b3261e', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+    const m = mk('text', { class: 'max', x: 17, y: cap + 3.5 }, g); m.textContent = words('fair-max', { n: most });
+  }
 }
 
 function drawWheel(st, r) {
@@ -608,6 +653,7 @@ svg.addEventListener('pointercancel', endDrag);
 // dropped on the green they are off every ride and out of every line. Each is the world's own fact, stated or taken back (only stated facts can be).
 async function moveTo(id, { ride, vendor, green }) {
   const T = plan.terms, mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
+  const started = () => view.values.filter((v) => v.property === T.startedAt && v.individual === id);
   const ops = [];
   if (ride) {
     for (const l of mine(T.rides)) if (l.object !== ride) ops.push({ op: 'unstate', subject: id, property: T.rides, object: l.object });
@@ -619,12 +665,93 @@ async function moveTo(id, { ride, vendor, green }) {
   } else if (green) {
     for (const l of [...mine(T.rides), ...mine(T.queuesFor)]) ops.push({ op: 'unstate', subject: id, property: l.property, object: l.object });
   }
+  const boarding = ride && ops.some((o) => o.op === 'state' && o.property === T.rides);
+  if (boarding || green) for (const v of started()) ops.push({ op: 'unstate', subject: id, property: T.startedAt, value: v.value });      // (a ride left, or another begun)
   if (!ops.length) return;
+  await edit(ops);
+  // On the ride, the ride begins now: its start is stated once the world has them in a seat (one it concludes is too short or too tall gets none).
+  const q = plan.people.find((x) => x.id === id);
+  if (boarding && q?.where === 'riding' && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: new Date().toISOString() }]);
+}
+async function edit(ops) {
   const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
   if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
   await look();
   tellParent();
+}
+
+// ------------------------------------------------------------------------------------------------ the timed ride
+// A rider the world says started riding at some time, on a ride that says how long it lasts, is counted down; at zero the ride is completed. Before it
+// writes, the page reads the world again and completes the ride only while the same start is still stated and the rider still rides it, so two pages
+// open on one world complete it once.
+const completing = new Set();
+const countdownOf = (p) => {
+  if (p.where !== 'riding' || !p.startedAt) return null;
+  const r = plan.rides.find((x) => x.id === p.at), start = Date.parse(p.startedAt);
+  if (!r?.rideSeconds || !Number.isFinite(start)) return null;
+  return { ride: r, total: r.rideSeconds, left: (start + r.rideSeconds * 1000 - Date.now()) / 1000 };
+};
+async function complete(p, ride) {
+  const key = `${p.id}|${p.startedAt}`;
+  if (completing.has(key)) return;
+  completing.add(key);
+  try {
+    const T = plan.terms, res = await fetch('/api/town', { headers: headers() }), now = await res.json();
+    if (!res.ok) throw new Error(now.error || `/api/town answered ${res.status}`);
+    const still = now.values.some((v) => v.property === T.startedAt && v.individual === p.id && String(v.value) === String(p.startedAt))
+      && now.links.some((l) => l.property === T.rides && l.subject === p.id && l.object === ride.id && l.stated);
+    if (!still) { await look(); return; }           // another page completed it, or the world changed
+    const ops = [];
+    if (!now.links.some((l) => l.property === T.hasRidden && l.subject === p.id && l.object === ride.id)) ops.push({ op: 'state', subject: p.id, property: T.hasRidden, object: ride.id });
+    ops.push({ op: 'unstate', subject: p.id, property: T.rides, object: ride.id }, { op: 'unstate', subject: p.id, property: T.startedAt, value: p.startedAt });
+    await edit(ops);
+  } catch (err) { completing.delete(key); throw err; }
+}
+
+// "Rode the Comet ✓": a moment over a rider who has just ridden something (a hasRidden the world did not say at the last look), wherever it was stated.
+const moments = new Map();        // person id -> { text, until, g }
+let riddenBefore = null;
+function noteRidden() {
+  const now = new Set(plan.people.flatMap((p) => p.ridden.map((r) => `${p.id}|${r}`)));
+  if (riddenBefore) for (const k of now) if (!riddenBefore.has(k)) { const [who, ride] = k.split('|'); moments.set(who, { text: words('fair-rode', { ride: labelOf(ride) }), until: performance.now() + 4000 }); }
+  riddenBefore = now;
+  const list = $('ridden'), done = plan.people.filter((p) => p.ridden.length);
+  list.hidden = !done.length;
+  list.innerHTML = done.length ? `<b title="${esc(words('fair-ridden-title'))}">${esc(words('fair-ridden'))}</b> `
+    + done.map((p) => `<span class="rode" data-person="${esc(p.id)}">${esc(p.label)}: ${p.ridden.map((r) => esc(labelOf(r))).join(', ')}</span>`).join(' · ') : '';
+}
+
+const rings = new Map();          // person id -> the countdown drawn over them
+function paintCountdowns() {
+  for (const [id, ring] of rings) if (!things.has(id)) { ring.g.remove(); rings.delete(id); }
+  for (const [id, th] of things) {
+    const p = th.p, c = p && th.hx !== null ? countdownOf(p) : null;
+    let ring = rings.get(id);
+    if (!c) { if (ring) { ring.g.remove(); rings.delete(id); } continue; }
+    if (!ring) {
+      const g = mk('g', { class: 'countdown', 'data-countdown': id }, layers.timers);
+      mk('circle', { class: 'track' }, g); const arc = mk('circle', { class: 'arc' }, g);
+      const t = mk('text', { class: 'left' }, g); mk('title', {}, g);
+      ring = { g, arc, t }; rings.set(id, ring);
+    }
+    const r = 17 * th.s + 9, circ = 2 * Math.PI * r, frac = Math.max(0, Math.min(1, c.left / c.total)), left = Math.max(0, Math.ceil(c.left));
+    ring.g.setAttribute('transform', `translate(${th.hx.toFixed(1)} ${th.hy.toFixed(1)})`);
+    for (const el of ring.g.querySelectorAll('circle')) el.setAttribute('r', r.toFixed(1));
+    ring.arc.setAttribute('stroke-dasharray', `${(circ * frac).toFixed(1)} ${circ.toFixed(1)}`);
+    ring.t.setAttribute('y', (-r - 6).toFixed(1)); ring.t.textContent = String(left);
+    ring.g.dataset.left = String(left);
+    ring.g.querySelector('title').textContent = words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left });
+    if (c.left <= 0) complete(p, c.ride).catch((err) => { console.error(err); say(err.message); });
+  }
+  for (const [id, m] of moments) {
+    const th = things.get(id), left = m.until - performance.now();
+    if (left <= 0 || !th || th.hx === null) { m.g?.remove(); moments.delete(id); continue; }
+    if (!m.g) { m.g = mk('g', { class: 'moment', 'data-moment': id }, layers.timers); const t = mk('text', {}, m.g); t.textContent = m.text; }
+    const rise = (1 - left / 4000) * 30;
+    m.g.setAttribute('transform', `translate(${th.hx.toFixed(1)} ${(th.hy - 30 * th.s - 12 - rise).toFixed(1)})`);
+    m.g.setAttribute('opacity', Math.min(1, left / 800).toFixed(2));
+  }
 }
 
 // ------------------------------------------------------------------------------------------------ the list of what is not drawn
@@ -648,7 +775,8 @@ async function look() {
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
   Card.lookAgain();
   if (key === seen) return;
-  const relayout = !plan || JSON.stringify([p.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.busy]), p.vendors.map((v) => [v.id, v.kind, v.label]), view.world?.Label]) !== JSON.stringify([plan.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.busy]), plan.vendors.map((v) => [v.id, v.kind, v.label]), plan.world]);
+  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.rideSeconds, r.busy, r.tooShort, r.tooTall]), q.vendors.map((v) => [v.id, v.kind, v.label])];
+  const relayout = !plan || JSON.stringify([...drawn(p), view.world?.Label]) !== JSON.stringify([...drawn(plan), plan.world]);
   seen = key; plan = p; plan.world = view.world?.Label;
   $('title').textContent = words('fair-title');
   $('lede').textContent = words('fair-lede');
@@ -662,7 +790,7 @@ async function look() {
   else for (const r of plan.rides) { const st = rides.get(r.id); st.g.querySelector(':scope > title').textContent = describe(r.id); }
   for (const [id, d] of keep) if (rides.get(id) && d !== undefined) rides.get(id).dist = d;
   for (const v of plan.vendors) { const el = svg.querySelector(`[data-vendor="${CSS.escape(v.id)}"] > title`); if (el) el.textContent = describe(v.id); }
-  syncPeople(); carriedList();
+  syncPeople(); carriedList(); noteRidden();
   if (picked && !(things.has(picked) || L.rides.has(picked) || L.vendors.has(picked))) picked = null;     // (gone from the world)
   if (hovered) hovered = things.has(hovered) || L.rides.has(hovered) || L.vendors.has(hovered) ? hovered : null;
   syncPicked();
@@ -731,6 +859,7 @@ function frame(now) {
     th.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${armL.toFixed(1)})`);
     th.parts.armR.setAttribute('transform', `translate(9 17) rotate(${armR.toFixed(1)})`);
   }
+  paintCountdowns();
   Links.paint();
   requestAnimationFrame(frame);
 }
@@ -743,5 +872,7 @@ window.fair = {
   point,
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   moveTo: (id, where) => moveTo(id, where),
+  countdown: (id) => { const el = svg.querySelector(`[data-countdown="${CSS.escape(id)}"]`); return el ? Number(el.dataset.left) : null; },
+  moment: (id) => svg.querySelector(`[data-moment="${CSS.escape(id)}"] text`)?.textContent ?? null,
 };
 guard().then(() => requestAnimationFrame(frame));

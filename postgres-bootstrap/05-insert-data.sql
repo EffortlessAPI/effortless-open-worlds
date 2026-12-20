@@ -367,16 +367,16 @@ INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, i
 VALUES ('subproperty:isParentOf~isAncestorOf', 'subproperty', 'isParentOf', 'isAncestorOf', NULL, NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, is_carried = EXCLUDED.is_carried;
 
 -- ----------------------------------------------------------------------------
--- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+-- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 -- ----------------------------------------------------------------------------
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the town''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the town''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, NULL, NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the town''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the town''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PickGroups: The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
@@ -14717,6 +14717,48 @@ VALUES ('fair-drop-vendor', 'Let go for {person} to buy from {vendor}') ON CONFL
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('fair-drop-green', 'Let go to take {person} off every ride and out of every line') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-too-short', 'Too short to ride') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-too-tall', 'Too tall to ride') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-too-short-title', '{person} is too short for {ride}: the town concludes it from their height and the ride''s minimum height. They wait here, off the ride.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-too-tall-title', '{person} is too tall for {ride}: the town concludes it from their height and the ride''s maximum height. They wait here, off the ride.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-max', 'max {n} cm') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ride-seconds', '{n} s') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ride-seconds-none', 'no timer') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ride-seconds-title', 'A ride on {ride} lasts {n} seconds: the ride''s own setting. − and + change it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ride-seconds-less', 'A shorter ride') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ride-seconds-more', 'A longer ride') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-countdown-title', '{person} is riding {ride}: {n} s to go') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-rode', 'Rode {ride} ✓') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ridden', 'Has ridden') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-ridden-title', 'Who has ridden what: stated by the fair when a ride''s time is up.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

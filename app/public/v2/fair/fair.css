@@ -47,6 +47,29 @@ h1 { margin: 0; font-size: 1.35rem; }
 .balloon.b1 { animation-delay: -0.8s; } .balloon.b2 { animation-delay: -1.6s; } .balloon.b3 { animation-delay: -2.4s; }
 @keyframes bob { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-5px); } }
 
+/* Heights: the most height on the board, and the line of whoever the world says is too short or too tall, under its sign. */
+.height-board .max { font: 900 10px Figtree, system-ui, sans-serif; fill: #b3261e; paint-order: stroke; stroke: #fffdf5; stroke-width: 3px; }
+.turned-sign rect { fill: #b3261e; stroke: #5a0f0b; stroke-width: 2; }
+.turned-sign.tall rect { fill: #7a3fb0; stroke: #3b1460; }
+.turned-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.3px; }
+
+/* The timed ride: how long a ride lasts, on the ride (− and + change it), the countdown over a rider, and the moment they step off. */
+.ride-timer rect { fill: #1c2a3a; }
+.ride-timer .secs { font: 800 11.5px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.ride-timer .step { cursor: pointer; }
+.ride-timer .step circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.ride-timer .step:hover circle { fill: #fff3c4; }
+.ride-timer .step text { font: 900 13px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
+.countdown { pointer-events: none; }
+.countdown .track { fill: none; stroke: rgb(255 255 255 / 0.7); stroke-width: 5; }
+.countdown .arc { fill: none; stroke: #ff3d6e; stroke-width: 5; stroke-linecap: round; transform: rotate(-90deg); }
+.countdown .left { font: 900 15px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #ff3d6e; stroke-width: 3.5px; stroke-linejoin: round; }
+.moment { pointer-events: none; }
+.moment text { font: 900 15px Figtree, system-ui, sans-serif; fill: #2a7a3a; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.ridden { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.ridden[hidden] { display: none; }
+.ridden b { color: var(--ink); margin-right: 4px; }
+
 /* Drop targets while somebody is dragged. */
 .drop-zone { fill: transparent; }
 .ride.drop .drop-zone, .vendor.drop .drop-zone, .green.drop .drop-zone { fill: rgb(75 50 195 / 0.18); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }

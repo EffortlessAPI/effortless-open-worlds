@@ -3,7 +3,7 @@
   "type": "Town",
   "id": "family-fair",
   "name": "Family Fair",
-  "description": "A fair on the green for one afternoon: the Big Wheel, the Comet roller coaster and a merry-go-round, Dot's Dogs and the Cloud Nine candy cart, and the Quill family going from ride to ride. Only what each of them is and who is on what is stated: that the Comet is a ride, who a ride carries, who is with whom, who is watching which ride and which ride is busy are the town's own conclusions.",
+  "description": "A fair on the green for one afternoon: the Big Wheel, the Comet roller coaster and a merry-go-round, Dot's Dogs and the Cloud Nine candy cart, and the Quill family going from ride to ride. Only what each of them is and who is on what is stated: that the Comet is a ride, who a ride carries, who is with whom, who is watching which ride, which ride is busy, and who is too short or too tall for the ride they are riding (a comparison of their height with the ride's limits) are the town's own conclusions.",
   "source": "The fair, its rides, its stands, the family and their pictures are invented for this project; nothing is taken from any other work. The pictures of the rides and the stands are standard Unicode emoji.",
   "classes": [
     { "id": "Ride", "label": "Ride" },
@@ -22,6 +22,10 @@
     { "id": "isWith", "label": "is with", "kind": "link", "symmetric": true, "domain": "Person" },
     { "id": "isWatching", "label": "is watching", "kind": "link" },
     { "id": "minHeight", "label": "minimum height (cm)", "kind": "value", "datatype": "integer", "single": true },
+    { "id": "maxHeight", "label": "maximum height (cm)", "kind": "value", "datatype": "integer", "single": true },
+    { "id": "rideSeconds", "label": "ride lasts (seconds)", "kind": "value", "datatype": "integer", "single": true },
+    { "id": "startedRidingAt", "label": "started riding at", "kind": "value", "datatype": "string", "single": true, "domain": "Person" },
+    { "id": "hasRidden", "label": "has ridden", "kind": "link", "domain": "Person" },
     { "id": "heightCm", "label": "height (cm)", "kind": "value", "datatype": "integer", "single": true, "domain": "Person" }
   ],
   "axioms": [
@@ -31,7 +35,9 @@
   ],
   "definitions": [
     { "ClassDefinitionId": "BusyRide", "Label": "Busy ride", "Meaning": "A ride at least two people are riding.", "IntersectionOf": "Ride", "OnProperty": "isRiding", "OnInverse": true, "MinCount": 2, "SortOrder": 40 },
-    { "ClassDefinitionId": "ThrillSeeker", "Label": "Thrill seeker", "Meaning": "Somebody riding a roller coaster.", "OnProperty": "isRiding", "SomeValuesFrom": "RollerCoaster", "SortOrder": 41 }
+    { "ClassDefinitionId": "ThrillSeeker", "Label": "Thrill seeker", "Meaning": "Somebody riding a roller coaster.", "OnProperty": "isRiding", "SomeValuesFrom": "RollerCoaster", "SortOrder": 41 },
+    { "ClassDefinitionId": "TooShortToRide", "Label": "Too short to ride", "Meaning": "Somebody riding a ride whose minimum height is more than their height. An unknown height is not too short.", "OnProperty": "isRiding", "CompareValue": "heightCm", "CompareOp": "<", "CompareToValue": "minHeight", "SortOrder": 42 },
+    { "ClassDefinitionId": "TooTallToRide", "Label": "Too tall to ride", "Meaning": "Somebody riding a ride whose maximum height is less than their height. An unknown height is not too tall.", "OnProperty": "isRiding", "CompareValue": "heightCm", "CompareOp": ">", "CompareToValue": "maxHeight", "SortOrder": 43 }
   ],
   "individuals": [
     { "id": "BigWheel", "label": "Big Wheel", "name": "The Big Wheel", "portrait": { "emoji": "🎡" } },
@@ -58,6 +64,10 @@
     ["BigWheel", "minHeight", 100],
     ["Comet", "minHeight", 120],
     ["MerryGoRound", "minHeight", 90],
+    ["MerryGoRound", "maxHeight", 140],
+    ["BigWheel", "rideSeconds", 30],
+    ["Comet", "rideSeconds", 30],
+    ["MerryGoRound", "rideSeconds", 20],
     ["Nora", "isSpouseOf", "Theo"],
     ["Nora", "isParentOf", "Leo"],
     ["Nora", "isParentOf", "Ivy"],
@@ -71,6 +81,9 @@
     ["Max", "heightCm", 104],
     ["Leo", "isRiding", "Comet"],
     ["Ivy", "isRiding", "Comet"],
+    ["Max", "isRiding", "Comet"],
+    ["Theo", "isRiding", "MerryGoRound"],
+    ["Nora", "hasRidden", "BigWheel"],
     ["Leo", "isWith", "Nora"],
     ["Max", "isWith", "Theo"],
     ["Nora", "boughtFrom", "DotsDogs"],
@@ -80,7 +93,8 @@
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
     "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "hasFavoriteColor": false, "isJuggler": false,
-    "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "boughtFrom": true, "isWith": true, "isWatching": true, "minHeight": true, "heightCm": true
+    "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "boughtFrom": true, "isWith": true, "isWatching": true, "minHeight": true, "heightCm": true,
+    "maxHeight": true, "rideSeconds": true, "startedRidingAt": true, "hasRidden": true
   },
   "settings": { "BigSchoolMinSize": 3 }
 }

@@ -2601,6 +2601,12 @@ export interface ClassDefinitionsRow {
   max_count: number | null;
   /** TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it. */
   is_closed_world: boolean | null;
+  /** A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end. */
+  compare_value: string | null;
+  /** How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values. */
+  compare_op: string | null;
+  /** A value property of the individual at the property's other end (minHeight). */
+  compare_to_value: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2617,6 +2623,9 @@ const classDefinitionsFieldTypes: Record<string, FieldType> = {
   on_class: "*string",
   max_count: "*int",
   is_closed_world: "*bool",
+  compare_value: "*string",
+  compare_op: "*string",
+  compare_to_value: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -2994,8 +3003,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
-    columns: { class_definition_id: "ClassDefinitionId", label: "Label", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld" },
-    stored: ["class_definition_id", "label", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world"],
+    columns: { class_definition_id: "ClassDefinitionId", label: "Label", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue" },
+    stored: ["class_definition_id", "label", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value"],
     compute: (row: any) => computeClassDefinitions(row as ClassDefinitionsRow),
     calcs: [],
     lookups: [],

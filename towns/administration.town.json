@@ -2349,6 +2349,46 @@
       "busy=BusyRide"
     ],
     [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#maxHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#rideSeconds"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#TooShortToRide"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#TooTallToRide"
+    ],
+    [
+      "Midway",
+      "binds",
+      "maxHeight=maxHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "rideSeconds=rideSeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "tooShort=TooShortToRide"
+    ],
+    [
+      "Midway",
+      "binds",
+      "tooTall=TooTallToRide"
+    ],
+    [
       "Concession",
       "isA",
       "Widget"
@@ -2477,6 +2517,26 @@
       "Fairgoer",
       "binds",
       "thrill=ThrillSeeker"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#startedRidingAt"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasRidden"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "startedAt=startedRidingAt"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "hasRidden=hasRidden"
     ],
     [
       "Fair",

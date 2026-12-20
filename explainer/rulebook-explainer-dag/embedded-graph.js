@@ -322,7 +322,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ]
   },
   "ClassDefinitions": {
-    "Description": "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.",
+    "Description": "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.",
     "schema": [
       {"name": "ClassDefinitionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key: the defined class's name, as the town's tables and pages name it (BigSchool)."},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The class in words."},
@@ -337,6 +337,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "With a least or a most number: only the property's values that are of this class are counted."},
       {"name": "MaxCount", "datatype": "integer", "type": "raw", "nullable": true, "Description": "A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL."},
       {"name": "IsClosedWorld", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none."},
+      {"name": "CompareValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL."},
+      {"name": "CompareOp", "datatype": "string", "type": "raw", "nullable": true, "Description": "How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight)."},
+      {"name": "CompareToValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)."},
       {"name": "SwitchField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown."},
       {"name": "Badge", "datatype": "string", "type": "raw", "nullable": true, "Description": "The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none."},
       {"name": "PickGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The group of the town's panel this class is listed under (PickGroups); blank is listed under Other."},
@@ -345,9 +348,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The definition's key.", "formula": "={{ClassDefinitionId}}"}
     ],
     "data": [
-      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the town's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "SwitchField": "BigSchoolIsOn", "Badge": "big", "PickGroup": "school", "IsCarried": null, "SortOrder": 1, "Name": "BigSchool"},
-      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "SwitchField": "BigSchoolStudentIsOn", "Badge": "bus", "PickGroup": "school", "IsCarried": null, "SortOrder": 2, "Name": "BigSchoolStudent"},
-      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A building nobody attends, as far as the town's facts say. A school is a building.", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "SwitchField": "EmptyBuildingIsOn", "Badge": "empty", "PickGroup": "school", "IsCarried": null, "SortOrder": 3, "Name": "EmptyBuilding"}
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the town's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "SwitchField": "BigSchoolIsOn", "Badge": "big", "PickGroup": "school", "IsCarried": null, "SortOrder": 1, "Name": "BigSchool"},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "SwitchField": "BigSchoolStudentIsOn", "Badge": "bus", "PickGroup": "school", "IsCarried": null, "SortOrder": 2, "Name": "BigSchoolStudent"},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A building nobody attends, as far as the town's facts say. A school is a building.", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "SwitchField": "EmptyBuildingIsOn", "Badge": "empty", "PickGroup": "school", "IsCarried": null, "SortOrder": 3, "Name": "EmptyBuilding"}
     ]
   },
   "PickGroups": {
@@ -5451,7 +5454,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"TownTextId": "fair-green", "Text": "The green", "Name": "fair-green"},
       {"TownTextId": "fair-drop-ride", "Text": "Let go to put {person} on {ride}", "Name": "fair-drop-ride"},
       {"TownTextId": "fair-drop-vendor", "Text": "Let go for {person} to buy from {vendor}", "Name": "fair-drop-vendor"},
-      {"TownTextId": "fair-drop-green", "Text": "Let go to take {person} off every ride and out of every line", "Name": "fair-drop-green"}
+      {"TownTextId": "fair-drop-green", "Text": "Let go to take {person} off every ride and out of every line", "Name": "fair-drop-green"},
+      {"TownTextId": "fair-too-short", "Text": "Too short to ride", "Name": "fair-too-short"},
+      {"TownTextId": "fair-too-tall", "Text": "Too tall to ride", "Name": "fair-too-tall"},
+      {"TownTextId": "fair-too-short-title", "Text": "{person} is too short for {ride}: the town concludes it from their height and the ride's minimum height. They wait here, off the ride.", "Name": "fair-too-short-title"},
+      {"TownTextId": "fair-too-tall-title", "Text": "{person} is too tall for {ride}: the town concludes it from their height and the ride's maximum height. They wait here, off the ride.", "Name": "fair-too-tall-title"},
+      {"TownTextId": "fair-max", "Text": "max {n} cm", "Name": "fair-max"},
+      {"TownTextId": "fair-ride-seconds", "Text": "{n} s", "Name": "fair-ride-seconds"},
+      {"TownTextId": "fair-ride-seconds-none", "Text": "no timer", "Name": "fair-ride-seconds-none"},
+      {"TownTextId": "fair-ride-seconds-title", "Text": "A ride on {ride} lasts {n} seconds: the ride's own setting. − and + change it.", "Name": "fair-ride-seconds-title"},
+      {"TownTextId": "fair-ride-seconds-less", "Text": "A shorter ride", "Name": "fair-ride-seconds-less"},
+      {"TownTextId": "fair-ride-seconds-more", "Text": "A longer ride", "Name": "fair-ride-seconds-more"},
+      {"TownTextId": "fair-countdown-title", "Text": "{person} is riding {ride}: {n} s to go", "Name": "fair-countdown-title"},
+      {"TownTextId": "fair-rode", "Text": "Rode {ride} ✓", "Name": "fair-rode"},
+      {"TownTextId": "fair-ridden", "Text": "Has ridden", "Name": "fair-ridden"},
+      {"TownTextId": "fair-ridden-title", "Text": "Who has ridden what: stated by the fair when a ride's time is up.", "Name": "fair-ridden-title"}
     ]
   },
   "Engines": {
@@ -88838,4 +88855,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "6c419243f5773324" };
+}, stamp: "9fbcd937f70473e6" };
