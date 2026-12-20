@@ -5434,7 +5434,24 @@
       { "TownTextId": "railway-departs", "Text": "dep. {time}", "Name": "railway-departs" },
       { "TownTextId": "railway-lay", "Text": "Let go on another station to lay track to it", "Name": "railway-lay" },
       { "TownTextId": "railway-open-card", "Text": "Open the card of {name}", "Name": "railway-open-card" },
-      { "TownTextId": "railway-concluded", "Text": "concluded by {rules}", "Name": "railway-concluded" }
+      { "TownTextId": "railway-concluded", "Text": "concluded by {rules}", "Name": "railway-concluded" },
+      { "TownTextId": "fair-title", "Text": "Fair", "Name": "fair-title" },
+      { "TownTextId": "fair-lede", "Text": "A fairground drawn from the world's facts: each ride as what it is, carrying the riders the world says it is ridden by, each stand with its line, whoever is watching a ride at its fence, and the people who are together walking the green together. Drag somebody onto a ride to put them on it, onto a stand to buy something, or onto the green to take them off.", "Name": "fair-lede" },
+      { "TownTextId": "fair-none", "Text": "{world} has no fair: nothing in it is stated or concluded to be a {ride} or a {vendor}. Its people walk the green; everything else it holds is carried, and listed at the side.", "Name": "fair-none" },
+      { "TownTextId": "fair-no-rides", "Text": "No rides today", "Name": "fair-no-rides" },
+      { "TownTextId": "fair-carried", "Text": "Not drawn here", "Name": "fair-carried" },
+      { "TownTextId": "fair-carried-title", "Text": "The Fair has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.", "Name": "fair-carried-title" },
+      { "TownTextId": "fair-carried-item", "Text": "{name}: the Fair has no drawing for this. Click to see its card.", "Name": "fair-carried-item" },
+      { "TownTextId": "fair-carried-kinds", "Text": "Carried facts", "Name": "fair-carried-kinds" },
+      { "TownTextId": "fair-carried-kinds-title", "Text": "Kinds of fact this world says that the Fair does not draw: kept, and shown by the other visualizers.", "Name": "fair-carried-kinds-title" },
+      { "TownTextId": "fair-busy", "Text": "BUSY", "Name": "fair-busy" },
+      { "TownTextId": "fair-tall", "Text": "You must be this tall", "Name": "fair-tall" },
+      { "TownTextId": "fair-cm", "Text": "{n} cm", "Name": "fair-cm" },
+      { "TownTextId": "fair-queue", "Text": "{person} is in the line for {thing}", "Name": "fair-queue" },
+      { "TownTextId": "fair-green", "Text": "The green", "Name": "fair-green" },
+      { "TownTextId": "fair-drop-ride", "Text": "Let go to put {person} on {ride}", "Name": "fair-drop-ride" },
+      { "TownTextId": "fair-drop-vendor", "Text": "Let go for {person} to buy from {vendor}", "Name": "fair-drop-vendor" },
+      { "TownTextId": "fair-drop-green", "Text": "Let go to take {person} off every ride and out of every line", "Name": "fair-drop-green" }
     ]
   },
   "Engines": {
