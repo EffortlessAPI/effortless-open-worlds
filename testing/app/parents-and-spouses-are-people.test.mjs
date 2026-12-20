@@ -114,7 +114,7 @@ test('a town opened with is parent of kept and Domain and range off has the rule
 test('a town that named the domain itself and switched Domain and range off is laid as it says; one that keeps no parent link needs no rule', () => {
   const own = fixture();
   for (const r of own.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
-  for (const p of own.Properties.data) if (LINKS.includes(p.PropertyId)) p.DomainClass = 'Person';
+  for (const p of own.Properties.data) if (LINKS.includes(p.PropertyId)) { p.DomainClass = 'Person'; p.RangeClass = 'Person'; }
   assert.equal(laid(own).get('Rules', 'domain').IsEnabled, false, 'the town\'s own say');
   const none = fixture();
   for (const r of none.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
