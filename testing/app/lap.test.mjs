@@ -154,7 +154,8 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     stated.push('Donny attends Bremen Elementary');     // her page words a fact with its object's label
     // 2026-12-19: isParentOf and isSpouseOf have DomainClass Person, so the Domain and range rule also concludes that whoever
     // is stated a parent (Otto, Martin) is a Person; Clara joins them at the next stop, where she is stated a spouse.
-    concluded.push('Donny|isA|Student', 'BremenElementary|isA|School', 'Otto|isA|Person', 'Martin|isA|Person');
+    // A parent's child is a Person too (isParentOf's range, the same day): Donny and Tessa.
+    concluded.push('Donny|isA|Student', 'BremenElementary|isA|School', 'Otto|isA|Person', 'Martin|isA|Person', 'Donny|isA|Person', 'Tessa|isA|Person');
     await stop('6 Concept editor', async () => {
       await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'attends', values: { attendsId: 'Donny|attends|BremenElementary', Subject: 'Donny', Object: 'BremenElementary' } }]);
       await rule('Domain and range', true);
