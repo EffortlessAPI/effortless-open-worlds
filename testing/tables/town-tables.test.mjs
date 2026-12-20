@@ -217,8 +217,9 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
 async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false, defs = DEFINED } = {}) {
   const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
-  const closed = closedIn(defs);
-  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...closed].sort(), `${where}: only the closed-world definitions are left out of the OWL`);
+  const compared = comparedIn(defs);
+  const closed = [...new Set([...closedIn(defs), ...compared])];
+  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...closed].sort(), `${where}: only the closed-world and the comparing definitions are left out of the OWL`);
   let members = 0;
   for (const name of Object.keys(defs).filter((n) => !closed.includes(n))) {
     assert.deepEqual([...tables[name]].sort(), hermit.classes[name], `${where}: ${name}, the tables against HermiT`);
@@ -227,8 +228,31 @@ async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDis
   // A closed-world definition, by what it says (Empty building: a Building, which a school is by the Subclass rule, that no attends link names; in a town
   // that defines it again, whatever that town's definition says).
   const says = closedWorldSays(defs, hub);
-  for (const name of closed) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
+  for (const name of closed.filter((n) => !compared.includes(n))) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
+  for (const name of compared) assert.deepEqual([...tables[name]].sort(), [...comparisonSays(defs[name], hub)].sort(), `${where}: ${name} is what its comparison says of the values in hand`);
   return { members, hermit };
+}
+
+// A definition that compares two values (CompareValue, CompareOp, CompareToValue across OnProperty: Family Fair's TooShortToRide) is no OWL either:
+// OWL cannot compare two individuals' values (the tool leaves it out, by name). It is held to what it says: every x with a link that holds to some y
+// (OnInverse: from y to x) where x's value stands in CompareOp to y's, both values stated numbers. This test knows only definitions made of that alone.
+const comparedIn = (defs) => Object.keys(defs).filter((n) => defs[n].CompareOp);
+function comparisonSays(def, hub) {
+  for (const column of ['IntersectionOf', 'SomeValuesFrom', 'HasValue', 'MinCount', 'MinCountFrom', 'MaxCount', 'OnClass'])
+    assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} compares and also says ${column}: this test knows only a comparison alone`);
+  const values = new Map();
+  for (const st of hub.doc.Statements.data) if (st.Holds === true && st.ObjectValue != null && st.ObjectValue !== '') values.set(`${st.Subject}|${st.Property}`, Number(st.ObjectValue));
+  const op = { '<': (a, b) => a < b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '>=': (a, b) => a >= b }[def.CompareOp];
+  assert.ok(op, `${def.ClassDefinitionId}: CompareOp ${def.CompareOp}`);
+  const out = new Set();
+  for (const l of hub.links) {
+    const [p, a, b] = l.split('|');
+    if (p !== def.OnProperty) continue;
+    const [x, y] = def.OnInverse === true ? [b, a] : [a, b];
+    const mine = values.get(`${x}|${def.CompareValue}`), theirs = values.get(`${y}|${def.CompareToValue}`);
+    if (Number.isFinite(mine) && Number.isFinite(theirs) && op(mine, theirs)) out.add(x);
+  }
+  return out;
 }
 
 test('the committed town: the classes the stored rulebook defines are what HermiT concludes from them, whatever the setting says', { timeout: 15 * 60 * 1000 }, async (t) => {
