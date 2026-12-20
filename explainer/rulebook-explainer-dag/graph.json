@@ -177476,6 +177476,11 @@
         "Name": "stop-graph-label"
       },
       {
+        "PageTextId": "visualizer-external",
+        "Text": "This visualizer is hosted outside the platform, and the platform cannot show one yet.",
+        "Name": "visualizer-external"
+      },
+      {
         "PageTextId": "stop-maximize",
         "Text": "Give this side the whole page",
         "Name": "stop-maximize"
@@ -181341,21 +181346,8 @@
         "Name": "Street"
       },
       {
-        "StopId": "board",
-        "Number": 2,
-        "Label": "Board",
-        "ChipLabel": "Board",
-        "Shows": "Any world as a board: a lane for each class, a box for each individual and an arrow for each link, whatever type of world it is.",
-        "Adds": "Nothing yet: the board is read-only, a second way to see the same facts.",
-        "EditorPath": "/v2/board/",
-        "Form": "tables",
-        "FileKind": null,
-        "OpensAlone": null,
-        "Name": "Board"
-      },
-      {
         "StopId": "graph",
-        "Number": 3,
+        "Number": 2,
         "Label": "Graph",
         "ChipLabel": "Graph",
         "Shows": "Talisman's explainer: the cast, the links between them and what follows.",
@@ -181368,7 +181360,7 @@
       },
       {
         "StopId": "owl",
-        "Number": 4,
+        "Number": 3,
         "Label": "OWL and SHACL",
         "ChipLabel": "OWL and SHACL",
         "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.",
@@ -181381,7 +181373,7 @@
       },
       {
         "StopId": "linkml",
-        "Number": 5,
+        "Number": 4,
         "Label": "LinkML",
         "ChipLabel": "LinkML",
         "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.",
@@ -181394,7 +181386,7 @@
       },
       {
         "StopId": "ontology",
-        "Number": 6,
+        "Number": 5,
         "Label": "Ontology editor",
         "ChipLabel": "Ontology",
         "Shows": "The OWL as tables: things, properties, statements, axioms and rules.",
@@ -181407,7 +181399,7 @@
       },
       {
         "StopId": "concepts",
-        "Number": 7,
+        "Number": 6,
         "Label": "Concept editor",
         "ChipLabel": "Concepts",
         "Shows": "A table per class and per property, as a domain expert would lay it out.",
@@ -181420,7 +181412,7 @@
       },
       {
         "StopId": "postgres",
-        "Number": 8,
+        "Number": 7,
         "Label": "Postgres database",
         "ChipLabel": "Postgres",
         "Shows": "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.",
@@ -181433,7 +181425,7 @@
       },
       {
         "StopId": "rulebook",
-        "Number": 9,
+        "Number": 8,
         "Label": "Rulebook editor",
         "ChipLabel": "Rulebook",
         "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it.",
@@ -181446,7 +181438,7 @@
       },
       {
         "StopId": "excel",
-        "Number": 10,
+        "Number": 9,
         "Label": "Excel",
         "ChipLabel": "Excel",
         "Shows": "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.",
@@ -181459,7 +181451,7 @@
       },
       {
         "StopId": "docs",
-        "Number": 11,
+        "Number": 10,
         "Label": "Docs",
         "ChipLabel": "Docs",
         "Shows": "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.",

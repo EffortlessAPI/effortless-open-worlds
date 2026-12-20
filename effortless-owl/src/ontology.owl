@@ -3012,7 +3012,7 @@ effortless-towns:Statements
 effortless-towns:Stops
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:board effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
 
 effortless-towns:StreetFeatureGroups
     owl:hasKey ( erb:key ) .

@@ -3012,7 +3012,7 @@ effortless-towns:Statements
 effortless-towns:Stops
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:board effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:street effortless-towns:graph effortless-towns:Stops-owl effortless-towns:Stops-linkml effortless-towns:ontology effortless-towns:Stops-concepts effortless-towns:Stops-postgres effortless-towns:Stops-rulebook effortless-towns:excel effortless-towns:Stops-docs ) .
 
 effortless-towns:StreetFeatureGroups
     owl:hasKey ( erb:key ) .
@@ -27894,6 +27894,11 @@ effortless-towns:stop-graph-label a owl:NamedIndividual , effortless-towns:PageT
     effortless-towns:pageTextId "stop-graph-label" ;
     effortless-towns:text "The town's graph, always in view" .
 
+effortless-towns:visualizer-external a owl:NamedIndividual , effortless-towns:PageTexts ;
+    erb:key "visualizer-external" ;
+    effortless-towns:pageTextId "visualizer-external" ;
+    effortless-towns:text "This visualizer is hosted outside the platform, and the platform cannot show one yet." .
+
 effortless-towns:stop-maximize a owl:NamedIndividual , effortless-towns:PageTexts ;
     erb:key "stop-maximize" ;
     effortless-towns:pageTextId "stop-maximize" ;
@@ -42325,21 +42330,10 @@ effortless-towns:street a owl:NamedIndividual , effortless-towns:Stops ;
     effortless-towns:editorPath "/v2/street/" ;
     effortless-towns:form "tables" .
 
-effortless-towns:board a owl:NamedIndividual , effortless-towns:Stops ;
-    erb:key "board" ;
-    effortless-towns:stopId "board" ;
-    effortless-towns:number 2 ;
-    effortless-towns:label "Board" ;
-    effortless-towns:chipLabel "Board" ;
-    effortless-towns:shows "Any world as a board: a lane for each class, a box for each individual and an arrow for each link, whatever type of world it is." ;
-    effortless-towns:adds "Nothing yet: the board is read-only, a second way to see the same facts." ;
-    effortless-towns:editorPath "/v2/board/" ;
-    effortless-towns:form "tables" .
-
 effortless-towns:graph a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "graph" ;
     effortless-towns:stopId "graph" ;
-    effortless-towns:number 3 ;
+    effortless-towns:number 2 ;
     effortless-towns:label "Graph" ;
     effortless-towns:chipLabel "Graph" ;
     effortless-towns:shows "Talisman's explainer: the cast, the links between them and what follows." ;
@@ -42351,7 +42345,7 @@ effortless-towns:graph a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-owl a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "owl" ;
     effortless-towns:stopId "owl" ;
-    effortless-towns:number 4 ;
+    effortless-towns:number 3 ;
     effortless-towns:label "OWL and SHACL" ;
     effortless-towns:chipLabel "OWL and SHACL" ;
     effortless-towns:shows "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read." ;
@@ -42363,7 +42357,7 @@ effortless-towns:Stops-owl a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-linkml a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "linkml" ;
     effortless-towns:stopId "linkml" ;
-    effortless-towns:number 5 ;
+    effortless-towns:number 4 ;
     effortless-towns:label "LinkML" ;
     effortless-towns:chipLabel "LinkML" ;
     effortless-towns:shows "The same model as a LinkML schema and its data; the data is edited on the page." ;
@@ -42375,7 +42369,7 @@ effortless-towns:Stops-linkml a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:ontology a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "ontology" ;
     effortless-towns:stopId "ontology" ;
-    effortless-towns:number 6 ;
+    effortless-towns:number 5 ;
     effortless-towns:label "Ontology editor" ;
     effortless-towns:chipLabel "Ontology" ;
     effortless-towns:shows "The OWL as tables: things, properties, statements, axioms and rules." ;
@@ -42386,7 +42380,7 @@ effortless-towns:ontology a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-concepts a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "concepts" ;
     effortless-towns:stopId "concepts" ;
-    effortless-towns:number 7 ;
+    effortless-towns:number 6 ;
     effortless-towns:label "Concept editor" ;
     effortless-towns:chipLabel "Concepts" ;
     effortless-towns:shows "A table per class and per property, as a domain expert would lay it out." ;
@@ -42397,7 +42391,7 @@ effortless-towns:Stops-concepts a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-postgres a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "postgres" ;
     effortless-towns:stopId "postgres" ;
-    effortless-towns:number 8 ;
+    effortless-towns:number 7 ;
     effortless-towns:label "Postgres database" ;
     effortless-towns:chipLabel "Postgres" ;
     effortless-towns:shows "The town as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them." ;
@@ -42408,7 +42402,7 @@ effortless-towns:Stops-postgres a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-rulebook a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "rulebook" ;
     effortless-towns:stopId "rulebook" ;
-    effortless-towns:number 9 ;
+    effortless-towns:number 8 ;
     effortless-towns:label "Rulebook editor" ;
     effortless-towns:chipLabel "Rulebook" ;
     effortless-towns:shows "The general-purpose editor every Effortless rulebook gets, on the town's tables: a tool that knows nothing about the town edits it." ;
@@ -42419,7 +42413,7 @@ effortless-towns:Stops-rulebook a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:excel a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "excel" ;
     effortless-towns:stopId "excel" ;
-    effortless-towns:number 10 ;
+    effortless-towns:number 9 ;
     effortless-towns:label "Excel" ;
     effortless-towns:chipLabel "Excel" ;
     effortless-towns:shows "The town's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom." ;
@@ -42431,7 +42425,7 @@ effortless-towns:excel a owl:NamedIndividual , effortless-towns:Stops ;
 effortless-towns:Stops-docs a owl:NamedIndividual , effortless-towns:Stops ;
     erb:key "docs" ;
     effortless-towns:stopId "docs" ;
-    effortless-towns:number 11 ;
+    effortless-towns:number 10 ;
     effortless-towns:label "Docs" ;
     effortless-towns:chipLabel "Docs" ;
     effortless-towns:shows "The rules of the town's tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom." ;
