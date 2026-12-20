@@ -126,7 +126,9 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
     await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden && d.getElementById('words-open').textContent === '?'`), 'a question mark');
     assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words')`)), null, 'the note is gone, and takes no room in the row');
     // The question mark is in the scene's top right corner, just left of the clock (owner, 2026-12-13: "next to the full screen icon").
-    assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), c = d.getElementById('wall-clock').getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
+    // 2026-12-19: the music button sits between the question mark and the clock (the owner asked for it next to the clock), so the
+    // question mark is just left of the music button when that is shown, and of the clock otherwise.
+    assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), m = d.getElementById('street-music'), c = (m && !m.hidden ? m : d.getElementById('wall-clock')).getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
     assert.ok(width > 0);
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 Street'`), 'the note comes back');

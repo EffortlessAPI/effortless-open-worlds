@@ -152,7 +152,9 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
 
     // The concept form: a row in the table of the property attends; and the Domain and range rule.
     stated.push('Donny attends Bremen Elementary');     // her page words a fact with its object's label
-    concluded.push('Donny|isA|Student', 'BremenElementary|isA|School');
+    // 2026-12-19: isParentOf and isSpouseOf have DomainClass Person, so the Domain and range rule also concludes that whoever
+    // is stated a parent (Otto, Martin) is a Person; Clara joins them at the next stop, where she is stated a spouse.
+    concluded.push('Donny|isA|Student', 'BremenElementary|isA|School', 'Otto|isA|Person', 'Martin|isA|Person');
     await stop('6 Concept editor', async () => {
       await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'attends', values: { attendsId: 'Donny|attends|BremenElementary', Subject: 'Donny', Object: 'BremenElementary' } }]);
       await rule('Domain and range', true);
@@ -160,6 +162,7 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
 
     // The town's own tables, as the Postgres stop and the graph beside every stop write them: one marriage.
     stated.push('Clara isSpouseOf Martin');
+    concluded.push('Clara|isA|Person');     // 2026-12-19: isSpouseOf has DomainClass Person (the Domain and range rule is on since step 6)
     await stop('7 Postgres database', () => api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Clara', property: 'isSpouseOf', object: 'Martin' }] }), { stated, concluded });
 
     // The town's rule switches, as the pop-up over the graph sets them: Symmetric.
