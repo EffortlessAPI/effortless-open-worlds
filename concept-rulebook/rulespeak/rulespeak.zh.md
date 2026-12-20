@@ -301,8 +301,9 @@ _ƒ 表示计算列。_
 - **student**恰好引用一个**thing**
 - **teacher**恰好引用一个**thing**
 - **bandstand**恰好引用一个**thing**
-- **is parent of**恰好引用一个**thing**
+- **is parent of**恰好引用一个**person**
 - **is child of**恰好引用一个**thing**
+- **is spouse of**恰好引用一个**person**
 - **is spouse of**恰好引用一个**thing**
 - **is friend of**恰好引用一个**thing**
 - **attend**恰好引用一个**student**
@@ -339,11 +340,11 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - teacher**必须**记录其是“Asserted”与否。
 - bandstand**必须**恰好引用一个“thing”。
 - bandstand**必须**记录其是“Asserted”与否。
-- is parent of**必须**恰好引用一个“thing”作为其subject。
-- is parent of**必须**恰好引用一个“thing”作为其object。
+- is parent of**必须**恰好引用一个“person”作为其subject。
+- is parent of**必须**恰好引用一个“person”作为其object。
 - is child of**必须**恰好引用一个“thing”作为其subject。
 - is child of**必须**恰好引用一个“thing”作为其object。
-- is spouse of**必须**恰好引用一个“thing”作为其subject。
+- is spouse of**必须**恰好引用一个“person”作为其subject。
 - is spouse of**必须**恰好引用一个“thing”作为其object。
 - is friend of**必须**恰好引用一个“thing”作为其subject。
 - is friend of**必须**恰好引用一个“thing”作为其object。

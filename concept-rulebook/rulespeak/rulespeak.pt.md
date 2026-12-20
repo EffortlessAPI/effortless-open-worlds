@@ -302,8 +302,9 @@ _ƒ marca uma coluna calculada._
 - um **student** referencia exatamente um **thing**
 - um **teacher** referencia exatamente um **thing**
 - um **bandstand** referencia exatamente um **thing**
-- um **is parent of** referencia exatamente um **thing**
+- um **is parent of** referencia exatamente um **person**
 - um **is child of** referencia exatamente um **thing**
+- um **is spouse of** referencia exatamente um **person**
 - um **is spouse of** referencia exatamente um **thing**
 - um **is friend of** referencia exatamente um **thing**
 - um **attend** referencia exatamente um **student**
@@ -341,11 +342,11 @@ que o livro de regras já calcula (referenciado como DR-N nas regras definidoras
 - Um teacher **deve** registrar se é asserted.
 - Um bandstand **deve** referenciar exatamente um thing.
 - Um bandstand **deve** registrar se é asserted.
-- Um is parent of **deve** referenciar exatamente um thing como seu subject.
-- Um is parent of **deve** referenciar exatamente um thing como seu object.
+- Um is parent of **deve** referenciar exatamente um person como seu subject.
+- Um is parent of **deve** referenciar exatamente um person como seu object.
 - Um is child of **deve** referenciar exatamente um thing como seu subject.
 - Um is child of **deve** referenciar exatamente um thing como seu object.
-- Um is spouse of **deve** referenciar exatamente um thing como seu subject.
+- Um is spouse of **deve** referenciar exatamente um person como seu subject.
 - Um is spouse of **deve** referenciar exatamente um thing como seu object.
 - Um is friend of **deve** referenciar exatamente um thing como seu subject.
 - Um is friend of **deve** referenciar exatamente um thing como seu object.

@@ -53,6 +53,9 @@ A thing of a class the street has no drawing for (a bandstand, a courthouse) is 
 not drawn", as what it is. It is never drawn as a person or a house. Somebody nothing at all is known about is
 listed as unknown and given no house.
 
+Somebody is drawn as a person once the town concludes they are one. Whoever is a parent or a spouse is a Person:
+that is the domain of `is parent of` and of `is spouse of`, read by the Domain and range rule.
+
 The switches at 2 and 3 are fields of the town, not of the browser: they are saved with a version, undone by Undo,
 and exported with the town.
 
@@ -85,6 +88,8 @@ A town can be built on the street from nothing, without leaving it:
 - **Open a card** with the pencil on a person or a building, and edit them there.
 - **Point at a mark** (a cap, a bus badge, the BIG sign, a house number, the park) and it says why it is there.
 - **The clock** shows the time and changes the speed of the day.
+- **The note** beside the clock switches the music: a tune for each part of the day (sunrise, the walk to school,
+  the school day, the walk home, the evening, the night), played by the browser itself. It is off until pressed.
 - **The version in the header** opens the Town panel, and **the graph beside the street** shows the same town as a
   graph: hover a name or a link there and the street draws those links too.
 

@@ -550,21 +550,6 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .pop-body .hint { margin: 0; }
 .pop-body .tool-list { grid-template-columns: 1fr; gap: 8px; }
 .pop-body .kinds-key { margin: 0; }
-/* More opens on the two apps, each a card with its picture: the one you are in, and the way to the other. */
-.app-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-.app-header .app-card { --mine: #4534c4; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
-  color: var(--ink); text-decoration: none; background: var(--panel); }
-.app-header .app-card[data-app="v1"] { --mine: #17635a; }
-.app-card svg { width: 112px; height: 63px; color: var(--mine); margin-bottom: 4px; }
-.app-card b { font-family: var(--display); font-size: 1rem; }
-.app-card span { flex: 1; font-size: 0.8rem; color: var(--quiet); line-height: 1.35; }
-.app-card i { font-style: normal; font-weight: 700; font-size: 0.82rem; color: var(--mine); }
-.app-card[data-kind="page"] i { text-decoration: underline; }
-.app-card[data-kind="page"]::after { content: none; }
-.app-card[data-kind="page"] i::after { content: "\00a0\2192"; }
-.app-card[data-kind="page"]:hover { border-color: var(--mine); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mine) 18%, transparent); }
-.app-card[aria-current="page"] { border-color: var(--mine); background: color-mix(in srgb, var(--mine) 7%, var(--panel)); }
-@media (max-width: 620px) { .app-cards { grid-template-columns: 1fr; } }
 .more-blank { margin: 0; display: flex; gap: 12px; align-items: center; font-size: 0.82rem; color: var(--quiet); }
 .more-blank button { flex: none; }
 /* More: the form's own things first (Excel both ways, its rulebook editor), in the form's colour. */

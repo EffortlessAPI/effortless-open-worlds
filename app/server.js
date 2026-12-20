@@ -1399,6 +1399,8 @@ async function townNow(req) {
     picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
     texts: townTexts(),
     engine: facts.by, ms: facts.ms,
+    // (each engine's name as the pages show it: what a page says while one of them computes the town, v2/computing.js)
+    engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
   };
 }
@@ -1644,23 +1646,40 @@ async function becomeVersion(n, engine) {
 // Which tables are the facts and which the rules are rows of version 1's __meta__ (version-fact-tables, version-rule-tables):
 // a version's other tables (the words, the layout) are untouched. The result is unsaved changes, like an Excel import: its hash is
 // the new combination's, and Save names it as the next version (or goes to the version that already says the same).
-const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
+// A saved world is three parts (owner, 2026-12-19): its facts, its rules, and how it is SHOWN (version-view-fields: the fields of the one world row that
+// the street's switches, speed and note live in). The rules are the rule tables less those fields; the view is only those fields.
+const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables', view: 'version-view-fields' };
+const WORLD_TABLE = 'Graphs';
+const partList = (part) => {
+  const key = PARTS[part], declared = first.rows.__meta__.find((r) => r.MetaKey === key);
+  if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which ${part === 'view' ? 'fields of the world row' : 'tables'} are the ${part} a version holds`);
+  return JSON.parse(declared.JsonValue);
+};
+// One part of a world, as { table: rows }, taken from `theirs` and laid over `base` (the rows the world has now: the rest of the world row stays base's).
+// data: the fact tables. rules: the rule tables, the world row keeping base's view fields. view: the world row with only the view fields from theirs.
+function partTables(part, theirs, base) {
+  const fields = partList('view');
+  const world = (a, b) => { const row = { ...a[WORLD_TABLE][0] }; for (const f of fields) row[f] = b[WORLD_TABLE][0][f]; return [row, ...a[WORLD_TABLE].slice(1)]; };
+  if (part === 'view') return { [WORLD_TABLE]: world(base, theirs) };
+  const out = Object.fromEntries(partList(part).filter((t) => theirs[t]).map((t) => [t, theirs[t]]));
+  if (part === 'rules' && out[WORLD_TABLE]) out[WORLD_TABLE] = world(theirs, base);
+  return out;
+}
 // part: data, rules, or both (a reset of the town: both at once, so neither is laid over the other's leftovers).
-const takeFromVersion = (n, part, engine) => takeParts(part === 'both' ? { data: n, rules: n } : { [part]: n }, engine);
+const takeFromVersion = (n, part, engine) => takeParts(part === 'both' ? { data: n, rules: n, view: n } : { [part]: n }, engine);
 // The facts of one version and the rules of another, laid at once (owner, 2026-12-14: "take the rules from 42 minutes ago, and then the facts from 2 days
 // ago, and see what happens"): from says which version each part comes from; a part it does not name stays as it is now. Laid together, so a fact of one
 // is never refused for a property only the other's rules bring.
 async function takeParts(from, engine) {
   const sources = new Map();          // table -> the rows it takes
-  for (const [one, n] of Object.entries(from)) {
-    const key = PARTS[one];
-    if (!key) throw new Error(`There is no ${JSON.stringify(one)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
-    const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
-    if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${one} a version holds`);
-    const theirs = n === 1 ? first.rows : await versions.read(n);
-    for (const t of JSON.parse(declared.JsonValue)) {
-      if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
-      if (theirs[t]) sources.set(t, theirs[t]);
+  for (const one of Object.keys(from)) if (!PARTS[one]) throw new Error(`There is no ${JSON.stringify(one)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
+  // data, then rules, then view: the view is laid over the world row the rules left
+  for (const one of Object.keys(PARTS).filter((k) => k in from)) {
+    const n = from[one], theirs = n === 1 ? first.rows : await versions.read(n);
+    const base = Object.fromEntries(Object.keys(ws.tables).map((t) => [t, sources.get(t) ?? ws.rows(t)]));
+    for (const [t, rows] of Object.entries(partTables(one, theirs, base))) {
+      if (!ws.tables[t]) throw new Error(`__meta__ ${PARTS[one]} names a table the rulebook does not have: ${t}`);
+      sources.set(t, rows);
     }
   }
   return layRows(sources, engine, { part: Object.keys(from).map((one) => explainer.text(`versions-part-${one}`)).join(' and '), number: [...new Set(Object.values(from))].join(' and v') });
@@ -1732,6 +1751,8 @@ async function computeSays(rows) {
   const counts = new Map();
   for (const r of stated) counts.set(r.Property, (counts.get(r.Property) || 0) + 1);
   return {
+    view: { features: (rows.StreetFeatures ?? ws.rows('StreetFeatures')).map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })),
+      speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
     rules: { bigSchoolMinSize: world.BigSchoolMinSize ?? null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
       all: rules.map((r) => ({ id: r.RuleId, label: r.Label, on: !!r.IsEnabled })),
       properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
@@ -1822,6 +1843,13 @@ const builtIns = () => builtInTowns(ws, TOWNS_DIR);
 app.get('/api/visualizers', route(async () => {
   const type = ws.rows('Graphs')[0]?.WorldType ?? 'Town';
   return { type, visualizers: catalogVisualizers(ws, TOWNS_DIR).filter((v) => v.shows.includes(type)).map((v) => ({ ...v, canShow: v.hosting === 'in-page' })) };
+}));
+// One visualizer of the catalog, whatever type of world is open, with its widgets and the terms each reads (catalog.mjs: widgetBindings): a visualizer's page
+// asks which words it draws from here, never from its own code.
+app.get('/api/visualizers/:id', route(async (req) => {
+  const v = catalogVisualizers(ws, TOWNS_DIR).find((x) => x.id === req.params.id);
+  if (!v) throw Object.assign(new Error(`The catalog has no visualizer ${req.params.id}`), { status: 404 });
+  return { ...v, canShow: v.hosting === 'in-page' };
 }));
 // A built-in town's first rows are the same for every asking while its file and this build's rulebook file are the same, so they are made once for that
 // pair (the key says both files' times: a changed file is another key). A town that begins by chance is drawn anew each time and never kept.
@@ -2055,18 +2083,20 @@ app.post('/api/copies/mine/restart', route(async (req) => {
 // that was dropped onto ... By default - the settings should NOT be included"): { into: <the house dropped on>, from: <the house dropped>, take: { people,
 // kinds, settings }, engine? }. The town is the house dropped on, with the facts of the one dropped laid over it unsaved: of those, only the individuals
 // named in `people` and the stated facts of the properties named in `kinds` (a list left out takes them all); its settings (the rule tables) too only when
-// `settings` is true. Saved, it is the next house of the town dropped on.
+// `settings` is true, and its view (how the street is shown: version-view-fields) only when `view` is true; `facts: false` takes no facts at all (only
+// the rules or the view asked for). Saved, it is the next house of the town dropped on.
 const listOf = (x) => (Array.isArray(x) ? new Set(x.map(String)) : null);
 function factsTaken(rows, take) {
   const people = listOf(take?.people), kinds = listOf(take?.kinds);
   const gone = new Set(people ? rows.Things.filter((t) => t.Kind === 'individual' && !people.has(t.ThingId)).map((t) => t.ThingId) : []);
   const out = {};
-  for (const name of JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.data).JsonValue)) out[name] = { data: rows[name] };
+  for (const [name, data] of Object.entries(partTables('data', rows))) out[name] = { data };
   out.Things = { data: rows.Things.filter((t) => !gone.has(t.ThingId)) };
   out.Statements = { data: rows.Statements.filter((r) => !gone.has(r.Subject) && !gone.has(r.ObjectThing)).map((r) => (kinds && r.IsStated && !kinds.has(r.Property) ? { ...r, IsStated: false } : r)) };
   return out;
 }
-const ruleTablesOf = (rows) => Object.fromEntries(JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.rules).JsonValue).map((name) => [name, { data: rows[name] }]));
+// A part of another house's world as changes ({ table: { data } }), laid over the rows of the house it goes into.
+const partChanges = (part, theirs, base) => Object.fromEntries(Object.entries(partTables(part, theirs, base)).map(([name, data]) => [name, { data }]));
 app.post('/api/houses/open', route(async (req) => {
   if (!FRONT) throw new Error('A town opens houses at the front, never in a copy');
   const who = whoIs(req), dropped = req.body?.into != null;
@@ -2086,10 +2116,10 @@ app.post('/api/houses/open', route(async (req) => {
       let changes = null;
       if (from) {
         const theirs = fullRows(await people.rowsOf(from.key));
-        changes = { ...factsTaken(theirs, req.body.take), ...(req.body.take?.settings === true ? ruleTablesOf(theirs) : {}) };
+        const base = fullRows(await people.rowsOf(facts.key)), take = req.body.take;
+        changes = { ...(take?.facts === false ? {} : factsTaken(theirs, take)), ...(take?.settings === true ? partChanges('rules', theirs, base) : {}), ...(take?.view === true ? partChanges('view', theirs, base) : {}) };
       } else if (rules) {
-        const theirs = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(rules.key)));
-        changes = Object.fromEntries(Object.keys(ruleTablesOf(theirs)).map((name) => [name, { data: theirs[name].data }]));
+        changes = partChanges('rules', fullRows(await people.rowsOf(rules.key)), fullRows(await people.rowsOf(facts.key)));
       } else changes = copy.parked.get(parkKey(facts.town, facts.number)) ?? null;
       // the town's numbers are the engine's own while this house is open: the header says this house's, the next Save the town's next
       const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.town === facts.town).map((h) => h.number));

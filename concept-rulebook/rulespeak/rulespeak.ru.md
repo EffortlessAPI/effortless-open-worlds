@@ -302,8 +302,9 @@ _ƒ обозначает вычисляемый столбец._
 - **student** ссылается ровно на один **thing**
 - **teacher** ссылается ровно на один **thing**
 - **bandstand** ссылается ровно на один **thing**
-- **is parent of** ссылается ровно на один **thing**
+- **is parent of** ссылается ровно на один **person**
 - **is child of** ссылается ровно на один **thing**
+- **is spouse of** ссылается ровно на один **person**
 - **is spouse of** ссылается ровно на один **thing**
 - **is friend of** ссылается ровно на один **thing**
 - **attend** ссылается ровно на один **student**
@@ -341,11 +342,11 @@ _Оперативные правила формулируют, что бизне
 - Teacher **обязан** фиксировать то, он является «asserted» ли.
 - Bandstand **обязан** ссылаться ровно на один «thing».
 - Bandstand **обязан** фиксировать то, он является «asserted» ли.
-- Is parent of **обязан** ссылаться ровно на один «thing» в роли «subject».
-- Is parent of **обязан** ссылаться ровно на один «thing» в роли «object».
+- Is parent of **обязан** ссылаться ровно на один «person» в роли «subject».
+- Is parent of **обязан** ссылаться ровно на один «person» в роли «object».
 - Is child of **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Is child of **обязан** ссылаться ровно на один «thing» в роли «object».
-- Is spouse of **обязан** ссылаться ровно на один «thing» в роли «subject».
+- Is spouse of **обязан** ссылаться ровно на один «person» в роли «subject».
 - Is spouse of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Is friend of **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Is friend of **обязан** ссылаться ровно на один «thing» в роли «object».

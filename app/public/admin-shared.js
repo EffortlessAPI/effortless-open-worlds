@@ -408,20 +408,11 @@ window.RulebookAdmin = (function () {
   const AT = 'towns.at';
   // The header is one Effortless band on every page of both apps: the mark and the app's name, the engine, the
   // version with Save, and More; under them the app's own way round (the line of stops, or the four tabs). The two
-  // apps wear it in two colours (data-app). More is the same in both: its first two cards are the two apps, each a
-  // link to the other, and Start blank is there.
+  // apps wear it in two colours (data-app). More is the same in both, with Start blank in it. Until 2026-12-19 its first
+  // two cards were the two apps, each a link to the other; the four-tab app was retired on 2026-12-17, and the cards went.
   // stops: the page is one of the line of stops: the band's second row is the line, with `stop` the one shown,
   // in place of the tabs of the previous app, and the picture has no button (the town's graph is on the page).
   const MARK = '<svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="currentColor"/><path d="M9 8h11M9 14h8M9 20h11" stroke="var(--band)" stroke-width="3" stroke-linecap="round"/></svg>';
-  // The two apps, as small pictures: a line of stops over two panes, and a coin with the forms down the line.
-  const PICTURE = {
-    v2: '<svg viewBox="0 0 96 54" aria-hidden="true"><path d="M8 9h80" stroke="currentColor" stroke-width="1.5"/>' +
-      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<circle cx="${8 + i * 8.9}" cy="9" r="3.2" fill="${i === 2 ? 'currentColor' : 'var(--panel)'}" stroke="currentColor" stroke-width="1.5"/>`).join('') +
-      '<rect x="4" y="19" width="54" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 27h30M10 33h40M10 39h22" stroke="currentColor" stroke-width="1.5" opacity=".55"/>' +
-      '<rect x="62" y="19" width="30" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M77 27v8M77 35l-7 8M77 35l7 8" stroke="currentColor" stroke-width="1.3"/><circle cx="77" cy="26" r="3" fill="currentColor"/><circle cx="77" cy="35" r="3" fill="currentColor"/><circle cx="70" cy="44" r="3" fill="currentColor"/><circle cx="84" cy="44" r="3" fill="currentColor"/></svg>',
-    v1: '<svg viewBox="0 0 96 54" aria-hidden="true"><rect x="4" y="4" width="34" height="11" rx="5.5" fill="currentColor"/><circle cx="46" cy="9.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M46 4.5a5 5 0 0 1 0 10z" fill="currentColor"/><rect x="54" y="4" width="38" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
-      '<rect x="4" y="21" width="88" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="31" r="4" fill="currentColor"/><circle cx="48" cy="40" r="4" fill="currentColor"/><circle cx="72" cy="31" r="4" fill="currentColor"/><path d="M27 33l18 6M52 39l17-7" stroke="currentColor" stroke-width="1.3"/></svg>',
-  };
   function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, state = null, shown = '', told = 0, saving = false;
@@ -455,8 +446,6 @@ window.RulebookAdmin = (function () {
     if (!lone && !FRAME) { try { sessionStorage.setItem(AT, JSON.stringify({ app, stop })); } catch { /* not kept */ } }
     el.dataset.app = app;
     el.setAttribute('role', 'banner');
-    const card = (which, href) => `<a class="app-card" data-app="${which}" href="${href}"${which === app ? ' aria-current="page"' : ' data-kind="page"'}>${PICTURE[which]}
-                  <b data-h="brand-${which}"></b><span data-h="app-${which}-text"></span><i data-h="${which === app ? 'app-here' : 'app-open'}"></i></a>`;
     el.innerHTML = `<div class="band"><div class="hdr-in">
         <a class="brand" id="brand" href="${app === 'v2' ? '/v2/towns.html' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${app === 'v2' ? '' : `
         <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
@@ -487,10 +476,6 @@ window.RulebookAdmin = (function () {
           </span>
           <details class="pop" id="more-menu" data-app="${app}"><summary data-h="bar-more"></summary>
             <div class="pop-body wide">
-              <section class="apps" id="apps">
-                <h3 data-h="apps-heading"></h3>
-                <div class="app-cards">${card('v2', '/v2/')}${card('v1', '/v1/')}</div>
-              </section>
               <section class="more-engine" id="more-engine">
                 <h3 data-h="towns-engine-now"></h3>
                 <div class="bar-settings" id="bar">

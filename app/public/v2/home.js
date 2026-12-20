@@ -248,18 +248,29 @@
     const box = (attrs, on, label, title = '') => `<label class="drop-item"${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" ${attrs}${on ? ' checked' : ''}> ${label}</label>`;
     const bulk = (group) => `<span class="pick-bulk"><button type="button" class="linkish" data-drop-all="${group}">${esc(T('home-drop-all'))}</button><button type="button" class="linkish" data-drop-none="${group}">${esc(T('home-drop-none'))}</button></span>`;
     const setting = (h) => T('home-drop-settings-line', { number: h.number, rules: h.rules.all.filter((r) => r.on).map((r) => r.label).join(', ') || '–', properties: h.rules.properties.length, big: h.rules.bigSchoolMinSize ?? '–' });
+    // which parts of the street differ between the two houses, as each says it (the rows' own words; nothing is worked out beyond comparing the two)
+    const differ = () => {
+      const a = into.view, b = from.view, out = [];
+      if (!a || !b) return T('home-drop-view-same');
+      for (const f of b.features) { const o = a.features.find((x) => x.id === f.id); if (!o || o.on !== f.on) out.push(T('home-drop-view-on', { label: f.label, number: from.number, state: f.on ? 'on' : 'off' })); }
+      if (a.speed !== b.speed) out.push(`${T('home-drop-view-speed')} (v${from.number}: ${b.speed ?? '–'})`);
+      if (a.noteClosed !== b.noteClosed) out.push(T('home-drop-view-note'));
+      return out.length ? T('home-drop-view-differ', { features: out.join(', ') }) : T('home-drop-view-same');
+    };
     pop.innerHTML = `<div class="drop-box"><h3>${esc(T('home-drop-title', v))}</h3>
       <p class="drop-intro">${esc(T('home-drop-intro', { from: `v${from.number} ${draw.nameOf(from)}`, into: `v${into.number} ${draw.nameOf(into)}` }))}</p>
       <section data-group="people"><h4>${esc(T('home-drop-people', v))} ${bulk('people')}</h4><div class="drop-list">${from.data.people.map((p) => box(`data-person="${esc(p.id)}"`, drop.people.has(p.id), `${p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.label)}`)).join('')}</div></section>
       <section data-group="kinds"><h4>${esc(T('home-drop-kinds', v))} ${bulk('kinds')}</h4><div class="drop-list">${from.data.kinds.map((k) => box(`data-kind="${esc(k.id)}"`, drop.kinds.has(k.id), esc(T('home-drop-kind', { label: k.label, count: k.count })))).join('')}</div></section>
       <section data-group="settings" class="drop-settings"><h4>${esc(T('home-drop-settings'))}</h4>${box('data-settings', drop.settings, esc(T('home-drop-settings-take', v)), T('home-drop-settings-hint', v))}
         <p class="drop-line${drop.settings ? '' : ' chosen'}">${esc(setting(into))}</p><p class="drop-line${drop.settings ? ' chosen' : ''}">${esc(setting(from))}</p></section>
+      <section data-group="view" class="drop-settings"><h4>${esc(T('home-drop-view'))}</h4>${box('data-view', drop.view, esc(T('home-drop-view-take', v)), T('home-drop-view-hint', v))}
+        <p class="drop-line">${esc(differ())}</p></section>
       <div class="drop-actions"><button type="button" class="primary" id="drop-go">${esc(T('home-drop-go'))}</button><button type="button" id="drop-cancel">${esc(T('home-drop-cancel'))}</button></div></div>`;
   }
   function offerDrop(fromKey, intoKey) {
     if (fromKey === intoKey) return say(T('home-drop-self'));
     const from = find(fromKey);
-    drop = { from: fromKey, into: intoKey, people: new Set(from.data.people.map((p) => p.id)), kinds: new Set(from.data.kinds.map((k) => k.id)), settings: false };
+    drop = { from: fromKey, into: intoKey, people: new Set(from.data.people.map((p) => p.id)), kinds: new Set(from.data.kinds.map((k) => k.id)), settings: false, view: false };
     return drawDrop();
   }
   document.addEventListener('dragstart', (e) => {
@@ -294,6 +305,7 @@
     if (el.dataset.person) el.checked ? drop.people.add(el.dataset.person) : drop.people.delete(el.dataset.person);
     else if (el.dataset.kind) el.checked ? drop.kinds.add(el.dataset.kind) : drop.kinds.delete(el.dataset.kind);
     else if (el.hasAttribute('data-settings')) drop.settings = el.checked;
+    else if (el.hasAttribute('data-view')) drop.view = el.checked;
     drawDrop();
   });
   async function load() {
@@ -357,7 +369,8 @@
       if (t.closest('#drop-go') && drop) {
         const d = drop, into = find(d.into);
         drop = null; drawDrop();
-        return await open({ into: d.into, from: d.from, take: { people: [...d.people], kinds: [...d.kinds], settings: d.settings }, engine: picked.get(d.into) }, T('towns-opening-mix', { number: into.number }));
+        // (no person and no kind of fact ticked: none of its facts is taken, so its rules or how it is shown can be taken on their own)
+        return await open({ into: d.into, from: d.from, take: { people: [...d.people], kinds: [...d.kinds], settings: d.settings, view: d.view, facts: d.people.size + d.kinds.size > 0 }, engine: picked.get(d.into) }, T('towns-opening-mix', { number: into.number }));
       }
       const opened = t.closest('[data-open]');
       if (opened) { const h = find(opened.dataset.open); return await open({ facts: h.key, engine: picked.get(h.key) }, T('towns-opening', { number: h.number })); }

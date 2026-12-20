@@ -19,7 +19,7 @@ function syncActor(q, p) {
 
 export default {
   id: 'ring',
-  roles: { requires: ['hasFavoriteColor'], supports: ['dwelling'] },
+  roles: { requires: ['the favorite color property (the catalog\'s `color` role)'], supports: ['dwelling'] },
   install() {},
   buildBody, syncActor,
 };

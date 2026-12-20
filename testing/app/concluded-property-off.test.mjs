@@ -79,7 +79,9 @@ test('the graph gear lists grandparent, unticking it takes grandparents off the 
 
 // (owner, 2026-12-15: "Same with ancestor. I can turn it on, but the sub-property and transitive properties don't follow along ... Turning them off should
 // disable that function if the rule in question is the last one that uses it ... the rules follow along from their properties, automatically.")
-test('a rule follows its relationships on the gear: ticked, a relationship brings the rules it needs; unticked, a rule nothing ticked needs any more goes off', async () => {
+// (owner, 2026-12-19, reversing the second half: "Turning off isAncestorOf turns of the subProperty - which breaks the empty flag. Can we have all of the
+// types of rules enabled by default?" A rule is needed by more than the picks that name it, so unticking a kind of fact leaves every rule as it is.)
+test('a rule follows its relationships on the gear: ticked, a relationship brings the rules it needs; unticked, every rule stays as it is', async () => {
   const app = await startApp({ engine: 'typescript', port: 43283, env: env() });
   const page = await openPage('http://127.0.0.1:43283/v2/graph.html?frame=graph&backend=typescript');
   // (the rules as the fields this test names them by: <Rule>IsOn)
@@ -98,24 +100,19 @@ test('a rule follows its relationships on the gear: ticked, a relationship bring
 
     await click('isAncestorOf');
     await on([['SubpropertyIsOn', true], ['TransitiveIsOn', true]]);
+    await soon(async () => (await town(app)).properties.find((r) => r.PropertyId === 'isAncestorOf').IsOutOfOntology !== true, Boolean, 'ancestor ticked');
+    await new Promise((r) => setTimeout(r, 1500));              // (the page has the answer before the next click, as it does for a person)
     await click('isAncestorOf');
-    await on([['SubpropertyIsOn', false], ['TransitiveIsOn', false]]);
+    await soon(async () => (await town(app)).properties.find((r) => r.PropertyId === 'isAncestorOf').IsOutOfOntology === true, Boolean, 'ancestor unticked');
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.deepEqual([(await rules()).SubpropertyIsOn, (await rules()).TransitiveIsOn], [true, true], 'unticked, its rules stay on');
 
     await click('isChildOf');
     await on([['InverseIsOn', true]]);
-    await click('isChildOf');
-    await on([['InverseIsOn', false]]);
-
-    await click('isFriendOf');
-    await on([['SymmetricIsOn', true]]);
-    await click('isSiblingOf');
-    await soon(async () => (await town(app)).properties.find((r) => r.PropertyId === 'isSiblingOf').IsOutOfOntology !== true, Boolean, 'sibling ticked');
-    await new Promise((r) => setTimeout(r, 1500));              // (the page has the answer before the next click, as it does for a person)
-    await click('isFriendOf');
     await new Promise((r) => setTimeout(r, 1500));
-    assert.equal((await rules()).SymmetricIsOn, true, 'is sibling of still needs Symmetric: it stays on');
-    await click('isSiblingOf');
-    await on([['SymmetricIsOn', false]]);
+    await click('isChildOf');
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.equal((await rules()).InverseIsOn, true, 'is child of unticked: Inverse stays on');
   } finally { await page.close(); app.stop(); }
 });
 

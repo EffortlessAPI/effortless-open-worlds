@@ -145,7 +145,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). An eleventh name adds 166 candidate facts and 722 ways to conclude them; the count grows with
+does). An eleventh name adds 166 candidate facts and 762 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## Known gaps

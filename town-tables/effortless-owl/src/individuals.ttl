@@ -544,20 +544,6 @@ effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfHoldsRever
     effortless-towns-with-a-rulebook-underneath:fieldName "IsSpouseOfHoldsReversed" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount" ;
@@ -605,20 +591,6 @@ effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfHoldsRev
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSiblingOfLinks.IsSiblingOfHoldsReversed" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "IsSiblingOfLinks" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsSiblingOfHoldsReversed" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSiblingOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSiblingOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSiblingOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSiblingOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSiblingOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSiblingOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -670,20 +642,6 @@ effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfHoldsRever
     effortless-towns-with-a-rulebook-underneath:fieldName "IsFriendOfHoldsReversed" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsFriendOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsFriendOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsFriendOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsFriendOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsFriendOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsFriendOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount" ;
@@ -731,20 +689,6 @@ effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfHold
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsClassmateOfLinks.IsClassmateOfHoldsReversed" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "IsClassmateOfLinks" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsClassmateOfHoldsReversed" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsClassmateOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsClassmateOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsClassmateOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsClassmateOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsClassmateOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsClassmateOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -824,20 +768,6 @@ effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOf
     effortless-towns-with-a-rulebook-underneath:fieldName "IsGrandparentOfStatedHere" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsGrandparentOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsGrandparentOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsGrandparentOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsGrandparentOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsGrandparentOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsGrandparentOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount" ;
@@ -892,34 +822,6 @@ effortless-towns-with-a-rulebook-underneath:IsParentOfLinks.IsAncestorOfHolds a 
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsParentOfLinks.IsAncestorOfHolds" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "IsParentOfLinks" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsAncestorOfHolds" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsAncestorOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsAncestorOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsAncestorOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsAncestorOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsAncestorOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsAncestorOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsParentOfLinks.PairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsParentOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsParentOfLinks.PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsParentOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "PairKey" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsParentOfLinks.ReversePairKey a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsParentOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsParentOfLinks.ReversePairKey" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsParentOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ReversePairKey" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -1132,11 +1034,32 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsEmptyBuilding a effort
     effortless-towns-with-a-rulebook-underneath:fieldName "IsEmptyBuilding" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:Individuals.IsParentOfAsSubjectCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsParentOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsParentOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsParentOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:Individuals.IsSiblingOfAsSubjectCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsSiblingOfAsSubjectCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsSiblingOfAsSubjectCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsSiblingOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsSpouseOfAsSubjectCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsSpouseOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsSpouseOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsSpouseOfAsSubjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsParentOfAsObjectCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsParentOfAsObjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsParentOfAsObjectCount" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsParentOfAsObjectCount" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:Individuals.IsPersonByDomain a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -1335,6 +1258,27 @@ effortless-towns-with-a-rulebook-underneath:IsParentOfLinks.Name a effortless-to
     effortless-towns-with-a-rulebook-underneath:fieldName "Name" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.SubjectLabel a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "IsSpouseOfLinks.SubjectLabel" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.SubjectLabel" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.ObjectLabel a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "IsSpouseOfLinks.ObjectLabel" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.ObjectLabel" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.Name a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "IsSpouseOfLinks.Name" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.Name" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "Name" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:AttendsLinks.SubjectLabel a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "AttendsLinks.SubjectLabel" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "AttendsLinks.SubjectLabel" ;
@@ -1374,27 +1318,6 @@ effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks.Name a effortless-to
     erb:key "IsFriendOfLinks.Name" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsFriendOfLinks.Name" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "IsFriendOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "Name" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.SubjectLabel a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseOfLinks.SubjectLabel" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.SubjectLabel" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.ObjectLabel a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseOfLinks.ObjectLabel" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.ObjectLabel" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks.Name a effortless-towns-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseOfLinks.Name" ;
-    effortless-towns-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.Name" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTable "IsSpouseOfLinks" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "Name" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
@@ -1800,7 +1723,22 @@ effortless-towns-with-a-rulebook-underneath:IsParentOfLinks a effortless-towns-w
     effortless-towns-with-a-rulebook-underneath:inverseRdfsLabel "is child of" ;
     effortless-towns-with-a-rulebook-underneath:inverseStatedField "IsStatedAsInverse" ;
     effortless-towns-with-a-rulebook-underneath:subPropertyOf "isAncestorOf" ;
-    effortless-towns-with-a-rulebook-underneath:disjointWith "isSpouseOf" .
+    effortless-towns-with-a-rulebook-underneath:disjointWith "isSpouseOf" ;
+    effortless-towns-with-a-rulebook-underneath:domainClass "Person" ;
+    effortless-towns-with-a-rulebook-underneath:rangeClass "Person" .
+
+effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks a effortless-towns-with-a-rulebook-underneath:ERBTables ;
+    erb:key "IsSpouseOfLinks" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTableId "IsSpouseOfLinks" ;
+    effortless-towns-with-a-rulebook-underneath:tableName "IsSpouseOfLinks" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "relationship" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyLabel "isSpouseOf" ;
+    effortless-towns-with-a-rulebook-underneath:rdfsLabel "is spouse of" ;
+    effortless-towns-with-a-rulebook-underneath:subjectField "Subject" ;
+    effortless-towns-with-a-rulebook-underneath:objectField "Object" ;
+    effortless-towns-with-a-rulebook-underneath:statedField "IsStated" ;
+    effortless-towns-with-a-rulebook-underneath:isSymmetric true ;
+    effortless-towns-with-a-rulebook-underneath:domainClass "Person" .
 
 effortless-towns-with-a-rulebook-underneath:AttendsLinks a effortless-towns-with-a-rulebook-underneath:ERBTables ;
     erb:key "AttendsLinks" ;
@@ -1822,18 +1760,6 @@ effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks a effortless-towns-w
     effortless-towns-with-a-rulebook-underneath:ontologyRole "relationship" ;
     effortless-towns-with-a-rulebook-underneath:ontologyLabel "isFriendOf" ;
     effortless-towns-with-a-rulebook-underneath:rdfsLabel "is friend of" ;
-    effortless-towns-with-a-rulebook-underneath:subjectField "Subject" ;
-    effortless-towns-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-towns-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-towns-with-a-rulebook-underneath:isSymmetric true .
-
-effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks a effortless-towns-with-a-rulebook-underneath:ERBTables ;
-    erb:key "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:eRBTableId "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:tableName "IsSpouseOfLinks" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyRole "relationship" ;
-    effortless-towns-with-a-rulebook-underneath:ontologyLabel "isSpouseOf" ;
-    effortless-towns-with-a-rulebook-underneath:rdfsLabel "is spouse of" ;
     effortless-towns-with-a-rulebook-underneath:subjectField "Subject" ;
     effortless-towns-with-a-rulebook-underneath:objectField "Object" ;
     effortless-towns-with-a-rulebook-underneath:statedField "IsStated" ;

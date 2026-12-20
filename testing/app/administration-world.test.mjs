@@ -51,7 +51,7 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.deepEqual(value('HostedApp', 'hosting'), ['external']);
     assert.deepEqual(value('Street', 'hasPage'), ['/v2/street/']);
     assert.deepEqual(value('Ring', 'requiresTerm'), [`${NS}hasFavoriteColor`]);
-    assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'hasAddress', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
+    assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'hasAddress', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)
     assert.deepEqual(town.isA.filter((m) => m.class === 'UnusedWidget').map((m) => m.individual), ['LinksOnHover']);
     assert.equal(town.individuals.length, 27);

@@ -624,6 +624,33 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsEmptyBuilding a
             }
         """ ;
     ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsParentOfAsSubjectCount a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsParentOfAsSubjectCount" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isParentOfAsSubjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
+                    ?child effortless-towns-with-a-rulebook-underneath:subject $this .
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isParentOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsSiblingOfAsSubjectCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
     sh:order 5 ;
@@ -651,6 +678,60 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsSiblingOfAsSubj
             }
         """ ;
     ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsSpouseOfAsSubjectCount a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsSpouseOfAsSubjectCount" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isSpouseOfAsSubjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks .
+                    ?child effortless-towns-with-a-rulebook-underneath:subject $this .
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSpouseOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsParentOfAsObjectCount a sh:NodeShape ;
+    sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsParentOfAsObjectCount" ;
+        sh:construct """
+            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-towns-with-a-rulebook-underneath:isParentOfAsObjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-towns-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
+                    ?child effortless-towns-with-a-rulebook-underneath:object $this .
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isParentOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPersonByDomain a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:Individuals ;
     sh:order 6 ;
@@ -669,8 +750,11 @@ effortless-towns-with-a-rulebook-underneath-shapes:Individuals_IsPersonByDomain 
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:hasAddress ?has_address . OPTIONAL { ?has_address erb:key ?has_address__key . } }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:hasFavoriteColor ?has_favorite_color . OPTIONAL { ?has_favorite_color erb:key ?has_favorite_color__key . } }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isJuggler ?is_juggler . OPTIONAL { ?is_juggler erb:key ?is_juggler__key . } }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isParentOfAsObjectCount ?is_parent_of_as_object_count . }
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isParentOfAsSubjectCount ?is_parent_of_as_subject_count . }
     OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSiblingOfAsSubjectCount ?is_sibling_of_as_subject_count . }
-                BIND((COALESCE(?domain_range_is_on, false) && COALESCE((COALESCE((COALESCE(?is_sibling_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?has_address__key, COALESCE(IF(isIRI(?has_address), REPLACE(STR(?has_address), "^.*[#/]", ""), STR(?has_address)), "")) != ""), false) || COALESCE((COALESCE(?has_favorite_color__key, COALESCE(IF(isIRI(?has_favorite_color), REPLACE(STR(?has_favorite_color), "^.*[#/]", ""), STR(?has_favorite_color)), "")) != ""), false) || COALESCE((CONCAT(COALESCE(COALESCE(?is_juggler__key, IF(isIRI(?is_juggler), REPLACE(STR(?is_juggler), "^.*[#/]", ""), STR(?is_juggler))), ""), "") != ""), false)), false)) AS ?_result)
+    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:isSpouseOfAsSubjectCount ?is_spouse_of_as_subject_count . }
+                BIND((COALESCE(?domain_range_is_on, false) && COALESCE((COALESCE((COALESCE(?is_parent_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_sibling_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_spouse_of_as_subject_count, 0) > 0), false) || COALESCE((COALESCE(?is_parent_of_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?has_address__key, COALESCE(IF(isIRI(?has_address), REPLACE(STR(?has_address), "^.*[#/]", ""), STR(?has_address)), "")) != ""), false) || COALESCE((COALESCE(?has_favorite_color__key, COALESCE(IF(isIRI(?has_favorite_color), REPLACE(STR(?has_favorite_color), "^.*[#/]", ""), STR(?has_favorite_color)), "")) != ""), false) || COALESCE((CONCAT(COALESCE(COALESCE(?is_juggler__key, IF(isIRI(?is_juggler), REPLACE(STR(?is_juggler), "^.*[#/]", ""), STR(?is_juggler))), ""), "") != ""), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -960,46 +1044,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsAncestorOfLinks_IsAncestorO
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsAncestorOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsAncestorOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsAncestorOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsAncestorOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsAncestorOfLinks_IsAncestorOfFromIsParentOfLinksCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks ;
     sh:order 3 ;
@@ -1018,11 +1062,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsAncestorOfLinks_IsAncestorO
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsAncestorOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
-                    ?child effortless-towns-with-a-rulebook-underneath:pairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isAncestorOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isAncestorOfHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -1326,46 +1373,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsClassmateOfLinks_IsClassmat
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsClassmateOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsClassmateOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsClassmateOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsClassmateOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsClassmateOfLinks_IsClassmateOfFromIsClassmateOfLinksReversedCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks ;
     sh:order 3 ;
@@ -1384,11 +1391,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsClassmateOfLinks_IsClassmat
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsClassmateOfLinks .
-                    ?child effortless-towns-with-a-rulebook-underneath:reversePairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isClassmateOfHoldsReversed ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:object ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:subject ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isClassmateOfHoldsReversed ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -1628,46 +1638,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsFriendOfLinks_IsFriendOfHol
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsFriendOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsFriendOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsFriendOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsFriendOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsFriendOfLinks_IsFriendOfFromIsFriendOfLinksReversedCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks ;
     sh:order 3 ;
@@ -1686,11 +1656,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsFriendOfLinks_IsFriendOfFro
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsFriendOfLinks .
-                    ?child effortless-towns-with-a-rulebook-underneath:reversePairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isFriendOfHoldsReversed ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:object ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:subject ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isFriendOfHoldsReversed ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -1888,46 +1861,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfLinks_IsGrandp
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsGrandparentOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsGrandparentOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfLinks_IsGrandparentOfFromIsGrandparentOfPathsCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks ;
     sh:order 6 ;
@@ -1946,11 +1879,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfLinks_IsGrandp
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsGrandparentOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths .
-                    ?child effortless-towns-with-a-rulebook-underneath:pairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isGrandparentOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:pathStart ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:pathEnd ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isGrandparentOfHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -2325,46 +2261,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfPaths_IsGrandp
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfPaths_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsGrandparentOfPaths_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?path_start__key, IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start))), ""), "|", COALESCE(COALESCE(?path_end__key, IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfPaths_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsGrandparentOfPaths_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?path_end__key, IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end))), ""), "|", COALESCE(COALESCE(?path_start__key, IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsGrandparentOfPaths_PathStartLabel a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     sh:order 3 ;
@@ -2616,46 +2512,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsParentOfLinks_IsAncestorOfH
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsParentOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsParentOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsParentOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsParentOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsParentOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsParentOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsParentOfLinks_IsChildOfIsConcludedReversed a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsParentOfLinks ;
     sh:order 3 ;
@@ -2712,11 +2568,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsParentOfLinks_IsParentOfMee
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsParentOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks .
-                    ?child effortless-towns-with-a-rulebook-underneath:pairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSpouseOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSpouseOfHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -2996,46 +2855,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsSiblingOfLinks_IsSiblingOfH
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsSiblingOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsSiblingOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsSiblingOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsSiblingOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsSiblingOfLinks_IsSiblingOfFromIsSiblingOfLinksReversedCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks ;
     sh:order 3 ;
@@ -3054,11 +2873,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsSiblingOfLinks_IsSiblingOfF
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsSiblingOfLinks .
-                    ?child effortless-towns-with-a-rulebook-underneath:reversePairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSiblingOfHoldsReversed ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:object ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:subject ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSiblingOfHoldsReversed ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -3298,46 +3120,6 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsSpouseOfLinks_IsSpouseOfHol
             }
         """ ;
     ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsSpouseOfLinks_PairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsSpouseOfLinks_PairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:pairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-towns-with-a-rulebook-underneath-shapes:IsSpouseOfLinks_ReversePairKey a sh:NodeShape ;
-    sh:targetClass effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_IsSpouseOfLinks_ReversePairKey" ;
-        sh:construct """
-            PREFIX effortless-towns-with-a-rulebook-underneath: <https://example.org/effortless-towns-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-towns-with-a-rulebook-underneath:reversePairKey ?_result .
-            }
-            WHERE {
-    $this a effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks .
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
-    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?object__key, IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-towns-with-a-rulebook-underneath-shapes:IsSpouseOfLinks_IsSpouseOfFromIsSpouseOfLinksReversedCount a sh:NodeShape ;
     sh:targetClass effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks ;
     sh:order 3 ;
@@ -3356,11 +3138,14 @@ effortless-towns-with-a-rulebook-underneath-shapes:IsSpouseOfLinks_IsSpouseOfFro
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks .
                     ?child a effortless-towns-with-a-rulebook-underneath:IsSpouseOfLinks .
-                    ?child effortless-towns-with-a-rulebook-underneath:reversePairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-towns-with-a-rulebook-underneath:pairKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSpouseOfHoldsReversed ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    ?child effortless-towns-with-a-rulebook-underneath:object ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-towns-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:subject ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-towns-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-towns-with-a-rulebook-underneath:isSpouseOfHoldsReversed ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(BOUND(?c2) && ?c2 = true)
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
                     } GROUP BY $this
                 }
                 BIND(COALESCE(?_agg1, 0) AS ?_result)
@@ -4697,4 +4482,4 @@ effortless-towns-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:NodeSha
         """ ;
     ] .
 
-# Generated 218 SHACL rules
+# Generated 205 SHACL rules

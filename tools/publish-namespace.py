@@ -12,7 +12,7 @@ GitHub Pages serves at that address. So docs/ns/towns/ holds:
 
 Run it after a build that changed a thing, a property, an axiom, a link to another vocabulary or a stated fact:
 
-    python3 tools/publish-namespace.py            write the two files
+    python3 tools/publish-namespace.py            write the files (this ontology's and each other world type's namespace)
     python3 tools/publish-namespace.py --check    say whether they are current; exit 1 when they are not
 
 The page is live once the commit that holds it is pushed. testing/app/owl.test.mjs fails when towns.ttl is not
@@ -138,26 +138,71 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 """
 
 
+# A world of another type (Administration) is a town file laid over this build; its terms are in the namespace of its type
+# (__meta__ type-namespaces). Its Turtle is what the running app exports for it, on the TypeScript engine (the one place that
+# knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it.
+WORLDS = {"Administration": "towns/administration.town.json"}
+EXPORT = """
+import fs from 'node:fs';
+import { startApp } from './testing/her-app/lib.mjs';
+import { townRows } from './app/lib/townfile.mjs';
+import { layTown } from './app/lib/laytown.mjs';
+const [file, hub, port, out] = process.argv.slice(1);
+const rows = townRows(fs.readFileSync(file, 'utf8'), hub);
+layTown({ hubPath: hub, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+const app = await startApp({ port: Number(port), engine: 'typescript', env: { RULEBOOK_PATH: hub } });
+try {
+  const r = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`);
+  if (!r.ok) throw new Error(`GET /api/owl/ontology.ttl: ${(await r.json()).error}`);
+  fs.writeFileSync(out, await r.text());
+} finally { app.stop(); }
+"""
+
+
+def world(kind: str):
+    """(the rulebook of the world laid over this build, its Turtle)"""
+    import shutil
+    import subprocess
+    import tempfile
+    folder = Path(tempfile.mkdtemp(prefix="towns-world-"))
+    try:
+        hub, ttl = folder / RULEBOOK.name, folder / "world.ttl"
+        shutil.copyfile(RULEBOOK, hub)
+        subprocess.run(["node", "--input-type=module", "-e", EXPORT, "--", str(PROJECT / WORLDS[kind]), str(hub), "43975", str(ttl)],
+                       cwd=PROJECT, check=True)
+        doc = of.read_rulebook(hub)
+        # The page draws classes, properties and individuals and no fact, so the laid file needs no engine's IsInEffect for it
+        # (the Turtle above is the engine's own); the facts a world states are the ones in effect as far as the page goes.
+        for statement in doc["Statements"]["data"]:
+            statement.setdefault("IsInEffect", statement.get("IsStated") is True)
+        return doc, ttl.read_text(encoding="utf-8")
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def main(argv) -> int:
-    rulebook = of.read_rulebook(RULEBOOK)
-    onto = ontology_owl._Ontology(rulebook, RULEBOOK.name)
-    name = f"{onto.prefix or 'ontology'}.ttl"
-    prefix = "https://effortlessapi.github.io/effortless-rulebooks/"
-    if not onto.namespace.startswith(prefix):
-        raise SystemExit(f"model_namespace is {onto.namespace}, which this repository's docs/ folder does not serve ({prefix}...)")
-    folder = REPO / "docs" / onto.namespace[len(prefix):].rstrip("#/")
-    wanted = {folder / name: ontology_owl.to_owl(rulebook), folder / "index.html": page(onto, name)}
+    served = "https://effortlessapi.github.io/effortless-rulebooks/"
+    made = [(of.read_rulebook(RULEBOOK), None)] + [world(kind) for kind in WORLDS]
+    wanted = {}
+    for rulebook, turtle in made:
+        onto = ontology_owl._Ontology(rulebook, RULEBOOK.name)
+        name = f"{onto.prefix or 'ontology'}.ttl"
+        if not onto.namespace.startswith(served):
+            raise SystemExit(f"model_namespace is {onto.namespace}, which this repository's docs/ folder does not serve ({served}...)")
+        folder = REPO / "docs" / onto.namespace[len(served):].rstrip("#/")
+        wanted[folder / name] = ontology_owl.to_owl(rulebook) if turtle is None else turtle
+        wanted[folder / "index.html"] = page(onto, name)
     stale = [path for path, text in wanted.items() if not path.is_file() or path.read_text(encoding="utf-8") != text]
     if "--check" in argv:
         for path in stale:
             print(f"not current: {path.relative_to(REPO)} (python3 tools/publish-namespace.py)")
         return 1 if stale else 0
-    folder.mkdir(parents=True, exist_ok=True)
     for path in stale:
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(wanted[path], encoding="utf-8")
         print(f"written: {path.relative_to(REPO)}")
     if not stale:
-        print(f"current: {folder.relative_to(REPO)}/")
+        print("current: " + ", ".join(sorted({str(p.parent.relative_to(REPO)) + "/" for p in wanted})))
     return 0
 
 

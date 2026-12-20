@@ -45,6 +45,18 @@ export function dropOrphans(ws, tables) {
   return dropped;
 }
 
+// Every term of a world has an address in the namespace of the world's TYPE: __meta__ `type-namespaces` is { <WorldType>: { iri, prefix } }, and the
+// world row (Graphs.WorldType) says which. The three rows the OWL export reads (model_namespace, model_iri, model_prefix) are set from it each time a
+// world is laid, so a Town keeps towns: and an Administration world is exported as admin: (2026-12-19). __meta__ is no town table (townTables), so it is set here.
+export function layNamespace(ws) {
+  const row = ws.get('__meta__', 'type-namespaces');
+  if (!row) throw new Error(`${ws.hubPath}: its __meta__ has no row type-namespaces, which says the namespace of each type of world`);
+  const type = ws.rows('Graphs')[0]?.WorldType || 'Town', namespaces = JSON.parse(row.JsonValue), ns = namespaces[type];
+  if (!ns?.iri || !ns?.prefix) throw new Error(`__meta__ type-namespaces has no namespace for the world type ${type} (it has ${Object.keys(namespaces).join(', ')})`);
+  const wanted = { model_namespace: ns.iri, model_iri: ns.iri.replace(/#$/, ''), model_prefix: ns.prefix };
+  for (const [key, value] of Object.entries(wanted)) if (ws.get('__meta__', key)?.StringValue !== value) ws.patch('__meta__', key, { StringValue: value });
+}
+
 // A town laid over the rows of a workspace (ws), in memory: the same as layTown below without the files. The front lays an admin's house into its own
 // running rows this way (server.js: an admin's towns run in the site itself, and its files stay the build's). Returns what was laid.
 export function layTownInto(ws, town) {
@@ -70,6 +82,31 @@ export function layTownInto(ws, town) {
     const has = new Set(rows.Things.map((thing) => thing[t.key]));
     for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : c[f] ?? null])));
   }
+  // What a kind of fact of the platform's own says its subject and its object are (Properties.DomainClass, RangeClass) is this BUILD's wherever the
+  // town's own row names no class (owner, 2026-12-19: "Parent of should be a subclass of person", and the spouse link the same): a town saved before
+  // the platform said that whoever is a parent or a spouse is a Person is laid with it, as a town file is (townfile.mjs takes the platform's kinds of
+  // fact from the build). A class the town's row does name is the town's own say and stands; a kind of fact the town brought (IsCarried) is the town's.
+  // And with the rule that reads it (owner, 2026-12-19, of a town saved that morning with is parent of kept and Domain and range off, whose parents stayed
+  // unknown: "Domain and range needs to be turned on so that personhood can be inferred", and "Let's have domain and range having a dependency with parent
+  // of"): a domain or a range laid here on a kind of fact the town keeps (not out of its ontology) switches on each required rule whose AxiomColumn names
+  // that column, as ticking that kind of fact on the street does (TownTools.pickOps). A rule the town switched off beside a class its own row named stands.
+  {
+    const t = ws.table('Properties'), none = (v) => v === null || v === undefined || v === '';
+    const mine = new Map((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried !== true).map((p) => [p[t.key], p]));
+    const laidColumns = new Set();
+    rows.Properties = rows.Properties.map((p) => {
+      const ours = mine.get(p[t.key]);
+      if (!ours || p.IsCarried === true) return p;
+      const laid = { ...p, DomainClass: none(p.DomainClass) ? ours.DomainClass ?? null : p.DomainClass, RangeClass: none(p.RangeClass) ? ours.RangeClass ?? null : p.RangeClass };
+      // How the pages show it (Lineage: which end of the link stands a generation above on the graph; InverseWording) is this build's the same way:
+      // a house saved with them blank (owner, 2026-12-19: "Now it's just a grid with every arrow going every which way") stands by generation again.
+      for (const c of ['Lineage', 'InverseWording']) if (none(laid[c])) laid[c] = ours[c] ?? null;
+      if (p.IsOutOfOntology !== true) for (const c of ['DomainClass', 'RangeClass']) if (none(p[c]) && !none(laid[c])) laidColumns.add(c);
+      return laid;
+    });
+    const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
+    if (laidColumns.size) rows.Rules = rows.Rules.map((r) => (r.IsRequired === true && r.IsEnabled !== true && list(r.AxiomColumn).some((c) => laidColumns.has(c)) ? { ...r, IsEnabled: true } : r));
+  }
   // The classes a town works out (ClassDefinitions) are the platform's, as this build's file has them, with the town's OWN laid over them: a
   // definition the town wrote or changed is marked IsCarried and wins; one it did not touch is this build's, whatever the build the town was
   // saved under said (a town saved when Empty building was "a school nobody attends" is laid with today's). A copy's file may hold the last
@@ -84,6 +121,7 @@ export function layTownInto(ws, town) {
     rows.ClassDefinitions = [...laid.values()].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
   }
   ws.replaceAll(rows);
+  layNamespace(ws);
   const dropped = dropOrphans(ws, tables);
   for (const name of tables) for (const row of ws.rows(name)) ws.checkLinks(name, row);
   const candidates = syncCandidates(ws, Math.max(0, ...ws.rows('Statements').map((r) => r.SortOrder)) + 1);

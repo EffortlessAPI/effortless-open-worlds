@@ -194,3 +194,16 @@ test('ASCII Town is named for keyboard symbols and draws each in a colour of the
   assert.throws(() => portraitImage({ ascii: ['o.o'], color: 'red;fill:blue' }), /is a colour/);
   assert.ok(decodeURIComponent(portraitImage({ ascii: ['o.o'] })).includes('fill="#8ff0a4"'), 'the default ink is still the terminal green');
 });
+
+// (owner, 2026-12-19: "Let's have all of these on by default on all of the starter towns" (the eight rules), "The two things we don't want on all the
+// time is grandparent and ancestor ... domain and range is what puts people on the graph.")
+test('every built-in town starts with every rule on, and with grandparent and ancestor out of its ontology', () => {
+  const ws = new Workspace(HUB), rules = ws.rows('Rules').map((r) => r.RuleId);
+  for (const file of fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json'))) {
+    const town = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'));
+    assert.deepEqual(rules.filter((id) => town.rules?.[id] !== true), [], `${file}: every rule on`);
+    // (Transitive Town is the ancestor link's own town: everybody's ancestors are the Transitive rule's, so it keeps the link)
+    assert.notEqual(town.uses?.isA, false, `${file}: "is a" is kept (owner, 2026-12-19: "isA should also be on by default")`);
+    for (const id of ['isGrandparentOf', 'isAncestorOf']) if (!(file === 'transitive-town.town.json' && id === 'isAncestorOf')) assert.equal(town.uses?.[id], false, `${file}: ${id} off`);
+  }
+});

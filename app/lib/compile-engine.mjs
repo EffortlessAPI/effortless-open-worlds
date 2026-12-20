@@ -22,7 +22,7 @@ export function compileEngine(engineDir, compilerHome) {
   } catch (e) {
     throw new Error(`the engine in ${engineDir} did not compile: ${String(e.stdout || e.message).split('\n').slice(0, 6).join(' ')}`);
   } finally {
-    fs.rmSync(borrowed, { force: true });
+    fs.unlinkSync(borrowed);       // the link alone (Node 24's rmSync refuses a link to a folder: "Path is a directory")
   }
   const built = path.join(engineDir, 'dist', 'erb_sdk.js');
   if (!fs.existsSync(built)) throw new Error(`the compiler wrote no ${built}`);

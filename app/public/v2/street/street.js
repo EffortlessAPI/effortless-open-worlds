@@ -7,12 +7,28 @@ import { CLOCK, GO, ARRIVE, IN_CLASS, BELL, HOME_BY, hourOf, clamp01, NIGHT_PACE
 import { DY, H, WALK_Y, CURB_Y, LANE_Y, LAWN_Y, DOOR_Y, PARK_Y, HOUSE_TOP, DOWN_Y, INSIDE, WINDOW_ROW_Y, PALETTE } from './scene/constants.js';
 import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
+import { Music } from './scene/music.js';
 import { WIDGETS, byId } from './widgets/index.js';
+// Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
+// A catalog that does not answer is an error, never a street with words of its own.
+const BINDINGS = await (async () => {
+  const res = await fetch('/api/visualizers/Street'), body = await res.json();
+  if (!res.ok) throw new Error(body.error || `/api/visualizers/Street answered ${res.status}`);
+  return body.widgets;
+})();
+const termOf = (widget, role) => {
+  const term = BINDINGS[widget]?.roles?.[role];
+  if (!term) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+  return term;
+};
   const $ = (id) => document.getElementById(id);
   const Tools = window.TownTools;              // what the town offers to change it with, read from its own answer (../town-tools.js)
   // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
   const engine = () => new URLSearchParams(location.search).get('backend') || '';
   const say = (text) => { $('message').textContent = text || ''; };
+  // While the town is being computed (a change on its way, a look that takes the engine's time), the street says so beside its name and counts,
+  // and dims the counts (../computing.js; owner, 2026-12-19: "right now, the UI just looked broken").
+  const computing = window.TownComputing({ pill: () => $('town-computing'), marks: () => [$('town-facts')], label: () => lastView?.engineLabels?.[engine() || lastView.engine] ?? '' });
 
 
   // ---------------------------------------------------------------------------------------------- the street
@@ -68,7 +84,9 @@ import { WIDGETS, byId } from './widgets/index.js';
     const workplaces = [...schools, ...buildings.filter((b) => b.teachers.length)];
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
     workplaces.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries([...s.students, ...s.teachers].map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
-    const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
+    // The street's right side runs down at RX, and the picture ends where that road ends (owner, 2026-12-19: "This right margin can be clipped"): the roads
+    // along the rows run off its left edge, so the road down the right is its right edge.
+    const RX = Math.max(560, row1End, x) + 36, W = RX + 26;
     L = { pads: [], W, RX, DY, words, park, players: new Map(), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     Dwelling.settle();
     Trip.layout();
@@ -90,7 +108,7 @@ import { WIDGETS, byId } from './widgets/index.js';
   }
   // The scene every widget shares: the same plan, map, day, people and layers the rest of this file works on (read through getters, never copied).
   const { dwelling: Dwelling, gathering: Gathering, place: Place, sign: Sign, ride: Ride, trip: Trip, unknowns: Unknowns, links: Links, quarrel: Quarrel } = byId;
-  const S = { svg, layers, defs, people, w: byId, say,
+  const S = { svg, layers, defs, people, w: byId, say, term: termOf,
     showCard: (...a) => showCard(...a), redraw: () => { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },
     placeAt: (...a) => placeAt(...a), houseAt: (...a) => houseAt(...a), partnerAt: (...a) => partnerAt(...a), personAt: (...a) => personAt(...a),
     linkMenu: (...a) => linkMenu(...a), moveStudent: (...a) => moveStudent(...a), marryTo: (...a) => marryTo(...a), placeIdOf: (...a) => placeIdOf(...a) };
@@ -287,7 +305,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     for (const [id, p] of people) p.g.classList.toggle('picked', id === picked);
     for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('picked', !!picked && placeIdOf(el) === picked);
     whyRefresh();
-    drawFacts();
+    renderFacts();                 // the lists follow the one picked (renderFacts draws the links too)
   }
   // ---- the popup that says WHY (hover on an indicator). It is a small card of the scene's own with an arrow pointing at the indicator; it stays while the pointer is on the
   // indicator or in it, so what it holds can be used: a school's carries the size that makes a school big, and changing that makes the school big or small there and then.
@@ -377,7 +395,8 @@ import { WIDGETS, byId } from './widgets/index.js';
   });
   svg.addEventListener('pointercancel', endDrag);
   // One request to the town: its edits, then the street and the graph beside it look again at once.
-  async function postEdits(ops, landed = () => {}) {
+  const postEdits = (ops, landed) => computing.track(postEditsNow(ops, landed));        // the cue is on until the street has the town's answer
+  async function postEditsNow(ops, landed = () => {}) {
     const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ ops }) });
     const body = await res.json();
     landed();
@@ -390,18 +409,18 @@ import { WIDGETS, byId } from './widgets/index.js';
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
   async function separate(id) {
     const here = new Set(spousesHere(id));
-    const ops = statedLinks('isSpouseOf').filter((l) => (l.subject === id && here.has(l.object)) || (l.object === id && here.has(l.subject))).map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
+    const ops = statedLinks(termOf('Dwelling', 'partner')).filter((l) => (l.subject === id && here.has(l.object)) || (l.object === id && here.has(l.subject))).map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
     if (ops.length) await postEdits(ops);
   }
   async function marryTo(id, partner) {
-    await postEdits([{ op: 'state', subject: partner, property: 'isSpouseOf', object: id }]);
+    await postEdits([{ op: 'state', subject: partner, property: termOf('Dwelling', 'partner'), object: id }]);
   }
   async function moveStudent(id, from, to) {
     // They attend the place they were dropped on, and no other: every other place of theirs goes (a place that is no school yet counts too,
     // which `from` does not know), and this one is stated unless they attend it already. Nothing to change is no request.
-    const mine = statedLinks('attends').filter((l) => l.subject === id);
-    const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: 'attends', object: l.object }));
-    if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: 'attends', object: to });
+    const mine = statedLinks(termOf('DailyTrip', 'goesTo')).filter((l) => l.subject === id);
+    const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: termOf('DailyTrip', 'goesTo'), object: l.object }));
+    if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: termOf('DailyTrip', 'goesTo'), object: to });
     if (!ops.length) return;
     await postEdits(ops);
   }
@@ -487,6 +506,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
     $('wall-clock').title = `${clock}. ${speed === 1 ? 'The day runs at its own pace' : `The day runs at ${speed}x`}: press for ${SPEEDS[(level + 1) % SPEEDS.length] === 1 ? 'the day at its own pace again' : `${SPEEDS[(level + 1) % SPEEDS.length]}x`}.`;
     $('wall-clock').dataset.time = clock;
+    musicSays(Music.follow(u));
     $('hour-hand').setAttribute('transform', `rotate(${((hour % 12) / 12) * 360})`);
     $('minute-hand').setAttribute('transform', `rotate(${(hour % 1) * 360})`);
     const alpha = 1 - Math.exp(-dt * 14), home = new Set();
@@ -582,7 +602,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     // of fact taken out of the ontology. They are drawn again whenever what they show changed, whether or not the street itself did.
     const tools = JSON.stringify([sig, view.properties, view.rules, (view.portraits || []).length]), toolsChanged = tools !== toolsSeen;
     toolsSeen = tools;
-    const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
+    const next = window.StreetPlan.plan(view, { off, bindings: BINDINGS }), key = JSON.stringify(next);
     if (key === seen) { if (toolsChanged) { renderSettings(); renderTownTools(); } return; }
     seen = key; plan = next;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
@@ -593,8 +613,7 @@ import { WIDGETS, byId } from './widgets/index.js';
   let toolsSeen = '';
   async function refresh() {
     const asked = epoch;
-    const res = await fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
-    const view = await res.json();
+    const [res, view] = await computing.track(fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} }).then(async (r) => [r, await r.json()]));
     if (!res.ok) throw new Error(view.error || `/api/town answered ${res.status}`);
     apply(view, asked !== epoch);
   }
@@ -834,7 +853,10 @@ import { WIDGETS, byId } from './widgets/index.js';
       const [kind, title] = FACTS.find((x) => x[0] === factsOpen), all = factsNow[kind];
       const used = kind === 'follows' ? [...new Map(all.flatMap((f) => f.rules).map((r) => [r.id, r])).values()] : [];
       for (const id of [...ruleFilter]) if (!used.some((r) => r.id === id)) ruleFilter.delete(id);
-      const rows = kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all;
+      // The lists follow the one picked (on the street or on the graph beside it; owner, 2026-12-19: "The conclusions and stated facts are not following the
+      // currently selected thing"): while somebody or something is picked, each list is the facts that name it; let go, the whole town again.
+      const rows = (kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all)
+        .filter((f) => !picked || f.subject === picked || (f.kind !== 'value' && f.object === picked));
       const chips = used.length > 1 ? `<span class="rule-chips">${used.map((r) => `<button type="button" class="rule-chip${ruleFilter.has(r.id) ? ' on' : ''}" data-rule-filter="${esc(r.id)}" aria-pressed="${ruleFilter.has(r.id)}" title="${esc(`${r.label}: ${r.explanation}`)}">${esc(r.glyph || r.label)}</button>`).join('')}</span>` : '';
       const by = (f) => (kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
@@ -931,7 +953,11 @@ import { WIDGETS, byId } from './widgets/index.js';
     setFeatures: ({ off: next = [] } = {}) => setOff(next),
     openSettings: (open = true) => openSettings(open),
   };
-  const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
+  // (a look cut short because the page is being left — its frame switched to another visualizer, a reload — is no error: the browser aborts the
+  // request, and saying "Failed to fetch" then would be about a page nobody is looking at any more)
+  let leaving = false;
+  addEventListener('pagehide', () => { leaving = true; });
+  const guard = () => refresh().catch((e) => { if (leaving) return; console.error(e); say(e.message); });
   // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
   // is back to 1x, with nothing shown. The speed is the town's (Reasoning.StreetSpeed): part of a version, never the browser's.
   let handPace = null;             // a pace set by hand through window.street (a film, a test): kept until a pace the clock offers is picked
@@ -960,6 +986,19 @@ import { WIDGETS, byId } from './widgets/index.js';
   });
   for (const b of document.querySelectorAll('#clock-pop [data-when]')) b.addEventListener('click', () => goTo(WHEN[b.dataset.when]));
   $('words-open').addEventListener('click', () => toggleWords(false));
+  // The music: a tune for each part of the day (scene/music.js). The note button switches it; what it says is the town's page text, with the tune now playing.
+  let musicSaid = null;
+  function musicSays(part) {
+    if (!lastView?.texts) return;
+    const key = `${Music.on()}|${part}`;
+    if (key === musicSaid) return;
+    musicSaid = key;
+    const b = $('street-music'), label = Music.on() ? words('music-on', { track: words(`music-track-${part}`) }) : words('music-off');
+    b.hidden = false; b.title = label; b.setAttribute('aria-label', label); b.setAttribute('aria-pressed', String(Music.on())); b.dataset.part = part;
+  }
+  Music.restore();
+  $('street-music').addEventListener('click', () => { Music.toggle(); musicSays(Music.follow(u)); });
+  document.addEventListener('visibilitychange', () => Music.hush(document.hidden));
   setSpeed();
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);
@@ -980,6 +1019,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     fights: () => Quarrel.keys(),
     plan: () => plan,
     layout: () => L,
+    music: () => Music.state(),
     busAt: (bus, at = u) => busAt(bus, at),
     drop: (id, school) => moveStudent(id, plan.attends[id] ?? null, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },

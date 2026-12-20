@@ -29,7 +29,7 @@ function syncActor(q, p) {
         mk('path', { d: 'M0 -3 L10.5 -0.5 V5', fill: 'none', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b);          // the tassel's cord
         mk('circle', { cx: 10.5, cy: 5.6, r: 1.5, fill: '#ffc400' }, b);
       } else if (!q.student && cap) cap.remove();
-      { const t = p.g.querySelector('.student-badge'); if (t) why(t, 'Student', 'The town says so: stated, or concluded because they attend a school, have a grade level or have a role.', { facts: [...(plan.attends[q.id] ? [`attends ${plan.schools.find((x) => x.id === plan.attends[q.id])?.label ?? plan.attends[q.id]}`] : []), ...(q.grade != null ? [`grade ${q.grade}`] : []), 'is a Student'], rows: [{ id: q.id }] }); }
+      { const t = p.g.querySelector('.student-badge'); if (t) why(t, S.term('Badge', 'student'), 'The town says so: stated, or concluded because they attend a school, have a grade level or have a role.', { facts: [...(plan.attends[q.id] ? [`attends ${plan.schools.find((x) => x.id === plan.attends[q.id])?.label ?? plan.attends[q.id]}`] : []), ...(q.grade != null ? [`grade ${q.grade}`] : []), `is a ${S.term('Badge', 'student')}`], rows: [{ id: q.id }] }); }
 }
 
 export default {

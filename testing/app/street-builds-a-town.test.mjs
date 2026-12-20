@@ -52,10 +52,12 @@ test('what the town offers to change it with is read from its own answer: who co
     assert.ok(off.follows.every((x) => x.rules.every((r) => r.id !== 'inverse')));
     await edit(app, [{ op: 'rule', rule: 'inverse', on: true }]);
 
-    // what a pick needs is read from rows: a child link is the Inverse rule's other end, a parent link needs nothing; a friend link is symmetric;
-    // a class the town works out needs what it reads
+    // what a pick needs is read from rows: a child link is the Inverse rule's other end, and a parent link does not need Inverse; a friend link is
+    // symmetric; a class the town works out needs what it reads. A link whose subject is of a class needs Domain and range: attends, and since
+    // 2026-12-19 (owner: "Parent of should be a subclass of person", "same for spouse of") a parent link and a spouse link, whose domain is Person.
     const P = Tools.picks(view), needs = (id) => P.byId.get(id).needs.slice().sort();
-    assert.deepEqual(needs('isParentOf'), []);
+    assert.deepEqual(needs('isParentOf'), ['rule:domain']);
+    assert.deepEqual(needs('isSpouseOf'), ['rule:domain', 'rule:symmetric']);
     assert.deepEqual(needs('isChildOf'), ['rule:inverse']);
     assert.deepEqual(needs('isFriendOf'), ['rule:symmetric']);
     assert.deepEqual(needs('attends'), ['rule:domain']);
@@ -64,13 +66,17 @@ test('what the town offers to change it with is read from its own answer: who co
     assert.deepEqual(P.groups.map((g) => g.id).filter((id) => id && id !== P.CARRIED), view.picks.groups.map((g) => g.PickGroupId), 'grouped as the town\'s rows group them');
     assert.equal(P.all.length, view.properties.length + view.rules.length + view.definitions.length, 'every kind of fact, every rule and every defined class is a pick');
 
-    // switched off, a rule follows the last thing that needed it; switched on, a pick brings what it needs
+    // switched off, a pick takes nothing with it: every rule stays as it is, and is switched off by its own tick (owner, 2026-12-19: "Can we have all of
+    // the types of rules enabled by default?"); switched on, a pick brings what it needs
     const friendsOff = Tools.pickOps(view, ['isFriendOf'], false);
-    assert.deepEqual(friendsOff.ops, [{ op: 'property', property: 'isFriendOf', on: false }], 'Symmetric stays: a spouse link still needs it');
+    assert.deepEqual(friendsOff.ops, [{ op: 'property', property: 'isFriendOf', on: false }], 'Symmetric stays');
     const allOff = Tools.pickOps(view, P.all.filter((p) => p.kind !== 'rule').map((p) => p.id), false);
-    const bare = (await edit(app, allOff.ops)).view;
-    assert.ok(bare.properties.every((p) => p.IsOutOfOntology === true), 'every kind of fact is out of the ontology');
-    assert.deepEqual(bare.rules.filter((r) => r.IsEnabled && r.IsRequired).map((r) => r.RuleId), [], 'and the rules they needed went with them');
+    const kept = (await edit(app, allOff.ops)).view;
+    const enabled = (v) => v.rules.filter((r) => r.IsEnabled).map((r) => r.RuleId);
+    assert.ok(kept.properties.every((p) => p.IsOutOfOntology === true), 'every kind of fact is out of the ontology');
+    assert.deepEqual(enabled(kept), enabled(view), 'and every rule stays as it was');
+    const bare = (await edit(app, Tools.pickOps(kept, P.all.filter((p) => p.kind === 'rule').map((p) => p.id), false).ops)).view;
+    assert.deepEqual(enabled(bare), [], 'each rule is switched off by its own tick');
     const on = Tools.pickOps(bare, ['isChildOf'], true);
     assert.deepEqual(on.ops, [{ op: 'property', property: 'isChildOf', on: true }, { op: 'rule', rule: 'inverse', on: true }]);
     assert.deepEqual(on.also, ['Inverse']);
@@ -126,7 +132,14 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
     assert.ok((await townNow(app)).properties.every((p) => p.IsOutOfOntology === true));
     await page.run(`document.querySelector('#street-settings input[data-pick="isParentOf"]').click()`);
     await page.until(`document.querySelector('#street-settings input[data-pick="isParentOf"]').checked`, 'parents are kept');
-    assert.equal((await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'a parent link needs no rule');
+    assert.equal((await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'None takes no rule with it (owner, 2026-12-19)');
+    await new Promise((r) => setTimeout(r, 1500));              // (the page has the answer before the next click)
+    await page.run(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').click()`);           // switched off by its own tick
+    await page.until(`!document.querySelector('#street-settings input[data-pick="rule:inverse"]').checked`, 'Inverse off');
+    let inverse = true;
+    for (let i = 0; i < 40 && inverse; i++) { inverse = (await townNow(app)).rules.find((r) => r.RuleId === 'inverse').IsEnabled; if (inverse) await new Promise((r) => setTimeout(r, 250)); }
+    assert.equal(inverse, false, 'a parent link needs no rule');
+    await new Promise((r) => setTimeout(r, 2500));              // (the page has the town with Inverse off before the next click)
     await page.run(`document.querySelector('#street-settings input[data-pick="isChildOf"]').click()`);
     await page.until(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').checked && document.querySelector('#street-settings input[data-pick="rule:inverse"]').disabled`, 'Inverse came with the child link, and is held by it');
     assert.match(await page.run(`document.querySelector('#street-settings input[data-pick="rule:inverse"]').closest('label').title`), /is child of/);

@@ -54,12 +54,15 @@
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
     headers['X-ERB-Backend'] = H.engine();
-    const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
-    const json = await res.json();
+    const asking = fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) }).then(async (r) => [r, await r.json()]);
+    const [res, json] = await (/^\/api\/town(\/edit)?$/.test(url) ? computing.track(asking) : asking);     // a request to the town wears the cue while it is out
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
   const say = H.say;
+  // While the town is being computed (a change on its way, a look that takes the engine's time), the stop around this page says so over the
+  // graph, and the counts and lists here are dimmed (computing.js).
+  const computing = window.TownComputing({ marks: () => [$('headline'), document.querySelector('.town-main')], label: () => V?.engineLabels?.[H.engine() || V.engine] ?? '' });
 
   // ---- the town, as it answers
   const isBlank = (v) => v === null || v === undefined || v === '';
@@ -515,9 +518,21 @@
       const id = k.slice(5), [subject, , ...object] = id.split('|');
       return facts.has(id) || who.has(subject) || who.has(object.join('|'));
     };
+    // The lists follow the one picked on the graph or on the street (owner, 2026-12-19: "The conclusions and stated facts are not following the currently
+    // selected thing"): while an individual is picked there, each list shows only the lines that name it; let go, the whole town again. (A line or a
+    // name clicked in the lists only lights, so a click never moves the line under the pointer.)
+    const follow = selected && !(G && G.classes.has(selected)) ? selected : null;
+    const names = (li, id) => {
+      const k = li.dataset.light || '';
+      if (k.startsWith('who:')) return k.slice(4) === id;
+      const [subject, , ...object] = k.slice(5).split('|');
+      return k.startsWith('fact:') && (subject === id || object.join('|') === id);
+    };
     for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', who.has(name.dataset.who));
     for (const ul of document.querySelectorAll('.follows ul.inferred')) {
-      const lines = [...ul.children], mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
+      for (const li of ul.children) li.hidden = !!follow && !names(li, follow);
+      const lines = [...ul.children].filter((li) => !li.hidden), mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
+      for (const li of ul.children) if (li.hidden) li.classList.remove('marked', 'hl', 'hl-first', 'hl-last');
       lines.forEach((li, i) => {
         li.classList.toggle('marked', mine[i]);
         li.classList.toggle('hl', on[i]);
