@@ -127,3 +127,10 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 
 /* The engine the graph is computed by and how long it took, beside the graph's title. */
 .stop-label .graph-engine { font-size: 0.8rem; color: var(--quiet); white-space: nowrap; }
+
+/* The visualizers of a stop's first side: one tab each, over the frame (the catalog's, GET /api/visualizers). */
+.visualizer-tabs { display: flex; gap: 4px; padding: 4px 16px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+.visualizer-tabs button { padding: 4px 14px; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: transparent; color: var(--quiet); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.visualizer-tabs button.here { background: var(--snow); color: var(--ink); font-weight: 600; }
+.visualizer-external { margin: 0; padding: 24px 16px; color: var(--quiet); }
+.visualizer-tabs[hidden], .visualizer-external[hidden], .stop-pane iframe[hidden] { display: none; }

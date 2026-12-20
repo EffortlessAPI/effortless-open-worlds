@@ -28,6 +28,7 @@ import { createCopies, inTurn } from './lib/copies.mjs';
 import { createPeople } from './lib/people.mjs';
 import { rulebookWithRows, readHub, parseHub, storedRows, layOut, hashOnDisk } from './lib/hub.mjs';
 import { builtInTowns, townRows as rowsOfTownFile, townFile, readTownFile } from './lib/townfile.mjs';
+import { visualizers as catalogVisualizers } from './lib/catalog.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
@@ -1816,6 +1817,12 @@ const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the d
 // build's rulebook file as a whole version's rows (lib/townfile.mjs): a new town's first house.
 const TOWNS_DIR = path.join(PROJECT, 'towns'), TOWN_KEY = 'town:';
 const builtIns = () => builtInTowns(ws, TOWNS_DIR);
+// The visualizers the platform's catalog (the built-in world of type Administration) says can show the type of world these rows are: a stop's left side
+// has one tab for each. A visualizer hosted outside the platform is listed and cannot be shown yet (canShow).
+app.get('/api/visualizers', route(async () => {
+  const type = ws.rows('Graphs')[0]?.WorldType ?? 'Town';
+  return { type, visualizers: catalogVisualizers(ws, TOWNS_DIR).filter((v) => v.shows.includes(type)).map((v) => ({ ...v, canShow: v.hosting === 'in-page' })) };
+}));
 // A built-in town's first rows are the same for every asking while its file and this build's rulebook file are the same, so they are made once for that
 // pair (the key says both files' times: a changed file is another key). A town that begins by chance is drawn anew each time and never kept.
 const laidTowns = new Map();

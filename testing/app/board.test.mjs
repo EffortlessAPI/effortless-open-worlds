@@ -34,16 +34,17 @@ test('the board of the default town: a box per individual, an arrow per link, co
   } finally { await page.close(); app.stop(); }
 });
 
-test('the board is a stop: /v2/?stop=board shows the board in its left frame and names the type of the world', { timeout: 120000 }, async () => {
+test('the board is a tab of the first stop: its frame shows the board and names the type of the world', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 43943 });
-  const page = await openPage('http://127.0.0.1:43943/v2/?stop=board');
+  const page = await openPage('http://127.0.0.1:43943/v2/?stop=street&visualizer=Board');
   try {
     const town = await app.api('GET', '/api/town');
     const left = (expr) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return ${expr}; })()`;
     await page.until(left('d.querySelectorAll(".box").length > 0'), 'the board in the left frame');
     assert.equal(await page.run(left('d.querySelectorAll(".box").length')), town.individuals.length);
     assert.match(await page.run('document.getElementById("stop-editor").src'), /\/v2\/board\//);
-    assert.equal(await page.run('document.getElementById("stop-name").textContent'), '2 Board');
+    assert.equal(await page.run('document.getElementById("stop-name").textContent'), '1 Street', 'the board is no stop of its own');
+    assert.equal(await page.run('document.querySelector("#visualizer-tabs button[aria-selected=true]").dataset.visualizer'), 'Board');
     assert.match(await page.run(left('d.getElementById("world-type").textContent')), /a world of type Town$/);
     assert.equal(await page.run(left('getComputedStyle(d.querySelector("header h1")).display')), 'none', 'no second heading inside the frame');
     assert.deepEqual(await page.errors(), []);

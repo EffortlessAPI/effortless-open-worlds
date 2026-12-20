@@ -467,7 +467,7 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new town from a template
     await page.run(`document.getElementById('add-town').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 6 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 7 && document.getElementById('town-file-card')`, 'the built-in towns, and the card a town file is dropped on');
     // a click anywhere on a template's card (here its picture) starts the town AND goes right into it, not back to home (owner, 2026-12-19)
     await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start] .house-open').click(); })()`);
     await page.until(`/^\\/towns\\/second-town\\/v1$/.test(location.pathname)`, 'straight into the new town, at its own address');

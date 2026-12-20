@@ -305,10 +305,9 @@ test('the chat button ends the line of stops: its panel opens under it, changes 
   try {
     await page.size(1400, 800);
     const stops = (await app.api('GET', '/api/stops')).stops;
-    // (eleven since 2026-12-19: the Board, the second visualizer, is stop 2)
-    assert.equal(stops.length, 11, 'the line is eleven stops: Discuss is a button, not a stop');
+    assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
     assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Street' && s.Number === 1), 'stop 1 is the street');
-    await page.until(`document.querySelectorAll('#steps.line .step').length === 11 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
+    await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
     assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,chat-wrap', 'the button is the last thing on the row');
     assert.ok(await page.run(`document.querySelector('.chat-open').getBoundingClientRect().right > document.querySelector('.line-stops').getBoundingClientRect().right`), 'at its right end');
     assert.equal(await open(), false, 'it starts closed');
@@ -353,7 +352,7 @@ test('when the line narrows its stops are numbers, and each says its whole name 
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=graph`);
   try {
     await page.size(1000, 800);
-    await page.until(`document.querySelectorAll('#steps.line .step').length === 11`, 'the line');
+    await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
     assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
     assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except the street, which is always its name');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
