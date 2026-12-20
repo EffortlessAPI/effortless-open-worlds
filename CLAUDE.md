@@ -983,10 +983,13 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   format, the `FORMS` loop in `server.js`.
 - **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
   her page say `/index.html`.
-- **The two apps link to each other from the same More** (owner, 2026-12-09: "The versions need to consistently
-  link to one another. A shared more button."): More opens on two cards with a picture each, the app you are in and
-  the other one, and the previous app's band also carries the link to the line of stops in plain sight (`#to-v2`).
-  There is no settings page: More is where the settings are.
+- **More has no cards of the two apps any more (2026-12-19)** (owner: "The 'More' Button from like 3 days ago seems to be
+  back. We retired the entire legacy talismans 2 sided coin concept last week."). From 2026-12-09 More opened on two
+  cards, the line of stops and "One town, four sides" (a link to `/v1/`); the four-tab app was retired on 2026-12-17 and
+  the cards outlived it. They, their pictures and their styles are gone from `admin-shared.js` and `style.css` (the
+  `apps-*` and `app-*` `PageTexts` rows are unused). A page served under `/v1/` (`/v1/versions.html`) still wears the
+  previous app's band with its `#to-v2` link. There is no settings page: More is where the settings are.
+  `node --test testing/app/more-has-no-two-apps.test.mjs`.
 - **A page that is no stop and no tab stays in the app it was opened from** (the versions, a file, starting an
   editor; owner, 2026-12-09: the versions page opened from a stop wore the previous app's header). The header
   remembers the app and the stop for the browser tab (`towns.at` in `sessionStorage`); with nothing remembered
