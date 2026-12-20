@@ -1823,6 +1823,13 @@ app.get('/api/visualizers', route(async () => {
   const type = ws.rows('Graphs')[0]?.WorldType ?? 'Town';
   return { type, visualizers: catalogVisualizers(ws, TOWNS_DIR).filter((v) => v.shows.includes(type)).map((v) => ({ ...v, canShow: v.hosting === 'in-page' })) };
 }));
+// One visualizer of the catalog, whatever type of world is open, with its widgets and the terms each reads (catalog.mjs: widgetBindings): a visualizer's page
+// asks which words it draws from here, never from its own code.
+app.get('/api/visualizers/:id', route(async (req) => {
+  const v = catalogVisualizers(ws, TOWNS_DIR).find((x) => x.id === req.params.id);
+  if (!v) throw Object.assign(new Error(`The catalog has no visualizer ${req.params.id}`), { status: 404 });
+  return { ...v, canShow: v.hosting === 'in-page' };
+}));
 // A built-in town's first rows are the same for every asking while its file and this build's rulebook file are the same, so they are made once for that
 // pair (the key says both files' times: a changed file is another key). A town that begins by chance is drawn anew each time and never kept.
 const laidTowns = new Map();

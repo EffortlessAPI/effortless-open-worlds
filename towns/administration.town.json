@@ -113,6 +113,13 @@
       "kind": "value",
       "datatype": "string",
       "domain": "Widget"
+    },
+    {
+      "id": "binds",
+      "label": "binds",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Widget"
     }
   ],
   "axioms": [
@@ -546,6 +553,36 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"
     ],
     [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "student=Student"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "partner=isSpouseOf"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "parent=isParentOf"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "address=hasAddress"
+    ],
+    [
       "Place",
       "isA",
       "Widget"
@@ -561,6 +598,16 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#School"
     ],
     [
+      "Place",
+      "binds",
+      "building=Building"
+    ],
+    [
+      "Place",
+      "binds",
+      "school=School"
+    ],
+    [
       "Lane",
       "isA",
       "Widget"
@@ -569,6 +616,11 @@
       "Lane",
       "requiresTerm",
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"
+    ],
+    [
+      "Lane",
+      "binds",
+      "address=hasAddress"
     ],
     [
       "LinksOnHover",
@@ -596,6 +648,16 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#teaches"
     ],
     [
+      "DailyTrip",
+      "binds",
+      "goesTo=attends"
+    ],
+    [
+      "DailyTrip",
+      "binds",
+      "teachesAt=teaches"
+    ],
+    [
       "Ride",
       "isA",
       "Widget"
@@ -604,6 +666,11 @@
       "Ride",
       "requiresTerm",
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"
+    ],
+    [
+      "Ride",
+      "binds",
+      "bigStudent=BigSchoolStudent"
     ],
     [
       "Gathering",
@@ -616,6 +683,11 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isFriendOf"
     ],
     [
+      "Gathering",
+      "binds",
+      "friend=isFriendOf"
+    ],
+    [
       "Quarrel",
       "isA",
       "Widget"
@@ -624,6 +696,11 @@
       "Quarrel",
       "requiresTerm",
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSiblingOf"
+    ],
+    [
+      "Quarrel",
+      "binds",
+      "sibling=isSiblingOf"
     ],
     [
       "Sign",
@@ -641,6 +718,16 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#EmptyBuilding"
     ],
     [
+      "Sign",
+      "binds",
+      "big=BigSchool"
+    ],
+    [
+      "Sign",
+      "binds",
+      "empty=EmptyBuilding"
+    ],
+    [
       "Badge",
       "isA",
       "Widget"
@@ -656,6 +743,26 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"
     ],
     [
+      "Badge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasGradeLevel"
+    ],
+    [
+      "Badge",
+      "binds",
+      "student=Student"
+    ],
+    [
+      "Badge",
+      "binds",
+      "bigStudent=BigSchoolStudent"
+    ],
+    [
+      "Badge",
+      "binds",
+      "grade=hasGradeLevel"
+    ],
+    [
       "Ring",
       "isA",
       "Widget"
@@ -666,6 +773,11 @@
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasFavoriteColor"
     ],
     [
+      "Ring",
+      "binds",
+      "color=hasFavoriteColor"
+    ],
+    [
       "Act",
       "isA",
       "Widget"
@@ -674,6 +786,11 @@
       "Act",
       "requiresTerm",
       "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isJuggler"
+    ],
+    [
+      "Act",
+      "binds",
+      "juggler=isJuggler"
     ],
     [
       "BoxesAndArrows",
@@ -883,7 +1000,8 @@
     "hasPage": true,
     "hosting": true,
     "requiresTerm": true,
-    "supportsTerm": true
+    "supportsTerm": true,
+    "binds": true
   },
   "settings": {
     "BigSchoolMinSize": 3

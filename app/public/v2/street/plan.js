@@ -31,12 +31,30 @@
 // feature is not drawn and has no effect on this plan (no friends, no juggler, no fights, no colour, no address, no cap, no big school, no bus, no empty
 // sign, nobody at school); the fact stays in the town and on the graph, and the street decides nothing about it. With no `off`, everything is drawn.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
-  // The classes the street has a drawing for: a person, a student (a person with a cap), a school; and the ones the town works out, which it draws as marks
-  // on those. Anything stated to be of another class is in town and is listed as what it is, never drawn as a person, a house or a school.
-  const DRAWN = ['Person', 'Student', 'School', 'Building'];
+  // Which words the street reads is the platform's catalog's, never this file's: `options.bindings` is the street's widgets with the terms each reads
+  // (GET /api/visualizers/Street: { widget: { requires, supports, roles: { role: term id } } }). A role names a term (a class or a property of the town); a widget
+  // whose REQUIRED terms the town does not have is inactive: its roles name nothing, so it draws nothing and what it would have drawn stays in the lists of unknowns.
   function plan(town, options = {}) {
+    const bindings = options.bindings;
+    if (!bindings || typeof bindings !== 'object') throw new Error('plan needs the street\'s bindings (the catalog\'s widgets and the terms each reads)');
     for (const part of ['individuals', 'links', 'isA', 'values']) if (!Array.isArray(town[part])) throw new Error(`The town's answer has no ${part}`);
     const switchedOff = new Set(options.off || []);
+    const has = new Set([...(town.classes || []).map((c) => c.id), ...(town.definitions || []).map((d) => d.ClassDefinitionId), ...(town.properties || []).map((p) => p.PropertyId)]);
+    const inactive = Object.keys(bindings).filter((w) => (bindings[w].requires || []).some((t) => !has.has(t)));
+    // the term a widget reads in a role: null when the widget is inactive (the town lacks a term it requires)
+    const term = (widget, role) => {
+      const b = bindings[widget];
+      if (!b || !b.roles || !(role in b.roles)) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+      return inactive.includes(widget) ? null : b.roles[role];
+    };
+    // the term of a role whatever the widget's state: for the classes a drawing is made of, which other widgets' roles are gated by their own
+    const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), dwellAddress: term('Dwelling', 'address'),
+      building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'address'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teachesAt'),
+      bigStudent: term('Ride', 'bigStudent'), friend: term('Gathering', 'friend'), sibling: term('Quarrel', 'sibling'), big: term('Sign', 'big'), empty: term('Sign', 'empty'),
+      cap: term('Badge', 'student'), grade: term('Badge', 'grade'), color: term('Ring', 'color'), juggler: term('Act', 'juggler') };
+    // The classes the street has a drawing for: a person, a student (a person with a cap), a school, a building; and the ones the town works out, which it draws as marks
+    // on those. Anything stated to be of another class is in town and is listed as what it is, never drawn as a person, a house or a school.
+    const DRAWN = [T.person, T.student, T.school, T.building].filter(Boolean);
     const draws = (feature) => !switchedOff.has(feature);
     const world = town.world || {}, definitions = town.definitions || [];
     // A class the town works out (Big school, Empty building) is computed from the facts whatever any switch says (a school with 5 students, 2 being enough, IS a big school);
@@ -44,13 +62,13 @@
     const hidden = new Set(definitions.filter((d) => d.SwitchField && world[d.SwitchField] === false).map((d) => d.ClassDefinitionId));
     const shows = (cls) => !hidden.has(cls);
     // Asking the town: the links of a property that hold, who is of a class, and what each says in a property with a value (the last said is the current one).
-    const holds = (property) => town.links.filter((l) => l.property === property);
-    const is = (cls) => new Set(town.isA.filter((m) => m.class === cls).map((m) => m.individual));
-    const valuesOf = (property) => new Map(town.values.filter((v) => v.property === property).map((v) => [v.individual, v.value]));
+    const holds = (property) => (property ? town.links.filter((l) => l.property === property) : []);
+    const is = (cls) => new Set(cls ? town.isA.filter((m) => m.class === cls).map((m) => m.individual) : []);
+    const valuesOf = (property) => new Map(property ? town.values.filter((v) => v.property === property).map((v) => [v.individual, v.value]) : []);
     const individuals = town.individuals;
-    const schoolIds = is('School'), isPerson = is('Person'), isStudent = is('Student');
+    const schoolIds = is(T.school), isPerson = is(T.person), isStudent = is(T.student), isCap = is(T.cap);
     // A place somebody attends that nothing says is a school yet (a rule concludes it) is no house and no person: it is said so.
-    const attending = holds('attends');
+    const attending = holds(T.attends);
     const attended = new Set(attending.map((l) => l.object));
     // What the street draws is a person, a school or a building; a class it has no drawing for (a Bandstand) is shown by the kind it is: a Building, or unknown.
     const drawn = new Set([...DRAWN, ...definitions.map((d) => d.ClassDefinitionId)]);
@@ -60,7 +78,7 @@
     // A building is what the town says holds as `isA Building` (a Library is one because the class Library is a kind of Building and the Subclass rule concludes it:
     // owner, 2026-12-19, "If something isA building - then it should put it at the bottom next to schools"; the street never decides it of a class it does not know).
     // A school is a building too, and is drawn as the school it is.
-    const buildingIds = new Set([...is('Building')].filter((id) => !schoolIds.has(id)));
+    const buildingIds = new Set([...is(T.building)].filter((id) => !schoolIds.has(id)));
     const unknown = individuals.filter((p) => attended.has(p.id) && !schoolIds.has(p.id) && !buildingIds.has(p.id));
     const places = new Set([...unknown, ...individuals.filter((p) => buildingIds.has(p.id))].map((p) => p.id));
     // Somebody is a person on the street only when the town says `isA Person` or `isA Student` holds (stated, or concluded by a rule: the Domain and range rule, the Subclass rule,
@@ -75,26 +93,26 @@
 
     // A parent is one whose link holds (stated, or concluded by a rule that is on): the street follows the rules.
     const parentsOf = new Map(people.map((p) => [p.id, []]));
-    for (const l of holds('isParentOf')) if (both(l) && !parentsOf.get(l.object).includes(l.subject)) parentsOf.get(l.object).push(l.subject);
+    for (const l of holds(T.parent)) if (both(l) && !parentsOf.get(l.object).includes(l.subject)) parentsOf.get(l.object).push(l.subject);
     // Married, from whichever end it is said.
     const spouses = new Map(people.map((p) => [p.id, []]));
     const pair = (map, a, b) => { if (!map.get(a).includes(b)) map.get(a).push(b); if (!map.get(b).includes(a)) map.get(b).push(a); };
-    for (const l of holds('isSpouseOf')) if (both(l)) pair(spouses, l.subject, l.object);
+    for (const l of holds(T.partner)) if (both(l)) pair(spouses, l.subject, l.object);
     // Friends who are friends both ways: the link holds from both ends, stated from each or stated from one and mirrored by the Symmetric rule (when that rule is
     // off a one-sided link is not a friendship: the street follows the rules). They are the ones who go and play together after school.
     const friendOf = new Map(people.map((p) => [p.id, new Set()]));
-    const friendly = draws('friendsPlay') ? holds('isFriendOf').filter(both) : [];
+    const friendly = draws('friendsPlay') ? holds(T.friend).filter(both) : [];
     const oneWay = new Set(friendly.map((l) => `${l.subject}>${l.object}`));
     for (const l of friendly) if (oneWay.has(`${l.object}>${l.subject}`)) { friendOf.get(l.subject).add(l.object); friendOf.get(l.object).add(l.subject); }
     // What a person says about themselves in a property with a value.
     const said = (property) => new Map([...valuesOf(property)].filter(([who]) => person.has(who)).map(([who, v]) => [who, String(v).trim().replace(/\s+/g, ' ')]).filter(([, text]) => text));
-    const colorOf = draws('favoriteColor') ? said('hasFavoriteColor') : new Map(), addressOf = draws('address') ? said('hasAddress') : new Map();
+    const colorOf = draws('favoriteColor') ? said(T.color) : new Map(), addressOf = draws('address') ? said(T.dwellAddress) : new Map();
     // The one who juggles: `is juggler` said true (yes, y or 1 will do). They go to the park every afternoon and ignore their friends there.
-    const jugglers = new Set([...(draws('juggler') ? said('isJuggler') : [])].filter(([, v]) => /^(true|yes|y|1)$/i.test(v)).map(([who]) => who));
+    const jugglers = new Set([...(draws('juggler') ? said(T.juggler) : [])].filter(([, v]) => /^(true|yes|y|1)$/i.test(v)).map(([who]) => who));
     // Siblings: two people of whom `is sibling of` holds (from either end: a sibling of mine is one I am a sibling of). A parent in
     // common is not enough (owner, 2026-12-13: "the sibling fight only happens if isSibling is true"). They fight, each night.
     const siblingsOf = new Map(people.map((p) => [p.id, new Set()]));
-    for (const l of draws('siblingFights') ? holds('isSiblingOf') : []) if (both(l)) { siblingsOf.get(l.subject).add(l.object); siblingsOf.get(l.object).add(l.subject); }
+    for (const l of draws('siblingFights') ? holds(T.sibling) : []) if (both(l)) { siblingsOf.get(l.subject).add(l.object); siblingsOf.get(l.object).add(l.subject); }
     const attends = new Map();
     // Going to school is a feature too (goToSchool): off, nobody goes, so nobody walks or rides to a school and no bus runs; the schools and the facts stay.
     for (const l of draws('goToSchool') ? attending : []) if (schoolIds.has(l.object) && person.has(l.subject) && !attends.has(l.subject)) attends.set(l.subject, l.object);
@@ -188,11 +206,11 @@
     const shared = {};
     for (const [child, houses] of sharedWith) { const idx = [...new Set(houses.map((h) => homeOf.get(h)))]; if (idx.length > 1) shared[child] = idx; }
     const spouseOf = Object.fromEntries([...spouses].map(([k, v]) => [k, v]));
-    const isBig = is('BigSchool'), atBig = is('BigSchoolStudent'), isEmpty = is('EmptyBuilding');
+    const isBig = is(T.big), atBig = is(T.bigStudent), isEmpty = is(T.empty);
     // How many students make a school big: the setting the big school's own row names (a field of the world row).
     // A teacher goes to the school of the students they teach (owner, 2026-12-19: "Teachers always walk to school"): on foot, whatever the school's bus does.
     const teaches = new Map();
-    if (draws('goToSchool')) for (const l of holds('teaches')) if (person.has(l.subject) && !attends.has(l.subject) && !teaches.has(l.subject) && attends.has(l.object)) teaches.set(l.subject, attends.get(l.object));
+    if (draws('goToSchool')) for (const l of holds(T.teaches)) if (person.has(l.subject) && !attends.has(l.subject) && !teaches.has(l.subject) && attends.has(l.object)) teaches.set(l.subject, attends.get(l.object));
     // Whoever is linked to a school or a building by any link at all (works at, plays at, ...) goes there by day, on foot, as a teacher goes to school (owner, 2026-12-19:
     // "People linked to any building should walk there during the day"; "Why are you working on the streets before asterisk is walking to work?"). A person with a school
     // of their own (attends, teaches) keeps it; the first link is the one that counts. The street names no property: a link whose other end is a school or a building is enough.
@@ -202,37 +220,37 @@
       if (schoolIds.has(l.object)) teaches.set(l.subject, l.object);
       else if (buildingIds.has(l.object)) works.set(l.subject, l.object);
     }
-    const sizeField = String(definitions.find((d) => d.ClassDefinitionId === 'BigSchool')?.MinCountFrom || '').split('.').pop();
+    const sizeField = String(definitions.find((d) => d.ClassDefinitionId === T.big)?.MinCountFrom || '').split('.').pop();
     // Why a building is empty is the town's own definition (owner, 2026-12-19: "what makes a building empty is something that can be configured in any specific town").
-    const emptyMeaning = definitions.find((d) => d.ClassDefinitionId === 'EmptyBuilding')?.Meaning || null;
+    const emptyMeaning = definitions.find((d) => d.ClassDefinitionId === T.empty)?.Meaning || null;
     const minSize = sizeField && world[sizeField] != null ? world[sizeField] : null;
     const schools = individuals.filter((p) => schoolIds.has(p.id)).map((s) => {
       const students = people.filter((p) => attends.get(p.id) === s.id).map((p) => p.id);
       const teachers = people.filter((p) => teaches.get(p.id) === s.id).map((p) => p.id);
       // big: drawn big (a bigger building, a parking lot, the BIG sign); bus: the big school's bus runs, and its children wear the bus badge. The bus
       // is the big school's, so with no big school there is none, and with nobody going to school none runs. empty: the EMPTY sign and a bare playground.
-      const big = isBig.has(s.id) && shows('BigSchool') && draws('bigSchool');
+      const big = isBig.has(s.id) && shows(T.big) && draws('bigSchool');
       return { id: s.id, label: s.label, image: s.image ?? null, students, teachers, big, bus: big && draws('schoolBus') && draws('goToSchool'), minSize,
-        empty: isEmpty.has(s.id) && shows('EmptyBuilding') && draws('emptySchool'), emptyMeaning };
+        empty: isEmpty.has(s.id) && shows(T.empty) && draws('emptySchool'), emptyMeaning };
     });
     const busOf = new Map(schools.map((s) => [s.id, s.bus]));
     // Every thing that is not a person is a structure on the street, in the cast's order: a school (a place that is known to be one) or,
     // until something says more, a plain building (a place somebody attends that is no school yet). A new kind of structure is a new
     // `kind` here and a way of drawing it in street.js (STRUCTURES).
     // A building is named by its narrower class: a Library, a Courthouse (the classes it is that are not Building itself).
-    const kindOf = new Map(individuals.filter((p) => buildingIds.has(p.id)).map((p) => [p.id, town.isA.filter((m) => m.individual === p.id && m.class !== 'Building' && m.class !== 'School' && !drawn.has(m.class)).map((m) => classLabel.get(m.class) || m.class)]));
+    const kindOf = new Map(individuals.filter((p) => buildingIds.has(p.id)).map((p) => [p.id, town.isA.filter((m) => m.individual === p.id && m.class !== T.building && m.class !== T.school && !drawn.has(m.class)).map((m) => classLabel.get(m.class) || m.class)]));
     const structures = individuals.filter((p) => schoolIds.has(p.id) || places.has(p.id)).map((p) => (schoolIds.has(p.id)
       ? { id: p.id, kind: 'school', label: p.label }
       : { id: p.id, kind: 'building', label: p.label, types: kindOf.get(p.id) || [], workers: people.filter((q) => works.get(q.id) === p.id).map((q) => q.id),
         // Empty is the town's to say (`isA EmptyBuilding`: a building nobody attends), as it is for a school.
-        empty: isEmpty.has(p.id) && shows('EmptyBuilding') && draws('emptySchool'), emptyMeaning }));
-    const grades = valuesOf('hasGradeLevel');
+        empty: isEmpty.has(p.id) && shows(T.empty) && draws('emptySchool'), emptyMeaning }));
+    const grades = valuesOf(T.grade);
     const gradeOf = (id) => { const g = grades.get(id); return g !== undefined && g !== null && g !== '' && Number.isFinite(Number(g)) ? Number(g) : null; };
-    return { toSchool: draws('goToSchool'),
+    return { toSchool: draws('goToSchool'), inactive,
       structures,
       unknowns: unknowns.map((p) => ({ id: p.id, label: p.label, image: p.image ?? null, types: typesOf.get(p.id) || [] })),
       unknown: unknown.map((p) => ({ id: p.id, label: p.label, students: attending.filter((l) => l.object === p.id).map((l) => l.subject) })),
-      people: people.map((p) => ({ id: p.id, label: p.label, image: p.image ?? null, bigSchool: atBig.has(p.id) && busOf.get(attends.get(p.id)) === true, student: isStudent.has(p.id) && draws('studentCap'),
+      people: people.map((p) => ({ id: p.id, label: p.label, image: p.image ?? null, bigSchool: atBig.has(p.id) && busOf.get(attends.get(p.id)) === true, student: isCap.has(p.id) && draws('studentCap'),
         color: colorOf.get(p.id) ?? null, grade: gradeOf(p.id), juggler: jugglers.has(p.id), address: addressOf.get(p.id) ?? null })),
       households, schools,
       homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), reasons: Object.fromEntries(reasons), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };

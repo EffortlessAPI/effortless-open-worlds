@@ -11,9 +11,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
+import { widgetBindings } from '../../app/lib/catalog.mjs';
 
 // plan.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const { plan } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+const { plan: planWith } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+// The words the street reads are the catalog's (towns/administration.town.json), handed to plan as the page hands them (GET /api/visualizers/Street). The answers made for
+// the purpose below carry the classes and properties the town has, as a real answer does.
+const BINDINGS = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8')));
+const TERMS = new Set(Object.values(BINDINGS).flatMap((b) => [...b.requires, ...b.supports]));
+const plan = (view, options = {}) => planWith({ classes: [...TERMS].map((id) => ({ id })), properties: [...TERMS].map((PropertyId) => ({ PropertyId })), ...view }, { bindings: BINDINGS, ...options });
 // A change to the town, said as what it is (POST /api/town/edit): a fact stated or taken back, somebody joining or leaving, a setting.
 const change = (app, ...ops) => app.api('POST', '/api/town/edit', { ops });
 const fact = (op, subject, property, object) => ({ op, subject, property, object });

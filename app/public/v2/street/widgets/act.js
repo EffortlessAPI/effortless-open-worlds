@@ -41,7 +41,7 @@ function tick(p, t, now) {
 
 export default {
   id: 'act',
-  roles: { requires: ['isJuggler'], supports: ['gathering'] },
+  roles: { requires: ['the juggler property (the catalog\'s `juggler` role)'], supports: ['gathering'] },
   install(scene) { S = scene; },
   buildActor, syncActor, tick,
 };

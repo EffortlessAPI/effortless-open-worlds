@@ -9,6 +9,18 @@ import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
 import { Music } from './scene/music.js';
 import { WIDGETS, byId } from './widgets/index.js';
+// Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
+// A catalog that does not answer is an error, never a street with words of its own.
+const BINDINGS = await (async () => {
+  const res = await fetch('/api/visualizers/Street'), body = await res.json();
+  if (!res.ok) throw new Error(body.error || `/api/visualizers/Street answered ${res.status}`);
+  return body.widgets;
+})();
+const termOf = (widget, role) => {
+  const term = BINDINGS[widget]?.roles?.[role];
+  if (!term) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+  return term;
+};
   const $ = (id) => document.getElementById(id);
   const Tools = window.TownTools;              // what the town offers to change it with, read from its own answer (../town-tools.js)
   // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
@@ -93,7 +105,7 @@ import { WIDGETS, byId } from './widgets/index.js';
   }
   // The scene every widget shares: the same plan, map, day, people and layers the rest of this file works on (read through getters, never copied).
   const { dwelling: Dwelling, gathering: Gathering, place: Place, sign: Sign, ride: Ride, trip: Trip, unknowns: Unknowns, links: Links, quarrel: Quarrel } = byId;
-  const S = { svg, layers, defs, people, w: byId, say,
+  const S = { svg, layers, defs, people, w: byId, say, term: termOf,
     showCard: (...a) => showCard(...a), redraw: () => { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },
     placeAt: (...a) => placeAt(...a), houseAt: (...a) => houseAt(...a), partnerAt: (...a) => partnerAt(...a), personAt: (...a) => personAt(...a),
     linkMenu: (...a) => linkMenu(...a), moveStudent: (...a) => moveStudent(...a), marryTo: (...a) => marryTo(...a), placeIdOf: (...a) => placeIdOf(...a) };
@@ -393,18 +405,18 @@ import { WIDGETS, byId } from './widgets/index.js';
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
   async function separate(id) {
     const here = new Set(spousesHere(id));
-    const ops = statedLinks('isSpouseOf').filter((l) => (l.subject === id && here.has(l.object)) || (l.object === id && here.has(l.subject))).map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
+    const ops = statedLinks(termOf('Dwelling', 'partner')).filter((l) => (l.subject === id && here.has(l.object)) || (l.object === id && here.has(l.subject))).map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
     if (ops.length) await postEdits(ops);
   }
   async function marryTo(id, partner) {
-    await postEdits([{ op: 'state', subject: partner, property: 'isSpouseOf', object: id }]);
+    await postEdits([{ op: 'state', subject: partner, property: termOf('Dwelling', 'partner'), object: id }]);
   }
   async function moveStudent(id, from, to) {
     // They attend the place they were dropped on, and no other: every other place of theirs goes (a place that is no school yet counts too,
     // which `from` does not know), and this one is stated unless they attend it already. Nothing to change is no request.
-    const mine = statedLinks('attends').filter((l) => l.subject === id);
-    const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: 'attends', object: l.object }));
-    if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: 'attends', object: to });
+    const mine = statedLinks(termOf('DailyTrip', 'goesTo')).filter((l) => l.subject === id);
+    const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: termOf('DailyTrip', 'goesTo'), object: l.object }));
+    if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: termOf('DailyTrip', 'goesTo'), object: to });
     if (!ops.length) return;
     await postEdits(ops);
   }
@@ -490,6 +502,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
     $('wall-clock').title = `${clock}. ${speed === 1 ? 'The day runs at its own pace' : `The day runs at ${speed}x`}: press for ${SPEEDS[(level + 1) % SPEEDS.length] === 1 ? 'the day at its own pace again' : `${SPEEDS[(level + 1) % SPEEDS.length]}x`}.`;
     $('wall-clock').dataset.time = clock;
+    musicSays(Music.follow(u));
     $('hour-hand').setAttribute('transform', `rotate(${((hour % 12) / 12) * 360})`);
     $('minute-hand').setAttribute('transform', `rotate(${(hour % 1) * 360})`);
     const alpha = 1 - Math.exp(-dt * 14), home = new Set();
@@ -502,7 +515,6 @@ import { WIDGETS, byId } from './widgets/index.js';
       if (t.mode === 'home') home.add(L.home.get(id).i);
       // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
       // come out of it, growing a body as they do; to go home they walk to the door and shrink back in. (Where they are, `where`, is the
-    musicSays(Music.follow(u));
       // street's; this is how they are drawn getting there.)
       const house = L.home.get(id), nest = house.nests[id], door = { x: house.cx, y: DOOR_Y - 2 };
       if (!p.cur) { p.cur = t.mode === 'home' ? { ...nest } : { x: t.x, y: t.y }; p.inside = t.mode === 'home'; }
@@ -586,7 +598,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     // of fact taken out of the ontology. They are drawn again whenever what they show changed, whether or not the street itself did.
     const tools = JSON.stringify([sig, view.properties, view.rules, (view.portraits || []).length]), toolsChanged = tools !== toolsSeen;
     toolsSeen = tools;
-    const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
+    const next = window.StreetPlan.plan(view, { off, bindings: BINDINGS }), key = JSON.stringify(next);
     if (key === seen) { if (toolsChanged) { renderSettings(); renderTownTools(); } return; }
     seen = key; plan = next;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
@@ -964,18 +976,6 @@ import { WIDGETS, byId } from './widgets/index.js';
   });
   for (const b of document.querySelectorAll('#clock-pop [data-when]')) b.addEventListener('click', () => goTo(WHEN[b.dataset.when]));
   $('words-open').addEventListener('click', () => toggleWords(false));
-  setSpeed();
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
-  setInterval(guard, 2500);
-  // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
-  window.street = {
-    setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
-    asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
-    speed: () => speed,
-    paused: () => paused,
-    pause(on = true) { paused = on; setSpeed(); },
-    time: () => u,
-    // a pace the clock offers, or (for a film timing the day to its words, or a test) any other: then the day goes at exactly that, and nothing is saved
   // The music: a tune for each part of the day (scene/music.js). The note button switches it; what it says is the town's page text, with the tune now playing.
   let musicSaid = null;
   function musicSays(part) {
@@ -989,6 +989,18 @@ import { WIDGETS, byId } from './widgets/index.js';
   Music.restore();
   $('street-music').addEventListener('click', () => { Music.toggle(); musicSays(Music.follow(u)); });
   document.addEventListener('visibilitychange', () => Music.hush(document.hidden));
+  setSpeed();
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
+  setInterval(guard, 2500);
+  // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
+  window.street = {
+    setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
+    asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
+    speed: () => speed,
+    paused: () => paused,
+    pause(on = true) { paused = on; setSpeed(); },
+    time: () => u,
+    // a pace the clock offers, or (for a film timing the day to its words, or a test) any other: then the day goes at exactly that, and nothing is saved
     setPace(x) { handPace = SPEEDS.includes(x) || !(x > 0) ? null : x; level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
     jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
     resume() { playing = true; paused = false; setSpeed(); },
@@ -997,6 +1009,7 @@ import { WIDGETS, byId } from './widgets/index.js';
     fights: () => Quarrel.keys(),
     plan: () => plan,
     layout: () => L,
+    music: () => Music.state(),
     busAt: (bus, at = u) => busAt(bus, at),
     drop: (id, school) => moveStudent(id, plan.attends[id] ?? null, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },
@@ -1009,7 +1022,6 @@ import { WIDGETS, byId } from './widgets/index.js';
       const me = stops.find((st) => st.EditorPath.split('?')[0] === location.pathname);
       if (!me) throw new Error(`No stop shows ${location.pathname}`);
       stopWords = { title: `${me.Number} ${me.Label}`, text: me.Shows };
-    music: () => Music.state(),
       frameElement?.closest('.stop-pane')?.classList.add('own-label');
       if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); }       // the row has one more place now
     }).catch((e) => { console.error(e); say(e.message); });
