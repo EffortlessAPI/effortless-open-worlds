@@ -257,7 +257,7 @@ test('on the street one person dropped on another is asked what links them; the 
   } finally { await page.close(); app.stop(); }
 });
 
-test('the list of what is stated has a trash can on every fact and a small form at its foot that states one more: who, how, whom', async () => {
+test('the list of what is stated has a trash can on every fact and a + that states one more in the one popup (who, what, whom)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 9 });
   const page = await openPage(`http://127.0.0.1:${PORT + 9}/v2/street/`);
   const has = async (s, p, o) => (await townNow(app)).links.some((l) => l.subject === s && l.property === p && l.object === o && l.stated);
@@ -265,12 +265,14 @@ test('the list of what is stated has a trash can on every fact and a small form 
     await page.size(1500, 1900);
     await page.until(`window.street && window.street.plan() && document.querySelector('.person[data-person="Otto"]')`, 'the street');
     await page.click(...await centre(page, '#town-facts [data-facts="stated"]'));
-    await page.until(`document.querySelector('#facts-pop .add-fact')`, 'the form at the foot of the list');
+    await page.until(`document.querySelector('#facts-pop [data-stated-plus]')`, 'the + beside the list\'s name');
     assert.ok(await page.run(`document.querySelectorAll('#facts-pop .fact.stated .trash svg').length > 0`), 'a trash can on each stated fact');
     assert.ok(!await has('Otto', 'isFriendOf', 'Clara'), 'not stated yet');
-    await page.run(`(() => { const set = (k, v) => { const s = document.querySelector('#facts-pop [data-add="' + k + '"]'); s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); };
-      set('s', 'Otto'); set('p', 'isFriendOf'); set('o', 'Clara'); })()`);
-    await page.click(...await centre(page, '#facts-pop .add-go'));
+    await page.click(...await centre(page, '#facts-pop [data-stated-plus]'));
+    await page.until(`!!document.querySelector('.fact-pop')`, 'the popup that states a fact');
+    await page.run(`(() => { const p = document.querySelector('.fact-pop'); const who = p.querySelector('[data-fp="who"]'); who.value = 'Otto'; p.querySelector('[data-fp="what"]').value = 'isFriendOf';
+      const whom = p.querySelector('[data-fp="whom"]'); whom.value = 'Clara'; whom.dispatchEvent(new Event('change', { bubbles: true })); return 1; })()`);
+    await page.until(`!document.querySelector('.fact-pop')`, 'the popup goes once the fact is stated');
     await page.until(`!!document.querySelector('#facts-pop .fact.stated')`, 'the list again');
     for (let i = 0; i < 40 && !await has('Otto', 'isFriendOf', 'Clara'); i++) await new Promise((r) => setTimeout(r, 150));
     assert.ok(await has('Otto', 'isFriendOf', 'Clara'), 'the form stated it');

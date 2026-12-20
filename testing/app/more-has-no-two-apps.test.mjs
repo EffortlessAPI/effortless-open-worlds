@@ -15,7 +15,8 @@ test('More on a stop and on the versions page offers no second app and no link t
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=street`);
   try {
     await page.size(1400, 900);
-    for (const at of ['/v2/?stop=street', '/v2/?stop=ontology', '/versions.html']) {
+    // (a view's address is its visualizer's id since 2026-12-20: ?stop=street becomes ?stop=Street)
+    for (const at of ['/v2/?stop=Street', '/v2/?stop=OntologyEditor', '/versions.html']) {
       await page.run(`location.assign(${JSON.stringify(`http://127.0.0.1:${PORT}${at}`)})`);
       await page.until(`(location.pathname + location.search).startsWith(${JSON.stringify(at)}) && document.getElementById('more-menu') && document.getElementById('blank')?.textContent.trim() !== ''`, `the header of ${at}, with its words`);
       await page.run(`document.getElementById('more-menu').open = true`);
@@ -27,7 +28,7 @@ test('More on a stop and on the versions page offers no second app and no link t
       }; })()`);
       assert.equal(seen.apps, false, `${at}: More holds no cards of the two apps`);
       assert.deepEqual(seen.v1, [], `${at}: More links to nothing under /v1/`);
-      assert.doesNotMatch(seen.words, /Two ways through the same town|One town, four sides|two sides of one coin/, `${at}: none of the two apps' words`);
+      assert.doesNotMatch(seen.words, /Two ways through the same (town|world)|One (town|world), four sides|two sides of one coin/, `${at}: none of the two apps' words`);
       assert.ok(seen.engine && seen.blank, `${at}: the rest of More is still there (the engine, Start blank)`);
     }
   } finally { await page.close(); app.stop(); }

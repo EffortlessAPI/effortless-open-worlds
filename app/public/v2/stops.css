@@ -1,6 +1,6 @@
 /* The line of stops (the second row of the header's band, on every page of /v2/): ten numbered stops joined by a
    line, the one shown filled; the chat button ends the row. */
-.band .steps.line { gap: 6px 12px; align-items: center; }
+.band .steps.line { gap: 6px 12px; align-items: center; flex-wrap: nowrap; }   /* the clock and the chat stay at the end of the one row; the tabs wrap inside .line-stops if they must */
 .band .steps.line .line-stops { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; min-width: 0; flex: 0 1 auto; }
 .band .steps.line .step { position: relative; margin-right: 12px; padding: 3px 12px 3px 4px; min-height: 30px; background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.3); }
 .band .steps.line .step:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 13px; border-top: 1px solid rgb(255 255 255 / 0.45); }
@@ -12,6 +12,8 @@
 /* The first stop, the street, is always its name, however narrow the band: never just its number. */
 .band .steps.line .line-stops > .step:first-child .long { display: inline !important; }
 @media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
+/* a crowded line (more than eight views) shows the names of the other tabs on hover only, below 1600 wide, so the one row keeps the clock and the chat */
+@media (max-width: 1600px) { .band .steps.line .line-stops:has(> .step:nth-child(9)) > .step:not(.here) .long { display: none; } .band .steps.line .line-stops:has(> .step:nth-child(9)) > .step:not(.here) { padding-right: 4px; } }
 
 body.stops { margin: 0; }
 /* The header is the top of the page and scrolls off it with the rest (owner, 2026-12-12); what is left is the two sides, each as tall as the
@@ -28,6 +30,9 @@ body.resizing { cursor: col-resize; user-select: none; }
 body.resizing iframe { pointer-events: none; }
 body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
 body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
+/* a view whose visualizer says the graph does not stand beside it (showsGraphBeside false): the whole width, no bar, no button to share it */
+body[data-alone] .stop-page { grid-template-columns: minmax(0, 1fr); }
+body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop-left .max { display: none !important; }
 /* A page that carries the stop's words itself (the street: over its sky, at the right) has no line above it. */
 #stop-left.own-label > #intro-left { display: none; }
 .stop-pane > .stop-label { padding-right: 64px; border-bottom: 1px solid var(--line); }
@@ -150,6 +155,15 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .world-clock.running .clock-open svg .hands { transform-origin: 8px 8px; animation: clock-hands 4s linear infinite; }
 @keyframes clock-hands { to { transform: rotate(360deg); } }
 .world-clock .clock-state { font-size: 11px; opacity: 0.85; }
+/* What state it is in, at a glance: the time a little larger, a dot that pulses while it runs, a badge while it is stopped. */
+.world-clock .clock-time { font-size: 15px; letter-spacing: 0.02em; }
+.world-clock .clock-dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa3b5; flex: none; }
+.world-clock.running .clock-dot { background: #3ddc84; box-shadow: 0 0 0 0 rgb(61 220 132 / 0.7); animation: clock-pulse 1.6s ease-out infinite; }
+@keyframes clock-pulse { 0% { box-shadow: 0 0 0 0 rgb(61 220 132 / 0.7); } 70% { box-shadow: 0 0 0 7px rgb(61 220 132 / 0); } 100% { box-shadow: 0 0 0 0 rgb(61 220 132 / 0); } }
+.world-clock.stopped .clock-dot { border-radius: 1px; width: 8px; height: 10px; background: linear-gradient(90deg, #ffcf5c 0 3px, transparent 3px 5px, #ffcf5c 5px 8px); }
+.world-clock.stopped .clock-open { border-color: #ffcf5c; }
+.world-clock.stopped .clock-state { padding: 1px 7px; border-radius: 999px; background: #ffcf5c; color: #3d2b00; font-size: 11px; font-weight: 700; opacity: 1; text-transform: uppercase; letter-spacing: 0.04em; }
+.world-clock.stopped .clock-open:hover .clock-state, .world-clock.stopped.open .clock-state { background: var(--band); color: #fff; }
 .world-clock.none .clock-open { opacity: 0.6; }
 .world-clock .clock-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 330px; padding: 10px 12px; border-radius: 10px; background: #fff; color: #1d2433; box-shadow: 0 8px 28px rgb(0 0 0 / 0.25); font-weight: 400; }
 .world-clock .clock-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -164,4 +178,22 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .world-clock .clock-run { font-weight: 600; min-width: 90px; }
 .world-clock .clock-set input { font: inherit; font-size: 12px; }
 .world-clock .clock-error { color: #b3261e; font-size: 12px; margin: 4px 0 0; }
-@media (max-width: 1599px) { .world-clock .clock-time, .world-clock .clock-state { display: none; } .world-clock .clock-open { padding: 4px 9px; } }   /* (its face alone unless the band is wide: the line of stops and the chat button keep their room; the time is its hover and its window) */
+@media (max-width: 1599px) { .world-clock .clock-open > svg { display: none; } .world-clock .clock-open { padding: 4px 9px; gap: 5px; } .world-clock.running .clock-state { display: none; } }   /* (narrower: the time and its state stay, the face goes, and a speed is its hover and its window) */
+@media (max-width: 1099px) { .world-clock .clock-state { display: none; } .world-clock .clock-time { font-size: 13px; } }   /* (narrowest: the time, and the dot that pulses or the pause bars) */
+
+/* The line of views: the + after the last tab, the small menu of the tab shown, and the box either opens (admin-shared.js, line). */
+.band .steps.line .line-add { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 0; padding: 0; border-radius: 50%; border: 1px dashed rgb(255 255 255 / 0.6); background: transparent; color: #fff; font-size: 1.15rem; font-weight: 600; line-height: 1; cursor: pointer; }
+.band .steps.line .line-add:hover, .band .steps.line .line-add:focus-visible { background: var(--glass); border-style: solid; outline: none; }
+.band .steps.line .step.here { padding-right: 4px; }
+.band .steps.line .step .step-menu { margin-left: 4px; padding: 0 5px; min-height: 22px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 0.8rem; cursor: pointer; }
+.band .steps.line .step .step-menu:hover, .band .steps.line .step .step-menu:focus-visible { background: rgb(0 0 0 / 0.08); outline: none; }
+.line-pop { position: fixed; z-index: 60; max-width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - 120px); overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45); font-size: 0.88rem; }
+.line-pop h3 { margin: 2px 4px 8px; font-size: 0.92rem; }
+.line-add-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.line-add-list button, .line-view-menu button { width: 100%; display: grid; gap: 2px; text-align: left; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.line-add-list button:hover, .line-add-list button:focus-visible, .line-view-menu button:hover:not(:disabled), .line-view-menu button:focus-visible { border-color: var(--line); background: var(--snow); outline: none; }
+.line-add-list button span { color: var(--ink); }
+.line-add-list button small { color: var(--quiet); }
+.line-view-menu { display: grid; gap: 2px; min-width: 190px; }
+.line-view-menu button:disabled { color: var(--quiet); cursor: default; }
+.line-pop-bad { margin: 8px 4px 2px; color: var(--bad, #b3261e); }

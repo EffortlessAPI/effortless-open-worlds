@@ -833,12 +833,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsClosedWorld", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it."},
       {"name": "CompareValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end."},
       {"name": "CompareOp", "datatype": "string", "type": "raw", "nullable": true, "Description": "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values."},
-      {"name": "CompareToValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "A value property of the individual at the property's other end (minHeight)."}
+      {"name": "CompareToValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "A value property of the individual at the property's other end (minHeight)."},
+      {"name": "NotIn", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)."}
     ],
     "data": [
-      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Reasoning.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null},
-      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null},
-      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null}
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Reasoning.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null}
     ]
   }
 }, languages: [
@@ -112557,4 +112558,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "e8aa49e4e4a386f0" };
+}, stamp: "20102e1394edc6e4" };

@@ -40,11 +40,11 @@ window.townDoor = true;        // the town's own pages stop here when they look 
   let here = inner(asked[3] ? decodeURIComponent(asked[3]) : '', location.search);
   const keepAddress = () => { const to = outer(new URL(here, location.origin).pathname, new URL(here, location.origin).search); if (to && to !== location.pathname + location.search) history.replaceState(null, '', to); };
 
-  // Which visualizer each town was last shown in (owner, 2026-12-19: "It also needs to remember which visualizer is active - per town"), kept in this
-  // browser by the town's name in the address, like the rest of how the screen is laid out: the town's pages say it in the address they are at.
+  // Which view each town was last shown in (owner, 2026-12-19: "It also needs to remember which visualizer is active - per town"), kept in this
+  // browser by the town's name in the address, like the rest of how the screen is laid out: the view's page says it in the address it is at (?stop=<view>).
   const VISUALIZER = () => `towns.visualizer.${at.town}`;
   const remembered = () => { try { return localStorage.getItem(VISUALIZER()); } catch { return null; } };
-  const keepVisualizer = () => { const v = new URL(here, location.origin).searchParams.get('visualizer'); if (v) try { localStorage.setItem(VISUALIZER(), v); } catch { /* a private window: not kept */ } };
+  const keepVisualizer = () => { const u = new URL(here, location.origin), v = /^\/v2\/(index\.html)?$/.test(u.pathname) ? u.searchParams.get('stop') : null; if (v) try { localStorage.setItem(VISUALIZER(), v); } catch { /* a private window: not kept */ } };
   let open;
   try { open = await post('/api/houses/open', { at }); } catch (e) { $('opening').textContent = e.message; setTimeout(() => location.replace('/towns'), 4000); return; }
   at = open.at;
@@ -70,6 +70,10 @@ window.townDoor = true;        // the town's own pages stop here when they look 
         if (pulled.kept.length) say(T('town-open-kept', { number: pulled.kept[pulled.kept.length - 1] }));
       }
       if (e.data?.type === 'town-home') await home();
+      // Another house at its own address (the header's Administration): what was saved here is kept first, as on the way home.
+      if (e.data?.type === 'town-go' && typeof e.data.path === 'string' && /^\/towns\/[^/]+\/v\d+(\/|\?|$)/.test(e.data.path)) {
+        try { await post(`/api/copies/${open.copy}/pull`); } finally { location.href = e.data.path; }
+      }
     } catch (err) { console.error(err); say(err.message); }
   });
   // The engine is held by what its person does, never by the page being open (owner, 2026-12-16): the town tells this page when something was done in

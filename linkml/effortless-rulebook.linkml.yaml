@@ -306,7 +306,7 @@ classes:
         description: Where the town's story is from and why it is free to use, as its town file says it.
         range: string
       WorldType:
-        description: 'The type of this open world, as its world file says it: Town (people and places) or Administration (the platform''s own catalog). Kept so the world goes out as a file of the same type; blank is a Town.'
+        description: 'The type of this open world, as its world file says it: Town (people and places), Administration (the platform''s own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town.'
         range: string
       LiteralQuote:
         description: The quote mark written around a literal value in a fact's wording.
@@ -940,6 +940,9 @@ classes:
         range: string
       CompareToValue:
         description: The value property of what the property links the member to that the member's CompareValue is compared with (minHeight).
+        range: string
+      NotIn:
+        description: 'The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL.'
         range: string
       SwitchField:
         description: 'The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown.'
@@ -2413,7 +2416,7 @@ classes:
         range: integer
         required: true
       WorldType:
-        description: 'The type of the open world the file holds: Town (a town, reasoned over step by step while it is small) or Administration (the platform''s own catalog: visualizers, widgets, stories, engines). A file that says no type is a Town.'
+        description: 'The type of the open world the file holds: Town (a town, reasoned over step by step while it is small), Administration (the platform''s own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town.'
         range: string
         required: true
       Name:

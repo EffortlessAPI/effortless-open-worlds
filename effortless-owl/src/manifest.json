@@ -216,6 +216,7 @@
         "CompareValue": "https://example.org/effortless-towns#compareValue",
         "CompareOp": "https://example.org/effortless-towns#compareOp",
         "CompareToValue": "https://example.org/effortless-towns#compareToValue",
+        "NotIn": "https://example.org/effortless-towns#notIn",
         "SwitchField": "https://example.org/effortless-towns#switchField",
         "Badge": "https://example.org/effortless-towns#badge",
         "PickGroup": "https://example.org/effortless-towns#pickGroup",

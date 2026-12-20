@@ -163,8 +163,8 @@ test('the Railway is a tab of the first stop for a world of type Town', { timeou
   assert.equal(railway.widgets.Reach.roles.reaches, 'canReach', 'the terms are the catalog\'s');
   const page = await openPage('http://127.0.0.1:44041/v2/?stop=street&visualizer=Railway', { timeoutMs: 30000 });
   try {
-    await page.until(`document.querySelector('#visualizer-tabs button[data-visualizer=Railway]')`, 'the Railway tab');
-    assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Railway');
+    await page.until(`document.querySelector('#steps .step[data-view=Railway]')`, 'the Railway tab');
+    assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Railway');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/railway\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.railway?.plan() && d.querySelectorAll('.station').length === 6; })()`, 'the railway in the left frame');
     await page.size(1500, 900);

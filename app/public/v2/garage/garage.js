@@ -9,7 +9,10 @@
 import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
+import { worldBar } from '../street/scene/worldbar.js';
+import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
+import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { garagePlan } from './plan.js';
 
@@ -67,7 +70,7 @@ const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? id;
 function layout() {
   let x = 40;
   const garages = plan.garages.map((g) => {
-    const out = { id: g.id, label: g.label, x0: x };
+    const out = { id: g.id, label: g.label, closed: g.closed, x0: x };
     x += P; out.bench = { x, w: BENCH_W }; x += BENCH_W + P;
     out.bays = g.bays.map((b) => { const r = { id: b, x, w: BAY_W, cx: x + BAY_W / 2 }; x += BAY_W + P; return r; });
     out.office = { x, w: OFFICE_W }; x += OFFICE_W + P;
@@ -223,7 +226,10 @@ function drawGarage(g) {
     mk('rect', { x: x + 14, y: OPEN_TOP + 20, width: w - 82, height: 110, rx: 4, fill: '#ffe7b0', stroke: '#5a3a22', 'stroke-width': 4 }, front);
     for (let k = 0; k < 3; k++) { const cx = x + 38 + k * 34; mk('rect', { x: cx - 10, y: OPEN_TOP + 96, width: 20, height: 18, rx: 3, fill: '#4b6c8f' }, front); mk('rect', { x: cx - 10, y: OPEN_TOP + 80, width: 4, height: 18, fill: '#4b6c8f' }, front); }
     mk('rect', { x: x + w - 50, y: OPEN_TOP + 50, width: 6, height: 36, fill: '#3b3f46' }, front);       // the coffee machine
-    const open = mk('text', { class: 'open-sign', x: x + 14 + (w - 82) / 2, y: OPEN_TOP + 58 }, front); open.textContent = words('garage-open');
+    // (CLOSED, dark, while the world concludes nobody works at the garage: the class the Workshop binds as closed)
+    const open = mk('text', { class: `open-sign${g.closed ? ' closed' : ''}`, x: x + 14 + (w - 82) / 2, y: OPEN_TOP + 58, 'data-sign': g.closed ? 'closed' : 'open' }, front);
+    open.textContent = words(g.closed ? 'garage-closed' : 'garage-open');
+    if (g.closed) mk('title', {}, open).textContent = words('garage-closed-title', { garage: g.label });
     mk('rect', { x: x + w - 58, y: OPEN_TOP + 30, width: 44, height: FLOOR - OPEN_TOP - 30, rx: 3, fill: '#6b4a2b', stroke: '#3e2a17', 'stroke-width': 2 }, front);
     mk('circle', { cx: x + w - 22, cy: FLOOR - 70, r: 3, fill: '#f4c430' }, front);
   }
@@ -383,6 +389,25 @@ function holdCoffee(p) {
   for (const dx of [-1.5, 1.5]) mk('path', { d: `M${dx} -2q-2 -4 0 -7t0 -7`, stroke: '#ffffff', 'stroke-width': 1.3, fill: 'none', 'stroke-linecap': 'round', opacity: 0.8 }, steam);
 }
 
+// A vehicle the world says is brand new sparkles (owner, 2026-12-20: "New cars should sparkle"; "Anna's car 'is brand new' - but it doesn't
+// sparkle"): twinkling stars round it for as long as the world says so (the ParkedVehicle's role brandNew, as the catalog binds it). The page decides
+// nothing: the fact is the world's; this is only how it is drawn.
+function sparkles(t, on) {
+  const had = t.g.querySelector(':scope > .sparkles');
+  if (!on) { had?.remove(); delete t.g.dataset.sparkling; return; }
+  if (had) return;
+  let box;
+  try { box = t.g.getBBox(); } catch { return; }
+  const g = mk('g', { class: 'sparkles', 'aria-hidden': 'true' }, t.g);
+  const star = 'M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z';
+  for (let k = 0; k < 10; k++) {
+    const a = (k / 10) * Math.PI * 2, rx = box.width / 2 + 10, ry = box.height / 2 + 8;
+    const x = box.x + box.width / 2 + Math.cos(a) * rx * (0.75 + (k % 3) * 0.15), y = box.y + box.height / 2 + Math.sin(a) * ry * (0.75 + ((k + 1) % 3) * 0.15);
+    const s = mk('path', { class: 'spark', d: star, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, g);
+    s.style.animationDelay = `${(k % 5) * 0.23}s`;
+  }
+  t.g.dataset.sparkling = 'true';
+}
 function syncThings() {
   const want = new Map();
   for (const v of plan.vehicles) want.set(v.id, { kind: `vehicle:${v.kind}:${v.plate}:${v.problem}`, make: () => makeVehicle(v) });
@@ -397,6 +422,7 @@ function syncThings() {
   }
   for (const m of plan.mechanics) { const t = things.get(m.id); if (t) { holdTool(t, m.tool ? m.toolKind : null); t.working = !!m.repairs; t.under = !!m.repairs && plan.vehicles.find((v) => v.id === m.repairs)?.lift?.by === m.id; } }
   for (const v of plan.vehicles) { const t = things.get(v.id); t.lifted = !!v.lift; t.g.querySelector(':scope > title').textContent = describe(v.id); t.g.parentNode.append(t.g); }
+  for (const v of plan.vehicles) sparkles(things.get(v.id), v.brandNew);
   for (const id of [...plan.mechanics, ...plan.customers].map((q) => q.id)) { const t = things.get(id); if (t) t.g.querySelector(':scope > title').textContent = describe(id); }
 }
 // What a thing's hover says: every fact about it that holds, in the world's words.
@@ -409,27 +435,36 @@ function describe(id) {
 }
 
 // ------------------------------------------------------------------------------------------------ pointing, clicking, dragging
-const Card = cardPopup({ engine, keepOpenOn: '.thing, .unknown', onChanged: () => { look(); tellParent(); } });
+const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
+// The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
+const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
-let hovered = null;
-function point(id) {
-  hovered = id;
+// What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
+// thing's pencil's (../street/scene/pick.js, the same in every visualizer).
+const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (id) => {
   if (!id) return Links.show([], null);
   const lines = linksOf(id);
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o])]);
-}
+} });
+const point = (id) => Pick.point(id);
+const drawn = (id) => things.has(id) || L.bays.has(id) || plan.garages.some((g) => g.id === id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
 function wire(id, t) {
   t.g.addEventListener('pointerenter', () => { if (!drag) point(id); });
-  t.g.addEventListener('pointerleave', () => { if (!drag && hovered === id) point(null); });
+  t.g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
   t.g.addEventListener('pointerdown', (e) => startDrag(id, t, e));
 }
 // The static things (a garage, a bay) are pointed at and opened too.
-svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay'); if (el && hovered !== el.dataset.thing) point(el.dataset.thing); });
+svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay'); if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing); });
 svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay'); if (el && !el.contains(e.relatedTarget)) point(null); });
-svg.addEventListener('click', (e) => { const el = e.target.closest?.('.garage-front, .bay'); if (el && !e.target.closest('.vehicle, .person')) Card.show(el.dataset.thing, el); });
+// (a press on a person or a vehicle is the scene's until it ends, so the click after it is the scene's own: that press picked, or was a drag)
+svg.addEventListener('click', (e) => {
+  if (e.target === svg || e.target.closest?.('.pencil, .vehicle, .person')) return;
+  const el = e.target.closest?.('.garage-front, .bay');
+  if (el) Pick.pick(el.dataset.thing); else if (Pick.picked()) Pick.pick(null);
+});
 
 let drag = null;
 function startDrag(id, t, e) {
@@ -455,7 +490,7 @@ async function endDrag(e) {
   for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
   t.g.classList.remove('dragging');
   drag = null;
-  if (!moved) { if (e.type === 'pointerup') Card.show(id, t.g); return; }
+  if (!moved) { if (e.type === 'pointerup') Pick.pick(id); return; }
   const bay = e.type === 'pointerup' ? (under(e, '[data-bay]')?.dataset.bay ?? null) : null, lot = e.type === 'pointerup' && !bay && !!under(e, '[data-lot]');
   if (bay || lot) { try { await park(id, bay); } catch (err) { console.error(err); say(err.message); } }
 }
@@ -496,7 +531,9 @@ async function look() {
   view = next;
   const p = garagePlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['garage-title']]);
   Card.lookAgain();
-  if (key === seen) return;
+  if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
+  Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
+  notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   seen = key; plan = p;
   $('title').textContent = words('garage-title');
   $('lede').textContent = words('garage-lede');
@@ -505,7 +542,8 @@ async function look() {
   note.hidden = !plan.none;
   note.textContent = plan.none ? words('garage-none', { world: view.world?.Label ?? '', garage: classLabel(plan.terms.garage) }) : '';
   layout(); drawStatic(); syncThings(); carriedList();
-  if (hovered) point(things.has(hovered) || L.bays.has(hovered) || plan.garages.some((g) => g.id === hovered) ? hovered : null);
+  Pick.sync(drawn);
+  pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
@@ -572,7 +610,7 @@ window.garage = {
   plan: () => plan,
   at: (id) => { const t = things.get(id); return t ? { x: t.x, y: t.y, tx: t.tx, ty: t.ty, lift: t.lift ?? 0 } : null; },
   bayAt: (id) => { const b = L?.bays.get(id); return b ? { x: b.x, w: b.w, cx: b.cx } : null; },
-  point,
+  point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   park: (id, bay) => park(id, bay),
 };

@@ -5,10 +5,16 @@ This project follows the Effortless Rulebook (ERB) methodology. Load the
 
 ## The public name is effortless-open-worlds (2026-12-19)
 
-Owner, 2026-12-19: "Don't rename the repository locally or on git - but make a note of it and update the full repo to frame it as that name - not the previous one." The project is **Effortless Open Worlds**: every world is open (facts stated, rules that conclude, views that show them, engines that compute them: TypeScript, Postgres, OWL rules), and a world has a *type*. **Town** is the first type (families, schools, the street), **Administration** the second (the platform's own visualizers, widgets, stories and engines as a world, `towns/administration.town.json`). Two visualizers so far: the Street (`/v2/street/`) and the Board (`/v2/board/`, any world).
+Owner, 2026-12-19: "Don't rename the repository locally or on git - but make a note of it and update the full repo to frame it as that name - not the previous one." The project is **Effortless Open Worlds**: every world is open (facts stated, rules that conclude, views that show them, engines that compute them: TypeScript, Postgres, OWL rules), and a world has a *type*. **Town** is the first type (families, schools, the street), **Administration** the second (the platform's own visualizers, widgets, stories and engines as a world, `towns/administration.town.json`). **Process** the third (2026-12-20: no street, houses or people as such: steps, the skills they need, what leads to what; A Brake Job, `towns/brake-job.town.json`, terms under `.../ns/process#`). A type is declared in four places, held level by `testing/app/namespaces.test.mjs`: `WORLD_TYPES` in `app/lib/townfile.mjs`, `__meta__` `type-namespaces`, a `WorldType` individual of the catalog (with the visualizers that `shows` it and the one it `opensIn`, stop 1's first tab), and the published page under `docs/ns/` (`tools/publish-namespace.py`). The Street and the Board show every type (any facts go through the platform's general visualizers, carried where they cannot be drawn); a visualizer made for one kind of world shows its type. Home's cards say how many are in a world in the words of its type (`PageTexts` `world-in-<type>`). Two visualizers so far: the Street (`/v2/street/`) and the Board (`/v2/board/`, any world).
 
 - **Not renamed, on purpose**: the folder `talismans-towns`, GitHub `EffortlessAPI/talismans-towns`, the database `erb_talismans_towns`, the namespace IRI (`.../ns/towns#`, prefix `towns`), the Loops branch `effortless-loops-talismans-towns`. Paths, links and commands keep working; rename them only when the owner says so (`TOWNS-PLAN.md`, "Still carrying an old name").
-- New text, titles and docs say Effortless Open Worlds. "Town" is the word for a world of type Town, never for the platform.
+- New text, titles and docs say Effortless Open Worlds. "Town" is the word for a world of type Town, never for the platform. On 2026-12-20 the
+  platform's words were renamed (`brand`, `brand-v2`, home's `home-your-towns` "Your worlds", the panel's `town-button` "World v<n>", and every `PageTexts`/`TownTexts` row where "the town" meant any world). **The product a person uses is the Open World
+  Editor** (owner, 2026-12-20: "What we are creating is an Open World Editor. SO we're preparing the worlds, and teaching the platform about the
+  worlds"): the header's `brand` is "Effortless Open World Editor", the pages' titles "Open World Editor: ..."; the project and platform are Effortless
+  Open Worlds, and a person edits worlds. Kept on purpose: her page's words (tab 1's
+  `title`, `intro`, `footer-credit`), the Street's, the big school's and the Town Hall's (a world of type Town), the town file (`.town.json`,
+  "a town file"), the starter town's names, and the rows of pages that are gone (the town model's `ontology-*`, `cases-*`, `owl-*`, `step-4*`).
 
 ## Nothing here names somebody else's town (2026-12-17)
 
@@ -58,7 +64,7 @@ repair shops and some other workflow based thing". A visualizer is an individual
 (`towns/administration.town.json`: `hasPage`, `hosting`, `shows`, `implements`), read by `app/lib/catalog.mjs`; stop 1 has one tab for each.
 
 - **Street** (`/v2/street/`), **Board** (`/v2/board/`, any world as lanes by class; kept for now, the owner: "for now - keep both"),
-  **Garage** (`/v2/garage/`, with Rosa's Garage, `towns/rosas-garage.town.json`) and **Workflow** (`/v2/workflow/`, with A Brake Job,
+  **Garage** (`/v2/garage/`, with Rosa's Garage, `towns/rosas-garage.town.json`) and **Workflow** (`/v2/workflow/`, with A Brake Job, a world of type Process,
   `towns/brake-job.town.json`: no people, no street); the same day three more (owner: "That garage scenario is REALLY fucking cool ... With
   more visualizers, it will just be more and more clear that the facts, the rules, and the visualizers are all working together"):
   **Fair** (`/v2/fair/`, Family Fair: subclass, inverse, symmetric plus a chain, two defined classes a town file brings), **Railway**
@@ -166,7 +172,8 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   At a big school, Empty building. The columns are OWL's (`IntersectionOf`, `OnProperty`, `OnInverse`, `HasValue`,
   `SomeValuesFrom`, `MinCount`, `OnClass`) and two that OWL cannot say: `MinCountFrom` names the setting that holds the
   number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
-  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). Since 2026-12-20 a row
+  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends; of a value property, how many of its
+  values are said: the Fair's No start time). Since 2026-12-20 a row
   may also compare two values across its link (`CompareValue`, `CompareOp` `<` `<=` `>` `>=`, `CompareToValue`: the
   Fair's Too short to ride is `isRiding` with `heightCm` `<` `minHeight`); a blank on either end never makes a member, and
   OWL cannot say it, so it is never written as OWL and a file read back keeps the row (`reasoning.py` `comparable`).
@@ -538,6 +545,13 @@ from his terminal; restart it yourself only for your own checks, and say that it
   after the street. `PostgresEngine.answers()` now shares a reading among the askings that arrive while it runs, for the same rows
   (the workspace's `version`); when it ends nothing is kept. Never turn that into an answer kept between askings.
   `node --test testing/app/postgres-reads-are-shared.test.mjs`.
+- **The Postgres engine writes only the rows that changed** (2026-12-20). `sync` in `lib/engines.mjs` inserts the rows that are new,
+  updates the ones that differ and deletes the ones that are gone, each by the base table's primary key against what the database holds.
+  It emptied and refilled every table on every change until this date, and the town's tables are laid whole after every change, so each
+  change was a whole load of the database and every cache the generated SQL keeps was refilled: 51 s over a world of 1,025 after one
+  parent link was taken away (12 s after this fix, and 7.4-8.2 s with rulebook-to-postgres's fixes of the same day). Never go back to
+  replacing a table whole. `node --test testing/app/postgres-writes-what-changed.test.mjs`; `SCALE_BIG=1` of `testing/scale/scale.test.mjs`
+  holds Postgres to ten seconds at 1,025.
 - **Her page's record summary stands when its subject has left town** (2026-12-13). `recordSummary` (`lib/explainer.mjs`) summarises
   what is stated about the thing `PageTexts` `record-subject` names (Donny). Anybody can leave town now, Donny too; with him gone it
   threw, so tab 1 had nothing to show and the conversation's `describe_town` (which reads that page) answered with an error about
@@ -818,7 +832,7 @@ runtime - so that we can reclaim that whole top computed by section".
   number and how long ago it was saved, who was in town at its windows, what it says, and what changed since the version it was saved from; the last card
   adds a new town from a template (the `Scenarios` rows of `ButtonGroup reset`, until templates are marked versions). The page decides nothing: every figure
   is `GET /api/versions` (`versionsView`: `saysOfSchools` per version, kept by the hash of what the version says; `since`; `engine`; `engines`; `town`).
-  Its words are `towns-*` in `PageTexts`. The logo (the name is **Effortless Town Designer**; "One model, ten forms" is its subtitle) is the way home from the town. **The product is a town designer** (owner, 2026-12-15: "It should be a town designer. That should be the framing throughout the project."): a person designs towns, each design a street of saved houses, opened in their own town designer (the engine). Every word a person reads says so; code keeps its names (copies, `Towns`).
+  Its words are `towns-*` in `PageTexts`. The logo (the name is **Effortless Open World Editor** since 2026-12-20, "One model, any view" its subtitle; it was Effortless Town Designer and "One model, ten forms") is the way home from the town. **The product is a town designer** (owner, 2026-12-15: "It should be a town designer. That should be the framing throughout the project."): a person designs towns, each design a street of saved houses, opened in their own town designer (the engine). Every word a person reads says so; code keeps its names (copies, `Towns`).
 - **A mix** is the rules of one version with the facts of another, laid at once (`takeParts`, `POST /api/versions/mix {rules, facts, engine}`): unsaved, so
   it is the next house once named and saved, and it says what it is a mix of until then. Refused over unsaved changes, as a switch is. Which tables are a
   version's facts and rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables` (the competency questions are with the rules).
@@ -857,8 +871,22 @@ derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the 
   reads the clock: the tables never mark one `Cache` (a write refills a cache; time passing writes nothing).
 - **The Fair is timed by conclusions**: `rideEndsAt`, `secondsLeft`, `rideIsOn` (towns/family-fair.town.json), `StillRiding` and `FinishedRide`.
   A drag states `startedRidingAt` at the world's now; a finished rider steps off with "Rode the Comet"; the page writes nothing when a ride ends.
-- Not yet: the explainer's witness in the browser computes `NOW()` with the browser's clock (a second or so from the look's); a derived value
-  is offered nowhere on the graph's own forms yet (state one and it is refused in words).
+  **BUSY counts who is still riding** (`BusyRide` `OnClass` `StillRiding`, as BigSchool counts Students): a rider whose ride is over, or who never
+  started (the file's own riders), is riding it and is not counted, so the opening Comet is not busy until two are started on it
+  (`fair-heights.test.mjs`). The Fairgoer widget binds `rideIsOn` (the countdown runs while it is true), so it is no carried fact.
+  **A ride that has a length lets nobody on without a start** (owner, 2026-12-20: "The ride should refuse entry if they don't have a start
+  riding time unless the ride has no duration"): `NoStartTime` is `OnATimedRide` (the derived `onATimedRide`, `MAX({{isRiding.rideSeconds}}) > 0`)
+  with `startedRidingAt` `MaxCount` 0 `IsClosedWorld`: a definition may ask a VALUE property how many of its values are said, in the closed world
+  (rulebook-to-ontology `reasoning.py` `_absent`; never OWL). The Midway's role `noStart` turns such a rider away beside the ride under a sign
+  (`fair-no-start`), and a drag onto the ride states the start and lets them on. `node --test testing/app/fair-no-start.test.mjs`.
+- **A card adds a derived value**: Add a property's fifth choice, "worked out by a formula" (the formula and what it gives), is the same
+  `{ op: 'derive' }`; a derived value on a card is a computed chip (its formula on hover, the explainer's mark), never a box, and Add a fact
+  never offers it. What came of a change made in a card is said inside it too (`.card-said`: framed as the card alone, the tray is hidden).
+  `node --test testing/app/card-derived-value.test.mjs`. A refused formula is the tool's words (ontology_to_rulebook.py says a ReasoningError
+  on stderr, exit 1, never a traceback).
+- **The explainer's witness computes at the look's instant**: `GET /api/tables/rows` says `at` (the instant the engine's NOW() was pinned to;
+  null while the clock is stopped) and the page hands it over (`X.setRows(rows, { now: at })`; rulebook-to-explainer-dag gives it to the
+  generated runtime as FORMULA_NOW). `node --test testing/app/witness-clock.test.mjs`.
 - `node --test testing/app/world-clock.test.mjs` (three engines at one clock, stopped, wound, sped; `derive`; the town file; Discuss),
   `testing/app/fair-heights.test.mjs` (the timed ride).
 
@@ -882,6 +910,78 @@ place we were. (including the active tab that we are on)".
 - A new page of the town that is opened at the top of the town (not inside a stop) gets its name in `PAGES` of `town.js`, or it has no address.
 - `node --test testing/app/town-address.test.mjs` (a house, a stop, the versions page, a reload at each, a pasted address, one that names nothing);
   `front.test.mjs` holds the addresses for a town in a copy of its own.
+
+## Administration, and the catalog everyone reads (2026-12-20)
+
+Owner, 2026-12-19/20: "in an admin area within the tool, we need an entire town builder model - which is itself an open world implementation of this whole
+platform"; "where is the admin functionality? I am logged in as an admin but I am not seeing ..."; who an administrator's change to the catalog reaches:
+"Everyone".
+
+- **An admin has an Administration entry** in the header of every town (`#administration`, `admin-shared.js`, shown when `GET /api/frame` says `who.admin`)
+  and at home (`#home-administration`). It is `POST /api/administration` (admins only): the admin's own world of type Administration (The Platform), begun
+  from the built-in one the first time (as `POST /api/towns {from: 'town:<id>'}` begins a town) and the same town after, at its newest house; the answer is
+  its address on the stop whose left side is a visualizer's page, with the visualizer the catalog says that type opens in (`?visualizer=Board`). Inside a
+  town the header asks the page around it to go there (`town-go`, `v2/town.js`, which keeps what was saved first).
+- **The platform's catalog is the newest version an admin SAVED of a world of type Administration** (`people.newestOfType`, `savedCatalog` and
+  `fromCatalog` in `server.js`), read as the town file it is; while no admin has saved one, the built-in world (`catalog.mjs`). `/api/visualizers` and
+  `/api/visualizers/:id` read it. A copy of the site (a member's engine) is handed it with every house it is laid (`POST /api/town` `catalog`; one that
+  cannot be read is handed as its error). A saved catalog that cannot be read is an error naming that world and version, never the built-in one in its
+  place; taking its house away (the bin at home) makes the newest one left the catalog. Not yet: a copy that is already running a house is not handed a
+  catalog saved after that house was opened (it is at the next opening).
+- `node --test testing/app/administration-entry.test.mjs`.
+
+## A visualizer hosted outside the platform (2026-12-20)
+
+Owner, 2026-12-19: "It is ESSENTIAL that the iframe ... NOT LOSE A SINGLE STATE CONNECTION WITH THE REST OF THE PLATFORM". A visualizer of the catalog with
+`hosting external` is shown once it states `hasPage`, a whole http(s) address of another site (`catalog.mjs` refuses anything else; with none it is the
+"cannot show" pane). Its tab frames that page (sandboxed: it cannot navigate the platform's page) with `?platform=<the platform's address>`, and **the stop
+page is its only connection** (`bridge` in `v2/stops.js`; the page's side is `/v2/bridge.js`, which it loads from the platform and which trusts only the
+address it came from): it is handed the same answer as `GET /api/town` when it says hello and after every change the stop sees (a frame's `erb-changed`, the
+header's look: the feed the stop already had), and its edits are ops of `POST /api/town/edit`, which the stop performs and confirms or refuses in the
+platform's words. Only the origin the catalog names is answered, only from its own frame, and only that origin is written to. The example is
+`testing/app/hosted-example/`, served from another site by `node --test testing/app/hosted-visualizer.test.mjs`; `page.frame(origin)` (`browser.mjs`)
+reaches into such a frame.
+
+## One row of views, and any view on any world (2026-12-20)
+
+Owner, 2026-12-20: "can the OWL & SHACL, Postgres, etc all just be 'standard visualizers'?"; the list of tabs is to be "extensible, and itself (potentially)
+part of the world ... click a PLUS after docs ... get a list of visualizers that have not been installed yet"; "every visualizer can be added to any world".
+
+- **Every stop is a visualizer of the catalog**: `Graph`, `OwlAndShacl`, `LinkML`, `OntologyEditor`, `ConceptEditor`, `PostgresTables`, `RulebookEditor`,
+  `Excel`, `Docs` beside the pictures, each with `hasPage`, `hosting`, and the values `reads` (facts, tables, ontology form, concept form, a file),
+  `writes` (facts, a form, an import, nothing) and `hasDescription` (what the + list says). One that is a page of the platform's own `wearsStop` its
+  `Stops` row: the row keeps only what the frame does with that page (`Form`, `FileKind`, `OpensAlone`, `ChipLabel`, `Adds`, and its own words for
+  `stop-file`/`stop-linkml`); its page, name and description are the catalog's. `Stops.EditorPath` and `Number` are no longer read by the line.
+- **A world names its views**: the `__meta__` row `world-views` (a list of visualizer ids, in order), the view part of a saved world (`version-view-meta`,
+  beside `version-view-fields`): saved with a version, taken by a view take, laid with a town (`layViewMeta` in `laytown.mjs`), carried in its file as
+  `views`. It is a `__meta__` row and not a table because every engine is generated from the rulebook's tables: a table needs a build of all of them.
+  A world that names none starts with what the catalog says of its type (`viewsOf` in `catalog.mjs`): the visualizer it `opensIn`, then each it
+  `startsWith` (the Graph and the Ontology), and the + offers what it `offersNext` first (Docs, then Discuss), then every other visualizer (owner,
+  2026-12-20: "a demo can start with one world, and add the [visualizers] themselves"; a world starts with "its domain-specific visualizer and the Graph,
+  and the Ontology view"; "That list would then become part of both the world, but also each specific instance of that world"). A built-in world made
+  for one picture names its own `views` in its file, that picture then Graph and OntologyEditor (Rosa's Garage: Garage; A Brake Job: Workflow; Family
+  Fair: Fair; The Valley Line: Railway; The Corner Kitchen: Kitchen; The Linden Family: FamilyTree; Town Hall: TownHall; The Platform: Board). **The
+  tests' town names the tour's ten views** (`__meta__` in `testing/fixtures/full-town.json`: Street, Graph, OWL and SHACL, LinkML, Ontology, Concepts,
+  Postgres, Rulebook, Excel, Docs), so a test that opens `?stop=owl` finds it; a test of the suggestion lays Bremen, whose file names none. A test that
+  opens another picture installs it first (`{ op: 'view', id, on: true, at: 1 }`): an address naming a view the world does not show says so.
+  `shows` only says which visualizers a type may start with.
+- **The Graph view IS the world's graph** (owner, 2026-12-20): the catalog's `Graph` `hasPage` `/v2/graph.html?frame=graph`, the page beside every
+  view, alone. **Whether the world's graph stands beside a view is its visualizer's say** (owner, 2026-12-20: "The visualizer should be able to choose
+  if it needs the world graph on the right or not ... let's make it a control"): the catalog's value `showsGraphBeside` (none said: true; the Graph
+  says false), read through `GET /api/views` as `graphBeside`; `stops.js` then gives the view the whole width (`body[data-alone]`: no graph frame
+  loaded, no bar, no button to share the page). Never name a visualizer in `stops.js` for it.
+  Her explainer's page (`/index.html?frame=editor`) still answers, and no view shows it any more. **Discuss is a view too** (`/v2/stop-discuss.html`,
+  the conversation), beside the chat button, which stays.
+- **A world has a picture of its own**: a town file's `picture` (a portrait description: `{ "emoji": "🎡" }`, any form `portraits.mjs` draws), held in
+  `__meta__` `world-picture` (a row of `version-view-meta`, so it is saved with a version and goes out in the file again). Home's template cards show it
+  at the top (`picture` of each template in `GET /api/home`); a world that states none shows its type's, the portrait of its `WorldType` individual in
+  the catalog (`typePicture` in `catalog.mjs`; a type with none is an error, never a house in its place). The towns state none (🏘️).
+- **`GET /api/views`** is the world's views and `available` (the catalog's others); **`{ op: 'view', id, on, at? }`** of `POST /api/town/edit` installs,
+  moves or takes one away (a world keeps one). The header's line (`line` in `admin-shared.js`) is ONE row: a tab per view at `/v2/?stop=<view id>`
+  (in a town `/towns/<town>/v<n>/<view id>`), a + after the last, and a small menu on the tab shown (move left, right, remove). Stop 1 has no inner
+  tabs any more. An address of before (`?stop=owl`, `?stop=street&visualizer=Board`) is the view it named, and the address moves to the view's id.
+- `node --test testing/app/world-views.test.mjs` (44131-44135): install, move, remove, Undo, Save and switch, the file, the + list, F5, and every
+  visualizer of the catalog opening with no error on a Town, an Administration and a Process world.
 
 ## One build, run two ways: the front and a town (2026-12-14)
 
@@ -946,10 +1046,15 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   The sign-in tenant is the project's own (`tenantId` in `server/magic-links/magic-links.config.json`): with `STAGE` a published stage's name the door
   emails a code; unset, it is "pick who you are". `./start.sh` on this machine is still the site's own one town; `./start.sh --front` is the front with
   Docker copies.
-- **Build this project with `tools/build.sh`, never a bare `effortless build`** (2026-12-15). A build's last step drops and reloads this machine's
-  database, and the people who joined, their towns and every saved version exist ONLY there. The script copies those three tables out first (with a
-  `pg_dump` of the server's own version: Homebrew's older one refuses, which is how two towns and eight versions were lost that day while the build ran
-  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main. **And there is no building one step**: `effortless build -id <step>` ran EVERY step, the database's reset with it
+- **What exists only in this machine's database is kept by the database step itself** (2026-12-20). A build's last step drops and reloads the
+  database, and the people who joined, their towns, every saved version and the sign-in's signing key (`auth.ml_key`) exist ONLY there.
+  `effortless.json` declares them (ProjectSettings `keepAcrossDatabaseReset`: `app_users,towns,rulebook_versions,auth.ml_key=replace`) and the
+  platform's reset (`erb_project.reset_db`, parent repo) copies them out right before the drop and puts them back right after the load (a `pg_dump` of
+  the server's own version; the copy is kept, its path printed). Until this date `tools/build.sh` copied them before the WHOLE build and put them back
+  after it: a version saved during the build's minutes was lost, and the new key each reset makes signed everybody out. A sign-in lasts 30 days
+  (`sessionHours` 720 in `server/magic-links/magic-links.config.json`, written into the seed's SQL by its `install.mjs`; that script rewrites the
+  whole rulebook and loses number texts, so lay its one changed row in by hand: a bug of the seed's). Build with `tools/build.sh` (it fails when the
+  build could not run). Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main. **And there is no building one step**: `effortless build -id <step>` ran EVERY step, the database's reset with it
   (2026-12-18: a session meant to regenerate two files of `postgres-bootstrap/` that way and wiped this machine's three towns and eight
   saved versions; they were put back from the copy `tools/build.sh` had made ten minutes earlier, `$TMPDIR/towns-saved-<time>.sql`).
   Whatever the change, the only command is `tools/build.sh`; in the town model's folder a bare `effortless build` is safe (that

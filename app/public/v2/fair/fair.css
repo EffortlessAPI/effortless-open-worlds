@@ -51,6 +51,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .height-board .max { font: 900 10px Figtree, system-ui, sans-serif; fill: #b3261e; paint-order: stroke; stroke: #fffdf5; stroke-width: 3px; }
 .turned-sign rect { fill: #b3261e; stroke: #5a0f0b; stroke-width: 2; }
 .turned-sign.tall rect { fill: #7a3fb0; stroke: #3b1460; }
+.turned-sign.no-start rect { fill: #c76a00; stroke: #6b3900; }
 .turned-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.3px; }
 
 /* The timed ride: how long a ride lasts, on the ride (− and + change it), the countdown over a rider, and the moment they step off. */

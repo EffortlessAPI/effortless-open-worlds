@@ -1,17 +1,22 @@
 // Every world's terms have addresses (IRIs) in the namespace of the world's TYPE (2026-12-19): __meta__ type-namespaces says which, laying a world sets
 // model_namespace / model_iri / model_prefix from it (app/lib/laytown.mjs layNamespace), and tools/publish-namespace.py publishes each type's page.
-// A Town keeps towns:, an Administration world is exported as admin:.
+// A Town keeps towns:, an Administration world is exported as admin:, a Process world (2026-12-20: A Brake Job) as process:. A type is declared in four
+// places and they are held level here: WORLD_TYPES (townfile.mjs), type-namespaces, the catalog's WorldType individuals (each with the visualizer it opens
+// in), and the published page of its namespace.
 // Run: node --test testing/app/namespaces.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
+import { townRows, readTownFile, builtInTowns, WORLD_TYPES } from '../../app/lib/townfile.mjs';
+import { visualizersFor } from '../../app/lib/catalog.mjs';
+import { Workspace } from '../../app/lib/workspace.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 
 const TOWNS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
 const ADMIN = 'https://effortlessapi.github.io/effortless-rulebooks/ns/administration#';
+const PROCESS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/process#';
 const REPO = path.resolve(PROJECT, '../..');
 
 const turtleOf = async (port) => {
@@ -19,19 +24,20 @@ const turtleOf = async (port) => {
   if (!res.ok) throw new Error(`GET /api/owl/ontology.ttl: ${(await res.json()).error}`);
   return { text: await res.text(), disposition: res.headers.get('content-disposition') };
 };
-const administration = async (port) => {
+const world = async (port, name) => {
   const hubPath = path.join(tempDir('namespaces-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'administration.town.json'), 'utf8'), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', `${name}.town.json`), 'utf8'), hubPath);
   layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubPath } });
 };
+const administration = (port) => world(port, 'administration');
 
 test('the rulebook says the namespace of each type of world, as data', () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   const row = doc.__meta__.data.find((r) => r.MetaKey === 'type-namespaces');
   assert.ok(row, '__meta__ has the row type-namespaces');
-  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' } });
+  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' } });
   for (const t of doc.TownTemplates.data) assert.ok(JSON.parse(row.JsonValue)[t.WorldType], `${t.TownTemplateId} is of type ${t.WorldType}, which has a namespace`);
 });
 
@@ -73,5 +79,62 @@ test('the published administration page holds the export of the committed world'
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/administration/admin.ttl is not the export: python3 tools/publish-namespace.py');
     const page = fs.readFileSync(path.join(REPO, 'docs', 'ns', 'administration', 'index.html'), 'utf8');
     assert.ok(page.includes(`id="Street"`) && page.includes(`${ADMIN}Street`));
+  } finally { app.stop(); }
+});
+
+test('every type of world is declared in all four places: WORLD_TYPES, type-namespaces, the catalog (with the visualizer it opens in), its published page', () => {
+  const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
+  const namespaces = JSON.parse(doc.__meta__.data.find((r) => r.MetaKey === 'type-namespaces').JsonValue);
+  const catalog = readTownFile(fs.readFileSync(path.join(PROJECT, 'towns', 'administration.town.json'), 'utf8'));
+  const stated = catalog.facts.filter(([, p, o]) => p === 'isA' && o === 'WorldType').map(([s]) => s);
+  assert.deepEqual([...WORLD_TYPES].sort(), Object.keys(namespaces).sort(), 'WORLD_TYPES and type-namespaces name the same types');
+  assert.deepEqual([...WORLD_TYPES].sort(), [...stated].sort(), 'and the catalog states each a WorldType');
+  const ws = new Workspace(committedHub());
+  for (const type of WORLD_TYPES) {
+    const shown = visualizersFor(ws, path.join(PROJECT, 'towns'), type, { file: catalog });
+    assert.ok(shown.some((v) => v.id === 'Board'), `${type}: the Board shows any world`);
+    if (type !== 'Town') {
+      const folder = path.join(REPO, 'docs', new URL(namespaces[type].iri).pathname.replace(/^\/effortless-rulebooks\//, '').replace(/#$/, ''));
+      for (const file of ['index.html', `${namespaces[type].prefix}.ttl`]) assert.ok(fs.existsSync(path.join(folder, file)), `${type}: ${path.relative(REPO, folder)}/${file} is published (python3 tools/publish-namespace.py)`);
+    }
+    assert.ok(doc.PageTexts.data.some((r) => r.PageTextId === `world-in-${type}`), `${type}: home's cards have its words (PageTexts world-in-${type})`);
+  }
+  // The type each built-in world is of has a namespace, and the one it opens in is the visualizer made for it.
+  assert.deepEqual(visualizersFor(ws, path.join(PROJECT, 'towns'), 'Process', { file: catalog }).map((v) => v.id).slice(0, 1), ['Workflow'], 'a Process opens in the Workflow');
+  assert.equal(visualizersFor(ws, path.join(PROJECT, 'towns'), 'Town', { file: catalog })[0].id, 'Street', 'a Town opens in the Street');
+  assert.equal(builtInTowns(ws, path.join(PROJECT, 'towns')).find((t) => t.id === 'brake-job').worldType, 'Process', 'A Brake Job is a world of type Process');
+});
+
+test('a catalog that names a type no visualizer opens it in, or one that does not show it, is refused in words', () => {
+  const ws = new Workspace(committedHub()), dir = path.join(PROJECT, 'towns');
+  const catalog = readTownFile(fs.readFileSync(path.join(dir, 'administration.town.json'), 'utf8'));
+  const without = { ...catalog, facts: catalog.facts.filter(([s, p]) => !(s === 'Process' && p === 'opensIn')) };
+  assert.throws(() => visualizersFor(ws, dir, 'Process', { file: without }), /states 0 visualizers a world of type Process opens in/);
+  const elsewhere = { ...catalog, facts: catalog.facts.map((f) => (f[0] === 'Process' && f[1] === 'opensIn' ? ['Process', 'opensIn', 'Garage'] : f)) };
+  assert.throws(() => visualizersFor(ws, dir, 'Process', { file: elsewhere }), /opens in Garage, which is no visualizer that shows Process/);
+});
+
+test('a Process world (A Brake Job) is exported with every term under the process namespace, and the published page is its export', { timeout: 20 * 60 * 1000 }, async () => {
+  const app = await world(44124, 'brake-job');
+  try {
+    const { text, disposition } = await turtleOf(44124);
+    assert.match(disposition, /filename="process\.ttl"/);
+    assert.ok(text.includes(`@prefix process: <${PROCESS}> .`));
+    assert.doesNotMatch(text, /@prefix (towns|admin):/);
+    assert.match(text, /^process:Step a owl:Class/m);
+    assert.match(text, /^process:leadsTo a owl:ObjectProperty/m);
+    assert.match(text, /^process:Inspect a owl:NamedIndividual ;/m);
+    const subjects = [...text.matchAll(/^(process|admin|towns):(\w+) a /gm)];
+    assert.ok(subjects.length > 20 && subjects.every((m) => m[1] === 'process'), 'no term of the world is written in another namespace');
+    assert.ok(!text.includes(`<${TOWNS}`) && !text.includes(`<${ADMIN}`));
+    const published = path.join(REPO, 'docs', 'ns', 'process', 'process.ttl');
+    assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/process/process.ttl is not the export: python3 tools/publish-namespace.py');
+    const page = fs.readFileSync(path.join(REPO, 'docs', 'ns', 'process', 'index.html'), 'utf8');
+    assert.ok(page.includes('id="Step"') && page.includes(`${PROCESS}Step`));
+    // The terms the catalog's Workflow widgets read are this namespace's.
+    const catalog = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'administration.town.json'), 'utf8'));
+    const terms = catalog.facts.filter(([s, p]) => ['StepCard', 'FlowArrows', 'SkillChips'].includes(s) && ['requiresTerm', 'supportsTerm'].includes(p)).map((f) => f[2]);
+    assert.equal(terms.length, 7);
+    for (const iri of terms) assert.ok(iri.startsWith(PROCESS) && text.includes(`process:${iri.slice(PROCESS.length)} a `), `${iri}: a term of the Process namespace, declared in the export`);
   } finally { app.stop(); }
 });

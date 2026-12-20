@@ -2,7 +2,8 @@
 // shows it off (2026-12-19). Held here: the steps stand left to right in the order "leads to" gives, each with the skills it needs; a tick states the step
 // done through the pages' own edit and the steps after it redraw; a skill picked lights the steps that need it; a step pointed at shows what comes before
 // it, the transitive part concluded by the world's own rules; a click opens the card the Street opens; the page names no term of any world (the catalog
-// binds them); the default town opens and says it has no workflow; and the Workflow is a tab of stop 1 for a world of type Town.
+// binds them); the default town opens and says it has no workflow; and the Workflow is the first tab of stop 1 for a world of type Process (A Brake Job's
+// type since 2026-12-20), and still a tab for a town.
 // Run: node --test testing/app/workflow-visualizer.test.mjs   (ports 44021-44023)
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -109,31 +110,40 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
     await new Promise((r) => setTimeout(r, 400));          // (the cards ease back)
     await page.shot(path.join(SHOTS, 'workflow.png'));
 
-    // A click on a step opens the card the Street opens, for that step.
+    // A click on a step picks it (pick.js, as in every visualizer); its pencil opens the card the Street opens, for that step.
     const test = await page.run(box('.step[data-step="TestDrive"] h3'));
     await page.click(test.x, test.y);
+    await page.until('window.workflow.picked() === "TestDrive" && document.querySelector(\'.step[data-step="TestDrive"]\').classList.contains("picked")', 'Test drive picked');
+    const pen = await page.run(box('.step[data-step="TestDrive"] .pencil-host'));
+    await page.click(pen.x, pen.y);
     await page.until(`(() => { const pop = document.getElementById('card-pop'); const c = pop && !pop.hidden && pop.querySelector('iframe').contentDocument; return c && c.querySelector('#person-pop input.name')?.value === 'Test drive'; })()`, 'the card of Test drive');
     await page.shot(path.join(SHOTS, 'workflow-card.png'));
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); }
 });
 
-test('the Workflow is a tab of stop 1 for a world of type Town, and the Street carries what it cannot draw of A Brake Job', { timeout: 180000 }, async () => {
+test('the Workflow is the first view of a world of type Process, and the Street, once installed, carries what it cannot draw of A Brake Job', { timeout: 180000 }, async () => {
   const { type, visualizers } = await app.api('GET', '/api/visualizers');
-  assert.equal(type, 'Town');
+  assert.equal(type, 'Process');
+  assert.equal(visualizers[0].id, 'Workflow', 'a Process opens in the Workflow');
   const wf = visualizers.find((v) => v.id === 'Workflow');
   assert.deepEqual([wf?.page, wf?.hosting, wf?.canShow], ['/v2/workflow/', 'in-page', true]);
   assert.deepEqual(Object.keys(wf.widgets).sort(), ['FlowArrows', 'LinksOnHover', 'SkillChips', 'StepCard', 'Unknowns']);
-  const page = await openPage('http://127.0.0.1:44021/v2/?stop=street', { timeoutMs: 30000 });
+  // A Brake Job's file names its views (the Workflow, the Graph and the forms); the Street is one + away, and installed here.
+  const { views, available } = await app.api('GET', '/api/views');
+  assert.equal(views[0].id, 'Workflow', 'A Brake Job opens in the Workflow');
+  assert.ok(available.some((v) => v.id === 'Street'), 'the + offers the Street');
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Street', on: true }] });
+  const page = await openPage('http://127.0.0.1:44021/v2/?stop=street&visualizer=Street', { timeoutMs: 30000 });
   const left = (expr) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return ${expr}; })()`;
   try {
-    // The Street first: a world with no person, school or building has everybody in its list of unknowns.
+    // The Street, asked for by the address: a world with no person, school or building has everybody in its list of unknowns.
     await page.until(left('d.querySelectorAll("#unknowns [data-unknown]").length === 10'), 'the ten of A Brake Job as unknowns on the Street');
-    await page.until('document.querySelector("#visualizer-tabs button[data-visualizer=Workflow]")', 'the Workflow tab');
-    await page.run('document.querySelector("#visualizer-tabs button[data-visualizer=Workflow]").click()');
-    await page.until(left('d.querySelectorAll(".step").length === 6'), 'the steps in the left frame');
+    await page.until('document.querySelector("#steps .step[data-view=Workflow]")', 'the Workflow tab');
+    await page.run('document.querySelector("#steps .step[data-view=Workflow]").click()');
+    await page.until(left('d && d.querySelectorAll(".step").length === 6'), 'the steps in the left frame');
     assert.match(await page.run('document.getElementById("stop-editor").src'), /\/v2\/workflow\//);
-    assert.match(await page.run('location.search'), /visualizer=Workflow/);
+    assert.match(await page.run('location.search'), /stop=Workflow/);
     assert.equal(await page.run(left('getComputedStyle(d.querySelector("header h1")).display')), 'none', 'no second heading inside the frame');
     await page.size(1500, 900);
     await new Promise((r) => setTimeout(r, 600));

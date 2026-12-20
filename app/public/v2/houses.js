@@ -29,6 +29,17 @@ window.Houses = function ({ T, esc, texts }) {
   const WALLS = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
   // Four windows; a town of five or more has a fifth, over the door.
   const FOUR = [[40, 92], [164, 92], [40, 136], [164, 136]], FIVE = [[40, 92], [102, 92], [164, 92], [40, 136], [164, 136]];
+  // A saved version of a world, seen from a distance (owner, 2026-12-20: "the ferris wheel instead of the house. Maybe you can list the avatars along
+  // one of the edges or something - but the picture in the middle needs to separate the worlds, and make them easy to identify from a distance"): the
+  // world's own picture, large, in the middle, its version on a plate, and who is in it in a row along the bottom edge. A version that says no picture
+  // is drawn as the house it always was.
+  function worldFace(v) {
+    if (!v.picture) return houseSvg(v);
+    const people = (v.data?.people || []).filter((p) => p.kind !== 'place'), MAX = 7, shown = people.slice(0, people.length > MAX ? MAX - 1 : MAX), more = people.length - shown.length;
+    const face = (who) => `<span class="face" title="${esc(who.label)}">${who.image ? `<img src="${esc(who.image)}" alt="" draggable="false">` : `<b>${esc(who.label.slice(0, 1))}</b>`}</span>`;
+    return `<span class="world-face"><img class="world-big" src="${esc(v.picture)}" alt="" draggable="false">${v.number ? `<span class="world-plate">v${esc(v.number)}</span>` : ''}` +
+      `<span class="world-people">${shown.map(face).join('')}${more ? `<span class="face more" title="${esc(T('towns-more-people', { count: more }))}">+${more}</span>` : ''}</span></span>`;
+  }
   function houseSvg(v, { pending = false, model = false } = {}) {
     const people = (v.data?.people || []).filter((p) => p.kind !== 'place'), WINDOWS = people.length > 4 ? FIVE : FOUR;
     const shown = people.length > WINDOWS.length ? people.slice(0, WINDOWS.length - 1) : people;
@@ -74,10 +85,12 @@ window.Houses = function ({ T, esc, texts }) {
   const whenOf = (v) => (v.savedAt ? ago(v.savedAt) : T('towns-original'));
   // A house's first line: its number and how long ago it was saved (owner's sketch: "[ v2 - saved just now ] [ v1 - saved 10m ago ]").
   const savedLine = (v) => `v${v.number} · ${v.savedAt ? T('towns-saved', { ago: ago(v.savedAt) }) : T('towns-original')}`;
+  // How many are in a world, in the words of its type ("7 in town", "10 in the process": PageTexts world-in-<type>): a world is not always a town.
+  const whoIsIn = (v, n) => { const where = T(`world-in-${v.data.type}`); return n === 0 ? T('towns-people-none', { in: where }) : n === 1 ? T('towns-people-one', { in: where }) : T('towns-people', { count: n, in: where }); };
   // What a house says, in a line each: who and how much, the rules, and what changed since the version it was saved from.
   function saysLines(v) {
     const people = v.data.people.filter((p) => p.kind !== 'place').length;
-    const who = people === 0 ? T('towns-people-none') : people === 1 ? T('towns-people-one') : T('towns-people', { count: people });
+    const who = whoIsIn(v, people);
     const stated = v.data.facts === 1 ? T('towns-facts-one') : T('towns-facts', { stated: v.data.facts });
     const follow = v.data.concluded == null ? '' : v.data.concluded === 1 ? T('towns-follow-one') : T('towns-follow', { count: v.data.concluded });
     const rules = [T('towns-rules', { on: v.rules.on.length, count: v.rules.count }), v.rules.bigSchoolMinSize == null ? '' : T('towns-big', { count: v.rules.bigSchoolMinSize })].filter(Boolean).join(' · ');
@@ -106,7 +119,7 @@ window.Houses = function ({ T, esc, texts }) {
     document.body.classList.toggle('mix-wants-facts', mix.rules !== null && mix.facts === null);
     document.body.classList.toggle('mix-wants-rules', mix.facts !== null && mix.rules === null);
     if (!any) return;
-    const brings = { rules: (v) => T('towns-rules', { on: v.rules.on.length, count: v.rules.count }), facts: (v) => { const n = v.data.people.filter((x) => x.kind !== 'place').length; return `${n === 1 ? T('towns-people-one') : n ? T('towns-people', { count: n }) : T('towns-people-none')}, ${v.data.facts === 1 ? T('towns-facts-one') : T('towns-facts', { stated: v.data.facts })}`; } };
+    const brings = { rules: (v) => T('towns-rules', { on: v.rules.on.length, count: v.rules.count }), facts: (v) => { const n = v.data.people.filter((x) => x.kind !== 'place').length; return `${whoIsIn(v, n)}, ${v.data.facts === 1 ? T('towns-facts-one') : T('towns-facts', { stated: v.data.facts })}`; } };
     const slot = (part, label) => {
       const v = mix[part] === null ? null : find(mix[part]);
       return `<span class="mix-slot${v ? ' filled' : ''}">${ICON[part]}<span class="mix-label">${esc(label)}</span> ${v
@@ -118,5 +131,5 @@ window.Houses = function ({ T, esc, texts }) {
       <span class="mix-actions"><button type="button" class="primary" id="mix-go"${ready ? '' : ' disabled'}>${esc(T('towns-mix-go'))}</button><button type="button" class="linkish" id="mix-clear">${esc(T('towns-mix-clear'))}</button></span>
       <p class="mix-hint">${esc(T('towns-mix-hint'))}</p>`;
   }
-  return { ago, exactly, daysAgo, dayOf, houseSvg, ICON, WALLS, engineSwitch, nameOf, whenOf, savedLine, saysLines, drawMix };
+  return { ago, exactly, daysAgo, dayOf, houseSvg, worldFace, ICON, WALLS, engineSwitch, nameOf, whenOf, savedLine, saysLines, drawMix };
 };

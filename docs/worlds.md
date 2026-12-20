@@ -1,0 +1,97 @@
+# Worlds and visualizers
+
+[Back to the front page](../README.md)
+
+## A world has a type
+
+Every world is open in the same way: it has facts somebody stated, rules that conclude from them, views that show
+them, and engines that compute them. What differs is its **type**, which says what kind of world it is and which
+views it starts with. A type is declared in four places, and `testing/app/namespaces.test.mjs` keeps them level:
+
+- `WORLD_TYPES` in `app/lib/townfile.mjs`;
+- the `__meta__` row `type-namespaces`;
+- a `WorldType` individual of the platform's catalog;
+- its namespace page, which `tools/publish-namespace.py` publishes under `effortlessapi.github.io/effortless-rulebooks/ns/`.
+
+| Type | What it is | Prefix of its terms |
+|---|---|---|
+| **Town** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `towns:` |
+| **Administration** | The platform itself as a world: which visualizers there are, which kinds of world each shows, the widgets and engines. An admin edits it like any other world, and the newest saved version is the catalog every page reads. | `admin:` |
+| **Process** | No street and no people as such: steps, the skills they need, what leads to what. | `process:` |
+
+## The worlds that come with it
+
+Each is one file under [`towns/`](../towns/README.md) and one row of the rulebook's `TownTemplates` table. A new
+world is a file and a row, never code. Built-in worlds are kept to at most ten individuals each, because each one
+is meant to teach a single idea.
+
+| World | Type | What it shows |
+|---|---|---|
+| Bremen Musician Town | Town | The town a new person starts with: four friends in third grade, a family of three generations, a teacher and a bandstand. |
+| St. Petersburg | Town | Tom Sawyer's village (public domain): a guardian who is not a parent, a judge, a boy with no school. |
+| Plainville | Town | Ordinary people, drawn by chance each time. |
+| ASCII Town, Emoji Town | Town | Every face and building drawn as typewriter characters, or as one emoji. Emoji Town's bakery is a kind of thing the platform does not model, so it is carried. |
+| Transitive Town | Town | Five generations with only the parent links stated: every ancestor is concluded. |
+| The Linden Family | Town | Four generations with a few links stated from either end: the family tree is concluded. |
+| Rosa's Garage | Town | Two bays, two cars, their owners: who waits by which bay is a chain of two links, concluded. |
+| Family Fair | Town | Rides and stalls. Who is too short to ride, who is still riding, and when a ride ends are all concluded from formulas over the world's clock. |
+| The Valley Line | Town | Six stations and five pieces of track, each stated once: where a train can get is a transitive reach over symmetric track. |
+| The Corner Kitchen | Town | Dishes, ingredients and suppliers: three chains, one over another. |
+| Town Hall | Town | An election day: wards, a council, a sidewalk rule that takes effect at three. |
+| A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
+| The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
+
+A world of somebody else's (a film's, a show's) is a file outside this repository. It can be dropped on the home
+page like any other file. `node --test testing/app/no-borrowed-names.test.mjs` reads every tracked file to keep
+such names out.
+
+## A visualizer is a row of the catalog
+
+The twenty visualizers are individuals of class Visualizer in the Administration world. Each one states:
+
+- its page and where it is hosted (in the platform, or on another site);
+- what it reads (the facts, the tables, a form, a file);
+- what it writes (the facts, a form, an import, or nothing);
+- which types of world it shows.
+
+A world names its own row of views (the `__meta__` row `world-views`, which is saved with each version and travels
+in the world's file). The **+** after the last tab offers every view the world does not show yet. Any view can be
+added to any world. A view that cannot draw something lists it beside the picture as carried.
+
+**Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
+Railway, Kitchen, Family tree, Town hall, and one example hosted on another site.
+
+**Standard views, on every world:** Graph, OWL and SHACL, LinkML, the Ontology editor, the Concept editor, the
+Postgres tables, the rulebook editor, Excel, Docs and Discuss.
+
+Every picture reads one call, `GET /api/town`, which returns what holds, stated or concluded, and by which kind of
+rule. A picture changes the world with `POST /api/town/edit`, as an operation such as "state this fact". The terms
+a picture draws are bound in the catalog and never typed into its drawing code. A picture works nothing out about
+the facts: the Garage's customer waits by a bay because a rule concludes it, not because the page decided it.
+
+**A visualizer hosted elsewhere** runs in a sandboxed frame. Its only connection to the platform is the view's
+page (`v2/bridge.js`): it is handed the same answer as `GET /api/town` after every change, and its edits are the
+same operations, which the platform applies or refuses. `testing/app/hosted-visualizer.test.mjs` serves one from
+another site.
+
+## Values worked out by a formula, and the world's clock
+
+A property can be **derived**. It has a formula in the ontology's own names (`{{heightCm}}`,
+`SUM({{isRiding.rideSeconds}})`, `NOW()`). The platform writes that formula into the tables, so every engine
+computes it. Nobody can state a derived value, and a formula the platform cannot compute is refused by name.
+
+`NOW()` is the **world's own clock**, never the wall clock. The clock is four settings of the world:
+
+- the instant it shows;
+- when that instant was set;
+- whether it is running;
+- how fast it runs.
+
+Each engine is pinned to the same instant for each look. `testing/app/world-clock.test.mjs` holds the three
+engines to one clock, stopped, wound and sped up.
+
+## Discuss
+
+Discuss is a conversation that changes the world: say what should change in plain words, and a language model
+does it. Each of its tools is an operation the pages already use, so whatever it does is undone and saved like
+any other change. It needs `ANTHROPIC_API_KEY` in the app's environment.

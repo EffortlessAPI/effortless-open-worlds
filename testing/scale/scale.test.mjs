@@ -22,7 +22,26 @@
 // memo_closures): 9, 65 and 129 pass at ten seconds; at 257 a change takes 0.4 s, TypeScript answers at once, Postgres in 5.2 s and the OWL
 // rules in 10.1 s, a tenth over. That last tenth, and the next size up, are what is left.
 //
+// The OWL rules at a thousand (2026-12-20; owner: "If it doesn't scale, we fail!!!"). A world of 1,025 individuals has 65,792 ancestor rows,
+// and the rules took 13.1 s to compute its tables (16 s through the app). The runner both conformance and the app use
+// (execution-substrates/owl/take-test.py) now hashes the joins of a count (a key Oxigraph knows is bound), reads a row's own values row by row
+// (LATERAL), counts the children of a row from the child's class, runs the rules of one order on threads, and reads back only the computed
+// cells; live_substrates.py turns the collector off and leaves the store to the operating system. The same tables: 6.1 s, every one of their
+// 1,073,593 computed cells what TypeScript computes. SCALE_BIG=1 holds that: the world of 1,025, TypeScript and the OWL rules each within ten
+// seconds of a change, and the OWL rules' tables the same as TypeScript's cell for cell (POST /api/tables/conformance, the harness's own rule:
+// Postgres is compared there too).
+//
+// Postgres at a thousand (2026-12-20). Through the app it answered the world of 1,025 in 51 s after a change: the engine's mirror emptied
+// every base table and filled it again on every change (the town's tables are laid whole after each one), so every change was a whole load
+// of the database and every cache the generated SQL keeps was emptied and refilled. The mirror now writes only the rows that differ
+// (lib/engines.mjs sync; testing/app/postgres-writes-what-changed.test.mjs), and rulebook-to-postgres refills only what they reach: 12 s.
+// Then two causes in the generated SQL (rulebook-to-postgres, MemoTwoKeyScanTests and MemoCacheAttributeTests): a cache matched on two
+// keys (the ancestor closure's from and to) was narrowed by a scan the planner ran as a nested loop, 33 million comparisons, because the
+// table of touched keys has no statistics (2.4 s of a write, now 1.1 s); and a cached field's function looked at its cache twice per call,
+// a million calls in a full read (4.9 s, now 3.0 s). After both: 8.1 s after a change. SCALE_BIG holds Postgres to the limit as well.
+//
 // Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 and SCALE_SECONDS=10 are the defaults)
+//      SCALE_BIG=1 node --test testing/scale/scale.test.mjs   (the world of 1,025; a few minutes)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -32,10 +51,12 @@ import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { world } from './world.mjs';
 
-const SIZES = (process.env.SCALE_SIZES || '9,65,129,257').split(',').map(Number);
+const BIG = process.env.SCALE_BIG === '1';
+const SIZES = (process.env.SCALE_SIZES || (BIG ? '1025' : '9,65,129,257')).split(',').map(Number);
 const SECONDS = Number(process.env.SCALE_SECONDS || 10);
 const ENGINES = ['typescript', 'postgres', 'owl'];
-const PORT = 43905;
+const HELD = ENGINES;     // the engines held to SECONDS
+const PORT = Number(process.env.SCALE_PORT || 43905);
 
 const factKey = (f) => (f.property ? `${f.property}|${f.subject}|${f.object}` : `isA|${f.individual}|${f.class}`);
 const summary = (t) => ({
@@ -90,7 +111,7 @@ for (const n of SIZES) {
       for (const engine of ENGINES) {
         const { town, s } = await ask(engine);
         t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${town.links.length} links, ${town.classes.length} classes, ${town.totals.CountOfConclusions} conclusions`);
-        assert.ok(s <= SECONDS, `${engine} took ${s.toFixed(1)} s over a world of ${n}`);
+        if (HELD.includes(engine)) assert.ok(s <= SECONDS, `${engine} took ${s.toFixed(1)} s over a world of ${n}`);
         // The message: every conclusion is somewhere the explainer can open.
         const lost = [...town.links, ...town.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
         assert.deepEqual(lost.map(factKey).slice(0, 5), [], `${engine}: conclusions with nowhere to explain them from`);
@@ -103,6 +124,16 @@ for (const n of SIZES) {
         assert.ok(!ancestors.includes(child), `and no longer of ${child}, whose parent link was taken away`);
       }
       for (const engine of ENGINES.slice(1)) assert.deepEqual(said[engine], said.typescript, `${engine} says what TypeScript says`);
+
+      // At the size the OWL rules were made to reach, their tables are TypeScript's cell for cell, by the conformance harness's own rule.
+      if (BIG) {
+        const compared = await (await fetch(`http://127.0.0.1:${PORT}/api/tables/conformance`, { method: 'POST', headers: { 'X-ERB-Backend': 'typescript' } })).json();
+        assert.ok(!compared.error, compared.error);
+        assert.ok(['typescript', 'owl'].every((id) => compared.engines.some((e) => e.id === id)), `TypeScript and the OWL rules are both compared (left out: ${JSON.stringify(compared.skipped)})`);
+        t.diagnostic(`${compared.cells} cells compared on ${compared.engines.map((e) => e.id).join(', ')}, ${compared.differingCount} differing`);
+        assert.ok(compared.cells > 1000000, `${compared.cells} cells compared`);
+        assert.deepEqual([compared.differingCount, compared.missingRowCount], [0, 0], `no cell differs between the engines: ${JSON.stringify(compared.differing.slice(0, 5))}`);
+      }
     } finally { app.stop(); }
   });
 }

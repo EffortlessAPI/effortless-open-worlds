@@ -8,7 +8,8 @@ A town is one JSON file, `<id>.town.json`: who and what is in it, the facts in t
 rules are on, its settings, and its portraits as descriptions (an emoji, a few typewriter characters, the parts of
 a face). It holds no rule of its own. [towns/README.md](../towns/README.md) is the format.
 
-Six towns come with the platform, listed by the rulebook's `TownTemplates` table:
+These towns come with the platform, listed by the rulebook's `TownTemplates` table, beside the worlds of other kinds
+(a garage, a fair, a railway, a process) that [Worlds and visualizers](worlds.md) lists:
 
 | Town | What it is |
 |---|---|
@@ -42,7 +43,7 @@ A version is the whole town at that moment: its people, its facts, which kinds o
 its settings, what the street draws. Nothing that belongs to the town is kept in the browser.
 
 - **Undo and Redo** go change by change, back to the last saved version.
-- **Opening a house** opens that version in the designer: the ten stops, on exactly those rows.
+- **Opening a house** opens that version in the editor: the world's views, on exactly those rows.
 - **The engine** (Postgres, TypeScript or the OWL rules) is remembered per version.
 
 ## One version's facts on another version's rules

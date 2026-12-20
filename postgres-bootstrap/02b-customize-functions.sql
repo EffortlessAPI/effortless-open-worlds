@@ -143,7 +143,7 @@ BEGIN
     u.extra
     || jsonb_build_object('iss', 'effortless-magic-links', 'sub', u.user_key, 'email', u.email,
                           'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1],
-                          'iat', now_s, 'exp', now_s + 28800)
+                          'iat', now_s, 'exp', now_s + 2592000)
     || CASE WHEN p_simulated THEN '{"simulated": true}'::jsonb ELSE '{}'::jsonb END);
 END $f$;
 REVOKE EXECUTE ON FUNCTION auth.ml_issue(text, boolean) FROM PUBLIC;

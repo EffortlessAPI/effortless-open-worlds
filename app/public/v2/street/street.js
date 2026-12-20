@@ -12,6 +12,7 @@ import { cardPopup } from './scene/card.js';
 import { pencil } from './scene/pencil.js';
 import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
+import { notesInto } from './widgets/notes.js';
 // Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
 // A catalog that does not answer is an error, never a street with words of its own.
 const BINDINGS = await (async () => {
@@ -415,20 +416,27 @@ const termOf = (widget, role) => {
   }
 
 
+  // What the street shows, in words, under it: the shared notes (widgets/notes.js), with the street's own two sections.
   function notes() {
     Unknowns.list();
     const name = (id) => plan.people.find((p) => p.id === id).label;
-    $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b>${h.address ? `<span class="tag">${esc(h.address)}</span>` : ''}<small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
-      || '<li>Nobody lives on this street yet.</li>';
     // Every school and building, with how many go there: a school by its students (and whether it sends a bus), a place somebody
     // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.
     const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
     const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
-    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${!plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty'}">${!plan.toSchool ? 'nobody goes' : !s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot'}</span>
-      <small>${!plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
-      + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
-      + plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => `<li><b>${esc(p.label)}</b><span class="tag">${esc(p.types.join(', '))}</span><small>A ${esc(p.types.join(' and a '))}, drawn as a building: the town says it is one.</small></li>`).join('')
-      || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
+    notesInto(document.querySelector('main'), lastView, { words, sections: [
+      { title: 'Who lives where', id: 'lives', empty: 'Nobody lives on this street yet.',
+        lines: plan.households.map((h) => ({ label: h.label, lights: h.members, tag: h.address || null, said: h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ') })) },
+      { title: 'Schools and buildings', id: 'schools', empty: 'There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.',
+        lines: [
+          ...plan.schools.map((s) => ({ label: s.label, lights: s.students,
+            tag: !plan.toSchool ? 'nobody goes' : !s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot', tagClass: !plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty',
+            said: !plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.'
+              : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}` })),
+          ...plan.unknown.map((p) => ({ label: p.label, lights: p.students, tag: 'building', said: `${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.` })),
+          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: `A ${esc(p.types.join(' and a '))}, drawn as a building: the town says it is one.` })),
+        ] },
+    ] });
   }
 
   function frame(now) {
@@ -730,13 +738,15 @@ const termOf = (widget, role) => {
   const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
   // -- the plus: the portraits nobody wears yet. A click adds that one to the town and the list goes; with nothing known about them yet they wait in the list of
   // unknowns. Its foot: everyone leaves town, asked twice (Undo brings them back).
-  let joinOpen = false, leaveArmed = false;
+  // After the portraits, a + adds somebody (something) new by a name typed there (Tools.newOp).
+  let joinOpen = false, leaveArmed = false, newName = null, elsewhere = null;      // (elsewhere: the other worlds' portraits, once asked for)
   function renderJoin() {
     const open = $('street-join'), box = $('street-join-pop');
     if (!lastView?.portraits || !lastView.texts) { open.hidden = true; box.hidden = true; return; }
+    if (joinOpen && document.activeElement?.id === 'street-join-new-name') return;       // (a name being typed is not drawn over)
     const waiting = Tools.waiting(lastView), here = lastView.individuals.length;
-    open.hidden = !waiting.length && !here;
-    if (open.hidden) joinOpen = false;
+    open.hidden = false;
+    if (!joinOpen) { newName = null; elsewhere = null; }
     if (!joinOpen || !here) leaveArmed = false;
     open.title = `${words('join-title')} (${waiting.length})`;
     open.setAttribute('aria-label', open.title); open.setAttribute('aria-expanded', String(joinOpen));
@@ -745,7 +755,11 @@ const termOf = (widget, role) => {
     const foot = !here ? '' : leaveArmed
       ? `<div class="join-foot armed"><span>${esc(words('leave-all-confirm', { count: here }))}</span><button type="button" class="danger" data-leave-yes>${esc(words('leave-all-yes'))}</button><button type="button" data-leave-no>${esc(words('leave-all-cancel'))}</button></div>`
       : `<div class="join-foot"><button type="button" class="linkish" data-leave-all title="${esc(words('leave-all-title'))}">${esc(words('leave-all'))}</button></div>`;
-    put(box, `<h3>${esc(words(waiting.length ? 'join-title' : 'join-none'))}</h3>` + (waiting.length ? `<div class="join-grid">${waiting.map((w) => `<button type="button" class="join-item" data-join="${esc(w.id)}" title="${esc(words('join-add', { name: w.label }))}">${w.image ? `<img src="${esc(w.image)}" alt="">` : '<span class="join-blank"></span>'}<span>${esc(w.label)}</span></button>`).join('')}</div>` : '') + foot);
+    put(box, `<h3>${esc(words(waiting.length ? 'join-title' : 'join-none'))}</h3>` + `<div class="join-grid">${waiting.map((w) => `<button type="button" class="join-item" data-join="${esc(w.id)}" title="${esc(words('join-add', { name: w.label }))}">${w.image ? `<img src="${esc(w.image)}" alt="">` : '<span class="join-blank"></span>'}<span>${esc(w.label)}</span></button>`).join('')}` +
+      `<button type="button" class="join-item join-new" data-join-new title="${esc(words('join-new-title'))}"><span class="join-blank join-plus">+</span><span>${esc(words('join-new'))}</span></button>` +
+      `<button type="button" class="join-item join-new" data-join-elsewhere aria-expanded="${elsewhere !== null}" title="${esc(words('join-elsewhere-title'))}"><span class="join-blank join-plus">+</span><span>${esc(words('join-elsewhere'))}</span></button></div>` +
+      (elsewhere === null ? '' : `<div class="join-elsewhere">${elsewhere === 'loading' ? '…' : Tools.otherWorldsHtml(elsewhere, words, esc, 'data-join-from')}</div>`) +
+      (newName === null ? '' : `<form class="join-new-form" data-join-new-form><input id="street-join-new-name" autocomplete="off" placeholder="${esc(words('join-new-name'))}" value="${esc(newName)}"><button type="submit" title="${esc(words('join-new-title'))}">✓</button></form>`) + foot);
   }
   const join = (portraitId) => act([Tools.joinOp(portraitId)]);
   const everyoneLeaves = () => act(Tools.leaveOps(lastView));
@@ -755,9 +769,24 @@ const termOf = (widget, role) => {
     if (t.closest('[data-leave-all]')) { leaveArmed = true; return renderJoin(); }
     if (t.closest('[data-leave-no]')) { leaveArmed = false; return renderJoin(); }
     if (t.closest('[data-leave-yes]')) { joinOpen = false; leaveArmed = false; renderJoin(); return everyoneLeaves(); }
+    if (t.closest('[data-join-new]')) { newName = newName === null ? '' : null; renderJoin(); $('street-join-new-name')?.focus(); return undefined; }
+    if (t.closest('[data-join-elsewhere]')) {
+      if (elsewhere !== null) { elsewhere = null; return renderJoin(); }
+      elsewhere = 'loading'; renderJoin();
+      return fetch('/api/portraits/other-worlds', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} }).then((r) => r.json().then((b) => { if (!r.ok) throw new Error(b.error || `answered ${r.status}`); return b; }))
+        .then((b) => { if (elsewhere === 'loading') { elsewhere = b.worlds; renderJoin(); } }).catch((e) => { elsewhere = null; say(e.message); renderJoin(); });
+    }
+    const from = t.closest('[data-join-from]');
+    if (from) { joinOpen = false; elsewhere = null; renderJoin(); return act([Tools.fromOp(from.dataset.joinFrom)]); }
     const item = t.closest('[data-join]');
     if (item) { joinOpen = false; renderJoin(); return join(item.dataset.join); }
     return undefined;
+  });
+  $('street-join-pop').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const op = Tools.newOp($('street-join-new-name')?.value);
+    joinOpen = false; newName = null; renderJoin();
+    return op.label ? act([op]) : undefined;
   });
   // -- what is stated, what follows, what is defined: three counts beside the town's name, each opening its list. A line pointed at is drawn on the street (the
   // link between its two ends, as the graph draws it; everybody else steps back), and a click keeps it drawn until it is clicked again. A stated line has an x
@@ -777,20 +806,9 @@ const termOf = (widget, role) => {
     Links.show(chosen.filter((f) => f.kind === 'link').map((f) => ({ s: f.subject, o: f.object, words: f.words, state: f.list === 'stated' ? 'stated' : 'concluded' })),
       chosen.length ? [...new Set(chosen.flatMap((f) => (f.kind === 'link' ? [f.subject, f.object] : [f.subject])))] : null);
   }
-  // A small trash can takes a stated fact back at once (no question asked: Undo brings it back), and the form at the foot of the list states a new link between two
-  // individuals: who, how, whom. The kinds of link are the ones the town offers (Tools.linkable), never a list typed here.
-  const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const addDraft = { s: '', p: '', o: '' };
-  function addFactForm() {
-    const kinds = Tools.linkable(lastView), people = lastView.individuals;
-    if (!kinds.length || people.length < 2) return '';
-    const pick = (key, list, label) => `<select data-add="${key}" aria-label="${esc(words(label))}">${list.map(([v, l]) => `<option value="${esc(v)}"${addDraft[key] === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-    const who = people.map((i) => [i.id, i.label]);
-    if (!who.some(([v]) => v === addDraft.s)) addDraft.s = who[0][0];
-    if (!who.some(([v]) => v === addDraft.o)) addDraft.o = who[Math.min(1, who.length - 1)][0];
-    if (!kinds.some((k) => k.id === addDraft.p)) addDraft.p = kinds[0].id;
-    return `<form class="add-fact" data-add-fact><b>${esc(words('fact-add-title'))}</b><span class="add-row">${pick('s', who, 'fact-add-who')}${pick('p', kinds.map((k) => [k.id, k.label]), 'fact-add-link')}${pick('o', who, 'fact-add-whom')}<button type="submit" class="add-go" title="${esc(words('fact-add-go'))}" aria-label="${esc(words('fact-add-go'))}">+</button></span></form>`;
-  }
+  // A small trash can takes a stated fact back at once (no question asked: Undo brings it back), and a + beside the list's name states one more: the one popup
+  // that states a fact anywhere (v2/fact-pop.js), about whoever is picked on the street (or, nobody picked, about whoever the popup is told).
+  const TRASH = Tools.TRASH;
   function renderFacts() {
     const bar = $('town-facts'), box = $('facts-pop');
     if (!lastView?.texts || !Array.isArray(lastView.links)) { bar.hidden = true; box.hidden = true; return; }
@@ -812,10 +830,11 @@ const termOf = (widget, role) => {
       const by = (f) => (kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
-      put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
+      const plus = kind === 'stated' ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';
+      put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${plus}${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
         (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
           `${kind === 'stated' ? `<button type="button" class="trash" data-unstate="${esc(f.key)}" title="${esc(words('fact-trash'))}" aria-label="${esc(words('fact-trash'))}">${TRASH}</button>` : ''}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
-          : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : '') + (kind === 'stated' ? addFactForm() : ''));
+          : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
     }
     drawFacts();
   }
@@ -832,14 +851,10 @@ const termOf = (widget, role) => {
     if (!near($('facts-pop')) && !near($('town-facts'))) { factsOpen = null; factsByHover = false; hoverFact = null; renderFacts(); }
   });
   $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
-  $('facts-pop').addEventListener('change', (e) => { const k = e.target.closest?.('[data-add]')?.dataset.add; if (k) addDraft[k] = e.target.value; });
-  $('facts-pop').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!addDraft.s || !addDraft.p || !addDraft.o || addDraft.s === addDraft.o) return undefined;
-    return act([{ op: 'state', subject: addDraft.s, property: addDraft.p, object: addDraft.o }]);
-  });
   $('facts-pop').addEventListener('click', (e) => {
     if (e.target.closest('[data-facts-close]')) { factsOpen = null; factsByHover = false; hoverFact = null; return renderFacts(); }
+    const plus = e.target.closest('[data-stated-plus]');
+    if (plus) { factsByHover = false; window.FactPop.open({ anchor: plus, view: lastView, words, edit: (ops) => postEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }); return undefined; }
     const rc = e.target.closest('[data-rule-filter]');
     if (rc) { const id = rc.dataset.ruleFilter; if (ruleFilter.has(id)) ruleFilter.delete(id); else ruleFilter.add(id); return renderFacts(); }
     const un = e.target.closest('[data-unstate]');
@@ -976,13 +991,13 @@ const termOf = (widget, role) => {
     redraw() { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },
     related: () => (Links.lines().length ? Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
-  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), standing in the row of houses as one more house; the stop's page then
-  // draws no line of its own above the sides. A stop's row that does not name this page is an error to be seen, never a title made up here.
+  // Framed as a view of the world, its words are the view's (its place in the world's line of views, its name and what it is: GET /api/views), standing in the row
+  // of houses as one more house; the stop's page then draws no line of its own above the sides. No view of this page is an error to be seen, never a title made up here.
   if (document.documentElement.classList.contains('in-frame')) {
-    fetch('/api/stops').then((r) => { if (!r.ok) throw new Error(`GET /api/stops answered ${r.status}`); return r.json(); }).then(({ stops }) => {
-      const me = stops.find((st) => st.EditorPath.split('?')[0] === location.pathname);
-      if (!me) throw new Error(`No stop shows ${location.pathname}`);
-      stopWords = { title: `${me.Number} ${me.Label}`, text: me.Shows };
+    fetch('/api/views').then((r) => { if (!r.ok) throw new Error(`GET /api/views answered ${r.status}`); return r.json(); }).then(({ views }) => {
+      const i = views.findIndex((v) => v.page && new URL(v.page, location.origin).pathname === location.pathname);
+      if (i < 0) throw new Error(`No view of this world shows ${location.pathname}`);
+      stopWords = { title: `${i + 1} ${views[i].label}`, text: views[i].description ?? '' };
       frameElement?.closest('.stop-pane')?.classList.add('own-label');
       if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); }       // the row has one more place now
     }).catch((e) => { console.error(e); say(e.message); });

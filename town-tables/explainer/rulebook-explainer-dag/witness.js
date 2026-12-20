@@ -44,6 +44,9 @@
 
   let config = { typescript: null, basePath: null };
   let hostRows = null;          // { Table: [row, ...] } from setRows(); null = the rulebook's own rows
+  // What the generated runtime finds as process.env: FORMULA_NOW is the instant the host's rows were computed at (setRows(tables,
+  // { now })), so NOW() and TODAY() here are the host's engines' own; unset, the browser's clock.
+  const hostEnv = {};
   let state = "idle";           // idle | loading | ready | error
   let error = null;
   let pending = null;
@@ -97,8 +100,9 @@
     const modules = {};
     // The runtime was written for Node and asks `process.env.FORMULA_NOW` for a fixed
     // "now" (the conformance runs set one). A browser has no `process`: without this,
-    // every NOW() / TODAY() failed with "process is not defined". None set = the real now.
-    const nodeProcess = { env: {}, stderr: { write() {} }, exit() { throw new Error("the generated runtime asked to exit"); } };
+    // every NOW() / TODAY() failed with "process is not defined". The host's instant
+    // (setRows(tables, { now })) is FORMULA_NOW; none handed over = the real now.
+    const nodeProcess = { env: hostEnv, stderr: { write() {} }, exit() { throw new Error("the generated runtime asked to exit"); } };
     const stub = (what) => new Proxy({}, { get: (_t, prop) => () => { throw new Error(`${what}.${String(prop)} is not available in the browser`); } });
     const load = (name) => {
       if (modules[name]) return modules[name];
@@ -244,8 +248,12 @@
   // Rows from the host (an app's live rows) in place of the rulebook's own:
   // { Table: [row, ...] }, keys as the rulebook or the database spells them.
   // Tables left out keep the rulebook's rows. null goes back to the rulebook's.
-  function setRows(tables) {
+  // options.now: the instant (ISO-8601) the host computed those rows at; NOW() and
+  // TODAY() are computed at it, so the witness says what the host's engines said.
+  function setRows(tables, options) {
     hostRows = tables || null;
+    const now = options && options.now;
+    if (now) hostEnv.FORMULA_NOW = String(now); else delete hostEnv.FORMULA_NOW;
     data = null;
     if (state === "ready" || state === "error") { state = "idle"; error = null; }
   }

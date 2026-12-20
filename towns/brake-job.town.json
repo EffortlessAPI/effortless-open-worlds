@@ -1,6 +1,6 @@
 {
   "format": "effortless-town/1",
-  "type": "Town",
+  "type": "Process",
   "id": "brake-job",
   "name": "A Brake Job",
   "description": "No street and no houses: the six steps of one brake job, from the car coming in to the invoice, which step leads to which, and the skills each step needs. Two steps are done; tick the next one off and the work moves along.",
@@ -276,6 +276,27 @@
     "comesBefore": true,
     "needsSkill": true,
     "isDone": true,
-    "takesMinutes": true
+    "takesMinutes": true,
+    "isParentOf": false,
+    "isChildOf": false,
+    "isSpouseOf": false,
+    "isFriendOf": false,
+    "attends": false,
+    "hasGradeLevel": false,
+    "hasAddress": false,
+    "isSiblingOf": false
+  },
+  "settings": {
+    "BigSchoolIsOn": false,
+    "BigSchoolStudentIsOn": false,
+    "EmptyBuildingIsOn": false
+  },
+  "views": [
+    "Workflow",
+    "Graph",
+    "OntologyEditor"
+  ],
+  "picture": {
+    "emoji": "🧭"
   }
 }

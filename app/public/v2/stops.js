@@ -1,30 +1,96 @@
-// One stop of the line (/v2/, v2/index.html). The stops, their order, their words, the page each shows on the left and the
-// file each has are rows of the rulebook's Stops table (GET /api/stops). This page decides nothing about the
-// town: it puts the stop's own editor in the left frame and the town's graph in the right one, and passes on what
-// either says. A page in a frame says when it changed the rows (admin-shared.js, FRAME); the page beside it is
-// told to look at once, so a change on one side is on the other.
+// One view of the world (/v2/?stop=<view id>, v2/index.html; owner, 2026-12-20: "can the OWL & SHACL, Postgres, etc all just be 'standard
+// visualizers'?"). The views, their order, what each is and the page each shows on the left are the world's own list and the platform's catalog
+// (GET /api/views: catalog.mjs viewsOf); a view that is one of the platform's own pages wears its Stops row (its form, its file buttons, which side opens
+// alone, what can be added there). This page decides nothing about the world: it puts the view's page in the left frame and the world's graph in the
+// right one, and passes on what either says. A page in a frame says when it changed the rows (admin-shared.js, FRAME); the page beside it is told to look
+// at once, so a change on one side is on the other. An address of before (?stop=<a Stops row>, ?visualizer=<a visualizer>) is the view it named.
 (async function () {
   const $ = (id) => document.getElementById(id);
   const { esc } = window.RulebookAdmin;
   const fail = (message) => { $('stop-name').textContent = message; throw new Error(message); };
-  const res = await fetch('/api/stops');
+  const res = await fetch('/api/views');
   const body = await res.json();
-  if (!res.ok) fail(body.error || `/api/stops answered ${res.status}`);
-  const { stops } = body;
-  const asked = new URLSearchParams(location.search).get('stop');
-  const stop = asked ? stops.find((s) => s.StopId === asked) : stops[0];
-  if (!stop) fail(`The rulebook has no stop "${asked}"`);
-  // The line returns to its first stop after its last.
-  const next = stops[(stops.indexOf(stop) + 1) % stops.length];
+  if (!res.ok) fail(body.error || `/api/views answered ${res.status}`);
+  const { views } = body;
+  const q = new URLSearchParams(location.search);
+  const asked = q.get('visualizer') ?? q.get('stop');
+  const named = (id) => views.find((v) => v.id === id) ?? views.find((v) => v.stop?.StopId === id);
+  // The address names no view: the one this world was last shown in (the page the world is shown in keeps it, v2/town.js), or its first.
+  const remembered = asked != null || window.parent === window ? null : await new Promise((resolve) => {
+    const heard = (e) => { if (e.source === window.parent && e.data?.type === 'town-visualizer') { removeEventListener('message', heard); resolve(e.data.id ?? null); } };
+    addEventListener('message', heard);
+    window.parent.postMessage({ type: 'town-visualizer?' }, '*');
+    setTimeout(() => { removeEventListener('message', heard); resolve(null); }, 600);
+  });
+  // (an address naming a view this world does not show is said so on the left, with the line to pick another; the address stays what it was)
+  const view = asked != null ? named(asked) ?? null : (remembered && named(remembered)) || views[0];
+  const stop = { StopId: view?.stop?.StopId ?? view?.id ?? asked, Form: view?.stop?.Form ?? 'tables', FileKind: view?.stop?.FileKind ?? null, OpensAlone: view?.stop?.OpensAlone ?? null, Adds: view?.stop?.Adds ?? null };
+  if (view) {
+    q.delete('visualizer'); q.set('stop', view.id);
+    if (location.search !== `?${q}`) history.replaceState(null, '', `${location.pathname}?${q}`);
+  }
+  // The line returns to its first view after its last.
+  const next = views[((view ? views.indexOf(view) : -1) + 1) % views.length];
 
   const frames = [$('stop-editor'), $('stop-town'), $('stop-panel')];
   let timed = false;                   // the left side has said how long its engine took
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 0, form: stop.Form, stops, stop: stop.StopId,
+    el: $('app-header'), step: 0, form: stop.Form, stops: views, stop: view?.id ?? null,
     onEngine: async (engine) => tell({ type: 'erb-engine', engine }),
-    reload: async () => tell({ type: 'erb-look' }),
+    reload: async () => { tell({ type: 'erb-look' }); bridge.push(); },
   });
+  // The bridge to a visualizer hosted outside the platform (owner, 2026-12-19: "It is ESSENTIAL that the iframe ... NOT LOSE A SINGLE STATE CONNECTION WITH THE
+  // REST OF THE PLATFORM"). This page is its only connection: the outside page never calls the API. It is handed the same answer as GET /api/town when it
+  // says hello and after every change this page sees (a frame's erb-changed, the header's look finding the rows moved on: the feed the stop already has), and
+  // its edits are the ops of POST /api/town/edit, which this page performs and confirms (or refuses, with the error). Only the origin the catalog names for the
+  // page is answered, only from the frame it is in, and only that origin is written to. Its side is v2/bridge.js.
+  const bridge = (() => {
+    let to = null;                                    // { origin } of the visualizer shown, while it is one hosted outside
+    const win = () => $('stop-editor').contentWindow;
+    const say = (message) => { if (to) win()?.postMessage(message, to.origin); };
+    const headers = () => ({ 'content-type': 'application/json', ...(H.engine() ? { 'X-ERB-Backend': H.engine() } : {}) });
+    async function ask(method, url, body) {
+      const res = await fetch(url, { method, headers: headers(), body: body ? JSON.stringify(body) : undefined });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
+      return json;
+    }
+    async function push(town) {
+      if (!to) return;
+      try { say({ type: 'erb-bridge-town', town: town ?? await ask('GET', '/api/town') }); } catch (e) { console.error(e); say({ type: 'erb-bridge-error', error: e.message }); }
+    }
+    window.addEventListener('message', async (e) => {
+      if (!to || e.origin !== to.origin || e.source !== win()) return;
+      const d = e.data;
+      if (d?.type === 'erb-bridge-hello') return push();
+      if (d?.type !== 'erb-bridge-edit') return undefined;
+      try {
+        if (!Array.isArray(d.ops) || !d.ops.length) throw new Error('An edit is a list of ops, as POST /api/town/edit takes them: [{ op: "state", subject, property, object }]');
+        const { view } = await ask('POST', '/api/town/edit', { ops: d.ops });
+        say({ type: 'erb-bridge-done', id: d.id, ok: true });
+        tell({ type: 'erb-look' }, win()); H.look();
+        return push(view);
+      } catch (err) { return say({ type: 'erb-bridge-done', id: d.id, ok: false, error: err.message }); }
+    });
+    return { to: (v) => { to = v ? { origin: v.origin } : null; }, push: (town) => push(town) };
+  })();
+  // The left side is the view's page. A visualizer hosted outside the platform (catalog: hosting external, hasPage a whole address of another site) is
+  // framed here and is told this page's own address, from which it loads its side of the bridge (/v2/bridge.js); it is kept from navigating this page
+  // (sandbox without allow-top-navigation). One the catalog has no page for, or does not have at all, is said so in words.
+  const external = $('visualizer-external');
+  const backend = q.get('backend');
+  const pageOf = (v) => {
+    const u = new URL(v.page, location.origin);
+    if (v.hosting === 'external') u.searchParams.set('platform', location.origin); else if (backend) u.searchParams.set('backend', backend);
+    return v.hosting === 'external' ? u.href : u.pathname + u.search;
+  };
+  const shown = !!view?.canShow;
+  external.hidden = shown; $('stop-editor').hidden = !shown;
+  bridge.to(shown && view.hosting === 'external' ? view : null);
+  if (view?.hosting === 'external') $('stop-editor').setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+  if (shown) { $('stop-editor').title = view.label; $('stop-editor').src = pageOf(view); }
+  if (view) { document.body.dataset.visualizer = view.id; document.body.dataset.view = view.id; }
   // While a frame computes the town it says so (computing.js): the stop says it over the graph, dims the engine's last time beside it, and tells
   // the other frames, so the graph is dimmed while the street's change is made and the street says it while the graph's is.
   window.TownComputing({ pill: () => $('graph-computing'), marks: () => [$('graph-engine')] });
@@ -55,6 +121,7 @@
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;
     tell({ type: 'erb-look', force: !!e.data.reload }, e.source);
     H.look();
+    bridge.push();
   });
 
   // The panel drops from the header's version at the top right (owner, 2026-12-13: the Town button and the versions page "do effectively the same thing ... combine them
@@ -100,63 +167,24 @@
   window.addEventListener('resize', () => { if (panelOpen) place(); });
   new MutationObserver(mark).observe(document.getElementById('app-header') || document.body, { childList: true, subtree: true });
   panel.src = '/v2/graph.html?frame=town';
-  panel.title = 'Town';
 
   const { texts } = await H.ready;
   const T = H.T;
+  panel.title = T('stop-panel-label');
   for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
-  document.title = T('stop-page-title', { stop: stop.Label });
+  document.title = T('stop-page-title', { stop: view?.label ?? asked });
   document.body.dataset.stop = stop.StopId;
-  $('stop-name').textContent = `${stop.Number} ${stop.Label}`;
-  $('stop-shows').textContent = stop.Shows;
+  $('stop-name').textContent = view ? `${views.indexOf(view) + 1} ${view.label}` : asked;
+  $('stop-shows').textContent = view?.description ?? '';
   $('stop-adds').textContent = stop.Adds ? T('stop-adds', { adds: stop.Adds }) : '';
-  $('stop-editor').title = stop.Label;
   $('stop-town').title = T('stop-graph-label');
-  // A stop whose left side is a visualizer's page has one tab for each visualizer the platform's catalog says can show this kind of world (GET /api/visualizers: the
-  // catalog is the built-in world of type Administration). Which stop that is, is read from the data: the stop whose EditorPath is a visualizer's page.
-  const tabs = $('visualizer-tabs'), external = $('visualizer-external');
-  const backend = new URLSearchParams(location.search).get('backend');
-  const pageOf = (v) => (backend ? `${v.page}?backend=${encodeURIComponent(backend)}` : v.page);
-  const vres = await fetch('/api/visualizers');
-  const vbody = await vres.json();
-  if (!vres.ok) { console.error(vbody.error); tabs.hidden = false; tabs.textContent = vbody.error || `/api/visualizers answered ${vres.status}`; }
-  const list = vres.ok ? vbody.visualizers : [];
-  const mine = list.find((v) => v.page === stop.EditorPath.split('?')[0]);
-  if (!mine) $('stop-editor').src = stop.EditorPath;
-  else {
-    // The address names the visualizer; when it does not, the page the town is shown in says which one this town was last shown in (v2/town.js).
-    const askedV = new URLSearchParams(location.search).get('visualizer') ?? (window.parent === window ? null : await new Promise((resolve) => {
-      const heard = (e) => { if (e.source === window.parent && e.data?.type === 'town-visualizer') { removeEventListener('message', heard); resolve(e.data.id ?? null); } };
-      addEventListener('message', heard);
-      window.parent.postMessage({ type: 'town-visualizer?' }, '*');
-      setTimeout(() => { removeEventListener('message', heard); resolve(null); }, 600);
-    }));
-    let chosen = list.find((v) => v.id === askedV) || list[0];
-    const choose = (v, first) => {
-      chosen = v;
-      for (const b of tabs.querySelectorAll('button')) { const on = b.dataset.visualizer === v.id; b.setAttribute('aria-selected', String(on)); b.classList.toggle('here', on); }
-      const q = new URLSearchParams(location.search); q.set('visualizer', v.id);
-      history.replaceState(null, '', `${location.pathname}?${q}`);
-      $('stop-left').classList.remove('own-label');       // a page that carries the stop's words itself says so again when it loads
-      external.hidden = v.canShow; $('stop-editor').hidden = !v.canShow;
-      if (v.canShow) $('stop-editor').src = pageOf(v); else { $('stop-editor').removeAttribute('src'); external.textContent = T('visualizer-external'); }
-      document.body.dataset.visualizer = v.id;
-    };
-    if (list.length > 1) {
-      tabs.hidden = false;
-      for (const v of list) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.role = 'tab'; b.dataset.visualizer = v.id; b.textContent = v.label;
-        if (!v.canShow) b.title = T('visualizer-external');
-        b.addEventListener('click', () => choose(v));
-        tabs.append(b);
-      }
-    }
-    choose(chosen, true);
-  }
-  $('stop-town').src = '/v2/graph.html?frame=graph';
-  $('next').href = `/v2/?stop=${encodeURIComponent(next.StopId)}`;
-  $('next').textContent = T(next === stops[0] ? 'stop-next-first' : 'stop-next', { stop: next.Label });
+  if (!shown) external.textContent = !view ? T('view-not-shown', { id: asked }) : view.missing ? T('view-missing', { id: view.id }) : T('visualizer-external');
+  // A view whose visualizer says the world's graph does not stand beside it (the catalog's showsGraphBeside false: the Graph view, which IS that graph;
+  // owner, 2026-12-20: "Going to that tab should use the full screen version of exactly the same widget") has the whole width, no bar and no second graph.
+  const alone = view?.graphBeside === false;
+  if (alone) document.body.dataset.alone = ''; else $('stop-town').src = '/v2/graph.html?frame=graph';
+  $('next').href = `/v2/?stop=${encodeURIComponent(next.id)}`;
+  $('next').textContent = T(next === views[0] ? 'stop-next-first' : 'stop-next', { stop: next.label });
 
   // The two sides: how the page is shared between them, and whether one has all of it, kept in this browser for
   // each stop on its own (a stop that was never set opens as its row says: the Graph stop on its left side alone,
@@ -168,7 +196,7 @@
   const page = document.querySelector('.stop-page'), bar = $('splitter');
   const share = (keep = true) => {
     if (split.left) page.style.setProperty('--left', `${split.left}%`); else page.style.removeProperty('--left');
-    if (split.max) document.body.dataset.max = split.max; else delete document.body.dataset.max;
+    if (split.max && !alone) document.body.dataset.max = split.max; else delete document.body.dataset.max;
     for (const b of document.querySelectorAll('.max')) {
       const on = split.max === b.dataset.max;
       b.setAttribute('aria-pressed', String(on));

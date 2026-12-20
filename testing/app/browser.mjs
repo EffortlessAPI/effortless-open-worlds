@@ -25,6 +25,7 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
   let nextId = 1;
   const waiting = new Map();
   const thrown = [];
+  const frames = new Map();          // sessionId -> targetInfo of a frame of another site, once frame() asked for them
   let buffer = '';
   output.on('data', (chunk) => {
     buffer += chunk;
@@ -35,6 +36,9 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       // What the page itself threw or wrote as an error: a test asks for them with errors().
       if (message.method === 'Runtime.exceptionThrown') thrown.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
       if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') thrown.push(message.params.args.map((x) => x.description || x.value).join(' '));
+      // A frame of another site inside the page runs in a process of its own: it is a target of its own, attached to once frame() asks (setAutoAttach).
+      if (message.method === 'Target.attachedToTarget' && message.params.targetInfo.type === 'iframe') frames.set(message.params.sessionId, message.params.targetInfo);
+      if (message.method === 'Target.detachedFromTarget') frames.delete(message.params.sessionId);
       const w = message.id && waiting.get(message.id);
       if (!w) continue;
       waiting.delete(message.id);
@@ -98,6 +102,33 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
     // The pointer moved to a point, with no button: what hovering is.
     const hover = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'none', buttons: 0 }, sessionId);
     const type = async (text) => { for (const ch of text) { await send('Input.insertText', { text: ch }, sessionId); await new Promise((r) => setTimeout(r, 30)); } };
-    return { run, until, close, shot, size, click, drag, type, hover, errors: () => [...thrown] };
+    // A frame of ANOTHER site inside the page (a visualizer hosted outside the platform), found by the origin its document is at: run and until in it.
+    // The page cannot reach into it (the same-origin rule), so it is reached as the browser's own target.
+    let attaching = null;
+    const frame = async (origin) => {
+      attaching ??= send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: false, flatten: true }, sessionId);
+      await attaching;
+      const inIt = async (frameSession, expression) => {
+        const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, frameSession);
+        if (r.exceptionDetails) throw new Error(`In the frame: ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
+        return r.result.value;
+      };
+      const find = async () => { for (const id of frames.keys()) { if (await inIt(id, 'location.origin').catch(() => null) === origin) return id; } return null; };
+      const start = Date.now();
+      let id = null;
+      while (!(id = await find())) { if (Date.now() - start > timeoutMs) throw new Error(`No frame of ${origin} in the page`); await new Promise((r) => setTimeout(r, 100)); }
+      const runIn = async (expression) => { if (!frames.has(id)) id = await find(); return inIt(id, expression); };
+      const untilIn = async (expression, what = expression) => {
+        const begun = Date.now();
+        for (;;) {
+          const value = await runIn(expression).catch(() => undefined);
+          if (value) return value;
+          if (Date.now() - begun > timeoutMs) throw new Error(`The frame of ${origin} never showed: ${what}`);
+          await new Promise((r) => setTimeout(r, 100));
+        }
+      };
+      return { run: runIn, until: untilIn };
+    };
+    return { run, until, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }

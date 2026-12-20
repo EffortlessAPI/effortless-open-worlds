@@ -69,5 +69,7 @@
     "isGrandparentOf": false, "isAncestorOf": false, "hasFavoriteColor": false, "hasAddress": false, "isJuggler": false, "isSiblingOf": false,
     "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "napsAt": true, "departsAt": true
   },
-  "settings": { "BigSchoolMinSize": 3 }
+  "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
+  "views": ["Railway", "Graph", "OntologyEditor"],
+  "picture": {"emoji": "🚂"}
 }

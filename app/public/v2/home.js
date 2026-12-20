@@ -86,6 +86,15 @@
   const intro = document.querySelector('.towns-intro'); intro.hidden = false; intro.textContent = T('home-intro');
   $('copies-hint').hidden = false; $('copies-hint').textContent = T('towns-copies-hint');
   drawAccount(session);
+  // Administration, for an admin (the header of a town has the same entry): The Platform, the platform's own catalog as a world, at its own address.
+  if (session.admin) {
+    const entry = $('home-administration');
+    entry.hidden = false; entry.textContent = T('bar-administration'); entry.title = T('bar-administration-hint');
+    entry.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try { location.href = (await api('POST', '/api/administration')).path; } catch (err) { console.error(err); say(err.message, true); }
+    });
+  }
 
   // ------------------------------------------------------------------ the person's town engine
   // One for each person (the server's lib/copies.mjs): it starts when they are home, from any browser, and every house they open is put in it. While it
@@ -170,19 +179,23 @@
   const mine = (key) => HOME.towns.some((t) => t.houses.some((h) => h.key === key));
   function houseCard(h) {
     // A house is opened by a click on it, and dragged onto another to bring its facts into that house's rules (owner, 2026-12-15).
+    // The world's name leads the card, large (owner, 2026-12-20: "move the name up to the top of the card, and maybe make it POP just a little bit more"),
+    // then its picture with who is in it, then when it was saved and what it says.
     return `<article class="house-card${h.key === fresh ? ' fresh' : ''}" draggable="true" data-house="${esc(h.key)}" data-version="${h.number}" title="${esc(T('home-drag-hint'))}">
-      <button type="button" class="house-open" data-open="${esc(h.key)}" title="${esc(T('home-drag-hint'))}" aria-label="${esc(`${T('towns-open')} v${h.number} ${draw.nameOf(h)}`)}">${draw.houseSvg(h)}</button>
+      <h3 class="house-name">${esc(h.name || T('towns-unnamed'))}<a class="house-file" href="/api/houses/${encodeURIComponent(h.key)}/town-file" download title="${esc(T('home-house-file'))}" aria-label="${esc(T('home-house-file'))}" draggable="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10"/></svg></a><button type="button" class="house-delete" data-delete-house="${esc(h.key)}" title="${esc(T('home-house-delete'))}" aria-label="${esc(T('home-house-delete'))} v${h.number}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h3>
+      <button type="button" class="house-open" data-open="${esc(h.key)}" title="${esc(T('home-drag-hint'))}" aria-label="${esc(`${T('towns-open')} v${h.number} ${draw.nameOf(h)}`)}">${draw.worldFace(h)}</button>
       <div class="house-body">
-        <h3 class="house-name"><span class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</span>${esc(h.name || T('towns-unnamed'))}<a class="house-file" href="/api/houses/${encodeURIComponent(h.key)}/town-file" download title="${esc(T('home-house-file'))}" aria-label="${esc(T('home-house-file'))}" draggable="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10"/></svg></a><button type="button" class="house-delete" data-delete-house="${esc(h.key)}" title="${esc(T('home-house-delete'))}" aria-label="${esc(T('home-house-delete'))} v${h.number}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h3>
+        <p class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</p>
         ${inEngine(h) ? `<p class="engine-mark">${esc(T('home-in-engine'))}</p>` : ''}${parkedIn(h) ? `<p class="engine-mark parked">${esc(T('home-in-engine-unsaved'))}</p>` : ''}
         ${draw.saysLines(h)}
         ${draw.engineSwitch(HOME.engines, picked.get(h.key) ?? h.engine ?? HOME.defaultEngine, `data-of="${esc(h.key)}" data-run`)}
       </div>
     </article>`;
   }
-  // A template: a house nobody lives in yet, with the name the new town will have and the button that makes it.
+  // A template: the world's own picture (owner, 2026-12-20: each card shows the WORLD's picture, not a house for all; the server says which: the one the
+  // world states, else its type's), the name the new world will have and the button that makes it.
   function templateCard(t, i) {
-    return `<article class="model-card template-card" data-house="${esc(t.key)}" data-start="${esc(t.key)}"><div class="house-open still">${draw.houseSvg({ ...t, number: 0 }, { model: true })}</div>
+    return `<article class="model-card template-card" data-house="${esc(t.key)}" data-start="${esc(t.key)}"><div class="house-open still world-picture"><img src="${esc(t.picture)}" alt="${esc(t.name || '')}" draggable="false"></div>
       <h3>${esc(t.name || T('towns-unnamed'))}${t.isDefault ? `<span class="template-mark" title="${esc(T('home-template-default'))}">★</span>` : ''}${t.isRandom ? `<span class="template-mark" title="${esc(T('home-template-random'))}">⚄</span>` : ''}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
       ${t.description ? `<p class="says template-about">${esc(t.description)}</p>` : ''}
       <div class="template-says">${t.data ? draw.saysLines(t) : `<p class="says">${esc(T('home-template-random'))}</p>`}</div>
@@ -223,10 +236,13 @@
   document.addEventListener('change', (e) => { if (e.target.id === 'town-file' && e.target.files[0]) importTown(e.target.files[0]); });
   // The town changed last is first, so the house top left is always the one saved most recently (owner, 2026-12-15).
   const lastSaved = (t) => Math.max(0, ...t.houses.map((h) => (h.savedAt ? Date.parse(h.savedAt) : 0)), t.createdAt ? Date.parse(t.createdAt) : 0);
+  // A world's logo beside its name: the picture its newest house says (the world it was started from; owner, 2026-12-20: "We also need to use that world
+  // logo in the world instance"). The server says which picture each house has (GET /api/home); none is said only of a world with no house.
+  const worldLogo = (t) => { const h = [...t.houses].sort((a, b) => b.number - a.number)[0]; return h?.picture ? `<img class="world-logo" src="${esc(h.picture)}" alt="" draggable="false">` : ''; };
   function render() {
     $('street').className = 'towns-of-person';
     $('street').innerHTML = [...HOME.towns].sort((a, b) => lastSaved(b) - lastSaved(a)).map((t) => `<section class="town" data-town="${esc(t.id)}">
-        <h2 class="town-name">${esc(t.label)}<span class="towns-count">${esc(t.houses.length === 1 ? T('towns-count-one') : T('towns-count', { count: t.houses.length }))}</span>
+        <h2 class="town-name">${esc(t.label)}${worldLogo(t)}<span class="towns-count">${esc(t.houses.length === 1 ? T('towns-count-one') : T('towns-count', { count: t.houses.length }))}</span>
           <button type="button" class="town-delete" data-delete-town="${esc(t.id)}" title="${esc(T('home-town-delete'))}" aria-label="${esc(T('home-town-delete'))} ${esc(t.label)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h2>
         <div class="street-of-houses">${[...t.houses].sort((a, b) => b.number - a.number).map(houseCard).join('')}</div></section>`).join('') +
       `<button type="button" class="add-town" id="add-town" aria-expanded="${adding}" aria-controls="models"><span class="plus" aria-hidden="true">+</span><span>${esc(T('home-new-town'))}</span></button>`;

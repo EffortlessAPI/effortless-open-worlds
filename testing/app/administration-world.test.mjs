@@ -20,7 +20,10 @@ const NS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
 test('the file is read with its type, and a type that is no type is refused', () => {
   const file = readTownFile(fs.readFileSync(FILE, 'utf8'));
   assert.equal(file.type, 'Administration');
-  assert.equal(file.individuals.length, 59);   // 2026-12-20: five more visualizers (Garage, Workflow, Fair, Railway, Kitchen), their widgets and stories
+  // 2026-12-20: five more visualizers (Garage, Workflow, Fair, Railway, Kitchen), their widgets and stories (59); then the Family Tree and the Town Hall with
+  // theirs, the world type Process, and the platform's own pages as visualizers (Graph, OWL and SHACL, LinkML, two form editors, the tables, the rulebook
+  // editor, Excel, Docs): 82; and Discuss, the conversation as a view: 83
+  assert.equal(file.individuals.length, 83);
   assert.throws(() => readTownFile({ ...file, type: 'Planet' }), /type is "Planet"/);
   assert.equal(readTownFile({ ...file, type: undefined }).type, undefined, 'a file that says no type is a Town');
 });
@@ -54,6 +57,6 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'hasAddress', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)
     assert.deepEqual(town.isA.filter((m) => m.class === 'UnusedWidget').map((m) => m.individual), ['LinksOnHover']);
-    assert.equal(town.individuals.length, 59);
+    assert.equal(town.individuals.length, 83);
   } finally { app.stop(); }
 });

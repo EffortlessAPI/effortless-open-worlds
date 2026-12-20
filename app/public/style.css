@@ -131,6 +131,11 @@ html.framed-graph .rulebox { display: none; }
 .join-item img, .join-item .join-blank { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px dashed var(--quiet); background: var(--snow); }
 .join-item:hover, .join-item:focus-visible { border-color: var(--fx, var(--flare)); background: var(--snow); }
 .join-item:hover img { border-style: solid; border-color: var(--fx, var(--flare)); }
+/* the + after the portraits: somebody (something) new, by a name typed under the list */
+.join-item .join-plus { display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #17635a; border-style: dashed; }
+.join-new-form { display: flex; gap: 6px; margin: 8px 0 2px; }
+.join-new-form input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid #b8c2cc; border-radius: 8px; font: inherit; }
+.join-new-form button { padding: 4px 10px; border-radius: 8px; }
 .join-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.8rem; }
 .join-foot .all-leave { color: var(--quiet); }
 .join-foot.armed span { margin-right: auto; font-weight: 600; }
@@ -431,6 +436,10 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 /* On the previous app: the way to the line of stops, where the app opens. */
 .app-header .to-v2 { padding: 3px 12px; border-radius: 999px; background: var(--spark); color: #1d1670; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
 .to-v2:hover { background: #fff; }
+/* Administration, for an admin: The Platform, the catalog as a world (the header's entry, and home's) */
+.app-header .admin-entry, .front-band .admin-entry { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
+.app-header .admin-entry:hover, .front-band .admin-entry:hover { background: rgba(255,255,255,0.26); }
+.app-header .admin-entry[hidden], .front-band .admin-entry[hidden] { display: none; }
 /* Home, in the line of stops: the town's saved versions as houses (v2/towns.html). */
 .app-header .home-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .app-header .home-link svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -729,3 +738,6 @@ li.held .held-note { display: block; margin: 4px 0 0 2px; font-size: 0.78rem; fo
 
 /* Add property in the link menu: what the town does not have yet, set apart under the kinds it has. */
 .link-menu .menu-add { margin-top: 4px; border-top: 1px solid var(--line, #d5dde5); font-weight: 600; color: var(--fx, #5b3fd4); }
+/* The other worlds' portraits, under the + after this world's (TownTools.otherWorldsHtml): a heading and a grid for each world. */
+.join-elsewhere { max-height: 46vh; overflow: auto; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.join-elsewhere h4 { margin: 8px 0 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--quiet); }

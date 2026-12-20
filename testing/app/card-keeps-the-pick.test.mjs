@@ -45,9 +45,9 @@ test('the kind of fact picked on a card, and what is typed there, stay while the
     const typed = await page.run(`(() => { const i = document.querySelector(${JSON.stringify(`${FORM} input[type=text]`)}); return { value: i.value, focused: document.activeElement === i }; })()`);
     assert.deepEqual(typed, { value: 'Maya', focused: true }, 'what was typed is still there, and still being typed');
 
-    // Said: the fact is stated and the field is empty again.
+    // Said (Enter: there is no button): the fact is stated and the card closes.
     await page.run(`document.querySelector(${JSON.stringify(FORM)}).requestSubmit()`);
-    await page.until(`document.querySelector(${JSON.stringify(`${FORM} input[type=text]`)})?.value === ''`, 'the field empty again');
+    await page.until(`!document.getElementById('person-pop')?.open`, 'the card closes once the fact is stated');
     await townSays(app, (t) => JSON.stringify(t.links).includes('Maya') || JSON.stringify(t.values).includes('Maya'), 'what was stated');
   } finally { await page.close(); app.stop(); }
 });

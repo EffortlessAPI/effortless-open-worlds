@@ -23,8 +23,11 @@
   // ?frame=town    the Town panel alone (what the town runs, who is in it, which version it is), which the stop's page
   //                drops from the header's version (owner, 2026-12-13).
   // ?frame=card    one individual's card, alone, in a frame of another page (the street's).
+  // ?frame=bar     the graph's bar alone, + ⚙ ?, in the corner of a visualizer (street/scene/worldbar.js; owner, 2026-12-20: "This construct needs to
+  //                also appear on the visualizers page"): the same plus, gear and their boxes, never a copy. It tells the page around it how big it is
+  //                (erb-bar-size), closes what it has open when told (erb-bar-close), and its ? asks that page for the page's own words (erb-bar-help).
   const FRAMED = new URLSearchParams(location.search).get('frame');
-  const GRAPH = FRAMED === 'graph', CARD = FRAMED === 'card';
+  const GRAPH = FRAMED === 'graph', CARD = FRAMED === 'card', BAR = FRAMED === 'bar', BARRED = GRAPH || BAR;
   const TOWN = FRAMED === 'town', PANEL = GRAPH || TOWN;
   let popped = null;                             // ?frame=graph: the individual whose card is open over the graph
   // Beside a stop the key under the graph says what a hand does there (its own text row).
@@ -59,7 +62,16 @@
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
-  const say = H.say;
+  // What came of a change is said in the header's tray, and inside a card that is open: framed as the card alone (?frame=card, beside an avatar
+  // on the street) the tray is not shown, and a refusal (a formula the town cannot work out) would never be seen.
+  let cardSaid = null;
+  const paintSaid = (el) => { el.textContent = cardSaid?.message ?? ''; el.hidden = !cardSaid; el.classList.toggle('bad', !!cardSaid?.bad); };
+  const say = (message, bad) => {
+    H.say(message, bad);
+    cardSaid = message ? { message, bad: !!bad } : null;
+    const el = document.querySelector('#person-pop .card-said');
+    if (el) paintSaid(el);
+  };
   // While the town is being computed (a change on its way, a look that takes the engine's time), the stop around this page says so over the
   // graph, and the counts and lists here are dimmed (computing.js).
   const computing = window.TownComputing({ marks: () => [$('headline'), document.querySelector('.town-main')], label: () => V?.engineLabels?.[H.engine() || V.engine] ?? '' });
@@ -78,7 +90,8 @@
   // out class:<id>, a setting setting:<the field of the world row>.
   const KINDS = {
     link: () => V.properties.filter((p) => p.PropertyKind === 'object').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'link', Property: p.PropertyId, Wording: p.Label, InverseWording: p.InverseWording ?? null, lineage: p.Lineage ?? null })),
-    value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean' })),
+    value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean',
+      formula: isBlank(p.ValueFormula) ? null : String(p.ValueFormula) })),     // (a value worked out by a formula, Properties.ValueFormula: computed by the town, never stated)
     class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id)).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Label: c.label ?? c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
     defined: () => V.definitions.map((d) => ({ FactPatternId: `class:${d.ClassDefinitionId}`, Kind: 'defined', Property: typeProperty().PropertyId, ObjectClass: d.ClassDefinitionId, Wording: typeProperty().Label, SwitchField: d.SwitchField ?? null, Badge: d.Badge ?? null, PickGroup: d.PickGroup ?? null, row: d })),
     switch: () => V.rules.map((r) => ({ FactPatternId: `rule:${r.RuleId}`, Kind: 'switch', Property: r.RuleId, Wording: r.Label, description: r.Explanation ?? '', on: r.IsEnabled === true, IsAddition: r.IsAddition === true, RuleGlyph: r.Glyph ?? null, PickGroup: r.PickGroup ?? null, AxiomColumn: r.AxiomColumn ?? null, IsRequired: r.IsRequired === true })),
@@ -89,6 +102,7 @@
   // A change of the town, said as what it is.
   const stateOp = (subject, property, object) => ({ op: 'state', subject, property, object });
   const unstateOp = (subject, property, object) => ({ op: 'unstate', subject, property, object });
+  const saidOps = new Map();          // the change that takes back each line of What is stated (its trash can), by the line's key
   const setWorld = (values) => ({ op: 'set', values });
 
   async function edit(ops) {
@@ -99,11 +113,14 @@
       render();
       await H.refresh();   // the bar's count of what is unsaved
       if (TOWN) await loadVersions();      // and the panel's unsaved row
-    } catch (e) { console.error(e); say(e.message, true); await load(); }
+      return true;
+    } catch (e) { console.error(e); say(e.message, true); await load(); return false; }
   }
   // A new property of the town, added on a card: the stored rulebook's own way of adding one (the concept form's column, for a
   // person or for a school: the platform's mapping makes it), and every card can then state it.
   const camel = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
+  // A value worked out by a formula is the town's own change for one (POST /api/town/edit { op: 'derive' }, as Discuss adds one): the formula is in
+  // the ontology's own names, the platform writes it as the tables' formulas, and one it cannot compute is refused in its words.
   async function addProperty(form) {
     const label = form.querySelector('input[type="text"]').value.trim(), type = form.querySelector('input[type="radio"]:checked').value;
     const id = form.closest('.person').dataset.id, name = camel(label);
@@ -111,6 +128,12 @@
     say('');
     try {
       if (!/^[a-z]/.test(name)) throw new Error(T('add-property-name'));
+      if (type === 'formula') {
+        const formula = form.querySelector('[data-formula]').value.trim();
+        if (!formula) throw new Error(T('add-property-formula-box'));
+        if (await edit([{ op: 'derive', label, formula, datatype: form.querySelector('[data-gives]').value }])) say(T('add-property-derived-done', { name: label }));
+        return;
+      }
       const home = classesOf(id).some(({ c, state }) => c.ObjectClass === 'School' && state !== 'off') ? 'School' : 'Person';
       await api('POST', '/api/concepts/edit', [{ op: 'addColumn', table: home, name, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type }) }]);
       await load();
@@ -122,6 +145,17 @@
     V = await api('GET', '/api/town');
     render();
     if (TOWN && !load.versions) { load.versions = true; loadVersions(); }
+    ticking();
+  }
+  // While the world's clock runs and something the world works out reads it (a value whose formula says NOW()), what follows changes with no fact
+  // changing: a ride ends, so "still riding" goes. The page looks again on the clock's own cadence then, as the Fair's countdown does; a change to a
+  // fact (erb-changed) or the header's look still looks at once. (Found 2026-12-20: Ivy stayed "On the ride" beside the Fair a minute after it ended.)
+  const CLOCK_LOOK_MS = 2000;
+  let clockTimer = null;
+  function ticking() {
+    clearTimeout(clockTimer);
+    const readsNow = (V.properties || []).some((p) => /\bNOW\s*\(/i.test(String(p.ValueFormula ?? '')));
+    if (V.clock?.running && readsNow) clockTimer = setTimeout(() => { if (!document.hidden) load().catch((e) => console.error(e)); else ticking(); }, CLOCK_LOOK_MS);
   }
 
   // ---- which rules answer for a conclusion: the kinds of rule the town's tables say a fact of its kind can come from, that are on.
@@ -167,7 +201,7 @@
   const className = (c) => worded(`class-name-${c.ObjectClass}`, c.row?.Label ?? c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
   // What an individual says in a property whose values are not individuals: the current value of each.
-  const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => ({ p, value: mine.find((v) => v.property === p.Property)?.value ?? null })); };
+  const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => { const v = mine.find((x) => x.property === p.Property); return { p, value: v?.value ?? null, at: v?.at ?? null }; }); };
 
   // ---- which kinds of fact are part of the town's ontology now (a row per property; its switch is the stored rulebook's
   // IsOutOfOntology). One that is not is offered nowhere; its facts are kept, none in effect.
@@ -646,7 +680,7 @@
     // Beside a stop the rule switches stay under the graph and what follows is a list beside it; the how-to is one
     // pop-up, opened from the question mark.
     if (GRAPH) { const bar = document.querySelector('.follows-bar'); if (bar) bar.title = T('follows-resize'); }
-    if (GRAPH && !document.getElementById('graph-bar')) {
+    if (BARRED && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
       // The graph's bar, in the top right corner: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), the gear (the
@@ -656,7 +690,7 @@
       bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
         `<span class="join-wrap"><button type="button" id="props-open" class="pop-open quiet gear" aria-expanded="false" aria-controls="props-pop">⚙</button><div id="props-pop" class="join-pop props-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
-      $('headline').after(bar);
+      if (BAR) document.body.prepend(bar); else $('headline').after(bar);
     }
     // A contradiction is an alarm.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('');
@@ -678,7 +712,7 @@
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
     ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
-    if (GRAPH) { renderPlus(); renderProps(); }
+    if (BARRED) { renderPlus(); renderProps(); }
     if (TOWN) renderTownPop();
     // Her five rules, then the ones this rebuild added (the rule's own row says which: IsAddition).
     const hers = switches.filter((p) => !p.IsAddition), added = switches.filter((p) => p.IsAddition);
@@ -700,12 +734,22 @@
     ].sort(alpha).map((x) => x.html);
     // The facts that are on, above what follows from them: every stated fact that holds, as a sentence (hover: it is stated): a link,
     // a class stated of somebody, a value of theirs.
-    const said = (sid, wording, value, property, oid = null) => ({ sort: `${nameOf(sid)} ${wording} ${oid ? nameOf(oid) : value}`,
-      html: `<li data-light="fact:${esc(factId(sid, property, oid ?? value))}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : String(value), sid, oid)}</li>` });
+    // Each with a small trash can that takes it back at once, as the street's list does (owner, 2026-12-20: "We need trash cans next to the stated facts here
+    // too"); Undo brings it back.
+    saidOps.clear();
+    const said = (sid, wording, value, property, oid = null) => {
+      const key = factId(sid, property, oid ?? value);
+      saidOps.set(key, oid ? { op: 'unstate', subject: sid, property, object: oid } : { op: 'unstate', subject: sid, property, value });
+      return { sort: `${nameOf(sid)} ${wording} ${oid ? nameOf(oid) : value}`,
+        html: `<li data-light="fact:${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : String(value), sid, oid)}` +
+          `<button type="button" class="trash" data-unstate-said="${esc(key)}" title="${esc(T('fact-trash'))}" aria-label="${esc(T('fact-trash'))}">${Tools.TRASH}</button></li>` };
+    };
     const stated = [...F.facts.filter((f) => f.state === 'stated').map((f) => said(f.s, f.p.Wording, null, f.p.Property, f.o)),
       ...V.isA.filter((m) => m.stated).map((m) => said(String(m.individual), isA.Label, classLabel(m.class), isA.PropertyId)),
       ...V.values.filter((v) => isDefined(v.property) && !v.derived).map((v) => said(String(v.individual), v.words, v.value, v.property))].sort(alpha).map((x) => x.html);   // (a derived value is worked out, never stated)
     $('stated-title').hidden = $('stated').hidden = !stated.length;
+    // (a + beside the heading states one more: the one popup, v2/fact-pop.js, about whoever is picked)
+    if (!$('stated-title').querySelector('[data-stated-plus]')) $('stated-title').insertAdjacentHTML('beforeend', ` <button type="button" class="fact-plus" data-stated-plus title="${esc(T('fact-pop-title'))}" aria-label="${esc(T('fact-pop-title'))}">+</button>`);
     $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
     // What the town defines (a class its definition decides, never stated and never concluded by a rule): each individual that is one
@@ -738,8 +782,23 @@
   function join(portraitId, from = null, at = null) {
     const row = V.portraits.find((r) => String(r.PortraitId) === portraitId);
     if (!row) throw new Error(`There is no portrait ${portraitId}`);
-    const op = Tools.joinOp(portraitId), label = op.label;
-    if (things().some((r) => r.label === label)) throw new Error(`${label} is in the town already`);
+    return joinAs(Tools.joinOp(portraitId), from, at);
+  }
+  // (or somebody wearing another world's portrait: Tools.fromOp; the server names them, so who joined is who is new afterwards)
+  function joinFrom2(key, from = null, at = null) {
+    const before = new Set(things().map((r) => r.id));
+    return edit([Tools.fromOp(key)]).then((done) => {
+      const id = done ? things().find((r) => !before.has(r.id))?.id : null;
+      if (!id) return;
+      say(T('join-done', { name: nameOf(id) }));
+      if (TOWN && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at) linkMenu(from, id, at);
+    });
+  }
+  // (or somebody new by the name typed after the portraits: Tools.newOp)
+  function joinAs(op, from = null, at = null) {
+    const label = op.label;
+    if (!label) return Promise.resolve();
+    if (things().some((r) => r.label === label)) { say(`${label} is in the town already`); return Promise.resolve(); }
     return edit([op]).then(() => {
       const id = things().find((r) => r.label === label)?.id;
       say(T('join-done', { name: label }));
@@ -783,8 +842,11 @@
       else if (!isBlank(d.MaxCount)) parts.push(Number(d.MaxCount) === 0 ? `nobody that ${what} it` : `≤ ${d.MaxCount} that ${what} it`);
       else if (!isBlank(d.SomeValuesFrom)) parts.push(`${what} some ${d.SomeValuesFrom}`);
       else if (!isBlank(d.HasValue)) parts.push(`${what} ${d.HasValue}`);
+      else if (isBlank(d.CompareOp)) parts.push(`${what} something`);
     }
-    return parts.join(' with ');
+    const formula = parts.join(' with ');
+    // (NotIn: the classes a member is not concluded to be of, a closed-world complement: on the ride is riding and none of the red flags)
+    return isBlank(d.NotIn) ? formula : `${formula}, and none of ${String(d.NotIn).split(/,\s*/).join(', ')}`;
   }
   function defineClass(p) {
     const d = p.row, lines = [];
@@ -1096,7 +1158,7 @@
       : `<div class="join-foot"><a href="#" class="all-leave" id="props-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`);
   }
   let gearLeaveArmed = false;
-  if (GRAPH) {
+  if (BARRED) {
     document.addEventListener('click', (e) => {
       const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
       if (!list || !open) return;
@@ -1126,7 +1188,7 @@
       list.style.top = `${Math.max(0, Math.min(innerHeight - 40, at.top))}px`;
     } else { list.style.left = ''; list.style.right = ''; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; }
   }
-  if (GRAPH) document.addEventListener('pointerdown', (e) => {
+  if (BARRED) document.addEventListener('pointerdown', (e) => {
     const handle = e.target.closest?.('#props-pop h3');
     if (!handle || e.target.closest('button, input, label') || e.button !== 0) return;
     const list = document.getElementById('props-pop'), r = list.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
@@ -1150,23 +1212,29 @@
   });
   // The plus on the graph's bar (owner, 2026-12-13): JUST the list of the portraits nobody wears yet, to add someone to the canvas; one click adds that person and the list goes.
   // Its foot (owner, 2026-12-15): Everyone leaves town, asked twice: the first click asks "are you sure" in place, and only Yes takes everybody out (Undo brings them back).
-  let leaveArmed = false;
+  let leaveArmed = false, newName = null, elsewhere = null;      // (elsewhere: the other worlds' portraits, once asked for)
   function renderPlus() {
     const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
     if (!list || !open) return;
+    // (a name being typed after the + is not drawn over: the pop is drawn again once the box is left)
+    if (!list.hidden && document.activeElement?.id === 'join-new-name') return;
     const waiting = joinable(), here = things().length;
-    open.hidden = !waiting.length && !here;
-    if (open.hidden) list.hidden = true;
+    open.hidden = false;                                   // (the + after the portraits is always there: somebody new by name)
     if (list.hidden || !here) leaveArmed = false;
+    if (list.hidden) { newName = null; elsewhere = null; }
     open.setAttribute('aria-expanded', String(!list.hidden));
     open.title = open.ariaLabel = `${T('join-title')} (${waiting.length})`;
     const foot = !here ? '' : leaveArmed
       ? `<div class="join-foot armed"><span>${esc(T('leave-all-confirm', { count: here }))}</span><button type="button" class="small danger" id="join-leave-yes">${esc(T('leave-all-yes'))}</button><button type="button" class="small" id="join-leave-no">${esc(T('leave-all-cancel'))}</button></div>`
       : `<div class="join-foot"><a href="#" class="all-leave" id="join-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`;
-    list.innerHTML = `<h3>${esc(T(waiting.length ? 'join-title' : 'join-none'))}</h3>` + (waiting.length ? `<div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r.id)}" title="${esc(T('join-add', { name: r.name }))}">` +
-      `${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(r.label)}</span></button>`).join('') + '</div>' : '') + foot;
+    list.innerHTML = `<h3>${esc(T(waiting.length ? 'join-title' : 'join-none'))}</h3>` + `<div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r.id)}" title="${esc(T('join-add', { name: r.name }))}">` +
+      `${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(r.label)}</span></button>`).join('') +
+      `<button type="button" class="join-item join-new" data-join-new title="${esc(T('join-new-title'))}"><span class="join-blank join-plus">+</span><span>${esc(T('join-new'))}</span></button>` +
+      `<button type="button" class="join-item join-new" data-join-elsewhere aria-expanded="${elsewhere !== null}" title="${esc(T('join-elsewhere-title'))}"><span class="join-blank join-plus">+</span><span>${esc(T('join-elsewhere'))}</span></button></div>` +
+      (elsewhere === null ? '' : `<div class="join-elsewhere">${elsewhere === 'loading' ? '…' : Tools.otherWorldsHtml(elsewhere, T, esc, 'data-join-from')}</div>`) +
+      (newName === null ? '' : `<form class="join-new-form" data-join-new-form><input id="join-new-name" autocomplete="off" placeholder="${esc(T('join-new-name'))}" value="${esc(newName)}"><button type="submit" class="small" title="${esc(T('join-new-title'))}">✓</button></form>`) + foot;
   }
-  if (GRAPH) {
+  if (BARRED) {
     document.addEventListener('click', (e) => {
       const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
       if (!list || !open) return;
@@ -1174,9 +1242,25 @@
       if (e.target.closest('#join-leave-no')) { leaveArmed = false; renderPlus(); return; }
       if (e.target.closest('#join-leave-yes')) { leaveArmed = false; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); everyoneLeaves(); return; }
       if (e.target.closest('#join-open')) { pendingJoin = null; leaveArmed = false; renderPlus(); list.style.left = ''; list.style.right = '10px'; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      if (e.target.closest('[data-join-elsewhere]')) {
+        if (elsewhere !== null) { elsewhere = null; renderPlus(); return; }
+        elsewhere = 'loading'; renderPlus();
+        api('GET', '/api/portraits/other-worlds').then((r) => { if (elsewhere === 'loading') { elsewhere = r.worlds; renderPlus(); } }).catch((err) => { elsewhere = null; say(err.message, true); renderPlus(); });
+        return;
+      }
+      const from = e.target.closest('[data-join-from]');
+      if (from) { const pj = pendingJoin; pendingJoin = null; elsewhere = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); joinFrom2(from.dataset.joinFrom, pj?.from ?? null, pj?.at ?? null); return; }
+      if (e.target.closest('[data-join-new]')) { newName = newName === null ? '' : null; renderPlus(); document.getElementById('join-new-name')?.focus(); return; }
       const item = e.target.closest('[data-plus-join]');
       if (item) { const pj = pendingJoin; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin, pj?.from ?? null, pj?.at ?? null); return; }
       if (!list.hidden && !e.target.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('submit', (e) => {
+      if (!e.target.closest?.('[data-join-new-form]')) return;
+      e.preventDefault();
+      const name = document.getElementById('join-new-name')?.value ?? '', pj = pendingJoin, list = document.getElementById('join-pop');
+      pendingJoin = null; newName = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false');
+      joinAs(Tools.newOp(name), pj?.from ?? null, pj?.at ?? null).catch((err) => { console.error(err); say(err.message); });
     });
     document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { pendingJoin = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
   }
@@ -1184,7 +1268,6 @@
   // where the arrow was dropped, and the one picked joins and is asked which link it is from where the arrow was drawn.
   let pendingJoin = null;
   function offerJoin(from, e) {
-    if (!joinable().length) return say(T('join-none'));
     const list = document.getElementById('join-pop');
     if (!list) return null;
     pendingJoin = { from, at: e };
@@ -1203,9 +1286,9 @@
   }
   document.addEventListener('click', (e) => {
     const t = e.target, pop = document.getElementById('town-pop');
-    const bigNum = GRAPH && t.closest('#props-pop .town-num');
+    const bigNum = BARRED && t.closest('#props-pop .town-num');
     // All and None on the gear: everything it lists (All with what each needs), in one change.
-    const bulkProps = GRAPH && t.closest('#props-pop [data-props-all], #props-pop [data-props-none]');
+    const bulkProps = BARRED && t.closest('#props-pop [data-props-all], #props-pop [data-props-none]');
     if (bulkProps) { const { edits } = pickEdits(gearPicks(), bulkProps.hasAttribute('data-props-all')); return edits.length ? edit(edits) : null; }
     if (bigNum) return edit([setWorld({ [bigNum.dataset.setting]: Number(bigNum.dataset.value) })]);
     if (!pop || !TOWN) return null;
@@ -1234,6 +1317,13 @@
     if (!/^https?:\/\/\S+$/i.test(url)) throw new Error(T('portrait-bad-address'));
     return [{ op: 'picture', id: form.closest('.person').dataset.id, image: url }];
   }
+  // A line of links on a card ends with a small + that states one more of them (owner, 2026-12-20: "I want to be able to add or remove facts. Maybe the
+  // plus goes after the list of things and is just always there (but small - just a '+')"): the one popup that states a fact anywhere (v2/fact-pop.js),
+  // with who and what already said. The card stays open.
+  function linkPlus(id, wording, pattern) {
+    if (!pattern) return '';                                                  // (a line read from the other end, or of values: not here)
+    return `<button type="button" class="fact-plus" data-link-plus="${esc(pattern)}" title="${esc(T('link-plus-title', { wording }))}" aria-label="${esc(T('link-plus-title', { wording }))}">+</button>`;
+  }
   // One individual's card: the name, what they are, each fact about them with its x, the values they say, and a form to state one more.
   function card(row) {
     const id = row.id, isA = typeProperty();
@@ -1252,6 +1342,7 @@
       return groups.get(g).get(wording);
     };
     for (const p of linkKinds()) lineIn(p.Property, p.Wording);
+    const linkPattern = new Map(linkKinds().map((p) => [p.Wording, p.FactPatternId]));     // (a line of links says one more with its +)
     for (const f of F.facts) {
       if (f.s !== id) continue;
       const bad = f.bad ? ' bad' : '';
@@ -1269,18 +1360,29 @@
         : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.at, f.at.concluded, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     // What they say of themselves: a box for each kind of value the town has, holding the current one. Typed in, it is stated; emptied, taken back.
-    for (const { p, value } of valuesOf(id)) {
+    for (const { p, value, at } of valuesOf(id)) {
       const label = esc(`${row.label} ${p.Wording}`);
+      // A value worked out by a formula is the town's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
+      if (p.formula) {
+        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
+        continue;
+      }
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.
       if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
       else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">`);
     }
-    const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([, chips]) => chips.length)]).filter(([, lines]) => lines.length)
+    // A kind of link nobody has stated of them yet is a line too, with just its +, when a reader may state it and its domain fits what they are (no
+    // domain, or one of their classes, stated or concluded): "is parked in" on a car that is parked nowhere (owner, 2026-12-20: "You can see that
+    // linda's car is not parked anywhere. And yet..."). What fits is read from the world's own rows (Properties.DomainClass, its isA).
+    const theirs = new Set(V.isA.filter((m) => String(m.individual) === id).map((m) => m.class));
+    const open = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property);
+      return p?.IsUserAddable === true && (isBlank(p.DomainClass) || theirs.has(p.DomainClass)); }).map((k) => k.Wording));
+    const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([said, chips]) => chips.length || open.has(said))]).filter(([, lines]) => lines.length)
       .map(([name, lines]) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">` +
-        lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}</li>`).join('') + '</ul></section>').join('');
+        lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`).join('') + '</ul></section>').join('');
 
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const choices = [...linkKinds(), ...kind('value').filter((p) => isDefined(p.Property))].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
+    const choices = [...linkKinds(), ...kind('value').filter((p) => isDefined(p.Property) && !p.formula)].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
         <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.label }))}" aria-label="${esc(T('show-in-graph', { name: row.label }))}">${avatar(row)}</button>
@@ -1295,8 +1397,7 @@
         <summary>${esc(T('add-fact-title'))}</summary>
         <form class="composer" data-add>
           <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
-          <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
-          <button type="submit" class="go" title="${esc(T('add-fact-button'))}" aria-label="${esc(T('add-fact-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+          <input type="text" list="names" enterkeyhint="done" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}" title="${esc(T('add-fact-button'))}">
         </form>
         <datalist id="names">${nameOptions([id])}</datalist>
         <div class="chips">
@@ -1318,7 +1419,11 @@
             <form class="chip-panel composer" data-add-property>
               <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
               <span class="seg" role="radiogroup" aria-label="${esc(T('add-property-title'))}">
-                ${[['string', 'add-property-text'], ['integer', 'add-property-number'], ['boolean', 'add-property-yesno'], ['link', 'add-property-person']].map(([v, k], i) => `<label><input type="radio" name="ptype-${esc(id)}" value="${v}"${i ? '' : ' checked'}><span>${esc(T(k))}</span></label>`).join('')}
+                ${[['string', 'add-property-text'], ['integer', 'add-property-number'], ['boolean', 'add-property-yesno'], ['link', 'add-property-person'], ['formula', 'add-property-formula']].map(([v, k], i) => `<label><input type="radio" name="ptype-${esc(id)}" value="${v}"${i ? '' : ' checked'}><span>${esc(T(k))}</span></label>`).join('')}
+              </span>
+              <span class="formula-row">
+                <input type="text" data-formula placeholder="${esc(T('add-property-formula-box'))}" aria-label="${esc(T('add-property-formula'))}" spellcheck="false">
+                <label>${esc(T('add-property-gives'))} <select data-gives aria-label="${esc(T('add-property-gives'))}">${[['number', 'add-property-number'], ['boolean', 'add-property-yesno'], ['text', 'add-property-text'], ['datetime', 'add-property-when']].map(([v, k]) => `<option value="${v}">${esc(T(k))}</option>`).join('')}</select></label>
               </span>
               <button type="submit" class="go" title="${esc(T('add-property-button'))}" aria-label="${esc(T('add-property-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
             </form>
@@ -1371,15 +1476,17 @@
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) await X.refresh();
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this town's yet: asked again at the next look)
     if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
-    X.setRows((await api('GET', '/api/tables/rows')).rows);
+    // (with the instant the engine computed them at: the witness's NOW() is the world's look, never this browser's clock)
+    const { rows, at } = await api('GET', '/api/tables/rows');
+    X.setRows(rows, { now: at });
   }
 
   // ---- what a reader does
   document.addEventListener('change', (e) => {
     const el = e.target;
     // The thumbnail's relationship: ticking it switches on the rules it needs, in the same change.
-    if (GRAPH && el.dataset.prop) return togglePick(relPick(el.dataset.prop), el.checked);
-    if (GRAPH && el.dataset.propPick) return togglePick(el.dataset.propPick, el.checked);
+    if (BARRED && el.dataset.prop) return togglePick(relPick(el.dataset.prop), el.checked);
+    if (BARRED && el.dataset.propPick) return togglePick(el.dataset.propPick, el.checked);
     // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
     if (TOWN && (el.dataset.define || el.dataset.rule || el.dataset.world) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'rule', rule: el.dataset.rule, on: el.checked }]);
@@ -1399,12 +1506,8 @@
     e.preventDefault();
     try {
       const ops = [];
-      if (e.target.dataset.add !== undefined) {
-        const [select, input] = e.target.querySelectorAll('select, input[type="text"]');
-        const text = input.value.trim();
-        if (!text) return;
-        stating(patternById(select.value), e.target.closest('.person').dataset.id, text, ops);
-      } else if (e.target.dataset.addProperty !== undefined) {
+      if (e.target.dataset.add !== undefined) return stateFromCard(e.target);
+      else if (e.target.dataset.addProperty !== undefined) {
         addProperty(e.target);
         return;
       } else if (e.target.dataset.portrait !== undefined) {
@@ -1415,6 +1518,33 @@
       if (ops.length) edit(ops);
     } catch (err) { say(err.message, true); }
   });
+  // A card's State a fact has no button (owner, 2026-12-20: "Remove the checkmark when adding a fact. As soon as they have entered the object or value, it
+  // should add that fact and close that window"): a name picked from the list, Enter, or leaving the box with something typed in it states the fact, and
+  // once it is stated the card closes (a card drawn in a list, not in its own window, folds its form instead).
+  async function stateFromCard(form) {
+    const select = form.querySelector('select'), input = form.querySelector('input[type="text"]');
+    const text = input.value.trim();
+    if (!text || form.dataset.stating) return;
+    const ops = [], person = form.closest('.person');
+    try { stating(patternById(select.value), person.dataset.id, text, ops); } catch (err) { say(err.message, true); return; }
+    if (!ops.length) return;
+    form.dataset.stating = '1';
+    input.value = '';
+    const pop = document.getElementById('person-pop'), inPop = !!pop?.open && pop.contains(person), id = person.dataset.id;     // (the card is drawn again by the edit)
+    const done = await edit(ops);
+    delete form.dataset.stating;
+    if (!done) return;
+    if (inPop) { if (pop.open) pop.close(); return; }
+    openMore.delete(id);
+    const more = document.querySelector(`.person[data-id="${CSS.escape(id)}"] details.person-more`);
+    if (more) more.open = false;
+  }
+  document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-add]'); if (form && e.target.matches('input[type="text"]')) stateFromCard(form); });
+  // (a name picked from the list of names is entered at once: the browser says so as an input that replaces the text)
+  document.addEventListener('input', (e) => {
+    const form = e.target.closest?.('form[data-add]');
+    if (form && e.target.matches('input[type="text"]') && (e.inputType === 'insertReplacementText' || e.inputType === undefined)) stateFromCard(form);
+  });
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's
@@ -1424,6 +1554,9 @@
     // What somebody is: stated with a click on the class, taken back with a click on it stated.
     if (personCard && d.class && d.on !== undefined) return edit([{ op: d.on === '1' ? 'state' : 'unstate', subject: personCard.dataset.id, property: typeProperty().PropertyId, object: d.class }]);
     if (d.unstate) { const f = F.facts.find((x) => x.id === d.unstate && x.state === 'stated'); return f ? edit([unstateOp(f.s, f.p.Property, f.o)]) : null; }
+    if (d.unstateSaid) { const op = saidOps.get(d.unstateSaid); return op ? edit([op]) : null; }
+    if (personCard && d.linkPlus) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: personCard.dataset.id, property: patternById(d.linkPlus).Property }); return null; }
+    if (d.statedPlus !== undefined) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: selected && person(selected) ? selected : null }); return null; }
     if (personCard && d.portraitPick !== undefined) return edit([{ op: 'portrait', id: personCard.dataset.id, portrait: d.portraitPick || null }]);
     if (d.removePerson !== undefined) return edit([{ op: 'leave', id: personCard.dataset.id }]);
     return null;
@@ -1626,7 +1759,7 @@
   // comes before the menu is shown).
   // Beside a stop: one pop-up at a time (the rules, what follows, how to edit), opened from the bar over the graph;
   // a click outside it or Escape closes it. A rule ticked in it stays open, so several can be set.
-  if (GRAPH) {
+  if (BARRED) {
     const pop = (name) => { document.body.dataset.popOpen = name; for (const b of document.querySelectorAll('button[data-pop]')) b.setAttribute('aria-expanded', String(b.dataset.pop === name)); };
     document.addEventListener('click', (e) => {
       const opener = e.target.closest('button[data-pop]');
@@ -1636,6 +1769,36 @@
       return null;
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.dataset.popOpen) pop(''); });
+    // ?frame=bar: the page around it (street/scene/worldbar.js) sizes the frame to what it shows (the bar, or the bar and the box it has open), closes what
+    // it has open when a press lands anywhere else there, and shows its own words for the ? (a visualizer's words are its own, not the graph's how-to).
+    if (BAR) {
+      const OPEN_WIDTH = 560;                         // (a box opens at most this wide; the frame is that wide while one is open)
+      const boxes = () => ['join-pop', 'props-pop'].map((id) => document.getElementById(id)).filter((el) => el && !el.hidden);
+      let said = '';
+      const tell = () => {
+        const bar = document.getElementById('graph-bar');
+        if (!bar) return;
+        const open = boxes(), b = bar.getBoundingClientRect();
+        const height = Math.ceil(Math.max(b.bottom, ...open.map((el) => el.getBoundingClientRect().top + el.scrollHeight)) + 6);
+        const size = { type: 'erb-bar-size', open: open.length > 0, width: open.length ? OPEN_WIDTH : Math.ceil(b.width + 12), height };
+        const key = JSON.stringify(size);
+        if (key !== said) { said = key; parent.postMessage(size, location.origin); }
+      };
+      new MutationObserver(tell).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'style', 'data-pop-open'] });
+      new ResizeObserver(tell).observe(document.body);
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || e.source !== parent) return;
+        if (e.data?.type === 'erb-bar-close') {
+          for (const el of boxes()) el.hidden = true;
+          for (const b of document.querySelectorAll('#graph-bar [aria-expanded="true"]')) b.setAttribute('aria-expanded', 'false');
+          if (document.body.dataset.popOpen) pop('');
+        }
+      });
+      // (the ? is the page's: its open or shut is said to the page around it, which shows its own words)
+      new MutationObserver(() => parent.postMessage({ type: 'erb-bar-help', open: document.body.dataset.popOpen === 'help' }, location.origin))
+        .observe(document.body, { attributes: true, attributeFilter: ['data-pop-open'] });
+      tell();
+    }
   }
   // Beside a stop: the bar down the edge of What follows is dragged to give it more or less room; kept in this browser.
   if (GRAPH) {
@@ -1702,7 +1865,7 @@
     if (!pop || popped === null) return;
     const row = person(popped);
     if (!row) { pop.close(); return; }
-    const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}`;
+    const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}<p class="card-said" role="status" hidden></p>`;
     if (html === popDrawn && pop.firstChild) return;
     const using = pop.contains(document.activeElement) ? document.activeElement : null;
     if (using && using.matches('select')) {
@@ -1710,14 +1873,16 @@
       return;
     }
     const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
-    const kept = controls().map((el) => ({ value: el.value, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
+    const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
     const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
     pop.innerHTML = html;
     popDrawn = html;
+    paintSaid(pop.querySelector('.card-said'));
     if (sameCard) controls().forEach((el, i) => {
       const k = kept[i];
       if (!k) return;
-      if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
+      if (el.type === 'radio') el.checked = k.checked;       // (which kind of property is being added: a formula's box shows while it is the choice)
+      else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
     });
     if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the town has its marks at once

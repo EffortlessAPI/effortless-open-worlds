@@ -91,7 +91,7 @@ test('Add a property on a card offers yes / no, and a yes / no column is what it
   try {
     await page.size(380, 800);
     await showCard(page, 'Otto');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#person-pop [data-add-property] input[type="radio"]')].map((r) => r.value)`), ['string', 'integer', 'boolean', 'link'], 'text, number, yes / no, a person');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#person-pop [data-add-property] input[type="radio"]')].map((r) => r.value)`), ['string', 'integer', 'boolean', 'link', 'formula'], 'text, number, yes / no, a person, worked out by a formula (card-derived-value.test.mjs)');
     await page.run(`(() => { window.__sent = []; const f0 = window.fetch; window.fetch = (u, o) => { if (String(u).includes('/api/concepts/edit')) window.__sent.push(String(o?.body)); return f0(u, o); }; return 1; })()`);
     await page.run(`(() => { const f = document.querySelector('#person-pop [data-add-property]'); f.closest('details').open = true; f.querySelector('input[type="text"]').value = 'is hungry'; f.querySelector('input[value="boolean"]').checked = true; f.requestSubmit(); return 1; })()`);
     // What it asks the platform for is a yes / no column (the new column then shows as a tick box on a card: `p.boolean`, held by the first test here).

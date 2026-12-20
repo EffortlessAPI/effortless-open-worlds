@@ -19,9 +19,9 @@ export function garagePlan(view, bindings) {
     return t;
   };
   const T = {
-    garage: term('Workshop', 'garage'), bay: term('Workshop', 'bay'), hasBay: term('Workshop', 'hasBay'), worksAt: term('Workshop', 'worksAt'),
+    garage: term('Workshop', 'garage'), bay: term('Workshop', 'bay'), hasBay: term('Workshop', 'hasBay'), worksAt: term('Workshop', 'worksAt'), closed: term('Workshop', 'closed'),
     vehicle: term('ParkedVehicle', 'vehicle'), car: term('ParkedVehicle', 'car'), truck: term('ParkedVehicle', 'truck'), parkedIn: term('ParkedVehicle', 'parkedIn'),
-    plate: term('ParkedVehicle', 'plate'), problem: term('ParkedVehicle', 'problem'),
+    plate: term('ParkedVehicle', 'plate'), problem: term('ParkedVehicle', 'problem'), brandNew: term('ParkedVehicle', 'brandNew'),
     mechanic: term('Repair', 'mechanic'), repairs: term('Repair', 'repairs'), uses: term('Repair', 'uses'), tool: term('Repair', 'tool'),
     lift: term('Hoist', 'lift'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
   };
@@ -36,7 +36,8 @@ export function garagePlan(view, bindings) {
   const valueOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? String(v[v.length - 1].value) : null; };
   const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
 
-  const garages = claim(T.garage).map((id) => ({ ...face(id), bays: [] }));
+  // (closed: the world concludes nobody works there, a class the catalog binds; the page counts nobody)
+  const garages = claim(T.garage).map((id) => ({ ...face(id), bays: [], closed: is(id, T.closed) }));
   const bayIds = claim(T.bay);
   const bayOf = new Map();
   for (const g of garages) for (const b of objects(T.hasBay, g.id)) if (bayIds.includes(b) && !bayOf.has(b)) { bayOf.set(b, g.id); g.bays.push(b); }
@@ -46,7 +47,7 @@ export function garagePlan(view, bindings) {
 
   // A vehicle is drawn as what it most specifically is: a truck, a car, or a plain vehicle when the world says neither.
   const vehicles = claim(T.vehicle).map((id) => {
-    const v = { ...face(id), kind: is(id, T.truck) ? 'truck' : is(id, T.car) ? 'car' : 'vehicle', plate: valueOf(T.plate, id), problem: valueOf(T.problem, id), bay: null, crowded: null, mechanics: [], lift: null };
+    const v = { ...face(id), kind: is(id, T.truck) ? 'truck' : is(id, T.car) ? 'car' : 'vehicle', plate: valueOf(T.plate, id), problem: valueOf(T.problem, id), brandNew: valueOf(T.brandNew, id) === 'true', bay: null, crowded: null, mechanics: [], lift: null };
     // In the first bay it is parked in that holds no other vehicle; a bay that holds one already leaves it in the lot (and says so).
     for (const b of objects(T.parkedIn, id)) {
       if (!bay.has(b)) continue;

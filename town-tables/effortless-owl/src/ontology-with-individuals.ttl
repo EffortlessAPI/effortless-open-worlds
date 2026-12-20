@@ -1188,6 +1188,12 @@ effortless-towns-with-a-rulebook-underneath:namespace a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Namespace" .
 
+effortless-towns-with-a-rulebook-underneath:notIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-towns-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "NotIn" ;
+    rdfs:comment "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)." .
+
 effortless-towns-with-a-rulebook-underneath:object a owl:ObjectProperty ;
     rdfs:range effortless-towns-with-a-rulebook-underneath:Individuals ;
     rdfs:label "Object" .

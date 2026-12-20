@@ -2361,7 +2361,7 @@
   function configureWitness() {
     if (!W()) return;
     W().configure({ typescript: config.typescript || null, basePath: SELF_BASE || config.basePath || "/rulebook-explainer-dag" });
-    if (config.rows) { W().setRows(config.rows); }
+    if (config.rows) { W().setRows(config.rows, { now: config.rowsNow || null }); }
   }
   // "ready" | "loading" | "error" | "off". Asking starts the load; `then` runs once when it ends.
   function witnessState(then) {
@@ -4065,8 +4065,9 @@
     witnessPickerHtml,
     // Resolves when the witness has been computed (rejects with why it could not be).
     witnessReady: () => loadWitnessScript().then(() => { configureWitness(); return W().ready(); }),
-    // An app's live rows in place of the rulebook's own: { Table: [row, …] }.
-    setRows: (tables) => { config.rows = tables || null; if (W()) { W().setRows(config.rows); } rerenderCurrent(); },
+    // An app's live rows in place of the rulebook's own: { Table: [row, …] }. options.now: the instant
+    // (ISO-8601) they were computed at, which the witness's NOW() and TODAY() then are (the browser's clock otherwise).
+    setRows: (tables, options) => { config.rows = tables || null; config.rowsNow = (options && options.now) || null; if (W()) { W().setRows(config.rows, { now: config.rowsNow }); } rerenderCurrent(); },
     // Ask now whether the project has built again since this page loaded its copy, and
     // load the newer build if so (resolves true when it did). Opening a popup or a page
     // of the explainer asks by itself; a host that knows the rulebook just changed calls this.

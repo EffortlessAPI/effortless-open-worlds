@@ -5,6 +5,8 @@
 //    if several remain, the first in the class list's order).
 //  - A link is an arrow from the subject's box to the object's box, labelled with the property's words: solid when stated, dashed when only concluded.
 //  - Up to ALL_ARROWS_UP_TO individuals every arrow is drawn; beyond that only the links of the box pointed at or picked (the page says so).
+import { picking } from '../street/scene/pick.js';
+
 const ALL_ARROWS_UP_TO = 100;
 const BOX_W = 150, BOX_H = 26, GAP = 8, LANE_W = 260, TOP = 40, PAD = 12;
 const NS = 'http://www.w3.org/2000/svg';
@@ -18,6 +20,9 @@ const el = (name, attrs = {}, text) => {
 const params = new URLSearchParams(location.search);
 const backend = params.get('backend');
 let town, boxes = new Map(), arrows = [], picked = null, hovered = null, all = false;
+// A click picks a box, and the graph beside the stop picks the same one (and the other way round): ../street/scene/pick.js, the same in every visualizer.
+const Pick = picking({ selector: '.box[data-id]', idOf: (g) => g.dataset.id, label: (id) => town?.individuals.find((i) => i.id === id)?.label || id,
+  changed: (_, now) => { if (now === picked) return; picked = now; if (town) { refreshLit(); showPanel(); } } });
 
 async function load() {
   const r = await fetch('/api/town', { headers: backend ? { 'X-ERB-Backend': backend } : {} });
@@ -67,7 +72,7 @@ function draw() {
       g.appendChild(el('title', {}, m.label || m.id));
       g.addEventListener('mouseenter', () => { hovered = m.id; refreshLit(); });
       g.addEventListener('mouseleave', () => { hovered = null; refreshLit(); });
-      g.addEventListener('click', () => { picked = picked === m.id ? null : m.id; refreshLit(); showPanel(); });
+      g.addEventListener('click', () => Pick.pick(m.id));
       boxes.set(m.id, { g, x, y, lane: li });
     });
   });
@@ -94,6 +99,7 @@ function draw() {
   document.getElementById('world-type').textContent = `${town.world.Label} \u2014 a world of type ${town.world.WorldType ?? 'Town'}`;
   document.getElementById('totals').textContent = `${town.individuals.length} individuals · ${town.totals.CountOfStatedFacts} stated facts · ${town.totals.CountOfConclusions} conclusions · ${arrows.length} arrows`;
   document.getElementById('note').textContent = all ? '' : `This world has ${town.individuals.length} individuals: arrows are drawn only for the box pointed at or picked.`;
+  Pick.sync((id) => boxes.has(id));
   refreshLit();
 }
 

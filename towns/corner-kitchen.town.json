@@ -84,9 +84,12 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isSiblingOf": false, "hasAddress": false, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "isJuggler": false,
-    "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true, "reliesOn": true,
-    "worksStation": true, "isForTable": true
+    "isSiblingOf": false, "hasAddress": false, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false,
+    "isJuggler": false, "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true,
+    "reliesOn": true, "worksStation": true, "isForTable": true, "isParentOf": false, "isChildOf": false, "isSpouseOf": false, "isFriendOf": false,
+    "attends": false, "hasGradeLevel": false
   },
-  "settings": { "BigSchoolMinSize": 3 }
+  "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
+  "views": ["Kitchen", "Graph", "OntologyEditor"],
+  "picture": {"emoji": "🍳"}
 }

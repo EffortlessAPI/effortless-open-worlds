@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Effortless Towns: a town through time</title>
+<title>Open World Editor: a world through time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@
   <!-- The band: the brand; at the right, the person's town designer (one line; its steps and Restart / Stop under it) and their account (who, sign out). -->
   <header class="front-band"><a class="front-brand" href="/towns"><b id="front-name"></b><span id="front-sub"></span></a>
     <div class="front-right">
+      <a id="home-administration" class="admin-entry" href="/towns" data-kind="page" hidden></a>
       <div id="engine-status" class="engine-status" hidden role="status" aria-live="polite"></div>
       <div class="account" id="account" hidden><button type="button" id="account-open" class="account-open" aria-expanded="false" aria-controls="account-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></button><div id="account-pop" class="front-pop account-pop" hidden></div></div>
     </div></header>

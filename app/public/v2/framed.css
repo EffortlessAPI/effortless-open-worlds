@@ -262,3 +262,12 @@ html.framed-town .pick-group .rules .effect { font-size: 0.7rem; padding: 0 6px;
 html.framed-town .pick-group li.rule-tab .effects .effect:not(.some), html.framed-town .pick-group li.class-eq .effects .effect:not(.some) { display: none; }
 html.framed-town .pick-group li.rule-tab .effect b, html.framed-town .pick-group li.class-eq .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent, #fff); }
 html.framed-town .pick-group li.rule-tab .rule-desc { display: none; }
+
+/* ?frame=bar: the graph's bar alone, + ⚙ ?, in the corner of a visualizer (street/scene/worldbar.js). Nothing else of the page is shown; the boxes the
+   plus and the gear open drop under it, inside the frame, which the page around it sizes to them. */
+html.framed-bar, html.framed-bar body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+html.framed-bar body > *:not(#graph-bar):not(.fact-pop):not(.dag-hovercard-shell) { display: none !important; }
+html.framed-bar body { text-align: right; }
+html.framed-bar #graph-bar { display: inline-flex; gap: 6px; padding: 4px 6px; margin: 0; text-align: left; }      /* (as wide as its buttons: the frame is sized to it) */
+html.framed-bar #graph-bar .pop-open { width: 30px; height: 30px; padding: 0; font-size: 0.95rem; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+html.framed-bar #graph-bar .join-pop { position: fixed; right: 6px; left: auto; max-height: calc(100vh - 50px); overflow: auto; }

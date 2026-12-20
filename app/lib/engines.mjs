@@ -336,10 +336,16 @@ class PostgresEngine {
   // from the database itself (never rebuilt from a naming rule).
   async mapping() {
     if (this.names) return this.names;
-    const cols = await this.pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = current_schema()");
-    const byRelation = {};
-    for (const { table_name, column_name } of cols.rows) (byRelation[table_name] ||= []).push(column_name);
+    const cols = await this.pool.query("SELECT table_name, column_name, data_type FROM information_schema.columns WHERE table_schema = current_schema() ORDER BY table_name, ordinal_position");
+    const byRelation = {}, typeOf = {};
+    for (const { table_name, column_name, data_type } of cols.rows) { (byRelation[table_name] ||= []).push(column_name); typeOf[`${table_name}.${column_name}`] = data_type; }
     const relations = Object.keys(byRelation);
+    // Each base table's primary key (its columns, in the key's order): the mirror writes a row by it (sync).
+    const keys = await this.pool.query(`SELECT c.relname, a.attname FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid
+      JOIN LATERAL unnest(i.indkey) WITH ORDINALITY k(attnum, n) ON true JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum = k.attnum
+      WHERE i.indisprimary AND c.relnamespace = current_schema()::regnamespace ORDER BY c.relname, k.n`);
+    const keyOf = {};
+    for (const { relname, attname } of keys.rows) (keyOf[relname] ||= []).push(attname);
     const names = {};
     for (const [name, table] of Object.entries(this.ws.tables)) {
       const base = relations.find((r) => !r.startsWith('vw_') && norm(r) === norm(name));
@@ -350,7 +356,7 @@ class PostgresEngine {
         if (!col) throw new Error(`${relation} has no column for ${name}.${f}: the database is from another build; reload it`);
         return [f, col];
       }));
-      names[name] = { base, view, baseCols: pick(base, table.stored), viewCols: pick(view, table.fields.filter(inView).map((f) => f.name)) };
+      names[name] = { base, view, baseCols: pick(base, table.stored), viewCols: pick(view, table.fields.filter(inView).map((f) => f.name)), key: keyOf[base] ?? null, columns: byRelation[base].map((c) => ({ name: c, type: typeOf[`${base}.${c}`] })) };
     }
     this.names = names;
     return names;
@@ -392,17 +398,40 @@ class PostgresEngine {
         const next = ready.length ? ready : [...pending].slice(0, 1);   // a cycle of keys: in the order given
         for (const t of next) { stale.push(t); pending.delete(t); }
       }
+      // Only the rows that differ are written: new rows inserted (tables pointed at first), changed rows updated, rows that are gone
+      // deleted (tables that point first), each found by the base table's primary key against what the database holds now. A write
+      // then touches only those rows, so the generated caches refill only what they reach (rulebook-to-postgres's narrowed refill).
+      // Until 2026-12-20 every table was emptied and filled again on every change: each change was a whole load of the database, every
+      // cache emptied and refilled, 45 s over a world of 1,025 (testing/scale/scale.test.mjs, testing/app/postgres-writes-what-changed.test.mjs).
+      // A table with no primary key (none is generated so, but the database is not ours to assume) is replaced whole, as before.
+      const ident = (c) => `"${c.replace(/"/g, '""')}"`;
+      const plan = stale.map((t) => {
+        const { base, baseCols, key, columns } = names[t];
+        const rows = this.ws.rows(t).map((row) => Object.fromEntries(Object.entries(baseCols).map(([f, c]) => [c, row[f] ?? null])));
+        const keyed = key && key.every((k) => Object.values(baseCols).includes(k));
+        return { t, base, rows, json: JSON.stringify(rows), key: keyed ? key : null, rest: keyed ? columns.filter((c) => !key.includes(c.name)) : null };
+      });
       const client = await this.pool.connect();
       try {
         await client.query('BEGIN');
         const versions = {};
-        for (const t of [...stale].reverse()) await client.query(`DELETE FROM ${names[t].base}`);   // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
-        for (const t of stale) {
-          const { base, baseCols } = names[t];
-          versions[t] = this.ws.tableVersion[t];
-          const rows = this.ws.rows(t).map((row) => Object.fromEntries(Object.entries(baseCols).map(([f, c]) => [c, row[f] ?? null])));
-          if (rows.length) await client.query(`INSERT INTO ${base} SELECT * FROM json_populate_recordset(null::${base}, $1::json)`, [JSON.stringify(rows)]);
+        for (const p of plan) versions[p.t] = this.ws.tableVersion[p.t];
+        const rowsOf = (p) => `json_populate_recordset(null::${p.base}, $1::json)`;
+        const same = (p, a, b) => p.key.map((k) => `${a}.${ident(k)} = ${b}.${ident(k)}`).join(' AND ');
+        for (const p of plan.filter((x) => x.key && x.rows.length)) {
+          await client.query(`INSERT INTO ${p.base} SELECT n.* FROM ${rowsOf(p)} n WHERE NOT EXISTS (SELECT 1 FROM ${p.base} b WHERE ${same(p, 'b', 'n')})`, [p.json]);
+          // (a column of a type with no equality, json, is compared as its text)
+          const cmp = (a) => p.rest.map((c) => `${a}.${ident(c.name)}${['json', 'xml', 'point'].includes(c.type) ? '::text' : ''}`).join(', ');
+          if (p.rest.length) await client.query(`UPDATE ${p.base} b SET (${p.rest.map((c) => ident(c.name)).join(', ')}) = ROW(${p.rest.map((c) => `n.${ident(c.name)}`).join(', ')})
+            FROM ${rowsOf(p)} n WHERE ${same(p, 'b', 'n')} AND ROW(${cmp('b')}) IS DISTINCT FROM ROW(${cmp('n')})`, [p.json]);
         }
+        for (const p of [...plan].reverse()) {
+          // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
+          if (!p.key) await client.query(`DELETE FROM ${p.base}`);
+          else await client.query(`DELETE FROM ${p.base} b WHERE NOT EXISTS (SELECT 1 FROM ${rowsOf(p)} n WHERE ${same(p, 'b', 'n')})`,
+            [JSON.stringify(p.rows.map((r) => Object.fromEntries(p.key.map((k) => [k, r[k]]))))]);
+        }
+        for (const p of plan.filter((x) => !x.key && x.rows.length)) await client.query(`INSERT INTO ${p.base} SELECT * FROM ${rowsOf(p)}`, [p.json]);
         await client.query('COMMIT');
         Object.assign(this.synced, versions);
         for (const t of stale) this.filled[names[t].base] = ids[names[t].base];

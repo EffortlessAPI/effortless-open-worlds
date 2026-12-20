@@ -6,6 +6,8 @@
 // by the engine like every other value (GET /api/town/clock, the same reading as /api/town's `clock`); between two readings the
 // time shown moves on at the clock's speed, which is drawing only. Every change is POST /api/town/edit { op: 'clock' }, and the
 // pages beside it are told to look again (erb-changed), so a ride's seconds left follow at once. The words are PageTexts clock-*.
+// The time and whether the clock runs are readable at a glance at every width of the band (owner, 2026-12-20: "the time should start by default, and
+// should maybe be more prominent"): a dot that pulses while it runs, a "stopped" badge while it does not (stops.css).
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SPEEDS = [1, 2, 10, 60];
@@ -16,7 +18,7 @@
     wrap.className = 'world-clock';
     wrap.innerHTML = `<button type="button" class="clock-open" aria-haspopup="dialog" aria-expanded="false" title="${esc(S('clock-hint'))}" aria-label="${esc(S('clock-title'))}">` +
       '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path class="hands" d="M8 4.4V8l2.6 1.6"/></svg>' +
-      '<span class="clock-time">--:--:--</span><span class="clock-state"></span></button>' +
+      '<span class="clock-dot" aria-hidden="true"></span><span class="clock-time">--:--:--</span><span class="clock-state"></span></button>' +
       `<div class="clock-pop" role="dialog" aria-label="${esc(S('clock-title'))}" hidden>` +
       `<div class="clock-bar"><b>${esc(S('clock-title'))}</b><button type="button" class="clock-x" aria-label="${esc(S('bar-close'))}">\u00d7</button></div>` +
       '<div class="clock-now"><span class="clock-big">--:--:--</span> <span class="clock-day"></span></div>' +
@@ -45,6 +47,8 @@
       const now = shown();
       wrap.classList.toggle('none', !clock);
       wrap.classList.toggle('running', !!clock?.running);
+      wrap.classList.toggle('stopped', !!clock && !clock.running);
+      wrap.dataset.state = !clock ? 'none' : clock.running ? 'running' : 'stopped';     // (running: a dot that pulses; stopped: a badge that says so)
       wrap.querySelector('.clock-time').textContent = now ? hms(now) : S('clock-none');
       button.title = `${now ? `${hms(now)} ${now.toISOString().slice(0, 10)}. ` : ''}${S('clock-hint')}`;
       wrap.querySelector('.clock-state').textContent = !clock ? '' : clock.running ? (Number(clock.speed) !== 1 ? S('clock-speed-n').replace('{n}', clock.speed) : '') : S('clock-stopped');

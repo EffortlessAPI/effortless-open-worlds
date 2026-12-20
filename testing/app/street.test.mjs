@@ -971,9 +971,14 @@ test('somebody dragged onto bare ground stays where they were put, and the stree
     await page.until(`street.asides().some((a) => a.id === 'Dax')`, 'Dax is set aside');
     const [px, py] = await centre('.person[data-person="Dax"]');
     assert.ok(Math.abs(px - spot[0]) < 40 && Math.abs(py - spot[1]) < 60, `Dax stays where he was put (${px},${py} vs ${spot})`);
+    // Where somebody stands is the translate of their figure; its box also changes size as they are put down (1.15 while carried, then easing to
+    // their size where they stand), so the box's centre moves for a few frames after the drop without anybody moving. Until 2026-12-20 this
+    // compared box centres and failed whenever the first was read before those frames (a loaded machine).
+    const at = () => page.run(`document.querySelector('.person[data-person="Dax"]').getAttribute('transform').match(/translate\\(([-\\d.]+) ([-\\d.]+)\\)/).slice(1).map(Number)`);
+    const [ax, ay] = await at();
     await new Promise((r) => setTimeout(r, 600));
-    const [qx, qy] = await centre('.person[data-person="Dax"]');
-    assert.ok(Math.abs(qx - px) < 3 && Math.abs(qy - py) < 3, 'and does not drift back');
+    const [qx, qy] = await at();
+    assert.ok(Math.abs(qx - ax) < 1 && Math.abs(qy - ay) < 1, `and does not drift back (${ax},${ay} then ${qx},${qy})`);
     assert.equal(await stated(), was, 'the town is as it was: nothing was changed by moving him');
     // the street forgets it when he goes on to something else
     await page.run(`street.setTime(0.6)`);

@@ -658,7 +658,7 @@ test('the tables\' rulebook editor is handed the town when it is opened, not aft
     saves(await tablesNow(), (d) => { d.Reasoning.data[0].SymmetricIsOn = false; });
     state = await stand();
     assert.deepEqual([state.version, state.changes.total, state.news.bad], [3, 0, false]);
-    assert.match(state.news.message, /^Rulebook v3: the town's tables were saved from their rulebook editor/);
+    assert.match(state.news.message, /^Rulebook v3: the world's tables were saved from their rulebook editor/);
     assert.equal(await rule('symmetric'), false);
 
     // 6. Saved again saying the same: nothing.
@@ -674,7 +674,7 @@ test('the tables\' rulebook editor is handed the town when it is opened, not aft
     saves(held, (d) => { d.Reasoning.data[0].InverseIsOn = false; });
     state = await stand();
     assert.deepEqual([state.version, state.news.bad], [3, true]);
-    assert.match(state.news.message, /the town has changed here since the editor was handed it/);
+    assert.match(state.news.message, /the world has changed here since the editor was handed it/);
     assert.deepEqual([await rule('inverse'), await rule('domain')], [true, false], 'nothing of it was taken, and the change here stands');
     assert.equal((await api('GET', '/api/editor?form=concept')).follows, undefined, 'only the tables\' editor follows the town');
   } finally { app.stop(); editor.close(); try { psql('-c', `drop database if exists ${name} with (force)`); } catch { /* the server may be gone with the app */ } }

@@ -298,7 +298,31 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .seg label { cursor: pointer; position: relative; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
+/* Add a property: its fifth choice, a value worked out by a formula, asks for the formula and what it gives, only while it is the choice. */
+.composer[data-add-property] .seg { flex: 1 1 100%; flex-wrap: wrap; border-radius: 14px; }
+.composer[data-add-property] .formula-row { display: none; flex: 1 1 100%; gap: 5px; align-items: center; flex-wrap: wrap; }
+.composer[data-add-property]:has(input[value="formula"]:checked) .formula-row { display: flex; }
+.person-more .composer .formula-row input[data-formula] { flex: 1 1 12em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+.formula-row label { font-size: 0.78rem; color: var(--quiet); }
+.formula-row select { padding: 3px 6px; font-size: 0.8rem; border-radius: 999px; }
+/* What came of a change made in a card, inside it (framed as the card alone, the header's tray is not shown). */
+.person-pop .card-said { margin: 8px 12px 4px; font-size: 0.8rem; color: var(--quiet); }
+.person-pop .card-said.bad { color: #b3261e; font-weight: 600; }
+/* A value worked out by a formula, on a card: computed, never typed in. */
+.chip.derived { border-style: dotted; font-variant-numeric: tabular-nums; }
 .seg span { display: block; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; color: var(--quiet); }
 .seg input:checked + span { background: var(--ink); color: var(--panel); }
 .seg input:focus-visible + span { outline: 2px solid var(--fx, var(--ink)); outline-offset: -2px; }
 .person-more .chips .leave { margin-left: auto; }
+
+/* What is stated: a small trash can after each line takes the fact back (graph.js said; the street's list has the same one, TownTools.TRASH). It shows while
+   the line is pointed at, and always on a touch screen. */
+#stated li { position: relative; }
+#stated li .trash { margin-left: 4px; display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; vertical-align: -4px; border: 0; border-radius: 6px;
+  background: none; color: #8895a2; cursor: pointer; opacity: 0; transition: opacity 0.12s, background 0.12s, color 0.12s; }
+#stated li:hover .trash, #stated li .trash:focus-visible { opacity: 1; }
+#stated li .trash:hover { background: #fbe4e0; color: #b3261e; }
+@media (hover: none) { #stated li .trash { opacity: 1; } }
+
+/* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are v2/fact-pop.js). */
+.person .facts .fact-plus { margin-left: 4px; }

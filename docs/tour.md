@@ -1,16 +1,19 @@
-# The tour: ten stops and Discuss
+# The tour: the views, and Discuss
 
 [Back to the front page](../README.md)
 
-The app opens on a line of ten stops. Each stop is one form the same town is shown in. Every stop is the same
-page: the stop's own editor on the left, and the town's graph on the right, so each editor shows itself to be one
-more view of exactly that graph. A change made on either side is on the other within seconds.
+A world opens on a row of views: the tabs it names, then a **+** that installs any other visualizer of the catalog
+([Worlds and visualizers](worlds.md)). Bremen Musician Town starts with the Street, the Graph and the Ontology.
+Each view is one form the same world is shown in, and most have the world's graph beside them, so each one shows
+itself to be one more view of exactly that graph. A change made on either side is on the other within seconds.
 
 ![The Concept editor on the left, the same graph on the right](../assets/the-concept-editor.png)
 
 ## The stops
 
-The stops are rows of the rulebook's `Stops` table. A new stop, or another order, is a row and not code.
+Each view is a visualizer of the catalog, and what the frame does with its page is a row of the rulebook's `Stops`
+table. A new view, or another order, is data and not code. The ten below are the ones the tour walks; the numbers
+are the tour's order, not the tabs'.
 
 | | Stop | What it shows | What you can change there |
 |---|---|---|---|
@@ -24,9 +27,6 @@ The stops are rows of the rulebook's `Stops` table. A new stop, or another order
 | 8 | **Rulebook** | The general-purpose editor every Effortless rulebook gets: a tool that knows nothing about the town edits it. | A row, a field or a formula. Its own Save brings the change back. |
 | 9 | **Excel** | The workbook: a sheet per table, and every rule a live formula. | A row or a cell, in Excel. The file goes out and comes back with the buttons under the stop. |
 | 10 | **Docs** | The rules in plain language, in 16 languages. | Nothing: this stop is only read. |
-
-In the app today the first stop still carries the name of the project's first town. It is renamed with the rest
-([TOWNS-PLAN.md](../TOWNS-PLAN.md)).
 
 ## One change, carried down the line
 

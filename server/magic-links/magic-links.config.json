@@ -11,7 +11,7 @@
   "userRolesUserField": "",
   "userRolesRoleField": "",
   "adminRole": "admin",
-  "sessionHours": "8",
+  "sessionHours": "720",
   "claims": "",
   "protect": "/api",
   "publicPaths": "/api/health,/api/join",

@@ -97,8 +97,11 @@ test('a world with no garage opens, says so in words, and lists everything it ca
   } finally { await page.close(); app.stop(); }
 });
 
-test('the Garage is a tab of the first stop for a world of type Town', { timeout: 120000 }, async () => {
+test('the Garage is one + away on a world of type Town, and a tab once installed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44013 });
+  // (the tests' town names no views, and its type suggests the Street and the forms: the Garage is one + away, and installed here; owner, 2026-12-20)
+  assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Garage'), 'the + offers the Garage');
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Garage', on: true, at: 1 }] });
   const page = await openPage('http://127.0.0.1:44013/v2/?stop=street&visualizer=Garage');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
@@ -107,8 +110,8 @@ test('the Garage is a tab of the first stop for a world of type Town', { timeout
     assert.deepEqual([garage?.page, garage?.hosting, garage?.canShow], ['/v2/garage/', 'in-page', true]);
     assert.ok(['Workshop', 'ParkedVehicle', 'Repair', 'Hoist', 'WaitingRoom', 'Unknowns', 'LinksOnHover'].every((w) => garage.implements.includes(w)));
     assert.equal(garage.widgets.ParkedVehicle.roles.truck, 'Truck', 'the terms are the catalog\'s');
-    await page.until(`document.querySelector('#visualizer-tabs button[data-visualizer=Garage]')`, 'the Garage tab');
-    assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Garage');
+    await page.until(`document.querySelector('#steps .step[data-view=Garage]')`, 'the Garage tab');
+    assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Garage');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/garage\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.garage?.plan(); })()`, 'the garage in the left frame');
     assert.deepEqual(await page.errors(), []);
@@ -123,8 +126,8 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
     values: [],
   };
   const roles = (r) => ({ roles: r });
-  const bindings = { Workshop: roles({ garage: 'Workshop', bay: 'Stall', hasBay: 'contains', worksAt: 'worksIn' }),
-    ParkedVehicle: roles({ vehicle: 'Auto', car: 'Saloon', truck: 'Lorry', parkedIn: 'standsIn', plate: 'plate', problem: 'fault' }),
+  const bindings = { Workshop: roles({ garage: 'Workshop', bay: 'Stall', hasBay: 'contains', worksAt: 'worksIn', closed: 'Shut' }),
+    ParkedVehicle: roles({ vehicle: 'Auto', car: 'Saloon', truck: 'Lorry', parkedIn: 'standsIn', plate: 'plate', problem: 'fault', brandNew: 'shiny' }),
     Repair: roles({ mechanic: 'Fixer', repairs: 'fixes', uses: 'wields', tool: 'Spanner' }), Hoist: roles({ lift: 'Jack', uses: 'wields', repairs: 'fixes' }),
     WaitingRoom: roles({ customer: 'Client', waitsBy: 'sitsBy' }) };
   const plan = garagePlan(view, bindings);

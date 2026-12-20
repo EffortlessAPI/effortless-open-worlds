@@ -344,7 +344,9 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
       return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, totalsAt, clock, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
     },
     // Every table of the tables with every computed value, for a page that lists them (rows), with its fields too (view).
-    async rows(engine, id) { const { computed, ms, by } = await answer(engine, id); return { ms, by, tables: Object.keys(computed), rows: computed }; },
+    // (at: the instant the engine's NOW() was pinned to for these rows, null while the world's clock is stopped or it has none: the explainer's
+    // witness computes them again in the browser at that instant, so what it says is what the engine said, never the browser's clock)
+    async rows(engine, id) { const { computed, ms, by, at } = await answer(engine, id); return { ms, by, at, tables: Object.keys(computed), rows: computed }; },
     async view(engine, id) {
       const a = await answer(engine, id);
       return { ms: a.ms, by: a.by, rowsAt: a.version, tables: Object.values(a.tables).map((t) => ({ name: t.name, description: t.description, key: t.key,

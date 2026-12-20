@@ -14,7 +14,10 @@
 // the Street opens (../street/scene/card.js), where anything about it can be said.
 import { esc } from '../street/scene/svg.js';
 import { cardPopup } from '../street/scene/card.js';
+import { worldBar } from '../street/scene/worldbar.js';
+import { notesInto } from '../street/widgets/notes.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
+import { picking, pencils } from '../street/scene/pick.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -118,7 +121,13 @@ function read(v) {
 // ---------------------------------------------------------------------------------------------- drawing
 const CARD = { min: 168, max: 236 }, GAP = { x: 76, min: 40, y: 22 }, PAD = 18, MIN_ZOOM = 0.62;
 let W = null, cards = new Map();
-const Card = cardPopup({ engine, keepOpenOn: '.step', onChanged: () => { look(true); toParent(); } });
+const Card = cardPopup({ engine, keepOpenOn: '.pencil-host, .pencil', onChanged: () => { look(true); toParent(); } });
+// The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
+const Bar = worldBar({ engine, onChanged: () => { look(true); toParent(); } });
+// The step pointed at is in focus, else the one picked: a click picks it, the graph beside the stop picks the same one, and its card is its pencil's (or
+// Enter) (../street/scene/pick.js, the same in every visualizer).
+const STEP = { selector: '.step[data-step]', idOf: (el) => el.dataset.step, label: (id) => W?.label.get(id) ?? id };
+const Pick = picking({ ...STEP, changed: (shown) => { focus = shown; if (W) paint(); } });
 const toParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const portrait = (i) => (i?.image ? `<img src="${esc(i.image)}" alt="">` : `<span class="blank"></span>`);
 const ruleLabels = (ids) => ids.map((id) => view.rules.find((r) => r.RuleId === id)?.Label ?? id);
@@ -179,15 +188,18 @@ function drawCards() {
   box.innerHTML = W.steps.map(stepHtml).join('');
   cards = new Map([...box.querySelectorAll('.step')].map((el) => [el.dataset.step, el]));
   for (const [id, el] of cards) {
-    el.addEventListener('pointerenter', () => { focus = id; paint(); });
-    el.addEventListener('pointerleave', () => { if (focus === id) { focus = null; paint(); } });
-    el.addEventListener('focus', () => { focus = id; paint(); });
-    el.addEventListener('click', (e) => { if (e.target.closest('.tick, .chip')) return; Card.show(id, el); });
+    el.addEventListener('pointerenter', () => Pick.point(id));
+    el.addEventListener('pointerleave', () => { if (Pick.hovered() === id) Pick.point(null); });
+    el.addEventListener('focus', () => Pick.point(id));
+    el.addEventListener('blur', () => { if (Pick.hovered() === id) Pick.point(null); });
+    el.addEventListener('click', (e) => { if (e.target.closest('.tick, .chip, .pencil-host')) return; Pick.pick(id); });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) Card.show(id, el); });
   }
   for (const b of box.querySelectorAll('[data-tick]')) b.addEventListener('click', (e) => { e.stopPropagation(); tick(b.dataset.tick); });
   for (const b of box.querySelectorAll('.chip')) b.addEventListener('click', (e) => { e.stopPropagation(); pickSkill(b.dataset.skill); });
   layout();
+  Pick.sync((id) => cards.has(id));
+  pencils(box, { ...STEP, open: (id, el) => Card.show(id, el) });
 }
 
 // Columns as wide as the board allows (between CARD.min and CARD.max), each column's cards stacked about the middle; then the arrows between them.
@@ -321,6 +333,7 @@ async function look(force = false) {
   const sig = JSON.stringify([v.individuals, v.links, v.isA, v.values, v.classes, v.properties.map((p) => [p.PropertyId, p.IsOutOfOntology]), v.rules.map((r) => r.IsEnabled), v.world.Label, v.texts]);
   view = v;
   if (sig === signature && !force) return;
+  if (sig !== signature) { Bar.lookAgain(); notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) }); } // (what the world holds, in words, under the picture: widgets/notes.js)
   signature = sig;
   draw();
   Card.lookAgain();
@@ -340,4 +353,7 @@ window.workflow = {
   state: (id) => W.state.get(id),
   carried: () => W.carried.map((i) => i.id),
   kinds: () => W.kinds.map((k) => k.property),
+  pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
 };
+// A click on the board where no step is lets the one picked go.
+$('board').addEventListener('click', (e) => { if (!e.target.closest('.step, .skill, .chip, button, a') && Pick.picked()) Pick.pick(null); });

@@ -27,8 +27,9 @@ import { layTown, layTownInto, dropOrphans, townTables } from './lib/laytown.mjs
 import { createCopies, inTurn } from './lib/copies.mjs';
 import { createPeople } from './lib/people.mjs';
 import { rulebookWithRows, readHub, parseHub, storedRows, layOut, hashOnDisk } from './lib/hub.mjs';
-import { builtInTowns, townRows as rowsOfTownFile, townFile, readTownFile } from './lib/townfile.mjs';
-import { visualizers as catalogVisualizers } from './lib/catalog.mjs';
+import { builtInTowns, townRows as rowsOfTownFile, townFile, readTownFile, portraitsOf } from './lib/townfile.mjs';
+import { visualizers as catalogVisualizers, visualizersFor, viewsOf, typePicture, CATALOG_TYPE } from './lib/catalog.mjs';
+import { portraitImage } from './lib/portraits.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
@@ -53,7 +54,7 @@ const CONCEPT_FILE = process.env.CONCEPT_RULEBOOK_PATH
   || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), `${SLUG}-concepts.json`) : path.join(PROJECT, 'concept-rulebook', `${SLUG}-concepts.json`));
 const CONCEPT_EDITOR_UI_PORT = Number(process.env.CONCEPT_EDITOR_UI_PORT || 43622);
 
-// The rulebook editor of the town's tables (the Rulebook stop). The tables are written from the stored rulebook, so their editor runs on a
+// The rulebook editor of the world's tables (the Rulebook stop). The tables are written from the stored rulebook, so their editor runs on a
 // copy of them in a folder of this app's own: the generated editor's files (the build's, town-tables/docker and edit-rulebook.sh) and the
 // tables as they were when the editor was last handed them. Its Save rewrites that copy, and this app takes in what it says (takeFiles).
 const TABLES_EDITOR_UI_PORT = Number(process.env.TABLES_EDITOR_UI_PORT || 43662);
@@ -129,7 +130,7 @@ async function prepareTablesEditor(engine) {
   fs.mkdirSync(TABLES_EDITOR_DIR, { recursive: true });
   for (const part of ['docker', 'edit-rulebook.sh']) {
     const from = path.join(PROJECT, 'town-tables', part);
-    if (!fs.existsSync(from)) throw new Error(`${path.relative(PROJECT, from)} is missing: build the project (tools/build.sh) to get the rulebook editor of the town's tables`);
+    if (!fs.existsSync(from)) throw new Error(`${path.relative(PROJECT, from)} is missing: build the project (tools/build.sh) to get the rulebook editor of the world's tables`);
     fs.cpSync(from, path.join(TABLES_EDITOR_DIR, part), { recursive: true });
   }
   if (hashOfTablesFile() === tablesFileSeen) handTablesFile(await tablesEngine.now(engine));       // (a file saved from the editor and not taken in yet is left for takeFiles)
@@ -153,7 +154,7 @@ async function editorBuiltAt() {
 async function askEditorToBuild() {
   const e = EDITORS.tables, url = e.base ? e.probe.replace(/status$/, 'rebuild') : `${e.probe}/__boot/rebuild`;
   const r = await fetch(url, { method: 'POST' });
-  if (!r.ok) throw new Error(`The rulebook editor of the town's tables was asked to build again and answered ${r.status} (${url})`);
+  if (!r.ok) throw new Error(`The rulebook editor of the world's tables was asked to build again and answered ${r.status} (${url})`);
 }
 async function followTablesEditor(engine) {
   try {
@@ -177,7 +178,7 @@ async function followTablesEditor(engine) {
   } catch (e) {
     editorLevelled = null;
     const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
-    if (!down && editorFollows.error !== e.message) console.error(`The rulebook editor of the town's tables could not be kept level with the town: ${e.message}`);
+    if (!down && editorFollows.error !== e.message) console.error(`The rulebook editor of the world's tables could not be kept level with the town: ${e.message}`);
     Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: 'failed', error: e.message });
   }
 }
@@ -372,7 +373,7 @@ if (FRONT) {
   const FRONT_PAGES = ['/towns', '/v2/towns.html', '/v2/town.html'];
   app.use((req, res, next) => {
     if (siteAsks(req)) return next();                   // whose towns run in the site itself: every page and route is theirs
-    if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps towns for the people who sign in, and runs none itself: open a house to change a town.' });
+    if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps worlds for the people who sign in, and runs none itself: open a house to change a world.' });
     if (req.method === 'GET' && TOWN_ADDRESS.test(req.path)) return next();
     if (req.method === 'GET' && (req.path.endsWith('/') || req.path.endsWith('.html')) && !FRONT_PAGES.includes(req.path)) return res.redirect('/towns');
     return next();
@@ -411,6 +412,8 @@ app.get('/api/engines', route(async () => ({ engines: await engines.list(), defa
 // function that does that (laytown.mjs), and the app begins again from its files. Whatever was saved or changed in the copy before is gone: it is that town now.
 app.post('/api/town', route(async (req) => {
   if (!fromFront(req)) throw new Error('Only the site that started this copy hands it a town');
+  // the platform's catalog as the front read it when the house was opened (savedCatalog): null while no admin has saved one
+  if (req.body && 'catalog' in req.body) catalogHanded = req.body.catalog ?? null;
   return layHere(req.body ?? {}, { files: true, engine: engineOf(req) });
 }));
 // A town laid here, as this site's version 1 from now on, with `changes` (tables of another version, or the town as it was left) laid over it unsaved.
@@ -655,7 +658,9 @@ app.get('/api/frame', route(async (req) => {
     engines: await engines.list(), defaultId: engines.defaultId(),
     tools: explainer.tools(form), editor: editor ? await editorState(editor) : null, ...fileState(), pending: await pendingVersion(),
     // A copy says so, and where the page that shows it lives: its header has no versions of its own to go to, and tells that page of a Save.
-    copy: AS_TOWN ? { front: TOWN.front } : siteAsks(req) ? { front: frontOf(req), site: true } : null };
+    copy: AS_TOWN ? { front: TOWN.front } : siteAsks(req) ? { front: frontOf(req), site: true } : null,
+    // Who is signed in, as far as the header needs to know: an admin is offered Administration (POST /api/administration). A copy has nobody signed in.
+    who: FRONT && req.signIn?.claims ? { admin: (req.signIn.claims.roles || []).includes(signIn.config.adminRole) } : null };
 }));
 // A Save makes the next version; req.body.name names it (a version saved with no name has none).
 function nameVersion(name) {
@@ -1225,7 +1230,7 @@ const discuss = createDiscuss({
         const named = (x) => ws.get('Things', x)?.Label ?? x;      // an id from describe_town is as good as a name
         // What somebody is, is a class there is: a name that is none is refused, with how the conversation adds one.
         if (ws.get('Properties', property)?.PropertyKind === 'type' && !explainer.classSaid(object)) {
-          throw new Error(`"${object}" is not a class of this town (the classes are: ${ws.rows('Things').filter((x) => x.Kind === 'class').map((x) => x.Label).join(', ')}). Nothing was stated. To make it a class, call add_class first, then state the fact again.`);
+          throw new Error(`"${object}" is not a class of this world (the classes are: ${ws.rows('Things').filter((x) => x.Kind === 'class').map((x) => x.Label).join(', ')}). Nothing was stated. To make it a class, call add_class first, then state the fact again.`);
         }
         const r = await explainer.addFact(engine, { subject: named(subject), property, object: ws.get('Properties', property)?.PropertyKind === 'datatype' ? object : named(object) }, { anyProperty: true });
         return r.added ? `Stated: ${subject} ${ws.get('Properties', property).Label} ${object}${r.message ? ` (${r.message})` : ''}` : (r.message || 'Nothing was stated: a fact needs a subject, a property and an object, and a thing cannot be linked to itself');
@@ -1256,9 +1261,9 @@ const discuss = createDiscuss({
         if (ws.get('Properties', id)) throw new Error(`There already is a property ${id}: change it with change_row on Properties`);
         if ((symmetric || transitive) && type !== 'link') throw new Error('Only a link between individuals can be symmetric or transitive');
         const domain = applies_to ? explainer.classSaid(applies_to === 'person' ? 'Person' : applies_to === 'school' ? 'School' : applies_to) : null;
-        if (applies_to && !domain) throw new Error(`"${applies_to}" is not a class of this town: add it first, or leave applies_to out`);
+        if (applies_to && !domain) throw new Error(`"${applies_to}" is not a class of this world: add it first, or leave applies_to out`);
         const ended = range ? explainer.classSaid(range) : null;
-        if (range && !ended) throw new Error(`"${range}" is not a class of this town`);
+        if (range && !ended) throw new Error(`"${range}" is not a class of this world`);
         const datatype = { text: 'xsd:string', number: 'xsd:integer', 'yes/no': 'xsd:boolean' }[type];
         await changeTown(req, [{ op: 'add', table: 'Properties', values: { PropertyId: id, Label: label, PropertyKind: type === 'link' ? 'object' : 'datatype', Datatype: type === 'link' ? null : datatype,
           IsUserAddable: true, HasOneCurrentValue: type !== 'link', IsSymmetric: symmetric === true, IsTransitive: transitive === true, IsOutOfOntology: false, IsCarried: false,
@@ -1408,7 +1413,7 @@ async function townNow(req) {
     facts = await tablesEngine.facts(engine, engineIdOf(req));
     things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf']);
     if (ws.version === at && facts.rowsAt === at) break;
-    if (asked >= 6) throw new Error('The town changed six times while it was being computed: ask again in a moment');
+    if (asked >= 6) throw new Error('The world changed six times while it was being computed: ask again in a moment');
   }
   const inOrder = (rows) => [...rows].sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
   return {
@@ -1458,7 +1463,7 @@ async function changeTown(req, ops) {
     const k = typed.toLowerCase(), worn = new Set(ws.rows('Things').map((t) => t.Portrait).filter(Boolean));
     return ws.rows('Portraits').find((r) => !worn.has(r.PortraitId) && (spaced(r.PortraitId).toLowerCase() === k || String(r.DisplayName || '').toLowerCase() === k));
   };
-  const individual = (id) => { const t = ws.need('Things', String(id)); if (t.Kind !== 'individual') throw new Error(`${id} is a ${t.Kind}, not somebody or something in town`); return t.ThingId; };
+  const individual = (id) => { const t = ws.need('Things', String(id)); if (t.Kind !== 'individual') throw new Error(`${id} is a ${t.Kind}, not somebody or something in the world`); return t.ThingId; };
   const factOf = (op) => {
     const prop = ws.need('Properties', String(op.property)), literal = prop.PropertyKind === 'datatype';
     if (literal && op.value == null) throw new Error(`${prop.Label} is said of a value: send value`);
@@ -1477,10 +1482,10 @@ async function changeTown(req, ops) {
       if (created) { next.candidate = syncCandidates(ws, next.candidate).nextSortOrder; if (portrait) ws.patch('Things', thing.ThingId, { Portrait: portrait.PortraitId }); }
       return thing.ThingId;
     };
-    if (!literal && op.object == null && op.objectNamed == null) throw new Error(`${prop.Label} is said of somebody or something in town: send object`);
+    if (!literal && op.object == null && op.objectNamed == null) throw new Error(`${prop.Label} is said of somebody or something in the world: send object`);
     // (the object of is a is a class: one there is, by its id, or by its name when a reader typed it; never a newcomer. stateFact holds both ends.)
     const isClass = prop.PropertyKind === 'type';
-    const typed = () => { const c = explainer.classSaid(op.objectNamed); if (!c) throw new Error(`"${String(op.objectNamed ?? '').trim()}" is not a class of this town: add the class first ({ op: 'class', label })`); return c.ThingId; };
+    const typed = () => { const c = explainer.classSaid(op.objectNamed); if (!c) throw new Error(`"${String(op.objectNamed ?? '').trim()}" is not a class of this world: add the class first ({ op: 'class', label })`); return c.ThingId; };
     const subject = individual(op.subject), object = literal ? null : (op.object != null ? ws.need('Things', String(op.object)).ThingId : (isClass ? typed() : named(op.objectNamed)));
     if (!literal && object === subject) throw new Error(`${prop.Label} is said of two different individuals`);
     return { prop, subject, object, value };
@@ -1490,19 +1495,22 @@ async function changeTown(req, ops) {
     else if (op.op === 'unstate') {
       const f = factOf(op), id = `${f.subject}|${f.prop.PropertyId}|${f.object ?? f.value}`;
       if (ws.get('Statements', id)?.IsStated) ws.patch('Statements', id, { IsStated: false });
-    } else if (op.op === 'rule') explainer.switchRule(ws.need('Rules', String(op.rule)).RuleId, op.on === true);
+    } else if (op.op === 'view') await changeViews(op);
+    else if (op.op === 'rule') explainer.switchRule(ws.need('Rules', String(op.rule)).RuleId, op.on === true);
     else if (op.op === 'property') ws.patch('Properties', ws.need('Properties', String(op.property)).PropertyId, { IsOutOfOntology: op.on !== true });
     else if (op.op === 'set') {
       const may = settable(), world = worldRow(), fields = ws.table('Graphs');
       for (const [name, value] of Object.entries(op.values || {})) {
-        if (!may.has(name) || !fields.byName[name]) throw new Error(`${name} is not a setting of the town a page may change`);
+        if (!may.has(name) || !fields.byName[name]) throw new Error(`${name} is not a setting of the world a page may change`);
       }
       ws.patch('Graphs', world[fields.key], op.values);
     } else if (op.op === 'join') {
       // Somebody or something new in town, by the name a reader gives (the stored rulebook's own way: thingNamed, as her Add fact form
       // makes one), with a portrait when one is named; a name that is in town already is that individual.
+      // A portrait of another world (portraitFrom: '<world>/<portrait>', the + after the portraits: otherWorldsPortraits) is brought into this one first.
+      if (op.portraitFrom != null) Object.assign(op, bringPortrait(String(op.portraitFrom), op.label));
       const label = String(op.label ?? '').trim();
-      if (!label) throw new Error('Somebody new in town needs a name');
+      if (!label) throw new Error('Somebody new in the world needs a name');
       const { thing, created } = explainer.thingNamed(label);
       if (thing.Kind !== 'individual') throw new Error(`${label} is a ${thing.Kind} of the rulebook; an individual cannot take its name`);
       if (created) next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
@@ -1513,7 +1521,7 @@ async function changeTown(req, ops) {
       // A class there is already is changed (what it is a kind of, its name in words: explainer.changeClass), when the change says which.
       const there = explainer.classSaid(op.class ?? op.label);
       if (there && (op.subClassOf !== undefined || op.newLabel !== undefined)) explainer.changeClass(there.ThingId, { subClassOf: op.subClassOf, label: op.newLabel });
-      else if (op.class != null && !there) throw new Error(`"${op.class}" is not a class of this town`);
+      else if (op.class != null && !there) throw new Error(`"${op.class}" is not a class of this world`);
       else explainer.classNamed(op.label, { subClassOf: op.subClassOf });
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
     } else if (op.op === 'add' || op.op === 'change' || op.op === 'remove') {
@@ -1526,7 +1534,7 @@ async function changeTown(req, ops) {
       const platforms = (row) => table === 'Things' && row && row.Kind === 'class' && row.IsCarried !== true;
       const mine = OWN_WHEN_WRITTEN.has(table) ? { IsCarried: true } : {};
       if (op.op !== 'add' && key === null) throw new Error(`Say which row of ${table}: its ${t.key}`);
-      if (op.op !== 'add' && platforms(ws.need(table, key))) throw new Error(`${ws.get(table, key).Label} is one of the platform's own classes: it is the same in every town, and a town does not change or remove it`);
+      if (op.op !== 'add' && platforms(ws.need(table, key))) throw new Error(`${ws.get(table, key).Label} is one of the platform's own classes: it is the same in every world, and a world does not change or remove it`);
       if (op.op === 'add') {
         const values = { ...(op.values ?? {}), ...mine };
         if (t.stored.includes('SortOrder') && values.SortOrder == null) values.SortOrder = Math.max(0, ...ws.rows(table).map((r) => Number(r.SortOrder) || 0)) + 1;
@@ -1564,7 +1572,7 @@ async function changeTown(req, ops) {
       // is, from that same instant on. `at` sets it to another time of the world's (winding it back puts riders back on their rides).
       // Nothing here works the world's now out: it is WorldNow's formula, computed by every engine alike.
       const clock = (await tablesEngine.facts(engine, engineIdOf(req))).clock;
-      if (!clock) throw new Error("This town has no clock: its world row (Graphs) has no ClockInstant, ClockSetAt, ClockIsRunning and ClockSpeed");
+      if (!clock) throw new Error("This world has no clock: its world row (Graphs) has no ClockInstant, ClockSetAt, ClockIsRunning and ClockSpeed");
       const values = { ClockInstant: clock.now ?? clock.instant, ClockSetAt: clock.at ?? new Date(Math.floor(Date.now() / 1000) * 1000).toISOString() };
       if (op.at != null) {
         const at = new Date(String(op.at));
@@ -1595,8 +1603,8 @@ async function changeTown(req, ops) {
       if (!datatype) throw new Error(`A derived value is ${Object.keys(datatypes).join(', ')}, not ${JSON.stringify(op.datatype)}`);
       const id = op.id ? String(op.id) : label.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toLowerCase());
       if (!/^[A-Za-z][A-Za-z0-9]*$/.test(id)) throw new Error(`"${label}" gives no name a property can have: use letters and digits`);
-      if (ws.get('Properties', id)) throw new Error(`The town has a kind of fact ${id} already`);
-      const domain = op.of == null ? null : (explainer.classSaid(op.of)?.ThingId ?? (() => { throw new Error(`"${op.of}" is not a class of this town`); })());
+      if (ws.get('Properties', id)) throw new Error(`The world has a kind of fact ${id} already`);
+      const domain = op.of == null ? null : (explainer.classSaid(op.of)?.ThingId ?? (() => { throw new Error(`"${op.of}" is not a class of this world`); })());
       const blank = Object.fromEntries(ws.table('Properties').stored.map((f) => [f, null]));
       await rowAdd(engine, 'Properties', { ...blank, PropertyId: id, Label: label, PropertyKind: 'datatype', Datatype: datatype, IsUserAddable: false, HasOneCurrentValue: true,
         IsSymmetric: false, IsTransitive: false, IsOutOfOntology: false, IsCarried: true, DomainClass: domain, ValueFormula: formula.startsWith('=') ? formula : `=${formula}`,
@@ -1730,10 +1738,14 @@ const partList = (part) => {
 };
 // One part of a world, as { table: rows }, taken from `theirs` and laid over `base` (the rows the world has now: the rest of the world row stays base's).
 // data: the fact tables. rules: the rule tables, the world row keeping base's view fields. view: the world row with only the view fields from theirs.
+// The view is also the rows of __meta__ that say how the world is shown (__meta__ version-view-meta: world-views, the world's own list of views): a version
+// that has no such row (saved before it was) names no views, so it is shown in the ones its type suggests.
+const viewMetaList = () => { const declared = first.rows.__meta__.find((r) => r.MetaKey === 'version-view-meta'); return declared ? JSON.parse(declared.JsonValue) : []; };
+const viewMetaOf = (theirs, base) => base.__meta__.map((r) => (viewMetaList().includes(r.MetaKey) ? { ...r, JsonValue: theirs.__meta__?.find((x) => x.MetaKey === r.MetaKey)?.JsonValue ?? null } : r));
 function partTables(part, theirs, base) {
   const fields = partList('view');
   const world = (a, b) => { const row = { ...a[WORLD_TABLE][0] }; for (const f of fields) row[f] = b[WORLD_TABLE][0][f]; return [row, ...a[WORLD_TABLE].slice(1)]; };
-  if (part === 'view') return { [WORLD_TABLE]: world(base, theirs) };
+  if (part === 'view') return { [WORLD_TABLE]: world(base, theirs), __meta__: viewMetaOf(theirs, base) };
   const out = Object.fromEntries(partList(part).filter((t) => theirs[t]).map((t) => [t, theirs[t]]));
   if (part === 'rules' && out[WORLD_TABLE]) out[WORLD_TABLE] = world(theirs, base);
   return out;
@@ -1805,6 +1817,7 @@ const versionsView = async () => {
 // What a version says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list
 // of versions, every few seconds) it is not computed again. The key is the hash of the rows and of the rulebook's own text, so nothing here can go stale.
 const said = new Map();
+const housePictures = new Map();          // a version's picture, by what the version says (GET /api/home)
 async function saysOfSchools(rows, hash) {
   const key = hash ? `${ws.hub.hash}:${hash}` : null;
   if (key && said.has(key)) return said.get(key);
@@ -1819,6 +1832,9 @@ async function computeSays(rows) {
   if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
   const world = tables.Graphs[0], rules = [...tables.Rules].sort((a, b) => a.SortOrder - b.SortOrder), properties = [...tables.Properties].sort((a, b) => a.SortOrder - b.SortOrder);
   const switches = (rows.ClassDefinitions ?? ws.rows('ClassDefinitions')).filter((d) => d.SwitchField).map((d) => ({ id: d.ClassDefinitionId, field: d.SwitchField, on: world[d.SwitchField] === true }));
+  // The big-school size is said only while a defined class that reads it is on (ClassDefinitions.MinCountFrom names the setting, SwitchField its switch): a
+  // world with no big school (a Process: steps and skills) has no such line (2026-12-20). A version's own definitions are read, as above.
+  const readsSize = (rows.ClassDefinitions ?? ws.rows('ClassDefinitions')).some((d) => d.MinCountFrom === 'Graphs.BigSchoolMinSize' && world[d.SwitchField] === true);
   const stated = tables.Statements.filter((r) => r.IsStated);
   const people = tables.Things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
   const counts = new Map();
@@ -1826,10 +1842,11 @@ async function computeSays(rows) {
   return {
     view: { features: (rows.StreetFeatures ?? ws.rows('StreetFeatures')).map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })),
       speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
-    rules: { bigSchoolMinSize: world.BigSchoolMinSize ?? null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
+    rules: { bigSchoolMinSize: readsSize ? world.BigSchoolMinSize ?? null : null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
       all: rules.map((r) => ({ id: r.RuleId, label: r.Label, on: !!r.IsEnabled })),
       properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
-    data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
+    // (type: the type of world, which says what its words call being in it; a world row that says none is a Town, as its field says)
+    data: { type: world.WorldType || 'Town', schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
       people: people.map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })), facts: stated.length, concluded: world.CountOfConclusions ?? null,
       kinds: properties.filter((r) => counts.has(r.PropertyId)).map((r) => ({ id: r.PropertyId, label: r.Label, count: counts.get(r.PropertyId) })) },
   };
@@ -1911,18 +1928,117 @@ const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the d
 // build's rulebook file as a whole version's rows (lib/townfile.mjs): a new town's first house.
 const TOWNS_DIR = path.join(PROJECT, 'towns'), TOWN_KEY = 'town:';
 const builtIns = () => builtInTowns(ws, TOWNS_DIR);
-// The visualizers the platform's catalog (the built-in world of type Administration) says can show the type of world these rows are: a stop's left side
-// has one tab for each. A visualizer hosted outside the platform is listed and cannot be shown yet (canShow).
+// The platform's catalog as it is now (owner, 2026-12-20: "Who an administrator's change to the catalog reaches: Everyone"): the newest version an admin
+// SAVED of a world of type Administration (POST /api/administration opens an admin's own), read as the town file it is; while no admin has saved one, the
+// built-in world of that type (catalog.mjs). In a copy of the site it is the one the front handed it with its town (POST /api/town: catalog). A saved
+// catalog that cannot be read is an error that names it, never the built-in one in its place. A version's rows never change once saved, so a version's file
+// is made once for its key.
+const catalogFiles = new Map();          // a saved version's key -> its rows as a town file
+let catalogHanded = null;                // a copy: { file, from } or { error } handed by the front; null: no admin has saved a catalog
+async function savedCatalog() {
+  if (AS_TOWN) { if (catalogHanded?.error) throw new Error(catalogHanded.error); return catalogHanded; }
+  if (!people) return null;
+  const [newest] = await people.newestOfType(CATALOG_TYPE);
+  if (!newest) return null;
+  const from = `the world "${newest.townLabel}" v${newest.number} saved by ${newest.by}`;
+  if (!catalogFiles.has(newest.key)) {
+    let file;
+    try { file = townFileOf(await people.rowsOf(newest.key)); } catch (e) { throw new Error(`The platform's catalog is ${from}, and it could not be read: ${e.message}`); }
+    catalogFiles.clear(); catalogFiles.set(newest.key, file);
+  }
+  return { file: catalogFiles.get(newest.key), from };
+}
+// A reading of the catalog as it is now: fn(file) is handed the saved catalog's file (undefined: the built-in one); what it throws names the saved one.
+async function fromCatalog(fn) {
+  const saved = await savedCatalog();
+  try { return fn(saved?.file); } catch (e) { throw saved ? new Error(`The platform's catalog is ${saved.from}: ${e.message}`) : e; }
+}
+// The visualizers the platform's catalog says can show the type of world these rows are: a stop's left side has one tab for each, the one the type opens in
+// first (catalog.mjs visualizersFor). A visualizer hosted outside the platform is shown once the catalog states its page (canShow), framed by the stop's page and
+// connected through its bridge (v2/bridge.js). pages: the page of every visualizer of the platform's own, so a stop knows its left side is a visualizer's
+// whatever type of world is open.
+// The portraits of the other built-in worlds, to mix into this one (owner, 2026-12-20: "an add profile plus (to the portraits list) that brings up all of the
+// portraits from all of the other worlds. It would be great to be able to mix and match"): each world's own people and spare portraits, less any picture
+// this world has already. One is brought in by the op join { portraitFrom: '<world>/<portrait>' } (bringPortrait).
+function otherWorldsPortraits() {
+  const here = worldRow().TownId, have = new Set(ws.rows('Portraits').map((p) => p.Image));
+  return builtIns().filter((t) => t.id !== here && !t.isRandom).map((t) => {
+    const file = t.read();
+    return { id: t.id, label: t.label, portraits: portraitsOf(file).filter((p) => !have.has(p.row.Image)).map((p) => ({ key: `${t.id}/${p.row.PortraitId}`, name: p.row.DisplayName, label: p.label ?? p.row.DisplayName, image: p.row.Image })) };
+  }).filter((w) => w.portraits.length);
+}
+app.get('/api/portraits/other-worlds', route(async () => ({ worlds: otherWorldsPortraits() })));
+// That portrait, as a row of this world's Portraits (its id kept unless this world has the id already), and the name its person joins by (the one they go
+// by there, unless somebody here has it already: then their full name, or the name with their world's).
+function bringPortrait(key, label) {
+  const [worldId, id] = key.split('/');
+  const town = builtIns().find((t) => t.id === worldId);
+  if (!town) throw new Error(`There is no built-in world ${worldId}`);
+  const found = portraitsOf(town.read()).find((p) => p.row.PortraitId === id);
+  if (!found) throw new Error(`${town.label} has no portrait ${id}`);
+  const same = ws.rows('Portraits').find((p) => p.Image === found.row.Image);
+  let portrait = same?.PortraitId;
+  if (!portrait) {
+    portrait = id;
+    for (let n = 2; ws.get('Portraits', portrait); n++) portrait = `${id}${n}`;
+    ws.insert('Portraits', { ...found.row, PortraitId: portrait, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
+  }
+  const taken = (name) => ws.rows('Things').some((t) => String(t.Label).toLowerCase() === String(name).toLowerCase());
+  const name = [label, found.label, found.row.DisplayName, `${found.label ?? found.row.DisplayName} (${town.label})`].filter(Boolean).find((x) => !taken(x)) ?? `${found.row.DisplayName} (${town.label})`;
+  return { label: name, portrait };
+}
+
 app.get('/api/visualizers', route(async () => {
   const type = ws.rows('Graphs')[0]?.WorldType ?? 'Town';
-  return { type, visualizers: catalogVisualizers(ws, TOWNS_DIR).filter((v) => v.shows.includes(type)).map((v) => ({ ...v, canShow: v.hosting === 'in-page' })) };
+  return fromCatalog((file) => ({ type, visualizers: visualizersFor(ws, TOWNS_DIR, type, { file }),
+    pages: catalogVisualizers(ws, TOWNS_DIR, { file }).filter((v) => v.hosting === 'in-page').map((v) => v.page) }));
 }));
+// The views this world is shown in, in order (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially)
+// part of the world"): one row of tabs, the line, each at its address /towns/<town>/v<n>/<view id>, and after it a + listing `available`, every visualizer
+// of the catalog this world does not show yet. The world names them in its __meta__ row world-views (the view part of a saved world); a world that names none is
+// shown in the ones the catalog suggests for its type (catalog.mjs viewsOf). A view that is one of the platform's own pages wears its Stops row (`stop`:
+// the form the header acts on, its file buttons, which side opens alone, its short name and what can be added there).
+const viewsSaid = (row) => (row?.JsonValue ? JSON.parse(row.JsonValue) : []);
+const namedViews = () => viewsSaid(ws.get('__meta__', 'world-views'));
+const STOP_WEARS = ['StopId', 'Form', 'FileKind', 'OpensAlone', 'ChipLabel', 'Adds'];
+async function worldViews(type = worldRow().WorldType ?? 'Town', named = namedViews()) {
+  const said = await fromCatalog((file) => viewsOf(ws, TOWNS_DIR, type, named, { file }));
+  const wear = (v) => {
+    if (!v.stop) return v;
+    const row = ws.get('Stops', v.stop);
+    if (!row) throw new Error(`The catalog says the visualizer ${v.id} wears the stop ${v.stop}, and the rulebook has no Stops row ${v.stop}`);
+    return { ...v, stop: Object.fromEntries(STOP_WEARS.map((f) => [f, row[f] ?? null])) };
+  };
+  return { ...said, views: said.views.map(wear), available: said.available.map(wear) };
+}
+app.get('/api/views', route(async () => worldViews()));
+// { op: 'view', id, on, at? } of POST /api/town/edit: on true installs the visualizer (at its place `at`, counted from 0, or last), and moves it to `at` when the
+// world shows it already; on false takes it away (a world keeps one at least). The world's list is written whole, in its __meta__ row world-views: an unsaved
+// change like any other, kept by Save and taken back by Undo.
+async function changeViews(op) {
+  if (!ws.get('__meta__', 'world-views')) throw new Error('This build\'s __meta__ has no row world-views: the views of a world cannot be changed');
+  const { views, available } = await worldViews(), id = String(op.id ?? '');
+  let ids = views.map((v) => v.id);
+  const at = op.at == null ? null : Number(op.at);
+  if (at !== null && !(Number.isInteger(at) && at >= 0)) throw new Error(`A view's place is a whole number from 0, not ${JSON.stringify(op.at)}`);
+  if (op.on === false) {
+    if (!ids.includes(id)) throw new Error(`This world does not show the view ${id} (it shows ${ids.join(', ')})`);
+    if (ids.length === 1) throw new Error(explainer.text('line-view-last'));
+    ids = ids.filter((x) => x !== id);
+  } else if (op.on === true) {
+    if (!ids.includes(id) && !available.some((v) => v.id === id)) throw new Error(`The platform's catalog has no visualizer ${id} (it has ${[...views.filter((v) => !v.missing), ...available].map((v) => v.id).join(', ')})`);
+    if (ids.includes(id) && at === null) throw new Error(`This world shows the view ${id} already`);
+    ids = ids.filter((x) => x !== id);
+    ids.splice(at === null ? ids.length : Math.min(at, ids.length), 0, id);
+  } else throw new Error('A view is installed with on: true and taken away with on: false');
+  ws.patch('__meta__', 'world-views', { JsonValue: JSON.stringify(ids) });
+}
 // One visualizer of the catalog, whatever type of world is open, with its widgets and the terms each reads (catalog.mjs: widgetBindings): a visualizer's page
 // asks which words it draws from here, never from its own code.
 app.get('/api/visualizers/:id', route(async (req) => {
-  const v = catalogVisualizers(ws, TOWNS_DIR).find((x) => x.id === req.params.id);
+  const v = await fromCatalog((file) => catalogVisualizers(ws, TOWNS_DIR, { file }).find((x) => x.id === req.params.id));
   if (!v) throw Object.assign(new Error(`The catalog has no visualizer ${req.params.id}`), { status: 404 });
-  return { ...v, canShow: v.hosting === 'in-page' };
+  return v;
 }));
 // A built-in town's first rows are the same for every asking while its file and this build's rulebook file are the same, so they are made once for that
 // pair (the key says both files' times: a changed file is another key). A town that begins by chance is drawn anew each time and never kept.
@@ -1988,18 +2104,44 @@ app.get('/api/home', route(async (req) => {
   await ensureStarter(who);
   const towns = await people.townsOf(who.id), templates = await people.templates();
   const say = async (h) => ({ ...h, ...(await saysOfSchools(() => people.rowsOf(h.key).then(fullRows), h.hash)) });
+  // Each card shows the world's own picture (owner, 2026-12-20): the one its file states (its __meta__ row world-picture), else its type's, from the catalog.
+  const pictureOf = (spec, type, id) => fromCatalog((file) => portraitImage(spec ?? typePicture(ws, TOWNS_DIR, type, { file }), id));
+  // ... and so does each house of the person's own worlds (owner, 2026-12-20: "We also need to use that world logo in the world instance"): the picture
+  // its own version says, kept by what the version says (its hash), as what a version says of its schools is.
+  const pictureOfHouse = async (h) => {
+    const key = `${ws.hub.hash}:${h.hash}`;
+    if (!housePictures.has(key)) {
+      const rows = await people.rowsOf(h.key);
+      const spec = (rows.__meta__ ?? []).find((r) => r.MetaKey === 'world-picture')?.JsonValue;
+      housePictures.set(key, await pictureOf(spec ? JSON.parse(spec) : null, rows.Graphs?.[0]?.WorldType ?? 'Town', h.key));
+      if (housePictures.size > 300) housePictures.delete(housePictures.keys().next().value);
+    }
+    return housePictures.get(key);
+  };
   const houses = [];
-  for (const h of await people.housesOf(who.id)) houses.push(await say(h));
+  for (const h of await people.housesOf(who.id)) houses.push({ ...(await say(h)), picture: await pictureOfHouse(h) });
   for (const h of houses) { const was = houses.find((o) => o.town === h.town && o.number === h.baseNumber && o !== h); if (was) h.since = changedSince(h, was); }
   // What a new town can start from: the towns this build ships with. A town that begins by chance says only what it is (who is in it is not known yet).
   const offered = [];
   for (const t of builtIns()) {
     const rows = t.isRandom ? null : builtInRows(t);
     offered.push({ key: TOWN_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
-      ...(rows ? await saysOfSchools(rows, contentHash(ws.hub, rows)) : {}) });
+      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(rows ? await saysOfSchools(rows, contentHash(ws.hub, rows)) : {}) });
   }
   // ... and every town of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
-  for (const t of templates) offered.push({ ...(await say(t)), name: t.townLabel });
+  for (const t of templates) {
+    const rows = await people.rowsOf(t.key);
+    const said = (rows.__meta__ ?? []).find((r) => r.MetaKey === 'world-picture')?.JsonValue;
+    offered.push({ ...(await say(t)), name: t.townLabel, picture: await pictureOf(said ? JSON.parse(said) : null, rows.Graphs?.[0]?.WorldType ?? 'Town', t.key) });
+  }
+  // The templates this person started a world from most recently come first (owner, 2026-12-20: "move the most recently used templates up to the top of
+  // the list so we don't always have to scroll past templates that never get used"), by their own worlds' started_from (the template's name) and when
+  // each was made; the rest keep their order.
+  const lastUsed = new Map();
+  for (const t of towns) if (t.startedFrom && t.createdAt && (!lastUsed.has(t.startedFrom) || lastUsed.get(t.startedFrom) < t.createdAt)) lastUsed.set(t.startedFrom, t.createdAt);
+  const order = new Map(offered.map((t, i) => [t, i]));
+  offered.sort((a, b) => (lastUsed.get(b.name) ?? '').localeCompare(lastUsed.get(a.name) ?? '') || order.get(a) - order.get(b));
+  for (const t of offered) if (lastUsed.has(t.name)) t.lastUsed = lastUsed.get(t.name);
   const engine = statusOf(engineFor(who, req));        // the person's town engine starts as soon as they are home (an admin's is the site itself)
   const slugs = townSlugs(towns);
   return { who, mode: signIn.mode, engine, towns: towns.map((t) => ({ ...t, slug: slugs.get(t.id), houses: houses.filter((h) => h.town === t.id) })), templates: offered, defaultEngine: engines.defaultId(),
@@ -2009,15 +2151,37 @@ app.get('/api/home', route(async (req) => {
 app.post('/api/towns', route(async (req) => {
   const who = whoIs(req), from = String(req.body?.from ?? '');
   const label = String(req.body?.label ?? '').trim();
-  if (!label) throw new Error('A town needs a name');
+  if (!label) throw new Error('A world needs a name');
   if (from === FILE_TEMPLATE) return { town: await newTown(who, { rows: first.rows, label, from: explainer.text('home-template-file'), name: explainer.text('home-template-file') }) };
   if (from.startsWith(TOWN_KEY)) {
     const t = builtIns().find((x) => TOWN_KEY + x.id === from);
-    if (!t) throw new Error(`There is no built-in town ${from.slice(TOWN_KEY.length)}`);
+    if (!t) throw new Error(`There is no built-in world ${from.slice(TOWN_KEY.length)}`);
     return { town: await newTown(who, { rows: builtInRows(t), label, from: t.label, name: t.label }) };
   }
   const t = await houseFor(who, from);
   return { town: await newTown(who, { rows: await people.rowsOf(t.key), label, from: t.name, name: t.name, engine: t.engine }) };
+}));
+// Administration (owner, 2026-12-19: "in an admin area within the tool, we need an entire town builder model - which is itself an open world implementation of
+// this whole platform"; 2026-12-20: "I am logged in as an admin but I am not seeing ..."): an admin's own world of type Administration, begun from the built-in
+// one the first time (as POST /api/towns {from: 'town:<id>'} begins any town) and the same town after, at its newest house. The answer is its address: the stop
+// whose left side is a visualizer's page, on the visualizer the catalog says a world of that type opens in. What an admin saves there is the platform's catalog,
+// for everyone (savedCatalog).
+app.post('/api/administration', route(async (req) => {
+  if (!FRONT) throw new Error('Administration is opened at the front, where people sign in');
+  const who = whoIs(req);
+  if (!who.admin) throw new Error(explainer.text('administration-admins-only'));
+  let [mine] = await people.newestOfType(CATALOG_TYPE, { person: who.id });
+  if (!mine) {
+    const worlds = builtIns().filter((t) => t.worldType === CATALOG_TYPE);
+    if (worlds.length !== 1) throw new Error(`Administration begins from the built-in world of type ${CATALOG_TYPE}, and the rulebook's TownTemplates rows hold ${worlds.length} of them (it needs exactly one)`);
+    await newTown(who, { rows: builtInRows(worlds[0]), label: worlds[0].label, from: worlds[0].label, name: worlds[0].label });
+    [mine] = await people.newestOfType(CATALOG_TYPE, { person: who.id });
+  }
+  // (at the first of the views that house names, or of the ones its type suggests)
+  const named = viewsSaid(((await people.rowsOf(mine.key)).__meta__ ?? []).find((r) => r.MetaKey === 'world-views'));
+  const [first] = (await worldViews(CATALOG_TYPE, named)).views;
+  const slug = await slugOfTown(who, mine.town);
+  return { town: mine.town, slug, number: mine.number, path: `/towns/${encodeURIComponent(slug)}/v${mine.number}/${encodeURIComponent(first.id)}` };
 }));
 // A new town from a town file a person brought (dropped on home, or picked): the file is read and laid like a built-in one, and what it says that the
 // platform does not model is carried with it. `file` is the file's text or the object it holds; the town is named as asked, or as the file names it.
@@ -2070,7 +2234,7 @@ app.delete('/api/houses/:key', route(async (req) => {
 }));
 app.post('/api/towns/:id/rename', route(async (req) => {
   const label = String(req.body?.label ?? '').trim();
-  if (!label) throw new Error('A town needs a name');
+  if (!label) throw new Error('A world needs a name');
   await people.renameTown({ person: whoIs(req).id, town: req.params.id, label });
   return { ok: true };
 }));
@@ -2196,7 +2360,9 @@ app.post('/api/houses/open', route(async (req) => {
       } else changes = copy.parked.get(parkKey(facts.town, facts.number)) ?? null;
       // the town's numbers are the engine's own while this house is open: the header says this house's, the next Save the town's next
       const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.town === facts.town).map((h) => h.number));
-      await ops.lay({ town, changes, engine, number: facts.number, after, of: { town: facts.town, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
+      // (a copy is handed the platform's catalog as it is now; one that cannot be read is handed as the error it is, which its visualizers then say)
+      const catalog = copy === SITE ? undefined : await savedCatalog().catch((e) => ({ error: e.message }));
+      await ops.lay({ town, changes, engine, number: facts.number, after, catalog, of: { town: facts.town, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
       if (!rules && !from) copy.parked.delete(parkKey(facts.town, facts.number));
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }
@@ -2215,7 +2381,7 @@ app.post('/api/copies/:id/touch', route(async (req) => {
 app.get('/api/copies/:id', route(async (req) => ({ open: !!myCopy(req) })));        // asked without it counting as a look
 app.post('/api/copies/:id/pull', route(async (req) => {
   const copy = myCopy(req);
-  if (!copy || !copy.of) throw new Error('That town is not open any more');
+  if (!copy || !copy.of) throw new Error('That world is not open any more');
   if (copy !== SITE) copies.touch(copy.id);
   const kept = await inTurn(copy, async () => keepSaved(copy, await siteOrCopy(copy).pull()));
   return { kept, at: { town: await slugOfTown(whoIs(req), copy.of.town), number: copy.of.at } };
@@ -2240,7 +2406,7 @@ app.post('/api/versions/:number/pull', route((req) => write(async () => {
 // fact baseline, its rules, the properties it takes out of the ontology, who leaves). Unsaved, like any change: Undo takes it back.
 app.post('/api/town/reset/:id', route((req) => write(async () => {
   const engine = engineOf(req), sc = ws.need('Scenarios', req.params.id);
-  if (sc.ButtonGroup !== 'reset') throw new Error(`${sc.ScenarioId} is not one of the town's resets`);
+  if (sc.ButtonGroup !== 'reset') throw new Error(`${sc.ScenarioId} is not one of the world's resets`);
   await takeFromVersion(1, 'both', engine);
   await explainer.runScenario(engine, sc.ScenarioId);
   return { message: fill(explainer.text('town-reset-done'), { town: sc.Label }) };
@@ -2440,7 +2606,7 @@ app.use('/town-tables/explainer', async (req, res, next) => {
   } catch (e) {
     // (the files are only what the page starts from; what cannot be made is said by stamp.json, which the page asks before a mark opens)
     if (!stamp) return servedFrom(path.join(PROJECT, 'town-tables', 'explainer'))(req, res, next);
-    res.status(500).json({ error: `The explainer of this town's tables could not be made: ${e.message}` });
+    res.status(500).json({ error: `The explainer of this world's tables could not be made: ${e.message}` });
   }
 });
 // (the tables as the build wrote them from version 1: what the rulebook file page shows as "the file as saved")
@@ -2483,6 +2649,6 @@ app.use('/', express.static(path.join(HERE, 'public')));
 // The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from
 // outside the container, so it is started with HOST=0.0.0.0.
 app.listen(PORT, process.env.HOST || '127.0.0.1', () => {
-  console.log(`Effortless Towns on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`);
+  console.log(`Effortless Open Worlds on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`);
   if (AS_TOWN) bootChecks().catch((e) => console.error(`getting ready: ${e.message}`));
 });

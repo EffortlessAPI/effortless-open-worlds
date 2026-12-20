@@ -166,8 +166,11 @@ test('a world with no kitchen opens, says so in words, and lists everything it c
   } finally { await page.close(); app.stop(); }
 });
 
-test('the Kitchen is a tab of the first stop for a world of type Town', { timeout: 120000 }, async () => {
+test('the Kitchen is one + away on a world of type Town, and a tab once installed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44054 });
+  // (the tests' town names no views, and its type suggests the Street and the forms: the Kitchen is one + away, and installed here; owner, 2026-12-20)
+  assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Kitchen'), 'the + offers the Kitchen');
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Kitchen', on: true, at: 1 }] });
   const page = await openPage('http://127.0.0.1:44054/v2/?stop=street&visualizer=Kitchen');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
@@ -176,8 +179,8 @@ test('the Kitchen is a tab of the first stop for a world of type Town', { timeou
     assert.deepEqual([kitchen?.page, kitchen?.hosting, kitchen?.canShow], ['/v2/kitchen/', 'in-page', true]);
     assert.ok(['Stove', 'Pass', 'Pantry', 'DeliveryDoor', 'Unknowns', 'LinksOnHover'].every((w) => kitchen.implements.includes(w)));
     assert.equal(kitchen.widgets.Stove.roles.needsIngredient, 'needsIngredient', 'the terms are the catalog\'s');
-    await page.until(`document.querySelector('#visualizer-tabs button[data-visualizer=Kitchen]')`, 'the Kitchen tab');
-    assert.equal(await page.run(`document.querySelector('#visualizer-tabs button[aria-selected=true]').dataset.visualizer`), 'Kitchen');
+    await page.until(`document.querySelector('#steps .step[data-view=Kitchen]')`, 'the Kitchen tab');
+    assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Kitchen');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/kitchen\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.kitchen?.plan(); })()`, 'the kitchen in the left frame');
     assert.deepEqual(await page.errors(), []);

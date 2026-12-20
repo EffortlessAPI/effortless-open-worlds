@@ -369,14 +369,14 @@ VALUES ('subproperty:isParentOf~isAncestorOf', 'subproperty', 'isParentOf', 'isA
 -- ----------------------------------------------------------------------------
 -- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
 -- ----------------------------------------------------------------------------
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the town''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, NULL, NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the town''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the town''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the town''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PickGroups: The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
@@ -11179,7 +11179,7 @@ VALUES ('slot-8', 8, 260, 280) ON CONFLICT (layout_slot_id) DO UPDATE SET sort_o
 -- PageTexts: The page's wording, one row per string. {name}-style placeholders are filled by the page.
 -- ----------------------------------------------------------------------------
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('page-title', 'Effortless Towns: an ontology explainer, on one rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('page-title', 'Open World Editor: an ontology explainer, on one rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('byline-prefix', 'A rulebook rebuild of the explainer by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11221,7 +11221,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('key-help', 'Drag a circle to move it. Tap a circle or a line to read its facts and sources.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('image-note', 'Portraits are drawn by this app from each town’s own description of its people and places. Dashed circles mark classes; solid circles show individual things or values.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('image-note', 'Portraits are drawn by this app from each world’s own description of what is in it. Dashed circles mark classes; solid circles show individual things or values.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('statements-heading', 'Statements connect things and values') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11806,7 +11806,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-behind-folded', 'The {count} tables behind the page are one line each: pick one under Go to and it opens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-label', 'One town, two sides of one coin:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-label', 'One world, two sides of one coin:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-1', 'Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11827,7 +11827,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-3-hint', 'Ordinary tables: one per class, one per relationship, a column per value.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('form-switch-tables', 'The town as tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('form-switch-tables', 'The world as tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-title', 'Versions of the rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11869,7 +11869,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-switch', 'Switch to it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-switched', 'Switched to version {number}. Every view of the town shows it now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('versions-switched', 'Switched to version {number}. Every view of the world shows it now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-reset', 'Reset to version 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12127,7 +12127,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-5-short', '3 · OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-5-hint', 'The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-5-hint', 'The end of the line: the world written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-down-label', 'Down the line:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12136,7 +12136,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('flip', 'Flip') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('flip-hint', 'Turn the coin over: the same town, from the other side.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('flip-hint', 'Turn the coin over: the same world, from the other side.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-changed', 'Changed since you last looked here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12286,16 +12286,16 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-blank', 'Start blank') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('line-label', 'One model, ten forms:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('line-label', 'One model, any view:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand', 'Effortless Town Designer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand', 'Effortless Open World Editor') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-v2', 'One model, ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand-v2', 'One model, any view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-v1', 'One town, four sides') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand-v1', 'One world, four sides') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('brand-home-hint', '{app}: back to where it starts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12304,13 +12304,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('brand-to-v2', 'New: {app}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-to-v2-hint', 'The new way through this town: a line of ten stops, each showing the model in one more form with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand-to-v2-hint', 'The new way through this world: a row of views, each showing the model in one more form with the world''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('apps-heading', 'Two ways through the same town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('apps-heading', 'Two ways through the same world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('app-v2-text', 'A line of ten stops. Each shows the model in one more form, with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('app-v2-text', 'A row of views. Each shows the model in one more form, with the world''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('app-v1-text', 'Four tabs: Talisman''s explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12322,13 +12322,70 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('app-open', 'Open') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-page-title', 'Effortless Towns: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-page-title', 'Open World Editor: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-graph-label', 'The town''s graph, always in view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-graph-label', 'The world''s graph, always in view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('visualizer-external', 'This visualizer is hosted outside the platform, and the platform cannot show one yet.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-panel-label', 'The world: its versions, who is in it, and the rules it runs') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('visualizer-external', 'This visualizer is hosted outside the platform, and the catalog states no address of its page (has page) yet, so there is nothing to show.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('visualizer-hosted-hint', 'Hosted outside the platform, at {origin}: shown in a frame of this page, which is its only connection to the world (the facts come to it, and its changes go through this page).') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-views-label', 'The views of this world:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-add', 'Add a view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-add-hint', 'Add a view to this world: every visualizer of the platform''s catalog this world does not show yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-add-title', 'Views this world does not show yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-add-none', 'This world shows every visualizer of the catalog.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-add-reads', 'reads {reads}; writes {writes}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-add-unsaid', 'says nothing of what it reads') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-view-menu', 'Move or remove this view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-view-left', 'Move left') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-view-right', 'Move right') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-view-remove', 'Remove from this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-view-last', 'A world is shown in at least one view.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-missing', 'This world names the view {id}, and the platform''s catalog has no visualizer of that name: it is carried with the world, and shown once the catalog has one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-not-shown', 'This world is not shown in the view {id}: pick one of its views in the line, or add one with its +.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-administration', 'Administration') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-administration-hint', 'The Platform: the platform''s own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('administration-admins-only', 'Administration is for administrators.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-maximize', 'Give this side the whole page') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12358,7 +12415,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-send', 'Send') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-discuss-working', 'Changing the town…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-discuss-working', 'Changing the world…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-changed', 'Changed') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12370,7 +12427,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-you', 'You') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-discuss-bot', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-discuss-bot', 'The world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('chat-open', 'Discuss') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12403,7 +12460,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-owl-apply-hint', 'The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the town''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the world''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-linkml-schema', 'The schema (read here)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12418,7 +12475,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-linkml-hint', 'The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('bar-blank-hint', 'Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('bar-blank-hint', 'Switch every fact and every rule off, to build the world up from nothing. Nothing is removed, and nothing is saved until you save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-blank-done', 'Every fact and every rule is switched off. Nothing was removed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12433,13 +12490,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-save-list-derived', 'and {count} rows the rules read, added or taken away to match') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('town-reset-done', 'The town is {town} again: unsaved, so Undo takes it back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-reset-done', 'The world is {town} again: unsaved, so Undo takes it back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-pull', 'Pull facts…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-pull-hint', 'Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today''s town as it is. The result is unsaved.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('versions-pull-hint', 'Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today''s world as it is. The result is unsaved.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-switch-hint', 'Switch to exactly this version, with all of its settings: its people, facts, rules, relationships, classes and what the street draws.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12451,7 +12508,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-pull-none', 'Tick at least one kind of fact, or the people.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-pull-people', 'People: whoever v{number} has in the town joins') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('versions-pull-people', 'People: whoever v{number} has in the world joins') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-pull-title', 'Pull facts from v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12463,7 +12520,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-pull-kinds-hint', 'Only the kinds ticked are taken: those facts of v{number} replace today''s facts of the same kind; everything else stays. The ticks are remembered.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-title', '{town}: your town through time') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-title', '{town}: your world through time') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-intro', 'Every Save is a house on this street: the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12478,13 +12535,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-open', 'Open') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-open-hint', 'Open the town exactly as it was here: its people, facts, rules and settings.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-open-hint', 'Open the world exactly as it was here: its individuals, facts, rules and settings.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-here', 'You are here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-here-hint', 'The town is on this snapshot now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-here-hint', 'The world is on this snapshot now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-original', 'The starting point') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12517,13 +12574,22 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-day-start', 'Where it started') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-people', '{count} in town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-people', '{count} {in}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-people-one', '1 in town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-people-one', '1 {in}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-people-none', 'Nobody in town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-people-none', 'Nobody {in}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-Town', 'in town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-Administration', 'in the catalog') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-Process', 'in the process') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-facts', '{stated} facts stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12583,7 +12649,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-take-facts', 'Facts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-take-facts-hint', 'Put this snapshot''s facts in the mix: who is in town and what is stated about them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-take-facts-hint', 'Put this snapshot''s facts in the mix: who is in the world and what is stated about them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-mix-title', 'Mix two snapshots') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12595,7 +12661,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-mix-facts-slot', 'Facts from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-mix-now', 'the town as it is now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-mix-now', 'the world as it is now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-mix-go', 'Open this mix') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12604,7 +12670,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-mix-clear', 'Clear') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-mix-hint', 'Press Rules on one house and Facts on another. The mix opens as a town that is not saved yet: name it and save it, and it is the next house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-mix-hint', 'Press Rules on one house and Facts on another. The mix opens as a world that is not saved yet: name it and save it, and it is the next house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-mix-nothing', 'Pick a snapshot''s rules, its facts, or both, to mix.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12613,19 +12679,19 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-mix-done', 'The mix is open and not saved yet: name it and save it to keep it, or discard it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-mix-same', 'Nothing changes: the town already says exactly that.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-mix-same', 'Nothing changes: the world already says exactly that.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-pending-title', 'Not saved yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-pending-hint', '{count} changes since v{number}. Name this town and save it: it becomes the next house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-pending-hint', '{count} changes since v{number}. Name this world and save it: it becomes the next house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-locked', 'Save or discard the town that is not saved yet. Then any house can be opened or mixed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-locked', 'Save or discard the world that is not saved yet. Then any house can be opened or mixed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-models-title', 'A new town, from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-models-title', 'A new world, from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-models-hint', 'A template replaces the people, the facts and the rules with its own. It is not saved until you save it, so Undo takes it back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12637,7 +12703,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-more', 'More') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-see-town', 'Back to the town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-see-town', 'Back to the world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-link', 'Every snapshot') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12658,46 +12724,46 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-saved', 'saved {ago}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-add', 'Design a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-add', 'Design a new world from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-home-towns', 'Back to your town designs, to open another or to mix two') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand-home-towns', 'Back to your worlds, to open another or to mix two') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-engine', 'Runs on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-engine-hint', 'The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-engine-hint', 'The engine that computes this world when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-engine-now', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-engine-hint', 'The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('settings-engine-hint', 'The engine that computes the world now. Every engine computes the same rulebook: Compare holds them to each other.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('town-open-title', 'Your town design') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-open-title', 'Your world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('town-open-opening', 'Opening your design…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-open-opening', 'Opening your world…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-open-kept', 'Saved: it is house v{number} at home now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-opening', 'Opening v{number}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-opening', 'Opening v{number} of your world…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-opening-mix', 'Opening the mix…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-opening-template', 'Starting from {label}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-opening-template', 'Preparing a new world from {label}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-copies-hint', 'Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-copies-hint', 'Your worlds open in an Open World Editor of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that world in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-your-towns', 'Your town designs') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-your-towns', 'Your worlds') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-signed-in', 'Signed in as {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12709,7 +12775,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-title', 'New here?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-join-hint', 'Type your email to start designing a town of your own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-join-hint', 'Type your email to start designing a world of your own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-go', 'Join') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12718,13 +12784,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-done', 'You are in. Pick your name above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-title', 'Design a town, and watch the ontology work out the rest') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-title', 'Design a world, and watch the ontology work out the rest') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-lead', 'An ontology you can see working. Put people and places in a town, say how they are connected, and switch on the rules that say what follows. The town works out the rest, explains every conclusion down to the facts behind it, and shows the same model as OWL and SHACL, LinkML, tables, a database, a spreadsheet and plain-language docs.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-sign-in', 'Sign in to design a town of your own') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-sign-in', 'Sign in to design a world of your own') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-video-title', 'Build the Town by Asking') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12760,7 +12826,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-nav-how', 'How it works') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-nav-forms', 'Ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-nav-forms', 'Any view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-nav-limits', 'Where it stops') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12769,7 +12835,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-nav-films', 'Films') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-cta', 'Sign in and design a town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-cta', 'Sign in and design a world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-credit', 'Built on Jessica Talisman''s ontology explainer, rebuilt on one Effortless rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12796,19 +12862,19 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-for-2-body', 'No notation to learn. A town is people, places and how they are connected. Drag one person onto another to say how they are linked, tick a rule to say what should follow, and watch the street change. Every value on the screen can tell you where it came from.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-how-title', 'How to design a town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-how-title', 'How to design a world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-how-lead', 'Ten steps, from an empty street to a model you can check against a reasoner. Each says what you do, and then what it is in ontology terms.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-1-title', 'Start a town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-1-title', 'Start a world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-1-body', 'Sign in and start a town from a template: a full town, a few people, or an empty street. Your towns are yours: nobody else sees them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-1-body', 'Sign in and start a world from a template: a town, a garage, a fair, a railway, a process, or an empty street. Your worlds are yours: nobody else sees them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-1-expert', 'Each town is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-1-expert', 'Each world is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-1-picture', '/v2/landing/towns.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12817,7 +12883,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-2-title', 'Add people and places') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-2-body', 'Press the + on the town''s graph and pick who moves in. Schools and other buildings are places, and the street builds a house for whoever needs one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-2-body', 'Press the + on the world''s graph and pick who moves in. In a town, schools and other buildings are places, and the street builds a house for whoever needs one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-2-expert', 'Individuals, each a named IRI in the ontology''s own namespace. Nothing merges two of them: there is no owl:sameAs, so two names are two things.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12850,7 +12916,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-5-body', 'Say how many students make a school big, and the town marks the big schools, the children who go to one (they ride the bus) and the buildings nobody attends.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-5-expert', 'Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The town is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-5-expert', 'Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The world is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-6-title', 'Watch the street') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12886,7 +12952,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-9-title', 'Save, go back, mix') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-9-body', 'Every save is a house on your town''s street. Open any house to go back to it. Drop one house on another to bring its facts into the other''s rules, and see what changes. Undo and redo go change by change.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-9-body', 'Every save is a house on your world''s street. Open any house to go back to it. Drop one house on another to bring its facts into the other''s rules, and see what changes. Undo and redo go change by change.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-9-expert', 'Versioned knowledge bases in which the schema and the facts can be taken apart: replay yesterday''s assertions under today''s axioms, or today''s assertions under yesterday''s.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12895,16 +12961,16 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-10-title', 'Or just ask') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-10-body', 'Discuss is a conversation that changes the town for you: "add a sister for Donny", "make friendship go both ways", "a school is big at five students". Whatever it does is undone like any other change.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-10-body', 'Discuss is a conversation that changes the world for you: "add a sister for Donny", "make friendship go both ways", "a school is big at five students". Whatever it does is undone like any other change.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-10-expert', 'Every tool the assistant has is an operation the pages already use (state or unstate a fact, switch a rule, add an individual or a property, set a value), so it can change the model only in ways the model allows.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-forms-title', 'One model, ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-forms-title', 'One model, any view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-forms-lead', 'Inside a town, a line of ten stops shows the same model in one more form each time, with the town''s graph beside it. Change it in any form and every other form has the change.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-forms-lead', 'Inside a world, a row of views shows the same model in one more form each time, with the world''s graph beside it, and the + after the last adds any other view. Change it in any form and every other form has the change.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-forms-expert', 'The round trips are tested after every kind of change: the OWL out and back, the LinkML out and back, the workbook out and back, with nothing lost.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12922,7 +12988,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-limit-2', 'Named individuals only. No rule creates an individual, so there are no existentials.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-limit-3', 'Rules run a fixed number of rounds (three), and the town says whenever that was not enough.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-limit-3', 'Rules run a fixed number of rounds (three), and the world says whenever that was not enough.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-limit-4', 'No conclusion links a thing to itself, following her explainer. HermiT would conclude such links, and Ask HermiT lists them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12931,13 +12997,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-limit-5', 'A property chain has exactly two links.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-limit-6', 'Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the town.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-limit-6', 'Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the world.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-films-lead', 'The town explained on film, and the shorts that show one idea each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-films-lead', 'The platform explained on film, and the shorts that show one idea each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-new-town', 'Design a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-new-town', 'Design a new world from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-templates-title', 'Start a new design from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12961,13 +13027,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-town-from-file', '{label} is built from the file.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-town-carried', 'It brought {count} thing(s) this platform does not model ({names}): kept with the town, switched off.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-town-carried', 'It brought {count} thing(s) this platform does not model ({names}): kept with the world, switched off.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-house-file', 'Download this house as a town file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-template-default', 'The town a new person starts with') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-template-default', 'The world a new person starts with') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-template-random', 'Different every time: who is in town is drawn by chance when it starts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12991,22 +13057,22 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-town-rename', 'Rename') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-intro', 'Each town you design is a street of houses: every Save is a house, the whole design as it was at that moment. Open a house to carry on designing from there. Or take the rules of one design and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-intro', 'Each world you design is a street of houses: every Save is a house, the whole world as it was at that moment. Open a house to carry on designing from there. Or take the rules of one world and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-open-failed', 'This house could not be opened: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-title', 'Getting your town designer ready') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-title', 'Preparing your Open World Editor') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-ready', 'Your town designer is ready') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-ready', 'Your Open World Editor is ready') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-failed', 'Your town designer could not start: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-failed', 'Your Open World Editor could not start: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-step-moving-in', 'Moving everyone in') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-step-moving-in', 'Opening the world in its views') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-show', 'Show what it did') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13015,7 +13081,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-hide', 'Hide') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-off', 'Your town designer is off') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-off', 'Your Open World Editor is off') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-start', 'Start') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13036,43 +13102,43 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-off-in', 'Switches off in {time}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-off-in-hint', 'Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-off-in-hint', 'Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your Open World Editor is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-site', 'Your designs open in this site itself') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-site', 'Your worlds open in this site itself') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-site-hint', 'As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-site-hint', 'As an admin, your worlds open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no Open World Editor of your own to start or stop. The newest snapshot of each admin world is a template for everybody.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-site-no-restart', 'Your designs open in this site itself: there is no designer of yours to start or stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-site-no-restart', 'Your worlds open in this site itself: there is no Open World Editor of yours to start or stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-step-ground', 'Breaking ground') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-step-ground', 'Preparing a place for your worlds') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-hint-ground', 'A workload of your own is made on Control Plane, the designer’s image is pulled and its container starts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-hint-ground', 'A workload of your own is made on Control Plane, the Open World Editor’s image is pulled and its container starts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-step-foundations', 'Laying the foundations') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-step-foundations', 'Loading the world’s facts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-hint-foundations', 'Postgres starts inside your designer, the town’s two databases are loaded, and Postgres works out the whole town once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-hint-foundations', 'Postgres starts inside your Open World Editor, the world’s databases are loaded with its facts, and Postgres works out the whole world once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-step-rules', 'Teaching the town its rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-step-rules', 'Teaching the platform the world’s rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-hint-rules', 'The generated TypeScript and the OWL and SHACL rules each work out the whole town once, so every engine is warm.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-hint-rules', 'The generated TypeScript and the OWL and SHACL rules each work out the whole world once from its rules, so every engine is warm.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-step-tools', 'Putting in the tools') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-step-tools', 'Setting out the editing tools') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-hint-tools', 'The rulebook editors, Excel in and out, and the documentation are checked to be in place.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-hint-moving-in', 'The street is worked out: who lives where, who goes to which school and how.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-hint-moving-in', 'The world is worked out into its views: what each visualizer draws, and the graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-part-editors', 'the editors') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13084,10 +13150,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-part-docs', 'the documentation') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-part-street', 'the street') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('boot-part-street', 'the world’s views') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-in-engine', 'Open in your designer now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-in-engine', 'Open in your editor now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-in-engine-unsaved', 'Has changes you have not saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13120,7 +13186,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-title', 'The facts of v{from} in the rules of v{into}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-drop-intro', 'The town will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-drop-intro', 'The world will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-people', 'People and places from v{from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13204,7 +13270,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-house-deleted', 'House v{number} of {label} is deleted.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('editor-heading-tables', 'The rulebook editor, on the town''s tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('editor-heading-tables', 'The rulebook editor, on the world''s tables') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('file-taken-tables', 'Rulebook v{number}: the town''s tables were saved from their rulebook editor ({file}) and what they say was taken into the rulebook: {rows} of its rows changed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13222,10 +13288,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('file-tables-refused', 'The town''s tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('jsonfile-heading-tables', 'The town''s tables, as the build wrote them from version 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('jsonfile-heading-tables', 'The world''s tables, as the build wrote them from version 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('jsonfile-heading-tables-live', 'The town''s tables, written from the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('jsonfile-heading-tables-live', 'The world''s tables, written from the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-title', 'The world''s clock') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13312,7 +13378,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('version-label', 'Version {number} · {hash}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('world-title', 'The town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('world-title', 'The world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('rules-title', 'Talisman''s five rules') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13420,6 +13486,15 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-fact-placeholder', 'who, or what value') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('link-plus-title', 'State one more: {wording} …') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fact-pop-title', 'State a fact') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('notes-unknown', 'Not known yet') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-fact-button', 'State it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
@@ -13456,7 +13531,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('remove', 'Remove') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('remove-person', 'Leave town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('remove-person', 'Leave the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('close', 'Close') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13465,7 +13540,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-row', 'Add') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('relationships-hint', 'Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('relationships-hint', 'Every link of the world and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('model-hint', 'Every table of the model. A stored cell can be edited here; a computed one shows its formula when you point at it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13525,16 +13600,16 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('import-stale-linkml', 'The facts changed while the LinkML data was being read, so it was not loaded. Import it again.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('aria-views', 'Views of the town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('aria-views', 'Views of the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('aria-tabs', 'What to show') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('aria-town', 'The town, its graph and its rules') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('aria-town', 'The world, its graph and its rules') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('aria-graph', 'The town as a graph. {summary}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('aria-graph', 'The world as a graph. {summary}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('key-stated', 'stated by someone') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13561,7 +13636,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('show-in-graph', 'Show {name} in the graph') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('numbers-title', 'The town in numbers') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('numbers-title', 'The world in numbers') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-fact-title', 'State a fact') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13594,7 +13669,34 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('add-property-button', 'Add property') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('add-property-done', '{name} is a property of the town now: every card can state it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('add-property-done', '{name} is a property of the world now: every card can state it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('add-property-formula', 'worked out by a formula') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('add-property-formula-box', '=, like {{heightCm}} + 10') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('add-property-gives', 'it gives') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('add-property-when', 'a date and time') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('add-property-derived-done', '{name} is worked out by its formula now, for everybody it applies to') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('derived-tag', 'worked out') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('derived-title', 'Worked out by the formula {formula}: nobody states it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('derived-yes', 'yes') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('derived-no', 'no') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('graph-clear', 'Clear graph') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13606,16 +13708,16 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('graph-cleared', 'Every fact is off') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-all', 'Everyone leaves town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-all', 'Everyone leaves the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-all-title', 'Take everybody out of the town. Undo brings them back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-all-title', 'Take everybody out of the world. Undo brings them back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-all-done', 'Everyone has left town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-all-done', 'Everyone has left the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-all-confirm', 'Take all {count} out of town? Undo brings them back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-all-confirm', 'Take all {count} out of the world? Undo brings them back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('leave-all-yes', 'Yes, everyone leaves') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13627,19 +13729,40 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('join-open', 'Move to town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('join-link-title', 'Who joins the town, linked from {name}?') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('join-link-title', 'Who joins the world, linked from {name}?') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('join-none', 'Everybody who could join is in town already') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('join-title', 'Could join the town: click a portrait to add them') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('join-title', 'Could join the world: click a portrait to add them') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('join-add', 'Add {name} to the town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('join-add', 'Add {name} to the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('join-done', '{name} has joined the town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('join-done', '{name} has joined the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-new', 'Somebody new') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-new-title', 'Add somebody (or something) new by name: with nothing said of it yet it waits among the unknowns until a fact says what it is') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-new-name', 'Its name') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-elsewhere', 'Other worlds') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-elsewhere-title', 'Bring somebody in from another world: the people and spare portraits of every built-in world, to mix and match') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-elsewhere-add', 'Bring {name} in from {world}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('join-elsewhere-none', 'Every portrait of the other worlds is in this one already') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('portrait-title', 'Change the portrait') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13777,13 +13900,13 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('credits-summary', 'Picture credits') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('credits-note', 'The portraits are drawn by the app from the town''s own description of each face and place.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('credits-note', 'The portraits are drawn by the app from the world''s own description of each face and place.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('reset-button', 'Reset to version 1') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('reset-confirm', 'Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('reset-confirm', 'Go back to version 1, the world as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('detail-other', 'Stated, with no column of its own') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13963,7 +14086,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('setting-BigSchoolMinSize', 'Big School Min Size:') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('settings-title', 'The town''s settings: values the rules read, never lines of code') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('settings-title', 'The world''s settings: values the rules read, never lines of code') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('link-instead', '{sentence}, instead of {old}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13990,7 +14113,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('tables-filter', 'Only the rows in use') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('tables-own', 'The town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('tables-own', 'The world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('tables-other', 'Behind the page') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14008,10 +14131,10 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('pop-help', 'How to edit the graph') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-open', 'Town v{number}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-open', 'World v{number}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-open-title', 'Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-open-title', 'Version {number}{name}. Who is in the world, which rules, relationships and classes it runs, and the versions it can be: all in one place.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-resets-title', 'Start again from') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14020,13 +14143,13 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-properties-title', 'Properties (a fact can be stated with)') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-town', 'Leave town: nobody, no properties, no rules') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-town', 'Leave the world: nobody, no properties, no rules') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-town-title', 'Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-town-title', 'Take everybody, every property and every rule out of the world. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('leave-town-done', 'The town is empty: add people, properties and rules back from here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('leave-town-done', 'The world is empty: add people, properties and rules back from here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-features-note', 'Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. The switches are saved with the town''s versions.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14047,10 +14170,10 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-unsaved-row', 'Unsaved ({count} changes) → v{number}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-save-hint', 'Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-save-hint', 'Name this world and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and the views it is shown in.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-go-version', 'Switch to version {number}: exactly that town, with all of its settings.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-go-version', 'Switch to version {number}: exactly that world, with all of its settings.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-go-template', 'Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14074,7 +14197,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-pull-hint', 'Only the kinds ticked are taken: those facts of v{number} replace today''s of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-pull-people', 'People: whoever v{number} has in the town joins') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-pull-people', 'People: whoever v{number} has in the world joins') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-pull-kind', '{label} ({count})') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14095,10 +14218,10 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-avatars-summary', '{inTown} of {count} in town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-avatar-add', 'Add {name} to the town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-avatar-add', 'Add {name} to the world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-avatar-in', '{name} is in the town (leave from the pencil on the card)') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-avatar-in', '{name} is in the world (leave from the pencil on the card)') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-all-leave', 'all leave') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14113,7 +14236,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-relationships-title', 'Relationships and values (a fact can be stated with)') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-defined-title', 'Defined classes (the town works them out, nobody states them)') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-defined-title', 'Defined classes (the world works them out, nobody states them)') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-defined-town-only', 'town only') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14140,7 +14263,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-all-versions', 'All versions →') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-reset-done', 'The town is {town} again: unsaved, so Undo takes it back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-reset-done', 'The world is {town} again: unsaved, so Undo takes it back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('pick-kind-relationship', 'a relationship: a row of {table} per link, {subject} → {object}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14197,16 +14320,16 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-group-other', 'Other') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-group-carried', 'Carried with this town') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-group-carried', 'Carried with this world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-group-carried-about', 'Kinds of fact this town brought that the platform does not model: no rule reads them and the street draws nothing for them. They are kept with the town. Tick one and it is on the graph as a plain link.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-group-carried-about', 'Kinds of fact this world brought that the platform does not model: no rule reads them and no picture draws them. They are kept with the world. Tick one and it is on the graph as a plain link.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-carried-tag', 'carried') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-carried-title', '{what} came with this town. The platform has no rule, table or drawing for it: it is kept as the town said it, and goes out again with the town.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-carried-title', '{what} came with this world. The platform has no rule, table or drawing for it: it is kept as the world said it, and goes out again with the world.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('town-group-all', 'All') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14257,7 +14380,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-settings-open', 'Street settings: {on} of {count} things shown. Switch some off for a plainer street.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('street-settings-open-partial', 'Street settings: {on} of {count} things shown. Part of the town: saved with its versions.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-open-partial', 'Street settings: {on} of {count} things shown. Part of the world: saved with its versions.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-settings-group-hint', '{description} Use the box to switch the whole group.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14269,7 +14392,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-settings-none', 'Show none of it: the plainest street') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('street-settings-footer', 'Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-footer', 'Part of the world: a change here is an unsaved change, saved with a version, and Undo takes it back.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-bigsize-before', 'A big school has at least') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14284,7 +14407,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-bigsize-more', 'One student more makes a school big') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('street-settings-from-address', 'Set by the address of this page. Use the town''s own setting') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-from-address', 'Set by the address of this page. Use the world''s own setting') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-settings-other', 'Other') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14338,13 +14461,13 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('pick-sentence-subclass', '{sub} is a kind of {super}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-button', 'Town v{number}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-button', 'World v{number}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('town-button-open', 'Close the Town panel') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-button-open', 'Close the World panel') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('street-settings-off-count', '{count} switched off: the town still works; the street just does not draw them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-off-count', '{count} switched off: the world still works; the street just does not draw them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('street-settings-turn-on', 'Turn everything back on') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14371,7 +14494,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('link-add-property', 'Add property') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('link-add-title', 'Add a property to the town, and use it for this link') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('link-add-title', 'Add a property to the world, and use it for this link') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('link-back', 'Back') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14525,6 +14648,12 @@ VALUES ('garage-waiting', 'Waiting room') ON CONFLICT (town_text_id) DO UPDATE S
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-open', 'OPEN') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-closed', 'CLOSED') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-closed-title', 'Closed: nobody works at {garage}. The world concludes it over the facts in hand; somebody stated to work here opens it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-workbench', 'Workbench') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14770,10 +14899,16 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('fair-too-tall', 'Too tall to ride') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('fair-too-short-title', '{person} is too short for {ride}: the town concludes it from their height and the ride''s minimum height. They wait here, off the ride.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-too-short-title', '{person} is too short for {ride}: the world concludes it from their height and the ride''s minimum height. They wait here, off the ride.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('fair-too-tall-title', '{person} is too tall for {ride}: the town concludes it from their height and the ride''s maximum height. They wait here, off the ride.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-too-tall-title', '{person} is too tall for {ride}: the world concludes it from their height and the ride''s maximum height. They wait here, off the ride.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-no-start', 'No start time') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('fair-no-start-title', '{person}: no start time is said for {ride}, and a ride that has a length lets nobody on without one. Drag them onto it to start the ride now.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('fair-max', 'max {n} cm') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14804,6 +14939,168 @@ VALUES ('fair-ridden', 'Has ridden') ON CONFLICT (town_text_id) DO UPDATE SET te
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('fair-ridden-title', 'Who has ridden what: stated by the fair when a ride''s time is up.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-title', 'Family Tree') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-lede', 'The world''s families drawn as a family tree: each generation on a branch, couples side by side, children under their parents. Who hangs from whom is read from the parent links that hold, so a child stated from the child''s end is placed by the Inverse rule and a marriage stated once by the Symmetric rule. Click somebody to light every ancestor the world says they have; drag one person onto another to say how they are related.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-none', '{world} has no family: no {person} in it is stated or concluded to be the parent or the spouse of another. Everything it holds is listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-carried-title', 'The Family Tree has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-carried-item', '{name}: the Family Tree has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-carried-kinds-title', 'Kinds of fact this world says that the Family Tree does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-generation', '{n} generation') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-bench', 'Nothing says who their family is') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-born', 'born {year}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-ancestor', 'ancestor') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-grandparent', 'grandparent') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-descendant', 'descendant') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-concluded-by', 'concluded by {rules}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-menu-title', '{a} and {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-menu-parent', '{a} is a parent of {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-menu-child', '{a} is a child of {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-menu-spouse', '{a} is married to {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-menu-sibling', '{a} is a sibling of {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-menu-cancel', 'Cancel') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-lineage-hint', 'Click somebody to light every ancestor the world says they have.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-lineage-ancestors', 'Ancestors:') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-lineage-grandparents', 'Grandparents:') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-lineage-descendants', 'Descendants:') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-lineage-none', 'none the world knows of') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-title', 'Town Hall') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-lede', 'A town''s government drawn from the world''s facts: the council in its chamber, the candidates on the results board with the world''s own count of their votes, the town''s notices, and the square with its wards, its residents and its businesses. Who is a council member, who is a candidate, each count, who is elected, who represents each resident and which business a regulation applies to are the world''s conclusions. Drag somebody onto a candidate to cast their vote.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-none', '{world} has no town hall: nothing in it is stated or concluded to be a {capitol}, a {councillor}, a {candidate}, a {resident}, a {business} or a {regulation}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-carried-title', 'The Town Hall has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-carried-item', '{name}: the Town Hall has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-carried-kinds-title', 'Kinds of fact this world says that the Town Hall does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-chamber', 'COUNCIL CHAMBER') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-mayor', 'Mayor') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-results', 'ELECTION RESULTS') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-elected', 'ELECTED') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-threshold', '{n} to be elected') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-no-count', 'no count') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-ballot', 'BALLOT') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-notices', 'TOWN NOTICES') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-in-force', 'IN FORCE') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-from', 'FROM {time}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-applies', 'applies in {wards}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-ward-councillor', 'Councillor: {name}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-ward-no-councillor', 'no councillor known') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-represented', 'represented by {name}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-vote-for', 'votes for {name}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-drop', '{voter} votes for {candidate}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-drop-self', 'Nobody votes for themselves') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-clock', 'The world''s own clock: {time}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-bring-in', 'Bring “{kind}” into this world') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('tree-out', '“{kind}” is not in this world''s ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -14908,7 +15205,7 @@ VALUES ('tables-rulebook', 'The rulebook', 'The town''s tables as one rulebook, 
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
 -- ----------------------------------------------------------------------------
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('street', 1, 'Street', 'Street', 'A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town''s facts.', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/v2/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('street', 1, 'Street', 'Street', 'The world as a picture, one tab for each visualizer of its type: the Street draws a town (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/v2/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('graph', 2, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/v1/index.html?frame=editor', 'ontology', NULL, 'left') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
@@ -15010,7 +15307,7 @@ INSERT INTO town_templates (town_template_id, label, description, file, is_defau
 VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.town.json', FALSE, FALSE, 8, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.town.json', FALSE, FALSE, 9, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.town.json', FALSE, FALSE, 9, 'Process') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('family-fair', 'Family Fair', 'A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'family-fair.town.json', FALSE, FALSE, 10, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
@@ -15020,6 +15317,12 @@ VALUES ('valley-line', 'The Valley Line', 'A small railway: stations joined by t
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('corner-kitchen', 'The Corner Kitchen', 'A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.', 'corner-kitchen.town.json', FALSE, FALSE, 12, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('linden-family', 'The Linden Family', 'Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town''s conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.', 'linden-family.town.json', FALSE, FALSE, 13, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('town-hall', 'Town Hall', 'Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.', 'town-hall.town.json', FALSE, FALSE, 14, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

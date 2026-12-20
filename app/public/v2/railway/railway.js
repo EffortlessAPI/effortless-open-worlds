@@ -9,7 +9,10 @@
 import { mk, esc, clear } from '../street/scene/svg.js';
 import { pencil } from '../street/scene/pencil.js';
 import { cardPopup } from '../street/scene/card.js';
+import { worldBar } from '../street/scene/worldbar.js';
+import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
+import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf } from './plan.js';
 
@@ -49,7 +52,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '', kept = {}, picked = null, hovered = null;
+let view = null, plan = null, L = null, seen = '', kept = {};
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -459,6 +462,7 @@ function describe(id) {
 // What is lit is the world's answer for the station picked (or pointed at): the stations it can reach, and the track between them. A train pointed at lights
 // the stations the world says it can get to.
 function lightUp() {
+  const hovered = Pick.hovered(), picked = Pick.picked();
   const focus = hovered && (plan.reach[hovered] || plan.trains.some((t) => t.id === hovered)) ? hovered : picked;
   const train = plan.trains.find((t) => t.id === focus);
   const lit = new Set(train ? train.gets : focus ? plan.reach[focus] ?? [] : []);
@@ -475,39 +479,43 @@ function lightUp() {
   const banner = $('reach'), head = $('reach-head'), why = $('reach-why');
   if (!plan.stations.length) { banner.hidden = true; return; }
   banner.hidden = false;
-  if (!picked) { head.textContent = words('railway-hint'); why.textContent = ''; banner.classList.remove('on'); return; }
+  if (!picked || !plan.reach[picked]) { head.textContent = words('railway-hint'); why.textContent = ''; banner.classList.remove('on'); return; }
   banner.classList.add('on');
   const n = (plan.reach[picked] ?? []).length, rules = (plan.reachRules[picked] ?? []).filter((r) => r !== 'stated');
   head.textContent = n ? words('railway-reach', { station: labelOf(picked), count: n }) : words('railway-reach-none', { station: labelOf(picked) });
   why.textContent = n ? (rules.length ? words('railway-reach-why', { rules: rulesWords(rules) }) : words('railway-reach-stated')) : '';
 }
-function pick(id) { picked = id && picked !== id ? id : null; lightUp(); }
 
 // ------------------------------------------------------------------------------------------------ pointing, clicking, dragging
-const Card = cardPopup({ engine, keepOpenOn: '.thing, .unknown', onChanged: () => { look(); tellParent(); } });
+const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
+// The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
+const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 // The links drawn on hover are the thing's own, less where it can reach and what a train can get to: those light up the stations instead.
 function linksOf(id) {
   const quiet = new Set([plan.terms.reaches, plan.terms.canGetTo]);
   return view.links.filter((l) => (l.subject === id || l.object === id) && !quiet.has(l.property)).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 }
-function point(id) {
-  hovered = id;
+// What the pointer is on has its links drawn, else the one picked; a click picks (a station picked lights where it can reach), the graph beside the stop
+// picks the same one, and the card is the thing's pencil's (../street/scene/pick.js, the same in every visualizer).
+const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (id) => {
   lightUp();
   if (!id) return Links.show([], null);
   const lines = linksOf(id);
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o]), ...(plan.reach[id] ?? []), ...(plan.trains.find((t) => t.id === id)?.gets ?? [])]);
-}
+} });
+const point = (id) => Pick.point(id), pick = (id) => Pick.pick(id);
+const drawn = (id) => !!plan.reach[id] || plan.stations.some((s) => s.id === id) || plan.trains.some((t) => t.id === id) || plan.boxes.some((b) => b.id === id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
 function wire(id, g) {
   g.addEventListener('pointerenter', () => { if (!drag) point(id); });
-  g.addEventListener('pointerleave', () => { if (!drag && hovered === id) point(null); });
+  g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
 }
 svg.addEventListener('pointerover', (e) => {
   if (drag) return;
   const el = e.target.closest?.('.station, .signal-box');
-  if (el && hovered !== el.dataset.thing) point(el.dataset.thing);
+  if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing);
   const tr = e.target.closest?.('.track');
   for (const x of svg.querySelectorAll('.track.hover')) if (x !== tr) x.classList.remove('hover');
   if (tr && e.target.classList.contains('track-hit')) tr.classList.add('hover');
@@ -524,7 +532,7 @@ let drag = null;
 svg.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || drag) return;
   const train = e.target.closest?.('.train'), box = e.target.closest?.('.signal-box');
-  if (train || box) { const el = train ?? box; return Card.show(el.dataset.thing, el); }
+  if (train || box) return pick((train ?? box).dataset.thing);
   const hit = e.target.closest?.('.track-hit');
   if (hit) { const tr = hit.closest('.track'); e.preventDefault(); return cut(tr.dataset.a, tr.dataset.b).catch((err) => { console.error(err); say(err.message); }); }
   const st = e.target.closest?.('.station');
@@ -562,6 +570,8 @@ async function endDrag(e) {
   if (onto && onto !== from) { try { await lay(from, onto); } catch (err) { console.error(err); say(err.message); } }
 }
 svg.addEventListener('pointerup', endDrag);
+// A click on nothing lets the one picked go (a press on a station is the scene's until it ends, so the click after it is the scene's own).
+svg.addEventListener('click', (e) => { if (e.target !== svg && !e.target.closest?.('.thing, .track, .pencil') && Pick.picked()) pick(null); });
 svg.addEventListener('pointercancel', endDrag);
 
 async function edit(ops) {
@@ -605,7 +615,9 @@ async function look() {
   view = next;
   const p = railwayPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['railway-title'], view.rules?.map((r) => r.IsEnabled)]);
   Card.lookAgain();
-  if (key === seen) return;
+  if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el), into: (el) => el.querySelector(':scope > .loco') });
+  Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
+  notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   seen = key; plan = p;
   $('title').textContent = words('railway-title');
   $('lede').textContent = words('railway-lede');
@@ -613,13 +625,12 @@ async function look() {
   const note = $('note');
   note.hidden = !plan.none;
   note.textContent = plan.none ? words('railway-none', { world: view.world?.Label ?? '', station: classLabel(plan.terms.station) }) : '';
-  if (picked && !plan.reach[picked]) picked = null;
-  if (hovered && !plan.reach[hovered] && !plan.trains.some((t) => t.id === hovered) && !plan.boxes.some((b) => b.id === hovered)) hovered = null;
   layout(); drawStatic(); syncTrains(); carriedList();
   people.clear();
   for (const el of svg.querySelectorAll('.station, .signal-box')) people.set(el.dataset.thing, { g: el });
   for (const [id, x] of trains) people.set(id, x);
-  point(hovered);
+  Pick.sync(drawn);
+  pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el), into: (el) => el.querySelector(':scope > .loco') });
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
@@ -693,9 +704,9 @@ window.railway = {
   plan: () => plan,
   stationAt: (id) => L?.at.get(id) ?? null,
   trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len } : null; },
-  picked: () => picked,
+  picked: () => Pick.picked(),
   lit: () => [...svg.querySelectorAll('.station.reached')].map((el) => el.dataset.station).sort(),
-  point, pick: (id) => { picked = null; pick(id); },
+  point, pick: (id) => { if (Pick.picked() !== (id ?? null)) pick(id); },
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   cut: (a, b) => cut(a, b), lay: (a, b) => lay(a, b),
   hold: (on) => { held = !!on; return held; },          // the trains stand where they are (a test clicks the track where none is)
