@@ -32,6 +32,7 @@ import { PROJECT, committed, committedHub, seeded } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { createEngines, ensurePythonPackages, pythonEnv } from '../../app/lib/engines.mjs';
 import { drawTown, readTownFile, townRows } from '../../app/lib/townfile.mjs';
+import { stepByStepUpTo } from '../../app/lib/candidates.mjs';
 
 const TABLES = 'town-tables/effortless-rulebook.rulebook.json';
 const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
@@ -240,17 +241,31 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     execFileSync(tsc, ['-p', '.'], { cwd: dir, encoding: 'utf8' });
     const sdk = await import(pathToFileURL(path.join(dir, 'dist', 'erb_sdk.js')).href);
     const defs = definitionsOf(rows);          // the town's own, with the platform's where it defines none again
-    same(tablesSay(sdk, model), everyRule, `${id}, every rule on`, defs);
-    // The town's own switches, and one rule off: the same engine, the tables' switches being rows.
-    for (const [where, with_] of [[`${id}, the rules as its file has them`, rows], [`${id}, symmetric off`, withRules(rows, (r) => r.RuleId !== 'symmetric')]]) {
-      const hub = await stored(with_);
-      same(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs);
-    }
     const reasoner = JSON.parse(await python('reasoner', from, to));
     assert.ok(reasoner.sameOntology, `${id}: the tables, written back as OWL, are not the stored rulebook's ontology: ${reasoner.differences.join('; ')}`);
+    // A world past the step-by-step size (candidates.mjs: the Administration world is 27 individuals) has no candidate rows, so the stored
+    // rulebook's own engine concludes nothing of it: its tables are held to the reasoner instead, link for link and class for class, with every
+    // rule on (the OWL says no switch). A world within the size is held to the stored rulebook's engine, with the rules as stored and one off.
+    const stepByStep = rows.Things.filter((thing) => thing.Kind === 'individual').length <= stepByStepUpTo(ws);
+    const tables = tablesSay(sdk, model);
+    const byReasoner = { links: new Set(reasoner.links.filter(([, a, b]) => a !== b).map((l) => l.join('|'))), classes: new Set(reasoner.classes.map((c) => c.join('|'))) };
+    if (stepByStep) {
+      same(tables, everyRule, `${id}, every rule on`, defs);
+      // The town's own switches, and one rule off: the same engine, the tables' switches being rows.
+      for (const [where, with_] of [[`${id}, the rules as its file has them`, rows], [`${id}, symmetric off`, withRules(rows, (r) => r.RuleId !== 'symmetric')]]) {
+        const hub = await stored(with_);
+        same(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs);
+      }
+    } else {
+      assert.deepEqual(differ(tables.links, byReasoner.links, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${id}, every rule on: the tables against the reasoner`);
+      assert.deepEqual(differ(withoutDefined(tables, defs).classes, byReasoner.classes, 'class').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${id}, every rule on: the tables against the reasoner`);
+      assert.equal(tables.stated, everyRule.stated, `${id}: the stated facts counted`);
+    }
     // The defined classes, when two students make a big school (the number is a row of the tables): what HermiT concludes from the definitions.
     const sized = await stored(withSize(withRules(rows, () => true), 2));
     const of = await tablesOf(sized.doc, `${id}-sized`);
-    if (!(await definedAsHermitSays(t, definedBy(tablesSay(sdk, of.model).classes, defs), sized, of.from, `${id}, when a big school has at least 2 students`, { defs }))) return;
+    // (what a closed-world definition says is read off what holds: the stored rulebook's answer for a small world, the reasoner's for a large one)
+    const holding = stepByStep ? sized : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
+    if (!(await definedAsHermitSays(t, definedBy(tablesSay(sdk, of.model).classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs }))) return;
   }
 });
