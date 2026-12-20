@@ -7,9 +7,11 @@ are held to the same answer. The HermiT reasoner checks the conclusions, and any
 Every view that can change the world changes the same rows.
 
 > **Status: a working research prototype**, MIT licensed, built since November 2026 by one maintainer working
-> with AI assistants. The app runs from a clone. A full build from a clone does not run yet
-> ([Building and running](docs/building.md)). `main` holds one squashed commit per day, so its commit count is
-> small. The repository is named `effortless-open-worlds` on GitHub. Its folder, its database
+> with AI assistants. **The whole app runs from a clone**: every view, all three engines, the explainer, OWL,
+> LinkML and Excel both ways, and HermiT. It needs no build, because what the build generates is committed. Only
+> the build itself (needed after a change to the rules) does not run from a clone yet: 25 of its 28 steps are
+> hosted catalog tools, and 3 still call scripts of effortless-rulebooks ([Building and running](docs/building.md)).
+> `main` holds one squashed commit per day. The repository is named `effortless-open-worlds` on GitHub. Its folder, its database
 > (`erb_talismans_towns`) and its namespace still say `talismans-towns` / `towns`.
 
 ![The street on the left, the world's graph on the right, and the row of views above them](assets/the-street-and-the-graph.png)
@@ -19,8 +21,8 @@ Every view that can change the world changes the same rows.
 This is one project of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks), and it
 was moved out of that repository on 2026-12-17. That repository is the platform: the rulebook format, the build
 that turns a rulebook into code for many targets, and a harness that grades the same rulebooks (banking,
-medicine, state machines, statistics and others) on every target. Its own README states those results. This
-project asks a narrower question:
+medicine, state machines, statistics and others) on every target. This project asks a
+narrower question:
 
 **Can an ontology, the kind of model OWL is written for, be kept as rows and spreadsheet-style formulas, and still
 be checked by an OWL reasoner, opened by an ontologist, and edited by anyone?**
@@ -55,7 +57,7 @@ These are three kinds of thing, and this page keeps them apart.
 |---|---|---|
 | **Files it reads and writes** | The rulebook JSON (the one stored form), a world file (`.town.json`), OWL 2 in Turtle with SHACL, LinkML (schema and data), an Excel workbook | Yes, each one. [Formats and round trips](docs/formats.md) says what each one refuses or only carries. |
 | **Engines that compute it** | Generated TypeScript, generated Postgres views, generated OWL and SHACL rules | Not formats. They compute; Compare holds them to each other value by value. |
-| **Views of the same rows** | Twenty visualizers: pictures made for a kind of world, and standard views (Graph, OWL and SHACL, LinkML, Ontology and Concept editors, Postgres tables, the rulebook editor, Excel, Docs, Discuss) | Views that edit write back the same changes. Docs only reads. |
+| **Views of the same rows** | Twenty visualizers: pictures made for a kind of world, and standard views (Graph, OWL and SHACL, LinkML, Ontology and Concept editors, Postgres tables, the rulebook editor, Excel, Docs, Discuss) | Those that edit write back to the same rows. |
 
 **Explained down to what was stated.** Hover any computed value for the rule that made it and its *witness*: the
 values that rule read, down to the facts somebody stated ([The tools and the engines](docs/tools-and-engines.md)).
@@ -64,8 +66,8 @@ values that rule read, down to the facts somebody stated ([The tools and the eng
 
 A world has a **type**. **Town** is the first: families, schools, a street. **Administration** is the second: the
 platform's own catalog of visualizers and engines, held as a world that an admin edits like any other.
-**Process** is the third: steps, the skills they need, what leads to what. Fourteen worlds come with it, including
-Rosa's Garage, A Brake Job, Family Fair, The Valley Line and Transitive Town. A world chooses its own row of views.
+**Process** is the third: steps, the skills they need, what leads to what. Fourteen worlds come with it, and each
+chooses its own row of views.
 [Worlds and visualizers](docs/worlds.md) lists them.
 
 | Layer | What it holds | What happens to the rest |
@@ -75,9 +77,8 @@ Rosa's Garage, A Brake Job, Family Fair, The Valley Line and Transitive Town. A 
 | **A visualizer** | A fixed drawing of what it knows: a bus when a school is big, a car in a bay. | What it cannot draw is listed beside it as carried, never drawn as something else. |
 
 **A fact is true or not known, never false.** Taking a fact away does not state its opposite. A visualizer asks
-the world what holds and draws the answer; it decides nothing. Values worked out by formulas run on the
-**world's own clock**, which a person can stop, start and speed up, so conclusions that depend on time (a ride
-that has ended) come from the rules and not from the page.
+the world what holds and draws the answer; it decides nothing. Formulas run on the **world's own clock**
+(stop, start, speed up), so a conclusion that depends on time, such as a ride that has ended, comes from the rules.
 
 ## What has been checked
 
@@ -107,14 +108,14 @@ HermiT numbers in full.
   nothing is left to conclude. Its OWL is a dialect with limits. It has property axioms (inverse, symmetric,
   transitive, subproperty, disjoint, domain and range, and chains of two links) and a few kinds of defined class.
   There are no general class expressions. Unlike OWL, it never concludes that a thing is linked to itself.
-- **Not every rule in OWL.** A class defined by counting what is in hand (an empty building) or by comparing two
-  values (too short to ride) is concluded, and never written as OWL.
+- **Not every rule in OWL.** A class defined by a closed-world count or a comparison of two values is concluded,
+  never written as OWL ([Formats and round trips](docs/formats.md)).
 - **Engines that agree show the compilers are faithful, not that the rules are right.** That is what HermiT is for.
 
 ## Run it
 
-Last checked from a fresh clone on 2026-12-17. It needs Node, Python 3 and a local Postgres that lets the user
-`postgres` in on `localhost` without a password. No build is needed: what the build generates is committed.
+It needs Node, Python 3 and a local Postgres that lets the user `postgres` in on `localhost` without a password.
+Last checked from a fresh clone on 2026-12-17.
 
 ```bash
 git clone https://github.com/EffortlessAPI/effortless-open-worlds.git talismans-towns
@@ -128,7 +129,8 @@ bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:543
 ```
 
 The database is named after the folder (`erb_<folder>`), so the clone above names its folder `talismans-towns`.
-Pick who you are at the door, then start a world from a template. Discuss needs `ANTHROPIC_API_KEY`.
+Pick who you are at the door, then start a world. The Excel and LinkML files need the network; Discuss needs
+`ANTHROPIC_API_KEY`.
 
 ## More
 
@@ -137,14 +139,14 @@ Pick who you are at the door, then start a world from a template. Discuss needs 
 | [The tour](docs/tour.md) | Every view: what it shows and can change. |
 | [Worlds and visualizers](docs/worlds.md) | The types, the built-in worlds, the visualizers. |
 | [Formats and round trips](docs/formats.md) | Each format both ways: what comes back, is carried, is refused. |
-| [The street](docs/street.md) | The first visualizer: what it draws, and a switch for each. |
+| [The street](docs/street.md) | The first visualizer: what it draws. |
 | [Towns and versions](docs/towns-and-versions.md) | A world is a file; every Save is a version. |
 | [The tools and the engines](docs/tools-and-engines.md) | The engines, Compare, the explainer and its witness. |
 | [How it is checked](docs/checks.md) | HermiT, the engines, the harness. |
 | [For ontologists](docs/ontologists.md) | The OWL mapping, how it reasons, where it differs from OWL. |
 | [Editing the model](docs/editing.md) | The rulebook editors, the two forms, candidate rows. |
-| [How the model works](docs/model.md) | The tables, and the open world. |
-| [Building and running](docs/building.md) | What runs from a clone today and what does not yet. |
+| [How the model works](docs/model.md) | The tables. |
+| [Building and running](docs/building.md) | The three build steps a clone cannot run yet. |
 | [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, and what was added. |
 
 What is still being built: [TOWNS-PLAN.md](TOWNS-PLAN.md), and the hosted service (sign in, your own worlds and

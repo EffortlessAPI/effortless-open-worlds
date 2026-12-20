@@ -7,8 +7,8 @@
 Checked on 2026-12-17 from a fresh clone, with Node 21, Python 3.13 and Postgres 16.
 
 **The app runs.** What the build generates is committed (the SQL, the TypeScript, Python and OWL substrates, the
-workbook, the explainer), so no build is needed. The steps are on the [front page](../README.md#run-it): make two
-databases, load each with its generated reset script, `./start.sh`. In that check a simulated person signed in and
+workbook, the explainer), so no build is needed. The steps are on the [front page](../README.md#run-it): make the
+database, load it with its generated reset script, `./start.sh`. In that check a simulated person signed in and
 started a town from a template, and the street, OWL and Concepts stops were opened in a browser (the two pictures
 on these pages are from it).
 
@@ -38,10 +38,12 @@ This project was a folder of a larger repository, `effortless-rulebooks`, until 
 that repository's platform by path (`../../orchestration`, `../../scripts`). Inside that repository it is checked
 out as a sub-repo and everything below works. On its own:
 
-- **`effortless build` does not complete.** Three of its steps run scripts of the larger repository
-  (`scripts/extract-concept-rulebook.py`, `scripts/reset-project-db.py`) or call its local tools on
-  `127.0.0.1:4242`. The rest call the hosted Effortless catalog tools, which need the `effortless` CLI and the
-  network.
+- **`effortless build` does not complete.** It is needed only after a change to the rules. 25 of its 28 steps call
+  the hosted Effortless catalog tools, which need the `effortless` CLI and the network, and nothing else. The other
+  3 use the larger repository:
+  - the `/ontology` step calls its local tool `oss-ontology-rulebook-to-owl` on `127.0.0.1:4242`;
+  - the `/concept-rulebook` step runs its `scripts/extract-concept-rulebook.py`;
+  - the database step runs its `scripts/reset-project-db.py`.
 - **These tests read the larger repository** and so cannot pass without it:
   [`owl.test.mjs`](../testing/app/owl.test.mjs), [`owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs),
   [`town-tables.test.mjs`](../testing/tables/town-tables.test.mjs),
