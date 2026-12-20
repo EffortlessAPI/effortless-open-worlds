@@ -5433,6 +5433,8 @@
       { "TownTextId": "garage-lot", "Text": "PARKING", "Name": "garage-lot" },
       { "TownTextId": "garage-waiting", "Text": "Waiting room", "Name": "garage-waiting" },
       { "TownTextId": "garage-open", "Text": "OPEN", "Name": "garage-open" },
+      { "TownTextId": "garage-closed", "Text": "CLOSED", "Name": "garage-closed" },
+      { "TownTextId": "garage-closed-title", "Text": "Closed: nobody works at {garage}. The world concludes it over the facts in hand; somebody stated to work here opens it.", "Name": "garage-closed-title" },
       { "TownTextId": "garage-workbench", "Text": "Workbench", "Name": "garage-workbench" },
       { "TownTextId": "garage-free", "Text": "free", "Name": "garage-free" },
       { "TownTextId": "garage-no-garage", "Text": "no garage has it", "Name": "garage-no-garage" },
