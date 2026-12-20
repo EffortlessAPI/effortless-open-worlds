@@ -5054,6 +5054,7 @@
       { "TownTextId": "add-fact-placeholder", "Text": "who, or what value", "Name": "add-fact-placeholder" },
       { "TownTextId": "link-plus-title", "Text": "State one more: {wording} …", "Name": "link-plus-title" },
       { "TownTextId": "fact-pop-title", "Text": "State a fact", "Name": "fact-pop-title" },
+      { "TownTextId": "notes-unknown", "Text": "Not known yet", "Name": "notes-unknown" },
       { "TownTextId": "add-fact-button", "Text": "State it", "Name": "add-fact-button" },
       { "TownTextId": "same-person", "Text": "A link needs two different individuals.", "Name": "same-person" },
       { "TownTextId": "not-a-number", "Text": "{value} is not a number, and {field} is one.", "Name": "not-a-number" },
