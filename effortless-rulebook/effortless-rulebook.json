@@ -5358,7 +5358,7 @@
       { "TownTextId": "workflow-carried-title", "Text": "Carried, not drawn here", "Name": "workflow-carried-title" },
       { "TownTextId": "workflow-carried-hint", "Text": "This world says these too. The Workflow has no drawing for them: they are kept with the world and go out with it. Click one to open its card.", "Name": "workflow-carried-hint" },
       { "TownTextId": "workflow-carried-kinds", "Text": "Kinds of fact carried", "Name": "workflow-carried-kinds" },
-      { "TownTextId": "workflow-none", "Text": "This world has no workflow: nothing in it is a {class}. Everything it says is carried, and listed beside.", "Name": "workflow-none" },
+      { "TownTextId": "workflow-none", "Text": "This world has no workflow: nothing in it is a {class}. Everything it says is carried, and listed below.", "Name": "workflow-none" },
       { "TownTextId": "workflow-cycle", "Text": "{steps} lead to each other in a circle, so they have no order: they are drawn last.", "Name": "workflow-cycle" },
       { "TownTextId": "workflow-open-card", "Text": "Open the card of {step}", "Name": "workflow-open-card" },
       { "TownTextId": "garage-title", "Text": "Garage", "Name": "garage-title" },
