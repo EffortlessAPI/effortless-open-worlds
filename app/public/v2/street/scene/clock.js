@@ -1,0 +1,19 @@
+// The day, shared by every widget: u runs from 0 to 1, the clock runs unevenly, the sky and the light follow the hour.
+export const CLOCK = [[0, 6.5], [0.10, 7], [0.30, 8.5], [0.55, 15], [0.75, 16.5], [1, 30.5]];
+export const GO = 0.10, ARRIVE = 0.285, IN_CLASS = 0.30, BELL = 0.55, HOME_BY = 0.75;
+export const hourOf = (u) => { for (let i = 1; i < CLOCK.length; i++) if (u <= CLOCK[i][0]) { const [u0, h0] = CLOCK[i - 1], [u1, h1] = CLOCK[i]; return h0 + ((u - u0) / (u1 - u0)) * (h1 - h0); } return CLOCK.at(-1)[1]; };
+export const clamp01 = (x) => Math.max(0, Math.min(1, x));
+// The night (the hours the picture is dark for) goes by one and a half times as fast as the day (owner, 2026-12-13): nothing happens on
+// the street then, and whoever watches is waiting for the morning. `advance` is the clock's one step: where the day is after dt seconds.
+export const NIGHT_PACE = 1.5;
+export const isNight = (at) => { const h = hourOf(at) % 24; return h >= 18.8 || h < 5.6; };
+export const advance = (at, dt, sp) => at + (dt * sp * (isNight(at) ? NIGHT_PACE : 1)) / 60;
+export const phaseOf = (u) => (u < GO ? 'Waking up' : u < IN_CLASS ? 'Heading to school' : u < BELL ? 'At school' : u < HOME_BY ? 'Heading home' : 'Evening at home');
+export const SKY = [[0, '#142041'], [5, '#142041'], [6.5, '#f4a96b'], [8, '#8ecbff'], [16, '#8ecbff'], [17.8, '#f19a6e'], [19.3, '#142041'], [24, '#142041']];
+export const mix = (a, b, f) => { const c = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const [x, y] = [c(a), c(b)]; return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',')})`; };
+export const skyOf = (hour) => { const h = hour % 24; for (let i = 1; i < SKY.length; i++) if (h <= SKY[i][0]) return mix(SKY[i - 1][1], SKY[i][1], (h - SKY[i - 1][0]) / (SKY[i][0] - SKY[i - 1][0])); return SKY.at(-1)[1]; };
+export const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
+export const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
+// How light it is, 0 at night to 1 by day: the ground, the sidewalks, the road, the mountains and the plants go dark with the sky.
+export const DAY = [[0, 0], [5, 0], [6.5, 0.55], [8, 1], [16, 1], [17.8, 0.55], [19.3, 0], [24, 0]];
+export const daylight = (hour) => { const h = hour % 24; for (let i = 1; i < DAY.length; i++) if (h <= DAY[i][0]) { const [h0, f0] = DAY[i - 1], [h1, f1] = DAY[i]; return f0 + ((h - h0) / (h1 - h0)) * (f1 - f0); } return 0; };

@@ -9,7 +9,7 @@
 .band .steps.line a.step:hover { background: var(--glass); border-color: #fff; color: #fff; }
 .band .steps.line .step.here { background: #fff; border-color: #fff; color: var(--band); box-shadow: none; }
 .band .steps.line .step.here .n { background: var(--band); color: #fff; }
-/* The first stop, South Park, is always its name, however narrow the band: never just its number. */
+/* The first stop, the street, is always its name, however narrow the band: never just its number. */
 .band .steps.line .line-stops > .step:first-child .long { display: inline !important; }
 @media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
 
@@ -127,3 +127,10 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 
 /* The engine the graph is computed by and how long it took, beside the graph's title. */
 .stop-label .graph-engine { font-size: 0.8rem; color: var(--quiet); white-space: nowrap; }
+
+/* The visualizers of a stop's first side: one tab each, over the frame (the catalog's, GET /api/visualizers). */
+.visualizer-tabs { display: flex; gap: 4px; padding: 4px 16px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+.visualizer-tabs button { padding: 4px 14px; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: transparent; color: var(--quiet); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.visualizer-tabs button.here { background: var(--snow); color: var(--ink); font-weight: 600; }
+.visualizer-external { margin: 0; padding: 24px 16px; color: var(--quiet); }
+.visualizer-tabs[hidden], .visualizer-external[hidden], .stop-pane iframe[hidden] { display: none; }

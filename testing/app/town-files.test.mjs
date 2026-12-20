@@ -29,7 +29,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in towns: each TownTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town']);
+  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town', 'transitive-town', 'administration']);
   assert.deepEqual(TOWNS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default town');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json')).map((f) => f.replace('.town.json', '')).sort();
   assert.deepEqual(onDisk, TOWNS.map((t) => t.id).sort(), 'every town file of towns/ is a row of TownTemplates, and the other way round');
@@ -37,10 +37,23 @@ test('the platform ships its built-in towns: each TownTemplates row has its file
     const file = t.read();
     assert.equal(file.id, t.id, `${t.id}: the file says the id its row has`);
     assert.equal(file.format, FORMAT);
+    assert.equal(t.worldType, file.type ?? 'Town', `${t.id}: the row says the type the file says (a file that says none is a Town)`);
     const pictures = [...(file.individuals || []), ...(file.portraits || [])].map((i) => i.portrait).filter(Boolean);
     assert.deepEqual(pictures.filter((p) => 'url' in p), [], `${t.id}: a built-in town draws its own pictures`);
     assert.equal(Boolean(file.random), t.isRandom, `${t.id}: the row says whether the town begins by chance`);
   }
+});
+
+test('a world remembers its type: townRows lays it in the world row and townFile says it again', () => {
+  for (const t of TOWNS) {
+    const file = t.read(), type = file.type ?? 'Town';
+    const rows = townRows(file, HUB, { random: seeded(7) });
+    assert.equal(rows.Graphs[0].WorldType, type, `${t.id}: the world row says the type of the file`);
+    const out = townFile(holding(rows));
+    assert.equal(out.type, type === 'Town' ? undefined : type, `${t.id}: the file that goes out says the type (a Town says none)`);
+    assert.equal(readTownFile(out).type ?? 'Town', type, `${t.id}: and reads back as the same type`);
+  }
+  assert.ok(TOWNS.some((t) => t.worldType === 'Administration'), 'there is a world of type Administration to hold this to');
 });
 
 test('every built-in town lays over this build: small enough to reason about, every fact stated, something carried', () => {
@@ -49,7 +62,10 @@ test('every built-in town lays over this build: small enough to reason about, ev
     const rows = townRows(file, HUB, { random: seeded(7) });
     const individuals = rows.Things.filter((x) => x.Kind === 'individual');
     assert.equal(individuals.length, file.individuals.length, t.id);
-    assert.ok(individuals.length <= 10, `${t.id}: ${individuals.length} individuals; a built-in town is at most 10, people and places together (the rules' work grows about as the fifth power of that)`);
+    // A world of type Town is reasoned step by step while it is small: at most 10 individuals, people and places together (the rules' work grows about
+    // as the fifth power of that). A world of type Administration (the platform's own catalog; 2026-12-19) may be larger: past 12 individuals a world
+    // is reasoned by its tables (app/lib/candidates.mjs, __meta__ step-by-step-reasoning-up-to), which scale (testing/scale/scale.test.mjs: 257 is fine).
+    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= 10, `${t.id}: ${individuals.length} individuals; a built-in town is at most 10, people and places together (the rules' work grows about as the fifth power of that)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);
@@ -70,10 +86,19 @@ test('what the platform does not model is carried: a row marked so, its facts st
   for (const id of ['MsCarter|teaches|Donny', 'Donny|isClassmateOf|Dax', 'Donny|playsAt|TownBandstand', 'MsCarter|isA|Teacher', 'TownBandstand|isA|Bandstand']) {
     assert.equal(rows.Statements.find((r) => r.StatementId === id)?.IsStated, true, `${id} is stated, like any fact`);
   }
-  // The platform's own kinds are not marked, and are in unless the file says no.
+  // The platform's own kinds are not marked, and are in unless the file says no: the built-in towns say no to grandparent, ancestor, has role, favorite color
+  // and juggler (owner, 2026-12-19: "that is too many relationships by default"; "Remove has role from all default towns, as well as ancestorof and
+  // grandparent of as well as favorite color and juggleness"). Their facts are in the file still: kept, none in effect, one tick away.
   const own = rows.Properties.filter((p) => p.IsCarried !== true);
-  assert.equal(own.find((p) => p.PropertyId === 'hasAge').IsOutOfOntology, true, 'the file says it does not use ages');
-  assert.ok(own.filter((p) => p.PropertyId !== 'hasAge').every((p) => p.IsOutOfOntology === false), 'every other kind the platform has is in');
+  const off = ['isGrandparentOf', 'isAncestorOf', 'hasRole', 'hasFavoriteColor', 'isJuggler'];
+  assert.deepEqual(own.filter((p) => p.IsOutOfOntology !== false).map((p) => p.PropertyId).sort(), [...off].sort(), 'every kind the platform has is in, but the ones a town says no to');
+  for (const id of ['bremen-musician-town', 'ascii-town', 'emoji-town', 'plainville', 'st-petersburg']) {
+    const file = JSON.parse(fs.readFileSync(path.join(PROJECT, `towns/${id}.town.json`), 'utf8'));
+    assert.deepEqual(off.map((kind) => file.uses[kind]), off.map(() => false), `${id} starts with ${off.join(', ')} off`);
+  }
+  // (Transitive Town is about ancestors: it keeps that one kind in, and the other four out.)
+  const transitive = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/transitive-town.town.json'), 'utf8')).uses;
+  assert.deepEqual(off.map((kind) => transitive[kind]), off.map((kind) => kind === 'isAncestorOf'));
   // A carried kind the file says it uses arrives in.
   const using = townRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
   assert.equal(using.Properties.find((p) => p.PropertyId === 'teaches').IsOutOfOntology, false);
@@ -148,4 +173,24 @@ test('a portrait is a description, drawn as a picture that still holds the descr
   assert.throws(() => portraitImage({ ascii: ['this line is far too long'] }), /at most 9 typewriter characters/);
   assert.throws(() => portraitImage({ svg: '<svg><script>alert(1)</script></svg>' }), /no script/);
   assert.throws(() => portraitImage({ emoji: '🙂', face: {} }), /one of emoji, ascii, face, building, svg, url/);
+});
+
+// ASCII Town is named for keyboard symbols and drawn in colour (owner, 2026-12-18: "make ascii town all ascii characters ... use the characters (like caret) that will
+// make good names - but all keyboard symbols": not the symbol, "the NAME of the symbol ... Like Caret - not like ^"; and "the avatars can also use many colors ...
+// make them colorfully identifiable"): every person and place is named for a symbol on a keyboard, in plain ASCII, and every portrait has an ink of its own.
+const SYMBOLS = ['Ampersand', 'Asterisk', 'Backtick', 'Bang', 'Bracket', 'Caret', 'Colon', 'Comma', 'Dash', 'Dollar', 'Dot', 'Equals', 'Hash', 'Hashtag', 'Hyphen', 'Percent', 'Pipe', 'Plus', 'Quote', 'Semicolon', 'Slash', 'Tilde', 'Underscore'];
+test('ASCII Town is named for keyboard symbols and draws each in a colour of their own', () => {
+  const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'ascii-town.town.json'), 'utf8'));
+  const everybody = [...file.individuals, ...file.portraits];
+  for (const who of everybody) {
+    const first = String(who.name).split(' ')[0];
+    assert.ok(SYMBOLS.includes(first), `${who.id} is named for a keyboard symbol (${who.name})`);
+    assert.match(JSON.stringify(who), /^[\x20-\x7e]+$/, `${who.id} is plain ASCII`);
+    assert.ok(/^#[0-9a-f]{6}$/i.test(who.portrait.color), `${who.id} has an ink of its own`);
+    assert.ok(decodeURIComponent(portraitImage(who.portrait)).includes(`fill="${who.portrait.color}"`), `${who.id} is drawn in it`);
+  }
+  assert.equal(new Set(everybody.map((w) => w.portrait.color.toLowerCase())).size, everybody.length, 'no two share an ink');
+  assert.equal(new Set(everybody.map((w) => w.name)).size, everybody.length, 'and no two share a name');
+  assert.throws(() => portraitImage({ ascii: ['o.o'], color: 'red;fill:blue' }), /is a colour/);
+  assert.ok(decodeURIComponent(portraitImage({ ascii: ['o.o'] })).includes('fill="#8ff0a4"'), 'the default ink is still the terminal green');
 });

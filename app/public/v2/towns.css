@@ -314,3 +314,8 @@ body.front.signed-in ml-gate::part(badge) { display: none; }
 .file-card .file-icon { font: 600 1.6rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.1em; }
 .file-card .file-pick { cursor: pointer; }
 body.file-over::after { content: ''; position: fixed; inset: 10px; z-index: 90; border: 3px dashed var(--accent, #4a6cf7); border-radius: 18px; background: color-mix(in srgb, var(--accent, #4a6cf7) 8%, transparent); pointer-events: none; }
+
+/* A template's card is one big button: a click anywhere on it starts the town (the name box is for typing in). */
+.template-card { cursor: pointer; }
+.template-card.starting { opacity: 0.6; pointer-events: none; }
+.template-card .new-town-name { cursor: text; }

@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="/ticket.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>South Park: one model, ten forms</title>
+<title>Effortless Towns: one model, ten forms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,6 +24,8 @@
   <section class="stop-pane" id="stop-left">
     <button type="button" class="max" data-max="left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
     <p class="stop-label" id="intro-left"><b id="stop-name"></b><span id="stop-shows"></span></p>
+    <nav class="visualizer-tabs" id="visualizer-tabs" role="tablist" hidden></nav>
+    <p class="visualizer-external" id="visualizer-external" hidden></p>
     <iframe id="stop-editor"></iframe>
 </section>
   <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>

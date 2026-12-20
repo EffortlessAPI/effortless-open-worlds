@@ -33,9 +33,25 @@ export function keyFor(table, values) {
   return said.some((v) => v === undefined) ? null : said.join(made.separator);
 }
 
+// How many individuals a world may have and still be reasoned step by step in the stored rulebook (__meta__ step-by-step-reasoning-up-to; owner,
+// 2026-12-19: "we should only need to store the full reasoning for a small subset of the things"). Up to it, every fact a rule could conclude is a
+// row here, every way a rule could conclude it is a row of Firings, and the rulebook reasons in rounds: what her page shows, card by card. Past it
+// there are no candidate rows at all: Statements holds what was stated (and what was stated and switched off), Firings and DisjointChecks are
+// empty, and the town's tables, which the platform writes from those facts and computes on every engine, are where its conclusions are. The
+// candidates grow with the cube of the world's size (65 individuals: 600,000 rows, a file of 128 MB), the tables with what holds
+// (testing/scale/scale.test.mjs).
+export function stepByStepUpTo(ws) {
+  const row = ws.rows('__meta__').find((r) => r.MetaKey === 'step-by-step-reasoning-up-to');        // (rows: whatever hands the generator a rulebook has them)
+  const n = Number(row?.StringValue);
+  if (!row || !Number.isInteger(n) || n < 0) throw new Error('The rulebook says nothing of how big a world is reasoned step by step: __meta__ step-by-step-reasoning-up-to (a whole number) is missing or not a number');
+  return n;
+}
+export const isStepByStep = (ws) => ws.rows('Things').filter((t) => t.Kind === 'individual').length <= stepByStepUpTo(ws);
+
 export function expectedCandidates(ws) {
   const things = ws.rows('Things');
   const individuals = things.filter((t) => t.Kind === 'individual').map((t) => t.ThingId);
+  const stepByStep = individuals.length <= stepByStepUpTo(ws);
   const classes = things.filter((t) => t.Kind === 'class').map((t) => t.ThingId);
   const thingIds = new Set(things.map((t) => t.ThingId));
   const properties = ws.rows('Properties');
@@ -58,18 +74,21 @@ export function expectedCandidates(ws) {
   // switch one on but a person stating it, and stating a fact that has no row makes the row (explainer.stateFact). Only what is stated of it is a row
   // (kept below, as every stored fact is). A town may carry any number of such kinds at the cost of its facts alone; every candidate of a modelled
   // kind is a row each rule reads, and a town of 15 individuals with three carried kinds was 2,400 statements the build's tools timed out on (2026-12-17).
-  for (const p of properties.filter((x) => x.PropertyKind === 'object' && x.IsCarried !== true)) {
-    for (const s of individuals) for (const o of individuals) if (s !== o) add(s, p.PropertyId, o);
+  if (stepByStep) {
+    for (const p of properties.filter((x) => x.PropertyKind === 'object' && x.IsCarried !== true)) {
+      for (const s of individuals) for (const o of individuals) if (s !== o) add(s, p.PropertyId, o);
+    }
+    for (const s of individuals) for (const c of classes) add(s, isA, c);
   }
-  for (const s of individuals) for (const c of classes) add(s, isA, c);
   for (const row of ws.rows('Statements')) {
     // A literal fact, or a fact a reader stated outside the structural set (say, about a class).
     const alive = prop.has(row.Property) && thingIds.has(row.Subject) && (row.ObjectThing == null || thingIds.has(row.ObjectThing));
     if (alive) add(row.Subject, row.Property, row.ObjectThing, row.ObjectValue);
   }
 
-  // --- Firings: every way the Properties wiring lets a rule conclude a candidate.
-  const firings = new Map();
+  // --- Firings: every way the Properties wiring lets a rule conclude a candidate (none past the step-by-step size: the tables conclude).
+  const firings = new Map(), checks = new Map();
+  if (!stepByStep) return { Statements: statements, Firings: firings, DisjointChecks: checks };
   const fire = (kind, target, first, second) => {
     if (!statements.has(target) || !statements.has(first) || (second && !statements.has(second))) return;
     const k = kinds.get(kind);
@@ -113,7 +132,6 @@ export function expectedCandidates(ws) {
   }
 
   // --- DisjointChecks: one per disjoint axiom and ordered pair, in the axiom's direction.
-  const checks = new Map();
   for (const a of axiomsOf('disjoint')) {
     const rule = kinds.get('disjoint');
     if (!rule) throw new Error('FiringKinds has no row disjoint (the rule the disjointness checks answer to)');

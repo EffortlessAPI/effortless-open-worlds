@@ -17,8 +17,10 @@
 !linkml
 !ontology
 !postgres-bootstrap
-!talismans-southpark-sdlaf
+!town-tables
 !tools
+# The built-in worlds: the platform's catalog is one of them (towns/administration.town.json), and every stop asks it which visualizers show this world.
+!towns
 !start.sh
 !effortless.json
 !effortless-app.json

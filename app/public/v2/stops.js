@@ -95,7 +95,7 @@
   });
   window.addEventListener('resize', () => { if (panelOpen) place(); });
   new MutationObserver(mark).observe(document.getElementById('app-header') || document.body, { childList: true, subtree: true });
-  panel.src = '/v1/sdlaf.html?frame=town';
+  panel.src = '/v2/graph.html?frame=town';
   panel.title = 'Town';
 
   const { texts } = await H.ready;
@@ -108,8 +108,43 @@
   $('stop-adds').textContent = stop.Adds ? T('stop-adds', { adds: stop.Adds }) : '';
   $('stop-editor').title = stop.Label;
   $('stop-town').title = T('stop-graph-label');
-  $('stop-editor').src = stop.EditorPath;
-  $('stop-town').src = '/v1/sdlaf.html?frame=graph';
+  // A stop whose left side is a visualizer's page has one tab for each visualizer the platform's catalog says can show this kind of world (GET /api/visualizers: the
+  // catalog is the built-in world of type Administration). Which stop that is, is read from the data: the stop whose EditorPath is a visualizer's page.
+  const tabs = $('visualizer-tabs'), external = $('visualizer-external');
+  const backend = new URLSearchParams(location.search).get('backend');
+  const pageOf = (v) => (backend ? `${v.page}?backend=${encodeURIComponent(backend)}` : v.page);
+  const vres = await fetch('/api/visualizers');
+  const vbody = await vres.json();
+  if (!vres.ok) { console.error(vbody.error); tabs.hidden = false; tabs.textContent = vbody.error || `/api/visualizers answered ${vres.status}`; }
+  const list = vres.ok ? vbody.visualizers : [];
+  const mine = list.find((v) => v.page === stop.EditorPath.split('?')[0]);
+  if (!mine) $('stop-editor').src = stop.EditorPath;
+  else {
+    const askedV = new URLSearchParams(location.search).get('visualizer');
+    let chosen = list.find((v) => v.id === askedV) || list[0];
+    const choose = (v, first) => {
+      chosen = v;
+      for (const b of tabs.querySelectorAll('button')) { const on = b.dataset.visualizer === v.id; b.setAttribute('aria-selected', String(on)); b.classList.toggle('here', on); }
+      const q = new URLSearchParams(location.search); q.set('visualizer', v.id);
+      history.replaceState(null, '', `${location.pathname}?${q}`);
+      $('stop-left').classList.remove('own-label');       // a page that carries the stop's words itself says so again when it loads
+      external.hidden = v.canShow; $('stop-editor').hidden = !v.canShow;
+      if (v.canShow) $('stop-editor').src = pageOf(v); else { $('stop-editor').removeAttribute('src'); external.textContent = T('visualizer-external'); }
+      document.body.dataset.visualizer = v.id;
+    };
+    if (list.length > 1) {
+      tabs.hidden = false;
+      for (const v of list) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.role = 'tab'; b.dataset.visualizer = v.id; b.textContent = v.label;
+        if (!v.canShow) b.title = T('visualizer-external');
+        b.addEventListener('click', () => choose(v));
+        tabs.append(b);
+      }
+    }
+    choose(chosen, true);
+  }
+  $('stop-town').src = '/v2/graph.html?frame=graph';
   $('next').href = `/v2/?stop=${encodeURIComponent(next.StopId)}`;
   $('next').textContent = T(next === stops[0] ? 'stop-next-first' : 'stop-next', { stop: next.Label });
 
@@ -117,7 +152,7 @@
   // each stop on its own (a stop that was never set opens as its row says: the Graph stop on its left side alone,
   // since the graph beside it would be a second picture of the same town). Drag the bar (or the arrow keys on it);
   // double-click puts it back.
-  const SPLIT = `southpark.stops.split.${stop.StopId}`;
+  const SPLIT = `towns.stops.split.${stop.StopId}`;
   let split = { left: null, max: stop.OpensAlone || '' };
   try { split = { ...split, ...JSON.parse(localStorage.getItem(SPLIT) || '{}') }; } catch { /* a private window: not kept */ }
   const page = document.querySelector('.stop-page'), bar = $('splitter');

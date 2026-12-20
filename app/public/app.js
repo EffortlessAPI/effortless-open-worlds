@@ -1,4 +1,4 @@
-// The South Park explainer page. It draws what the server reads from the rulebook's
+// The town explainer page. It draws what the server reads from the rulebook's
 // views and sends each click back as a write to the rulebook's base tables. It
 // decides nothing about facts, rules or conclusions: no reasoner runs here.
 (function () {
@@ -220,7 +220,6 @@
     document.title = T('page-title');
     $('byline-author').href = T('byline-author-url');
     $('link-article').href = T('link-article-url');
-    $('link-original').href = T('link-original-url');
 
     $('facts').innerHTML = P.facts.map((f) =>
       `<li><label class="row"><input type="checkbox" data-fact="${esc(f.statement_id)}"${f.is_in_effect ? ' checked' : ''}>` +
@@ -239,7 +238,7 @@
           `<span class="why">${esc(c.card_text)}</span>` + '</li>').join('') + '</ul>'
       : dag('Graphs.ConclusionsMessage', P.graph.graph_id, esc(P.graph.conclusions_message), 'p', 'empty');
     $('alarm').innerHTML = P.alarms.map((a) => dag('DisjointChecks.AlarmText', a.disjoint_check_id, esc(a.alarm_text), 'div', 'alarm')).join('');
-    for (const [group, el] of [['stan', $('buttons-stan')], ['facts', $('buttons-facts')]]) {
+    for (const [group, el] of [['subject', $('buttons-subject')], ['facts', $('buttons-facts')]]) {
       el.innerHTML = P.scenarios.filter((s) => s.button_group === group).map((s) =>
         `<button type="button" data-scenario="${esc(s.scenario_id)}"${s.is_primary ? ' class="primary"' : ''}${s.is_available ? '' : ' disabled'}>${esc(s.label)}</button>`).join('');
     }
@@ -259,9 +258,12 @@
       complete: dag('Graphs.IsComplete', P.graph.graph_id, esc(P.graph.is_complete ? T('hood-complete') : T('hood-incomplete', { count: P.graph.count_of_pending_conclusions }))),
     });
     // Said out loud when the rules conclude more than the rounds reach: a conclusion is never passed over in silence.
-    $('incomplete-note').hidden = !!P.graph.is_complete;
-    $('incomplete-note').innerHTML = P.graph.is_complete ? ''
-      : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions, rounds: P.graph.rounds })));
+    // ... and when the world is too big to be reasoned step by step here: its conclusions are the town's tables', and the page says where they are.
+    const big = P.size && !P.size.stepByStep;
+    $('incomplete-note').hidden = !big && !!P.graph.is_complete;
+    $('incomplete-note').innerHTML = big ? esc(T('big-world-note', { individuals: P.size.individuals, upTo: P.size.upTo }))
+      : P.graph.is_complete ? ''
+        : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions, rounds: P.graph.rounds })));
     renderFocus(info);
   }
 
@@ -283,7 +285,7 @@
           `${dag('Things.CountOfDescendants', d.thing.thing_id, esc(d.thing.count_of_descendants))} ${esc(T('focus-descendants'))}</p>`;
       }
       if (d.picture) {
-        head += `<div class="image-note"><a href="${esc(d.picture.portrait_page)}" target="_blank" rel="noopener noreferrer">${esc(T('fandom-link', { name: d.picture.portrait_name }))}</a>` +
+        head += `<div class="image-note"><a href="${esc(d.picture.portrait_page)}" target="_blank" rel="noopener noreferrer">${esc(T('portrait-source', { name: d.picture.portrait_name }))}</a>` +
           ` · <a href="${esc(d.picture.portrait_image)}" target="_blank" rel="noopener noreferrer">${esc(T('original-image'))}</a></div>`;
       }
     }

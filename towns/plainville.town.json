@@ -192,7 +192,11 @@
     "subclass": true
   },
   "uses": {
-    "hasAge": false
+    "isGrandparentOf": false,
+    "isAncestorOf": false,
+    "hasRole": false,
+    "hasFavoriteColor": false,
+    "isJuggler": false
   },
   "settings": {
     "BigSchoolMinSize": 3

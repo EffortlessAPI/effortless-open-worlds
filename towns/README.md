@@ -22,12 +22,13 @@ a courthouse, who teaches whom).
 ```json
 {
   "format": "effortless-town/1",
+  "type": "Town",
   "id": "bremen-musician-town",
   "name": "Bremen Musician Town",
   "description": "One or two sentences a person reads before picking this town.",
   "source": "Where the story is from and why it is free to use (e.g. Brothers Grimm, 1819, public domain).",
 
-  "classes":    [{ "id": "Teacher", "label": "Teacher" }],
+  "classes":    [{ "id": "Teacher", "label": "Teacher", "subClassOf": "Person" }, { "id": "Library", "label": "Library", "subClassOf": "Building" }],
   "properties": [{ "id": "teaches", "label": "teaches", "kind": "link" }],
 
   "individuals": [
@@ -49,6 +50,12 @@ a courthouse, who teaches whom).
 }
 ```
 
+- **`type`**: the type of the open world the file holds, `"Town"` or `"Administration"`; a file that says none is a
+  Town. A town is a world of people and places. An Administration world holds the platform's own catalog (which
+  visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
+  which engines compute them: `administration.town.json`) as facts like any other, reasoned over by the same rules and
+  shown by the same pages. The type is the file's and the rulebook's `TownTemplates.WorldType`; it is read and written in
+  `app/lib/townfile.mjs` only.
 - **`id`**: lower case words joined by hyphens. **`individuals[].id`**, class ids and property ids: letters and digits
   only, starting with a letter (`BremenElementary`, `MsCarter`). Ids are what facts name; labels are what people read.
 - **`individuals`**: every person, school and other thing, in the order they are shown. `label` is the short name
@@ -69,13 +76,20 @@ a courthouse, who teaches whom).
 
 ### What the platform understands
 
-Classes: `Person`, `Student` (a kind of Person), `School`. Nobody has to be stated a Student or a School: whoever
-`attends` something is concluded a Student, and what is attended a School (the Domain and range rule).
+Classes: `Person`, `Student` (a kind of Person), `Building`, `School` (a kind of Building). Nobody has to be stated a
+Student or a School: whoever `attends` something is concluded a Student, and what is attended a School (the Domain
+and range rule); a Student is concluded a Person and a School a Building (the Subclass rule).
 
-**A person or a place?** The street draws as a person whoever it has no reason to think is something else. A thing
-stated to be of a class the platform does not have (`["TownBandstand", "isA", "Bandstand"]`) is in town and is listed
-as what it is, never drawn as a person or a house. Somebody who is of such a class AND a person (a teacher, a judge)
-says both: `["MsCarter", "isA", "Teacher"]` and `["MsCarter", "isA", "Person"]`.
+**A person, a school, a building, or not known yet.** The street draws three things, and each only once the town can
+conclude it (stated, or concluded by a rule that is on): a `Person` lives in a house, a `School` is a school, and any
+other `Building` stands beside the schools as a building, named for what it is. Whatever is none of the three waits in
+the list of unknowns beside the street, whatever else is said of it, until one of them can be concluded: the street
+never guesses. So a class a town brings says what it is a kind of (`subClassOf`): a class of people is a kind of
+`Person` (`Teacher`, `Judge`), a class of places a kind of `Building` (`Library`, `Bandstand`, `Courthouse`), and
+then `["MsCarter", "isA", "Teacher"]` is enough for her to be a person and `["TownBandstand", "isA", "Bandstand"]`
+for the bandstand to be a building, with the Subclass rule on. Most people need nothing stated at all: a property
+that is said of a Person (`hasAddress`, `hasFavoriteColor`, `isJuggler`, `isSiblingOf`) or of a Student concludes it
+with the Domain and range rule on. A building nobody attends is an Empty building (a school is a building).
 
 | Property | Object | What it does |
 | --- | --- | --- |
@@ -101,7 +115,7 @@ Rules: `inverse`, `symmetric`, `chain` (a parent of a parent is a grandparent), 
 One of:
 
 - `{ "emoji": "🐱" }` one emoji.
-- `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font.
+- `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font. Optional `"color"` (the ink) and `"background"`: `#rgb`, `#rrggbb` or a colour name, so that characters are told apart by colour (the default is terminal green on dark).
 - `{ "face": { ... } }` a drawn face. Every part is optional:
   `age` `"child" | "adult" | "elder"`, `skin` and `hairColor` and `shirt` and `background` (CSS colors),
   `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"`,
@@ -125,7 +139,8 @@ One of:
 
 A town is a teaching tool: each rule should have something to show, and nothing should be there by accident.
 
-- **Small.** At most 10 individuals in all, people and places together. Every pair of individuals is a row for each
+- **Small.** (A world of type Town; an Administration world may be larger, because past 12 individuals a world is
+  reasoned by its tables, which scale.) At most 10 individuals in all, people and places together. Every pair of individuals is a row for each
   kind of link the platform has, and every three of them a row for each two-step rule, so a town half as big again
   is several times the work (at 15 the build's own tools give up). A kind of link the town brings costs only its
   facts, so carry as many as the story wants.

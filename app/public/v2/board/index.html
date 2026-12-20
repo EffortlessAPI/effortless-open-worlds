@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Town Board</title>
+<link rel="stylesheet" href="board.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Board, a second visualizer of the same world: boxes, arrows and lanes. It knows no particular world; it reads GET /api/town
+     and draws what it is given (see board.js). Read-only in this version. -->
+<body>
+<header>
+  <h1>Town Board</h1>
+  <p id="world-type" class="world-type" role="status"></p>
+  <p id="totals" class="totals" role="status"></p>
+  <p id="note" class="note" role="status"></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div id="stage"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside id="panel"><p class="hint">Click a box to see its facts.</p></aside>
+</main>
+<script type="module" src="board.js"></script>
+</body>
+</html>

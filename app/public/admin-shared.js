@@ -1,5 +1,5 @@
 // What the pages share (her explainer and the page in app.js, the ontology form in admin.js, the
-// concept form in concepts.js, the model in sdlaf.js, versions, a file, starting an editor): the one
+// concept form in concepts.js, the town's pages in v2/, versions, a file, starting an editor): the one
 // header every page wears, escaping, what each kind of control does, the list of unsaved changes,
 // Compare the engines, and watching a server job.
 window.RulebookAdmin = (function () {
@@ -10,7 +10,16 @@ window.RulebookAdmin = (function () {
   const V1 = location.pathname.startsWith('/v1/') ? '/v1' : '';
   // The topmost window of THIS site. A copy of the site that runs one town is shown inside a page of another site (SAAS-PLAN.md): its pages must
   // never reach for window.top, which is that other site's page.
-  const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin) return w; } catch { return w; } w = w.parent; } })();
+  const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin || w.parent.townDoor) return w; } catch { return w; } w = w.parent; } })();
+  // The page a town is shown in at its address (/towns/<town>/v<n>/..., v2/town.js) is around ROOT: in a copy (another site) or in the site itself. ROOT
+  // tells it where it is each time a page of the town is loaded, so the address in the browser is the stop or page the person is on (F5 comes back to it).
+  const DOOR = ROOT.parent !== ROOT;
+  if (DOOR && window === ROOT) {
+    const at = () => { try { const q = new URLSearchParams(location.search); q.delete('ticket'); ROOT.parent.postMessage({ type: 'town-at', path: location.pathname + (q.size ? `?${q}` : '') }, '*'); } catch (e) { console.error(e); } };
+    at();
+    addEventListener('popstate', at);
+    for (const name of ['pushState', 'replaceState']) { const was = history[name].bind(history); history[name] = (...a) => { const r = was(...a); at(); return r; }; }
+  }
   // A page shown inside a stop of the line (/v2/ puts it in a frame and adds ?frame=editor, or ?frame=graph
   // for the town's graph alone): it is the same page with the same header at work (its words, its engine, its
   // look at how things stand), but the header's own rows are not drawn there, since the stop's page has them.
@@ -28,7 +37,7 @@ window.RulebookAdmin = (function () {
   const pin = (i) => (i === 0 ? ' pin' : i === 1 ? ' pin-next' : '');
   // Where each grid was scrolled, and which table was open, kept in this browser (F5, another stop and back). A scroller names
   // itself with data-scroll-key; restoreScroll() puts each one back where it was left, and a scroll saves its place.
-  const MEMORY = 'southpark.grids';
+  const MEMORY = 'towns.grids';
   const memory = () => { try { return JSON.parse(localStorage.getItem(MEMORY) || '{}'); } catch { return {}; } };
   const remember = (key, value) => { const m = memory(); m[key] = value; try { localStorage.setItem(MEMORY, JSON.stringify(m)); } catch { /* a private window: not kept */ } };
   const recall = (key) => memory()[key];
@@ -57,7 +66,7 @@ window.RulebookAdmin = (function () {
   function compactEditor() {
     const tools = document.querySelector('.table-tools'), list = document.getElementById('tables'), about = document.getElementById('about');
     if (FRAME !== 'editor' || !tools || !list) return;
-    const KEPT = 'southpark.editor';
+    const KEPT = 'towns.editor';
     let kept = {};
     try { kept = JSON.parse(localStorage.getItem(KEPT) || '{}'); } catch { /* a private window: not kept */ }
     const box = document.createElement('span'), shows = [];
@@ -101,11 +110,11 @@ window.RulebookAdmin = (function () {
   // a page that is no tab (versions, a file, starting an editor); related is then the tab it belongs to, drawn
   // with a thin line. changed: the tabs whose rows changed since this reader last looked at them (a dot).
   const TABS = { 1: { href: `${V1}/index.html`, form: 'ontology' }, 2: { href: `${V1}/admin.html`, form: 'ontology' }, 3: { href: `${V1}/concepts.html`, form: 'concept' },
-    4: { href: `${V1}/sdlaf.html`, form: 'sdlaf' }, 5: { href: `${V1}/owl.html`, form: 'sdlaf' } };
+    4: { href: `${V1}/sdlaf.html`, form: 'tables' }, 5: { href: `${V1}/owl.html`, form: 'tables' } };
   const COIN = [1, 4];
   const DOWN_THE_LINE = [3, 2, 5];
   const ALL_TABS = [...COIN, ...DOWN_THE_LINE];
-  const FORM_TAB = { ontology: 2, concept: 3, sdlaf: 4 };
+  const FORM_TAB = { ontology: 2, concept: 3, tables: 4 };
   function steps(el, texts, current, related = 0, changed = new Set()) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
     const item = (n) => {
@@ -298,7 +307,7 @@ window.RulebookAdmin = (function () {
 
   // The unsaved changes as list items: what differs from the rulebook file, a few per table. The rows the reader changed
   // are listed; the candidates the rules read, which the app added or took away to match (a table's derived keys), are one
-  // line at the end: listed, a sibling property read "Statements + Marvin|isSiblingOf|SouthParkElementary" (2026-12-11).
+  // line at the end: listed, a sibling property read "Statements + Otto|isSiblingOf|BremenElementary" (2026-12-11).
   function changeLines(changes, T) {
     const lines = [];
     let derived = 0;
@@ -380,23 +389,23 @@ window.RulebookAdmin = (function () {
   // The header asks the server how things stand every few seconds (a rulebook editor's Save,
   // another tab's edit) and has the page load what it shows again when that changed.
   //   el: the page's #app-header. step: 1-5, or 0 for a page that is no tab.
-  //   form: 'ontology' | 'concept' | 'sdlaf': whose engines, Excel, editor and tools.
+  //   form: 'ontology' | 'concept' | 'tables': whose engines, Excel, editor and tools.
   //   engine: an engine named for this visit. onEngine(id): the page computes on it; if it throws,
   //   the header goes back to the engine before. reload(): the page loads what it shows again.
   //   quiet(): true while the page must not be reloaded under the reader (a drag, an open dialog).
   // Returns { ready, engine(), defaultId(), T, say, refresh(), timing(ms) }; ready resolves once
   // the words, the engines and the state have come.
   // Each form's jobs: Excel out and in, LinkML out and in.
-  const FORM_JOBS = Object.fromEntries(Object.entries({ ontology: '', concept: 'concept-', sdlaf: 'model-' })
+  const FORM_JOBS = Object.fromEntries(Object.entries({ ontology: '', concept: 'concept-', tables: 'tables-' })
     .map(([form, jobs]) => [form, ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => jobs + job)]));
-  const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
+  const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', tables: 'form-switch-tables' };
   // What this reader last saw on each tab (the rows' revision and the file's version), for the
   // session: a tab whose rows changed since is marked.
-  const SEEN = 'southpark.seen';
+  const SEEN = 'towns.seen';
   const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN) || '{}'); } catch { return {}; } };
   const writeSeen = (seen) => { try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* a private window: no dots */ } };
-  const PEEK = 'southpark.peek';
-  const AT = 'southpark.at';
+  const PEEK = 'towns.peek';
+  const AT = 'towns.at';
   // The header is one Effortless band on every page of both apps: the mark and the app's name, the engine, the
   // version with Save, and More; under them the app's own way round (the line of stops, or the four tabs). The two
   // apps wear it in two colours (data-app). More is the same in both: its first two cards are the two apps, each a
@@ -453,6 +462,7 @@ window.RulebookAdmin = (function () {
         <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
         <div class="hdr-actions">
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
+          ${app === 'v2' ? '<button type="button" id="ask-hermit" class="small hermit" data-h="bar-reasoner"></button>' : ''}
           <span class="undoredo" id="undoredo">
             <button type="button" id="undo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/></svg></button>
             <button type="button" id="redo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button>
@@ -466,7 +476,6 @@ window.RulebookAdmin = (function () {
                 <h3 data-h="admin-changes-heading"></h3>
                 <p id="nothing-unsaved" class="hint" data-h="bar-nothing-unsaved"></p>
                 <ul id="change-list"></ul>
-                <p id="model-rows" class="hint"></p>
                 <label class="pop-field" id="save-name-field"><span data-h="versions-col-name"></span>
                   <input type="text" id="save-name" required autocomplete="off"></label>
                 <p id="save-twin" class="hint" hidden></p>
@@ -486,8 +495,8 @@ window.RulebookAdmin = (function () {
                 <h3 data-h="towns-engine-now"></h3>
                 <div class="bar-settings" id="bar">
                   <span id="engines" class="engine-choices switch"></span>
-                  <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
-                  <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
+                  <button type="button" id="compare" class="small" data-h="bar-compare"></button>
+                  <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>
                 </div>
                 <p class="hint" data-h="settings-engine-hint"></p>
               </section>
@@ -498,11 +507,11 @@ window.RulebookAdmin = (function () {
                   <button type="button" id="export" data-kind="download"></button>
                   <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
                   <a class="link" id="editor" target="_blank" rel="noopener" data-kind="newtab" data-h="bar-editor"></a>
-                </div>${form === 'sdlaf' ? '' : `
+                </div>
                 <div class="pop-actions" id="owl-menu">
                   <button type="button" id="owl-download" data-kind="download" data-h="owl-download"></button>
                   <label class="buttonish" id="owl-import-label" data-kind="upload"><span data-h="owl-import"></span><input type="file" id="owl-import" accept=".ttl,.owl,.n3,text/turtle" hidden></label>
-                </div>`}
+                </div>
                 <div class="pop-actions" id="linkml-menu">
                   <button type="button" id="linkml-schema" data-kind="download"></button>
                   <button type="button" id="linkml-data" data-kind="download"></button>
@@ -594,7 +603,7 @@ window.RulebookAdmin = (function () {
     });
 
     // How things stand: the count to save, the version, a conflict, the concept file.
-    const mark = (s) => [s.news?.id ?? 0, s.revision, s.version, s.model.version, s.hubChangedOnDisk, s.file.changedOnDisk, s.file.why].join('|');
+    const mark = (s) => [s.news?.id ?? 0, s.revision, s.version, s.hubChangedOnDisk, s.file.changedOnDisk, s.file.why].join('|');
     const rowsMark = (s) => `${s.revision}|${s.version}`;
     function show(s) {
       const before = state && rowsMark(state);
@@ -614,7 +623,6 @@ window.RulebookAdmin = (function () {
       $('discard').disabled = saving || (!total && !s.hubChangedOnDisk);
       $('nothing-unsaved').hidden = total > 0;
       $('change-list').innerHTML = changeLines(s.changes, T).join('');
-      $('model-rows').textContent = s.model.changes ? T('bar-model-rows', { count: s.model.changes }) : '';
       // Naming the version: a version that says what an earlier one says needs no name (the same rule as the versions page).
       $('save-name-field').hidden = !!twin;
       $('save-twin').hidden = !twin;
@@ -669,10 +677,13 @@ window.RulebookAdmin = (function () {
       try { if (!told && !asked) await api('POST', '/api/engine', { id }); await onEngine(id); peekRedraw(); }
       catch (e) { console.error(e); engineId = was; renderEngines(); say(e.message, true); }
     }
-    $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: form === 'sdlaf' ? '/api/sdlaf/conformance' : '/api/conformance' }));
+    $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: '/api/conformance' }));
     // The ontology as OWL: a reasoner's reading of it beside this page's, the file itself, and a file taken in.
     if ($('ask-reasoner')) {
       $('ask-reasoner').addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
+      // HermiT can be asked at any point, on every stop, not only from More or on the OWL stop (owner, 2026-12-19: "Hermit should be included at ANY point
+      // (not just the owl page)"): the same question, from a button on the band, answered in the tray under it.
+      $('ask-hermit')?.addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
       // Fetched, then saved: a link the browser follows saves a refusal (JSON) as a file of its own, "ontology.json".
       $('owl-download').addEventListener('click', () => act(async () => {
         $('more-menu').open = false;
@@ -908,13 +919,13 @@ window.RulebookAdmin = (function () {
         // (an admin's towns run in the front itself, at the top of the browser: its logo keeps what was saved and goes home, here)
         $('brand').addEventListener('click', async (e) => {
           e.preventDefault();
-          if (!copy.site) return ROOT.parent.postMessage({ type: 'town-home' }, copy.front);
-          try { await fetch('/api/copies/site/pull', { method: 'POST' }); } finally { ROOT.location.href = '/v2/towns.html'; }
+          if (DOOR) return ROOT.parent.postMessage({ type: 'town-home' }, copy.front);
+          try { await fetch('/api/copies/site/pull', { method: 'POST' }); } finally { ROOT.location.href = '/towns'; }
         });
         savedVersion = f.version;
         // What its person does in the town (a click, a key, a scroll, in this page or any frame of this site inside it: the street, the graph, an
         // editor) is what holds the engine (owner, 2026-12-16): the page around it is told, at most every fifteen seconds, and tells the front.
-        if (!copy.site && window === ROOT) {
+        if (DOOR && window === ROOT) {
           let said = 0;
           const tell = () => { if (Date.now() - said < 15000) return; said = Date.now(); ROOT.parent.postMessage({ type: 'town-active' }, copy.front); };
           const watch = (w) => {
@@ -944,13 +955,18 @@ window.RulebookAdmin = (function () {
       if ($('to-v2')) { $('to-v2').textContent = T('brand-to-v2', { app: T('brand-v2') }); }
       $('compare').title = T('conformance-button');
       if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
+      if ($('ask-hermit')) $('ask-hermit').title = T('reasoner-button');
       if ($('peek')) $('peek').title = T('peek-hint');
       $('more-heading').textContent = step === 1 ? T('bar-more-heading-explainer') : T('bar-more-heading', { form: T(FORM_NAME[form]) });
       $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
       $('export').textContent = T('admin-export');
       $('import-text').textContent = T('admin-import');
-      $('editor').href = withFrom(editorHref(f.editor));
-      $('editor').title = editorNote(f.editor, T);
+      // A form the platform writes on request (the town as tables) has no rulebook editor of its own: no link is drawn for one.
+      $('editor').hidden = !f.editor;
+      if (f.editor) {
+        $('editor').href = withFrom(editorHref(f.editor));
+        $('editor').title = editorNote(f.editor, T);
+      }
       // More: the form's tools that are not already in the header (its editor, Excel, the tabs).
       const more = f.tools.filter((t) => t.href && t.href !== 'editor' && !/^\/(admin|concepts|sdlaf)\.html/.test(t.href) && !t.href.startsWith('/?'))
         .map((t) => ({ ...t, href: withFrom(t.href) }));
@@ -988,8 +1004,8 @@ window.RulebookAdmin = (function () {
         const now = await api('GET', '/api/town-admin/changes');
         if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) {
           savedVersion = now.version;
-          if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));
-          else ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front);
+          if (DOOR) ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front);
+          else if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));
         }
         if (!asked && now.engine && now.engine !== engineId && engines.some((e) => e.id === now.engine && e.ok)) await choose(now.engine, { told: true });   // chosen on another page
         if (mark(now) === shown) return;
@@ -1028,8 +1044,8 @@ window.RulebookAdmin = (function () {
 
   // Pull facts from a version (owner, 2026-12-13): a small chooser of the kinds of facts the version has (a property each, with its count) and
   // whether its people join, drawn under a version's row on the versions page and in the town's pop-up alike; the ticks are remembered in this
-  // browser (southpark.pull). Pull is POST /api/versions/<n>/pull, and the server lays those facts over today's rows as unsaved changes.
-  const PULL_KEY = 'southpark.pull';
+  // browser (towns.pull). Pull is POST /api/versions/<n>/pull, and the server lays those facts over today's rows as unsaved changes.
+  const PULL_KEY = 'towns.pull';
   function pullChooser({ mount, version, T, api, onDone }) {
     let kept = { people: false, kinds: null };
     try { kept = { ...kept, ...JSON.parse(localStorage.getItem(PULL_KEY) || '{}') }; } catch { /* nothing kept */ }
