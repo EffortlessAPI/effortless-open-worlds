@@ -25,7 +25,11 @@
     onEngine: async (engine) => tell({ type: 'erb-engine', engine }),
     reload: async () => tell({ type: 'erb-look' }),
   });
+  // While a frame computes the town it says so (computing.js): the stop says it over the graph, dims the engine's last time beside it, and tells
+  // the other frames, so the graph is dimmed while the street's change is made and the street says it while the graph's is.
+  window.TownComputing({ pill: () => $('graph-computing'), marks: () => [$('graph-engine')] });
   window.addEventListener('message', (e) => {
+    if (e.origin === location.origin && e.data?.type === 'erb-computing') return tell(e.data, e.source);
     // How long the engine took: the page on the left says (it is the stop's own form); the town's graph, when the
     // left side computes nothing itself (a text, a file).
     if (e.origin === location.origin && e.data?.type === 'erb-timing') {

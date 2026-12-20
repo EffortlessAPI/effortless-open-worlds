@@ -54,12 +54,15 @@
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
     headers['X-ERB-Backend'] = H.engine();
-    const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
-    const json = await res.json();
+    const asking = fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) }).then(async (r) => [r, await r.json()]);
+    const [res, json] = await (/^\/api\/town(\/edit)?$/.test(url) ? computing.track(asking) : asking);     // a request to the town wears the cue while it is out
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
   const say = H.say;
+  // While the town is being computed (a change on its way, a look that takes the engine's time), the stop around this page says so over the
+  // graph, and the counts and lists here are dimmed (computing.js).
+  const computing = window.TownComputing({ marks: () => [$('headline'), document.querySelector('.town-main')], label: () => V?.engineLabels?.[H.engine() || V.engine] ?? '' });
 
   // ---- the town, as it answers
   const isBlank = (v) => v === null || v === undefined || v === '';

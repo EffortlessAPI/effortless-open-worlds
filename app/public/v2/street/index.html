@@ -29,6 +29,8 @@
       <!-- What the town says, as three counts beside its name: what is stated, what follows (a rule concluded it) and what is defined (a class the town works
            out). Each opens its list, here on the street; a line pointed at is drawn between the people it is about. Drawn by street.js from the town's answer. -->
       <div id="town-facts" class="town-facts" hidden></div>
+      <!-- While the town is being computed: "Computing with <engine>…" (../computing.js). -->
+      <div id="town-computing" class="computing-pill" role="status" hidden></div>
     </div>
     <div id="facts-pop" class="facts-pop" role="dialog" hidden></div>
     <!-- What one person dropped on another is to them: the kinds of link the town keeps, to pick one. -->
@@ -77,6 +79,7 @@
 </main>
 <script src="../town-tools.js"></script>
 <script src="plan.js"></script>
+<script src="../computing.js"></script>
 <script type="module" src="street.js"></script>
 </body>
 </html>

@@ -1399,6 +1399,8 @@ async function townNow(req) {
     picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
     texts: townTexts(),
     engine: facts.by, ms: facts.ms,
+    // (each engine's name as the pages show it: what a page says while one of them computes the town, v2/computing.js)
+    engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
   };
 }

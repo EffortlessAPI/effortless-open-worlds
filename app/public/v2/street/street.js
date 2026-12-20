@@ -26,6 +26,9 @@ const termOf = (widget, role) => {
   // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
   const engine = () => new URLSearchParams(location.search).get('backend') || '';
   const say = (text) => { $('message').textContent = text || ''; };
+  // While the town is being computed (a change on its way, a look that takes the engine's time), the street says so beside its name and counts,
+  // and dims the counts (../computing.js; owner, 2026-12-19: "right now, the UI just looked broken").
+  const computing = window.TownComputing({ pill: () => $('town-computing'), marks: () => [$('town-facts')], label: () => lastView?.engineLabels?.[engine() || lastView.engine] ?? '' });
 
 
   // ---------------------------------------------------------------------------------------------- the street
@@ -392,7 +395,8 @@ const termOf = (widget, role) => {
   });
   svg.addEventListener('pointercancel', endDrag);
   // One request to the town: its edits, then the street and the graph beside it look again at once.
-  async function postEdits(ops, landed = () => {}) {
+  const postEdits = (ops, landed) => computing.track(postEditsNow(ops, landed));        // the cue is on until the street has the town's answer
+  async function postEditsNow(ops, landed = () => {}) {
     const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ ops }) });
     const body = await res.json();
     landed();
@@ -609,8 +613,7 @@ const termOf = (widget, role) => {
   let toolsSeen = '';
   async function refresh() {
     const asked = epoch;
-    const res = await fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
-    const view = await res.json();
+    const [res, view] = await computing.track(fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} }).then(async (r) => [r, await r.json()]));
     if (!res.ok) throw new Error(view.error || `/api/town answered ${res.status}`);
     apply(view, asked !== epoch);
   }
