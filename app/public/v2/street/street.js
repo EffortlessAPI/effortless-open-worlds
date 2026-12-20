@@ -947,7 +947,11 @@ const termOf = (widget, role) => {
     setFeatures: ({ off: next = [] } = {}) => setOff(next),
     openSettings: (open = true) => openSettings(open),
   };
-  const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
+  // (a look cut short because the page is being left — its frame switched to another visualizer, a reload — is no error: the browser aborts the
+  // request, and saying "Failed to fetch" then would be about a page nobody is looking at any more)
+  let leaving = false;
+  addEventListener('pagehide', () => { leaving = true; });
+  const guard = () => refresh().catch((e) => { if (leaving) return; console.error(e); say(e.message); });
   // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
   // is back to 1x, with nothing shown. The speed is the town's (Reasoning.StreetSpeed): part of a version, never the browser's.
   let handPace = null;             // a pace set by hand through window.street (a film, a test): kept until a pace the clock offers is picked
