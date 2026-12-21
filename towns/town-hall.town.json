@@ -75,7 +75,6 @@
     ["Pia", "livesInWard", "NorthWard"],
     ["Tomas", "livesInWard", "SouthWard"],
     ["Pia", "votesFor", "Odile"],
-    ["Tomas", "votesFor", "Odile"],
     ["Odile", "votesFor", "June"],
     ["LarkspurBakery", "isA", "Shop"],
     ["CopperKettle", "isA", "Cafe"],

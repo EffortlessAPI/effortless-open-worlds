@@ -26,12 +26,15 @@ function townHall() {
   layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
+// The built-in town begins with Tomas's ballot uncast (a tied race, one vote each); these tests are about a decided count, so he votes for Odile first.
+const decided = (app) => app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Tomas', property: 'votesFor', object: 'Odile' }] });
 const plan = (page) => page.run('window.townHall.plan()');
 const board = (page) => page.run('Object.fromEntries(window.townHall.plan().candidates.map((c) => [c.id, [c.count, c.elected]]))');
 const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
 
 test('Town Hall: the mayor and a councillor in the chamber, the board with the world\'s counts, each resident represented, the rule posted on the bakery', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44116, env: { RULEBOOK_PATH: townHall() } });
+  await decided(app);
   const page = await openPage('http://127.0.0.1:44116/v2/town-hall/');
   try {
     await page.until('window.townHall?.plan() && document.querySelectorAll(".board-row").length === 2', 'the board');
@@ -96,6 +99,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
 
 test('the rules visibly matter: without Inverse there are no counts and nobody is elected; without the chain nobody is represented; without Subclass the mayor leaves the chamber', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44117, env: { RULEBOOK_PATH: townHall() } });
+  await decided(app);
   const page = await openPage('http://127.0.0.1:44117/v2/town-hall/');
   try {
     await page.until('window.townHall?.plan()?.candidates.length === 2', 'the candidates');
@@ -187,4 +191,15 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   assert.deepEqual(plan.carried.map((c) => c.id), ['Cat']);
   assert.deepEqual(plan.carriedKinds, [{ property: 'likes', words: 'likes', count: 1 }]);
   assert.throws(() => townHallPlan(view, { ...bindings, Ballot: roles({}) }), /role candidate of the widget Ballot/);
+});
+
+test('the town begins as a tied race: Tomas has not voted, nobody is elected, and not voting is not known, never a vote against', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: 44115, env: { RULEBOOK_PATH: townHall() } });
+  try {
+    const town = await app.api('GET', '/api/town');
+    assert.ok(!town.links.some((l) => l.subject === 'Tomas' && l.property === 'votesFor'), 'Tomas has stated no vote');
+    const counts = Object.fromEntries(town.values.filter((v) => v.property === 'voteCount').map((v) => [v.individual, Number(v.value)]));
+    assert.deepEqual([counts.Odile, counts.June], [1, 1]);
+    assert.ok(!town.isA.some((m) => m.class === 'ElectedCandidate' || m.class === 'Elected'), 'nobody is elected yet');
+  } finally { app.stop(); }
 });
