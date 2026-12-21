@@ -233,7 +233,7 @@ function layout() {
   // A board narrower than the steps at their smallest shows them smaller, down to MIN_ZOOM; past that it scrolls.
   flow.style.zoom = String(Math.max(MIN_ZOOM, Math.min(1, ($('board').clientWidth - 2) / fw)));
   const svg = $('arrows');
-  svg.setAttribute('width', fw); svg.setAttribute('height', fh); svg.setAttribute('viewBox', `0 0 ${fw} ${fh}`);
+  for (const s of [svg, $('arrows-top')]) { s.setAttribute('width', fw); s.setAttribute('height', fh); s.setAttribute('viewBox', `0 0 ${fw} ${fh}`); }
   // An arrow leaves the right of a step and comes into the left of the next, a little apart when several leave one step or come into one.
   const outs = new Map(), ins = new Map();
   for (const l of W.next) { (outs.get(l.subject) || outs.set(l.subject, []).get(l.subject)).push(l); (ins.get(l.object) || ins.set(l.object, []).get(l.object)).push(l); }
@@ -253,7 +253,8 @@ function layout() {
   $('arrow-hits').innerHTML = W.next.map((l, n) => `<path class="arrow-hit" d="${paths[n].match(/ d="([^"]+)"/)[1]}" data-from="${esc(l.subject)}" data-to="${esc(l.object)}"><title>${esc(words('workflow-arrow-title', { from: W.label.get(l.subject), link: l.words, to: W.label.get(l.object) }))}</title></path>`).join('');
   drawPickedArrow();
 }
-// The arrow picked: drawn strong, with its cross (a button in the drawing) at its middle when the fact is stated; a concluded one says what it follows from.
+// The arrow picked: drawn strong over the cards, with its cross (a button in the drawing) at its middle when the fact is stated; a concluded one says what
+// it follows from.
 function drawPickedArrow() {
   const g = $('arrow-picked');
   g.innerHTML = '';
@@ -264,7 +265,7 @@ function drawPickedArrow() {
   if (!l || !path) { arrowPicked = null; return; }
   const m = path.getPointAtLength(path.getTotalLength() / 2), said = { from: W.label.get(l.subject), link: l.words, to: W.label.get(l.object) };
   const title = l.stated ? words('workflow-unstate-arrow', said) : words('workflow-arrow-concluded', { ...said, rules: list(ruleLabels(l.rules ?? [])) });
-  g.innerHTML = `<g class="arrow-x${l.stated ? '' : ' concluded'}" data-from="${esc(l.subject)}" data-to="${esc(l.object)}" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title><circle r="12"/>${l.stated ? '<path d="M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5"/>' : '<path d="M-5 0 H5"/>'}</g>`;
+  g.innerHTML = `<path class="arrow picked" d="${path.getAttribute('d')}" marker-end="url(#wf-head)"/><g class="arrow-x${l.stated ? '' : ' concluded'}" data-from="${esc(l.subject)}" data-to="${esc(l.object)}" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title><circle r="12"/>${l.stated ? '<path d="M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5"/>' : '<path d="M-5 0 H5"/>'}</g>`;
 }
 
 function drawSkills() {

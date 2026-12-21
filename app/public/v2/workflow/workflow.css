@@ -170,6 +170,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; al
 .arrow-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
 #arrow-hits .arrow-hit:hover { stroke: rgba(75,50,195,.12); }
 .arrow.picked { stroke: var(--ready); stroke-width: 4; opacity: 1; stroke-dasharray: none; animation: none; }
+.arrows.top #arrow-picked > .arrow { pointer-events: none; }
 .arrow-x { pointer-events: all; cursor: pointer; }
 .arrow-x circle { fill: #fff; stroke: #b4232c; stroke-width: 2; }
 .arrow-x path { stroke: #b4232c; stroke-width: 2.4; stroke-linecap: round; }

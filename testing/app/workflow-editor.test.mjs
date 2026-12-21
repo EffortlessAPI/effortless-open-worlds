@@ -119,3 +119,26 @@ test('an arrow clicked is picked, and its cross takes the stated "leads to" away
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); }
 });
+
+test('an arrow that passes under a card is picked where it shows, and its cross is drawn over the cards', { timeout: 180000 }, async () => {
+  await reset();
+  // Replace pads leads to Bleed brakes, which leads to Test drive: the arrow from Replace pads to Test drive passes the column Bleed brakes stands in
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'ReplacePads', property: 'leadsTo', objectNamed: 'Bleed brakes' }] });
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Bleedbrakes', property: 'leadsTo', object: 'TestDrive' }] });
+  const page = await open();
+  try {
+    await page.until('document.querySelector(".step[data-step=Bleedbrakes]")', 'Bleed brakes on the board');
+    const point = (frac) => `(() => { const p = document.querySelector('#arrow-hits .arrow-hit[data-from="ReplacePads"][data-to="TestDrive"]'); const m = p.getPointAtLength(p.getTotalLength() * ${frac}), q = new DOMPoint(m.x, m.y).matrixTransform(p.ownerSVGElement.getScreenCTM()); return { x: q.x, y: q.y }; })()`;
+    const mid = await page.run(point(0.5));
+    assert.ok(await page.run(`!!document.elementFromPoint(${mid.x}, ${mid.y}).closest('.step[data-step="Bleedbrakes"]')`), 'its middle is under Bleed brakes');
+    const near = await page.run(point(0.08));
+    await page.click(near.x, near.y);
+    await page.until('JSON.stringify(window.workflow.arrowPicked()) === \'["ReplacePads","TestDrive"]\'', 'picked where it shows');
+    const x = await page.run(at('#arrow-picked .arrow-x'));
+    assert.ok(await page.run(`!!document.elementFromPoint(${x.x}, ${x.y}).closest('.arrow-x')`), 'the cross is over the card');
+    await page.click(x.x, x.y);
+    await page.until('!window.workflow.arrows().some(([s, o]) => s === "ReplacePads" && o === "TestDrive")', 'the arrow gone');
+    assert.equal(await page.run('document.querySelector(".step[data-step=TestDrive] .status").textContent'), 'Waiting for Bleed brakes');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); await app.api('POST', '/api/town/edit', { ops: [{ op: 'leave', id: 'Bleedbrakes' }] }); }
+});
