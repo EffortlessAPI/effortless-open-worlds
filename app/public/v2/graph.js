@@ -732,6 +732,12 @@
         html: `<li data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)} title="${esc(whyOf(f.rules))}">${dag(f.at, f.at.concluded, triple(nameOf(f.s), f.p.Wording, nameOf(f.o), f.s, f.o))}${whyIcon(f.at, f.at.concluded)}${by(f.rules)}</li>` })),
       ...V.isA.filter((m) => !m.stated && !defined.has(m.class)).map((m) => { const rules = ruled(m.rules), s = String(m.individual);
         return { sort: `${nameOf(s)} ${isA.Label} ${classLabel(m.class)}`, html: `<li data-light="fact:${esc(factId(s, isA.PropertyId, m.class))}"${ruleAttr(rules)} title="${esc(whyOf(rules))}">${dag(m.at, m.at.concluded, triple(nameOf(s), isA.Label, classLabel(m.class), s, null))}${whyIcon(m.at, m.at.concluded)}${by(rules)}</li>` }; }),
+      // A value the world works out by its formula (a derived value) follows too, and is counted so (owner, 2026-12-20: the Fair's ride times belong
+      // in the lists): its formula on hover, the explainer's mark on the value, a yes or no in words.
+      ...V.values.filter((v) => isDefined(v.property) && v.derived).map((v) => {
+        const s = String(v.individual), p = kind('value').find((x) => x.Property === v.property), shown = p?.boolean ? T(String(v.value) === 'true' ? 'derived-yes' : 'derived-no') : String(v.value);
+        return { sort: `${nameOf(s)} ${v.words} ${shown}`, html: `<li data-derived="${esc(v.property)}" data-light="who:${esc(s)}" title="${esc(T('derived-title', { formula: p?.formula ?? '' }))}">${dag(v.at, v.at?.field, triple(nameOf(s), v.words, shown, s, null))}${whyIcon(v.at, v.at?.field)}<span class="by">${esc(T('derived-tag'))}</span></li>` };
+      }),
     ].sort(alpha).map((x) => x.html);
     // The facts that are on, above what follows from them: every stated fact that holds, as a sentence (hover: it is stated): a link,
     // a class stated of somebody, a value of theirs.

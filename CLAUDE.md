@@ -910,6 +910,11 @@ derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the 
   never offers it. What came of a change made in a card is said inside it too (`.card-said`: framed as the card alone, the tray is hidden).
   `node --test testing/app/card-derived-value.test.mjs`. A refused formula is the tool's words (ontology_to_rulebook.py says a ReasoningError
   on stderr, exit 1, never a traceback).
+- **A derived value is a conclusion, and is listed as one** (owner, 2026-12-20, of the Fair: "I expected all of the fair properties for riding the
+  rides, timeouts, and all of that to be in the facts, conclusions or definitions"): the tables count each derived value an individual has among its
+  conclusions (rulebook-to-ontology `reasoning.py` `totals`: `Individuals.ConclusionCount`, so `CountOfConclusions`), and What follows lists it beside
+  the links and classes the rules conclude (`TownTools.facts` `follows`, the graph's `#inferences` `li[data-derived]`, the street's list), its formula
+  on hover (`derived-title`) and the explainer's mark on the value. The lists still add up to the world's count. `testing/app/derived-values-listed.test.mjs`.
 - **The explainer's witness computes at the look's instant**: `GET /api/tables/rows` says `at` (the instant the engine's NOW() was pinned to;
   null while the clock is stopped) and the page hands it over (`X.setRows(rows, { now: at })`; rulebook-to-explainer-dag gives it to the
   generated runtime as FORMULA_NOW). `node --test testing/app/witness-clock.test.mjs`.
