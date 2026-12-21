@@ -54,8 +54,8 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     assert.ok((await townNow(app)).values.some((v) => v.property === 'isJuggler' && v.individual === 'Tessa'), 'the fact is still in the town');
 
     // a browser that remembers nothing (a private window, another device) sees the same street
-    await page.run(`localStorage.clear(); sessionStorage.clear(); location.reload()`);
-    await page.until(`window.street && window.street.plan() && window.townStreet && window.townStreet.features().off.length`, 'reloaded with nothing remembered');
+    await page.run(`localStorage.clear(); sessionStorage.clear(); window.__before = true; location.reload()`);
+    await page.until(`!window.__before && window.street && window.street.plan() && window.townStreet && window.townStreet.features().off.length`, 'reloaded with nothing remembered');
     assert.deepEqual(await page.run(`window.townStreet.features().off`), ['juggler'], 'the town says what the street draws');
 
     // Undo takes it back, Redo puts it back
@@ -79,8 +79,8 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.until(`window.street.speed() === 5`, '5x');
     const until = async (f, what) => { for (let i = 0; i < 50; i++) { if (await f()) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(what); };
     await until(async () => (await world(app)).StreetSpeed === 5, 'the town says the day goes by at 5x');
-    await page.run(`localStorage.clear(); location.reload()`);
-    await page.until(`window.street && window.street.plan() && window.street.speed() === 5`, 'reloaded at 5x');
+    await page.run(`localStorage.clear(); window.__before = true; location.reload()`);
+    await page.until(`!window.__before && window.street && window.street.plan() && window.street.speed() === 5`, 'reloaded at 5x');
     // and a town that says no speed at all runs at 2x
     await set(app, { StreetSpeed: null });
     await page.until(`window.street.speed() === 2`, 'no speed said: 2x');
@@ -285,8 +285,9 @@ test('the gear lists links alone in simple and adds the small blue rules in adva
     assert.equal(await page.run(`document.querySelectorAll('#street-settings .pk-band-name').length`), 0, 'nothing is written beside a row');
     assert.ok(!/\b(LINKS|RULES|WORKS OUT)\b/i.test(await page.run(`document.querySelector('#street-settings .ss-picks').innerText`)), 'neither the word Links nor Rules');
     // the choice is the person's, kept in the browser
-    await page.run(`location.reload()`);
-    await page.until(`window.street && window.street.plan()`, 'the street again');
+    // (the page before the reload is marked, so the street waited for is the new page's: right after location.reload() the old one still answers)
+    await page.run(`(window.__before = true, location.reload(), true)`);
+    await page.until(`!window.__before && window.street && window.street.plan() && document.getElementById('street-gear')`, 'the street again');
     await page.run(`document.getElementById('street-gear').click()`);
     await page.until(`document.querySelector('[data-picks-mode][aria-pressed="true"]')?.dataset.picksMode === 'advanced'`, 'advanced is remembered');
   } finally { await page.close(); app.stop(); }
@@ -358,9 +359,9 @@ test('the gear toggles between UI/UX and Ontology, and the Ontology half has Eve
     await page.until(`document.querySelector('[data-gleave-yes]')`, 'asked again');
     await page.run(`document.querySelector('[data-gleave-yes]').click()`);
     await page.until(`window.street.plan().people.length === 0`, 'everybody has left');
-    // the half is kept
-    await page.run(`location.reload()`);
-    await page.until(`window.street && window.street.plan()`, 'the street again');
+    // the half is kept (the page before the reload is marked: right after location.reload() the old one still answers)
+    await page.run(`(window.__before = true, location.reload(), true)`);
+    await page.until(`!window.__before && window.street && window.street.plan() && document.getElementById('street-gear')`, 'the street again');
     await page.run(`document.getElementById('street-gear').click()`);
     await page.until(`document.querySelector('[data-ss-tab][aria-selected="true"]')?.dataset.ssTab === 'ontology'`, 'Ontology is remembered');
   } finally { await page.close(); app.stop(); }
@@ -440,7 +441,9 @@ test('the student count over a school is dark by day and white at night', async 
 });
 
 // Owner, 2026-12-19: "Chat needs to go away clicking outside of it." A press in the street's frame (a page of its own, which told the stop's page nothing) left the chat open.
-test('the chat goes when the street, in its frame, is pressed', async () => {
+// Later the same day the owner made the chat a window that floats ("stays while the town is clicked", discuss.test.mjs), so a press in the street now LEAVES it
+// open; what stays of this test is that the street, like every framed page, tells the page around it that it was pressed (the Town panel closes on it).
+test('the chat stays when the street, in its frame, is pressed, and the street says it was pressed', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 13 });
   const page = await openPage(`http://127.0.0.1:${PORT + 13}/v2/?stop=street`);
   try {
@@ -455,9 +458,9 @@ test('the chat goes when the street, in its frame, is pressed', async () => {
     const at = await page.run(`(() => { const r = document.getElementById('stop-editor').getBoundingClientRect(); return [r.left + 40, r.top + 300]; })()`);
     await page.run(`(() => { window.__pointer = 0; window.addEventListener('message', (e) => { if (e.data?.type === 'erb-pointer') window.__pointer++; }); return 1; })()`);
     await page.click(at[0], at[1]);
-    await page.until(`document.querySelector('.chat-pop').hidden`, 'the chat gone after a press in the street');
-    // The street is a page of its own: like every framed page it says it was pressed, which is what closes the chat when the focus was already in a frame
-    // (no window loses its focus then, so the blur that closes it otherwise never comes).
+    // The street is a page of its own: like every framed page it says it was pressed (what closes the Town panel beside a stop).
     await page.until(`window.__pointer > 0`, 'the street says to the page around it that it was pressed');
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(await page.run(`document.querySelector('.chat-pop').hidden`), false, 'the chat floats: a press in the street leaves it open');
   } finally { await page.close(); app.stop(); }
 });

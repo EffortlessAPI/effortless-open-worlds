@@ -28,15 +28,16 @@ test('each town opens in the view it was last shown in', { timeout: 5 * 60 * 100
     const [one, two] = home.towns.map((t) => `/towns/${t.slug}/v${t.houses[0].number}`);
     assert.ok(one && two && one !== two, `two towns: ${JSON.stringify(home.towns.map((t) => t.slug))}`);
 
-    // The first town, at its bare address: its first view, the Street. Then the Board, by the line: the address says it.
+    // The first town, at its bare address: its first view, the Street. Then the Graph, by the line: the address says it. (A town that names no
+    // views has those its type starts with: the Street, the Graph and the Ontology; the Board is not one of them since 2026-12-20.)
     await page.run(`location.href = ${JSON.stringify(one)}`);
     await page.until(`${shown} === 'Street'`, 'the first town, in the Street at first');
-    await go('Board');
-    await page.until(`${shown} === 'Board' && location.pathname === ${JSON.stringify(`${one}/Board`)}`, 'the Board, and the address says it');
-    // Home, and the house opened again at its bare address: the Board again.
+    await go('Graph');
+    await page.until(`${shown} === 'Graph' && location.pathname === ${JSON.stringify(`${one}/Graph`)}`, 'the Graph, and the address says it');
+    // Home, and the house opened again at its bare address: the Graph again.
     await page.run(`location.href = ${JSON.stringify(one)}`);
     await page.until(`${shown} !== null`, 'the house opened again');
-    assert.equal(await page.run(shown), 'Board', 'the town opened again: the Board');
+    assert.equal(await page.run(shown), 'Graph', 'the town opened again: the Graph');
     // The other town is not changed by it.
     await page.run(`location.href = ${JSON.stringify(two)}`);
     await page.until(`${shown} !== null && location.pathname.startsWith(${JSON.stringify(two)})`, 'the other town');

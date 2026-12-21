@@ -141,32 +141,98 @@ const CLOSED = Object.values(DEFINED).filter((d) => d.IsClosedWorld === true).ma
 // (A town may define classes of its own, and define one of the platform's again: ASCII Town's Empty building is a building no student attends AND
 // nobody works at. So each of these takes the definitions of the town in hand; unsaid, the committed rulebook's.)
 const definitionsOf = (rows) => Object.fromEntries(rows.ClassDefinitions.map((d) => [d.ClassDefinitionId, d]));
-const namesIn = (d) => String(d.IntersectionOf || '').split(',').map((part) => part.trim()).filter(Boolean);
-// A definition is closed-world when it says so, or when it is made of one that is: neither is OWL.
-const closedIn = (defs) => { const closed = (name, seen = new Set()) => !!defs[name] && !seen.has(name) && (defs[name].IsClosedWorld === true || namesIn(defs[name]).some((n) => closed(n, new Set([...seen, name])))); return Object.keys(defs).filter((name) => closed(name)); };
+const listOf = (text) => String(text ?? '').split(',').map((part) => part.trim()).filter(Boolean);
+const blank = (v) => v === null || v === undefined || v === '';
 const definedBy = (classes, defs = DEFINED) => Object.fromEntries(Object.keys(defs).map((name) => [name, new Set([...classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)))]));
-// What a closed-world definition says, read off the stored rulebook's own answer: the members of every class it is made of, less whoever its property names
-// (a count of none). The stored rulebook's engine concludes nothing of a defined class, so this is the definition applied by hand to what that engine holds.
-function closedWorldSays(defs, hub) {
-  const said = {};
-  const of = (name) => {
-    if (said[name]) return said[name];
-    const d = defs[name];
-    if (!d) return new Set([...hub.classes].filter((c) => c.startsWith(`${name}|`)).map((c) => c.slice(name.length + 1)));
-    const parts = namesIn(d).map(of);
-    let members = parts.length ? [...parts[0]].filter((x) => parts.every((part) => part.has(x))) : [];
-    if (d.OnProperty && d.MaxCount === 0) {
-      const named = new Set([...hub.links].filter((l) => l.startsWith(`${d.OnProperty}|`)).map((l) => l.split('|')[d.OnInverse === true ? 2 : 1]));
-      members = members.filter((x) => !named.has(x));
-    }
-    return (said[name] = new Set(members));
-  };
-  return of;
-}
 const withSize = (rows, size) => ({ ...rows, Graphs: rows.Graphs.map((g) => ({ ...g, BigSchoolMinSize: size })) });
 // The stored rulebook's own engine concludes nothing of a defined class: what it and the tables must share is everything else.
 const withoutDefined = (said, defs = DEFINED) => ({ ...said, classes: new Set([...said.classes].filter((c) => !(c.split('|')[0] in defs))) });
 const withRules = (rows, change) => ({ ...rows, Rules: rows.Rules.map((r) => ({ ...r, IsEnabled: change(r) })) });
+
+// Which definitions are left out of the OWL, stated once. A definition is no OWL when it:
+// - counts over the facts in hand (MaxCount, only with IsClosedWorld: Empty building, a building nobody attends; No start time, nobody said when they
+//   started): absence concludes nothing in an open world;
+// - compares two values (CompareValue, CompareOp, CompareToValue across OnProperty: Family Fair's Too short to ride): OWL cannot compare two
+//   individuals' values;
+// - says the classes a member is NOT of (NotIn, a closed-world complement, only with IsClosedWorld: Family Fair's On the ride): OWL concludes no absence;
+// - reads a derived value (OnProperty a value worked out by a formula, the stored rulebook's Properties.ValueFormula: Still riding, Finished the
+//   ride): a reasoner computes no derived value, so it would conclude no member;
+// - or reads (IntersectionOf, OnClass, SomeValuesFrom, NotIn) a definition that is left out, at any depth (a busy ride is one at least two are on
+//   the ride: OnClass ReadyToRide).
+function leftOutOfOwl(defs, properties) {
+  const derived = new Set(properties.filter((p) => !blank(p.ValueFormula)).map((p) => p.PropertyId));
+  const reads = (d) => [...listOf(d.IntersectionOf), ...listOf(d.NotIn), d.OnClass, d.SomeValuesFrom].filter((c) => !blank(c));
+  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || listOf(d.NotIn).length > 0 || derived.has(d.OnProperty); }));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const n of Object.keys(defs)) if (!out.has(n) && reads(defs[n]).some((c) => out.has(c))) { out.add(n); grew = true; }
+  }
+  return out;
+}
+
+// What the definitions say, worked out here from what holds, independently of the tables' formulas: the one evaluator of the definition language.
+// Its inputs are what holds without any definition: the plain classes and the links (the stored rulebook's own engine: it concludes nothing of a
+// defined class; for a world past the step-by-step size, the reasoner's), the stated values that hold (the stored rulebook's Statements), the settings
+// (its one world row), and a derived value's value from the tables' own engine, the only one that computes one (the stored rulebook's holds no formula
+// for it: the platform writes it as the tables' formulas; the value itself is held elsewhere: every engine alike, testing/app/world-clock.test.mjs and
+// tables-engines.test.mjs; against a direct computation on random worlds, rulebook-to-ontology's tests/test_reasoning.py).
+// A member of a defined class is an individual that is:
+//   of every class of IntersectionOf, and of none of NotIn (each a plain class as it holds, or a defined class read by this evaluator again);
+//   and, with OnProperty a property that holds VALUES: has a value said equal to HasValue (a blank is no value: "false" needs false said), or, with
+//     MaxCount (closed world), has at most that many values said;
+//   and, with OnProperty a LINK (OnInverse: read from the other end): has links that hold to others that are of SomeValuesFrom or OnClass, are
+//     HasValue, and (CompareOp) whose CompareToValue its own CompareValue stands in CompareOp to (both said numbers: an unknown height is not too
+//     short); of those, at least MinCount (or the setting MinCountFrom names, or one), or, with MaxCount (closed world), at most MaxCount.
+function definitionsSay(defs, facts) {
+  const kinds = new Map(facts.properties.map((p) => [p.PropertyId, p]));
+  const derived = facts.derived ?? new Map();
+  const stated = new Map();
+  for (const st of facts.statements) if (st.Holds === true && !blank(st.ObjectValue)) {
+    const key = `${st.Subject}|${st.Property}`;
+    stated.set(key, [...(stated.get(key) ?? []), st.ObjectValue]);
+  }
+  const valuesOf = (x, p) => (derived.has(p) ? [derived.get(p).get(x)].filter((v) => !blank(v)) : stated.get(`${x}|${p}`) ?? []);
+  const same = (v, wanted) => String(v).toLowerCase() === String(wanted).toLowerCase() || (Number.isFinite(Number(v)) && Number.isFinite(Number(wanted)) && Number(v) === Number(wanted));
+  const setting = (source) => { const [table, field] = String(source).split('.'); const v = facts.doc[table]?.data?.[0]?.[field]; assert.ok(!blank(v), `the setting ${source} holds no number`); return Number(v); };
+  const ops = { '<': (a, b) => a < b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '>=': (a, b) => a >= b };
+  const linksOf = new Map();
+  for (const l of facts.links) { const [p, a, b] = l.split('|'); linksOf.set(p, [...(linksOf.get(p) ?? []), [a, b]]); }
+  const memo = new Map(), working = new Set();
+  const member = (c, x) => (c in defs ? of(c).has(x) : facts.classes.has(`${c}|${x}`));
+  const of = (name) => {
+    if (memo.has(name)) return memo.get(name);
+    assert.ok(!working.has(name), `${name} is defined over itself`);
+    working.add(name);
+    const d = defs[name], on = d.OnProperty;
+    const closed = !blank(d.MaxCount);
+    if (closed || listOf(d.NotIn).length) assert.equal(d.IsClosedWorld, true, `${name} counts at most, or says what a member is not, and is not said to be closed-world`);
+    const isMember = (x) => {
+      if (!listOf(d.IntersectionOf).every((c) => member(c, x)) || listOf(d.NotIn).some((c) => member(c, x))) return false;
+      if (blank(on)) return true;
+      assert.ok(kinds.has(on), `${name} names the property ${on}, which the stored rulebook does not have`);
+      if (kinds.get(on).PropertyKind !== 'object') {
+        const values = valuesOf(x, on);
+        if (!blank(d.HasValue)) return values.some((v) => same(v, d.HasValue));
+        assert.ok(closed, `${name} asks of the values of ${on} neither a value nor how many are said`);
+        return values.length <= Number(d.MaxCount);
+      }
+      const filler = d.SomeValuesFrom || d.OnClass;
+      const op = blank(d.CompareOp) ? null : ops[d.CompareOp];
+      assert.ok(blank(d.CompareOp) || op, `${name}: CompareOp ${d.CompareOp}`);
+      const n = (linksOf.get(on) ?? []).map(([a, b]) => (d.OnInverse === true ? [b, a] : [a, b])).filter(([me, y]) => me === x
+        && (blank(filler) || member(filler, y))
+        && (blank(d.HasValue) || y === d.HasValue)
+        && (!op || (() => { const mine = Number(valuesOf(x, d.CompareValue)[0] ?? NaN), theirs = Number(valuesOf(y, d.CompareToValue)[0] ?? NaN); return Number.isFinite(mine) && Number.isFinite(theirs) && op(mine, theirs); })())).length;
+      if (closed) return n <= Number(d.MaxCount);
+      return n >= (!blank(d.MinCountFrom) ? setting(d.MinCountFrom) : !blank(d.MinCount) ? Number(d.MinCount) : 1);
+    };
+    const members = new Set(facts.individuals.filter(isMember));
+    working.delete(name);
+    memo.set(name, members);
+    return members;
+  };
+  return of;
+}
 
 test('town-tables/ is what the platform writes from the committed stored rulebook', async () => {
   const { model } = await tablesOf(JSON.parse(fs.readFileSync(HUB, 'utf8')), 'committed');
@@ -215,87 +281,28 @@ test('the committed town: a reasoner that knows nothing of rulebooks concludes t
 // The classes the stored rulebook defines, held to a reasoner that knows nothing of rulebooks. The rulebook is written as OWL with its
 // definitions (the tool's to_owl `definitions`: the number a definition takes from the town's setting is pinned at its value, and the
 // individuals are declared distinct, because a least number counts them) and HermiT says who is of each class; the tables say the same.
-// A definition that counts over the facts in hand (Empty building: a school nobody attends) is no OWL: absence concludes nothing in an
-// open world. It is held to what it says, read from the stored rulebook's own answer.
+// A definition the OWL leaves out (leftOutOfOwl: a closed-world count, a comparison, a closed-world complement, a derived value, or one that reads
+// any of those) is held to what it says instead, by the evaluator above (definitionsSay), over what holds: `holding` (links, classes, the stored
+// rulebook's document) and the tables' derived values (`all.derived`).
 // (Until 2026-12-18 the answer key was the model written by hand, whose OWL said the definitions; they are the stored rulebook's rows now.)
 // Gives how many members the tables found, or null when HermiT cannot be asked here (the reason is the skip's).
-async function definedAsHermitSays(t, tables, hub, from, where, { alsoWithoutDistinct = false, defs = DEFINED, all = { derived: new Map() } } = {}) {
+async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithoutDistinct = false, defs = DEFINED, all = { derived: new Map() } } = {}) {
   const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
-  const compared = comparedIn(defs), overDerived = derivedIn(defs, all);
-  const closed = [...new Set([...closedIn(defs), ...compared, ...overDerived])];
-  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...closed].sort(), `${where}: only the closed-world, the comparing definitions and those over a derived value are left out of the OWL`);
+  const properties = holding.doc.Properties.data;
+  const leftOut = leftOutOfOwl(defs, properties);
+  assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...leftOut].sort(), `${where}: what is left out of the OWL`);
   let members = 0;
-  for (const name of Object.keys(defs).filter((n) => !closed.includes(n))) {
+  for (const name of Object.keys(defs).filter((n) => !leftOut.has(n))) {
     assert.deepEqual([...tables[name]].sort(), hermit.classes[name], `${where}: ${name}, the tables against HermiT`);
     members += tables[name].size;
   }
-  // A closed-world definition, by what it says (Empty building: a Building, which a school is by the Subclass rule, that no attends link names; in a town
-  // that defines it again, whatever that town's definition says).
-  const says = closedWorldSays(defs, hub);
-  for (const name of closed.filter((n) => !compared.includes(n) && !overDerived.includes(n))) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
-  for (const name of overDerived) assert.deepEqual([...tables[name]].sort(), [...derivedSays(defs[name], all, defs)].sort(), `${where}: ${name} is what its definition says of the derived value`);
-  for (const name of compared) assert.deepEqual([...tables[name]].sort(), [...comparisonSays(defs[name], hub)].sort(), `${where}: ${name} is what its comparison says of the values in hand`);
-  return { members, hermit };
-}
-
-// A definition that compares two values (CompareValue, CompareOp, CompareToValue across OnProperty: Family Fair's TooShortToRide) is no OWL either:
-// OWL cannot compare two individuals' values (the tool leaves it out, by name). It is held to what it says: every x with a link that holds to some y
-// (OnInverse: from y to x) where x's value stands in CompareOp to y's, both values stated numbers. This test knows only definitions made of that alone.
-const comparedIn = (defs) => Object.keys(defs).filter((n) => defs[n].CompareOp);
-// A definition over a derived value (OnProperty a value worked out by a formula, HasValue: Family Fair's StillRiding and FinishedRide) is no OWL: a
-// reasoner computes no derived value. The stored rulebook's own engine computes none either (it holds no formula for one: the platform writes it as the
-// tables' formulas), so the one honest answer for the value is the tables' own engine; what the definition says is then read off that value: whoever
-// has the value said, and equal to HasValue. (The value itself is held elsewhere: every engine alike, testing/app/world-clock.test.mjs and
-// tables-engines.test.mjs; against a direct computation on random worlds, rulebook-to-ontology's tests/test_reasoning.py.)
-// A definition that reads such a class (a busy ride is one at least two are STILL riding: Family Fair's BusyRide, OnClass StillRiding) is left out with it.
-const readsOf = (d) => [...namesIn(d), d.OnClass, d.SomeValuesFrom].filter(Boolean);
-const derivedIn = (defs, all) => {
-  const over = (name, seen = new Set()) => !!defs[name] && !seen.has(name)
-    && (!!all.derived?.has(defs[name].OnProperty) || readsOf(defs[name]).some((c) => over(c, new Set([...seen, name]))));
-  return Object.keys(defs).filter((name) => over(name));
-};
-// What a definition over a derived value says. Of a value alone: whoever has the value said, equal to HasValue. Of a count across a link whose other end
-// is of such a class (OnClass or SomeValuesFrom, at least MinCount of them, OnInverse read from the other end): the members of every class it is made of
-// (IntersectionOf, as the tables hold them) with that many links that hold to members of the class, the class itself read by this function again.
-function derivedSays(def, all, defs) {
-  const filler = def.OnClass || def.SomeValuesFrom;
-  if (filler && defs?.[filler]) {
-    for (const column of ['HasValue', 'MinCountFrom', 'MaxCount', 'CompareOp'])
-      assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} counts the members of ${filler} and also says ${column}: this test knows only a count`);
-    const of = derivedSays(defs[filler], all, defs);
-    const counts = new Map();
-    for (const l of all.links) {
-      const [p, a, b] = l.split('|');
-      if (p !== def.OnProperty) continue;
-      const [x, y] = def.OnInverse === true ? [b, a] : [a, b];
-      if (of.has(y)) counts.set(x, (counts.get(x) ?? 0) + 1);
-    }
-    const least = def.MinCount == null || def.MinCount === '' ? 1 : Number(def.MinCount);
-    const inAll = (x) => namesIn(def).every((c) => all.classes.has(`${c}|${x}`));
-    return new Set([...counts].filter(([x, n]) => n >= least && inAll(x)).map(([x]) => x));
-  }
-  for (const column of ['IntersectionOf', 'SomeValuesFrom', 'MinCount', 'MinCountFrom', 'MaxCount', 'OnClass', 'CompareOp'])
-    assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} reads a derived value and also says ${column}: this test knows only a value alone`);
-  const wanted = String(def.HasValue).toLowerCase();
-  return new Set([...all.derived.get(def.OnProperty)].filter(([, v]) => v !== null && v !== undefined && v !== '' && String(v).toLowerCase() === wanted).map(([x]) => x));
-}
-function comparisonSays(def, hub) {
-  for (const column of ['IntersectionOf', 'SomeValuesFrom', 'HasValue', 'MinCount', 'MinCountFrom', 'MaxCount', 'OnClass'])
-    assert.ok(def[column] == null || def[column] === '', `${def.ClassDefinitionId} compares and also says ${column}: this test knows only a comparison alone`);
-  const values = new Map();
-  for (const st of hub.doc.Statements.data) if (st.Holds === true && st.ObjectValue != null && st.ObjectValue !== '') values.set(`${st.Subject}|${st.Property}`, Number(st.ObjectValue));
-  const op = { '<': (a, b) => a < b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '>=': (a, b) => a >= b }[def.CompareOp];
-  assert.ok(op, `${def.ClassDefinitionId}: CompareOp ${def.CompareOp}`);
-  const out = new Set();
-  for (const l of hub.links) {
-    const [p, a, b] = l.split('|');
-    if (p !== def.OnProperty) continue;
-    const [x, y] = def.OnInverse === true ? [b, a] : [a, b];
-    const mine = values.get(`${x}|${def.CompareValue}`), theirs = values.get(`${y}|${def.CompareToValue}`);
-    if (Number.isFinite(mine) && Number.isFinite(theirs) && op(mine, theirs)) out.add(x);
-  }
-  return out;
+  const says = definitionsSay(defs, {
+    links: holding.links, classes: holding.classes, doc: holding.doc, properties, statements: holding.doc.Statements.data, derived: all.derived,
+    individuals: holding.doc.Things.data.filter((thing) => thing.Kind === 'individual').map((thing) => thing.ThingId),
+  });
+  for (const name of leftOut) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
+  return { members, hermit, leftOut: [...leftOut].reduce((n, name) => n + tables[name].size, 0) };
 }
 
 test('the committed town: the classes the stored rulebook defines are what HermiT concludes from them, whatever the setting says', { timeout: 15 * 60 * 1000 }, async (t) => {
@@ -323,6 +330,7 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
   assert.ok(fs.existsSync(tsc), `${tsc} is not there: start the app once (it installs the generated TypeScript's compiler), or npm install in effortless-typescript/`);
   const towns = fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json')).sort();
   assert.ok(towns.length >= 5, `towns/ holds ${towns.length} town files`);
+  let leftOutMembers = 0;
   for (const name of towns) {
     const id = name.replace('.town.json', '');
     const file = drawTown(readTownFile(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', name), 'utf8'))), seeded(7).random);
@@ -363,6 +371,9 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     // (what a closed-world definition says is read off what holds: the stored rulebook's answer for a small world, the reasoner's for a large one)
     const holding = stepByStep ? sized : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
     const all = tablesSay(sdk, of.model);
-    if (!(await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all }))) return;
+    const held = await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all });
+    if (!held) return;
+    leftOutMembers += held.leftOut;
   }
+  assert.ok(leftOutMembers > 0, 'no built-in town has a member of a definition left out of the OWL: what they say is held to nothing');
 });

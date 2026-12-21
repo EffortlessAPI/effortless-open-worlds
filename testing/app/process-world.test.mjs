@@ -47,7 +47,9 @@ test('A Brake Job is a Process: it opens in the Workflow, the Street and the Boa
         await page.until(`document.getElementById('next').getAttribute('href')`, `${view.id}: the page is drawn`);
         assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${views[(i + 1) % views.length].id}`);
         assert.equal(await page.run(`document.querySelector('#steps .step.here')?.dataset.view`), view.id, `${view.id}: its tab is the one shown`);
-        await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === ${town.individuals.length}`), `${view.id}: the world's graph, with its ${town.individuals.length} individuals`);
+        // The world's graph is beside the view, or, for the Graph view (its visualizer says it stands alone: graphBeside false), the view itself.
+        const graphIn = view.graphBeside === false ? 'stop-editor' : 'stop-town';
+        await page.until(inFrame(graphIn, `d.querySelectorAll('#graph image').length === ${town.individuals.length}`), `${view.id}: the world's graph, with its ${town.individuals.length} individuals`);
         // The Workflow has the six steps; the Street has everybody in its list of unknowns; the Board says the world's type.
         if (view.id === 'Workflow') {
           await page.until(inFrame('stop-editor', `d.querySelectorAll('.step').length === 6`), 'the six steps');

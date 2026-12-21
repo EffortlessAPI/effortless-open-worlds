@@ -93,6 +93,10 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
     assert.ok(!(await app.api('GET', '/api/town')).values.some((v) => v.property === 'isDone' && v.individual === 'OrderPads'), 'the fact is taken back');
     await page.click(again.x, again.y);
     await page.until('document.querySelector(".step[data-step=OrderPads]")?.dataset.state === "done"', 'Order pads done for the picture');
+    // The tick drew the steps again under the pointer: once the pointer leaves, nothing is pointed at (until 2026-12-20 the step stayed in focus, since
+    // a card drawn again under a still pointer never hears that the pointer left it, and every other step stayed dimmed, a skill picked too).
+    await page.hover(5, 890);
+    await page.until('!document.querySelector(".step.focus")', 'nothing pointed at once the pointer has left the step drawn again under it');
 
     // A skill picked lights the steps that need it.
     const paperwork = await page.run(box('#skill-list .skill[data-skill="Paperwork"]'));

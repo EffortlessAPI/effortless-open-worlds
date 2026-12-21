@@ -647,7 +647,7 @@ test('the tables\' rulebook editor is handed the town when it is opened, not aft
     saves(await tablesNow(), (d) => { d.Reasoning.data[0].ChainIsOn = false; });
     let state = await stand();
     assert.deepEqual([state.version, state.news.form, state.news.bad], [1, 'tables', false]);
-    assert.match(state.news.message, /which held the town as it is here, unsaved changes and all/);
+    assert.match(state.news.message, /which held the world as it is here, unsaved changes and all/);
     assert.equal(await rule('chain'), false, 'the rule the editor switched off is off');
     assert.ok((await api('GET', '/api/town')).links.some((l) => l.subject === 'Martin' && l.property === 'isFriendOf' && l.object === 'Clara' && l.stated), 'and the unsaved fact is still stated');
     assert.ok(state.unsavedTotal > 0, 'all of it unsaved: a Save is the reader\'s');

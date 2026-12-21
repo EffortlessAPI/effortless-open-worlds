@@ -1,5 +1,6 @@
 // HermiT can be asked at any point (owner, 2026-12-19: "Hermit should be included at ANY point (not just the owl page)"): every stop's band has the
-// button, in plain sight, and its answer is in the tray under the band. Until then the question was only inside More.
+// button, in plain sight, and its answer is in the tray under the band. Until then the question was only inside More. Since 2026-12-20 the stops are the
+// world's views (GET /api/views) and the address names the view by its id (?stop=street becomes ?stop=Street), so the test walks the views.
 //
 // Run: node --test testing/app/hermit-anywhere.test.mjs
 import test from 'node:test';
@@ -15,8 +16,8 @@ test('every stop has Ask HermiT on its band, and the street\'s answers in the tr
   try {
     await page.size(1400, 900);
     await page.until(`document.getElementById('ask-hermit')?.textContent === 'Ask HermiT'`, 'the first stop, with its band');
-    const stops = (await app.api('GET', '/api/stops')).stops.map((s) => s.StopId);
-    assert.ok(stops.length >= 5, 'the line of stops');
+    const stops = (await app.api('GET', '/api/views')).views.map((v) => v.id);
+    assert.ok(stops.length >= 5, `the line of views: ${stops}`);
     for (const stop of stops) {
       await page.run(`location.assign(location.origin + '/v2/?stop=${stop}')`);
       await page.until(`new URLSearchParams(location.search).get('stop') === ${JSON.stringify(stop)} && document.getElementById('ask-hermit')?.textContent === 'Ask HermiT'`, `Ask HermiT on the band of ${stop}`);
@@ -24,7 +25,7 @@ test('every stop has Ask HermiT on its band, and the street\'s answers in the tr
       assert.ok(seen.w > 40 && seen.h > 10 && seen.top < 80 && !seen.inMore, `${stop}: in plain sight on the band: ${JSON.stringify(seen)}`);
     }
     await page.run(`location.assign(location.origin + '/v2/?stop=street')`);
-    await page.until(`new URLSearchParams(location.search).get('stop') === 'street' && document.getElementById('ask-hermit')?.textContent === 'Ask HermiT'`, 'the street stop');
+    await page.until(`new URLSearchParams(location.search).get('stop') === 'Street' && document.getElementById('ask-hermit')?.textContent === 'Ask HermiT'`, 'the street stop');
     await page.run(`document.getElementById('ask-hermit').click()`);
     await page.until(`/HermiT/.test(document.getElementById('conformance').textContent) && !/^Asking|…$/.test(document.getElementById('conformance').textContent.trim())`, 'HermiT\'s answer in the tray');
     const said = await page.run(`document.getElementById('conformance').textContent`);

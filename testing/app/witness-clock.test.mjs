@@ -50,8 +50,10 @@ test('in the browser, the witness computes the world\'s now the engine computed,
     assert.ok(/FORMULA_NOW = String\(now\)/.test(served), 'the explainer served cannot be handed an instant (setRows(tables, { now })): publish rulebook-to-explainer-dag and build the project (tools/build.sh)');
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', running: true, speed: 1000 }] });
     await page.run('location.reload()');
-    await page.until('window.EffortlessExplainer && window.EffortlessWitness', 'the explainer and its witness');
+    // The page has set the explainer up once its marks are enhanced; the explainer fetches its witness (witness.js) on first use, so it is asked for here.
+    await page.until(`window.EffortlessExplainer && document.querySelector('[data-er-enhanced]')`, 'the explainer, set up by the page');
     await page.run('window.EffortlessExplainer.witnessReady().then(() => 1)');
+    await page.until('window.EffortlessWitness', 'and its witness');
     // What the page handed the witness, and what the witness computed from it: the same world now.
     const seen = await page.run(`(async () => {
       const r = await (await fetch('/api/tables/rows', { headers: { 'X-ERB-Backend': 'typescript' } })).json();

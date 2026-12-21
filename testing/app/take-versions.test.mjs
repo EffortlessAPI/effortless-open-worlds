@@ -50,6 +50,7 @@ test('switching versions moves no row of the versions page: every row holds the 
 });
 
 // Changing to a version goes back to the street (owner, 2026-12-13): in the line of stops a Switch ends on the first stop, where the town is as that version says it.
+// Since 2026-12-20 that is the world's first view, at its id (the tests' town's is Street).
 test('switching to a version in the line of stops goes back to the street, on that version', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 7, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT + 7}/versions.html`);
@@ -60,7 +61,7 @@ test('switching to a version in the line of stops goes back to the street, on th
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);
-    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'street'`, 'the street');
+    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'Street'`, 'the street');
     assert.equal(Number((await app.api('GET', '/api/versions')).current), 1, 'and the rows are at version 1');
   } finally { await page.close(); app.stop(); }
 });
