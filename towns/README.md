@@ -82,6 +82,10 @@ a courthouse, who teaches whom).
   town's own, is in unless the town says `false` (a garage: `"School": false, "Student": false`). Nobody is of a class
   that is out, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept.
   A kind of fact that is in needs the classes it is said of (its domain and range): the gear brings them in with it.
+- **`groups`** (optional): the world's own headings for its gear (the ⚙ box), each `{ "label": "Pictures", "picks": ["isInverseOf", "rule:inverse"] }`:
+  kinds of fact (a property's id) and rules (`rule:<RuleId>`) in the order they are listed. A pick is in one group only, and a label is the world's
+  own, never one of the platform's (`Family`, `School`...). A platform group is listed in a world's gear only while a kind of fact in it is in the
+  world, so a garage has no Family or School heading; a pick in no group of the world's is listed under its platform group, else under Other.
 - **`settings`**: fields of the town's one world row, by name. `BigSchoolMinSize` (a school with at least this many
   students is big), `StreetSpeed` (1, 2, 4 or 10), the street's switches (`StreetJugglerIsOn`, ...) and **the world's
   own clock**: `ClockInstant` (the time it showed when it was last set), `ClockSetAt` (the time outside when it was

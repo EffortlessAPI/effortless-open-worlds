@@ -1027,6 +1027,17 @@ platform"; "where is the admin functionality? I am logged in as an admin but I a
   place; taking its house away (the bin at home) makes the newest one left the catalog. Not yet: a copy that is already running a house is not handed a
   catalog saved after that house was opened (it is at the next opening).
 - `node --test testing/app/administration-entry.test.mjs`.
+- **The catalog is the version a Save made current LAST, not the highest number** (2026-12-21: `people.newestOfType` orders by `SavedAt`, then number; a Save
+  that IS a kept version, a change put back to what an older version says, saves that version again and so makes it current). `catalog-is-what-was-saved-last.test.mjs`.
+- **Every picture draws exactly the widgets the catalog says it implements, and lists the rest** (owner, 2026-12-21, video 08). A widget the catalog does
+  not state for a visualizer is not drawn (`term()` of its `plan.js`, `lens()` of the Workflow's `read.js`, return null; what it would draw is carried and
+  listed at the side); a widget it states whose role it does not bind is an error that says so. An admin who saves "the Family Tree implements Pets" puts a
+  pet at its person's feet in every tree, and one who swaps two bindings (Midway's tooShort and tooTall) changes every fair. The shipped catalog keeps the tree
+  without Pets. `node --test testing/app/visualizers-draw-what-the-catalog-implements.test.mjs` (every picture, every widget removed in turn),
+  `family-tree-pets.test.mjs`, `family-tree-pet-drawing.test.mjs`. (The Garage's plan joins them when its JobClock work is committed.)
+- **A world's gear speaks its own words** (2026-12-21): a platform group (Family, School...) is listed only while a kind of fact in it is in the world, and a
+  town file's `groups` (towns/README.md) are the world's own headings (The Platform's: Pictures, Stories, Engines, Parts of a picture, Kinds of world).
+  `gear-is-the-worlds-own.test.mjs`.
 
 ## A visualizer hosted outside the platform (2026-12-20)
 
