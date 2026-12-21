@@ -77,6 +77,13 @@ body.lineage-on #layer-link-words text { display: none; }
 .person.drop .ring { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 5 3; }
 .thing.stepback { opacity: 0.35; }
 
+/* The year each was born, under the name: a click types it in place (the box over it). */
+.person .born { font: 600 9.5px Figtree, system-ui, sans-serif; fill: #3c4a58; text-anchor: middle; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; cursor: text; }
+.person .born.unknown { fill: #8a96a3; font-style: italic; }
+.person .born:hover { fill: var(--accent); text-decoration: underline; }
+.year-box { position: absolute; z-index: 21; width: 76px; padding: 2px 6px; border: 2px solid var(--accent); border-radius: 8px; font: 700 13px Figtree, system-ui, sans-serif; text-align: center; }
+.year-box[hidden] { display: none; }
+
 /* Somebody dropped on a place or a person: what can be stated between them. */
 .link-menu { position: absolute; z-index: 20; min-width: 220px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45); font-size: 13px; }
 .link-menu[hidden] { display: none; }

@@ -150,3 +150,51 @@ test('at sixteen individuals the three engines answer within ten seconds of a ch
     assert.equal(c.missingRowCount, 0);
   } finally { app.stop(); }
 });
+
+// The picture is the editor (owner, 2026-12-21: "The bespoke editor is the conceptual front end for the entire ontology, tip-to-tail"): every fact the
+// story needs is one gesture on the map. Somebody who could join is dragged out of the list of what is not drawn onto somebody on the map and said to be
+// their parent; the year somebody was born is typed where it is shown, under their name; one person dropped on another is said to be their spouse (the
+// slip the Disjoint rule catches); and the dog waits at his own front door.
+test('the map is the editor: dragged from the list, a parent; a year typed under a name; a spouse by a drop; the dog at his door', { timeout: 300000 }, async () => {
+  const app = await startApp({ port: 43469, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
+  const page = await openPage('http://127.0.0.1:43469/v2/family-map/');
+  const settled = (id) => page.until(`(() => { const a = window.familyMap.at(${JSON.stringify(id)}); return a && !a.hidden && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })()`, `${id} in place`);
+  try {
+    await page.until('window.familyMap?.plan() && document.querySelectorAll(".person").length === 10', 'the map');
+    // Pip, who is no person, waits at the front door of Flat 4B: in front of the building, above the row of the people who live there.
+    await settled('Pip');
+    const pip = await page.run('window.familyMap.at("Pip")'), ella = await page.run('window.familyMap.at("Ella")');
+    assert.ok(Math.abs(pip.x - (await page.run('window.familyMap.placeX("Flat4B")'))) < 4 && pip.y < ella.y, 'at his own front door');
+    // Lena joins (the world bar's plus does it in the film); nothing is known of her, so she is listed as not drawn. Dragged from the list onto Ada,
+    // the menu says Lena is a parent of Ada, and once it is stated she is a person (a parent is one): on the cloud of those not on the map.
+    await edit(app, { op: 'join', label: 'Lena', portrait: 'Lena' });
+    await page.until('document.querySelector("#carried-things [data-unknown=Lena]")', 'Lena in the list');
+    await settled('Ada');
+    const lena = await centre(page, '#carried-things [data-unknown=Lena]'), ada = await centre(page, '.person[data-person=Ada] .ring');
+    await page.drag(lena[0], lena[1], ada[0], ada[1], { steps: 16 });
+    await page.until('!document.getElementById("link-menu").hidden', 'the menu');
+    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Lena is a parent of Ada/);
+    await page.run('document.querySelector("#link-menu [data-choice=parent]").click()');
+    await page.until('window.familyMap.plan().cloud.join() === "Lena"', 'Lena on the cloud');
+    assert.ok((await app.api('GET', '/api/town')).links.some((l) => l.subject === 'Lena' && l.property === 'isParentOf' && l.object === 'Ada' && l.stated));
+    // Her year, typed under her name: "born ?" until it is said.
+    await settled('Lena');
+    assert.equal(await page.run('window.familyMap.born("Lena")'), 'born ?');
+    const year = await centre(page, '[data-born=Lena]');
+    await page.click(year[0], year[1]);
+    await page.until('!document.getElementById("year-box").hidden', 'the year box');
+    await page.type('1913');
+    await page.run('document.getElementById("year-box").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))');
+    await page.until('window.familyMap.born("Lena") === "born 1913"', 'her year');
+    assert.equal(valueOf(await app.api('GET', '/api/town'), 'Lena', 'bornIn'), 1913);
+    // Ada dropped on Lena, and the wrong line picked: married. The Disjoint rule's check fails, drawn red between them.
+    await settled('Ada');
+    const a2 = await centre(page, '.person[data-person=Ada] .ring'), l2 = await centre(page, '.person[data-person=Lena] .ring');
+    await page.drag(a2[0], a2[1], l2[0], l2[1], { steps: 16 });
+    await page.until('!document.getElementById("link-menu").hidden', 'the menu');
+    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Ada is married to Lena/);
+    await page.run('document.querySelector("#link-menu [data-choice=spouse]").click()');
+    await page.until('window.familyMap.clashes().length === 1', 'the clash');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

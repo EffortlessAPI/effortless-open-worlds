@@ -230,9 +230,11 @@ function makePerson(q) {
     mk('text', { y: 3 }, tag).textContent = text;
   }
   const name = mk('text', { class: 'name', y: q.isPerson ? 56 : 32 }, inner); name.textContent = q.label;
+  const born = q.isPerson ? mk('text', { class: 'born', y: 67, 'data-born': q.id }, inner) : null;
+  if (born) { mk('title', {}, born); born.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); askYear(q.id, born); }); }
   pencil(inner, { x: 15, y: -15, r: 8, label: q.label, open: (el) => Card.show(q.id, el) });
   mk('title', {}, g);
-  return { g, parts };
+  return { g, parts, born };
 }
 function syncPeople() {
   const want = new Map(plan.people.map((q) => [q.id, q]));
@@ -246,8 +248,41 @@ function syncPeople() {
     }
     t.g.querySelector(':scope > title').textContent = describe(id);
     t.g.classList.toggle('visiting', !!q.visiting);
+    if (t.born) { t.born.lastChild.textContent = words('map-born-title', { name: q.label }); setBorn(t.born, q.born); }
   }
 }
+// The year somebody was born, as the world says it (the OldestAncestor widget's born), under their name; a click on it types it in place, and what is
+// typed is stated (the year stated before, taken back in the same change). A blank stated nothing.
+function setBorn(el, year) {
+  const text = year == null ? words('map-born-unknown') : words('map-born', { year });
+  let node = [...el.childNodes].find((n) => n.nodeType === 3);
+  if (!node) { node = document.createTextNode(''); el.prepend(node); }
+  node.nodeValue = text;
+  el.classList.toggle('unknown', year == null);
+}
+const yearBox = document.createElement('input');
+yearBox.id = 'year-box'; yearBox.type = 'number'; yearBox.hidden = true; yearBox.className = 'year-box';
+document.querySelector('.scene').append(yearBox);
+let yearFor = null;
+function askYear(id, el) {
+  const r = el.getBoundingClientRect(), box = svg.parentElement.getBoundingClientRect();
+  yearFor = id;
+  yearBox.value = personOf(id)?.born ?? '';
+  yearBox.placeholder = words('map-born-unknown');
+  yearBox.style.left = `${r.left - box.left + r.width / 2 - 38}px`; yearBox.style.top = `${r.top - box.top - 6}px`;
+  yearBox.hidden = false; yearBox.focus(); yearBox.select();
+}
+async function sayYear() {
+  const id = yearFor, value = yearBox.value.trim();
+  yearFor = null; yearBox.hidden = true;
+  if (!id || value === '' || String(personOf(id)?.born ?? '') === value) return;
+  const T = plan.terms, year = Number(value);
+  const was = view.values.filter((v) => v.individual === id && v.property === T.born && v.stated).map((v) => ({ op: 'unstate', subject: id, property: T.born, value: v.value }));
+  try { await edit([...was, { op: 'state', subject: id, property: T.born, value: Number.isInteger(year) ? year : value }]); } catch (err) { console.error(err); say(err.message); }
+}
+yearBox.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sayYear(); } if (e.key === 'Escape') { yearFor = null; yearBox.hidden = true; } });
+yearBox.addEventListener('blur', () => { if (yearFor) sayYear(); });
+
 // What a thing's hover says: every fact about it that holds, in the world's words.
 function describe(id) {
   const lines = [labelOf(id)];
@@ -259,6 +294,7 @@ function describe(id) {
 // Where somebody stands when no car has them: in front of their home, beside the place they visit (once their car is there), or on the cloud.
 function restingPlace(q) {
   if (q.visiting && !q.home) { const x = L.lay.slots.get(`visit:${q.id}`); if (x != null) return { x, y: FEET }; }
+  if (q.home && !q.isPerson) return { x: L.lay.place.get(q.home) + 2, y: BASE + 2 };      // (a pet waits at its own front door)
   if (q.home) return { x: L.lay.slots.get(q.id), y: FEET };
   return L.target.get(q.id) ?? null;
 }
@@ -511,11 +547,34 @@ async function edit(ops) {
 }
 
 // ------------------------------------------------------------------------------------------------ the list of what is not drawn
+// Somebody in the list is dragged out of it onto the map as a person on the map is: dropped on somebody, the family links; on a place, lives in and
+// is visiting. Whatever is stated, the world decides whether they are then drawn (a parent is a person). A press that does not move opens their card.
+function fromList(b, e) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  const id = b.dataset.unknown, start = { x: e.clientX, y: e.clientY };
+  const ghost = b.cloneNode(true); ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
+  let moved = false;
+  const lit = (ev) => { const onto = under(ev, id); for (const [k, t] of things) t.g.classList.toggle('drop', k === onto?.person); for (const [k, p] of places) p.g.classList.toggle('drop', k === onto?.place); return onto; };
+  const move = (ev) => {
+    if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 5) { moved = true; ghost.hidden = false; hideMenu(); }
+    if (moved) { ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`; lit(ev); }
+  };
+  const up = (ev) => {
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    ghost.remove();
+    if (!moved || ev.type !== 'pointerup') { if (!moved) Card.show(id, b); return; }
+    const onto = lit(ev);
+    for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
+    if (onto) showMenu(id, onto, ev);
+  };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');
   unknownsInto($('carried-things'), plan.carried, {
     heading: words('map-carried'), headingTitle: words('map-carried-title'),
-    itemTitle: (p) => words('map-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) Card.show(b.dataset.unknown, b); },
+    itemTitle: (p) => words('map-carried-item', { name: p.label }), onPress: fromList,
   });
   kinds.innerHTML = plan.carriedKinds.length ? `<h3 class="not-drawn" title="${esc(words('map-carried-kinds-title'))}">${esc(words('map-carried-kinds'))}</h3>`
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
@@ -630,6 +689,7 @@ window.familyMap = {
   clashes: () => [...svg.querySelectorAll('.clash-line')].map((g) => g.dataset.clash),
   signs: () => Object.fromEntries([...places.entries()].filter(([, p]) => p.sign).map(([id, p]) => [id, { open: p.sign.dataset.open, text: p.sign.textContent }])),
   placeX: (id) => L?.lay.place.get(id) ?? null,
+  born: (id) => document.querySelector(`[data-born="${id}"]`)?.firstChild?.nodeValue ?? null,
   hour: () => nowHour(),
   point,
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
