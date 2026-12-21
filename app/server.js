@@ -1470,6 +1470,14 @@ const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.Switch
 // town's own once a town wrote them.
 const railOf = (name) => { const tables = metaList('ontology-tables'); if (!tables.includes(String(name))) throw new Error(`${JSON.stringify(name)} is not one of the ontology's tables: they are ${tables.join(', ')}`); return ws.table(String(name)).name; };
 const OWN_WHEN_WRITTEN = new Set(['ClassDefinitions', 'PropertyAxioms']);
+// Two texts of one value of a kind of fact (its Datatype): a time by its instant, a number by its value, a yes or no by what it says, a text as it is.
+function sameValue(a, b, datatype) {
+  if (a == null || b == null) return a == b;
+  if (datatype === 'xsd:dateTime') { const x = Date.parse(String(a).replace(' ', 'T')), y = Date.parse(String(b).replace(' ', 'T')); return Number.isFinite(x) && x === y; }
+  if (datatype === 'xsd:integer' || datatype === 'xsd:decimal') return String(a).trim() !== '' && Number(a) === Number(b);
+  if (datatype === 'xsd:boolean') return String(a).toLowerCase() === String(b).toLowerCase();
+  return String(a) === String(b);
+}
 async function changeTown(req, ops) {
   const engine = engineOf(req);
   if (!Array.isArray(ops) || !ops.length) throw new Error('Send the changes as a list of { op, ... }');
@@ -1509,8 +1517,13 @@ async function changeTown(req, ops) {
   for (const op of ops) {
     if (op.op === 'state') { const f = factOf(op); explainer.stateFact(next, f.subject, f.prop, f.object, f.value); }
     else if (op.op === 'unstate') {
+      // A value is named as a page READ it from an engine, which spells it its own way (a time "2026-12-20T14:59:20+00:00" for one stated as
+      // "2026-12-20 14:59:20+00:00"): the stated fact it means is the one whose value is the same value (sameValue). One nobody stated is refused.
       const f = factOf(op), id = `${f.subject}|${f.prop.PropertyId}|${f.object ?? f.value}`;
-      if (ws.get('Statements', id)?.IsStated) ws.patch('Statements', id, { IsStated: false });
+      const row = ws.get('Statements', id)?.IsStated ? ws.get('Statements', id)
+        : f.object == null ? ws.rows('Statements').find((r) => r.IsStated && r.Subject === f.subject && r.Property === f.prop.PropertyId && r.ObjectThing == null && sameValue(r.ObjectValue, f.value, f.prop.Datatype)) : null;
+      if (!row) throw new Error(`"${ws.get('Things', f.subject)?.Label ?? f.subject} ${f.prop.Label} ${f.object != null ? ws.get('Things', f.object)?.Label ?? f.object : f.value}" is not stated: there is nothing to take back`);
+      ws.patch('Statements', row.StatementId, { IsStated: false });
     } else if (op.op === 'view') await changeViews(op);
     else if (op.op === 'rule') explainer.switchRule(ws.need('Rules', String(op.rule)).RuleId, op.on === true);
     else if (op.op === 'property') ws.patch('Properties', ws.need('Properties', String(op.property)).PropertyId, { IsOutOfOntology: op.on !== true });
