@@ -90,3 +90,14 @@ html.in-frame #railway { border: 0; border-radius: 0; }
 html.in-frame .railway-carried { right: 54px; }
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ripple, .sun, .pick-ring, .train.stuck, .graze { animation: none !important; } }
+/* What a drag asks when it can mean more than one fact (railway.js openMenu): a small card where the pointer let go. */
+.rail-menu { position: absolute; z-index: 20; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 320px; max-height: 70%; overflow: auto;
+  padding: 10px; background: #fffdf5; border: 2px solid #1c2a3a; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); font: 13px Figtree, system-ui, sans-serif; }
+.rail-menu[hidden] { display: none; }
+.rail-menu b { font-size: 13px; margin-bottom: 2px; }
+.rail-menu button { text-align: left; padding: 6px 9px; border: 1px solid #c9c1a8; border-radius: 8px; background: #fff; cursor: pointer; font: inherit; display: flex; align-items: center; gap: 8px; }
+.rail-menu button:hover, .rail-menu button:focus-visible { background: #fff1c2; border-color: var(--accent); }
+.rail-menu button i { color: var(--accent); font-style: normal; font-weight: 700; }
+.rail-menu button img { width: 26px; height: 26px; border-radius: 50%; }
+.rail-menu button.linkish { border: 0; background: none; color: #5b6676; text-decoration: underline; padding: 4px 2px; }
+.rail-menu form input { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #c9c1a8; border-radius: 8px; font: inherit; }

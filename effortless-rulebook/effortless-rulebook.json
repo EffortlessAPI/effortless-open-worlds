@@ -5512,7 +5512,11 @@
       {"TownTextId": "railway-depot", "Text": "Depot", "Name": "railway-depot"},
       {"TownTextId": "railway-depot-title", "Text": "Trains the world says are at no station on the line wait here.", "Name": "railway-depot-title"},
       {"TownTextId": "railway-departs", "Text": "dep. {time}", "Name": "railway-departs"},
-      {"TownTextId": "railway-lay", "Text": "Let go on another station to lay track to it", "Name": "railway-lay"},
+      {"TownTextId": "railway-leaves-in", "Text": "to {station}, leaves in {minutes} min", "Name": "railway-leaves-in"},
+      {"TownTextId": "railway-lay", "Text": "Let go on another station to join it, or on open ground for a new stop", "Name": "railway-lay"},
+      {"TownTextId": "railway-new-station", "Text": "New track from {station} to:", "Name": "railway-new-station"},
+      {"TownTextId": "railway-put-train", "Text": "Let go on a station to put {train} there", "Name": "railway-put-train"},
+      {"TownTextId": "railway-drop-thing", "Text": "Let go on a station to join {name} to it", "Name": "railway-drop-thing"},
       {"TownTextId": "railway-open-card", "Text": "Open the card of {name}", "Name": "railway-open-card"},
       {"TownTextId": "railway-concluded", "Text": "concluded by {rules}", "Name": "railway-concluded"},
       {"TownTextId": "fair-title", "Text": "Fair", "Name": "fair-title"},
@@ -5794,7 +5798,8 @@
       {"TownTemplateId": "valley-line", "Label": "The Valley Line", "Description": "A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.", "File": "valley-line.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 11, "WorldType": "Town", "Name": "The Valley Line"},
       {"TownTemplateId": "corner-kitchen", "Label": "The Corner Kitchen", "Description": "A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.", "File": "corner-kitchen.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 12, "WorldType": "Town", "Name": "The Corner Kitchen"},
       {"TownTemplateId": "linden-family", "Label": "The Linden Family", "Description": "Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town's conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.", "File": "linden-family.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 13, "WorldType": "Town", "Name": "The Linden Family"},
-      {"TownTemplateId": "town-hall", "Label": "Town Hall", "Description": "Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.", "File": "town-hall.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 14, "WorldType": "Town", "Name": "Town Hall"}
+      {"TownTemplateId": "town-hall", "Label": "Town Hall", "Description": "Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.", "File": "town-hall.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 14, "WorldType": "Town", "Name": "Town Hall"},
+      {"TownTemplateId": "valley-line-day-one", "Label": "The Valley Line, day one", "Description": "The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley's own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried.", "File": "valley-line-day-one.town.json", "IsDefault": false, "IsRandom": false, "SortOrder": 15, "WorldType": "Town", "Name": "The Valley Line, day one"}
     ]
   },
   "RulebookVersions": {

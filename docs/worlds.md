@@ -35,7 +35,8 @@ is meant to teach a single idea.
 | The Linden Family | Town | Four generations with a few links stated from either end: the family tree is concluded. |
 | Rosa's Garage | Town | Two bays, two cars, their owners: who waits by which bay is a chain of two links, concluded. |
 | Family Fair | Town | Rides and stalls. Who is too short to ride, who is still riding, and when a ride ends are all concluded from formulas over the world's clock. |
-| The Valley Line | Town | Six stations and five pieces of track, each stated once: where a train can get is a transitive reach over symmetric track. |
+| The Valley Line | Town | Six stations and five pieces of track, each stated once: where a train can get is a transitive reach over symmetric track, and which station is a junction or the end of a line is a defined class. |
+| The Valley Line, day one | Town | The same railway on its opening morning, still to be built: two stations, one stretch, every rule off, and a train due out at 9:40 by the world's own clock. Grown one rule and one station at a time. |
 | The Corner Kitchen | Town | Dishes, ingredients and suppliers: three chains, one over another. |
 | Town Hall | Town | An election day: wards, a council, a sidewalk rule that takes effect at three. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |

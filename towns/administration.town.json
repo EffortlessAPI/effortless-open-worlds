@@ -2318,6 +2318,26 @@
       "departs=departsAt"
     ],
     [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLeft"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesToGo"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "left=hasLeft"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "wait=minutesToGo"
+    ],
+    [
       "Signalling",
       "isA",
       "Widget"

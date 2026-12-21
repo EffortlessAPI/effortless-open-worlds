@@ -14,7 +14,7 @@ import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
-import { railwayPlan, mapOf } from './plan.js';
+import { railwayPlan, mapOf, riverOf } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -52,7 +52,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '', kept = {};
+let view = null, plan = null, L = null, seen = '', kept = {}, keptRiver = null;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -71,11 +71,11 @@ function layout() {
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col)), rows = Math.max(0, ...Object.values(place).map((p) => p.row));
   const W = Math.max(1120, X0 + cols * COL + 300);
   const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + place[s.id].col * COL, y: BASE - place[s.id].row * ROW }]));
-  // The river runs down from the hills across the line, between two columns: where no branch up into the hills crosses it, as near the middle as can be
-  // (a little to the right of the middle when there is no line).
-  const branchy = (g) => plan.tracks.filter((t) => { const [p, q] = [place[t.a], place[t.b]]; return Math.min(p.col, q.col) <= g && Math.max(p.col, q.col) > g && (p.row || q.row); }).length;
-  const gaps = Array.from({ length: cols }, (_, g) => g).sort((a, b) => branchy(a) - branchy(b) || Math.abs(a + 0.5 - cols / 2) - Math.abs(b + 0.5 - cols / 2) || b - a);
-  const xr = gaps.length ? X0 + (gaps[0] + 0.5) * COL : W * 0.55;
+  // The river runs down from the hills across the line, between two columns (riverOf: drawn first where no branch crosses it, as near the middle as can be;
+  // then kept beside the station it was drawn beside, so the line grows without the river moving under it).
+  const river0 = riverOf(plan, place, keptRiver);
+  keptRiver = river0.right;
+  const xr = river0.gap != null ? X0 + (river0.gap + 0.5) * COL : W * 0.55;
   const bez = [[xr + 120, 292], [xr + 40, 380], [xr + 40, 520], [xr - 50, H + 20]];
   const river = [];
   for (let i = 0; i <= 48; i++) {
@@ -88,7 +88,8 @@ function layout() {
     const c = cross(t.A, t.B, river[i - 1], river[i]);
     if (c) bridges.push({ ...c, angle: Math.atan2(t.B.y - t.A.y, t.B.x - t.A.x), track: t.key });
   }
-  const depot = plan.trains.some((t) => !t.at) ? { x: 60, y: H - 42, w: 300 } : null;
+  // the depot: in the meadow at the right end of the map, clear of the river and the line, high enough that a train's tag under it is inside the picture
+  const depot = plan.trains.some((t) => !t.at) ? { x: W - 360, y: H - 80, w: 300 } : null;
   L = { W, rows, cols, at, place, river, tracks, bridges, depot };
 }
 // Where two segments cross, if they do.
@@ -174,7 +175,7 @@ function drawRiver() {
 // A stone bridge wherever the track crosses the river: a deck wider than the track, its parapets, and the arches' shadow on the water.
 function drawBridges() {
   for (const b of L.bridges) {
-    const g = mk('g', { class: 'bridge', transform: `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.angle * 180 / Math.PI).toFixed(1)})` }, layers.bridges);
+    const g = mk('g', { class: 'bridge', 'data-track': b.track, transform: `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.angle * 180 / Math.PI).toFixed(1)})` }, layers.bridges);
     mk('rect', { x: -52, y: -15, width: 104, height: 38, rx: 6, fill: '#2c6f9a', opacity: 0.35 }, g);
     mk('rect', { x: -50, y: -19, width: 100, height: 38, rx: 4, fill: '#cbbba0', stroke: '#7d6a4f', 'stroke-width': 2 }, g);
     for (const y of [-19, 15]) mk('rect', { x: -50, y, width: 100, height: 4.5, rx: 2, fill: '#9a8565' }, g);
@@ -301,7 +302,7 @@ function drawTrees() {
     if ([...L.at.values()].some((s) => Math.abs(s.x - x) < 90 && y > s.y - 130 && y < s.y + 50)) continue;
     if (plan.boxes.some((b) => { const s = L.at.get(b.controls); return Math.abs(s.x - 120 - x) < 50 && Math.abs(s.y - 40 - y) < 70; })) continue;
     if (L.river.some((r) => Math.hypot(r.x - x, r.y - y) < 44)) continue;
-    if (L.depot && y > L.depot.y - 90 && x < L.depot.x + L.depot.w + 40) continue;
+    if (L.depot && y > L.depot.y - 90 && x > L.depot.x - 40 && x < L.depot.x + L.depot.w + 40) continue;
     if (y > 548 && y < 620) continue;           // (the fields)
     spots.push({ x, y, pine: band === 0 || hash(n + 0.75) < 0.3, s: 0.7 + hash(n + 0.9) * 0.6 });
   }
@@ -317,7 +318,7 @@ function drawTrees() {
   for (let k = 0; k < Math.floor(L.W / 230); k++) {
     const p = { x: 70 + k * 230 + hash(k + 40) * 120, y: 528 + hash(k + 50) * 24 };
     if (L.tracks.some((t) => distToSeg(p, t.A, t.B) < 50) || L.river.some((r) => Math.hypot(r.x - p.x, r.y - p.y) < 60)) continue;
-    if (L.depot && p.y > L.depot.y - 90 && p.x < L.depot.x + L.depot.w + 40) continue;
+    if (L.depot && p.y > L.depot.y - 90 && p.x > L.depot.x - 40 && p.x < L.depot.x + L.depot.w + 40) continue;
     const sheep = mk('g', { class: 'sheep', transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${k % 2 ? ' scale(-1 1)' : ''}` }, g);
     const bob = mk('g', { class: 'graze', style: `animation-delay: ${(-hash(k + 60) * 4).toFixed(2)}s` }, sheep);
     mk('ellipse', { cx: 0, cy: 2, rx: 13, ry: 3, fill: '#000', opacity: 0.12 }, sheep);
@@ -426,21 +427,25 @@ function syncTrains() {
     if (!x) { x = { ...makeTrain(t), sig: want.get(t.id) }; trains.set(t.id, x); people.set(t.id, x); wire(t.id, x.g); }
     const legs = journeyOf(t), key = JSON.stringify(legs);
     if (key !== x.pathKey) { x.pathKey = key; x.legs = legs; onLeg(x, 0); x.wait = WAIT; }
-    x.runs = t.canGet && !!t.route;
+    x.runs = t.canGet && !!t.route && !t.waits;          // (a train the world says has not left yet waits at its platform, steam up)
     const k = standing.get(t.at ?? '') ?? 0; standing.set(t.at ?? '', k + 1);
     x.offset = x.runs ? 0 : -k * 120 + (t.at ? 0 : 0);
     x.plan = t;
     x.g.classList.toggle('stuck', !t.canGet && !t.there);
+    x.g.classList.toggle('waiting', t.canGet && t.waits);
     x.g.querySelector(':scope > title').textContent = describe(t.id);
     const name = x.tag.querySelector('.tag-name'), where = x.tag.querySelector('.tag-where');
-    name.textContent = `${t.label}${t.departs ? ` · ${words('railway-departs', { time: t.departs })}` : ''}`;
+    name.textContent = `${t.label}${t.departs ? ` · ${words('railway-departs', { time: clockTime(t.departs) })}` : ''}`;
     where.textContent = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
-      : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });
+      : t.canGet && t.waits && t.minutes != null ? words('railway-leaves-in', { station: labelOf(t.headsTo), minutes: t.minutes })
+        : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });
     x.tag.classList.toggle('cannot', !!t.at && !!t.headsTo && !t.canGet && !t.there);
     const w = Math.max(name.getComputedTextLength(), where.getComputedTextLength()) + 16;
     const box = x.tag.querySelector('.tag-box'); box.setAttribute('x', -w / 2); box.setAttribute('y', -14); box.setAttribute('width', w); box.setAttribute('height', 31);
   }
 }
+// A time the world states as an instant is said as the world's clock says it (hours and minutes, UTC, as the clock on the band); any other text as it is.
+const clockTime = (v) => (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(String(v)) && !Number.isNaN(Date.parse(String(v).replace(' ', 'T'))) ? new Date(Date.parse(String(v).replace(' ', 'T'))).toISOString().slice(11, 16) : String(v));
 const cumulative = (pts) => { const out = [0]; for (let i = 1; i < pts.length; i++) out.push(out[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)); return out; };
 // A point at arc length s along a path, and which way it faces there (before the start it goes on backwards, past the end forwards).
 function along(pts, lens, s) {
@@ -541,51 +546,174 @@ svg.addEventListener('pointerout', (e) => {
   if (tr && !tr.contains(e.relatedTarget)) tr.classList.remove('hover');
 });
 
+// Every change is made on the picture, one fact a gesture (owner, 2026-12-21: "the picture is the editor"):
+//   a station dragged onto another   states track between them (or, when the world has other kinds of fact between two stations, asks which)
+//   a station dragged onto open ground   brings somebody in at the end of new track from it (who could join, or a new name), and states that track
+//   a train dragged onto a station   says it is at that station (the fact it was at before is taken back)
+//   a thing of the list at the side dragged onto a station   asks which kind of fact joins the two, and states it
+//   a piece of track clicked   takes it up (every way of it that is stated)
+// What the menus offer is read from the world's answer (TownTools: who could join, which kinds of fact a reader may state), never typed here.
 let drag = null;
+const Tools = window.TownTools;
+// The kinds of fact a reader may state between a station and something else: those the world keeps (Tools.linkable), less the ones it works out from
+// others (a chain's, a subproperty's or a transitive property's: where a station can reach, where a train can get), the track's own first.
+function statable() {
+  const worked = new Set((view.kinds ?? []).filter((k) => k.kind === 'link' && k.rules.some((r) => ['chain', 'subproperty', 'transitive'].includes(r))).map((k) => k.term));
+  const rows = new Map((view.properties ?? []).map((p) => [p.PropertyId, p]));
+  return Tools.linkable(view).filter((k) => !worked.has(k.id)).map((k) => ({ ...k, domain: rows.get(k.id)?.DomainClass ?? null, range: rows.get(k.id)?.RangeClass ?? null }))
+    .sort((a, b) => (b.id === plan.terms.track) - (a.id === plan.terms.track));
+}
+const isStation = (cls) => cls === plan.terms.station;
+// Between two stations: the kinds said of a station at both ends.
+const betweenStations = () => statable().filter((k) => isStation(k.domain) && isStation(k.range));
+// Between a station and something that is no station on this picture: each kind once, the way round its domain and range say (a kind said of nothing
+// in particular is said of the thing dropped).
+function betweenStationAnd(thing, station) {
+  const out = [];
+  for (const k of statable()) {
+    if (isStation(k.domain) && isStation(k.range)) continue;
+    if (isStation(k.range) || (!k.domain && !k.range)) out.push({ ...k, s: thing, o: station });
+    else if (isStation(k.domain)) out.push({ ...k, s: station, o: thing });
+  }
+  return out;
+}
+const menu = $('rail-menu');
+function closeMenu() { menu.hidden = true; menu.innerHTML = ''; }
+// A small menu where the pointer let go: a heading and a button for each choice (each one change), and Cancel.
+function openMenu(e, heading, items, extra = '') {
+  const scene = menu.parentElement.getBoundingClientRect();
+  menu.innerHTML = `<b>${esc(heading)}</b>${items.map((it, i) => `<button type="button" data-choice="${i}"${it.image ? ' class="with-face"' : ''}>${it.image ? `<img src="${esc(it.image)}" alt="">` : ''}${it.html}</button>`).join('')}${extra}<button type="button" class="linkish" data-cancel>${esc(words('link-cancel'))}</button>`;
+  menu.hidden = false;
+  const r = menu.getBoundingClientRect();
+  menu.style.left = `${Math.max(4, Math.min(e.clientX - scene.left + 10, scene.width - r.width - 4))}px`;
+  menu.style.top = `${Math.max(4, Math.min(e.clientY - scene.top + 10, scene.height - r.height - 4))}px`;
+  menu.onclick = (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.cancel !== undefined) return closeMenu();
+    const it = items[Number(b.dataset.choice)];
+    if (!it) return;
+    closeMenu();
+    edit(it.ops).catch((err) => { console.error(err); say(err.message); });
+  };
+  const named = menu.querySelector('form[data-new]');
+  if (named) named.onsubmit = (ev) => { ev.preventDefault(); const name = named.querySelector('input').value.trim(); if (!name) return; const ops = named.opsFor(name); closeMenu(); edit(ops).catch((err) => { console.error(err); say(err.message); }); };
+  return menu;
+}
+const factHtml = (s, k, o) => `${esc(labelOf(s))} <i>${esc(k.label)}</i> ${esc(labelOf(o))}`;
+// The line drawn from where a drag began to the pointer, with what letting go will do.
+function band(from, words0) {
+  const g = mk('g', { class: 'laying' }, layers.ui);
+  return { g, line: mk('line', { x1: from.x, y1: from.y, x2: from.x, y2: from.y }, g), words: Object.assign(mk('text', {}, g), { textContent: words0 }) };
+}
+function bandTo(b, at) { b.line.setAttribute('x2', at.x); b.line.setAttribute('y2', at.y); b.words.setAttribute('x', at.x + 12); b.words.setAttribute('y', at.y - 12); }
+function dropMarks(e, from) {
+  const onto = under(e, '[data-station]')?.dataset.station ?? null;
+  for (const el of svg.querySelectorAll('.station')) el.classList.toggle('drop', el.dataset.station === onto && onto !== from);
+  return onto;
+}
+
 svg.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || drag) return;
+  if (!menu.hidden && !e.target.closest?.('#rail-menu')) closeMenu();
   const train = e.target.closest?.('.train'), box = e.target.closest?.('.signal-box');
-  if (train || box) return pick((train ?? box).dataset.thing);
+  if (box) return pick(box.dataset.thing);
   const hit = e.target.closest?.('.track-hit');
-  if (hit) { const tr = hit.closest('.track'); e.preventDefault(); return cut(tr.dataset.a, tr.dataset.b).catch((err) => { console.error(err); say(err.message); }); }
+  if (hit && !train) { const tr = hit.closest('.track'); e.preventDefault(); return cut(tr.dataset.a, tr.dataset.b).catch((err) => { console.error(err); say(err.message); }); }
   const st = e.target.closest?.('.station');
-  if (!st) return;
+  if (!train && !st) return;
   e.preventDefault();
-  drag = { from: st.dataset.station, pointer: e.pointerId, start: toSvg(e), moved: false, band: null };
+  drag = train ? { kind: 'train', from: train.dataset.train, pointer: e.pointerId, start: toSvg(e), moved: false, band: null }
+    : { kind: 'station', from: st.dataset.station, pointer: e.pointerId, start: toSvg(e), moved: false, band: null };
   svg.setPointerCapture(e.pointerId);
 });
 svg.addEventListener('pointermove', (e) => {
-  if (!drag || e.pointerId !== drag.pointer) return;
+  if (!drag || drag.kind === 'carried' || e.pointerId !== drag.pointer) return;
   const at = toSvg(e);
   if (!drag.moved && Math.hypot(at.x - drag.start.x, at.y - drag.start.y) > 6) {
     drag.moved = true; point(null);
-    const A = L.at.get(drag.from);
-    drag.band = mk('g', { class: 'laying' }, layers.ui);
-    drag.line = mk('line', { x1: A.x, y1: A.y, x2: at.x, y2: at.y }, drag.band);
-    drag.words = mk('text', {}, drag.band); drag.words.textContent = words('railway-lay');
+    const A = drag.kind === 'train' ? trains.get(drag.from)?.at ?? drag.start : L.at.get(drag.from);
+    drag.band = band(A, drag.kind === 'train' ? words('railway-put-train', { train: labelOf(drag.from) }) : words('railway-lay'));
   }
   if (!drag.moved) return;
-  drag.line.setAttribute('x2', at.x); drag.line.setAttribute('y2', at.y);
-  drag.words.setAttribute('x', at.x + 12); drag.words.setAttribute('y', at.y - 12);
-  const onto = under(e, '[data-station]')?.dataset.station ?? null;
-  for (const el of svg.querySelectorAll('.station')) el.classList.toggle('drop', el.dataset.station === onto && onto !== drag.from);
+  bandTo(drag.band, at);
+  dropMarks(e, drag.kind === 'station' ? drag.from : null);
 });
 async function endDrag(e) {
-  if (!drag || e.pointerId !== drag.pointer) return;
-  const { from, moved, band } = drag;
+  if (!drag || drag.kind === 'carried' || e.pointerId !== drag.pointer) return;
+  const { kind, from, moved, band: b } = drag;
   try { svg.releasePointerCapture(e.pointerId); } catch { /* let go already */ }
-  band?.remove();
+  b?.g.remove();
   for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
   drag = null;
   if (e.type !== 'pointerup') return;
   if (!moved) return pick(from);
   const onto = under(e, '[data-station]')?.dataset.station ?? null;
-  if (onto && onto !== from) { try { await lay(from, onto); } catch (err) { console.error(err); say(err.message); } }
+  try {
+    if (kind === 'train') { if (onto) await putTrain(from, onto); return; }
+    if (onto && onto !== from) return await linkStations(e, from, onto);
+    if (!onto && !under(e, '.thing, .track, .pencil')) return newStation(e, from);
+  } catch (err) { console.error(err); say(err.message); }
 }
 svg.addEventListener('pointerup', endDrag);
 // A click on nothing lets the one picked go (a press on a station is the scene's until it ends, so the click after it is the scene's own).
 svg.addEventListener('click', (e) => { if (e.target !== svg && !e.target.closest?.('.thing, .track, .pencil') && Pick.picked()) pick(null); });
 svg.addEventListener('pointercancel', endDrag);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+
+// Two stations joined: track, laid at once when that is the one kind of fact the world has between two stations; else the reader says which.
+function linkStations(e, a, b) {
+  const kinds = betweenStations();
+  if (kinds.length <= 1 && (!kinds.length || kinds[0].id === plan.terms.track)) return lay(a, b);
+  openMenu(e, words('link-menu-title', { s: labelOf(a), o: labelOf(b) }), kinds.map((k) => ({ html: factHtml(a, k, b), ops: k.id === plan.terms.track && view.links.some((l) => l.property === k.id && ((l.subject === a && l.object === b) || (l.subject === b && l.object === a))) ? [] : [{ op: 'state', subject: a, property: k.id, object: b }] })));
+}
+// New track out of a station onto open ground: who is at its far end (somebody who could join, wearing their portrait, or a new name), brought in and
+// joined to the station by the track, in one change. Whether the far end is a station is the world's to say (Domain and range).
+function newStation(e, from) {
+  const term = plan.terms.track, lay1 = (label) => ({ op: 'state', subject: from, property: term, objectNamed: label });
+  const items = Tools.waiting(view).map((p) => ({ image: p.image, html: esc(p.label), ops: [Tools.joinOp(p.id), lay1(p.label)] }));
+  const extra = `<form data-new><input type="text" placeholder="${esc(words('join-new-name'))}" aria-label="${esc(words('join-new-name'))}"></form>`;
+  const m = openMenu(e, words('railway-new-station', { station: labelOf(from) }), items, extra);
+  const form = m.querySelector('form[data-new]');
+  form.opsFor = (name) => [Tools.newOp(name), lay1(name)];
+}
+// A train put at a station: that is where it is now (the stated fact of where it was is taken back with it).
+function putTrain(id, station) {
+  const term = plan.terms.at;
+  if (view.links.some((l) => l.subject === id && l.property === term && l.object === station && l.stated)) return Promise.resolve();
+  return edit([...view.links.filter((l) => l.subject === id && l.property === term && l.stated).map((l) => ({ op: 'unstate', subject: id, property: term, object: l.object })),
+    { op: 'state', subject: id, property: term, object: station }]);
+}
+// Something of the list at the side dragged onto a station: which kind of fact joins them.
+function dropOnStation(e, thing, station) {
+  const kinds = betweenStationAnd(thing, station);
+  if (!kinds.length) return;
+  openMenu(e, words('link-menu-title', { s: labelOf(thing), o: labelOf(station) }), kinds.map((k) => ({ html: factHtml(k.s, k, k.o), ops: [{ op: 'state', subject: k.s, property: k.id, object: k.o }] })));
+}
+// A press on a thing of the list: let go where it was pressed, it opens its card (as before); dragged onto a station, it is joined to it.
+function carriedPress(b, e) {
+  if (e.button !== 0 || drag) return;
+  e.preventDefault();
+  const id = b.dataset.unknown, start = { x: e.clientX, y: e.clientY };
+  drag = { kind: 'carried', from: id, pointer: e.pointerId, moved: false, band: null };
+  const move = (ev) => {
+    if (ev.pointerId !== drag?.pointer) return;
+    if (!drag.moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6) { drag.moved = true; drag.band = band(toSvg(e), words('railway-drop-thing', { name: labelOf(id) })); }
+    if (drag.moved) { bandTo(drag.band, toSvg(ev)); dropMarks(ev, null); }
+  };
+  const up = (ev) => {
+    if (ev.pointerId !== drag?.pointer) return;
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    const moved = drag.moved;
+    drag.band?.g.remove(); for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
+    drag = null;
+    if (ev.type !== 'pointerup') return;
+    if (!moved) return Card.show(id, b);
+    const onto = under(ev, '[data-station]')?.dataset.station ?? null;
+    if (onto) dropOnStation(ev, id, onto);
+  };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}
 
 async function edit(ops) {
   if (!ops.length) return;
@@ -613,7 +741,7 @@ function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');
   unknownsInto($('carried-things'), plan.carried, {
     heading: words('railway-carried'), headingTitle: words('railway-carried-title'),
-    itemTitle: (p) => words('railway-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) Card.show(b.dataset.unknown, b); },
+    itemTitle: (p) => words('railway-carried-item', { name: p.label }), onPress: carriedPress,
   });
   kinds.innerHTML = plan.carriedKinds.length ? `<h3 class="not-drawn" title="${esc(words('railway-carried-kinds-title'))}">${esc(words('railway-carried-kinds'))}</h3>`
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
@@ -696,7 +824,7 @@ function frame(now) {
     x.tag.setAttribute('transform', `translate(${head.x.toFixed(1)} ${(head.y + 46).toFixed(1)})`);
     // smoke from the chimney: often while it runs, now and then while it waits to go, none while it cannot
     x.puff -= dt;
-    if (x.puff <= 0 && (x.runs || x.plan?.there)) {
+    if (x.puff <= 0 && (x.runs || x.plan?.there || (x.plan?.canGet && x.plan?.waits))) {
       x.puff = moving ? 0.28 : 1.1;
       const { x: px, y: py } = toWorld(head, x.chimney.x, x.chimney.y);
       const el = mk('circle', { class: 'puff', cx: px.toFixed(1), cy: py.toFixed(1), r: 4 }, layers.smoke);

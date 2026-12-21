@@ -1,0 +1,70 @@
+{
+  "format": "effortless-town/1",
+  "type": "Town",
+  "id": "valley-line-day-one",
+  "name": "The Valley Line, day one",
+  "description": "The morning the Valley Line opens, with the railway still to be built: two stations and one stretch of track between them, the Valley Flyer due to leave Millbrook at 9:40 by the valley's own clock (stopped at 9:12), an old freight engine with no platform, and every rule switched off. Turn the rules on one at a time, bring in Ashford, Pinecrest, a signal box and a cat from the plus, and grow the line around the train.",
+  "source": "The railway, its stations, its trains, its cat and their pictures are invented for this project; nothing is taken from any other work. The pictures are standard Unicode emoji.",
+  "classes": [
+    {"id": "Station", "label": "Station"},
+    {"id": "Junction", "label": "Junction", "subClassOf": "Station"},
+    {"id": "Terminus", "label": "Terminus", "subClassOf": "Station"},
+    {"id": "Train", "label": "Train"},
+    {"id": "Express", "label": "Express", "subClassOf": "Train"},
+    {"id": "Freight", "label": "Freight train", "subClassOf": "Train"},
+    {"id": "SignalBox", "label": "Signal box", "subClassOf": "Building"}
+  ],
+  "properties": [
+    {"id": "isTrackTo", "label": "has track to", "kind": "link", "symmetric": true, "domain": "Station", "range": "Station"},
+    {"id": "canReach", "label": "can reach", "kind": "link", "transitive": true, "domain": "Station", "range": "Station"},
+    {"id": "isAt", "label": "is at", "kind": "link", "domain": "Train", "range": "Station"},
+    {"id": "headsTo", "label": "heads to", "kind": "link", "domain": "Train", "range": "Station"},
+    {"id": "canGetTo", "label": "can get to", "kind": "link", "domain": "Train", "range": "Station"},
+    {"id": "controls", "label": "controls", "kind": "link", "domain": "SignalBox", "range": "Station"},
+    {"id": "isWorkedFrom", "label": "is worked from", "kind": "link", "domain": "Station", "range": "SignalBox"},
+    {"id": "isCutOffFrom", "label": "is cut off from", "kind": "link", "domain": "Station", "range": "Station"},
+    {"id": "napsAt", "label": "naps at", "kind": "link"},
+    {"id": "departsAt", "label": "departs at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Train"},
+    {"id": "minutesToGo", "label": "minutes to go", "kind": "value", "datatype": "integer", "single": true, "formula": "=IF(DATETIME_DIFF({{departsAt}}, NOW(), \"seconds\") > 0, ROUND(DATETIME_DIFF({{departsAt}}, NOW(), \"seconds\") / 60, 0), 0)"},
+    {"id": "hasLeft", "label": "has left", "kind": "value", "datatype": "boolean", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{departsAt}}, \"seconds\") >= 0"}
+  ],
+  "axioms": [
+    {"id": "subproperty:isTrackTo~canReach", "kind": "subproperty", "property": "isTrackTo", "first": "canReach"},
+    {"id": "chain:canGetTo", "kind": "chain", "property": "canGetTo", "first": "isAt", "second": "canReach"},
+    {"id": "inverse:isWorkedFrom", "kind": "inverse", "property": "isWorkedFrom", "first": "controls"},
+    {"id": "inverse:controls", "kind": "inverse", "property": "controls", "first": "isWorkedFrom"},
+    {"id": "disjoint:isCutOffFrom~canReach", "kind": "disjoint", "property": "isCutOffFrom", "first": "canReach"}
+  ],
+  "definitions": [
+    {"ClassDefinitionId": "Junction", "Label": "Junction", "Meaning": "A station with track to at least three stations. Nothing says a station is a junction: it is one the moment its third piece of track holds, and stops being one when a piece goes.", "IntersectionOf": "Station", "OnProperty": "isTrackTo", "MinCount": 3, "OnClass": "Station", "SortOrder": 30},
+    {"ClassDefinitionId": "Terminus", "Label": "Terminus", "Meaning": "A station with track to one station at most: the end of a line. Counted over the facts in hand (closed world), since there could be track the world has not been told about.", "IntersectionOf": "Station", "OnProperty": "isTrackTo", "MaxCount": 1, "IsClosedWorld": true, "SortOrder": 31}
+  ],
+  "individuals": [
+    {"id": "Millbrook", "label": "Millbrook", "name": "Millbrook", "portrait": {"emoji": "🌾"}},
+    {"id": "HollowEnd", "label": "Hollow End", "name": "Hollow End", "portrait": {"emoji": "🏁"}},
+    {"id": "ValleyFlyer", "label": "Valley Flyer", "name": "The Valley Flyer", "portrait": {"emoji": "🚄"}},
+    {"id": "OldBess", "label": "Old Bess", "name": "Old Bess", "portrait": {"emoji": "🚂"}}
+  ],
+  "portraits": [
+    {"id": "Ashford", "name": "Ashford", "portrait": {"emoji": "🌳"}},
+    {"id": "Pinecrest", "name": "Pinecrest", "portrait": {"emoji": "🌲"}},
+    {"id": "AshfordBox", "name": "Ashford box", "portrait": {"emoji": "🚦"}},
+    {"id": "Biscuit", "name": "Biscuit, the junction cat", "portrait": {"emoji": "🐈"}}
+  ],
+  "facts": [
+    ["Millbrook", "isA", "Station"],
+    ["HollowEnd", "isA", "Station"],
+    ["Millbrook", "isTrackTo", "HollowEnd"],
+    ["ValleyFlyer", "isA", "Express"],
+    ["ValleyFlyer", "isAt", "Millbrook"],
+    ["ValleyFlyer", "headsTo", "HollowEnd"],
+    ["ValleyFlyer", "departsAt", "2026-12-21T09:40:00Z"],
+    ["OldBess", "isA", "Freight"],
+    ["OldBess", "headsTo", "HollowEnd"]
+  ],
+  "rules": {"inverse": false, "symmetric": false, "chain": false, "domain": false, "disjoint": false, "subproperty": false, "transitive": false, "subclass": false},
+  "uses": {"isParentOf": false, "isChildOf": false, "isSpouseOf": false, "isFriendOf": false, "attends": false, "hasGradeLevel": false, "hasRole": false, "isGrandparentOf": false, "isAncestorOf": false, "hasFavoriteColor": false, "hasAddress": false, "isJuggler": false, "isSiblingOf": false, "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "isWorkedFrom": true, "isCutOffFrom": true, "napsAt": true, "departsAt": true, "minutesToGo": true, "hasLeft": true, "Person": false, "School": false, "Student": false},
+  "settings": {"BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T09:12:00Z", "ClockSetAt": "2026-12-21T09:12:00Z", "ClockIsRunning": false, "ClockSpeed": 1},
+  "views": ["Railway", "Graph", "OntologyEditor"],
+  "picture": {"emoji": "🚂"}
+}

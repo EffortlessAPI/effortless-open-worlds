@@ -9,7 +9,8 @@
 //   Reach        the stations a station can reach (reaches): lit when it is picked
 //   RailTrain    a train (train), drawn as an express, a freight train or a plain train, at the station it is at (at), heading for the station it heads to
 //                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets), and calls on the way at every
-//                station the world says it can get to
+//                station the world says it can get to. A train the world says has not left yet (left: false, a value the world works out from its
+//                departure and its own clock) waits at its platform, with the minutes it has to go (wait); one the world says nothing of either way runs
 //   Signalling   a signal box (box) beside the station it controls (runs)
 //
 // Each individual is drawn as ONE thing, the first of: station, train, signal box. Whatever is none of them is carried: kept in the world as it is, listed
@@ -24,7 +25,7 @@ export function railwayPlan(view, bindings) {
     station: term('RailStation', 'station'), junction: term('RailStation', 'junction'), terminus: term('RailStation', 'terminus'),
     track: term('RailTrack', 'track'), reaches: term('Reach', 'reaches'),
     train: term('RailTrain', 'train'), express: term('RailTrain', 'express'), freight: term('RailTrain', 'freight'), at: term('RailTrain', 'at'),
-    headsTo: term('RailTrain', 'heads'), canGetTo: term('RailTrain', 'gets'), departs: term('RailTrain', 'departs'),
+    headsTo: term('RailTrain', 'heads'), canGetTo: term('RailTrain', 'gets'), departs: term('RailTrain', 'departs'), left: term('RailTrain', 'left'), wait: term('RailTrain', 'wait'),
     box: term('Signalling', 'box'), controls: term('Signalling', 'runs'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
@@ -36,7 +37,8 @@ export function railwayPlan(view, bindings) {
   const claim = (c) => view.individuals.filter((i) => !taken.has(i.id) && is(i.id, c)).map((i) => { taken.add(i.id); return i.id; });
   const linksOf = (property) => view.links.filter((l) => l.property === property && l.subject !== l.object);
   const objects = (property, subject) => linksOf(property).filter((l) => l.subject === subject).map((l) => l.object);
-  const valueOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? String(v[v.length - 1].value) : null; };
+  const rawOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id && x.value != null && x.value !== ''); return v.length ? v[v.length - 1].value : null; };
+  const valueOf = (property, id) => { const v = rawOf(property, id); return v == null ? null : String(v); };
   const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
 
   // The stations, each as what it most specifically is, and whether the world STATES it is a station of some kind or only concludes it.
@@ -63,7 +65,10 @@ export function railwayPlan(view, bindings) {
   const trains = claim(T.train).map((id) => {
     const at = objects(T.at, id).find((x) => station.has(x)) ?? null, headsTo = objects(T.headsTo, id).find((x) => station.has(x)) ?? null;
     const gets = objects(T.canGetTo, id).filter((x) => station.has(x));
-    const t = { ...face(id), kind: is(id, T.express) ? 'express' : is(id, T.freight) ? 'freight' : 'train', at, headsTo, departs: valueOf(T.departs, id), gets,
+    // whether it has left is the world's yes or no (a blank says nothing), and the minutes to go the world's number
+    const said = rawOf(T.left, id), left = said == null ? null : said === true || String(said).toLowerCase() === 'true', wait = rawOf(T.wait, id);
+    const t = { ...face(id), kind: is(id, T.express) ? 'express' : is(id, T.freight) ? 'freight' : 'train', at, headsTo, departs: valueOf(T.departs, id), gets, left,
+      waits: left === false, minutes: wait == null ? null : Number(wait),
       // the world says whether it can get where it heads; a train that is there already has nowhere to go
       canGet: !!(at && headsTo && headsTo !== at && gets.includes(headsTo)), there: !!(at && headsTo === at), route: null };
     if (t.canGet) t.route = routeOf(at, headsTo, gets);
@@ -139,6 +144,28 @@ export function mapOf(plan, kept = {}) {
   const free = (col, row) => !used.has(`${col}|${row}`);
   const put = (id, col, row) => { while (!free(col, row)) row += 1; place[id] = { col, row }; used.add(`${col}|${row}`); };
   for (const id of order) if (kept[id]) put(id, kept[id].col, kept[id].row);
+  // A station laid into the line goes into the line: between two placed stations side by side that have no track between them any more (it is joined
+  // to both), or next to the one it is joined to where the station that stood there has no track to it any more. Everything from there on moves one
+  // column along, so the line still reads in order and nothing stands on top of anything.
+  const joined = (a, b) => plan.tracks.some((t) => (t.a === a && t.b === b) || (t.a === b && t.b === a));
+  const at = (col, row) => Object.keys(place).find((k) => place[k].col === col && place[k].row === row);
+  const into = (id, col, row) => {
+    for (const p of Object.values(place)) if (p.col >= col) p.col += 1;
+    used.clear();
+    for (const p of Object.values(place)) used.add(`${p.col}|${p.row}`);
+    put(id, col, row);
+  };
+  for (const id of order) {
+    if (place[id]) continue;
+    const near = next.get(id).filter((n) => place[n]);
+    for (const a of near) for (const b of near) {
+      if (place[id] || place[a].row !== place[b].row || place[b].col !== place[a].col + 1 || joined(a, b)) continue;
+      into(id, place[b].col, place[a].row);
+    }
+    if (place[id] || near.length !== 1) continue;
+    const a = near[0], b = at(place[a].col + 1, place[a].row);
+    if (b && !joined(a, b)) into(id, place[b].col, place[a].row);
+  }
   let start = Math.max(-1, ...Object.values(place).map((p) => p.col)) + 1;
   const visit = (id, col, row) => {
     put(id, col, row);
@@ -159,4 +186,18 @@ export function mapOf(plan, kept = {}) {
     start = Math.max(...Object.values(place).map((p) => p.col)) + 1;
   }
   return place;
+}
+
+// Where the river crosses the line: a gap between two columns (`gap`, the gap after that column), and the station on the line just right of it
+// (`right`). Drawn the first time where no branch up into the hills crosses it, as near the middle as can be (a little to the right of the middle
+// when there is no line). After that it stays by the station it was drawn beside (`keptRight`), so a station laid into the line, or a branch added,
+// moves nothing across the river: the bridge is where it was. Pure, so the test can run it on made-up plans.
+export function riverOf(plan, place, keptRight = null) {
+  const cols = Math.max(0, ...Object.values(place).map((p) => p.col));
+  if (keptRight && place[keptRight] && place[keptRight].col >= 1) return { gap: place[keptRight].col - 1, right: keptRight };
+  const branchy = (g) => plan.tracks.filter((t) => { const [p, q] = [place[t.a], place[t.b]]; return Math.min(p.col, q.col) <= g && Math.max(p.col, q.col) > g && (p.row || q.row); }).length;
+  const gaps = Array.from({ length: cols }, (_, g) => g).sort((a, b) => branchy(a) - branchy(b) || Math.abs(a + 0.5 - cols / 2) - Math.abs(b + 0.5 - cols / 2) || b - a);
+  if (!gaps.length) return { gap: null, right: null };
+  const right = plan.stations.find((s) => place[s.id]?.col === gaps[0] + 1 && place[s.id]?.row === 0)?.id ?? null;
+  return { gap: gaps[0], right };
 }

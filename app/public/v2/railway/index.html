@@ -11,8 +11,8 @@
 </head>
 <!-- The Railway, a visualizer of a world of type Town: a line of stations in a valley drawn from the world's own answer (GET /api/town). Which classes and
      kinds of fact it draws are the catalog's (GET /api/visualizers/Railway: its widgets and the terms each binds); plan.js reads what holds, and railway.js
-     draws it and keeps the trains running. It states nothing, except when a piece of track is taken up (a click on it) or laid (a drag from one station to
-     another). -->
+     draws it and keeps the trains running. The picture is the editor: one fact a gesture (railway.js: track laid by a drag between stations, a new stop
+     by a drag onto open ground, a train put at a station, something of the list joined to a station, a piece of track clicked away). -->
 <body>
 <header>
   <h1 id="title"></h1>
@@ -26,9 +26,12 @@
     <div id="reach" class="reach-banner" role="status"><b id="reach-head"></b><span id="reach-why"></span></div>
     <!-- What the world holds that the Railway has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
     <aside id="carried" class="unknowns railway-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <!-- What a drag asks when it can mean more than one fact: who is at the end of new track, which kind of fact joins two things. -->
+    <div id="rail-menu" class="rail-menu" role="menu" hidden></div>
     <svg id="railway" role="img" aria-label="The railway: its stations, the track between them and the trains on it" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
 </main>
+<script src="/v2/town-tools.js"></script>
 <script type="module" src="railway.js"></script>
 </body>
 </html>
