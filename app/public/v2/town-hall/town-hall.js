@@ -313,7 +313,7 @@ function drawSquare() {
     mk('ellipse', { cx: 0, cy: -40, rx: 26, ry: 7, fill: '#d9d1bf', stroke: '#8a7d63' }, f);
     for (const dx of [-1, 1]) for (const r of [1, 0.6]) mk('path', { class: 'water', d: `M0 -44Q${dx * 40 * r} ${-90 * r} ${dx * 70 * r} 12` }, f);
   }
-  plan.wards.slice(0, 2).forEach((w, i) => mk('rect', { x: i ? CX : 0, y: PLAZA + 5, width: CX, height: H - PLAZA, fill: i ? '#2fb57a' : '#2f6fd6', opacity: 0.07 }, P));
+  plan.wards.slice(0, 2).forEach((w, i) => mk('rect', { class: 'ward-ground', 'data-ward': w.id, x: i ? CX : 0, y: PLAZA + 5, width: CX, height: H - PLAZA, fill: i ? '#2fb57a' : '#2f6fd6', opacity: 0.07 }, P));
   plan.wards.forEach((w, i) => {
     const side = i % 2, x = side === 0 ? 472 : 1028, y = 488 + Math.floor(i / 2) * 26;
     const g = mk('g', { class: 'thing static-thing ward-banner', 'data-thing': w.id, 'data-ward': w.id, transform: `translate(${x} ${y})` }, P);
@@ -508,10 +508,11 @@ svg.addEventListener('pointermove', (e) => {
   if (!drag.moved && Math.hypot(dx, dy) > 5) { drag.moved = true; drag.t.g.classList.add('dragging'); point(null); layers.drag.insertBefore(drag.t.g, hint); }
   if (!drag.moved) return;
   drag.t.x = drag.from.x + dx; drag.t.y = drag.from.y + dy;
-  const c = candidateAt(e, drag.id);
+  const c = candidateAt(e, drag.id), w = c || !isResident(drag.id) ? null : wardAt(e, drag.id);
   for (const el of svg.querySelectorAll('[data-candidate]')) el.classList.toggle('drop', el.dataset.candidate === c);
   for (const [id, t] of things) t.g.classList.toggle('drop', id === c && id !== drag.id);
-  hint.textContent = c ? (c === drag.id ? words('hall-drop-self') : words('hall-drop', { voter: labelOf(drag.id), candidate: labelOf(c) })) : '';
+  lightWard(w);
+  hint.textContent = c ? (c === drag.id ? words('hall-drop-self') : words('hall-drop', { voter: labelOf(drag.id), candidate: labelOf(c) })) : w ? words('hall-drop-lives', { who: labelOf(drag.id), ward: labelOf(w) }) : '';
   hint.setAttribute('x', (p.x + 18).toFixed(1)); hint.setAttribute('y', (p.y - 24).toFixed(1));
 });
 async function endDrag(e) {
@@ -523,12 +524,68 @@ async function endDrag(e) {
   (t.where === 'chamber' ? layers.seated : layers.people).append(t.g);
   drag = null;
   if (!moved) { if (e.type === 'pointerup') pick(id); return; }
-  const c = e.type === 'pointerup' ? candidateAt(e, id) : null;
+  const c = e.type === 'pointerup' ? candidateAt(e, id) : null, w = e.type === 'pointerup' && !c && isResident(id) ? wardAt(e, id) : null;
+  lightWard(null);
   if (c && c !== id) { try { await voteFor(id, c); } catch (err) { console.error(err); say(err.message); } }
   else if (c === id) say(words('hall-drop-self'));
+  else if (w) { try { await moveTo(id, plan.terms.livesIn, w); } catch (err) { console.error(err); say(err.message); } }
 }
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
+
+// Where a resident, a business or somebody waiting in the list is dropped: a ward's banner, or the ground of its half of the square.
+function wardAt(e, who = null) {
+  const el = under(e, '[data-ward]');
+  if (!el) return null;
+  const w = el.dataset.ward;
+  const stands = plan.residents.find((r) => r.id === who)?.ward ?? plan.businesses.find((b) => b.id === who)?.ward ?? null;
+  return who !== null && stands === w ? null : w;
+}
+const isResident = (id) => plan.residents.some((r) => r.id === id);
+const lightWard = (ward) => { for (const el of svg.querySelectorAll('[data-ward]')) el.classList.toggle('drop', ward !== null && el.dataset.ward === ward); };
+// A thing is put in the ward it was dropped on and in no other: that link stated, any other of its stated links of the same kind taken back.
+async function moveTo(subject, property, ward) {
+  const mine = view.links.filter((l) => l.property === property && l.subject === subject);
+  const ops = mine.filter((l) => l.stated && l.object !== ward).map((l) => ({ op: 'unstate', subject, property, object: l.object }));
+  if (!mine.some((l) => l.object === ward)) ops.push({ op: 'state', subject, property, object: ward });
+  if (!ops.length) return;
+  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  await look();
+  tellParent();
+}
+// A business is picked up by its shopfront and carried to a ward (a press that does not move is the click that picks it).
+let carry = null;
+svg.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest?.('.business');
+  if (!el || e.button !== 0 || drag || carry || e.target.closest('.pencil')) return;
+  carry = { id: el.dataset.business, el, pointer: e.pointerId, start: toSvg(e), moved: false };
+});
+svg.addEventListener('pointermove', (e) => {
+  if (!carry || e.pointerId !== carry.pointer) return;
+  const p = toSvg(e), dx = p.x - carry.start.x, dy = p.y - carry.start.y;
+  if (!carry.moved && Math.hypot(dx, dy) > 5) { carry.moved = true; point(null); svg.setPointerCapture(e.pointerId); carry.el.classList.add('carried-away'); layers.drag.insertBefore(carry.el, hint); }
+  if (!carry.moved) return;
+  carry.el.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+  const w = wardAt(e, carry.id);
+  lightWard(w);
+  hint.textContent = w ? words('hall-drop-business', { business: labelOf(carry.id), ward: labelOf(w) }) : '';
+  hint.setAttribute('x', (p.x + 18).toFixed(1)); hint.setAttribute('y', (p.y - 24).toFixed(1));
+});
+async function endCarry(e) {
+  if (!carry || e.pointerId !== carry.pointer) return;
+  const { id, moved, el } = carry;
+  carry = null;
+  if (!moved) return;
+  try { svg.releasePointerCapture(e.pointerId); } catch { /* let go already */ }
+  const w = e.type === 'pointerup' ? wardAt(e, id) : null;
+  lightWard(null); hint.textContent = ''; el.remove();          // (the carried shopfront goes; the next drawing puts it where the world has it)
+  try { if (w) await moveTo(id, plan.terms.inWard, w); } catch (err) { console.error(err); say(err.message); }
+  seen = ''; await look();          // (drawn again where the world puts it: a drop on no ward, or a refused one, sets it back)
+}
+svg.addEventListener('pointerup', endCarry);
+svg.addEventListener('pointercancel', endCarry);
 
 // A voter votes for the candidate they were dropped on, and for nobody else: their vote stated, any other vote of theirs taken back (only a stated one can be).
 async function voteFor(voter, candidate) {
@@ -544,11 +601,34 @@ async function voteFor(voter, candidate) {
 }
 
 // ------------------------------------------------------------------------------------------------ the list of what is not drawn
+// Somebody waiting in the list is dragged onto a ward (they live there, and the world concludes the rest); a press that does not move opens their card.
+function fromList(b, e) {
+  e.preventDefault();
+  const id = b.dataset.unknown, start = { x: e.clientX, y: e.clientY }, ghost = b.cloneNode(true);
+  ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
+  let moved = false;
+  const wardUnder = (ev) => { const el = document.elementsFromPoint(ev.clientX, ev.clientY).map((x) => x.closest?.('[data-ward]')).find(Boolean); return el ? el.dataset.ward : null; };
+  const move = (ev) => {
+    if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 5) { moved = true; ghost.hidden = false; }
+    if (!moved) return;
+    ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`;
+    lightWard(wardUnder(ev));
+  };
+  const up = async (ev) => {
+    for (const t of ['pointermove', 'pointerup', 'pointercancel']) document.removeEventListener(t, t === 'pointermove' ? move : up);
+    ghost.remove(); lightWard(null);
+    if (!moved) return Card.show(id, b);
+    const w = ev.type === 'pointerup' ? wardUnder(ev) : null;
+    try { if (w) await moveTo(id, plan.terms.livesIn, w); } catch (err) { console.error(err); say(err.message); }
+  };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}
+
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');
   unknownsInto($('carried-things'), plan.carried, {
     heading: words('hall-carried'), headingTitle: words('hall-carried-title'),
-    itemTitle: (p) => words('hall-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) Card.show(b.dataset.unknown, b); },
+    itemTitle: (p) => words('hall-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) fromList(b, e); },
   });
   kinds.innerHTML = plan.carriedKinds.length ? `<h3 class="not-drawn" title="${esc(words('hall-carried-kinds-title'))}">${esc(words('hall-carried-kinds'))}</h3>`
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
@@ -643,5 +723,6 @@ window.townHall = {
   point, pick: (id) => { if (Pick.picked() !== (id ?? null)) pick(id); }, picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   voteFor: (voter, candidate) => voteFor(voter, candidate),
+  moveTo: (subject, ward) => moveTo(subject, plan.businesses.some((b) => b.id === subject) ? plan.terms.inWard : plan.terms.livesIn, ward),
 };
 guard().then(() => requestAnimationFrame(frame));

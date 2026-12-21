@@ -93,3 +93,8 @@ html.in-frame header h1, html.in-frame .lede { display: none; }
 html.in-frame #hall { border: 0; border-radius: 0; }
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .flag, .elected-ribbon, .confetti, .water, .ward-banner .cloth, .stamp.in-force { animation: none; } }
+
+/* a ward a thing is carried over: its banner and its ground light up */
+.ward-banner.drop .cloth path { stroke: #ffd84a; stroke-width: 4; stroke-dasharray: 6 4; }
+.ward-ground.drop { opacity: 0.22; }
+.business.carried-away { pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }

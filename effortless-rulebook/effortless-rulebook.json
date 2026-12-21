@@ -5609,6 +5609,8 @@
       {"TownTextId": "hall-vote-for", "Text": "votes for {name}", "Name": "hall-vote-for"},
       {"TownTextId": "hall-drop", "Text": "{voter} votes for {candidate}", "Name": "hall-drop"},
       {"TownTextId": "hall-drop-self", "Text": "Nobody votes for themselves", "Name": "hall-drop-self"},
+      {"TownTextId": "hall-drop-lives", "Text": "{who} lives in {ward}", "Name": "hall-drop-lives"},
+      {"TownTextId": "hall-drop-business", "Text": "{business} is in {ward}", "Name": "hall-drop-business"},
       {"TownTextId": "hall-clock", "Text": "The world's own clock: {time}", "Name": "hall-clock"},
       {"TownTextId": "tree-bring-in", "Text": "Bring “{kind}” into this world", "Name": "tree-bring-in"},
       {"TownTextId": "tree-out", "Text": "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it.", "Name": "tree-out"},
