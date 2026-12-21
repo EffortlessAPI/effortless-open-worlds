@@ -29,7 +29,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in towns: each TownTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(TOWNS.map((t) => t.id), ['bremen-musician-town', 'st-petersburg', 'plainville', 'ascii-town', 'emoji-town', 'transitive-town', 'administration', 'rosas-garage', 'brake-job', 'family-fair', 'valley-line', 'corner-kitchen', 'linden-family', 'town-hall', 'valley-line-day-one', 'anns-brakes']);
+  assert.deepEqual(TOWNS.map((t) => t.id), ['family-fair', 'rosas-garage', 'valley-line', 'valley-line-day-one', 'corner-kitchen', 'town-hall', 'brake-job', 'anns-brakes', 'administration', 'bremen-musician-town', 'ascii-town', 'emoji-town', 'st-petersburg', 'plainville', 'transitive-town', 'linden-family'], 'the newer worlds are listed first (TownTemplates.SortOrder), the older towns after');
   assert.deepEqual(TOWNS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default town');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json')).map((f) => f.replace('.town.json', '')).sort();
   assert.deepEqual(onDisk, TOWNS.map((t) => t.id).sort(), 'every town file of towns/ is a row of TownTemplates, and the other way round');
