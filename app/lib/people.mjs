@@ -95,7 +95,8 @@ export function createPeople({ databaseUrl, run, adminRole }) {
         .sort((a, b) => new Date(a.town_made) - new Date(b.town_made) || String(a.town).localeCompare(String(b.town)))
         .map((r) => ({ ...house(r), townLabel: r.town_label, by: r.by }));
     },
-    // The newest version of each town whose world is of one type (the one row of Graphs in its rows says WorldType), of one person's towns, or of every
+    // The current version of each town whose world is of one type (the one row of Graphs in its rows says WorldType: the one its saving made current last,
+    // by SavedAt, which a Save that IS a kept version sets again), of one person's towns, or of every
     // admin's when no person is named: most recently saved first. The platform's catalog is the newest an admin saved of a world of type Administration
     // (owner, 2026-12-20: who an administrator's change to the catalog reaches is everyone).
     async newestOfType(type, { person = null } = {}) {
@@ -103,7 +104,7 @@ export function createPeople({ databaseUrl, run, adminRole }) {
       return (await rows(`SELECT * FROM (SELECT DISTINCT ON (${v.col.Town}) ${houseColumns(v)}, ${v.col.RowsJson} AS rows_json, tw.${t.col.Label} AS town_label, us.${u.col.DisplayName} AS by, us.${u.col.AppUserId} AS owner
           FROM ${v.view} JOIN ${t.view} tw ON tw.${t.col.TownId} = ${v.view}.${v.col.Town} JOIN ${u.view} us ON us.${u.col.AppUserId} = tw.${t.col.AppUser}
           WHERE ${v.view}.${v.col.SetAsideAt} IS NULL AND ${person === null ? `us.${u.col.AppRole}` : `tw.${t.col.AppUser}`} = $2
-          ORDER BY ${v.col.Town}, ${v.view}.${v.col.Number} DESC) newest
+          ORDER BY ${v.col.Town}, ${v.view}.${v.col.SavedAt} DESC, ${v.view}.${v.col.Number} DESC) newest
         WHERE (newest.rows_json::jsonb -> 'Graphs' -> 0 ->> 'WorldType') = $1 ORDER BY newest.saved_at DESC, newest.id`, [type, person ?? adminRole]))
         .map((r) => ({ ...house(r), townLabel: r.town_label, by: r.by, owner: r.owner }));
     },
@@ -123,7 +124,12 @@ export function createPeople({ databaseUrl, run, adminRole }) {
     async record({ town, name, hash, baseNumber, engine, rows: kept }) {
       const { v } = await names();
       const same = await rows(`SELECT ${houseColumns(v)} FROM ${v.view} WHERE ${v.col.Town} = $1 AND ${v.col.Hash} = $2 AND ${v.col.SetAsideAt} IS NULL`, [town, hash]);
-      if (same.length) return { ...house(same[0]), kept: false };
+      // A Save of rows a kept version says already IS that version, saved again: it is the one the town's saving made current last (the platform's catalog
+      // is the version of The Platform an admin's Save made current last: newestOfType), so its SavedAt is now (owner, 2026-12-21, of video 08).
+      if (same.length) {
+        const again = await rows(`UPDATE ${v.base} SET ${v.col.SavedAt} = now() WHERE ${v.col.RulebookVersionId} = $1 RETURNING ${v.col.SavedAt} AS saved_at`, [same[0].id]);
+        return { ...house({ ...same[0], saved_at: again[0].saved_at }), kept: false };
+      }
       const id = crypto.randomUUID();
       const made = await rows(`INSERT INTO ${v.base} (${['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'Engine', 'Town', 'IsTemplate', 'RowsJson'].map((f) => v.col[f]).join(', ')})
         VALUES ($1, (SELECT coalesce(max(${v.col.Number}), 0) + 1 FROM ${v.base} WHERE ${v.col.Town} = $2), $3, $4, now(), $5, $6, $2, false, $7) RETURNING ${v.col.Number} AS number`,
