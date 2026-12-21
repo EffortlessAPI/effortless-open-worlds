@@ -7,8 +7,13 @@
 //   ParkedVehicle  a vehicle (vehicle), drawn as what it most specifically is (truck, car, or a plain vehicle), in the bay it is parked in (parkedIn) or out in
 //                  the lot, with its plate and its problem on a tag (plate, problem)
 //   Repair         a mechanic (mechanic) at the vehicle they are repairing (repairs), with the tool they use in hand (uses, tool)
-//   Hoist          a vehicle repaired by somebody who uses a car lift (lift) is up on the lift
-//   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot
+//   Hoist          a vehicle repaired by somebody who uses a car lift (lift) is up on the lift, and so is a vehicle stated to be up on one (raisedOn), whoever
+//                  repairs it or nobody; a vehicle the world concludes is ready to go (JobClock's readyToGo) comes down off it
+//   JobClock       a job on the world's clock: how many minutes it was quoted (quoted), when it was dropped off and promised by (droppedOff, promisedBy), how
+//                  many seconds past the promise the world's clock is (pastPromise: below zero, still to come), whether it is late (late), the minutes of
+//                  work in its steps (work); a vehicle the world concludes is not safe to drive (notSafe) or ready to go (readyToGo)
+//   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is fuming or
+//                  furious (fuming, furious) is drawn so
 //
 // Each individual is drawn as ONE thing, the first of: garage, bay, vehicle, mechanic, customer, a tool a drawn mechanic uses. Whatever is none of them is
 // carried: kept in the world as it is, listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
@@ -23,7 +28,10 @@ export function garagePlan(view, bindings) {
     vehicle: term('ParkedVehicle', 'vehicle'), car: term('ParkedVehicle', 'car'), truck: term('ParkedVehicle', 'truck'), parkedIn: term('ParkedVehicle', 'parkedIn'),
     plate: term('ParkedVehicle', 'plate'), problem: term('ParkedVehicle', 'problem'), brandNew: term('ParkedVehicle', 'brandNew'),
     mechanic: term('Repair', 'mechanic'), repairs: term('Repair', 'repairs'), uses: term('Repair', 'uses'), tool: term('Repair', 'tool'),
-    lift: term('Hoist', 'lift'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
+    lift: term('Hoist', 'lift'), raisedOn: term('Hoist', 'raisedOn'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
+    fuming: term('WaitingRoom', 'fuming'), furious: term('WaitingRoom', 'furious'),
+    quoted: term('JobClock', 'quoted'), droppedOff: term('JobClock', 'droppedOff'), promisedBy: term('JobClock', 'promisedBy'), pastPromise: term('JobClock', 'pastPromise'),
+    late: term('JobClock', 'late'), work: term('JobClock', 'work'), notSafe: term('JobClock', 'notSafe'), readyToGo: term('JobClock', 'readyToGo'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -35,6 +43,7 @@ export function garagePlan(view, bindings) {
   const objects = (property, subject) => view.links.filter((l) => l.property === property && l.subject === subject).map((l) => l.object);
   const valueOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? String(v[v.length - 1].value) : null; };
   const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
+  const number = (property, id) => { const v = valueOf(property, id); return v === null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v); };
 
   // (closed: the world concludes nobody works there, a class the catalog binds; the page counts nobody)
   const garages = claim(T.garage).map((id) => ({ ...face(id), bays: [], closed: is(id, T.closed) }));
@@ -47,7 +56,10 @@ export function garagePlan(view, bindings) {
 
   // A vehicle is drawn as what it most specifically is: a truck, a car, or a plain vehicle when the world says neither.
   const vehicles = claim(T.vehicle).map((id) => {
-    const v = { ...face(id), kind: is(id, T.truck) ? 'truck' : is(id, T.car) ? 'car' : 'vehicle', plate: valueOf(T.plate, id), problem: valueOf(T.problem, id), brandNew: valueOf(T.brandNew, id) === 'true', bay: null, crowded: null, mechanics: [], lift: null };
+    const v = { ...face(id), kind: is(id, T.truck) ? 'truck' : is(id, T.car) ? 'car' : 'vehicle', plate: valueOf(T.plate, id), problem: valueOf(T.problem, id), brandNew: valueOf(T.brandNew, id) === 'true', bay: null, crowded: null, mechanics: [], lift: null,
+      // (the job on the world's clock: the world's own values and classes, read as they are; null where the world says nothing)
+      job: { quoted: number(T.quoted, id), droppedOff: valueOf(T.droppedOff, id), promisedBy: valueOf(T.promisedBy, id), pastPromise: number(T.pastPromise, id),
+        late: valueOf(T.late, id) === 'true', work: number(T.work, id), notSafe: is(id, T.notSafe), readyToGo: is(id, T.readyToGo) } };
     // In the first bay it is parked in that holds no other vehicle; a bay that holds one already leaves it in the lot (and says so).
     for (const b of objects(T.parkedIn, id)) {
       if (!bay.has(b)) continue;
@@ -63,19 +75,27 @@ export function garagePlan(view, bindings) {
     return m;
   });
   const customers = claim(T.customer).map((id) => {
-    const c = { ...face(id), bay: objects(T.waitsBy, id).find((x) => bay.has(x)) ?? null };
+    const c = { ...face(id), bay: objects(T.waitsBy, id).find((x) => bay.has(x)) ?? null, mood: is(id, T.furious) ? 'furious' : is(id, T.fuming) ? 'fuming' : null };
     if (c.bay) bay.get(c.bay).waiting.push(id);
     return c;
   });
+  // A vehicle stated to be up on a car lift is up on it, in its bay, whoever repairs it.
+  const tools = [], raised = new Set();
+  for (const v of vehicles) {
+    const t = objects(T.raisedOn, v.id).find((x) => who.has(x) && is(x, T.lift) && !raised.has(x));
+    if (!t || !v.bay) continue;
+    raised.add(t); taken.add(t); tools.push({ ...face(t), user: null, kind: 'lift' });
+    v.lift = { tool: t, by: null };
+  }
   // The tool a mechanic uses is in their hand; a car lift a mechanic uses raises the vehicle they repair, when it is in a bay.
-  const tools = [];
   for (const m of mechanics) {
-    const t = objects(T.uses, m.id).find((x) => who.has(x) && !taken.has(x) && (is(x, T.tool) || is(x, T.lift)));
+    const t = objects(T.uses, m.id).find((x) => who.has(x) && (!taken.has(x) || raised.has(x)) && (is(x, T.tool) || is(x, T.lift)));
     if (!t) continue;
-    taken.add(t); tools.push({ ...face(t), user: m.id, kind: is(t, T.lift) ? 'lift' : 'tool' });
+    const had = tools.find((x) => x.id === t);
+    if (had) { if (had.user === null) had.user = m.id; } else { taken.add(t); tools.push({ ...face(t), user: m.id, kind: is(t, T.lift) ? 'lift' : 'tool' }); }
     m.tool = t; m.toolKind = is(t, T.lift) ? 'lift' : 'tool';
     const v = m.repairs && vehicle.get(m.repairs);
-    if (m.toolKind === 'lift' && v?.bay && !v.lift) v.lift = { tool: t, by: m.id };
+    if (m.toolKind === 'lift' && v?.bay && (!v.lift || (v.lift.tool === t && v.lift.by === null))) v.lift = { tool: t, by: m.id };
   }
   const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
   const read = new Set(Object.values(T));

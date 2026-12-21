@@ -958,6 +958,14 @@
       "portrait": {
         "emoji": "🐾"
       }
+    },
+    {
+      "id": "JobClock",
+      "label": "Job clock",
+      "name": "Job clock",
+      "portrait": {
+        "emoji": "⏱️"
+      }
     }
   ],
   "facts": [
@@ -4590,6 +4598,131 @@
       "FamilyHistory",
       "uses",
       "Pets"
+    ],
+    [
+      "JobClock",
+      "isA",
+      "Widget"
+    ],
+    [
+      "JobClock",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsPastPromise"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#quotedMinutes"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#droppedOffAt"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#promisedBy"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLate"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesOfWork"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NotSafeToDrive"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToGo"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "quoted=quotedMinutes"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "droppedOff=droppedOffAt"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "promisedBy=promisedBy"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "pastPromise=secondsPastPromise"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "late=isLate"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "work=minutesOfWork"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "notSafe=NotSafeToDrive"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "readyToGo=ReadyToGo"
+    ],
+    [
+      "Hoist",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOnLift"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "raisedOn=isOnLift"
+    ],
+    [
+      "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"
+    ],
+    [
+      "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Furious"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "fuming=Fuming"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "furious=Furious"
+    ],
+    [
+      "Garage",
+      "implements",
+      "JobClock"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "JobClock"
     ]
   ],
   "rules": {

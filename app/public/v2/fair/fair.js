@@ -27,6 +27,7 @@ import Links from '../street/widgets/links.js';
 import { picking } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { worldNowOf } from '../street/scene/clock.js';
+import { countdownRing, passed } from '../street/scene/countdown.js';
 import { fairPlan, SEATS } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -704,8 +705,7 @@ const countdownOf = (p) => {
   if (p.where !== 'riding' || p.secondsLeft == null || p.rideIsOn !== true || !p.stillRiding) return null;
   const r = plan.rides.find((x) => x.id === p.at), c = view?.clock;
   if (!r?.rideSeconds) return null;
-  const passed = c?.running ? ((Date.now() - lookedAt) / 1000) * (Number(c.speed) || 0) : 0;
-  return { ride: r, total: r.rideSeconds, left: p.secondsLeft - passed };
+  return { ride: r, total: r.rideSeconds, left: p.secondsLeft - passed(c, lookedAt) };
 };
 let lookingAtTheEnd = 0;
 const atTheEnd = () => { if (performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); } };
@@ -724,26 +724,17 @@ function noteRidden() {
     + done.map((p) => `<span class="rode" data-person="${esc(p.id)}">${esc(p.label)}: ${p.ridden.map((r) => esc(labelOf(r))).join(', ')}</span>`).join(' · ') : '';
 }
 
-const rings = new Map();          // person id -> the countdown drawn over them
+const rings = new Map();          // person id -> the countdown drawn over them (the shared ring, ../street/scene/countdown.js: the Garage's jobs wear it too)
 function paintCountdowns() {
-  for (const [id, ring] of rings) if (!things.has(id)) { ring.g.remove(); rings.delete(id); }
+  for (const [id, ring] of rings) if (!things.has(id)) { ring.remove(); rings.delete(id); }
   for (const [id, th] of things) {
     const p = th.p, c = p && th.hx !== null ? countdownOf(p) : null;
     let ring = rings.get(id);
-    if (!c) { if (ring) { ring.g.remove(); rings.delete(id); } continue; }
-    if (!ring) {
-      const g = mk('g', { class: 'countdown', 'data-countdown': id }, layers.timers);
-      mk('circle', { class: 'track' }, g); const arc = mk('circle', { class: 'arc' }, g);
-      const t = mk('text', { class: 'left' }, g); mk('title', {}, g);
-      ring = { g, arc, t }; rings.set(id, ring);
-    }
-    const r = 17 * th.s + 9, circ = 2 * Math.PI * r, frac = Math.max(0, Math.min(1, c.left / c.total)), left = Math.max(0, Math.ceil(c.left));
-    ring.g.setAttribute('transform', `translate(${th.hx.toFixed(1)} ${th.hy.toFixed(1)})`);
-    for (const el of ring.g.querySelectorAll('circle')) el.setAttribute('r', r.toFixed(1));
-    ring.arc.setAttribute('stroke-dasharray', `${(circ * frac).toFixed(1)} ${circ.toFixed(1)}`);
-    ring.t.setAttribute('y', (-r - 6).toFixed(1)); ring.t.textContent = String(left);
+    if (!c) { if (ring) { ring.remove(); rings.delete(id); } continue; }
+    if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown', data: { countdown: id } }); rings.set(id, ring); }
+    const left = Math.max(0, Math.ceil(c.left));
+    ring.paint({ x: th.hx, y: th.hy, r: 17 * th.s + 9, frac: c.left / c.total, text: String(left), title: words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left }) });
     ring.g.dataset.left = String(left);
-    ring.g.querySelector('title').textContent = words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left });
     if (c.left <= 0) atTheEnd();
   }
   for (const [id, m] of moments) {

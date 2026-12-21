@@ -1,6 +1,7 @@
 // The Garage (see index.html): a repair shop drawn from the world's own answer (GET /api/town). What it draws is plan.js's, from the terms the catalog binds to
 // its widgets (GET /api/visualizers/Garage); this file draws the plan and keeps it moving: the mechanics work, a lift rises, the customers drink their coffee,
-// and a vehicle that is parked somewhere else drives there. Nothing is stored here and nothing about the facts is decided here. A change to the world (any
+// a vehicle that is parked somewhere else drives there, and a job on the world's clock wears a ring that counts down to its promise and then, in red,
+// how late it is. Nothing is stored here and nothing about the facts is decided here. A change to the world (any
 // page, the graph beside a stop) is picked up within a couple of seconds.
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
@@ -14,6 +15,7 @@ import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
+import { countdownRing, passed, clockText } from '../street/scene/countdown.js';
 import { garagePlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -37,7 +39,7 @@ const paintOf = (id) => PAINT[[...String(id)].reduce((n, c) => n + c.charCodeAt(
 
 const svg = $('garage');
 const layers = {};
-for (const name of ['back', 'building', 'bays', 'vehicles', 'front', 'people', 'links', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+for (const name of ['back', 'building', 'bays', 'vehicles', 'front', 'people', 'timers', 'links', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
 const defs = mk('defs', {}, svg);
 mk('circle', { r: 16 }, mk('clipPath', { id: 'face' }, defs));
 for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {       // the arrowheads of the links widget (the graph's own)
@@ -57,7 +59,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '';
+let view = null, plan = null, L = null, seen = '', lookedAt = 0;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -213,6 +215,8 @@ function drawGarage(g) {
   {
     const x = g.bench.x, w = g.bench.w;
     plate(front, x + w / 2, OPEN_TOP - 24, words('garage-workbench'), 'plate-sign small');
+    // (a mechanic dropped here is at the bench: on no job, working at this garage)
+    mk('rect', { class: 'drop-zone bench-zone', 'data-bench': g.id, x, y: OPEN_TOP + 18, width: w, height: FLOOR - OPEN_TOP - 18, fill: 'transparent' }, layers.bays);
     mk('rect', { x: x + 12, y: FLOOR - 58, width: w - 60, height: 8, fill: '#a0703f', stroke: '#6b4a2b', 'stroke-width': 1.5 }, B);
     for (const lx of [x + 16, x + w - 54]) mk('rect', { x: lx, y: FLOOR - 50, width: 5, height: 40, fill: '#6b4a2b' }, B);
     mk('rect', { x: x + 22, y: FLOOR - 70, width: 18, height: 12, fill: '#5d6874' }, B);
@@ -408,6 +412,37 @@ function sparkles(t, on) {
   }
   t.g.dataset.sparkling = 'true';
 }
+// A sign on a vehicle for what the world concludes of its job: not safe to drive (a step of it ticked too early), or ready to go (its bill is ready to pay
+// and nothing says it is not safe). The words are the classes' own labels, as the world names them (JobClock's notSafe, readyToGo).
+function jobSign(t, v) {
+  const want = v.job.notSafe ? 'not-safe' : v.job.readyToGo ? 'ready' : null;
+  const had = t.g.querySelector(':scope > .job-sign');
+  if (had?.dataset.sign === want) return;
+  had?.remove();
+  if (!want) return;
+  const text = classLabel(want === 'not-safe' ? plan.terms.notSafe : plan.terms.readyToGo).toUpperCase();
+  const g = mk('g', { class: `job-sign ${want}`, 'data-sign': want, transform: `translate(0 ${v.kind === 'truck' ? -118 : -106})` }, t.g);
+  const w = text.length * 8.6 + 22;
+  mk('rect', { x: -w / 2, y: -13, width: w, height: 24, rx: 5 }, g);
+  const tx = mk('text', { y: 4 }, g); tx.textContent = text;
+}
+// A customer the world concludes is fuming (owns an overdue vehicle) or furious (nobody is repairing it) wears it over their head, and shows it: steam, or a
+// shake. The words are the classes' own labels (WaitingRoom's fuming, furious).
+function mood(t, which) {
+  t.g.classList.toggle('fuming', which === 'fuming');
+  t.g.classList.toggle('furious', which === 'furious');
+  const had = t.g.querySelector('.mood');
+  if (had?.dataset.mood === (which ?? '')) return;
+  had?.remove();
+  if (!which) { delete t.g.dataset.mood; return; }
+  t.g.dataset.mood = which;
+  const text = classLabel(which === 'furious' ? plan.terms.furious : plan.terms.fuming).toUpperCase();
+  const g = mk('g', { class: `mood ${which}`, 'data-mood': which, transform: 'translate(0 -40)' }, t.g.querySelector('.figure'));
+  for (const dx of [-12, 0, 12]) mk('path', { class: 'puff', d: `M${dx} -14q-3 -5 0 -9t0 -9`, style: `animation-delay:${(dx + 12) * 0.05}s` }, g);
+  const w = text.length * 6.6 + 14;
+  mk('rect', { x: -w / 2, y: -9, width: w, height: 16, rx: 8 }, g);
+  const tx = mk('text', { y: 3.5 }, g); tx.textContent = text;
+}
 function syncThings() {
   const want = new Map();
   for (const v of plan.vehicles) want.set(v.id, { kind: `vehicle:${v.kind}:${v.plate}:${v.problem}`, make: () => makeVehicle(v) });
@@ -421,8 +456,9 @@ function syncThings() {
     t.tx = to.x; t.ty = to.y;
   }
   for (const m of plan.mechanics) { const t = things.get(m.id); if (t) { holdTool(t, m.tool ? m.toolKind : null); t.working = !!m.repairs; t.under = !!m.repairs && plan.vehicles.find((v) => v.id === m.repairs)?.lift?.by === m.id; } }
-  for (const v of plan.vehicles) { const t = things.get(v.id); t.lifted = !!v.lift; t.g.querySelector(':scope > title').textContent = describe(v.id); t.g.parentNode.append(t.g); }
-  for (const v of plan.vehicles) sparkles(things.get(v.id), v.brandNew);
+  for (const v of plan.vehicles) { const t = things.get(v.id); t.lifted = !!v.lift && !v.job.readyToGo; t.g.querySelector(':scope > title').textContent = describe(v.id); t.g.parentNode.append(t.g); }
+  for (const v of plan.vehicles) { sparkles(things.get(v.id), v.brandNew); jobSign(things.get(v.id), v); }
+  for (const c of plan.customers) { const t = things.get(c.id); if (t) mood(t, c.mood); }
   for (const id of [...plan.mechanics, ...plan.customers].map((q) => q.id)) { const t = things.get(id); if (t) t.g.querySelector(':scope > title').textContent = describe(id); }
 }
 // What a thing's hover says: every fact about it that holds, in the world's words.
@@ -470,29 +506,43 @@ let drag = null;
 function startDrag(id, t, e) {
   if (e.button !== 0 || drag) return;
   e.preventDefault(); e.stopPropagation();
-  drag = { id, t, pointer: e.pointerId, start: toSvg(e), from: { x: t.x, y: t.y }, moved: false, vehicle: !!plan.vehicles.find((v) => v.id === id) };
+  drag = { id, t, pointer: e.pointerId, start: toSvg(e), from: { x: t.x, y: t.y }, moved: false, vehicle: !!plan.vehicles.find((v) => v.id === id), mechanic: !!plan.mechanics.find((m) => m.id === id) };
   svg.setPointerCapture(e.pointerId);
 }
 svg.addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.pointer) return;
   const at = toSvg(e), dx = at.x - drag.start.x, dy = at.y - drag.start.y;
-  if (!drag.moved && Math.hypot(dx, dy) > 5 && drag.vehicle) { drag.moved = true; drag.t.g.classList.add('dragging'); point(null); }
+  if (!drag.moved && Math.hypot(dx, dy) > 5 && (drag.vehicle || drag.mechanic)) { drag.moved = true; drag.t.g.classList.add('dragging'); point(null); }
   if (!drag.moved) return;
   drag.t.x = drag.from.x + dx; drag.t.y = drag.from.y + dy;
-  const bay = under(e, '[data-bay]')?.dataset.bay ?? null, lot = !bay && under(e, '[data-lot]');
-  for (const el of svg.querySelectorAll('[data-bay]')) el.classList.toggle('drop', el.dataset.bay === bay);
-  svg.querySelector('[data-lot]')?.classList.toggle('drop', !!lot);
+  const spot = target(e);
+  for (const el of svg.querySelectorAll('[data-bay]')) el.classList.toggle('drop', spot.bay !== null && el.dataset.bay === spot.bay);
+  for (const el of svg.querySelectorAll('[data-bench]')) el.classList.toggle('drop', spot.bench !== null && el.dataset.bench === spot.bench);
+  for (const el of svg.querySelectorAll('[data-vehicle]')) el.classList.toggle('drop', spot.vehicle !== null && el.dataset.vehicle === spot.vehicle);
+  svg.querySelector('[data-lot]')?.classList.toggle('drop', spot.lot);
 });
+// Where a drag would drop: a vehicle is dropped in a bay or the lot; a mechanic on a vehicle (its job), a garage's bench (no job) or the lot (gone).
+function target(e) {
+  const none = { bay: null, bench: null, vehicle: null, lot: false };
+  if (!drag) return none;
+  if (drag.vehicle) { const bay = under(e, '[data-bay]')?.dataset.bay ?? null; return { ...none, bay, lot: !bay && !!under(e, '[data-lot]') }; }
+  const vehicle = under(e, '[data-vehicle]')?.dataset.vehicle ?? null;
+  if (vehicle) return { ...none, vehicle };
+  const bench = under(e, '[data-bench]')?.dataset.bench ?? null;
+  return { ...none, bench, lot: !bench && !!under(e, '[data-lot]') };
+}
 async function endDrag(e) {
   if (!drag || e.pointerId !== drag.pointer) return;
-  const { id, t, moved } = drag;
+  const { id, t, moved } = drag, at = e.type === 'pointerup' ? target(e) : null, mechanic = drag.mechanic;
   try { svg.releasePointerCapture(e.pointerId); } catch { /* let go already */ }
   for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
   t.g.classList.remove('dragging');
   drag = null;
   if (!moved) { if (e.type === 'pointerup') Pick.pick(id); return; }
-  const bay = e.type === 'pointerup' ? (under(e, '[data-bay]')?.dataset.bay ?? null) : null, lot = e.type === 'pointerup' && !bay && !!under(e, '[data-lot]');
-  if (bay || lot) { try { await park(id, bay); } catch (err) { console.error(err); say(err.message); } }
+  try {
+    if (mechanic && at && (at.vehicle || at.bench || at.lot)) await putMechanic(id, at.vehicle ? { vehicle: at.vehicle } : at.bench ? { bench: at.bench } : { lot: true });
+    else if (!mechanic && at && (at.bay || at.lot)) await park(id, at.bay);
+  } catch (err) { console.error(err); say(err.message); }
 }
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
@@ -503,6 +553,28 @@ async function park(id, bay) {
   const mine = view.links.filter((l) => l.property === term && l.subject === id);
   const ops = mine.filter((l) => l.stated && l.object !== bay).map((l) => ({ op: 'unstate', subject: id, property: term, object: l.object }));
   if (bay && !mine.some((l) => l.object === bay)) ops.push({ op: 'state', subject: id, property: term, object: bay });
+  if (!ops.length) return;
+  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  await look();
+  tellParent();
+}
+
+// A mechanic dropped on a vehicle is repairing it (and no other vehicle); dropped on a garage's bench they are on no job and work at that garage; dropped
+// in the lot they work at no garage and repair nothing. Each is the world's own facts, stated or taken back (a fact the world only concludes cannot be
+// taken back here: it is said, and nothing changes). The page decides no fact: what follows (who is served, who is furious, a garage closed) is the world's.
+async function putMechanic(id, where) {
+  const T = plan.terms, mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
+  const ops = [];
+  if (where.vehicle) {
+    for (const l of mine(T.repairs)) if (l.object !== where.vehicle) ops.push({ op: 'unstate', subject: id, property: T.repairs, object: l.object });
+    if (!view.links.some((l) => l.property === T.repairs && l.subject === id && l.object === where.vehicle)) ops.push({ op: 'state', subject: id, property: T.repairs, object: where.vehicle });
+  } else {
+    for (const l of mine(T.repairs)) ops.push({ op: 'unstate', subject: id, property: T.repairs, object: l.object });
+    if (where.bench && !view.links.some((l) => l.property === T.worksAt && l.subject === id && l.object === where.bench)) ops.push({ op: 'state', subject: id, property: T.worksAt, object: where.bench });
+    if (where.lot) for (const l of mine(T.worksAt)) ops.push({ op: 'unstate', subject: id, property: T.worksAt, object: l.object });
+  }
   if (!ops.length) return;
   const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
@@ -528,7 +600,7 @@ async function look() {
   const res = await fetch('/api/town', { headers: headers() });
   const next = await res.json();
   if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
-  view = next;
+  view = next; lookedAt = Date.now();
   const p = garagePlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['garage-title']]);
   Card.lookAgain();
   if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
@@ -562,7 +634,12 @@ function anchorOf(id) {
   const g = L?.garages.find((x) => x.id === id);
   if (g) return { x: g.cx, y: 110, r: 30 };
   const tool = plan?.tools.find((x) => x.id === id);
-  if (tool) { const user = things.get(tool.user); if (user) return { x: user.x + 12, y: user.y - HEAD_ABOVE_FEET + 20, r: 6 }; }
+  if (tool) {
+    const user = tool.user && things.get(tool.user);
+    if (user) return { x: user.x + 12, y: user.y - HEAD_ABOVE_FEET + 20, r: 6 };
+    const up = plan.vehicles.find((v) => v.lift?.tool === id), t = up && things.get(up.id);
+    if (t) return { x: t.x, y: t.y - t.lift + 6, r: 10 };
+  }
   return null;
 }
 Links.install(scene);
@@ -601,9 +678,40 @@ function frame(now) {
       if (t.role === 'customer') t.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${(walking ? swing : 38 + Math.sin(now / 900) * 6).toFixed(1)})`);
     }
   }
+  paintJobs();
   Links.paint();
   requestAnimationFrame(frame);
 }
+
+// ------------------------------------------------------------------------------------------------ the job on the world's clock
+// The world's seconds past a vehicle's promise (its derived pastPromise: below zero, still to come), moved on between two looks at the clock's speed while it
+// runs and standing still while it is stopped. A ring over the vehicle counts down to the promise (the arc is the share of the quote still to come) and then,
+// red, counts how late it is. A vehicle the world says is ready to go has none: it comes down off the lift. When the promise is reached the page looks again
+// (a reading, never a write): the world then says the vehicle is overdue, and who is fuming.
+const rings = new Map();
+let lookingAtTheEnd = 0;
+const pastNow = (v) => (v.job.pastPromise == null ? null : v.job.pastPromise + passed(view?.clock, lookedAt));
+function paintJobs() {
+  if (!plan) return;
+  const want = new Set();
+  for (const v of plan.vehicles) {
+    const t = things.get(v.id), past = pastNow(v);
+    if (!t || past === null || v.job.readyToGo) continue;
+    want.add(v.id);
+    let ring = rings.get(v.id);
+    if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown job', data: { job: v.id } }); rings.set(v.id, ring); }
+    const quote = (v.job.quoted ?? 0) * 60, late = past > 0;
+    ring.paint({ x: t.x + 62, y: t.y - t.lift - 124, r: 22, frac: late ? 1 : quote ? -past / quote : 0, late, textInside: true,
+      text: late ? `+${clockText(past)}` : clockText(-past),
+      title: words('garage-job-title', { vehicle: v.label, quoted: v.job.quoted ?? '?', dropped: hhmm(v.job.droppedOff), promised: hhmm(v.job.promisedBy),
+        state: words(late ? 'garage-job-late' : 'garage-job-left', { time: clockText(Math.abs(past)) }) }) });
+    ring.g.dataset.past = String(Math.round(past));
+    if (past > 0 && !v.job.late && performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); }
+  }
+  for (const [id, ring] of rings) if (!want.has(id)) { ring.remove(); rings.delete(id); }
+}
+// A time of the world's as its clock reads it (the clock on the band shows the world's time in UTC, so this does too).
+const hhmm = (iso) => { const d = iso ? new Date(iso) : null; return d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(11, 16) : '?'; };
 
 // For the tests: the plan, where each thing is drawn now, how high a vehicle is lifted, and what is drawn on hover.
 window.garage = {
@@ -612,6 +720,7 @@ window.garage = {
   bayAt: (id) => { const b = L?.bays.get(id); return b ? { x: b.x, w: b.w, cx: b.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
-  park: (id, bay) => park(id, bay),
+  park: (id, bay) => park(id, bay), put: (id, where) => putMechanic(id, where),
+  job: (id) => { const v = plan?.vehicles.find((x) => x.id === id); return v ? { ...v.job, pastNow: pastNow(v), ring: !!rings.get(id) } : null; },
 };
 guard().then(() => requestAnimationFrame(frame));

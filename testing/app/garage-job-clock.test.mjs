@@ -1,0 +1,157 @@
+// Ann's Brakes (towns/anns-brakes.town.json): Rosa's Garage at a quarter to twelve, a brake job of four steps, and the world's own clock (owner,
+// 2026-12-21: "let's extend the story to have each job work like the ferris wheel. Let's put a clock on it, where Ann can start out as being very frustrated,
+// because it was estimated that her repairs were going to take 15 minutes"; then "combine the invoice story with her garage": the invoice wants to be paid,
+// the brakes are not done, and the world's own rules hold the line).
+//
+// Everything here is the world's: when the car was promised (dropped off, plus its quote), how far past that the world's clock is, the work its steps add
+// up to, who is fuming (owns an overdue vehicle) or furious (nobody is repairing it), which step waits on one not done, a test drive ticked too early, an
+// invoice ready to pay and a car ready to go. The Garage reads them from GET /api/town and draws them: a ring that counts down to the promise and then, red,
+// how late it is, a word over the customer, a sign on the car, and the car coming down off the lift. A mechanic is dragged onto a car (its job), the bench
+// (no job) or the lot (clocked out): each a fact of the world.
+// Run: node --test testing/app/garage-job-clock.test.mjs        (ports 43473-43474)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { openPage } from './browser.mjs';
+
+function world() {
+  const hubPath = path.join(tempDir('anns-brakes-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'anns-brakes.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const ask = async (port, engine, method, url, body) => {
+  const r = await fetch(`http://127.0.0.1:${port}${url}`, { method, headers: { 'content-type': 'application/json', ...(engine ? { 'X-ERB-Backend': engine } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`${method} ${url} on ${engine || 'the running engine'}: ${j.error}`);
+  return j;
+};
+const are = (t, c) => t.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
+const value = (t, id, p) => t.values.find((v) => v.individual === id && v.property === p)?.value ?? null;
+const edit = (port, ...ops) => ask(port, null, 'POST', '/api/town/edit', { ops });
+
+test('the world works out the job on its own clock, on every engine: promised by 11:15, thirty minutes late at 11:45, seventy minutes of work, Ann fuming', { timeout: 15 * 60 * 1000 }, async () => {
+  const port = 43473, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
+  try {
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      const t = await ask(port, engine, 'GET', '/api/town');
+      assert.equal(new Date(value(t, 'AnnsCar', 'promisedBy')).toISOString(), '2026-12-21T11:15:00.000Z', `${engine}: dropped off at 11:00, quoted fifteen minutes`);
+      assert.equal(Number(value(t, 'AnnsCar', 'secondsPastPromise')), 1800, `${engine}: the world's clock stands at 11:45`);
+      assert.equal(Number(value(t, 'AnnsCar', 'minutesOfWork')), 70, `${engine}: the work in its four steps`);
+      assert.deepEqual(are(t, 'Overdue'), ['AnnsCar'], engine);
+      assert.deepEqual(are(t, 'Fuming'), ['Ann'], `${engine}: Ann owns an overdue car`);
+      assert.deepEqual(are(t, 'Furious'), [], `${engine}: Rosa is repairing it`);
+      assert.deepEqual(are(t, 'WaitingStep'), ['Invoice', 'TestDrive'], `${engine}: replace pads (not done) comes before both, the invoice by Transitive`);
+      assert.deepEqual(are(t, 'ReadyToPay'), [], engine);
+      assert.deepEqual(are(t, 'ReadyToGo'), [], engine);
+    }
+    // Wound back to 11:05, the promise is ten minutes ahead and nobody is fuming.
+    await edit(port, { op: 'clock', at: '2026-12-21T11:05:00Z' });
+    let t = await ask(port, null, 'GET', '/api/town');
+    assert.equal(Number(value(t, 'AnnsCar', 'secondsPastPromise')), -600);
+    assert.deepEqual(are(t, 'Fuming'), []);
+    await edit(port, { op: 'clock', at: '2026-12-21T11:45:00Z' });
+
+    // The corner cut: the test drive ticked before the pads are done. The world says it was ticked too early and the car is not safe to drive; the invoice
+    // still waits, because Transitive says replacing the pads comes before it.
+    await edit(port, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      t = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(are(t, 'TickedTooEarly'), ['TestDrive'], engine);
+      assert.deepEqual(are(t, 'NotSafeToDrive'), ['AnnsCar'], engine);
+      assert.deepEqual(are(t, 'ReadyToPay'), [], `${engine}: the invoice waits for the pads`);
+    }
+    // Transitive off: the invoice is ready to pay, and the car is still not safe to drive, so it is not ready to go.
+    await edit(port, { op: 'rule', rule: 'transitive', on: false });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      t = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(are(t, 'ReadyToPay'), ['Invoice'], `${engine}: with Transitive off, only the test drive comes before the invoice`);
+      assert.deepEqual(are(t, 'NotSafeToDrive'), ['AnnsCar'], `${engine}: Subproperty alone still says the pads come before the test drive`);
+      assert.deepEqual(are(t, 'ReadyToGo'), [], `${engine}: the car stays up`);
+    }
+    // Done right: Transitive back, the test drive unticked, then the pads and the test drive done. The car is ready to go.
+    await edit(port, { op: 'rule', rule: 'transitive', on: true }, { op: 'unstate', subject: 'TestDrive', property: 'isDone', value: true });
+    await edit(port, { op: 'state', subject: 'ReplacePads', property: 'isDone', value: true });
+    await edit(port, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      t = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(are(t, 'TickedTooEarly'), [], engine);
+      assert.deepEqual(are(t, 'ReadyToPay'), ['Invoice'], engine);
+      assert.deepEqual(are(t, 'ReadyToGo'), ['AnnsCar'], engine);
+    }
+  } finally { app.stop(); }
+});
+
+test('the Garage draws the job: a red ring counting how late, still while the clock is stopped; Ann fuming, then furious when Rosa is dragged off the job; CLOSED when she is dragged out; the car down off the lift when it is ready to go', { timeout: 15 * 60 * 1000 }, async () => {
+  const port = 43474, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: world() } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const job = () => page.run(`window.garage.job('AnnsCar')`);
+  // (a person who is walking is pressed where they stand once they stop: a drag starts where they are)
+  const settled = (id) => page.until(`(() => { const a = window.garage.at(${JSON.stringify(id)}); return a && Math.abs(a.x - a.tx) < 0.5 && Math.abs(a.y - a.ty) < 0.5; })()`, `${id} standing still`);
+  const at = (sel) => page.run(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return null; const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  try {
+    await page.size(1500, 900);
+    await page.until(`window.garage?.plan() && window.garage.job('AnnsCar')?.ring && window.garage.at('AnnsCar')?.lift > 60`, 'the car up on the lift, with its ring');
+    let j = await job();
+    assert.equal(j.late, true, 'late');
+    assert.equal(Math.round(j.pastNow), 1800, 'thirty minutes past the promise');
+    assert.equal(await page.run(`document.querySelector('[data-job="AnnsCar"]').classList.contains('late')`), true, 'the ring is red');
+    assert.match(await page.run(`document.querySelector('[data-job="AnnsCar"] .left').textContent`), /^\+30:00$/);
+    await new Promise((r) => setTimeout(r, 2000));
+    assert.equal(Math.round((await job()).pastNow), 1800, 'the clock is stopped: the ring stands still');
+    assert.equal(await page.run(`document.querySelector('[data-thing="Ann"]').dataset.mood`), 'fuming', 'Ann wears Fuming');
+    assert.equal(await page.run(`document.querySelector('[data-thing="Ann"] .mood text').textContent`), 'FUMING');
+
+    // The clock runs, ten times as fast: the ring counts on.
+    await edit(port, { op: 'clock', running: true, speed: 10 });
+    await page.until(`window.garage.job('AnnsCar').pastNow > 1830`, 'the ring counts on while the clock runs');
+    await edit(port, { op: 'clock', running: false });
+
+    // Rosa dragged off the car onto the bench: nobody repairs it, Ann is furious.
+    await settled('Rosa');
+    const rosa = await at('[data-thing="Rosa"] .head'), bench = await at('[data-bench="RosasGarage"]');
+    await page.drag(rosa[0], rosa[1], bench[0], bench[1]);
+    await page.until(`!window.garage.plan().mechanics.find((m) => m.id === 'Rosa').repairs`, 'Rosa is off the job');
+    await page.until(`document.querySelector('[data-thing="Ann"]').dataset.mood === 'furious'`, 'Ann is furious');
+    assert.ok((await job()).ring, 'the car is still up on the lift, with its ring, with nobody under it');
+    assert.ok((await page.run(`window.garage.at('AnnsCar').lift`)) > 60);
+    // Out to the lot: Rosa works at no garage, and the world says it is closed.
+    await settled('Rosa');
+    const rosa2 = await at('[data-thing="Rosa"] .head'), lot = await at('[data-lot] .drop-zone');
+    await page.drag(rosa2[0], rosa2[1], lot[0], lot[1]);
+    await page.until(`window.garage.plan().garages[0].closed`, 'CLOSED');
+    assert.equal(await page.run(`document.querySelector('.open-sign').dataset.sign`), 'closed');
+    // Back: the bench (she works there again), then the car (on the job). Ann is fuming again, no longer furious.
+    await settled('Rosa');
+    const rosa3 = await at('[data-thing="Rosa"] .head'), bench2 = await at('[data-bench="RosasGarage"]');
+    await page.drag(rosa3[0], rosa3[1], bench2[0], bench2[1]);
+    await page.until(`!window.garage.plan().garages[0].closed`, 'OPEN again');
+    await settled('Rosa');
+    const rosa4 = await at('[data-thing="Rosa"] .head'), car = await at('[data-vehicle="AnnsCar"] .vehicle-body');
+    await page.drag(rosa4[0], rosa4[1], car[0], car[1]);
+    await page.until(`window.garage.plan().mechanics.find((m) => m.id === 'Rosa').repairs === 'AnnsCar'`, 'Rosa is on the job');
+    await page.until(`document.querySelector('[data-thing="Ann"]').dataset.mood === 'fuming'`, 'fuming, not furious');
+
+    // The test drive ticked too early: the car says it is not safe to drive, and stays up.
+    await edit(port, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true }, { op: 'rule', rule: 'transitive', on: false });
+    await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'not-safe'`, 'NOT SAFE TO DRIVE');
+    assert.ok((await page.run(`window.garage.at('AnnsCar').lift`)) > 60, 'and stays up on the lift');
+    // Done right: the car is ready to go, and comes down off the lift; its ring goes.
+    await edit(port, { op: 'rule', rule: 'transitive', on: true }, { op: 'unstate', subject: 'TestDrive', property: 'isDone', value: true });
+    await edit(port, { op: 'state', subject: 'ReplacePads', property: 'isDone', value: true }, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true });
+    await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'ready'`, 'READY TO GO');
+    await page.until(`window.garage.at('AnnsCar').lift < 1 && !window.garage.job('AnnsCar').ring`, 'down off the lift, no ring');
+    // Driven out to the lot: Ann goes with it.
+    await settled('AnnsCar');
+    // (pressed at its back end: the mechanic beside it stands over its middle)
+    const car2 = await page.run(`(() => { const r = document.querySelector('[data-vehicle="AnnsCar"] .vehicle-body').getBoundingClientRect(); return [r.x + r.width * 0.15, r.y + r.height * 0.6]; })()`), lot2 = await at('[data-lot] .drop-zone');
+    await page.drag(car2[0], car2[1], lot2[0], lot2[1]);
+    await page.until(`window.garage.plan().lot.includes('AnnsCar') && !window.garage.plan().customers.find((c) => c.id === 'Ann').bay`, 'the car and Ann in the lot');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

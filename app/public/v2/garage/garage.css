@@ -75,3 +75,38 @@ html.in-frame #message:empty { display: none; }
 .vehicle[data-sparkling] { filter: drop-shadow(0 0 6px rgba(255, 230, 120, .9)); }
 @keyframes spark-twinkle { 0% { opacity: 0; scale: .2; rotate: 0deg; } 35% { opacity: 1; scale: 1.15; rotate: 40deg; } 70% { opacity: .8; scale: .8; rotate: 80deg; } 100% { opacity: 0; scale: .2; rotate: 120deg; } }
 @media (prefers-reduced-motion: reduce) { .vehicle .spark { animation: none; opacity: 1; } }
+
+/* A job on the world's clock (garage.js paintJobs, the shared ring of ../street/scene/countdown.js): green while it counts down to the promise, red and
+   pulsing once the world's clock is past it. */
+.countdown.job { pointer-events: auto; }
+.countdown.job .track { fill: rgb(255 255 255 / 0.92); stroke: #d6dde4; stroke-width: 6; }
+.countdown.job .arc { fill: none; stroke: #2f9a5a; stroke-width: 6; stroke-linecap: round; transform: rotate(-90deg); }
+.countdown.job .left { font: 900 11.5px Figtree, system-ui, sans-serif; fill: #1f6b3e; text-anchor: middle; }
+.countdown.job.late .arc { stroke: #d62a2a; }
+.countdown.job.late .left { fill: #b01818; }
+.countdown.job.late .track { animation: late-pulse 1.2s ease-in-out infinite; }
+@keyframes late-pulse { 0%, 100% { stroke: #f3c4c4; } 50% { stroke: #ff6b6b; } }
+/* What the world concludes of a job, on the vehicle: not safe to drive (red), ready to go (green). */
+.job-sign rect { stroke-width: 2; }
+.job-sign text { font: 900 12px Figtree, system-ui, sans-serif; text-anchor: middle; letter-spacing: 0.5px; }
+.job-sign.not-safe rect { fill: #b01818; stroke: #fff; }
+.job-sign.not-safe text { fill: #fff; }
+.job-sign.ready rect { fill: #2f9a5a; stroke: #fff; }
+.job-sign.ready text { fill: #fff; }
+/* A customer the world concludes is fuming or furious: the word over their head, steam, and a shake when furious. */
+.mood rect { fill: #e0561f; stroke: #fff; stroke-width: 1.5; }
+.mood text { font: 900 9.5px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
+.mood.furious rect { fill: #c01616; }
+.mood .puff { fill: none; stroke: #9aa3ac; stroke-width: 2.2; stroke-linecap: round; opacity: 0; animation: puff 1.4s ease-out infinite; }
+.mood.furious .puff { stroke: #6b7480; animation-duration: 0.8s; }
+@keyframes puff { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-8px); } }
+.person.fuming .ring { stroke: #e0561f; stroke-width: 3; }
+.person.furious .ring { stroke: #c01616; stroke-width: 3.5; }
+.person.furious .figure { animation: furious 0.35s linear infinite; }
+@keyframes furious { 0%, 100% { translate: 0 0; } 25% { translate: -1.2px 0; } 75% { translate: 1.2px 0; } }
+/* A mechanic is dragged too: onto a vehicle (its job), a bench (no job), or the lot (gone). */
+.person.mechanic { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.bench-zone.drop { fill: rgb(75 50 195 / 0.28); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
+.vehicle.drop .vehicle-body { filter: drop-shadow(0 0 8px #4b32c3); }
+@media (prefers-reduced-motion: reduce) { .countdown.job.late .track, .mood .puff, .person.furious .figure { animation: none; } }

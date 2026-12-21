@@ -101,6 +101,12 @@ repair shops and some other workflow based thing". A visualizer is an individual
   cross). `node --test testing/app/workflow-editor.test.mjs`. A visualizer that can only be looked at, with every change sent to a card's form, is not done.
 - **Their pieces are shared, never copied**: the card that opens on a click (`street/scene/card.js`), a person's body (`street/scene/person.js`), the
   links drawn on hover (`street/widgets/links.js`, with `anchorOf` for a scene of its own), the list of what is carried.
+- **A job on the Garage runs on the world's clock** (2026-12-21; owner: "have each job work like the ferris wheel"): the catalog's widget `JobClock`
+  binds a vehicle's quote, drop-off, promise, seconds past the promise, is late, work in its steps, and the classes Not safe to drive and Ready to go; the
+  Garage draws a ring over the car (green to the promise, then red counting how late: the shared `street/scene/countdown.js`, the Fair's ring too), a sign
+  on the car, and brings a car that is ready to go down off the lift. `Hoist` `raisedOn` (`isOnLift`) holds a car up with nobody under it; `WaitingRoom`
+  `fuming`/`furious` puts the word over a customer. A mechanic is dragged onto a car (its job), the workbench (no job) or the lot (clocked out), each the
+  world's facts. The world is Ann's Brakes (`towns/anns-brakes.town.json`). `node --test testing/app/garage-job-clock.test.mjs`.
 - **Every gear is one picks box** (2026-12-21; owner: "the advanced version of the settings page has both the settings AND the rules ... just one nice
   blue button"): the street's gear (its Ontology half) and the world bar's on every other visualizer and beside every view (`graph.js`, `?frame=bar` and
   `?frame=graph`) draw `app/public/v2/picks-box.js` (`PicksBox.make`, over `TownTools.picks`; looks `picks-box.css`): the kinds of thing, the kinds of fact,
