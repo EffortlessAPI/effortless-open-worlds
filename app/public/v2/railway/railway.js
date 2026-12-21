@@ -666,7 +666,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hi
 function linkStations(e, a, b) {
   const kinds = betweenStations();
   if (kinds.length <= 1 && (!kinds.length || kinds[0].id === plan.terms.track)) return lay(a, b);
-  openMenu(e, words('link-menu-title', { s: labelOf(a), o: labelOf(b) }), kinds.map((k) => ({ html: factHtml(a, k, b), ops: k.id === plan.terms.track && view.links.some((l) => l.property === k.id && ((l.subject === a && l.object === b) || (l.subject === b && l.object === a))) ? [] : [{ op: 'state', subject: a, property: k.id, object: b }] })));
+  // (a fact of the kind that is stated this way already is offered to be taken back: the same gesture undoes what it said)
+  const said = (k) => view.links.some((l) => l.subject === a && l.property === k.id && l.object === b && l.stated);
+  openMenu(e, words('link-menu-title', { s: labelOf(a), o: labelOf(b) }), kinds.map((k) => (said(k)
+    ? { html: esc(words('railway-take-back', { fact: '\u0000' })).replace('\u0000', factHtml(a, k, b)), ops: [{ op: 'unstate', subject: a, property: k.id, object: b }] }
+    : { html: factHtml(a, k, b), ops: [{ op: 'state', subject: a, property: k.id, object: b }] })));
 }
 // New track out of a station onto open ground: who is at its far end (somebody who could join, wearing their portrait, or a new name), brought in and
 // joined to the station by the track, in one change. Whether the far end is a station is the world's to say (Domain and range).

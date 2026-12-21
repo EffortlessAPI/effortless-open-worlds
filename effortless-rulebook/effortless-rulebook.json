@@ -5522,6 +5522,7 @@
       {"TownTextId": "railway-new-station", "Text": "New track from {station} to:", "Name": "railway-new-station"},
       {"TownTextId": "railway-put-train", "Text": "Let go on a station to put {train} there", "Name": "railway-put-train"},
       {"TownTextId": "railway-drop-thing", "Text": "Let go on a station to join {name} to it", "Name": "railway-drop-thing"},
+      {"TownTextId": "railway-take-back", "Text": "Take back: {fact}", "Name": "railway-take-back"},
       {"TownTextId": "railway-open-card", "Text": "Open the card of {name}", "Name": "railway-open-card"},
       {"TownTextId": "railway-concluded", "Text": "concluded by {rules}", "Name": "railway-concluded"},
       {"TownTextId": "fair-title", "Text": "Fair", "Name": "fair-title"},

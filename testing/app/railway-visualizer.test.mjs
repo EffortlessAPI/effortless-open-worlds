@@ -392,6 +392,10 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.equal(after.totals.CountOfContradictions, 1, 'the notice clashes with what the world concluded');
     assert.deepEqual(await plan('p.stations.filter((s) => s.kind === "terminus").map((s) => s.id).sort()'), ['HollowEnd', 'Millbrook'], 'Pinecrest is the end of a line no longer');
     assert.deepEqual(await page.run('["Millbrook", "Ashford", "HollowEnd"].map((s) => window.railway.stationAt(s))'), [M1, A1, H1], 'nothing moved');
+    // The same drag takes the notice back: the world consistent again.
+    await drag('.station[data-station="Millbrook"] .board', '.station[data-station="HollowEnd"] .board');
+    await choose('Take back: Millbrook is cut off from Hollow End');
+    assert.equal((await day.api('GET', '/api/town')).totals.CountOfContradictions, 0, 'the notice taken back on the picture');
     await page.hover(5, 895);
     fs.mkdirSync(SHOTS, { recursive: true });
     await page.shot(path.join(SHOTS, 'railway-day-one.png'), { width: 1500, height: 900 });
