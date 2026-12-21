@@ -212,7 +212,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { RailStation: roles({ station: 'Halt', junction: 'Fork', terminus: 'End' }), RailTrack: roles({ track: 'rail' }), Reach: roles({ reaches: 'gets' }),
-    RailTrain: roles({ train: 'Car', express: 'Fast', freight: 'Goods', at: 'standsAt', heads: 'goesTo', gets: 'arrives', departs: 'leaves' }), Signalling: roles({ box: 'Hut', runs: 'runs' }) };
+    RailTrain: roles({ train: 'Car', express: 'Fast', freight: 'Goods', at: 'standsAt', heads: 'goesTo', gets: 'arrives', departs: 'leaves', left: 'gone', wait: 'mins' }), Signalling: roles({ box: 'Hut', runs: 'runs' }) };
   const plan = railwayPlan(view, bindings);
   assert.deepEqual(plan.stations.map((s) => [s.id, s.kind, s.stated]), [['A', 'station', true], ['B', 'station', false], ['C', 'terminus', false]]);
   assert.deepEqual(plan.tracks.map((t) => [t.key, t.oneWay]), [['A|B', true], ['B|C', false]], 'a piece of track once; one way when only one way holds');
@@ -241,7 +241,7 @@ test('a train visits every station the world says it can get to, on the way to w
   };
   const roles = (r) => ({ roles: r });
   const bindings = { RailStation: roles({ station: 'Halt', junction: 'Fork', terminus: 'End' }), RailTrack: roles({ track: 'rail' }), Reach: roles({ reaches: 'gets' }),
-    RailTrain: roles({ train: 'Car', express: 'Fast', freight: 'Goods', at: 'standsAt', heads: 'goesTo', gets: 'arrives', departs: 'leaves' }), Signalling: roles({ box: 'Hut', runs: 'runs' }) };
+    RailTrain: roles({ train: 'Car', express: 'Fast', freight: 'Goods', at: 'standsAt', heads: 'goesTo', gets: 'arrives', departs: 'leaves', left: 'gone', wait: 'mins' }), Signalling: roles({ box: 'Hut', runs: 'runs' }) };
   assert.deepEqual(railwayPlan(view, bindings).trains[0].route, ['A', 'B', 'D', 'B', 'C'], 'up the branch to D and back, then on to C');
   // A station the world does not say it can get to is not visited: the train goes straight there.
   const fewer = { ...view, links: view.links.filter((l) => !(l.property === 'arrives' && l.object === 'D')) };
@@ -290,7 +290,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.deepEqual(await plan('p.stations.map((s) => [s.id, s.kind])'), [['Millbrook', 'terminus'], ['HollowEnd', 'terminus']], 'a station with track to one station at most is a terminus');
     assert.equal(await page.run('document.querySelectorAll(".track[data-one-way=yes]").length'), 1);
     assert.deepEqual(await plan('p.carried.map((c) => c.id)'), ['ValleyFlyer', 'OldBess'], 'an express and a freight train are no trains while Subclass is off');
-    assert.ok(await page.run('document.querySelector(".bridge[data-track=\'Millbrook|HollowEnd\']")'), 'the stretch crosses the river on a bridge');
+    assert.ok(await page.run('[...document.querySelectorAll(".bridge")].some((b) => b.dataset.track.split("|").sort().join() === "HollowEnd,Millbrook")'), 'the stretch crosses the river on a bridge');
 
     await edit({ op: 'rule', rule: 'symmetric', on: true }, { op: 'rule', rule: 'subclass', on: true });
     await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 0 && document.querySelectorAll(".train").length === 2', 'both ways, and two trains');
@@ -347,7 +347,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.deepEqual(M1, M0, 'Millbrook stays where it was');
     assert.ok(M1.x < A1.x && A1.x < H1.x && A1.y === M1.y && H1.y === M1.y, 'Ashford between Millbrook and Hollow End, on the line');
     assert.ok(H1.x > H0.x, 'Hollow End one column along');
-    assert.ok(await page.run('document.querySelector(".bridge[data-track=\'Ashford|HollowEnd\']")'), 'the river kept beside Hollow End: the bridge is between Ashford and Hollow End');
+    assert.ok(await page.run('[...document.querySelectorAll(".bridge")].some((b) => b.dataset.track.split("|").sort().join() === "Ashford,HollowEnd")'), 'the river kept beside Hollow End: the bridge is between Ashford and Hollow End');
     assert.equal(await plan('p.trains.find((t) => t.id === "ValleyFlyer").canGet'), false, 'reach does not carry over Ashford yet');
     await edit({ op: 'rule', rule: 'transitive', on: true });
     await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'by Transitive');
@@ -358,7 +358,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await choose('Pinecrest');
     await page.until('window.railway.plan().stations.find((s) => s.id === "Ashford")?.kind === "junction"', 'Ashford a junction, concluded from its three pieces of track');
     assert.deepEqual(await page.run('["Millbrook", "Ashford", "HollowEnd"].map((s) => window.railway.stationAt(s))'), [M1, A1, H1], 'the branch moved nothing');
-    assert.ok(await page.run('document.querySelector(".bridge[data-track=\'Ashford|HollowEnd\']")'), 'and the bridge stays where it was');
+    assert.ok(await page.run('[...document.querySelectorAll(".bridge")].some((b) => b.dataset.track.split("|").sort().join() === "Ashford,HollowEnd")'), 'and the bridge stays where it was');
     await drag('.train[data-train="OldBess"] .loco', '.station[data-station="Pinecrest"] .board');
     await page.until('window.railway.trainAt("OldBess")?.runs', 'Old Bess runs: a train with no departure goes when it can');
     now = await day.api('GET', '/api/town');

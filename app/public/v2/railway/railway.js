@@ -70,7 +70,8 @@ function layout() {
   kept = place;
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col)), rows = Math.max(0, ...Object.values(place).map((p) => p.row));
   const W = Math.max(1120, X0 + cols * COL + 300);
-  const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + place[s.id].col * COL, y: BASE - place[s.id].row * ROW }]));
+  // (a station up in the hills stands half a column along from the one below it, so the track down to that one never runs through a station)
+  const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + (place[s.id].col + (place[s.id].row ? 0.5 : 0)) * COL, y: BASE - place[s.id].row * ROW }]));
   // The river runs down from the hills across the line, between two columns (riverOf: drawn first where no branch crosses it, as near the middle as can be;
   // then kept beside the station it was drawn beside, so the line grows without the river moving under it).
   const river0 = riverOf(plan, place, keptRiver);
