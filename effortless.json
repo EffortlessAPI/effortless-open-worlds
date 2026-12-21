@@ -47,9 +47,9 @@
       "IsSSoTTranspiler": false,
       "Name": "ontologytoowl",
       "RelativePath": "/ontology",
-      "CommandLine": "http://127.0.0.1:4242/oss-ontology-rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
+      "CommandLine": "-exec ../tools/ontology-to-owl.py",
       "IsDisabled": false,
-      "Description": "Write the ontology as real OWL 2 in Turtle (ontology/effortless-rulebook.ttl): classes, properties with their axioms, individuals, the facts in effect and the links to outside vocabularies, from the hub compile-rulebook just baked. orchestration/ontology_owl.py is the one writer; tools/publish-namespace.py puts the same file where the ontology's namespace IRI answers. The folder is not named owl: the conformance harness takes a step's folder name for the substrate to grade, and owl is the open-source substrate."
+      "Description": "Write the ontology as real OWL 2 in Turtle (ontology/effortless-rulebook.ttl): classes, properties with their axioms, individuals, the facts in effect and the links to outside vocabularies, from the hub compile-rulebook just baked. app/platform/orchestration/ontology_owl.py is the one writer (tools/ontology-to-owl.py calls it); tools/publish-namespace.py puts the same file where the ontology's namespace IRI answers. The folder is not named owl: the conformance harness takes a step's folder name for the substrate to grade, and owl is the open-source substrate."
     },
     {
       "IsSSoTTranspiler": false,
@@ -57,7 +57,7 @@
       "RelativePath": "/town-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.20.1810",
+      "LastVersionUsed": "v2026.12.20.2127",
       "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-20-1810-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
@@ -253,9 +253,9 @@
       "IsSSoTTranspiler": false,
       "Name": "concept-rulebook",
       "RelativePath": "/concept-rulebook",
-      "CommandLine": "-exec ../../../scripts/extract-concept-rulebook.py",
+      "CommandLine": "-exec ../tools/extract-concept-rulebook.py",
       "IsDisabled": false,
-      "Description": "Write the concept rulebook: the same ontology as ordinary tables (individuals, a table per class, a table or a column per property, ERBTables and ERBFields), from the hub compile-rulebook just baked. orchestration/ontology_form.py is the mapping; the script is committed executable and takes no arguments. The app's Save writes the same file from the live rows."
+      "Description": "Write the concept rulebook: the same ontology as ordinary tables (individuals, a table per class, a table or a column per property, ERBTables and ERBFields), from the hub compile-rulebook just baked. app/platform/orchestration/ontology_form.py is the mapping; tools/extract-concept-rulebook.py is committed executable and takes no arguments. The app's Save writes the same file from the live rows."
     },
     {
       "IsSSoTTranspiler": false,
@@ -301,9 +301,9 @@
       "IsSSoTTranspiler": false,
       "Name": "init-db",
       "RelativePath": "/postgres-bootstrap",
-      "CommandLine": "-exec ../../../scripts/reset-project-db.py",
+      "CommandLine": "-exec ../tools/reset-db.py",
       "IsDisabled": false,
-      "Description": "Load the generated SQL into the project database. Last on purpose: the CLI regenerates reset-rulebook-db.sh without its executable bit (cr-20-02), so this -exec step fails on most builds; scripts/erb_project.py --reset-db runs it with bash."
+      "Description": "Load the generated SQL into the project database: tools/reset-db.py drops and creates erb_<folder> (or resets DATABASE_URL in place), keeping the tables keepAcrossDatabaseReset names, and runs reset-rulebook-db.sh with bash (the CLI regenerates it without its executable bit)."
     }
   ],
   "ShowHidden": false,

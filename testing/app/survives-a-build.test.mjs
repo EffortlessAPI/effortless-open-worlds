@@ -44,7 +44,7 @@ test('the TypeScript engine takes in sources a build wrote again under it', { ti
   const hub = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json'), hub);
   const ws = new Workspace(hub);
-  const engine = createEngines({ ws, projectDir: dir, repoRoot: path.resolve(PROJECT, '../..'), databaseUrl: 'postgresql://postgres@localhost:5432/erb_no_such_database', engineRows: () => [{ EngineId: 'typescript', SortOrder: 1, IsDefault: true }] }).get('typescript');
+  const engine = createEngines({ ws, projectDir: dir, databaseUrl: 'postgresql://postgres@localhost:5432/erb_no_such_database', engineRows: () => [{ EngineId: 'typescript', SortOrder: 1, IsDefault: true }] }).get('typescript');
   const before = await engine.read('Graphs', ['GraphId', 'CountOfStatedFacts']);
   assert.equal(before.length, 1);
   // A build: the same sources written again, saying one thing more. The rows change too, so the engine is asked again.

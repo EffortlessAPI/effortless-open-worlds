@@ -17,7 +17,8 @@ import { execFileSync } from 'node:child_process';
 import { PROJECT, startApp, committedHub, committedTown, tempDir } from '../her-app/lib.mjs';
 
 const PORT = 43292;
-const REPO = path.resolve(PROJECT, '../..');
+const OWL = path.join(PROJECT, 'app/platform/orchestration/ontology_owl.py');
+const exportOwl = (hub, out) => execFileSync('python3', [OWL, 'export', hub, out], { env: { ...process.env, ONTOLOGY_FORM_TEMPLATE: hub } });
 const turtleOf = async (app, query = '') => {
   const res = await fetch(`http://127.0.0.1:${PORT}/api/owl/ontology.ttl${query}`);
   if (!res.ok) throw new Error(`GET /api/owl/ontology.ttl${query}: ${(await res.json()).error}`);
@@ -40,7 +41,7 @@ test('the download is the platform tool\'s own writing of the rows, every term i
     // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
     const dir = tempDir('towns-owl-');
     const out = path.join(dir, 'file.ttl');
-    execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
+    exportOwl(committedHub(), out);
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.
     assert.doesNotMatch(text, /chatgpt\.site|@prefix explainer:/);
@@ -169,18 +170,10 @@ test('a file that says what this ontology cannot hold is refused whole, in words
 test('the build\'s ontology/ file and the published namespace are the export of the committed rulebook', () => {
   const dir = tempDir('towns-owl-');
   const out = path.join(dir, 'file.ttl');
-  execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
+  exportOwl(committedHub(), out);
   const expected = fs.readFileSync(out, 'utf8');
-  assert.equal(fs.readFileSync(path.join(PROJECT, 'ontology/effortless-rulebook.ttl'), 'utf8'), expected, 'run effortless build (the ontologytoowl step)');
-  // A step's folder is not named after a conformance substrate: the harness would grade that substrate against this project.
-  const steps = JSON.parse(fs.readFileSync(path.join(PROJECT, 'effortless.json'), 'utf8')).ProjectTranspilers;
-  const substrates = new Set(fs.readdirSync(path.join(REPO, 'execution-substrates')));
-  const graded = new Set(['effortless-typescript', 'effortless-python', 'effortless-xlsx', 'effortless-owl']);   // the four this project builds to be graded (and postgres-bootstrap, by alias)
-  for (const step of steps) {
-    const folder = step.RelativePath.split('/').filter(Boolean).pop();
-    assert.ok(!substrates.has(folder) || graded.has(folder), `the step ${step.Name} writes into ${step.RelativePath}: a folder named after the conformance substrate ${folder}`);
-  }
-  assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/towns/towns.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
+  assert.equal(fs.readFileSync(path.join(PROJECT, 'ontology/effortless-rulebook.ttl'), 'utf8'), expected, 'run tools/build.sh (the ontologytoowl step)');
+  assert.equal(fs.readFileSync(path.join(PROJECT, 'docs/ns/towns/towns.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
 });
 
 // A published site's Python starts with no rdflib. The export reads its own Turtle to give the file its version
@@ -198,7 +191,7 @@ test('the OWL download works on a Python that has no rdflib of its own, before a
   fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nexec "${real}" -S "$@"\n`, { mode: 0o755 });   // -S: no site-packages
   assert.throws(() => execFileSync(path.join(bin, 'python3'), ['-c', 'import rdflib'], { stdio: 'ignore', env: { ...process.env, PYTHONPATH: '' } }),
     'this Python still finds rdflib without site-packages: the test proves nothing here');
-  const app = await startApp({ port: PORT, engine: 'typescript', env: { PATH: `${bin}${path.delimiter}${process.env.PATH}`, PYTHONPATH: '', LIVE_USE_OWN_COPY: '1' } });
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { PATH: `${bin}${path.delimiter}${process.env.PATH}`, PYTHONPATH: '' } });
   try {
     const { text, disposition } = await turtleOf(app);
     assert.match(text, /a owl:Ontology/);

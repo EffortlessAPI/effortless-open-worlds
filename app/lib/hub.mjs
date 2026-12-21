@@ -19,7 +19,7 @@ export const DATABASE_TABLES = new Set(['RulebookVersions', 'RulebookEdits', 'Ap
 const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
 // A rulebook as the text of its file: standard JSON with single-line leaves (one field or one
-// row per line), written by the platform's one layout, scripts/rulebook_layout.py, the same
+// row per line), written by the platform's one layout, app/platform/scripts/rulebook_layout.py, the same
 // text the generated rulebook editor's Save writes. Both of this app's rulebook files go through it.
 //
 // The document is handed over as a file and the call has a time limit. Save runs this inside the
@@ -27,11 +27,11 @@ const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 // piped to the script's stdin, twice the script sat waiting for the end of a megabyte that never
 // arrived, and the whole app stopped answering for good. Now the worst case is a Save that
 // fails and says so. (RULEBOOK_LAYOUT_SCRIPT and RULEBOOK_LAYOUT_LIMIT_MS are for the test of that.)
-const LAYOUT = process.env.RULEBOOK_LAYOUT_SCRIPT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../scripts/rulebook_layout.py');
+const LAYOUT = process.env.RULEBOOK_LAYOUT_SCRIPT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/scripts/rulebook_layout.py');
 const LAYOUT_LIMIT_MS = Number(process.env.RULEBOOK_LAYOUT_LIMIT_MS || 30000);
 export function layOut(doc) {
-  // A published stage has neither python3 nor the monorepo's scripts/ folder: the same layout is
-  // written here (layOutInNode), and a test holds it byte for byte to the script's.
+  // Where there is no python3 (a published stage) the same layout is written here (layOutInNode, on ENOENT below),
+  // and a test holds it byte for byte to the script's.
   if (!fs.existsSync(LAYOUT)) return layOutInNode(doc);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rulebook-layout-'));
   const file = path.join(dir, 'rulebook.json');

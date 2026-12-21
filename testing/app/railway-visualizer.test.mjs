@@ -71,10 +71,20 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     assert.ok(await page.run('[...document.querySelectorAll("#carried-kinds .carried-kind")].some((d) => d.dataset.kind === "napsAt")'), 'and so is napping');
     // Both trains can get where they head, so both run along the track.
     await page.until('window.railway.trainAt("ValleyFlyer")?.runs && window.railway.trainAt("OldBess")?.runs', 'both trains running');
-    assert.deepEqual(await page.run('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").route'), ['Millbrook', 'Ashford', 'Riverside', 'Stonebridge', 'HollowEnd']);
+    // Each calls at every station the world says it can get to on its way, by the shortest walk: up the branch and back where one is on the way.
+    const routes = await page.run('Object.fromEntries(window.railway.plan().trains.map((t) => [t.id, t.route]))');
+    assert.deepEqual(routes.ValleyFlyer, ['Millbrook', 'Ashford', 'Riverside', 'Pinecrest', 'Riverside', 'Stonebridge', 'HollowEnd']);
+    assert.deepEqual(routes.OldBess, ['Stonebridge', 'HollowEnd', 'Stonebridge', 'Riverside', 'Ashford', 'Millbrook', 'Ashford', 'Riverside', 'Pinecrest']);
+    for (const t of ['ValleyFlyer', 'OldBess']) {
+      const gets = town.links.filter((l) => l.subject === t && l.property === 'canGetTo').map((l) => l.object).sort();
+      assert.deepEqual([...new Set(routes[t].filter((s) => s !== routes[t][0]))].sort(), gets.filter((g) => g !== routes[t][0]), `${t} calls at every station it can get to`);
+    }
+    // The Valley Flyer runs the walk in legs, turning round at Pinecrest's buffers: two legs there and two back.
+    assert.equal((await page.run('window.railway.trainAt("ValleyFlyer")')).legs, 4);
     const flyer = await page.run('window.railway.trainAt("ValleyFlyer")');
     await page.until(`window.railway.trainAt("ValleyFlyer").s > ${flyer.s + 20}`, 'the Valley Flyer on its way');
     assert.match(await page.run('document.querySelector(".train-tag:not(.cannot) .tag-where").textContent'), /^to /);
+    await page.until('window.railway.trainAt("ValleyFlyer").leg === 1', 'the Valley Flyer up the branch to Pinecrest and turned round');
 
     // A click on Millbrook picks it: every station the world says it can reach lights up.
     const mill = await page.run(box('.station[data-station="Millbrook"] .board'));
@@ -216,4 +226,24 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   const split = railwayPlan({ ...view, links: view.links.filter((l) => l.property !== 'rail' || l.subject === 'A') }, bindings);
   assert.deepEqual(mapOf(split, place), place);
   assert.throws(() => railwayPlan(view, { ...bindings, Reach: roles({}) }), /role reaches of the widget Reach/);
+});
+
+test('a train visits every station the world says it can get to, on the way to where it heads, by the shortest walk over the track', () => {
+  // A Y: A - B - C, and a branch B - D. The train stands at A and heads to C; the world says it can get to B, C and D.
+  const stations = ['A', 'B', 'C', 'D'];
+  const view = {
+    individuals: [...stations, 'T'].map((id) => ({ id, label: id })),
+    isA: [...stations.map((id) => ({ individual: id, class: 'Halt', stated: true })), { individual: 'T', class: 'Car', stated: true }],
+    links: [['A', 'B'], ['B', 'C'], ['B', 'D']].flatMap(([a, b]) => [{ subject: a, property: 'rail', object: b, stated: true }, { subject: b, property: 'rail', object: a, stated: false, rules: ['symmetric'] }])
+      .concat([{ subject: 'T', property: 'standsAt', object: 'A', stated: true }, { subject: 'T', property: 'goesTo', object: 'C', stated: true }],
+        ['B', 'C', 'D'].map((o) => ({ subject: 'T', property: 'arrives', object: o, stated: false, rules: ['chain'] }))),
+    values: [],
+  };
+  const roles = (r) => ({ roles: r });
+  const bindings = { RailStation: roles({ station: 'Halt', junction: 'Fork', terminus: 'End' }), RailTrack: roles({ track: 'rail' }), Reach: roles({ reaches: 'gets' }),
+    RailTrain: roles({ train: 'Car', express: 'Fast', freight: 'Goods', at: 'standsAt', heads: 'goesTo', gets: 'arrives', departs: 'leaves' }), Signalling: roles({ box: 'Hut', runs: 'runs' }) };
+  assert.deepEqual(railwayPlan(view, bindings).trains[0].route, ['A', 'B', 'D', 'B', 'C'], 'up the branch to D and back, then on to C');
+  // A station the world does not say it can get to is not visited: the train goes straight there.
+  const fewer = { ...view, links: view.links.filter((l) => !(l.property === 'arrives' && l.object === 'D')) };
+  assert.deepEqual(railwayPlan(fewer, bindings).trains[0].route, ['A', 'B', 'C']);
 });

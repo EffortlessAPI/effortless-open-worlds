@@ -62,8 +62,8 @@ everything else from those rows:
 The app holds no rule of its own on any engine. A fact such as "Donny attends Bremen
 Elementary" is a row, so ticking it is a data change: the TypeScript engine calls the same
 compiled SDK again with the new rows. OWL goes through
-[`orchestration/live_substrates.py`](../../../orchestration/live_substrates.py), a platform
-tool that runs a substrate on live rows and compares substrates' answers with
+[`live_substrates.py`](../app/platform/orchestration/live_substrates.py), which
+runs a substrate on live rows and compares substrates' answers with
 `test-orchestrator.compare_values`. It works for any project that builds those substrates.
 
 A request names its engine with the `X-ERB-Backend` header (`postgres`, `typescript`,

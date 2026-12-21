@@ -35,10 +35,8 @@ RUN python3 -m venv /opt/southpark-python \
     && /opt/southpark-python/bin/python3 -c 'import rdflib, pyoxigraph, pyshacl, owlrl'
 ENV PATH=/opt/southpark-python/bin:$PATH
 
-# The project at its own path in the repository, with no repository around it: the app looks for the platform's Python
-# two folders up (orchestration/live_substrates.py, orchestration/ontology_form.py, scripts/rulebook_layout.py), finds
-# none, and takes its own copies in app/platform/ (engines.mjs liveRoot, concepts.mjs) and its own layout (hub.mjs
-# layOutInNode). A published stage has the same shape.
+# The project at a path of its own. The app runs its own Python (app/platform/: engines.mjs, concepts.mjs, hub.mjs) and
+# reads nothing outside the repository. A published stage has the same shape.
 ENV SOUTHPARK_PROJECT=/srv/site/rulebook-examples/talismans-southpark-ontology
 RUN mkdir -p "$SOUTHPARK_PROJECT" /var/lib/southpark && chown -R node:node /srv/site /var/lib/southpark
 USER node
@@ -86,8 +84,6 @@ RUN set -e; \
              explainer/rulebook-explainer-dag/explainer-dag.js; do \
       test -f "$f" || { echo "ERROR: $f is not in the image: build the project (effortless build) before building this image" >&2; exit 1; }; \
     done; \
-    test ! -e ../../orchestration || { echo "ERROR: /srv/site/orchestration exists: the app would take it for the repository" >&2; exit 1; }; \
-    test ! -e ../../scripts || { echo "ERROR: /srv/site/scripts exists: the app would take it for the repository" >&2; exit 1; }; \
     if find . -name '.env*' -not -path './app/node_modules/*' | grep -q .; then echo "ERROR: a .env file is in the image" >&2; exit 1; fi; \
     for d in effortless-typescript town-tables/effortless-typescript; do \
       node -e "import(process.argv[1]).then((m) => { if (typeof m.evaluate !== 'function') { console.error('ERROR: ' + process.argv[1] + ' has no evaluate()'); process.exit(1); } })" "$PWD/$d/dist/erb_sdk.js"; \

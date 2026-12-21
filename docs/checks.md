@@ -13,8 +13,7 @@ this app; it went when the town became this project's own ([Where it came from](
 |---|---|---|
 | [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) | **HermiT against the rulebook.** The live ontology written as OWL and read by HermiT, held against what each engine concluded, over random towns with every rule and axioms the seed does not have; and three cases made on purpose: a contradiction, a symmetric and transitive property (self links), and a file outside OWL 2 DL. | 6 of 6; the numbers are under [Checked against HermiT](ontologists.md#checked-against-hermit) |
 | [`testing/app/rounds.test.mjs`](../testing/app/rounds.test.mjs) | The reasoning beyond what her page wires, on each engine: a rule reading another rule's conclusion (an inverse of what the symmetric rule concluded), an ancestor five parents away, and a wiring that needs seven rounds, which is counted and said. | 9 of 9 |
-| [`testing/app/owl.test.mjs`](../testing/app/owl.test.mjs) | The ontology as OWL, out of the app and back in: the download is the platform tool's writing of the live rows, a downloaded file imports as no change, an edited one as the matching change to review, and a file the model cannot hold is refused whole. | 5 of 5 |
-| [`scripts/tests/test_ontology_owl.py`](../../../scripts/tests/test_ontology_owl.py), [`test_owl_reasoner.py`](../../../scripts/tests/test_owl_reasoner.py) | The platform's side: each line of the OWL mapping, each refusal, the round trip, and how a rulebook is held to HermiT. | 23 of 23, 10 of 10 |
+| [`testing/app/owl.test.mjs`](../testing/app/owl.test.mjs) | The ontology as OWL, out of the app and back in: the download is the writer's output for the live rows, a downloaded file imports as no change, an edited one as the matching change to review, and a file the model cannot hold is refused whole. | 5 of 5 |
 | [`testing/tables/town-tables.test.mjs`](../testing/tables/town-tables.test.mjs) | The town as tables, which the platform writes from the stored rulebook: on the committed town and on every built-in town, with every rule on, the rules as stored and each rule off, the tables conclude what the stored rulebook's own engine concludes and count the same; an OWL 2 RL reasoner concludes the same and the tables written back as OWL are the same ontology; and who is of each class the rulebook defines is what HermiT concludes from the definitions, at every setting. | 5 of 5 |
 | [`testing/app/app.test.mjs`](../testing/app/app.test.mjs) | Editing, on each engine: a new property wired to the Symmetric rule by adding a row, a new name that finds its portrait, new wording, Save, Discard, and the engines still agreeing afterwards. Also the candidate generator against the rulebook's stored rows, the Excel round trip, and Make v1's refusal to overwrite a file someone else changed. | 15 of 15 |
 | [`testing/app/open-world.test.mjs`](../testing/app/open-world.test.mjs) | Open world on each engine: a stated fact is TRUE, a fact nothing states or concludes is blank (not known, never FALSE), a rule's conclusion is TRUE, and switching a fact off leaves it not known. | 4 of 4 |
@@ -22,13 +21,12 @@ this app; it went when the town became this project's own ([Where it came from](
 | [`testing/app/editors.test.mjs`](../testing/app/editors.test.mjs) | The rulebook editors from the app's side: an editor is started from its link (and one that does not start says why), and a file an editor saved is taken in (the rulebook file as version 1, the concept rulebook as the next version) without the app writing a file, and never over something it would lose. | 8 of 8 |
 | [`testing/app/versions.test.mjs`](../testing/app/versions.test.mjs) | The versions: Save writes none of the three files and keeps the version in the app's database; Switch and Reset work from there; a database loaded again has only version 1; Make v1 writes the three files as the new version 1. | 8 of 8 |
 | [`testing/app/readme.test.mjs`](../testing/app/readme.test.mjs) | The README and these pages against the rulebook: every count they state that the rulebook can answer, and every file they link to. | 8 of 8 |
-| [`scripts/tests/test_live_substrates.py`](../../../scripts/tests/test_live_substrates.py) | The platform tool: TypeScript and OWL follow a change to the live rows, agree on every computed value, and a wrong value is named. | 8 of 8 |
+| [`testing/app/standalone.test.mjs`](../testing/app/standalone.test.mjs) | This repository stands alone: every build step stays inside it, no source file reaches above it, every link of these pages is inside it, and the build's own scripts on a copy with nothing around it write what is committed. | 4 of 4 |
 
 ```bash
 node --test --test-concurrency=1 testing/app/          # every app test, one file at a time (about 25 minutes)
 node --test testing/app/owl-reasoner.test.mjs          # HermiT against the rulebook (needs Docker and obolibrary/robot)
-python3 ../../scripts/tests/test_ontology_owl.py && python3 ../../scripts/tests/test_owl_reasoner.py
-python3 ../../scripts/tests/test_live_substrates.py
+node --test testing/app/standalone.test.mjs           # nothing outside this repository is read
 ```
 
 The app tests run their own server on their own database
@@ -50,8 +48,9 @@ Two levels, one rule for when two values are equal (`test-orchestrator.compare_v
   against the OWL generator in the root rulebook (`cr-27-04`: a sum with a blank operand and
   a lookup through an empty link come out blank in the generated OWL rules; the formulas
   here were rewritten to avoid both).
-- **The repo's harness.** `python3 ../../scripts/run-conformance.py effortless-open-worlds --reset-db --skip-build`
-  grades each built substrate against the answer keys baked into the rulebook. For the OWL substrate it also asks
+- **The Effortless conformance harness** (in [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
+  which grades many rulebooks on every target) graded each built substrate against the answer keys baked into
+  the rulebook. For the OWL substrate it also asked
   HermiT (through ROBOT, in Docker) whether the generated file is OWL 2 DL and consistent. That file is the
   substrate's encoding of the rulebook's tables, with no axiom of the town in it, so the verdict says the encoding is
   sound OWL and nothing about the town; the town's own OWL is [`ontology/`](../ontology/effortless-rulebook.ttl).
@@ -66,8 +65,7 @@ Two levels, one rule for when two values are equal (`test-orchestrator.compare_v
 
 A run in which an engine does not pass now fails, and is recorded as what it was. The attempt before this one is
 why: its TypeScript step failed to regenerate, it was graded at 38,340 of 56,426, and the record said success at 100%
-with the counts of a run five days earlier. That was a defect of the repo's harness, not of this project (root
-findings `cr-23-04` and `cr-23-05`; `scripts/tests/test_conformance_records_this_run.py`).
+with the counts of a run five days earlier. That was a defect of the harness, not of this project, and it is fixed there.
 
 The run of 2026-11-26 before the first green one scored every value but HermiT found the generated
 file inconsistent: the OWL generator had declared the property-to-property links on

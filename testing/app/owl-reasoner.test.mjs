@@ -34,11 +34,11 @@ import { world } from '../scale/world.mjs';
 
 const PORT = 43293;
 const WALKS = Number(process.env.WALKS || 3), STEPS = Number(process.env.STEPS || 30), SEED = Number(process.env.SEED || 20261201);
-const REPO = path.resolve(PROJECT, '../..');
+
 
 function hermitHere() {
   try {
-    const out = execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import owl_reasoner; print(json.dumps(owl_reasoner.available()))', path.join(REPO, 'orchestration')], { encoding: 'utf8' });
+    const out = execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import owl_reasoner; print(json.dumps(owl_reasoner.available()))', path.join(PROJECT, 'app/platform/orchestration')], { encoding: 'utf8' });
     const [ok, why] = JSON.parse(out);
     return ok ? null : why;
   } catch (e) { return e.message; }

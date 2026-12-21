@@ -22,7 +22,6 @@ import { PROJECT, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 
-const REPO = path.resolve(PROJECT, '../..');
 // The committed pages: the front page and every page of docs/. What a sentence says is looked for in all of them.
 const PAGES = ['README.md', ...execFileSync('git', ['ls-tree', '--name-only', 'HEAD', 'docs/'], { cwd: PROJECT, encoding: 'utf8' }).split('\n').filter((name) => name.endsWith('.md'))];
 const page = Object.fromEntries(PAGES.map((name) => [name, fs.readFileSync(committed(name), 'utf8')]));
@@ -118,11 +117,6 @@ test('the seed data: version 1\'s cast, its stated facts and the rules that are 
   const listed = enabled.length ? `the ${enabled.length > 1 ? `${enabled.slice(0, -1).join(', ')} and ${enabled.at(-1)}` : enabled[0]}` : 'no';
   assert.deepEqual([number(cast), number(facts), on],
     [rows('Things').filter((t) => t.Kind === 'individual').length, rows('Statements').filter((s) => s.IsStated).length, listed]);
-});
-
-test('the local tools the README counts are the folders there are', () => {
-  const [, count] = said(/All (\d+) local transpilers are hosted by the effortless CLI itself/, 'how many local tools there are');
-  assert.equal(Number(count), fs.readdirSync(path.join(REPO, 'effortless-tools'), { withFileTypes: true }).filter((d) => d.isDirectory()).length);
 });
 
 test('the front page is short, and every page of docs/ is linked from it', () => {

@@ -2,8 +2,8 @@
 """Writes this ontology's namespace document: what answers at the IRI every term of it starts with.
 
 The ontology's own terms are written in `__meta__` model_namespace,
-https://effortlessapi.github.io/effortless-rulebooks/ns/towns# , and the repository's docs/ folder is what
-GitHub Pages serves at that address. So docs/ns/towns/ holds:
+https://effortlessapi.github.io/effortless-rulebooks/ns/towns# . This repository's docs/ns/ holds what answers at that
+address, one folder per world type (docs/ns/towns/ holds the two files below):
 
     towns.ttl   the ontology as OWL 2 in Turtle: the platform's export of the rulebook (orchestration/ontology_owl.py),
                     byte for byte the file the build writes into ontology/
@@ -23,8 +23,7 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-REPO = PROJECT.parent.parent
-sys.path.insert(0, str(REPO / "orchestration"))
+import platform_path  # noqa: F401  (this repository's own Python, app/platform/)
 import ontology_form as of  # noqa: E402
 import ontology_owl  # noqa: E402
 
@@ -188,21 +187,21 @@ def main(argv) -> int:
         onto = ontology_owl._Ontology(rulebook, RULEBOOK.name)
         name = f"{onto.prefix or 'ontology'}.ttl"
         if not onto.namespace.startswith(served):
-            raise SystemExit(f"model_namespace is {onto.namespace}, which this repository's docs/ folder does not serve ({served}...)")
-        folder = REPO / "docs" / onto.namespace[len(served):].rstrip("#/")
+            raise SystemExit(f"model_namespace is {onto.namespace}, which is not under {served}")
+        folder = PROJECT / "docs" / onto.namespace[len(served):].rstrip("#/")
         wanted[folder / name] = ontology_owl.to_owl(rulebook) if turtle is None else turtle
         wanted[folder / "index.html"] = page(onto, name)
     stale = [path for path, text in wanted.items() if not path.is_file() or path.read_text(encoding="utf-8") != text]
     if "--check" in argv:
         for path in stale:
-            print(f"not current: {path.relative_to(REPO)} (python3 tools/publish-namespace.py)")
+            print(f"not current: {path.relative_to(PROJECT)} (python3 tools/publish-namespace.py)")
         return 1 if stale else 0
     for path in stale:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(wanted[path], encoding="utf-8")
-        print(f"written: {path.relative_to(REPO)}")
+        print(f"written: {path.relative_to(PROJECT)}")
     if not stale:
-        print("current: " + ", ".join(sorted({str(p.parent.relative_to(REPO)) + "/" for p in wanted})))
+        print("current: " + ", ".join(sorted({str(p.parent.relative_to(PROJECT)) + "/" for p in wanted})))
     return 0
 
 

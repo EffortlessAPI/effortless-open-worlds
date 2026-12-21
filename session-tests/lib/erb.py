@@ -15,9 +15,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
-sys.path.insert(0, str(REPO / "scripts"))
-import rulebook_layout  # noqa: E402  (the repo's one rulebook writer)
+PROJECT = HERE.parents[1]
+sys.path.insert(0, str(PROJECT / "app" / "platform" / "scripts"))
+import rulebook_layout  # noqa: E402  (the one rulebook writer, app/platform/scripts/)
 
 SCHEMA_URL = "https://example.com/cmcc-schema/v1"
 

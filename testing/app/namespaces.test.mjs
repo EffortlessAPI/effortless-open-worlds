@@ -17,7 +17,6 @@ import { layTown } from '../../app/lib/laytown.mjs';
 const TOWNS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
 const ADMIN = 'https://effortlessapi.github.io/effortless-rulebooks/ns/administration#';
 const PROCESS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/process#';
-const REPO = path.resolve(PROJECT, '../..');
 
 const turtleOf = async (port) => {
   const res = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } });
@@ -75,9 +74,9 @@ test('the published administration page holds the export of the committed world'
   const app = await administration(43973);
   try {
     const { text } = await turtleOf(43973);
-    const published = path.join(REPO, 'docs', 'ns', 'administration', 'admin.ttl');
+    const published = path.join(PROJECT, 'docs', 'ns', 'administration', 'admin.ttl');
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/administration/admin.ttl is not the export: python3 tools/publish-namespace.py');
-    const page = fs.readFileSync(path.join(REPO, 'docs', 'ns', 'administration', 'index.html'), 'utf8');
+    const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'administration', 'index.html'), 'utf8');
     assert.ok(page.includes(`id="Street"`) && page.includes(`${ADMIN}Street`));
   } finally { app.stop(); }
 });
@@ -94,8 +93,8 @@ test('every type of world is declared in all four places: WORLD_TYPES, type-name
     const shown = visualizersFor(ws, path.join(PROJECT, 'towns'), type, { file: catalog });
     assert.ok(shown.some((v) => v.id === 'Board'), `${type}: the Board shows any world`);
     if (type !== 'Town') {
-      const folder = path.join(REPO, 'docs', new URL(namespaces[type].iri).pathname.replace(/^\/effortless-rulebooks\//, '').replace(/#$/, ''));
-      for (const file of ['index.html', `${namespaces[type].prefix}.ttl`]) assert.ok(fs.existsSync(path.join(folder, file)), `${type}: ${path.relative(REPO, folder)}/${file} is published (python3 tools/publish-namespace.py)`);
+      const folder = path.join(PROJECT, 'docs', new URL(namespaces[type].iri).pathname.replace(/^\/effortless-rulebooks\//, '').replace(/#$/, ''));
+      for (const file of ['index.html', `${namespaces[type].prefix}.ttl`]) assert.ok(fs.existsSync(path.join(folder, file)), `${type}: ${path.relative(PROJECT, folder)}/${file} is published (python3 tools/publish-namespace.py)`);
     }
     assert.ok(doc.PageTexts.data.some((r) => r.PageTextId === `world-in-${type}`), `${type}: home's cards have its words (PageTexts world-in-${type})`);
   }
@@ -127,9 +126,9 @@ test('a Process world (A Brake Job) is exported with every term under the proces
     const subjects = [...text.matchAll(/^(process|admin|towns):(\w+) a /gm)];
     assert.ok(subjects.length > 20 && subjects.every((m) => m[1] === 'process'), 'no term of the world is written in another namespace');
     assert.ok(!text.includes(`<${TOWNS}`) && !text.includes(`<${ADMIN}`));
-    const published = path.join(REPO, 'docs', 'ns', 'process', 'process.ttl');
+    const published = path.join(PROJECT, 'docs', 'ns', 'process', 'process.ttl');
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/process/process.ttl is not the export: python3 tools/publish-namespace.py');
-    const page = fs.readFileSync(path.join(REPO, 'docs', 'ns', 'process', 'index.html'), 'utf8');
+    const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'process', 'index.html'), 'utf8');
     assert.ok(page.includes('id="Step"') && page.includes(`${PROCESS}Step`));
     // The terms the catalog's Workflow widgets read are this namespace's.
     const catalog = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'administration.town.json'), 'utf8'));

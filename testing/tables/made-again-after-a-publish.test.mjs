@@ -33,7 +33,7 @@ test('the explainer made for other fields is made again when the build has run a
     if (args[0] === 'rulebook-to-typescript') fs.writeFileSync(path.join(cwd, 'erb_sdk.ts'), '// stand-in\n');
   };
   const ws = { version: 1, rows: () => [] };
-  const engine = createTablesEngine({ tables: { rulebook: async () => text }, ws, projectDir: project, repoRoot: path.resolve(PROJECT, '../..'), workDir: path.join(project, '.run'), effortless, databaseUrl: 'postgresql://postgres@localhost:5432/nobody', engineRows: () => [] });
+  const engine = createTablesEngine({ tables: { rulebook: async () => text }, ws, projectDir: project, workDir: path.join(project, '.run'), effortless, databaseUrl: 'postgresql://postgres@localhost:5432/nobody', engineRows: () => [] });
 
   await engine.explainer('typescript');
   assert.equal(made.length, 1, 'made once');
@@ -41,7 +41,7 @@ test('the explainer made for other fields is made again when the build has run a
   await engine.explainer('typescript');
   assert.equal(made.length, 1, 'and kept while the build runs the same version');
   step('https://effortless-rulebook-to-explainer-v2026-12-20-0238.example');
-  const again = createTablesEngine({ tables: { rulebook: async () => text }, ws, projectDir: project, repoRoot: path.resolve(PROJECT, '../..'), workDir: path.join(project, '.run'), effortless, databaseUrl: 'postgresql://postgres@localhost:5432/nobody', engineRows: () => [] });
+  const again = createTablesEngine({ tables: { rulebook: async () => text }, ws, projectDir: project, workDir: path.join(project, '.run'), effortless, databaseUrl: 'postgresql://postgres@localhost:5432/nobody', engineRows: () => [] });
   await again.explainer('typescript');
   assert.equal(made.length, 2, 'made again once the build has run a newer version');
 });

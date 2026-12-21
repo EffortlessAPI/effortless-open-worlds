@@ -16,7 +16,7 @@ import { readHub, storedRows, writeHub, layOut, layOutInNode } from '../../app/l
 import { committedHub, tempDir } from '../her-app/lib.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const LAYOUT = path.resolve(PROJECT, '../../scripts/rulebook_layout.py');
+const LAYOUT = path.resolve(PROJECT, 'app/platform/scripts/rulebook_layout.py');
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'effortless-open-worlds-concepts.json');
 

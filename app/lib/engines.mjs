@@ -60,14 +60,9 @@ function run(cmd, args, { cwd, env, timeoutMs = 240000 } = {}) {
 }
 const runPython = (args, options) => run('python3', args, { env: pythonEnv(), ...options });
 
-// Where the runner is: the platform's orchestration/live_substrates.py where the repository is
-// checked out; this project's own copy (app/platform/) where only the project's folder is (a
-// published site). The runner finds its neighbours (the OWL runner, the value comparison) from
-// its own place, so the copy carries them in the same layout.
-const OWN_PLATFORM = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform');
-export function liveRoot(repoRoot) {
-  return !process.env.LIVE_USE_OWN_COPY && fs.existsSync(path.join(repoRoot, 'orchestration/live_substrates.py')) ? repoRoot : OWN_PLATFORM;
-}
+// The runner is this repository's own, app/platform/orchestration/live_substrates.py, everywhere the app runs.
+// It finds its neighbours (the OWL runner, the value comparison) from its own place.
+const LIVE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/orchestration/live_substrates.py');
 
 // The OWL runner needs rdflib and pyoxigraph. Where Python does not have them (a published site
 // starts with none), they are installed once into a temporary folder and found through PYTHONPATH.
@@ -236,8 +231,8 @@ class TypeScriptSdkEngine {
 // OWL: the generated rules run on the live rows by the platform's runner
 // ---------------------------------------------------------------------------
 class LiveSubstrateEngine {
-  constructor({ ws, substrate, projectDir, repoRoot, requires, rulebookFile = null }) {
-    Object.assign(this, { ws, substrate, projectDir, repoRoot, requires, rulebookFile });
+  constructor({ ws, substrate, projectDir, requires, rulebookFile = null }) {
+    Object.assign(this, { ws, substrate, projectDir, requires, rulebookFile });
     this.cache = null;       // { version, promise }
     this.lastMs = null;
   }
@@ -274,7 +269,7 @@ class LiveSubstrateEngine {
         }
         fs.writeFileSync(rowsFile, JSON.stringify(rows));
         await ensurePythonPackages();
-        await runPython([path.join(liveRoot(this.repoRoot), 'orchestration/live_substrates.py'), 'evaluate',
+        await runPython([LIVE, 'evaluate',
           '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])],
           now == null ? undefined : { env: { ...pythonEnv(), FORMULA_NOW: now } });
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
@@ -524,12 +519,12 @@ export const mirrorOf = (options) => new PostgresEngine(options);
 // rulebookFile: the rulebook the substrates were generated from, when it is not where the platform's convention puts it
 // (the town's tables, which a build step writes from the stored rulebook).
 // settingsDir: the project whose effortless.json holds the build parameters the substrates were generated under, when the folder has none of its own.
-export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRows = () => ws.rows('Engines'), rulebookFile = null, settingsDir = null }) {
+export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => ws.rows('Engines'), rulebookFile = null, settingsDir = null }) {
   const slug = path.basename(projectDir);
   const implementations = {
     postgres: () => new PostgresEngine({ ws, databaseUrl, slug }),
     typescript: () => new TypeScriptSdkEngine({ ws, projectDir }),
-    owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, repoRoot, rulebookFile, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
+    owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, rulebookFile, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
   };
   const made = {};
   const rowsOf = () => [...engineRows()].sort((a, b) => a.SortOrder - b.SortOrder);
@@ -560,7 +555,7 @@ export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRow
       const started = Date.now();
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-compare-'));
       try {
-        const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, ...(rulebookFile ? ['--rulebook', rulebookFile] : []), ...(settingsDir ? ['--settings', settingsDir] : []), '--answers'];
+        const args = [LIVE, 'compare', '--project-dir', projectDir, ...(rulebookFile ? ['--rulebook', rulebookFile] : []), ...(settingsDir ? ['--settings', settingsDir] : []), '--answers'];
         const used = [], skipped = [];
         for (const row of rowsOf()) {
           const engine = get(row.EngineId);

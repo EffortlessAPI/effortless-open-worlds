@@ -18,7 +18,7 @@ const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.
 test('rewriting the generated TypeScript with the same content keeps the engine on; new content is loaded again, in place', async () => {
   const dir = tempDir('towns-ts-rewritten-');
   fs.cpSync(path.join(project, 'effortless-typescript'), path.join(dir, 'effortless-typescript'), { recursive: true });
-  const engines = createEngines({ ws: {}, projectDir: dir, repoRoot: path.resolve(project, '../..'), databaseUrl: null,
+  const engines = createEngines({ ws: {}, projectDir: dir, databaseUrl: null,
     engineRows: () => [{ EngineId: 'typescript', Label: 'TypeScript', SortOrder: 1, IsDefault: true }] });
   const ts = engines.get('typescript');
   await ts.load();

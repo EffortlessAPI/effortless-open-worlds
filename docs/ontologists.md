@@ -8,8 +8,8 @@ maps to OWL and RDF, how it reasons, how that was checked against HermiT, and wh
 ## The ontology as OWL: a file you can open
 
 [`ontology/effortless-rulebook.ttl`](../ontology/effortless-rulebook.ttl) is the ontology in Turtle: a TBox and an ABox, written
-from the rulebook's rows by [`orchestration/ontology_owl.py`](../../../orchestration/ontology_owl.py) (the build step
-`ontologytoowl`, the local tool `oss-ontology-rulebook-to-owl`). The same file answers at the ontology's namespace,
+from the rulebook's rows by [`ontology_owl.py`](../app/platform/orchestration/ontology_owl.py) (the build step
+`ontologytoowl`, [`tools/ontology-to-owl.py`](../tools/ontology-to-owl.py)). The same file answers at the ontology's namespace,
 <https://effortlessapi.github.io/effortless-rulebooks/ns/towns>, and the running app writes it from the rows as
 they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL and opens in Protégé.
 
@@ -104,7 +104,7 @@ nothing of this project, and what it entails is held against what the rulebook c
   Three cases a random walk may never reach are made on purpose: a contradiction (both find it, and only when the
   rule that makes it is on), a symmetric and transitive property, and a wiring outside OWL 2 DL.
 
-HermiT runs through ROBOT in Docker ([`orchestration/owl_reasoner.py`](../../../orchestration/owl_reasoner.py)); it is
+HermiT runs through ROBOT in Docker ([`owl_reasoner.py`](../app/platform/orchestration/owl_reasoner.py)); it is
 the answer key and never an engine: nothing it says goes into the rulebook.
 
 **Competency questions.** HermiT agreeing with the rulebook shows the rules are compiled faithfully, not that they
@@ -176,8 +176,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   table per property with many values (`Subject` with `Object` or `Value`), and a column per property with one current
   value. What the shape cannot say (labels, symmetric, transitive, the inverse, subproperty, chain and disjoint
   axioms) is rows of `ERBTables` and `ERBFields`. The mapping is
-  [`orchestration/ontology_form.py`](../../../orchestration/ontology_form.py). It works for any rulebook, both ways, and
-  `python3 ../../scripts/tests/test_ontology_form.py` round-trips the whole corpus.
+  [`ontology_form.py`](../app/platform/orchestration/ontology_form.py), the catalog tool `rulebook-to-ontology`'s own
+  Python. It works for any rulebook, both ways.
 - **The town as tables (the Postgres, Rulebook and Excel stops, [`town-tables/`](../town-tables/effortless-rulebook.rulebook.json))**
   is written by the platform from the stored rulebook, never by hand: a table for each property, where a fact is one
   row read from either end ("is parent of" and "is child of" are one row of the parent links, not two statements and
