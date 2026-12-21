@@ -111,7 +111,7 @@ Forgets" (Hugo's school project: the oldest person in his family, before Maple C
 the city, the country and the lake across the picture, each person in front of the place the world says they live (`livesIn`), a visit (`isVisiting`)
 drawn as the car of the visitor's home driving along the road (a visitor who is no person, Pip, stays in the car asleep), the sky and a wall clock on
 the world's own clock, a sign that says whether a place is open (the derived `isOpenNow`), the picked one's ancestors lit gold wherever they live, the year
-their oldest ancestor was born (the derived `oldestAncestorBornIn` = `MIN({{hasAncestor.bornIn}})`, `hasAncestor` the inverse of `isAncestorOf`), people
+their oldest ancestor was born (the derived `oldestAncestorBornIn` = `MIN({{isDescendantOf.bornIn}})`, `isDescendantOf` the inverse of `isAncestorOf`), people
 who live nowhere on a cloud "Not on the map", and a contradiction between two people drawn red between them. Its widgets are the catalog's (`Homes`,
 `Visit`, `VisitingHours`, `OldestAncestor`, with `Generations`, `Couples`, `Lineage`), its words `map-*` of `TownTexts` (and the tree's `tree-menu-*`,
 `tree-lineage-*`). It shares the links widget, which bends a line up over things that stand in one row by the scene's `bowOf` (`street/widgets/links.js`),
@@ -124,7 +124,11 @@ and the world's now with the Fair (`worldNowOf` in `street/scene/clock.js`). Tes
   second each, the three agreeing on all 2,401 cells. A world past 12 is not reasoned step by step in the stored rulebook: what the pages show is the tables'.
 - **Visiting hours are instants, not hours of the day**: `HOUR()` is not translated by rulebook-to-typescript ("Unknown function: HOUR", 2026-12-21), so
   `isOpenNow` compares the world's `NOW()` with `visitingFrom` and `visitingUntil` by `DATETIME_DIFF`, as the Fair's rides do. They hold for one day.
-- **Inverse off empties `hasAncestor`, so the oldest year is not known** (not wrong): the map does not guess. The 06 film's world (pinned before this date)
+- **The inverse of ancestor is `isDescendantOf`, never `hasAncestor`**: of an inverse pair, the property with more stated facts, else the one first by
+  name, is the table the tools write (rulebook-to-ontology `ontology_to_rulebook.py`), and the transitive closure runs over that table's direct links,
+  which for the other one of the pair need the Inverse rule. Named `hasAncestor` (before `isAncestorOf`), Inverse off took every ancestor of Hugo but his
+  mother (a tool bug: a transitive property's closure must not hang on the Inverse switch; reported, not fixed here). `isDescendantOf` sorts after it.
+- **Inverse off empties `isDescendantOf`, so the oldest year is not known** (not wrong): the map does not guess. The 06 film's world (pinned before this date)
   is unchanged; the Family Tree draws the four homes as carried.
 
 ## A town is a file, and the platform carries what it does not model (2026-12-17)

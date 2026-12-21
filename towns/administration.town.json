@@ -757,6 +757,54 @@
       }
     },
     {
+      "id": "FamilyMap",
+      "label": "Family Map",
+      "name": "Family Map",
+      "portrait": {
+        "emoji": "🗺️"
+      }
+    },
+    {
+      "id": "Homes",
+      "label": "Homes",
+      "name": "Homes",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Visit",
+      "label": "Visit",
+      "name": "Visit",
+      "portrait": {
+        "emoji": "🚗"
+      }
+    },
+    {
+      "id": "VisitingHours",
+      "label": "Visiting hours",
+      "name": "Visiting hours",
+      "portrait": {
+        "emoji": "🕕"
+      }
+    },
+    {
+      "id": "OldestAncestor",
+      "label": "Oldest ancestor",
+      "name": "Oldest ancestor",
+      "portrait": {
+        "emoji": "📜"
+      }
+    },
+    {
+      "id": "FamilyVisits",
+      "label": "Family visits",
+      "name": "Family visits",
+      "portrait": {
+        "emoji": "🧳"
+      }
+    },
+    {
       "id": "Graph",
       "label": "Graph",
       "name": "Graph",
@@ -3230,6 +3278,246 @@
       "Lineage"
     ],
     [
+      "FamilyMap",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "FamilyMap",
+      "hasPage",
+      "/v2/family-map/"
+    ],
+    [
+      "FamilyMap",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "FamilyMap",
+      "shows",
+      "Town"
+    ],
+    [
+      "Homes",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Homes",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Building"
+    ],
+    [
+      "Homes",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#livesIn"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Flat"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Farm"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RetirementHome"
+    ],
+    [
+      "Homes",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Homes",
+      "binds",
+      "place=Building"
+    ],
+    [
+      "Homes",
+      "binds",
+      "livesIn=livesIn"
+    ],
+    [
+      "Homes",
+      "binds",
+      "city=Flat"
+    ],
+    [
+      "Homes",
+      "binds",
+      "country=Farm"
+    ],
+    [
+      "Homes",
+      "binds",
+      "lake=RetirementHome"
+    ],
+    [
+      "Visit",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Visit",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isVisiting"
+    ],
+    [
+      "Visit",
+      "binds",
+      "visiting=isVisiting"
+    ],
+    [
+      "VisitingHours",
+      "isA",
+      "Widget"
+    ],
+    [
+      "VisitingHours",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#visitingFrom"
+    ],
+    [
+      "VisitingHours",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#visitingUntil"
+    ],
+    [
+      "VisitingHours",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOpenNow"
+    ],
+    [
+      "VisitingHours",
+      "binds",
+      "from=visitingFrom"
+    ],
+    [
+      "VisitingHours",
+      "binds",
+      "until=visitingUntil"
+    ],
+    [
+      "VisitingHours",
+      "binds",
+      "open=isOpenNow"
+    ],
+    [
+      "OldestAncestor",
+      "isA",
+      "Widget"
+    ],
+    [
+      "OldestAncestor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#oldestAncestorBornIn"
+    ],
+    [
+      "OldestAncestor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#bornIn"
+    ],
+    [
+      "OldestAncestor",
+      "binds",
+      "oldest=oldestAncestorBornIn"
+    ],
+    [
+      "OldestAncestor",
+      "binds",
+      "born=bornIn"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Homes"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Visit"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "VisitingHours"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "OldestAncestor"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Generations"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Couples"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Lineage"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "FamilyVisits",
+      "isA",
+      "Story"
+    ],
+    [
+      "FamilyVisits",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "Homes"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "Visit"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "VisitingHours"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "OldestAncestor"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "Lineage"
+    ],
+    [
       "Graph",
       "isA",
       "Visualizer"
@@ -3863,6 +4151,21 @@
       "FamilyTree",
       "hasDescription",
       "A family tree: generations, couples and their children."
+    ],
+    [
+      "FamilyMap",
+      "reads",
+      "facts"
+    ],
+    [
+      "FamilyMap",
+      "writes",
+      "facts"
+    ],
+    [
+      "FamilyMap",
+      "hasDescription",
+      "A family map: who lives where, in the city, the country and by the lake, and who is driving to visit whom."
     ],
     [
       "TownHall",

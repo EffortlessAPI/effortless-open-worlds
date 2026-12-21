@@ -1,7 +1,7 @@
 // The Family Map (app/public/v2/family-map/), a visualizer of a world of type Town: where a family lives, drawn as a map from GET /api/town, with the terms
 // it draws bound by the platform's catalog (towns/administration.town.json: the map's widgets). The Linden Family (towns/linden-family.town.json) is the
 // built-in town that shows it: four places (two flats in the city, a farm in the country, Maple Court by the lake), whether Maple Court is open for visits
-// worked out from the world's own clock, the year somebody's oldest ancestor was born worked out over all their ancestors (a formula over "has ancestor",
+// worked out from the world's own clock, the year somebody's oldest ancestor was born worked out over all their ancestors (a formula over "is a descendant of",
 // the inverse of "is ancestor of"), a visit drawn as a car that drives from the visitor's home, and two who could join (Lena and Greta) and live nowhere
 // the map can draw.
 // The world is past the step-by-step size (12): 14 individuals and 16 with both who could join, reasoned by its tables (towns/README.md, "Small";
@@ -42,7 +42,8 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     assert.equal(p.people.find((x) => x.id === 'Pip').isPerson, false, 'the dog lives in the flat and is no person');
     assert.deepEqual([p.cloud, p.carried, p.trips], [[], [], []], 'nobody unplaced, nothing left over, nobody visiting yet');
     // The world's clock stands at eight in the morning, and Maple Court's visiting hours are ten to six: closed, as the world works it out.
-    assert.deepEqual(p.places.find((x) => x.id === 'MapleCourt').hours, { from: '2026-12-21T10:00:00Z', until: '2026-12-21T18:00:00Z' });
+    const hours = p.places.find((x) => x.id === 'MapleCourt').hours;
+    assert.deepEqual([Date.parse(hours.from), Date.parse(hours.until)], [Date.parse('2026-12-21T10:00:00Z'), Date.parse('2026-12-21T18:00:00Z')], 'by the instant: each engine spells a time its own way');
     assert.equal((await page.run('window.familyMap.signs()')).MapleCourt.open, 'false');
     assert.match((await page.run('window.familyMap.signs()')).MapleCourt.text, /Visiting 10:00 to 18:00\s*CLOSED/);
 
@@ -57,8 +58,8 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     assert.deepEqual(await page.run('window.familyMap.lit()'), { lines: ['Ada', 'Bruno', 'Carla', 'Desmond', 'Ella'], ancestors: ['Ada', 'Bruno', 'Carla', 'Desmond', 'Ella'], oldest: '1939' },
       'his ancestors in the city, on the farm and at Maple Court, a line from each, and the year the oldest was born: Bruno, 1939');
 
-    // Inverse off: Bruno is no parent of Carla (stated from her end), so no ancestor of Hugo; and "has ancestor" is "is ancestor of" turned round, the
-    // Inverse rule's too, so the year the world works out over it is not known. The map does not guess.
+    // Inverse off: Bruno is no parent of Carla (stated from her end), so no ancestor of Hugo; and "is a descendant of" is "is ancestor of" turned round,
+    // the Inverse rule's too, so the year the world works out over it is not known. The map does not guess.
     await edit(app, { op: 'rule', rule: 'inverse', on: false });
     await page.until('!window.familyMap.lit().ancestors.includes("Bruno")', 'Bruno goes dark');
     assert.deepEqual(await page.run('window.familyMap.lit()'), { lines: ['Ada', 'Carla', 'Desmond', 'Ella'], ancestors: ['Ada', 'Carla', 'Desmond', 'Ella'], oldest: 'not known' });
