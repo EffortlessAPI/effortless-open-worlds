@@ -7,3 +7,9 @@
   background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.2); font: 13px/1.45 Figtree, system-ui, sans-serif; color: #1c2a3a; }
 .world-bar-help[hidden] { display: none; }
 .world-bar-help p { margin: 6px 0 0; }
+/* The bar's corner is its own (2026-12-21: it covered the heading of the list beside it, "Carried facts", "Not drawn here", and the Workflow's legend, on every
+   visualizer). Said once here, never per visualizer: a header leaves the bar's width free, and a list at a scene's top right (the Unknowns widget) starts
+   under the bar where the scene reaches the top of the window (framed in a stop: the page's own header is hidden there); a list that says
+   it is `data-placed` has a place of its own, away from the corner (Town Hall's, on the pavement). */
+html.has-world-bar body > header { padding-right: 150px; box-sizing: border-box; }
+html.in-frame.has-world-bar .unknowns[class]:not([data-placed]) { top: 58px; max-height: calc(100% - 68px); }

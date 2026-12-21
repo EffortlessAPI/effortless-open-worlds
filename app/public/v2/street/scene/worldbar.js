@@ -14,6 +14,7 @@ export function worldBar({ engine = () => '', onChanged = () => {} } = {}) {
     link.id = STYLE; link.rel = 'stylesheet'; link.href = new URL('./worldbar.css', import.meta.url).href;
     document.head.append(link);
   }
+  document.documentElement.classList.add('has-world-bar');   // worldbar.css keeps the bar's corner clear of the header and of the lists (below)
   const host = document.createElement('div');
   host.id = 'world-bar';
   const frame = document.createElement('iframe');
