@@ -8,7 +8,8 @@
 //   RailTrack    a piece of track between two stations (track), drawn once whichever way it is said; a piece that holds only one way says so (a ONE WAY sign)
 //   Reach        the stations a station can reach (reaches): lit when it is picked
 //   RailTrain    a train (train), drawn as an express, a freight train or a plain train, at the station it is at (at), heading for the station it heads to
-//                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets)
+//                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets), and calls on the way at every
+//                station the world says it can get to
 //   Signalling   a signal box (box) beside the station it controls (runs)
 //
 // Each individual is drawn as ONE thing, the first of: station, train, signal box. Whatever is none of them is carried: kept in the world as it is, listed
@@ -65,24 +66,51 @@ export function railwayPlan(view, bindings) {
     const t = { ...face(id), kind: is(id, T.express) ? 'express' : is(id, T.freight) ? 'freight' : 'train', at, headsTo, departs: valueOf(T.departs, id), gets,
       // the world says whether it can get where it heads; a train that is there already has nowhere to go
       canGet: !!(at && headsTo && headsTo !== at && gets.includes(headsTo)), there: !!(at && headsTo === at), route: null };
-    if (t.canGet) t.route = routeOf(at, headsTo);
+    if (t.canGet) t.route = routeOf(at, headsTo, gets);
     return t;
   });
-  // The way along the track the drawing runs a train: only when the world says it can get there, and only over track that holds. (Whether it can get there
-  // is the world's conclusion; the route is the picture's: the fewest pieces of track, the first station of the world's order first.)
-  function routeOf(from, to) {
+  // The way along the track the drawing runs a train: only when the world says it can get where it heads, and only over track that holds. It calls at every
+  // station the world says the train can get to (the chain's conclusions, read as they are) and ends where it heads: the shortest walk over the track that
+  // does, so a branch is run up and back on the way. (Whether it can get there, and where else it can get, is the world's conclusion; the walk is the
+  // picture's: the fewest pieces of track, the first station of the world's order first where two walks are as short.)
+  function routeOf(from, to, visit) {
     const next = new Map(stations.map((s) => [s.id, []]));
     for (const t of tracks.values()) { if (t.ab) next.get(t.a).push(t.b); if (t.ba) next.get(t.b).push(t.a); }
-    const back = new Map([[from, null]]), queue = [from];
-    while (queue.length) {
-      const x = queue.shift();
-      if (x === to) break;
-      for (const y of next.get(x)) if (!back.has(y)) { back.set(y, x); queue.push(y); }
+    const ways = new Map();       // station -> the fewest pieces of track from it to each station it reaches over the track: { station: [path] }
+    const waysFrom = (a) => {
+      if (ways.has(a)) return ways.get(a);
+      const back = new Map([[a, null]]), queue = [a];
+      while (queue.length) { const x = queue.shift(); for (const y of next.get(x)) if (!back.has(y)) { back.set(y, x); queue.push(y); } }
+      const out = new Map();
+      for (const y of back.keys()) { const path = []; for (let x = y; x !== null; x = back.get(x)) path.unshift(x); out.set(y, path); }
+      ways.set(a, out);
+      return out;
+    };
+    if (!waysFrom(from).has(to)) return null;
+    // the stations to call at between, in the world's order: those the world says it can get to that the track reaches
+    const calls = stations.map((s) => s.id).filter((id) => id !== from && id !== to && visit.includes(id) && waysFrom(from).has(id));
+    const cost = (a, b) => (waysFrom(a).has(b) ? waysFrom(a).get(b).length - 1 : Infinity);
+    // The shortest order of the calls (every order of them, kept small by remembering the best way to each set: Held and Karp's), then the walk itself.
+    const n = calls.length, full = (1 << n) - 1;
+    const best = Array.from({ length: 1 << n }, () => new Array(n).fill(Infinity)), prev = Array.from({ length: 1 << n }, () => new Array(n).fill(-1));
+    for (let i = 0; i < n; i++) best[1 << i][i] = cost(from, calls[i]);
+    for (let mask = 1; mask <= full; mask++) for (let i = 0; i < n; i++) {
+      if (!(mask & (1 << i)) || best[mask][i] === Infinity) continue;
+      for (let j = 0; j < n; j++) {
+        if (mask & (1 << j)) continue;
+        const m = mask | (1 << j), c = best[mask][i] + cost(calls[i], calls[j]);
+        if (c < best[m][j]) { best[m][j] = c; prev[m][j] = i; }
+      }
     }
-    if (!back.has(to)) return null;
-    const path = [];
-    for (let x = to; x !== null; x = back.get(x)) path.unshift(x);
-    return path;
+    const order = [];
+    if (n) {
+      let last = -1, least = Infinity;
+      for (let i = 0; i < n; i++) { const c = best[full][i] + cost(calls[i], to); if (c < least) { least = c; last = i; } }
+      for (let mask = full, i = last; i !== -1; ) { order.unshift(calls[i]); const p = prev[mask][i]; mask &= ~(1 << i); i = p; }
+    }
+    const route = [from];
+    for (const stop of [...order, to]) route.push(...waysFrom(route[route.length - 1]).get(stop).slice(1));
+    return route;
   }
   const boxes = view.individuals.filter((i) => !taken.has(i.id) && is(i.id, T.box)).map((i) => ({ ...face(i.id), controls: objects(T.controls, i.id).find((x) => station.has(x)) ?? null }))
     .filter((b) => b.controls);

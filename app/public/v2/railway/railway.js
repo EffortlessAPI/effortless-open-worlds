@@ -29,7 +29,7 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const H = 640, X0 = 130, COL = 230, ROW = 150, BASE = 476, SPEED = 74, WAIT = 2.6;
+const H = 640, X0 = 130, COL = 230, ROW = 150, BASE = 476, SPEED = 74, WAIT = 2.6, CALL = 1.1;
 const CAR = { express: ['coach', 'coach'], freight: ['wagon', 'wagon', 'van'], train: ['coach'] };
 const PAINT = { express: ['#d23b2f', '#f6e7c8'], freight: ['#2f6b45', '#7a4f2c'], train: ['#2f6fd6', '#cfe0ff'] };
 
@@ -395,13 +395,26 @@ function makeTrain(t) {
   return { g, loco, cars, tag, wheels: shape.wheels, chimney: shape.chimney, s: 0, dir: 1, wait: WAIT, turn: 0, puff: 0 };
 }
 
-// Where a train runs: from its station along the route the plan found (only when the world says it can get where it heads), there and back. A train that
-// cannot is drawn standing at its station, facing the way its first piece of track goes, with what it cannot reach on its tag.
-function pathOf(t) {
-  if (!t.at) { const d = L.depot; return [{ x: d.x + 40, y: d.y }, { x: d.x + 200, y: d.y }]; }
-  if (t.route) return t.route.map((id) => L.at.get(id));
+// Where a train runs: from its station along the route the plan found (only when the world says it can get where it heads), there and back, in legs: a leg
+// ends where the walk turns back (up a branch and down again), and the train turns round there as it does at the end. A train that cannot go is drawn
+// standing at its station, facing the way its first piece of track goes, with what it cannot reach on its tag.
+function legsOf(route) {
+  const legs = [[route[0]]];
+  for (let i = 1; i < route.length; i++) {
+    legs[legs.length - 1].push(route[i]);
+    if (i < route.length - 1 && route[i + 1] === route[i - 1]) legs.push([route[i]]);
+  }
+  return legs;
+}
+function journeyOf(t) {
+  if (!t.at) { const d = L.depot; return [[{ x: d.x + 40, y: d.y }, { x: d.x + 200, y: d.y }]]; }
+  if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => leg.map((id) => L.at.get(id)));
   const first = L.tracks.find((x) => x.a === t.at || x.b === t.at), from = L.at.get(t.at);
-  return [from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }];
+  return [[from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }]];
+}
+// A train begins a leg of its journey: the stations on the way are where it calls.
+function onLeg(x, k) {
+  x.leg = k; x.path = x.legs[k]; x.lens = cumulative(x.path); x.len = x.lens[x.lens.length - 1]; x.calls = x.lens.slice(1, -1); x.s = 0;
 }
 function syncTrains() {
   const want = new Map(plan.trains.map((t) => [t.id, `${t.kind}:${t.label}`]));
@@ -411,8 +424,8 @@ function syncTrains() {
   for (const t of plan.trains) {
     let x = trains.get(t.id);
     if (!x) { x = { ...makeTrain(t), sig: want.get(t.id) }; trains.set(t.id, x); people.set(t.id, x); wire(t.id, x.g); }
-    const path = pathOf(t), key = JSON.stringify(path);
-    if (key !== x.pathKey) { x.pathKey = key; x.path = path; x.lens = cumulative(path); x.len = x.lens[x.lens.length - 1]; x.s = 0; x.dir = 1; x.wait = WAIT; }
+    const legs = journeyOf(t), key = JSON.stringify(legs);
+    if (key !== x.pathKey) { x.pathKey = key; x.legs = legs; onLeg(x, 0); x.wait = WAIT; }
     x.runs = t.canGet && !!t.route;
     const k = standing.get(t.at ?? '') ?? 0; standing.set(t.at ?? '', k + 1);
     x.offset = x.runs ? 0 : -k * 120 + (t.at ? 0 : 0);
@@ -638,7 +651,7 @@ window.addEventListener('message', (e) => { if (e.origin === location.origin && 
 setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
-// The trains run there and back along their routes, puffing (a train that cannot go stands, its fire banked); the river flows; the clouds drift; the signal
+// The trains run there and back along their routes, calling at every station on the way, puffing (a train that cannot go stands, its fire banked); the river flows; the clouds drift; the signal
 // arm drops when a train is near the box's station.
 const scene = { svg, layers, defs, people, anchorOf, L: null };
 function anchorOf(id) {
@@ -664,8 +677,13 @@ function frame(now) {
     let moving = false;
     if (x.runs && !held) {
       if (x.wait > 0) x.wait -= dt;
-      else { x.s += SPEED * dt; moving = true; if (x.s >= x.len) { x.s = x.len; x.wait = WAIT; } }
-      if (x.s >= x.len && x.wait <= 0) { x.path = [...x.path].reverse(); x.lens = cumulative(x.path); x.s = 0; x.wait = 0; x.dir = -x.dir; }
+      else {
+        // on to the next station of the leg, and a call there (a longer wait at the end of the leg, where it turns round)
+        const stop = x.calls.find((c) => c > x.s + 0.01) ?? x.len;
+        x.s = Math.min(stop, x.s + SPEED * dt); moving = true;
+        if (x.s >= stop) x.wait = stop >= x.len ? WAIT : CALL;
+      }
+      if (x.s >= x.len && x.wait <= 0) { onLeg(x, (x.leg + 1) % x.legs.length); x.wait = 0; }
     }
     const s = x.s + (x.offset ?? 0);
     const head = along(x.path, x.lens, s);
@@ -703,7 +721,7 @@ function frame(now) {
 window.railway = {
   plan: () => plan,
   stationAt: (id) => L?.at.get(id) ?? null,
-  trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len } : null; },
+  trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len, leg: x.leg, legs: x.legs.length } : null; },
   picked: () => Pick.picked(),
   lit: () => [...svg.querySelectorAll('.station.reached')].map((el) => el.dataset.station).sort(),
   point, pick: (id) => { if (Pick.picked() !== (id ?? null)) pick(id); },

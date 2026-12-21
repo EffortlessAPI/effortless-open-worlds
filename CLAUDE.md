@@ -82,7 +82,9 @@ repair shops and some other workflow based thing". A visualizer is an individual
   links drawn on hover (`street/widgets/links.js`, with `anchorOf` for a scene of its own), the list of what is carried.
 - **What they show is concluded by the rules, not by the page**: the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
   in); the Workflow's "comes before" is transitive with "leads to" under it (14 links from 6 stated). The Workflow's "ready" (every step before it is
-  done) is worked out in the page from those facts; it can become a rule.
+  done) is worked out in the page from those facts; it can become a rule. A Railway train calls at every station the chain says it `canGetTo` on its
+  way to where it heads (2026-12-21, owner: "The trains should visit all of the places that they visit"): the shortest walk over the track that holds,
+  run in legs that turn round where the walk turns back (`routeOf` in `railway/plan.js`, `legsOf` in `railway.js`).
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
 
