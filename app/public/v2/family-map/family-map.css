@@ -46,6 +46,7 @@ body.lineage-on #layer-links .relation .line { stroke: var(--gold); stroke-width
 body.lineage-on #layer-link-words text { display: none; }
 
 /* A contradiction the world finds between two people: a red line, its words, a red ring on both. */
+.clash-line { cursor: pointer; }
 .clash-line path { fill: none; stroke: #d62828; stroke-width: 3.5; stroke-dasharray: 4 5; }
 .clash-line rect { fill: #d62828; stroke: #fff; stroke-width: 2; }
 .clash-line text { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; }

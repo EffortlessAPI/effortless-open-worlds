@@ -155,7 +155,7 @@ test('at sixteen individuals the three engines answer within ten seconds of a ch
 // story needs is one gesture on the map. Somebody who could join is dragged out of the list of what is not drawn onto somebody on the map and said to be
 // their parent; the year somebody was born is typed where it is shown, under their name; one person dropped on another is said to be their spouse (the
 // slip the Disjoint rule catches); and the dog waits at his own front door.
-test('the map is the editor: dragged from the list, a parent; a year typed under a name; a spouse by a drop; the dog at his door', { timeout: 300000 }, async () => {
+test('the map is the editor: dragged from the list, a parent; a year typed under a name; a spouse by a drop, taken back from the red line; the dog at his door', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43469, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
   const page = await openPage('http://127.0.0.1:43469/v2/family-map/');
   const settled = (id) => page.until(`(() => { const a = window.familyMap.at(${JSON.stringify(id)}); return a && !a.hidden && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })()`, `${id} in place`);
@@ -195,6 +195,15 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     assert.match(await page.run('document.getElementById("link-menu").textContent'), /Ada is married to Lena/);
     await page.run('document.querySelector("#link-menu [data-choice=spouse]").click()');
     await page.until('window.familyMap.clashes().length === 1', 'the clash');
+    // The red line pressed: the facts stated between them that clash, each one press from being taken back. The marriage goes, and the red with it.
+    await new Promise((r) => setTimeout(r, 400));
+    const pill = await centre(page, '.clash-line rect');
+    await page.click(pill[0], pill[1]);
+    await page.until('!document.getElementById("link-menu").hidden', 'the clash menu');
+    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Take back: Ada is spouse of Lena/);
+    await page.run('[...document.querySelectorAll("#link-menu [data-choice]")].find((b) => /spouse/.test(b.textContent)).click()');
+    await page.until('window.familyMap.clashes().length === 0', 'taken back');
+    assert.ok(!(await app.api('GET', '/api/town')).links.some((l) => l.property === 'isSpouseOf' && l.subject === 'Ada' && l.object === 'Lena' && l.stated));
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });

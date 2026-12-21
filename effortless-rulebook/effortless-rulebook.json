@@ -5623,6 +5623,7 @@
       {"TownTextId": "map-born", "Text": "born {year}", "Name": "map-born"},
       {"TownTextId": "map-born-unknown", "Text": "born ?", "Name": "map-born-unknown"},
       {"TownTextId": "map-born-title", "Text": "The year {name} was born, as the world says it. Click to type it.", "Name": "map-born-title"},
+      {"TownTextId": "map-take-back", "Text": "Take back: {fact}", "Name": "map-take-back"},
       {"TownTextId": "props-kinds", "Text": "Kinds of thing", "Name": "props-kinds"},
       {"TownTextId": "props-kinds-title", "Text": "The classes this world includes. One switched off has nobody in it, stated or concluded; the facts that say somebody is one are kept.", "Name": "props-kinds-title"},
       {"TownTextId": "class-in-title", "Text": "{name}: part of this world's ontology. Switched off, nobody is a {name}, stated or concluded, and the facts that say so are kept.", "Name": "class-in-title"},

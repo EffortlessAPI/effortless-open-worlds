@@ -411,6 +411,7 @@ function paintClashes() {
     if (!a || !b) continue;
     things.get(c.subject)?.g.classList.add('clash'); things.get(c.object)?.g.classList.add('clash');
     const g = mk('g', { class: 'clash-line', 'data-clash': `${c.subject}|${c.object}` }, layers.clashes);
+    g.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); clashMenu(c, e); });
     const lift = 40 + Math.abs(b.x - a.x) * 0.2, mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - lift;
     mk('path', { d: `M${a.x.toFixed(1)} ${(a.y - a.r).toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${(b.y - b.r).toFixed(1)}` }, g);
     const [first, second] = String(c.terms ?? '').split(',').map((x) => wordsOf(x.trim()));
@@ -534,6 +535,23 @@ function showMenu(a, onto, e) {
     try { await edit(c[2]); } catch (err) { console.error(err); say(err.message); }
   });
   menu.querySelector('button')?.focus();
+}
+// A contradiction pressed: the facts stated between the two of them, of the kinds that clash, each to take back with one press.
+function clashMenu(c, e) {
+  const terms = String(c.terms ?? '').split(',').map((x) => x.trim());
+  const facts = view.links.filter((l) => l.stated && terms.includes(l.property) && ((l.subject === c.subject && l.object === c.object) || (l.subject === c.object && l.object === c.subject)));
+  const choices = facts.map((l, i) => [`f${i}`, words('map-take-back', { fact: `${labelOf(l.subject)} ${l.words || wordsOf(l.property)} ${labelOf(l.object)}` }), [{ op: 'unstate', subject: l.subject, property: l.property, object: l.object }]]);
+  menu.innerHTML = `<h3>${esc(words('tree-menu-title', { a: labelOf(c.subject), b: labelOf(c.object) }))}</h3>` + choices.map(([k, text]) => `<button type="button" data-choice="${k}">${esc(text)}</button>`).join('')
+    + `<button type="button" class="cancel" data-choice="">${esc(words('tree-menu-cancel'))}</button>`;
+  const box = svg.parentElement.getBoundingClientRect();
+  menu.style.left = `${Math.max(4, Math.min(box.width - 260, e.clientX - box.left + 8))}px`;
+  menu.style.top = `${Math.max(4, e.clientY - box.top + 8)}px`;
+  menu.hidden = false;
+  for (const btn of menu.querySelectorAll('[data-choice]')) btn.addEventListener('click', async () => {
+    const ch = choices.find((x) => x[0] === btn.dataset.choice);
+    hideMenu();
+    if (ch) try { await edit(ch[2]); } catch (err) { console.error(err); say(err.message); }
+  });
 }
 function hideMenu() { menu.hidden = true; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideMenu(); });
