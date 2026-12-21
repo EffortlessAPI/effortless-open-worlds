@@ -52,7 +52,9 @@
     const shown = (m) => { const d = definitions.get(m.class); return !d || !d.SwitchField || world[d.SwitchField] !== false; };
     return {
       stated: inOrder([...need(view, 'links').filter((l) => l.stated).map(link), ...need(view, 'isA').filter((m) => m.stated).map(isA), ...need(view, 'values').filter((v) => !v.derived).map(value)]),     // (a derived value is worked out, never stated)
-      follows: inOrder([...view.links.filter((l) => !l.stated && l.concluded).map(link), ...view.isA.filter((m) => !m.stated && m.concluded && !defined(m)).map(isA)]),
+      // (a value worked out by a formula, a derived value, is a conclusion too: the world counts it so, CountOfConclusions; owner, 2026-12-20)
+      follows: inOrder([...view.links.filter((l) => !l.stated && l.concluded).map(link), ...view.isA.filter((m) => !m.stated && m.concluded && !defined(m)).map(isA),
+        ...need(view, 'values').filter((v) => v.derived).map((v) => ({ ...value(v), derived: true, at: v.at ?? null }))]),
       defined: inOrder(view.isA.filter((m) => !m.stated && defined(m) && shown(m)).map(isA)),
     };
   }

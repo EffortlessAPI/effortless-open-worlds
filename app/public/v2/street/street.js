@@ -828,7 +828,9 @@ const termOf = (widget, role) => {
       const rows = (kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all)
         .filter((f) => !picked || f.subject === picked || (f.kind !== 'value' && f.object === picked));
       const chips = used.length > 1 ? `<span class="rule-chips">${used.map((r) => `<button type="button" class="rule-chip${ruleFilter.has(r.id) ? ' on' : ''}" data-rule-filter="${esc(r.id)}" aria-pressed="${ruleFilter.has(r.id)}" title="${esc(`${r.label}: ${r.explanation}`)}">${esc(r.glyph || r.label)}</button>`).join('')}</span>` : '';
-      const by = (f) => (kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
+      // (a value worked out by its formula says so, with the formula on hover: it is concluded by no rule)
+      const formulaOf = (f) => (lastView.properties || []).find((p) => p.PropertyId === f.property)?.ValueFormula ?? '';
+      const by = (f) => (kind === 'follows' && f.derived ? `<i class="by" title="${esc(words('derived-title', { formula: formulaOf(f) }))}">${esc(words('derived-tag'))}</i>` : kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
       const plus = kind === 'stated' ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';

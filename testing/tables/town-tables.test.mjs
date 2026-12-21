@@ -103,7 +103,9 @@ function same(tables, hub, where, defs = DEFINED) {
   const rest = withoutDefined(tables, defs), defined = tables.classes.size - rest.classes.size;
   const problems = [...differ(rest.links, hub.links, 'link'), ...differ(rest.classes, hub.classes, 'class')];
   assert.deepEqual(problems, [], `${where}: ${problems.slice(0, 12).join('; ')}`);
-  assert.equal(tables.conclusions - defined, hub.conclusions, `${where}: the conclusions counted (${defined} of the tables' are members of defined classes)`);
+  // (and a derived value an individual has is one of its conclusions in the tables, which the stored rulebook's own engine does not compute)
+  const worked = [...tables.derived.values()].reduce((n, by) => n + [...by.values()].filter((v) => v !== null && v !== undefined && v !== '').length, 0);
+  assert.equal(tables.conclusions - defined - worked, hub.conclusions, `${where}: the conclusions counted (${defined} of the tables' are members of defined classes, ${worked} are derived values)`);
 }
 
 // A kind of link a town brings (Properties.IsCarried) has no candidate rows in the stored rulebook, so its own engine concludes nothing for it, while
