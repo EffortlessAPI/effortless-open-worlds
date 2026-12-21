@@ -225,6 +225,17 @@
       "MaxCount": 0,
       "IsClosedWorld": true,
       "SortOrder": 30
+    },
+    {
+      "ClassDefinitionId": "UndrawnWidget",
+      "Label": "Undrawn widget",
+      "Meaning": "A widget no visualizer implements, as far as the catalog says: a story may use it, and no picture draws it yet.",
+      "IntersectionOf": "Widget",
+      "OnProperty": "implements",
+      "OnInverse": true,
+      "MaxCount": 0,
+      "IsClosedWorld": true,
+      "SortOrder": 31
     }
   ],
   "individuals": [
@@ -938,6 +949,14 @@
       "name": "Civic life",
       "portrait": {
         "emoji": "🗳️"
+      }
+    },
+    {
+      "id": "Pets",
+      "label": "Pets",
+      "name": "Pets",
+      "portrait": {
+        "emoji": "🐾"
       }
     }
   ],
@@ -4541,6 +4560,36 @@
       "TownHall",
       "hasDescription",
       "A town hall: the council chamber, an election's results board, the town's notices, and the square with its wards and businesses."
+    ],
+    [
+      "Pets",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Pets",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Pet"
+    ],
+    [
+      "Pets",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isPetOf"
+    ],
+    [
+      "Pets",
+      "binds",
+      "pet=Pet"
+    ],
+    [
+      "Pets",
+      "binds",
+      "petOf=isPetOf"
+    ],
+    [
+      "FamilyHistory",
+      "uses",
+      "Pets"
     ]
   ],
   "rules": {
