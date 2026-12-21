@@ -6,17 +6,17 @@ formulas. Three engines generated from that rulebook compute it (TypeScript, Pos
 are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
 Every view that can change the world changes the same rows.
 
-> **A working research prototype**, [MIT licensed](LICENSE), built since November 2026 by one maintainer working
-> with AI assistants. Everything is in this repository: clone it, and the app runs, the build runs and the tests
-> run. The build's generators are the free hosted Effortless tools, called by the `effortless` CLI
-> (`npm install -g @effortlessapi/cli`). What they generate is committed, so the app needs no build to start.
+It is one of more than 25 rulebooks of a larger, tested corpus, and the engines it is built with are graded
+there value by value: [the receipts](#the-receipts) are further down.
+
+> [MIT licensed](LICENSE). Clone it, and the app runs, the build runs and the tests run. The build's generators are
+> the Effortless tools, called by the open-source `effortless` CLI ([MIT](https://github.com/EffortlessAPI/cli),
+> `npm install -g @effortlessapi/cli`). The tools are free to use, with no account and no licence. What they
+> generate is committed, so the app needs no build to start.
 
 ![The street on the left, the world's graph on the right, and the row of views above them](assets/the-street-and-the-graph.png)
 
-## Where this sits
-
-It is built on the [Effortless Rulebook](https://github.com/effortlessapi/effortless-rulebooks) format: one rulebook
-compiled into code for many targets by the Effortless tools. This repository asks one question:
+## The question
 
 **Can an ontology, the kind of model OWL is written for, be kept as rows and spreadsheet-style formulas, and still
 be checked by an OWL reasoner, opened by an ontologist, and edited by anyone?**
@@ -25,36 +25,32 @@ The bet: formulas are easier to read and write than OWL or SQL, and the heavier 
 them. An [Effortless Rulebook](effortless-rulebook/effortless-rulebook.json) is one JSON file of tables, rows and
 formulas: schema, data, lookups, aggregations and side-effect-free functions, and nothing else.
 
-## The one thing to try
+## One world, ten forms
 
-Start Bremen Musician Town from home, the town a new person starts with. Donny is in grade 3. The town opens on
-three views: the Street, the Graph and the Ontology. The **+** after them installs any other view.
+Every form below is the same rows. Change the world in one, and every other shows the change.
 
-1. **On the Street**, open Donny's card and make it grade 4.
-2. **OWL and SHACL**: the Turtle says 4. Type 5 and press Apply the text.
-3. **LinkML**: the data says 5. Make it 6.
-4. **Concepts**: the Student table's `hasGradeLevel` column says 6. Make it 7.
-5. Carry on through the Postgres tables, the rulebook editor and the Excel workbook.
-
-There is one set of rows, and each view reads them and writes them back.
-
-Next, state something the model has never heard of: on a card, or in **Discuss** in plain words, add "has
-graduated" and set it for Donny. No view has a drawing for it, so the Street does not change. The fact is still
-in the graph, the Turtle, the LinkML data, the tables and the workbook, and it goes out again with the town.
-[The tour](docs/tour.md) walks every view.
-
-## Formats, engines and views
-
-These are three kinds of thing, and this page keeps them apart.
-
-| Kind | Which | Both ways? |
+| Form | What it is | Edits the world |
 |---|---|---|
-| **Files it reads and writes** | The rulebook JSON (the one stored form), a world file (`.town.json`), OWL 2 in Turtle with SHACL, LinkML (schema and data), an Excel workbook | Yes, each one. [Formats and round trips](docs/formats.md) says what each one refuses or only carries. |
-| **Engines that compute it** | Generated TypeScript, generated Postgres views, generated OWL and SHACL rules | Not formats. They compute; Compare holds them to each other value by value. |
-| **Views of the same rows** | Twenty visualizers: pictures made for a kind of world, and standard views (Graph, OWL and SHACL, LinkML, Ontology and Concept editors, Postgres tables, the rulebook editor, Excel, Docs, Discuss) | Those that edit write back to the same rows. |
+| **A picture** | The Street, a Garage, a Railway, a Fair...: a drawing made for one kind of world | By dragging |
+| **Graph** | Who is in the world, the links between them, and what the rules conclude | Facts and rules |
+| **OWL and SHACL** | The Turtle an ontologist opens in Protégé, with SHACL checks | Typed and applied |
+| **LinkML** | A LinkML schema and its data, accepted by LinkML's own validator | The data |
+| **Ontology** | The OWL as tables: things, properties, statements, axioms, rules | Rows |
+| **Concepts** | A table per class and per property, as a domain expert lays it out | Rows and columns |
+| **Postgres** | The generated database: a fact is a row, a rule is a column | Rows |
+| **Rulebook** | The general editor every rulebook gets, which knows nothing of worlds | Rows and formulas |
+| **Excel** | A sheet per table, every rule a live formula | Out and back in |
+| **Docs** | The rules in plain language, in 16 languages | Read only |
 
-**Explained down to what was stated.** Hover any computed value for the rule that made it and its *witness*: the
-values that rule read, down to the facts somebody stated ([The tools and the engines](docs/tools-and-engines.md)).
+**Try it.** Start Bremen Musician Town from home. Donny is in grade 3. On the Street, open his card and make it
+grade 4. In OWL and SHACL the Turtle says 4: make it 5. In LinkML the data says 5: make it 6. Carry on through
+Concepts, Postgres, the rulebook editor and Excel. Then state something no view has a drawing for ("has graduated",
+on a card or in **Discuss**): the Street does not change, and the fact is in every other form and goes out with
+the world. [The tour](docs/tour.md) walks every view.
+
+**Three engines compute it**: generated TypeScript, generated Postgres views, and generated OWL and SHACL rules,
+held to each other value by value. Hover any computed value for the rule that made it and its *witness*: the values
+that rule read, down to the facts somebody stated ([The tools and the engines](docs/tools-and-engines.md)).
 
 ## Worlds, and what a world says that nothing draws
 
@@ -74,7 +70,20 @@ chooses its own row of views.
 the world what holds and draws the answer; it decides nothing. Formulas run on the **world's own clock**
 (stop, start, speed up), so a conclusion that depends on time, such as a ride that has ended, comes from the rules.
 
-## What has been checked
+## How it reasons
+
+- **Materialisation.** The rules forward-chain until a count proves nothing is left to conclude, on every engine.
+- **What it covers.** Property axioms (inverse, symmetric, transitive, subproperty, disjoint, domain and range,
+  chains of two links) and defined classes. Like her reasoner, it never concludes that a thing is linked to itself;
+  OWL does, and that is the one place the two part ways ([For ontologists](docs/ontologists.md)).
+- **Beyond OWL.** A class defined by a closed-world count or by comparing two values is concluded by the rules and
+  kept out of the OWL file, because OWL has no way to say it ([Formats and round trips](docs/formats.md)).
+- **Two checks, two questions.** The engines agreeing shows each compiler is faithful to the formulas. HermiT, which
+  knows nothing of this project, shows the formulas are right.
+
+## The receipts
+
+### In this repository
 
 Dated figures: [How it is checked](docs/checks.md) has every test, [For ontologists](docs/ontologists.md) the
 HermiT numbers in full.
@@ -93,18 +102,16 @@ HermiT numbers in full.
 - **Scale.** On 2026-12-19 and 2026-12-20 the scale test ran a world of 1,025 individuals with 65,792 ancestor
   links. TypeScript, Postgres and the OWL rules each answered within ten seconds after a change, and every one of
   the 1,073,593 cells the OWL rules computed matched TypeScript
-  ([`scale.test.mjs`](testing/scale/scale.test.mjs)). A triple store with a rule set
-  does this in far less.
+  ([`scale.test.mjs`](testing/scale/scale.test.mjs)).
 
-## What it is not
+### In the larger corpus
 
-- **Not a replacement for an OWL toolchain.** This is materialisation: forward chaining until a count proves
-  nothing is left to conclude. Its OWL is a dialect with limits. It has property axioms (inverse, symmetric,
-  transitive, subproperty, disjoint, domain and range, and chains of two links) and a few kinds of defined class.
-  There are no general class expressions. Unlike OWL, it never concludes that a thing is linked to itself.
-- **Not every rule in OWL.** A class defined by a closed-world count or a comparison of two values is concluded,
-  never written as OWL ([Formats and round trips](docs/formats.md)).
-- **Engines that agree show the compilers are faithful, not that the rules are right.** That is what HermiT is for.
+This repository is one of more than 25 rulebooks of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
+a hub-and-spoke framework where business rules are defined once as data, not code or prose: banking, state
+machines, medicine, Simpson's paradox, power laws and fractals, and more. Each is injected mechanically into 15+
+execution substrates (Postgres, Python, Go, TypeScript, English, OWL, Excel, ARM64, COBOL...), and every substrate
+is graded value by value against the same answer key. The generators that build this repository's engines are
+among the ones graded there.
 
 ## Run it
 
@@ -154,5 +161,7 @@ versions, an engine per person) in [SAAS-PLAN.md](SAAS-PLAN.md).
 It began as a rebuild of Jessica Talisman's interactive ontology explainer, the companion to her article
 [What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology). The idea of teaching an
 ontology through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
-says what is hers and what was added. The code is under the [MIT License](LICENSE).
+says what is hers and what was added. It is built with the Effortless Rulebook methodology
+([effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks)). The code is under the
+[MIT License](LICENSE).
 

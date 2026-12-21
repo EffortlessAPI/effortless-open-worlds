@@ -2,7 +2,7 @@
 # Written by rulebook-to-linkml from a rulebook; linkml-to-rulebook reads the rulebook back from it.
 # A table is a class, a field an attribute, a link a range; the erb: annotations carry what LinkML has no
 # word for (a field's formula above all), exactly as the rulebook writes it.
-id: https://effortlessapi.github.io/effortless-rulebooks/ns/towns
+id: https://effortlessapi.github.io/effortless-open-worlds/ns/towns
 name: effortless_towns
 title: Effortless Towns
 description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page''s own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added.'
@@ -12,7 +12,7 @@ annotations:
   erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts TownTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures TownTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
 prefixes:
   linkml: https://w3id.org/linkml/
-  towns: https://effortlessapi.github.io/effortless-rulebooks/ns/towns#
+  towns: https://effortlessapi.github.io/effortless-open-worlds/ns/towns#
   erb: https://effortlessapi.com/ns/erb#
 default_prefix: towns
 default_range: string

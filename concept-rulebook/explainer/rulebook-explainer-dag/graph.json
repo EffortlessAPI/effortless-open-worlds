@@ -67,14 +67,14 @@
       {
         "MetaKey": "model_namespace",
         "ValueType": "string",
-        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#",
+        "StringValue": "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#",
         "JsonValue": null,
         "Name": "model_namespace"
       },
       {
         "MetaKey": "model_iri",
         "ValueType": "string",
-        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns",
+        "StringValue": "https://effortlessapi.github.io/effortless-open-worlds/ns/towns",
         "JsonValue": null,
         "Name": "model_iri"
       },
@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-rulebooks/ns/process#\", \"prefix\": \"process\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}}",
         "Name": "type-namespaces"
       },
       {

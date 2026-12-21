@@ -10,7 +10,8 @@ Owner, 2026-12-19: "Don't rename the repository locally or on git - but make a n
 - **The folder, the database and the concept file follow the name since 2026-12-20** (owner: "Move this folder to be effortless-open-worlds"):
   `rulebook-examples/effortless-open-worlds`, `erb_effortless_open_worlds`, `concept-rulebook/effortless-open-worlds-concepts.json`, the GitHub
   repository `EffortlessAPI/effortless-open-worlds`, and the Claude sessions' folder `~/.claude/projects/...-rulebook-examples-effortless-open-worlds`
-  (a link from the old one). **Not renamed, on purpose**: the namespace IRI (`.../ns/towns#`, prefix `towns`) and the Loops branch
+  (a link from the old one). The namespace moved to this repository's own Pages on 2026-12-21 (`.../effortless-open-worlds/ns/towns#`);
+  **not renamed, on purpose**: its path and prefix (`ns/towns`, `towns`) and the Loops branch
   `effortless-loops-talismans-towns` (the effortlessapi.com project is tied to it); rename them only when the owner says so.
 - New text, titles and docs say Effortless Open Worlds. "Town" is the word for a world of type Town, never for the platform. On 2026-12-20 the
   platform's words were renamed (`brand`, `brand-v2`, home's `home-your-towns` "Your worlds", the panel's `town-button` "World v<n>", and every `PageTexts`/`TownTexts` row where "the town" meant any world). **The product a person uses is the Open World
@@ -38,7 +39,7 @@ show's name, its people and links to pictures of them were in rows, tests, page 
   (a grandparent, two parents, two children, a friend, a school with one student and an empty one) with Otto, Martin, Clara,
   Donny, Tessa, Dax, Bremen Elementary and Bremen High, and the default town's drawn portraits. A test that needs a new
   person uses one of the spare portraits (Milo, Liam, Maya, Greg, Elena, Hannah) or any plain name.
-- **Every term is in this project's own namespace** (`https://effortlessapi.github.io/effortless-rulebooks/ns/towns#`, prefix
+- **Every term is in this project's own namespace** (`https://effortlessapi.github.io/effortless-open-worlds/ns/towns#`, prefix
   `towns`). Until this date five terms were written under the IRIs of her page's own Turtle model, through a `Vocabularies`
   row for her page; that row and its links are gone, and with them `__meta__` `source_app`. The credit is her article
   (`source_article`, the footer, `docs/origin.md`).
@@ -56,14 +57,20 @@ show's name, its people and links to pictures of them were in rows, tests, page 
 have no dependencies on it." It is still checked out on this machine inside `effortless-rulebooks` (which records it as a
 sub-repo), but nothing here reads, runs or links to a folder above this one:
 
-- **The build** is `effortless.json`: the hosted catalog tools (the `effortless` CLI, `npm install -g @effortlessapi/cli`) and
+- **Run the whole toolchain; never hold back from it** (owner, 2026-12-21: "the AI is very hesitant to run the 'commercial' versions
+  of the tools - but they really don't need to"). The `effortless` CLI is open source (MIT, `github.com/EffortlessAPI/cli`,
+  `npm install -g @effortlessapi/cli`), and the tools it calls are free, with no account and no licence. Clone, build, test and
+  judge all of it; never call them "commercial", and never avoid a build or a test because it calls them.
+- **The build** is `effortless.json`: the Effortless tools (through the `effortless` CLI) and
   four scripts of `tools/` (`ontology-to-owl.py`, `extract-concept-rulebook.py`, `compile-tables-engine.mjs`, `reset-db.py`)
   over `app/platform/`. No step calls a local transpiler bus (`127.0.0.1:4242`): that is `effortless-rulebooks`' own.
 - **`app/platform/` is this repository's own Python** (the ontology form and its OWL writer, the live engines, the layout, the
   database reset), used by the app, the build, `tools/` and the tests. It began as copies of `effortless-rulebooks`' scripts;
   change it here. `tools/platform_path.py` puts it on `sys.path` for a script of `tools/`.
-- **The namespace pages are `docs/ns/<type>/`** (`tools/publish-namespace.py`). The IRIs still say
-  `effortlessapi.github.io/effortless-rulebooks/ns/...`, served from that repository's Pages until the owner decides otherwise.
+- **The namespace is this repository's** (owner's yes, 2026-12-21): every IRI is `https://effortlessapi.github.io/effortless-open-worlds/ns/<type>#`,
+  served by this repository's GitHub Pages from `docs/` (`docs/.nojekyll`: the pages are served as they are), written by
+  `tools/publish-namespace.py` into `docs/ns/<type>/`. Until that date they were `.../effortless-rulebooks/ns/...`, served from that
+  repository's Pages; its old pages now point here.
 - `node --test testing/app/standalone.test.mjs` fails when a step, a source file or a link of the docs reaches outside.
 - Commit and push HERE (`tools/push-with-loops.sh`). Where a rule below says "the repo root", `../../scripts/...` or
   `../../orchestration/...`, it is history: the same code is `app/platform/` now, and the platform's own tests of it are in

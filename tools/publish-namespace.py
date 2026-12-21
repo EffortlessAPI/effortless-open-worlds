@@ -2,7 +2,7 @@
 """Writes this ontology's namespace document: what answers at the IRI every term of it starts with.
 
 The ontology's own terms are written in `__meta__` model_namespace,
-https://effortlessapi.github.io/effortless-rulebooks/ns/towns# . This repository's docs/ns/ holds what answers at that
+https://effortlessapi.github.io/effortless-open-worlds/ns/towns# . This repository's docs/ns/ holds what answers at that
 address, one folder per world type (docs/ns/towns/ holds the two files below):
 
     towns.ttl   the ontology as OWL 2 in Turtle: the platform's export of the rulebook (orchestration/ontology_owl.py),
@@ -180,7 +180,7 @@ def world(kind: str):
 
 
 def main(argv) -> int:
-    served = "https://effortlessapi.github.io/effortless-rulebooks/"
+    served = "https://effortlessapi.github.io/effortless-open-worlds/"
     made = [(of.read_rulebook(RULEBOOK), None)] + [world(kind) for kind in WORLDS]
     wanted = {}
     for rulebook, turtle in made:

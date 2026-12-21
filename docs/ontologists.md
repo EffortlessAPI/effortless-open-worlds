@@ -10,7 +10,7 @@ maps to OWL and RDF, how it reasons, how that was checked against HermiT, and wh
 [`ontology/effortless-rulebook.ttl`](../ontology/effortless-rulebook.ttl) is the ontology in Turtle: a TBox and an ABox, written
 from the rulebook's rows by [`ontology_owl.py`](../app/platform/orchestration/ontology_owl.py) (the build step
 `ontologytoowl`, [`tools/ontology-to-owl.py`](../tools/ontology-to-owl.py)). The same file answers at the ontology's namespace,
-<https://effortlessapi.github.io/effortless-rulebooks/ns/towns>, and the running app writes it from the rows as
+<https://effortlessapi.github.io/effortless-open-worlds/ns/towns>, and the running app writes it from the rows as
 they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL and opens in Protégé.
 
 | In the file | Is, in [`effortless-rulebook.json`](../effortless-rulebook/effortless-rulebook.json) |
