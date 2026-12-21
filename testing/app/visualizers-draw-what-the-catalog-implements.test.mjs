@@ -1,11 +1,10 @@
 // Every picture draws exactly the widgets the catalog says it implements, and lists the rest (owner, 2026-12-21, of video 08: "every picture draws exactly the
 // widgets the catalog says it implements"). A catalog that omits a widget of a picture must never make the picture throw: what the widget would have drawn is
-// carried and listed at the side. With none of its widgets a picture draws nothing and everybody is listed. (The Garage's plan has uncommitted work of another
-// session at the time of writing: it joins the list below when that is committed.)
-// Run: node --test testing/app/visualizers-draw-what-the-catalog-implements.test.mjs        (port 43456)
+// carried and listed at the side. With none of its widgets a picture draws nothing and everybody is listed. // Run: node --test testing/app/visualizers-draw-what-the-catalog-implements.test.mjs        (port 43456)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
+import { garagePlan } from '../../app/public/v2/garage/plan.js';
 import { fairPlan } from '../../app/public/v2/fair/plan.js';
 import { railwayPlan } from '../../app/public/v2/railway/plan.js';
 import { kitchenPlan } from '../../app/public/v2/kitchen/plan.js';
@@ -16,6 +15,7 @@ import { readWorld } from '../../app/public/v2/workflow/read.js';
 
 const PORT = 43456;
 const PICTURES = [
+  { visualizer: 'Garage', template: 'rosas-garage', plan: garagePlan },
   { visualizer: 'Fair', template: 'family-fair', plan: fairPlan },
   { visualizer: 'Railway', template: 'valley-line', plan: railwayPlan },
   { visualizer: 'Kitchen', template: 'corner-kitchen', plan: kitchenPlan },
