@@ -505,6 +505,7 @@ const people = new Map();         // what the links widget lights and steps back
 function makePerson(q) {
   const g = mk('g', { class: 'thing person', 'data-thing': q.id, 'data-person': q.id }, layers.people);
   const figure = mk('g', { class: 'figure' }, g);
+  mk('rect', { class: 'hit', x: -20, y: -20, width: 40, height: 76, fill: 'transparent' }, figure);   // (a pick target that moves with them: a click anywhere on a body, not only the face, is theirs, even on a moving ride)
   const parts = bodyOf(figure, q.id);
   const head = mk('g', { class: 'head' }, figure);
   mk('circle', { class: 'ring', r: 17 }, head);

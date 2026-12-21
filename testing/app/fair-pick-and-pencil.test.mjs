@@ -51,7 +51,8 @@ test('a click picks a person, a ride or a stand; its pencil opens its card', { t
     await page.click(pen[0], pen[1]);
     await page.until(cardOpen, 'the card, from the pencil');
     // A click on the sky over the fair lets go.
-    const ground = await page.run(`(() => { const r = document.getElementById('fair').getBoundingClientRect(); return [r.x + 12, r.y + 12]; })()`);
+    // (a point of the sky the card does not cover: the card goes where it covers least, which can be the corner)
+    const ground = await page.run(`(() => { const r = document.getElementById('fair').getBoundingClientRect(), c = document.getElementById('card-pop').getBoundingClientRect(); return [[12, 12], [r.width - 12, 12], [r.width / 2, 12]].map(([x, y]) => [r.x + x, r.y + y]).find(([x, y]) => x < c.x || x > c.right || y < c.y || y > c.bottom); })()`);
     await page.click(ground[0], ground[1]);
     await page.until(`${picked}.length === 0`, 'nothing picked');
   } finally { await page.close(); app.stop(); }
