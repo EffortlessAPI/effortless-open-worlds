@@ -900,6 +900,11 @@ derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the 
   with `startedRidingAt` `MaxCount` 0 `IsClosedWorld`: a definition may ask a VALUE property how many of its values are said, in the closed world
   (rulebook-to-ontology `reasoning.py` `_absent`; never OWL). The Midway's role `noStart` turns such a rider away beside the ride under a sign
   (`fair-no-start`), and a drag onto the ride states the start and lets them on. `node --test testing/app/fair-no-start.test.mjs`.
+  **A drop onto a ride restarts the ride** (owner, 2026-12-20: "otherwise it looks like they have already finished the ride"): the Fair takes back the
+  start it read and states the world's now. **A value is taken back as a page READ it** (`{ op: 'unstate', value }`): the engine spells a time its own
+  way, so the stated fact is the one whose value means the same (`sameValue` in `server.js`: a time by its instant, a number by its value), and one
+  nobody stated is refused by name; until then the unstate found nothing and did nothing, the old start stayed and the ride was over at once. And
+  Postgres's times are instants (`normalize` in `lib/engines.mjs`): a Date was written out as "Sun Dec 20 2026 ...". `testing/app/fair-ride-restarts.test.mjs`.
 - **A card adds a derived value**: Add a property's fifth choice, "worked out by a formula" (the formula and what it gives), is the same
   `{ op: 'derive' }`; a derived value on a card is a computed chip (its formula on hover, the explainer's mark), never a box, and Add a fact
   never offers it. What came of a change made in a card is said inside it too (`.card-said`: framed as the card alone, the tray is hidden).

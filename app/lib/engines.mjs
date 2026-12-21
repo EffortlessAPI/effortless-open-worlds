@@ -28,8 +28,12 @@ function normalize(value, datatype) {
   const blank = value === null || value === undefined || value === '';
   if (datatype === 'boolean') return blank ? null : (value === true || value === 'true' || value === 't');
   if (NUMERIC.has(datatype)) return blank ? 0 : Number(value);
+  // (Postgres hands a timestamp over as a Date, whose own text is "Sun Dec 20 2026 ...": a time is written as the instant it is, as the other engines write it)
+  if (value instanceof Date) return instantText(value);
   return blank ? null : String(value);
 }
+// An instant as ISO-8601 in UTC, to the second unless it has a part of one: 2026-12-20T15:00:00+00:00.
+const instantText = (d) => { if (Number.isNaN(d.getTime())) throw new Error('An engine answered a time that is no instant'); return d.toISOString().replace(/\.000Z$/, '+00:00').replace(/Z$/, '+00:00'); };
 
 // One computed value for a page that shows a whole row: like normalize, but a blank number
 // stays blank (a person with no age has no age, not 0).
