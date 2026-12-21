@@ -6,6 +6,7 @@
 //  - A link is an arrow from the subject's box to the object's box, labelled with the property's words: solid when stated, dashed when only concluded.
 //  - Up to ALL_ARROWS_UP_TO individuals every arrow is drawn; beyond that only the links of the box pointed at or picked (the page says so).
 import { picking } from '../street/scene/pick.js';
+import { worldBar } from '../street/scene/worldbar.js';
 
 const ALL_ARROWS_UP_TO = 100;
 const BOX_W = 150, BOX_H = 26, GAP = 8, LANE_W = 260, TOP = 40, PAD = 12;
@@ -24,12 +25,33 @@ let town, boxes = new Map(), arrows = [], picked = null, hovered = null, all = f
 const Pick = picking({ selector: '.box[data-id]', idOf: (g) => g.dataset.id, label: (id) => town?.individuals.find((i) => i.id === id)?.label || id,
   changed: (_, now) => { if (now === picked) return; picked = now; if (town) { refreshLit(); showPanel(); } } });
 
+// The Board follows the world (owner's report on video 08, 2026-12-21: "the Board never redraws after a change"): it looks at the world when it opens,
+// when the page around it says the world changed (erb-look, as every visualizer hears it), and every 2.5 s; it draws again only when what the world
+// holds changed, keeping the box that is picked and where the board is scrolled to.
+let seen = null, looking = false;
 async function load() {
-  const r = await fetch('/api/town', { headers: backend ? { 'X-ERB-Backend': backend } : {} });
-  town = await r.json();
-  if (town.error) { document.getElementById('message').textContent = town.error; return; }
-  draw();
+  if (looking) return;
+  looking = true;
+  try {
+    const r = await fetch('/api/town', { headers: backend ? { 'X-ERB-Backend': backend } : {} });
+    const next = await r.json();
+    if (next.error || !r.ok) { document.getElementById('message').textContent = next.error || `/api/town answered ${r.status}`; return; }
+    const key = JSON.stringify([next.world?.Label, next.world?.WorldType, next.individuals, next.classes, next.isA, next.links, next.values, next.totals]);
+    if (key === seen) return;
+    seen = key; town = next;
+    document.getElementById('message').textContent = '';
+    draw();
+    if (picked) showPanel();
+    Bar.lookAgain();
+  } finally { looking = false; }
 }
+// The world's bar (+ ⚙ ?) in the top right corner, as on every other visualizer: a change made in it is drawn at once.
+const Bar = worldBar({ engine: () => backend || '', onChanged: () => { load(); tellParent(); } });
+function tellParent() { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin); }
+window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') load().catch((err) => { document.getElementById('message').textContent = String(err); }); });
+setInterval(() => load().catch((err) => { document.getElementById('message').textContent = String(err); }), 2500);
+// (for a test or a film: the world as the Board last drew it)
+window.board = { town: () => town, picked: () => picked, look: () => load() };
 
 function lanes() {
   const broader = (id) => { const out = new Set(); let c = town.classes.find((x) => x.id === id); while (c && c.subClassOf && !out.has(c.subClassOf)) { out.add(c.subClassOf); c = town.classes.find((x) => x.id === c.subClassOf); } return out; };
