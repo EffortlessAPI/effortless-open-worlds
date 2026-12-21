@@ -60,3 +60,41 @@ test('the Garage has the world\'s bar: the plus adds somebody, the gear shows wh
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
+
+// The world bar's gear holds the rules too (owner, 2026-12-21: "the advanced version of the settings page has both the settings AND the rules ... just one
+// nice blue button"): it is the street's own picks box (v2/picks-box.js), Simple and Advanced, so a rule is switched from a visualizer's gear on camera and
+// never from the versions panel. Until this date the world bar's gear listed kinds of thing and kinds of fact and no rule.
+test('the world bar\'s gear on the Garage switches a rule: Advanced lists the rules, unticking Property chain takes the chain\'s conclusions away', { timeout: 180000 }, async () => {
+  const port = 43471, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.town.json') } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const chainOn = async () => (await app.api('GET', '/api/town')).rules.find((r) => r.RuleId === 'chain').IsEnabled === true;
+  try {
+    await page.size(1500, 900);
+    await page.until('window.garage?.plan() && document.querySelector("#world-bar iframe")', 'the garage and its bar');
+    await page.until(inBar((d) => d && d.getElementById('props-open')), 'the gear');
+    const gear = await page.run(at('#props-open'));
+    await page.click(gear[0], gear[1]);
+    await page.until(inBar((d) => !d.getElementById('props-pop').hidden && d.querySelector('#props-pop .ss-picks [data-picks-mode]')), 'the gear\'s box: the picks and their Simple / Advanced switch');
+    assert.equal(await page.run(inBar((d) => d.querySelectorAll('#props-pop input[data-pick^="rule:"]').length)), 0, 'Simple: the links alone, no rule listed');
+    assert.ok(await page.run(inBar((d) => d.querySelectorAll('#props-pop input[data-pick="isServedBy"]').length === 1)), 'the kinds of fact are listed');
+    await page.until(`${hostWidth} > 300`, 'the frame grows to the gear\'s box');
+    const adv = await page.run(at('#props-pop [data-picks-mode="advanced"]'));
+    await page.click(adv[0], adv[1]);
+    await page.until(inBar((d) => d.querySelector('#props-pop input[data-pick="rule:chain"]')), 'Advanced: the rules are listed');
+    assert.ok(await page.run(`document.getElementById('world-bar').getBoundingClientRect().bottom <= innerHeight`), 'the long box is never taller than the window: it scrolls inside its frame');
+    await page.run(inBar((d) => { d.querySelector('#props-pop input[data-pick="rule:chain"]').scrollIntoView({ block: 'center' }); return 1; }));
+    assert.equal(await chainOn(), true);
+    const before = (await app.api('GET', '/api/town')).links.filter((l) => l.property === 'isServedBy').length;
+    assert.ok(before > 0, 'the chain concludes who serves whom');
+    const chain = await page.run(at('#props-pop input[data-pick="rule:chain"]'));
+    await page.click(chain[0], chain[1]);
+    for (let i = 0; i < 60 && (await chainOn()); i++) await new Promise((r) => setTimeout(r, 250));
+    assert.equal(await chainOn(), false, 'Property chain is off');
+    assert.equal((await app.api('GET', '/api/town')).links.filter((l) => l.property === 'isServedBy').length, 0, 'and nobody is served by anybody');
+    await page.until(inBar((d) => !d.querySelector('#props-pop input[data-pick="rule:chain"]').checked), 'the gear says so');
+    await page.until(`window.garage.plan().customers.every((c) => !c.bay)`, 'the garage draws it: nobody waits by a bay');
+    // Advanced is the person's own way of looking: it stays, here and on the street.
+    assert.equal(await page.run(`localStorage.getItem('towns.street.picks')`), 'advanced');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

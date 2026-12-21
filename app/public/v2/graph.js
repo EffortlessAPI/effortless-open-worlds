@@ -782,6 +782,7 @@
   // (Who could join, what a pick needs, who holds it on and the change that switches picks are the shared reading of the town's answer,
   // v2/town-tools.js, which the street uses too: never a second reading here.)
   const Tools = window.TownTools;
+  const Picks = window.PicksBox.make({ tools: Tools, words: (key, values) => T(key, values), wordsOr: (key, fallback) => (V?.texts?.[key] ?? fallback) });
   const joinable = () => Tools.waiting(V);                       // { id, label, name, image }
   const portraitLabel = (row) => Tools.spaced(row.PortraitId);       // as the cast's own are (Martin, Bremen Elementary)
   // One of them joins: a new individual with that portrait, named as its id is.
@@ -1141,26 +1142,17 @@
     say('');
     try { const r = await fn(); await load(); await loadVersions(); await H.refresh(); if (r?.message) say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); await loadVersions(); }
   }
-  // The gear on the graph's bar: a THUMBNAIL of the town's configuration (owner, 2026-12-13): only the relationships and values that can be used, small, grouped, with the rules
-  // they need switched on with them (is parent of needs nothing; is child of brings Inverse; a friend link brings Symmetric). The whole configuration is the Town panel's.
-  // (a property with no table of its own counts whether or not it is switched on: the quick list must offer it to be switched on)
-  const gearPicks = () => [...definitions().map((d) => relPick(d.id)), ...kind('defined').filter((p) => !isBlank(p.SwitchField)).map((p) => p.FactPatternId)];
+  // The gear on the graph's bar (and the world bar's, on every visualizer): the world's picks, the shared box (Picks), the setting a ticked pick reads,
+  // and Everyone leaves town.
   function renderProps() {
     const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
     if (!list || !open) return;
     const all = definitions(), classes = kind('defined').filter((p) => !isBlank(p.SwitchField)), on = all.filter((d) => d.on).length + classes.filter((p) => world()[p.SwitchField]).length, total = all.length + classes.length;
     open.title = open.ariaLabel = `${T('town-relationships-title')} (${on} of ${total})`;
-    const groups = groupsOf();
-    const known = new Set(groups.map((g) => g.id));
-    const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
-      .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
-    // The kinds of thing the world includes (owner, 2026-12-20): one chip per class there is, the classes the town works out apart. One switched off
-    // has nobody in it, stated or concluded; a kind of fact that is on holds the classes it is said of (TownTools: it needs them).
-    const kinds = townPicks().all.filter((p) => p.kind === 'type');
-    const kindsHtml = kinds.length ? `<div class="props-group kinds" title="${esc(T('props-kinds-title'))}"><span class="props-name">${esc(T('props-kinds'))}</span>${kinds.map((p) => { const held = p.on && p.heldBy.length > 0; return `<label class="props-chip kind${p.on ? ' on' : ''}${held ? ' held' : ''}" title="${esc(held ? T('pick-locked', { links: p.heldBy.join(', ') }) : T(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }))}"><input type="checkbox" data-class-in="${esc(p.row.id)}" ${p.on ? 'checked' : ''}${held ? ' disabled' : ''}>${esc(p.label)}</label>`; }).join('')}</div>` : '';
-    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span>` +
-      `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + kindsHtml + sections.map((g) =>
-      `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('') + settingsHtml();
+    // The picks are the shared box's (../v2/picks-box.js), the same the street's gear draws: the kinds of thing the world includes, the kinds of fact
+    // it keeps, and in Advanced its rules and the classes it works out (owner, 2026-12-21: "the advanced version of the settings page has both the
+    // settings AND the rules ... just one nice blue button"). Under them the setting a ticked pick reads, and Everyone leaves town.
+    list.innerHTML = Picks.html(V) + settingsHtml();
     // Everyone leaves town from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
     const here = things().length;
     if (!here) gearLeaveArmed = false;
@@ -1200,7 +1192,7 @@
     } else { list.style.left = ''; list.style.right = ''; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; }
   }
   if (BARRED) document.addEventListener('pointerdown', (e) => {
-    const handle = e.target.closest?.('#props-pop h3');
+    const handle = e.target.closest?.('#props-pop h3, #props-pop .ss-head');
     if (!handle || e.target.closest('button, input, label') || e.button !== 0) return;
     const list = document.getElementById('props-pop'), r = list.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
     let moved = false;
@@ -1299,8 +1291,10 @@
     const t = e.target, pop = document.getElementById('town-pop');
     const bigNum = BARRED && t.closest('#props-pop .town-num');
     // All and None on the gear: everything it lists (All with what each needs), in one change.
-    const bulkProps = BARRED && t.closest('#props-pop [data-props-all], #props-pop [data-props-none]');
-    if (bulkProps) { const { edits } = pickEdits(gearPicks(), bulkProps.hasAttribute('data-props-all')); return edits.length ? edit(edits) : null; }
+    // A press in the gear's picks (a pick, All, None, Simple or Advanced): what the shared box asks for, sent as one change (with what each pick needs).
+    const asked = BARRED && t.closest('#props-pop .ss-picks') ? Picks.click(V, t) : null;
+    if (asked?.redraw) { renderProps(); return null; }
+    if (asked) return asked.ops.length ? edit(asked.ops).then(() => { if (asked.also?.length && asked.ids.length === 1) say(T(asked.on ? 'town-also-on' : 'town-also-off', { rules: asked.also.join(', '), what: pickLabel(fromTool(asked.ids[0])) })); }) : (renderProps(), null);
     if (bigNum) return edit([setWorld({ [bigNum.dataset.setting]: Number(bigNum.dataset.value) })]);
     if (!pop || !TOWN) return null;
     if (t.closest('#town-close')) { closePanel(); return null; }
@@ -1495,10 +1489,6 @@
   // ---- what a reader does
   document.addEventListener('change', (e) => {
     const el = e.target;
-    // The thumbnail's relationship: ticking it switches on the rules it needs, in the same change.
-    if (BARRED && el.dataset.prop) return togglePick(relPick(el.dataset.prop), el.checked);
-    if (BARRED && el.dataset.propPick) return togglePick(el.dataset.propPick, el.checked);
-    if (BARRED && el.dataset.classIn) return togglePick(`type:${el.dataset.classIn}`, el.checked);
     // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
     if (TOWN && (el.dataset.define || el.dataset.rule || el.dataset.world) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'rule', rule: el.dataset.rule, on: el.checked }]);

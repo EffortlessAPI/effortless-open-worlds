@@ -95,6 +95,11 @@ repair shops and some other workflow based thing". A visualizer is an individual
   at its side as carried (`unknownsInto` in `street/widgets/unknowns.js`), and a world with none of its terms opens and says so.
 - **Their pieces are shared, never copied**: the card that opens on a click (`street/scene/card.js`), a person's body (`street/scene/person.js`), the
   links drawn on hover (`street/widgets/links.js`, with `anchorOf` for a scene of its own), the list of what is carried.
+- **Every gear is one picks box** (2026-12-21; owner: "the advanced version of the settings page has both the settings AND the rules ... just one nice
+  blue button"): the street's gear (its Ontology half) and the world bar's on every other visualizer and beside every view (`graph.js`, `?frame=bar` and
+  `?frame=graph`) draw `app/public/v2/picks-box.js` (`PicksBox.make`, over `TownTools.picks`; looks `picks-box.css`): the kinds of thing, the kinds of fact,
+  and in Advanced the rules and the classes the world works out, kept as `towns.street.picks` in the browser. A rule is switched there on camera, never in
+  the versions panel. The world bar's frame is never taller than the window (its box scrolls). `node --test testing/app/world-bar.test.mjs`.
 - **What they show is concluded by the rules, not by the page**: the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
   in); the Workflow's "comes before" is transitive with "leads to" under it (14 links from 6 stated). The Workflow's "ready" (every step before it is
   done) is worked out in the page from those facts; it can become a rule. A Railway train calls at every station the chain says it `canGetTo` on its

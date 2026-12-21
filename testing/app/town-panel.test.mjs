@@ -312,16 +312,17 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
     assert.equal(await page.run(`document.getElementById('props-pop').hidden`), true, 'closed until asked for');
     await app.api('POST', '/api/town/reset/empty-town');
-    await page.run(`location.reload()`);
+    // (the classes the town works out are in the gear's Advanced view: the shared picks box, the same as the street's gear)
+    await page.run(`localStorage.setItem('towns.street.picks', 'advanced'); location.reload()`);
     await new Promise((r) => setTimeout(r, 1200));
-    await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-prop]').length > 5 && !document.querySelector('#props-pop input[data-prop="isParentOf"]').checked`, 'reloaded on the empty town');
+    await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])').length > 5 && !document.querySelector('#props-pop input[data-pick="isParentOf"]').checked`, 'reloaded on the empty town');
     await page.run(`document.getElementById('props-open').click()`);
-    await page.until(`!document.getElementById('props-pop').hidden && document.querySelectorAll('#props-pop input[data-prop]').length > 5`, 'the thumbnail');
-    const props = await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop)`);
+    await page.until(`!document.getElementById('props-pop').hidden && document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])').length > 5`, 'the thumbnail');
+    const props = await page.run(`[...document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])')].map((i) => i.dataset.pick)`);
     assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasGradeLevel'), 'the relationships and values that can be used');
     // what the town works out is in it too, and all of About a person
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop-pick]')].map((i) => i.dataset.propPick).sort()`), ['class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding']);
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop).filter((id) => ['hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick^="class:"]')].map((i) => i.dataset.pick).sort()`), ['class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding']);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])')].map((i) => i.dataset.pick).filter((id) => ['hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
     // the gear is in the graph's bar, in the top right corner, right beside the plus that adds people (owner, 2026-12-15), and its pop-up opens under it
     const place = await page.run(`(() => { const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
       return { gear: box('props-open'), plus: box('join-open'), pop: box('props-pop'), inBar: !!document.getElementById('props-open').closest('#graph-bar'), w: innerWidth, h: innerHeight }; })()`);
@@ -331,14 +332,14 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     assert.ok(place.pop.t >= place.gear.b && place.pop.b <= place.h && place.pop.r <= place.w, `its pop-up opens under it, inside the frame (${JSON.stringify(place.pop)})`);
     assert.ok(props.includes('isGrandparentOf') && props.includes('isA'), 'what a rule only concludes (is grandparent of) is in the list too: it can be switched off (owner, 2026-12-15)');
     const rules = async () => town(app);
-    await page.run(`document.querySelector('#props-pop input[data-prop="isParentOf"]').click()`);
-    await page.until(`document.querySelector('#props-pop input[data-prop="isParentOf"]').checked`, 'parent of on');
+    await page.run(`document.querySelector('#props-pop input[data-pick="isParentOf"]').click()`);
+    await page.until(`document.querySelector('#props-pop input[data-pick="isParentOf"]').checked`, 'parent of on');
     assert.equal(ruleIsOn(await townSays(app, (t) => isIn(t, 'isParentOf'), 'is parent of is in the ontology'), 'inverse'), false, 'is parent of does not need Inverse');
-    await page.run(`document.querySelector('#props-pop input[data-prop="isChildOf"]').click()`);
-    await page.until(`document.querySelector('#props-pop input[data-prop="isChildOf"]').checked`, 'child of on');
+    await page.run(`document.querySelector('#props-pop input[data-pick="isChildOf"]').click()`);
+    await page.until(`document.querySelector('#props-pop input[data-pick="isChildOf"]').checked`, 'child of on');
     await townSays(app, (t) => ruleIsOn(t, 'inverse'), 'is child of brings Inverse');
-    await page.run(`document.querySelector('#props-pop input[data-prop="isFriendOf"]').click()`);
-    await page.until(`document.querySelector('#props-pop input[data-prop="isFriendOf"]').checked`, 'friend of on');
+    await page.run(`document.querySelector('#props-pop input[data-pick="isFriendOf"]').click()`);
+    await page.until(`document.querySelector('#props-pop input[data-pick="isFriendOf"]').checked`, 'friend of on');
     await townSays(app, (t) => ruleIsOn(t, 'symmetric'), 'a friend link brings Symmetric');
   } finally { await page.close(); app.stop(); }
 });

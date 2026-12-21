@@ -22,15 +22,16 @@ test('the gear shows the big school\'s size only while Big school is on, at the 
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: copy() } });
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   const setting = `document.querySelector('#props-pop .town-setting')`;
-  const big = `document.querySelector('#props-pop input[data-prop-pick="class:BigSchool"]')`;
+  const big = `document.querySelector('#props-pop input[data-pick="class:BigSchool"]')`;
   // how far down its box each tick box is (a tick box that is ticked is drawn a little wider, so only its line is held)
-  const places = () => page.run(`(() => { const box = document.getElementById('props-pop').getBoundingClientRect(); return [...document.querySelectorAll('#props-pop .props-chip')].map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top - box.top)]); })()`);
-  const below = `(() => { const s = ${setting}.getBoundingClientRect().top; return [...document.querySelectorAll('#props-pop .props-chip, #props-pop h3')].every((c) => c.getBoundingClientRect().bottom <= s + 1); })()`;
+  const places = () => page.run(`(() => { const box = document.getElementById('props-pop').getBoundingClientRect(); return [...document.querySelectorAll('#props-pop .pk')].map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top - box.top)]); })()`);
+  const below = `(() => { const s = ${setting}.getBoundingClientRect().top; return [...document.querySelectorAll('#props-pop .pk, #props-pop .ss-head')].every((c) => c.getBoundingClientRect().bottom <= s + 1); })()`;
   try {
     await page.size(1300, 1000);
     await app.api('POST', '/api/town/reset/empty-town');
-    await page.run(`location.reload()`);
-    await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-prop]').length > 5`, 'the gear');
+    // (the classes the town works out are in the gear's Advanced view, the shared picks box's: the street's gear and the world bar's are one box)
+    await page.run(`localStorage.setItem('towns.street.picks', 'advanced'); location.reload()`);
+    await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-pick]').length > 5`, 'the gear');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden && ${big}`, 'the gear open');
     assert.equal(await page.run(`${big}.checked`), false, 'an empty town has no Big school');

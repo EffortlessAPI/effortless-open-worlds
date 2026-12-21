@@ -57,22 +57,22 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 test('the graph gear lists grandparent, unticking it takes grandparents off the graph, and All and None switch everything it lists', async () => {
   const app = await startApp({ engine: 'typescript', port: 43282, env: env() });
   const page = await openPage('http://127.0.0.1:43282/v2/graph.html?frame=graph&backend=typescript');
-  // (All and None are the kinds of fact and the classes the town works out; the kinds of thing the world includes, data-class-in, are switched one by one)
-  const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]:not([data-class-in])')]`;
+  // (All and None are the kinds of fact and the classes the town works out; the kinds of thing the world includes, type:<class>, are switched one by one)
+  const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]:not([data-pick^="type:"])')]`;
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
     await page.run(`document.getElementById('props-open').click()`);
-    await page.until(`!document.getElementById('props-pop').hidden && document.querySelector('#props-pop input[data-prop="isGrandparentOf"]')`, 'the gear lists grandparent');
-    await page.run(`document.querySelector('#props-pop input[data-prop="isGrandparentOf"]').click()`);
-    await page.until(`!document.querySelector('#props-pop input[data-prop="isGrandparentOf"]').checked`, 'grandparent unticked');
+    await page.until(`!document.getElementById('props-pop').hidden && document.querySelector('#props-pop input[data-pick="isGrandparentOf"]')`, 'the gear lists grandparent');
+    await page.run(`document.querySelector('#props-pop input[data-pick="isGrandparentOf"]').click()`);
+    await page.until(`!document.querySelector('#props-pop input[data-pick="isGrandparentOf"]').checked`, 'grandparent unticked');
     await soon(() => holding(app, 'isGrandparentOf'), (n) => n === 0, 'unticked on the gear: no grandparent');
 
-    await page.run(`document.querySelector('#props-pop [data-props-none]').click()`);
+    await page.run(`document.querySelector('#props-pop [data-picks-none]').click()`);
     await page.until(`${boxes}.every((i) => !i.checked)`, 'None unticks everything the gear lists');
     await soon(async () => (await town(app)).properties.filter((r) => r.IsOutOfOntology !== true).length, (n) => n === 0, 'None: every relationship is out');
 
-    await page.run(`document.querySelector('#props-pop [data-props-all]').click()`);
+    await page.run(`document.querySelector('#props-pop [data-picks-all]').click()`);
     await page.until(`${boxes}.every((i) => i.checked)`, 'All ticks everything the gear lists');
     await soon(() => holding(app, 'isGrandparentOf'), (n) => n > 0, 'All: grandparents are back (the chain rule with them)');
   } finally { await page.close(); app.stop(); }
@@ -88,13 +88,13 @@ test('a rule follows its relationships on the gear: ticked, a relationship bring
   // (the rules as the fields this test names them by: <Rule>IsOn)
   const FIELD = { inverse: 'InverseIsOn', symmetric: 'SymmetricIsOn', chain: 'ChainIsOn', domain: 'DomainRangeIsOn', disjoint: 'DisjointIsOn', subproperty: 'SubpropertyIsOn', transitive: 'TransitiveIsOn', subclass: 'SubclassIsOn' };
   const rules = async () => Object.fromEntries((await town(app)).rules.map((r) => [FIELD[r.RuleId], r.IsEnabled === true]));
-  const click = (id) => page.run(`document.querySelector('#props-pop input[data-prop="${id}"]').click()`);
+  const click = (id) => page.run(`document.querySelector('#props-pop input[data-pick="${id}"]').click()`);
   const on = (fields) => soon(rules, (w) => fields.every(([f, v]) => !!w[f] === v), JSON.stringify(fields));
   try {
     await page.size(1300, 1000);
     await app.api('POST', '/api/town/reset/empty-town');
     await page.run(`location.reload()`);
-    await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-prop]').length > 5`, 'the gear on the empty town');
+    await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-pick]').length > 5`, 'the gear on the empty town');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden`, 'the gear open');
     await on([['SubpropertyIsOn', false], ['TransitiveIsOn', false], ['SymmetricIsOn', false], ['InverseIsOn', false]]);
@@ -128,7 +128,7 @@ test('the gear\'s box is dragged by its title anywhere in the frame, and opens t
     await page.until(`document.getElementById('props-open')`, 'the gear');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden`, 'the box open');
-    const [x, y] = await page.run(`(() => { const r = document.querySelector('#props-pop h3').getBoundingClientRect(); return [r.left + 20, r.top + 8]; })()`);
+    const [x, y] = await page.run(`(() => { const r = document.querySelector('#props-pop .ss-head').getBoundingClientRect(); return [r.left + 20, r.top + 8]; })()`);
     await page.drag(x, y, 200, 300);
     const moved = await page.run(where);
     assert.ok(moved[0] < 400 && moved[1] > 250, `dragged to the left, lower (${moved})`);

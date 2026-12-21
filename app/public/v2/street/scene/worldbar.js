@@ -27,7 +27,8 @@ export function worldBar({ engine = () => '', onChanged = () => {} } = {}) {
     if (e.data?.type === 'erb-bar-size') {
       ready = true; open = !!e.data.open;
       host.style.width = `${Math.ceil(Number(e.data.width) || 0)}px`;
-      host.style.height = `${Math.ceil(Number(e.data.height) || 0)}px`;
+      // (never taller than the window: a box longer than that scrolls inside the frame, so its foot can be reached; the gear's Advanced list is long)
+      host.style.height = `${Math.min(Math.ceil(Number(e.data.height) || 0), Math.max(120, innerHeight - host.getBoundingClientRect().top - 8))}px`;
       host.classList.toggle('open', open);
     }
     if (e.data?.type === 'erb-changed') onChanged();
