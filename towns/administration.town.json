@@ -4654,5 +4654,56 @@
   ],
   "picture": {
     "emoji": "🗂️"
-  }
+  },
+  "groups": [
+    {
+      "label": "Pictures",
+      "picks": [
+        "implements",
+        "implementedBy",
+        "shows",
+        "hasPage",
+        "hosting",
+        "reads",
+        "writes",
+        "hasDescription",
+        "wearsStop",
+        "showsGraphBeside",
+        "rule:inverse",
+        "rule:domain"
+      ]
+    },
+    {
+      "label": "Stories",
+      "picks": [
+        "uses",
+        "usedBy",
+        "isStoryOf",
+        "canPartlyShow",
+        "rule:chain"
+      ]
+    },
+    {
+      "label": "Engines",
+      "picks": [
+        "computes"
+      ]
+    },
+    {
+      "label": "Parts of a picture",
+      "picks": [
+        "requiresTerm",
+        "supportsTerm",
+        "binds"
+      ]
+    },
+    {
+      "label": "Kinds of world",
+      "picks": [
+        "opensIn",
+        "startsWith",
+        "offersNext"
+      ]
+    }
+  ]
 }

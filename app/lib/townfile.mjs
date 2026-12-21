@@ -28,7 +28,7 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 const NOT_SETTINGS = ['Label', 'TownId', 'TownDescription', 'TownSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
 // The types of world (the rulebook's __meta__ type-namespaces gives each its namespace, and the catalog states each a WorldType: namespaces.test.mjs holds the three level).
 export const WORLD_TYPES = ['Town', 'Administration', 'Process'];
-const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture'];
+const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups'];
 
 const fail = (what) => { throw new Error(`The town file ${what}`); };
 const list = (v, name) => { if (v === undefined) return []; if (!Array.isArray(v)) fail(`says "${name}" is something other than a list`); return v; };
@@ -190,6 +190,22 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const rules = map(file.rules, 'rules');
   for (const id of Object.keys(rules)) if (!ws.get('Rules', id)) fail(`switches the rule ${id}, which the platform does not have (it has ${ws.rows('Rules').map((r) => r.RuleId).join(', ')})`);
   town.Rules = ws.rows('Rules').map((r) => ({ ...r, IsEnabled: rules[r.RuleId] === true }));
+  // groups: the world's own headings for its gear (owner, 2026-12-21: a world's gear is grouped in its own words, never another world's Family and
+  // School). Each is { label, picks }: its kinds of fact (a property's id) and rules ("rule:<RuleId>"), in order; laid as their PickGroup, the label
+  // itself (a label of the platform's PickGroups rows is the platform's group, not the world's).
+  const platformGroups = new Set(ws.rows('PickGroups').map((g) => g.PickGroupId));
+  const grouped = new Set();
+  for (const g of list(file.groups, 'groups')) {
+    if (!g || typeof g !== 'object' || typeof g.label !== 'string' || !g.label.trim() || !Array.isArray(g.picks)) fail(`has a group that is not { label, picks }: ${JSON.stringify(g)}`);
+    if (platformGroups.has(g.label)) fail(`names its group ${JSON.stringify(g.label)}, which is a group of the platform's: a world's own group has a label of its own`);
+    for (const id of g.picks) {
+      if (grouped.has(id)) fail(`puts ${id} in two groups`);
+      grouped.add(id);
+      const row = String(id).startsWith('rule:') ? town.Rules.find((r) => `rule:${r.RuleId}` === id) : town.Properties.find((p) => p.PropertyId === id);
+      if (!row) fail(`puts ${JSON.stringify(id)} in the group ${g.label}: a group holds kinds of fact (a property's id) and rules ("rule:<RuleId>") of the platform's or of the world's`);
+      row.PickGroup = g.label;
+    }
+  }
 
   const settings = map(file.settings, 'settings'), fields = ws.table('Graphs');
   for (const name of Object.keys(settings)) {
@@ -285,10 +301,19 @@ export function townFile(ws, as = {}) {
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
     views: JSON.parse(ws.get('__meta__', 'world-views')?.JsonValue ?? '[]'),
     picture: JSON.parse(ws.get('__meta__', 'world-picture')?.JsonValue ?? 'null') ?? undefined,
+    groups: (() => {
+      const platformGroups = new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)), out = new Map();
+      for (const [id, g] of [...properties.slice().sort(bySort).map((p) => [p.PropertyId, p.PickGroup]), ...ws.rows('Rules').slice().sort(bySort).map((r) => [`rule:${r.RuleId}`, r.PickGroup])]) {
+        if (g == null || g === '' || platformGroups.has(g)) continue;
+        if (!out.has(g)) out.set(g, { label: g, picks: [] });
+        out.get(g).picks.push(id);
+      }
+      return [...out.values()];
+    })(),
     questions: ws.rows('CompetencyQuestions').sort(bySort).map((q) => ({ question: q.Question, subject: q.Subject, property: q.Property, object: q.Object, expected: q.Expected, ...(q.RulesOn ? { rulesOn: q.RulesOn } : {}), ...(q.Source ? { source: q.Source } : {}) })),
   };
   for (const k of ['description', 'source', 'picture']) if (file[k] === undefined) delete file[k];
-  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'portraits', 'questions', 'views']) if (!file[k].length) delete file[k];
+  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'portraits', 'questions', 'views', 'groups']) if (!file[k].length) delete file[k];
   return file;
 }
 

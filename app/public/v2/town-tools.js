@@ -116,7 +116,17 @@
     // Who holds a pick on: the picks that are on and need it. A pick that is held cannot be switched off by itself: it says by whom.
     for (const p of all) p.needs = requiredOf(p.id);
     for (const p of all) p.heldBy = all.filter((x) => x.id !== p.id && x.on && x.needs.includes(p.id)).map((x) => x.label);
-    const named = (view.picks?.groups || []).map((g) => ({ id: g.PickGroupId, label: g.Label, about: g.Description || '', sort: Number(g.SortOrder) || 0 })).sort((a, b) => a.sort - b.sort);
+    // The groups are each world's own (owner, 2026-12-21, of video 08: The Platform's gear said Family and School over the catalog's rules). A group of the
+    // platform's (a PickGroups row) is listed only while a kind of fact in it (other than "is a") is in the world; what else it holds (its rules, its classes, its kinds that are
+    // out) goes under Other. A world names groups of its own in its file ("groups": towns/README.md), laid as the PickGroup of its kinds of fact and rules:
+    // a group the PickGroups rows do not have is the world's, named by itself, in the order its members come.
+    const platformGroups = (view.picks?.groups || []).map((g) => ({ id: g.PickGroupId, label: g.Label, about: g.Description || '', sort: Number(g.SortOrder) || 0 })).sort((a, b) => a.sort - b.sort);
+    const platformIds = new Set(platformGroups.map((g) => g.id));
+    for (const p of all) if (p.kind !== 'type' && !blank(p.row?.PickGroup) && !platformIds.has(p.row.PickGroup)) p.group = p.row.PickGroup;
+    const worldGroups = [...new Set(all.map((p) => p.group).filter((g) => g && g !== CARRIED && g !== KINDS && !platformIds.has(g)))].map((id) => ({ id, label: id, about: '' }));
+    const live = new Set(platformGroups.filter((g) => all.some((p) => p.group === g.id && (p.kind === 'link' || p.kind === 'value') && p.row?.PropertyKind !== 'type' && p.on)).map((g) => g.id));
+    for (const p of all) if (platformIds.has(p.group) && !live.has(p.group)) p.group = '';
+    const named = [...worldGroups, ...platformGroups.filter((g) => live.has(g.id))];
     const known = new Set(named.map((g) => g.id));
     const groups = [...(all.some((p) => p.group === KINDS) ? [{ id: KINDS, label: null, about: '' }] : []), ...named, ...(all.some((p) => p.group === CARRIED) ? [{ id: CARRIED, label: null, about: '' }] : []), ...(all.some((p) => p.group !== CARRIED && !known.has(p.group)) ? [{ id: '', label: null, about: '' }] : [])]
       .map((g) => { const mine = all.filter((p) => (g.id === '' ? p.group !== CARRIED && p.group !== KINDS && !known.has(p.group) : p.group === g.id)); return { ...g, facts: mine.filter((p) => p.kind === 'link' || p.kind === 'value'), rules: mine.filter((p) => p.kind === 'rule'), classes: mine.filter((p) => p.kind === 'class'), kinds: mine.filter((p) => p.kind === 'type') }; })
