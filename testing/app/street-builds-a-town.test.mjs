@@ -45,7 +45,7 @@ test('what the town offers to change it with is read from its own answer: who co
     assert.deepEqual(child.rules.map((r) => r.label), ['Inverse'], 'a fact that follows names the rules that conclude its kind');
     assert.ok(child.rules[0].explanation.length > 20 && child.rules[0].glyph);
     assert.ok(f.defined.length > 0 && f.defined.every((x) => x.definition?.Meaning), 'a defined fact carries what its class is');
-    assert.ok(f.defined.some((x) => sentence(x) === 'Bremen High is a Empty building'), f.defined.map(sentence).join('; '));
+    assert.ok(f.defined.some((x) => sentence(x) === 'Bremen High is an Empty building'), f.defined.map(sentence).join('; '));
     // a rule that is off concludes nothing, and is named by nothing
     const off = Tools.facts((await edit(app, [{ op: 'rule', rule: 'inverse', on: false }])).view);
     assert.ok(!off.follows.some((x) => x.property === 'isChildOf'), 'no child link follows with Inverse off');

@@ -14,6 +14,12 @@
   const blank = (v) => v === null || v === undefined || v === '';
   const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
   const spaced = (id) => String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');       // as the cast's own names are (Hash Elementary)
+  // "a" or "an" before a name (a class's label as a sentence says it: "Valley Flyer is an Express", never "is a Express"; Small Worlds films, 2026-12-21):
+  // an before a vowel sound. The words of a sentence are rows; the article is the one thing the sentence's grammar adds, here, once.
+  const needsAn = (w) => /^(?:hour|honest|honou?r|heir)/i.test(String(w)) || (/^[aeiou]/i.test(String(w)) && !/^(?:uni|use|usu|uti|ubi|eu|one|once)/i.test(String(w)));
+  const isWording = (words, objectLabel) => (/\ba$/.test(words) && needsAn(objectLabel) ? `${words}n` : words);        // 'is a' + Express -> 'is an'
+  // A text row that says "a {name}", filled in: "a" turned to "an" where the name it is before takes one.
+  const articled = (text, name) => (needsAn(name) ? String(text).split(`a ${name}`).join(`an ${name}`).split(`A ${name}`).join(`An ${name}`) : text);
   const need = (view, part) => { if (!Array.isArray(view?.[part])) throw new Error(`The town's answer has no ${part}`); return view[part]; };
 
   // ---- who could still join: the portraits nobody wears, in their own order
@@ -44,7 +50,7 @@
     const label = (id) => name.get(id) ?? id;
     const by = (ids) => (ids || []).map((id) => rules.get(id)).filter((r) => r && r.IsEnabled === true).map((r) => ({ id: r.RuleId, label: r.Label, glyph: r.Glyph || '', explanation: r.Explanation || '' }));
     const link = (l) => ({ key: `${l.subject}|${l.property}|${l.object}`, kind: 'link', subject: l.subject, property: l.property, object: l.object, words: l.words, subjectLabel: label(l.subject), objectLabel: label(l.object), rules: by(l.rules) });
-    const isA = (m) => ({ key: `${m.individual}|isA|${m.class}`, kind: 'isA', subject: m.individual, property: 'isA', object: m.class, words: 'is a', subjectLabel: label(m.individual), objectLabel: m.words || label(m.class), rules: by(m.rules), definition: definitions.get(m.class) || null });
+    const isA = (m) => ({ key: `${m.individual}|isA|${m.class}`, kind: 'isA', subject: m.individual, property: 'isA', object: m.class, words: isWording('is a', m.words || label(m.class)), subjectLabel: label(m.individual), objectLabel: m.words || label(m.class), rules: by(m.rules), definition: definitions.get(m.class) || null });
     const value = (v) => ({ key: `${v.individual}|${v.property}|${v.value}`, kind: 'value', subject: v.individual, property: v.property, value: v.value, words: v.words, subjectLabel: label(v.individual), objectLabel: String(v.value), rules: [] });
     const inOrder = (rows) => rows.sort((a, b) => a.subjectLabel.localeCompare(b.subjectLabel) || a.words.localeCompare(b.words) || a.objectLabel.localeCompare(b.objectLabel));
     const defined = (m) => (m.rules || []).includes('definition');
@@ -145,5 +151,5 @@
 
   // The small trash can beside a stated fact, on the street's lists and the graph's (its only drawing: one icon, so both draw the same one).
   const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return { waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, spaced, TRASH };
+  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, spaced, TRASH };
 });

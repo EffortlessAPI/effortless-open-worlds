@@ -32,7 +32,7 @@
     const about = (p) => {
       if (p.heldBy.length && p.on) return words('pick-locked', { links: p.heldBy.join(', ') });
       const needs = p.needs.map((id) => last.byId.get(id)?.label).filter(Boolean);
-      const what = p.kind === 'type' ? words(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }) : p.about || (p.on ? '' : words('town-off-means'));
+      const what = p.kind === 'type' ? tools.articled(words(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }), p.label) : p.about || (p.on ? '' : words('town-off-means'));
       return [what, needs.length && p.kind !== 'rule' ? words('town-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
     };
     // (the count, All and None are the kinds of fact and the classes the world works out: a kind of thing the world includes is switched by its own tick)

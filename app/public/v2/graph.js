@@ -99,7 +99,7 @@
     setting: () => [...new Set(V.definitions.map((d) => d.MinCountFrom).filter((x) => !isBlank(x)).map((x) => String(x).split('.').pop()))].map((field) => ({ FactPatternId: `setting:${field}`, Kind: 'setting', ObjectField: field })),
   };
   const kind = (k) => { if (!KINDS[k]) throw new Error(`This page draws no kind of thing called ${k}`); return KINDS[k](); };
-  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${p.Wording} ${p.ObjectClass}`);
+  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${TownTools.isWording(p.Wording, p.ObjectClass)} ${p.ObjectClass}`);
   // A change of the town, said as what it is.
   const stateOp = (subject, property, object) => ({ op: 'state', subject, property, object });
   const unstateOp = (subject, property, object) => ({ op: 'unstate', subject, property, object });
@@ -229,7 +229,7 @@
   }
   // (the ids of the two ends, when they are individuals, ride on their names: data-who, which a page beside a stop is told of on hover)
   const who = (id) => (id == null ? '' : ` data-who="${esc(id)}"`);
-  const triple = (s, wording, o, sid = null, oid = null) => `<span class="triple"><b${who(sid)}>${esc(s)}</b><i>${esc(wording)}</i><b${who(oid)}>${esc(o)}</b></span>`;
+  const triple = (s, wording, o, sid = null, oid = null) => `<span class="triple"><b${who(sid)}>${esc(s)}</b><i>${esc(TownTools.isWording(wording, o))}</i><b${who(oid)}>${esc(o)}</b></span>`;
   // A derived value the explainer opens: hover it for its rule and the values it came from, down to what was stated. The mark is
   // where the town's tables hold the fact (at: the table, the row's key, and the field that says it holds or that it is concluded).
   const dag = (at, field, inner) => (at && field ? `<span data-er-dag="${esc(at.table)}.${esc(field)}" data-er-row="${esc(at.key)}">${inner}</span>` : inner);
@@ -508,7 +508,7 @@
         reach.push(best.box);
         for (const u of [0.25, 0.5, 0.75]) reach.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1]]);
         const lx = best.x, ly = best.y;
-        const sentence = `${nameOf(e.s)} ${e.p.Wording} ${classLabel.get(e.o) ?? nameOf(e.o)}`;
+        const target = classLabel.get(e.o) ?? nameOf(e.o), sentence = `${nameOf(e.s)} ${TownTools.isWording(e.p.Wording, target)} ${target}`;
         const why = e.state === 'stated' ? T('stated-tag') : T('concluded-by', { rule: ruleNames(e.rules) });
         const key = `${e.state} ${e.id}`;
         const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', selected && (e.s === selected || e.o === selected) ? 'incident' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
@@ -527,7 +527,7 @@
       const classes = row.isClass ? [] : classesOf(id).filter((c) => c.state !== 'off');
       // What is said of them that is a value, not a link to somebody.
       const values = row.isClass ? [] : valuesOf(id).filter((v) => !isBlank(v.value)).map((v) => [v.p.Wording, v.value]);
-      const known = [...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
+      const known = [...classes.map((c) => (c.state === 'defined' ? `${TownTools.isWording(c.c.Wording, className(c.c))} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
       // Beside a stop, whoever is picked shows their values beside them (her page draws each as a node of its own).
       if (GRAPH && selected === id && values.length) {
         const w = Math.max(...values.map(([p, v]) => `${p} ${v}`.length)) * 6.1 + 16, h = values.length * 15 + 8;
@@ -700,7 +700,7 @@
     // (lit while one does right now), and the checks it makes.
     const effectsOf = (p) => V.kinds.filter((k) => k.rules.includes(p.Property)).map((k) => {
       const some = k.kind === 'class' ? V.isA.some((m) => m.class === k.term && m.concluded) : V.links.some((l) => l.property === k.term && l.concluded);
-      return `<span class="effect${some ? ' some' : ''}">${esc(k.kind === 'class' ? `${typeProperty().Label} ${k.words}` : k.words)}</span>`;
+      return `<span class="effect${some ? ' some' : ''}">${esc(k.kind === 'class' ? `${TownTools.isWording(typeProperty().Label, k.words)} ${k.words}` : k.words)}</span>`;
     }).join('') + V.checkKinds.filter((k) => k.kind === p.Property).map((k) => `<span class="effect clash${F.clashes.length ? ' some' : ''}">${esc(String(k.terms).split(/,\s*/).map((t) => kind('link').find((l) => l.Property === t)?.Wording ?? t).join(' / '))}</span>`).join('');
     ruleEffectsOf = effectsOf;
     const ruleRow = (p) => {
