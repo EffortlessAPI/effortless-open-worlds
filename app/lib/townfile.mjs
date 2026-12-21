@@ -207,10 +207,14 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
     }
   }
 
-  const settings = map(file.settings, 'settings'), fields = ws.table('Graphs');
+  const settings = { ...map(file.settings, 'settings') }, fields = ws.table('Graphs');       // (a copy: the clock below is set on it, never on the file)
   for (const name of Object.keys(settings)) {
     if (!fields.stored.includes(name) || name === fields.key || NOT_SETTINGS.includes(name)) fail(`sets ${name}, which is no setting of a town (a town's settings are ${fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f)).join(', ')})`);
   }
+  // A world whose clock RUNS starts at the time its file says when it is laid, not at some time long gone: the file's ClockSetAt is when its clock was last set
+  // (the day the file was written), and a clock that runs from then reads the wall clock's day, not the world's (Small Worlds films, 2026-12-21: the Fair's
+  // band said 20:06 where the world began at 14:00). The instant of laying is when a running clock starts.
+  if (settings.ClockIsRunning === true && settings.ClockInstant) settings.ClockSetAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
   town.Graphs = [{ ...world, ...settings, Label: file.name, TownId: file.id, TownDescription: file.description ?? null, TownSource: file.source ?? null, WorldType: file.type ?? 'Town' }];
 
   // The facts, each stated in the order the file says them.

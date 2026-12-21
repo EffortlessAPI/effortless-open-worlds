@@ -118,7 +118,10 @@ test('a town goes out as a file and comes back the same town, row for row, with 
     assert.deepEqual((out.properties ?? []).map((p) => p.id), (file.properties ?? []).map((p) => p.id), `${t.id}: its carried kinds of fact`);
     assert.deepEqual(out.individuals.map((i) => [i.id, i.label, i.portrait]), file.individuals.map((i) => [i.id, i.label, i.portrait]), `${t.id}: who is in it, with the portraits as the file described them`);
     assert.deepEqual([out.id, out.name, out.description, out.source], [file.id, file.name, file.description, file.source]);
-    assert.deepEqual(townRows(out, HUB), rows, `${t.id}: the file it went out as lays the same rows`);
+    // (a running clock starts when the world is laid, so the two layings differ in that one instant and nothing else: fair-clock-starts-at-the-world-s-time.test.mjs holds it)
+    const again = townRows(out, HUB);
+    if (rows.Graphs[0].ClockIsRunning === true) again.Graphs[0].ClockSetAt = rows.Graphs[0].ClockSetAt;
+    assert.deepEqual(again, rows, `${t.id}: the file it went out as lays the same rows`);
   }
 });
 
