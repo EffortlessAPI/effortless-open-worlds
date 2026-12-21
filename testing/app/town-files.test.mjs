@@ -205,7 +205,9 @@ test('every built-in town starts with every rule on, and with grandparent and an
   const ws = new Workspace(HUB), rules = ws.rows('Rules').map((r) => r.RuleId);
   for (const file of fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json'))) {
     const town = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'));
-    assert.deepEqual(rules.filter((id) => town.rules?.[id] !== true), [], `${file}: every rule on`);
+    // (The Valley Line, day one is the one world that starts with every rule off: it is grown one rule at a time, each switched on when the railway needs it)
+    if (file === 'valley-line-day-one.town.json') assert.deepEqual(rules.filter((id) => town.rules?.[id] !== false), [], `${file}: every rule off`);
+    else assert.deepEqual(rules.filter((id) => town.rules?.[id] !== true), [], `${file}: every rule on`);
     // (Transitive Town is the ancestor link's own town: everybody's ancestors are the Transitive rule's, so it keeps the link)
     assert.notEqual(town.uses?.isA, false, `${file}: "is a" is kept (owner, 2026-12-19: "isA should also be on by default")`);
     for (const id of ['isGrandparentOf', 'isAncestorOf']) if (!(file === 'transitive-town.town.json' && id === 'isAncestorOf')) assert.equal(town.uses?.[id], false, `${file}: ${id} off`);
