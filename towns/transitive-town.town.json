@@ -196,5 +196,6 @@
   },
   "settings": {
     "BigSchoolMinSize": 3
-  }
+  },
+  "views": ["Street", "Graph", "OwlAndShacl", "PostgresTables", "OntologyEditor"]
 }

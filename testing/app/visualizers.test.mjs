@@ -20,7 +20,7 @@ test('the default town: Street and Board can show it, each with its page, hostin
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'FamilyTree', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
     assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/v2/street/', 'in-page', true]);
     assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/v2/board/', 'in-page', true]);
@@ -69,6 +69,6 @@ test('a world of type Administration is shown only by the visualizers that show 
     assert.equal(type, 'Administration');
     assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss'], 'of the pictures, only the board shows an Administration world; the street does not');
     const views = await app.api('GET', '/api/views');
-    assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor']], 'The Platform names its views: the Board, the Graph and the Ontology');
+    assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor', 'RulebookEditor', 'Docs']], 'The Platform names its views: the Board, the Graph, the Ontology, the Rulebook editor and Docs');
   } finally { app.stop(); }
 });

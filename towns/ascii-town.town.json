@@ -438,5 +438,6 @@
       "PickGroup": "school",
       "SortOrder": 3
     }
-  ]
+  ],
+  "views": ["Street", "Graph", "OwlAndShacl", "Excel"]
 }

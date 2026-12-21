@@ -31,17 +31,19 @@ const view = (app, ...ops) => app.api('POST', '/api/town/edit', { ops: ops.map((
 const catalog = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8'));
 const visualizerIds = () => { const c = catalog(); return c.facts.filter(([, p, o]) => p === 'isA' && o === 'Visualizer').map(([s]) => s); };
 // A built-in world laid over a copy of the committed rulebook (as process-world.test.mjs lays A Brake Job).
-const worldHub = (file) => {
+// `unnamed` takes the world's own list of views out of its file, to test what a type suggests (the built-in worlds all name theirs).
+const worldHub = (file, { unnamed = false } = {}) => {
   const hubPath = path.join(tempDir('world-views-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
+  const text = fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8');
+  const rows = townRows(unnamed ? JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(text)).filter(([k]) => k !== 'views'))) : text, hubPath);
   layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 };
 
 test('a world names its views: suggested by its type, installed, moved, removed, saved, undone, carried in its file', { timeout: 4 * 60 * 1000 }, async () => {
-  // (Bremen's file names no views; the tests' town names the tour's ten)
-  const app = await startApp({ port: 44131, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('bremen-musician-town.town.json') } });
+  // (Bremen's file names seven views; here its list is taken out, to see what its type suggests)
+  const app = await startApp({ port: 44131, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('bremen-musician-town.town.json', { unnamed: true }) } });
   try {
     const first = await app.api('GET', '/api/views');
     assert.equal(first.type, 'Town');
@@ -108,24 +110,32 @@ test('a town file says its views, and they come back from it', () => {
   assert.throws(() => townRows({ ...file, views: ['Board', 'Board'] }, hubPath), /twice/);
 });
 
-// A built-in world made for one picture opens in it: its file names its views (that picture, then the Graph and the forms the tour walks), and every
-// other picture is one + away (owner, 2026-12-20).
+// Every built-in world names a small collection of views, 3 to 7, so a person sees the mix-and-match at once (owner, 2026-12-21: "they don't always need
+// to be exactly the same 3 or 5 ... the initial template should demonstrate a small collection"). A world made for one picture opens in it, and says its
+// own picture; a plain Town opens on the Street. Every id is a visualizer of the catalog, and the lists are not all one list.
 const MADE_FOR = { 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'valley-line': 'Railway', 'corner-kitchen': 'Kitchen',
   'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board' };
 const PICTURE = { 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️' };
-test('a built-in world made for one picture names its views (that picture, the Graph and the Ontology) and its own picture; the other built-in worlds name neither', () => {
+test('every built-in world names 3 to 7 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
+  const known = new Set(visualizerIds()), lists = new Set();
   for (const name of fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json'))) {
     const id = name.replace('.town.json', '');
     const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', name), 'utf8'));
+    assert.ok(file.views.length >= 3 && file.views.length <= 7, `${name} names ${file.views.length} views; a built-in world shows 3 to 7`);
+    assert.equal(file.views[0], MADE_FOR[id] ?? 'Street', `${name} opens in its own picture`);
+    assert.ok(file.views.includes('Graph'), `${name} shows the Graph`);
+    assert.equal(new Set(file.views).size, file.views.length, `${name} names no view twice`);
+    for (const v of file.views) assert.ok(known.has(v), `${name}: ${v} is no visualizer of the catalog`);
+    assert.equal(townRows(file, hubPath).__meta__.find((r) => r.MetaKey === 'world-views').JsonValue, JSON.stringify(file.views), `${name}: laid as its world-views`);
+    lists.add(JSON.stringify(file.views.slice(1)));
     if (MADE_FOR[id]) {
-      assert.deepEqual(file.views, [MADE_FOR[id], ...STARTS], `${name} opens in ${MADE_FOR[id]}, then the Graph and the Ontology`);
       assert.deepEqual(file.picture, { emoji: PICTURE[id] }, `${name}: its own picture`);
       assert.equal(townFile((() => { const ws = new Workspace(hubPath); ws.replaceAll(townRows(file, hubPath)); return ws; })()).picture.emoji, PICTURE[id], `${name}: its picture goes out in its file again`);
-      assert.equal(townRows(file, hubPath).__meta__.find((r) => r.MetaKey === 'world-views').JsonValue, JSON.stringify(file.views), `${name}: laid as its world-views`);
-    } else assert.deepEqual([file.views, file.picture], [undefined, undefined], `${name} names no views and no picture: it is shown in what its type suggests, with its type's picture`);
+    } else assert.equal(file.picture, undefined, `${name} states no picture: it is shown with its type's`);
   }
+  assert.ok(lists.size >= 6, 'the built-in worlds do not all show the same views: the mix is the point');
 });
 
 test('Rosa\'s Garage opens on its Garage tab, and the + lists every other visualizer, Docs and Discuss first', { timeout: 4 * 60 * 1000 }, async () => {
@@ -135,15 +145,17 @@ test('Rosa\'s Garage opens on its Garage tab, and the + lists every other visual
     await page.size(1500, 900);
     const { named, views, available } = await app.api('GET', '/api/views');
     assert.equal(named, true);
-    assert.deepEqual(ids({ views }), ['Garage', ...STARTS]);
-    assert.deepEqual(available.map((v) => v.id).sort(), visualizerIds().filter((id) => id !== 'Garage' && !STARTS.includes(id)).sort(), 'the + is every other visualizer');
+    const own = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/rosas-garage.town.json'), 'utf8')).views;
+    assert.deepEqual(ids({ views }), own);
+    assert.equal(own[0], 'Garage');
+    assert.deepEqual(available.map((v) => v.id).sort(), visualizerIds().filter((id) => !own.includes(id)).sort(), 'the + is every other visualizer');
     assert.deepEqual(available.slice(0, 2).map((v) => v.id), ['Docs', 'Discuss'], 'Docs and Discuss first');
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === 'Garage'`, 'the world opens on its Garage');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view)`), ['Garage', ...STARTS], 'its tabs');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view)`), own, 'its tabs');
     await page.run(`document.querySelector('#steps .line-add').click()`);
     await page.until(`document.querySelectorAll('.line-pop [data-add]').length === ${available.length}`, 'the + list');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('.line-pop [data-add]')].map((b) => b.dataset.add)`), available.map((v) => v.id));
-    for (const picture of ['Street', 'Board', 'Fair', 'Railway']) assert.ok(available.some((v) => v.id === picture), `${picture} is offered`);
+    for (const picture of ['Street', 'Fair', 'Railway', 'Kitchen']) assert.ok(available.some((v) => v.id === picture), `${picture} is offered`);
     await shoot(page, 'garage-views-plus.png');
     assert.deepEqual(page.errors(), [], 'the page threw nothing');
   } finally { await page.close(); app.stop(); }

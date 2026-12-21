@@ -94,6 +94,6 @@
     "School": false, "Student": false
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
-  "views": ["Garage", "Graph", "OntologyEditor"],
+  "views": ["Garage", "Graph", "OntologyEditor", "Board", "Excel"],
   "picture": {"emoji": "🔧"}
 }

@@ -69,6 +69,6 @@
     "Building": false, "School": false, "Student": false
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
-  "views": ["FamilyTree", "Graph", "OntologyEditor"],
+  "views": ["FamilyTree", "Graph", "OntologyEditor", "Docs"],
   "picture": {"emoji": "🌳"}
 }

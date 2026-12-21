@@ -108,6 +108,6 @@
     "Building": false, "School": false, "Student": false
   },
   "settings": { "BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
-  "views": ["Fair", "Graph", "OntologyEditor"],
+  "views": ["Fair", "Graph", "OntologyEditor", "PostgresTables", "Board"],
   "picture": {"emoji": "🎡"}
 }

@@ -81,5 +81,6 @@
     "hasRole": false,
     "isJuggler": false
   },
-  "settings": { "BigSchoolMinSize": 3 }
+  "settings": { "BigSchoolMinSize": 3 },
+  "views": ["Street", "Graph", "OntologyEditor", "Board", "Docs"]
 }

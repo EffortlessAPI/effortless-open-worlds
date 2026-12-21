@@ -581,5 +581,6 @@
       "rulesOn": "inverse,symmetric,chain,domain,disjoint",
       "source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown."
     }
-  ]
+  ],
+  "views": ["Street", "Graph", "OntologyEditor", "OwlAndShacl", "PostgresTables", "Docs", "Excel"]
 }

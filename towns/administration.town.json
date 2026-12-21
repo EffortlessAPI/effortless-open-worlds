@@ -4276,7 +4276,9 @@
   "views": [
     "Board",
     "Graph",
-    "OntologyEditor"
+    "OntologyEditor",
+    "RulebookEditor",
+    "Docs"
   ],
   "picture": {
     "emoji": "🗂️"

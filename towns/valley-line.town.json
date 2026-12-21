@@ -71,6 +71,6 @@
     "Person": false, "School": false, "Student": false
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
-  "views": ["Railway", "Graph", "OntologyEditor"],
+  "views": ["Railway", "Graph", "OntologyEditor", "OwlAndShacl", "LinkML"],
   "picture": {"emoji": "🚂"}
 }

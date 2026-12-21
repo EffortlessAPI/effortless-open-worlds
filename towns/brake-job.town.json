@@ -292,11 +292,7 @@
     "BigSchoolStudentIsOn": false,
     "EmptyBuildingIsOn": false
   },
-  "views": [
-    "Workflow",
-    "Graph",
-    "OntologyEditor"
-  ],
+  "views": ["Workflow", "Graph", "OntologyEditor", "Board", "PostgresTables"],
   "picture": {
     "emoji": "🧭"
   }

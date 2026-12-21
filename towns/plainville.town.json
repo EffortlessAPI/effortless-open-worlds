@@ -200,5 +200,6 @@
   },
   "settings": {
     "BigSchoolMinSize": 3
-  }
+  },
+  "views": ["Street", "Graph", "Board", "PostgresTables"]
 }
