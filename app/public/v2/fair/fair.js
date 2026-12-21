@@ -717,7 +717,10 @@ let riddenBefore = null;
 function noteRidden() {
   const now = new Set(plan.people.flatMap((p) => p.ridden.map((r) => `${p.id}|${r}`)));
   if (riddenBefore) for (const k of now) if (!riddenBefore.has(k)) { const [who, ride] = k.split('|'); moments.set(who, { text: words('fair-rode', { ride: labelOf(ride) }), until: performance.now() + 4000 }); }
-  riddenBefore = now;
+  // (a ride the plan does not see at this look, its kind or the Subclass rule being switched out, is not a ride nobody has ridden: what was ridden of it
+  // stays ridden when it comes back, and nobody who finished long ago is noted again; Small Worlds films, 2026-12-21)
+  const known = new Set(plan.rides.map((r) => r.id));
+  riddenBefore = new Set([...now, ...[...(riddenBefore ?? [])].filter((k) => !known.has(k.split('|')[1]))]);
   const list = $('ridden'), done = plan.people.filter((p) => p.ridden.length);
   list.hidden = !done.length;
   list.innerHTML = done.length ? `<b title="${esc(words('fair-ridden-title'))}">${esc(words('fair-ridden'))}</b> `
