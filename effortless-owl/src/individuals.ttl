@@ -45138,6 +45138,146 @@ effortless-towns:tree-out a effortless-towns:TownTexts ;
     effortless-towns:townTextId "tree-out" ;
     effortless-towns:text "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it." .
 
+effortless-towns:map-title a effortless-towns:TownTexts ;
+    erb:key "map-title" ;
+    effortless-towns:townTextId "map-title" ;
+    effortless-towns:text "Family Map" .
+
+effortless-towns:map-lede a effortless-towns:TownTexts ;
+    erb:key "map-lede" ;
+    effortless-towns:townTextId "map-lede" ;
+    effortless-towns:text "Where the world's family lives, drawn as a map: the city, the country and the lake, each person in front of the place the world says they live. Whoever the world says is visiting a place rides there in the car of their home. The sky follows the world's own clock, and a place with visiting hours says whether it is open now, as the world works it out from that clock. Click somebody to light every ancestor the world says they have, wherever they live; drag somebody onto a place or onto another person to say something new." .
+
+effortless-towns:map-none a effortless-towns:TownTexts ;
+    erb:key "map-none" ;
+    effortless-towns:townTextId "map-none" ;
+    effortless-towns:text "{world} has nobody who lives anywhere: no {place} the world says somebody lives in. Everything it holds is listed at the side." .
+
+effortless-towns:map-carried a effortless-towns:TownTexts ;
+    erb:key "map-carried" ;
+    effortless-towns:townTextId "map-carried" ;
+    effortless-towns:text "Not drawn here" .
+
+effortless-towns:map-carried-title a effortless-towns:TownTexts ;
+    erb:key "map-carried-title" ;
+    effortless-towns:townTextId "map-carried-title" ;
+    effortless-towns:text "The Family Map has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them." .
+
+effortless-towns:map-carried-item a effortless-towns:TownTexts ;
+    erb:key "map-carried-item" ;
+    effortless-towns:townTextId "map-carried-item" ;
+    effortless-towns:text "{name}: the Family Map has no drawing for this. Click to see its card." .
+
+effortless-towns:map-carried-kinds a effortless-towns:TownTexts ;
+    erb:key "map-carried-kinds" ;
+    effortless-towns:townTextId "map-carried-kinds" ;
+    effortless-towns:text "Carried facts" .
+
+effortless-towns:map-carried-kinds-title a effortless-towns:TownTexts ;
+    erb:key "map-carried-kinds-title" ;
+    effortless-towns:townTextId "map-carried-kinds-title" ;
+    effortless-towns:text "Kinds of fact this world says that the Family Map does not draw: kept, and shown by the other visualizers." .
+
+effortless-towns:map-region-city a effortless-towns:TownTexts ;
+    erb:key "map-region-city" ;
+    effortless-towns:townTextId "map-region-city" ;
+    effortless-towns:text "City" .
+
+effortless-towns:map-region-country a effortless-towns:TownTexts ;
+    erb:key "map-region-country" ;
+    effortless-towns:townTextId "map-region-country" ;
+    effortless-towns:text "Country" .
+
+effortless-towns:map-region-lake a effortless-towns:TownTexts ;
+    erb:key "map-region-lake" ;
+    effortless-towns:townTextId "map-region-lake" ;
+    effortless-towns:text "By the lake" .
+
+effortless-towns:map-region-elsewhere a effortless-towns:TownTexts ;
+    erb:key "map-region-elsewhere" ;
+    effortless-towns:townTextId "map-region-elsewhere" ;
+    effortless-towns:text "Elsewhere" .
+
+effortless-towns:map-cloud a effortless-towns:TownTexts ;
+    erb:key "map-cloud" ;
+    effortless-towns:townTextId "map-cloud" ;
+    effortless-towns:text "Not on the map" .
+
+effortless-towns:map-cloud-title a effortless-towns:TownTexts ;
+    erb:key "map-cloud-title" ;
+    effortless-towns:townTextId "map-cloud-title" ;
+    effortless-towns:text "People the world says nothing of where they live. The map does not guess where they are." .
+
+effortless-towns:map-visiting a effortless-towns:TownTexts ;
+    erb:key "map-visiting" ;
+    effortless-towns:townTextId "map-visiting" ;
+    effortless-towns:text "visiting" .
+
+effortless-towns:map-hours a effortless-towns:TownTexts ;
+    erb:key "map-hours" ;
+    effortless-towns:townTextId "map-hours" ;
+    effortless-towns:text "Visiting {from} to {until}" .
+
+effortless-towns:map-open a effortless-towns:TownTexts ;
+    erb:key "map-open" ;
+    effortless-towns:townTextId "map-open" ;
+    effortless-towns:text "OPEN" .
+
+effortless-towns:map-closed a effortless-towns:TownTexts ;
+    erb:key "map-closed" ;
+    effortless-towns:townTextId "map-closed" ;
+    effortless-towns:text "CLOSED" .
+
+effortless-towns:map-open-title a effortless-towns:TownTexts ;
+    erb:key "map-open-title" ;
+    effortless-towns:townTextId "map-open-title" ;
+    effortless-towns:text "Whether {place} is open for visits now is worked out by the world from its own clock ({property}), on every engine." .
+
+effortless-towns:map-car-title a effortless-towns:TownTexts ;
+    erb:key "map-car-title" ;
+    effortless-towns:townTextId "map-car-title" ;
+    effortless-towns:text "The car of {home}: whoever the world says is visiting a place rides in it." .
+
+effortless-towns:map-menu-lives a effortless-towns:TownTexts ;
+    erb:key "map-menu-lives" ;
+    effortless-towns:townTextId "map-menu-lives" ;
+    effortless-towns:text "{a} lives in {b}" .
+
+effortless-towns:map-menu-visits a effortless-towns:TownTexts ;
+    erb:key "map-menu-visits" ;
+    effortless-towns:townTextId "map-menu-visits" ;
+    effortless-towns:text "{a} is visiting {b}" .
+
+effortless-towns:map-menu-home a effortless-towns:TownTexts ;
+    erb:key "map-menu-home" ;
+    effortless-towns:townTextId "map-menu-home" ;
+    effortless-towns:text "{a} goes home" .
+
+effortless-towns:map-lineage-hint a effortless-towns:TownTexts ;
+    erb:key "map-lineage-hint" ;
+    effortless-towns:townTextId "map-lineage-hint" ;
+    effortless-towns:text "Click somebody to light every ancestor the world says they have, wherever they live." .
+
+effortless-towns:map-oldest a effortless-towns:TownTexts ;
+    erb:key "map-oldest" ;
+    effortless-towns:townTextId "map-oldest" ;
+    effortless-towns:text "Oldest ancestor born in" .
+
+effortless-towns:map-oldest-title a effortless-towns:TownTexts ;
+    erb:key "map-oldest-title" ;
+    effortless-towns:townTextId "map-oldest-title" ;
+    effortless-towns:text "Worked out by the world ({property}): the earliest year any of their ancestors was born. Blank while the world knows of none of their ancestors, or of none of their years." .
+
+effortless-towns:map-oldest-none a effortless-towns:TownTexts ;
+    erb:key "map-oldest-none" ;
+    effortless-towns:townTextId "map-oldest-none" ;
+    effortless-towns:text "not known" .
+
+effortless-towns:map-clash a effortless-towns:TownTexts ;
+    erb:key "map-clash" ;
+    effortless-towns:townTextId "map-clash" ;
+    effortless-towns:text "{a} {first} {b} and {second} {b}: these cannot both hold" .
+
 effortless-towns:props-kinds a effortless-towns:TownTexts ;
     erb:key "props-kinds" ;
     effortless-towns:townTextId "props-kinds" ;

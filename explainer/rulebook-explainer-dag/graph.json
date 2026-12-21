@@ -195746,6 +195746,146 @@
         "Name": "tree-out"
       },
       {
+        "TownTextId": "map-title",
+        "Text": "Family Map",
+        "Name": "map-title"
+      },
+      {
+        "TownTextId": "map-lede",
+        "Text": "Where the world's family lives, drawn as a map: the city, the country and the lake, each person in front of the place the world says they live. Whoever the world says is visiting a place rides there in the car of their home. The sky follows the world's own clock, and a place with visiting hours says whether it is open now, as the world works it out from that clock. Click somebody to light every ancestor the world says they have, wherever they live; drag somebody onto a place or onto another person to say something new.",
+        "Name": "map-lede"
+      },
+      {
+        "TownTextId": "map-none",
+        "Text": "{world} has nobody who lives anywhere: no {place} the world says somebody lives in. Everything it holds is listed at the side.",
+        "Name": "map-none"
+      },
+      {
+        "TownTextId": "map-carried",
+        "Text": "Not drawn here",
+        "Name": "map-carried"
+      },
+      {
+        "TownTextId": "map-carried-title",
+        "Text": "The Family Map has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.",
+        "Name": "map-carried-title"
+      },
+      {
+        "TownTextId": "map-carried-item",
+        "Text": "{name}: the Family Map has no drawing for this. Click to see its card.",
+        "Name": "map-carried-item"
+      },
+      {
+        "TownTextId": "map-carried-kinds",
+        "Text": "Carried facts",
+        "Name": "map-carried-kinds"
+      },
+      {
+        "TownTextId": "map-carried-kinds-title",
+        "Text": "Kinds of fact this world says that the Family Map does not draw: kept, and shown by the other visualizers.",
+        "Name": "map-carried-kinds-title"
+      },
+      {
+        "TownTextId": "map-region-city",
+        "Text": "City",
+        "Name": "map-region-city"
+      },
+      {
+        "TownTextId": "map-region-country",
+        "Text": "Country",
+        "Name": "map-region-country"
+      },
+      {
+        "TownTextId": "map-region-lake",
+        "Text": "By the lake",
+        "Name": "map-region-lake"
+      },
+      {
+        "TownTextId": "map-region-elsewhere",
+        "Text": "Elsewhere",
+        "Name": "map-region-elsewhere"
+      },
+      {
+        "TownTextId": "map-cloud",
+        "Text": "Not on the map",
+        "Name": "map-cloud"
+      },
+      {
+        "TownTextId": "map-cloud-title",
+        "Text": "People the world says nothing of where they live. The map does not guess where they are.",
+        "Name": "map-cloud-title"
+      },
+      {
+        "TownTextId": "map-visiting",
+        "Text": "visiting",
+        "Name": "map-visiting"
+      },
+      {
+        "TownTextId": "map-hours",
+        "Text": "Visiting {from} to {until}",
+        "Name": "map-hours"
+      },
+      {
+        "TownTextId": "map-open",
+        "Text": "OPEN",
+        "Name": "map-open"
+      },
+      {
+        "TownTextId": "map-closed",
+        "Text": "CLOSED",
+        "Name": "map-closed"
+      },
+      {
+        "TownTextId": "map-open-title",
+        "Text": "Whether {place} is open for visits now is worked out by the world from its own clock ({property}), on every engine.",
+        "Name": "map-open-title"
+      },
+      {
+        "TownTextId": "map-car-title",
+        "Text": "The car of {home}: whoever the world says is visiting a place rides in it.",
+        "Name": "map-car-title"
+      },
+      {
+        "TownTextId": "map-menu-lives",
+        "Text": "{a} lives in {b}",
+        "Name": "map-menu-lives"
+      },
+      {
+        "TownTextId": "map-menu-visits",
+        "Text": "{a} is visiting {b}",
+        "Name": "map-menu-visits"
+      },
+      {
+        "TownTextId": "map-menu-home",
+        "Text": "{a} goes home",
+        "Name": "map-menu-home"
+      },
+      {
+        "TownTextId": "map-lineage-hint",
+        "Text": "Click somebody to light every ancestor the world says they have, wherever they live.",
+        "Name": "map-lineage-hint"
+      },
+      {
+        "TownTextId": "map-oldest",
+        "Text": "Oldest ancestor born in",
+        "Name": "map-oldest"
+      },
+      {
+        "TownTextId": "map-oldest-title",
+        "Text": "Worked out by the world ({property}): the earliest year any of their ancestors was born. Blank while the world knows of none of their ancestors, or of none of their years.",
+        "Name": "map-oldest-title"
+      },
+      {
+        "TownTextId": "map-oldest-none",
+        "Text": "not known",
+        "Name": "map-oldest-none"
+      },
+      {
+        "TownTextId": "map-clash",
+        "Text": "{a} {first} {b} and {second} {b}: these cannot both hold",
+        "Name": "map-clash"
+      },
+      {
         "TownTextId": "props-kinds",
         "Text": "Kinds of thing",
         "Name": "props-kinds"

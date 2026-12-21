@@ -103,6 +103,30 @@ repair shops and some other workflow based thing". A visualizer is an individual
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
 
+## The Family Map, and the one town past ten individuals (2026-12-21)
+
+Owner, 2026-12-21: a second visualizer of the Linden Family (same family, same rules) that is no literal tree, "where the great-grandparents live in a
+retirement home, and the grandparents live in the country, and the parents live in the city with their kids", made for the story "Before Great-Grandma
+Forgets" (Hugo's school project: the oldest person in his family, before Maple Court's visiting hours end at six). **Family Map** (`/v2/family-map/`):
+the city, the country and the lake across the picture, each person in front of the place the world says they live (`livesIn`), a visit (`isVisiting`)
+drawn as the car of the visitor's home driving along the road (a visitor who is no person, Pip, stays in the car asleep), the sky and a wall clock on
+the world's own clock, a sign that says whether a place is open (the derived `isOpenNow`), the picked one's ancestors lit gold wherever they live, the year
+their oldest ancestor was born (the derived `oldestAncestorBornIn` = `MIN({{hasAncestor.bornIn}})`, `hasAncestor` the inverse of `isAncestorOf`), people
+who live nowhere on a cloud "Not on the map", and a contradiction between two people drawn red between them. Its widgets are the catalog's (`Homes`,
+`Visit`, `VisitingHours`, `OldestAncestor`, with `Generations`, `Couples`, `Lineage`), its words `map-*` of `TownTexts` (and the tree's `tree-menu-*`,
+`tree-lineage-*`). It shares the links widget, which bends a line up over things that stand in one row by the scene's `bowOf` (`street/widgets/links.js`),
+and the world's now with the Fair (`worldNowOf` in `street/scene/clock.js`). Tests: `testing/app/family-map-visualizer.test.mjs` (43465-43467).
+
+- **The Linden Family has 14 individuals** (its four homes: Flat 4B, Flat 7A, Holly Farm, Maple Court) and 16 once Lena and Greta (its portraits) join:
+  the one built-in Town past the cap of 10, by name in `town-files.test.mjs`. Measured on 2026-12-21: past 12 a world has no candidate rows (39 stated
+  facts, a 0.48 MB rulebook, where at 10 it held 780 candidate statements and 2,542 rule applications, 1.24 MB); each engine's first answer (its tables
+  made for the world's fields) took TypeScript 3.1 s, Postgres 10.4 s, the OWL rules 6.8 s (at 10: 0.6, 8.5, 7.7 s), and after a change at 16 under a
+  second each, the three agreeing on all 2,401 cells. A world past 12 is not reasoned step by step in the stored rulebook: what the pages show is the tables'.
+- **Visiting hours are instants, not hours of the day**: `HOUR()` is not translated by rulebook-to-typescript ("Unknown function: HOUR", 2026-12-21), so
+  `isOpenNow` compares the world's `NOW()` with `visitingFrom` and `visitingUntil` by `DATETIME_DIFF`, as the Fair's rides do. They hold for one day.
+- **Inverse off empties `hasAncestor`, so the oldest year is not known** (not wrong): the map does not guess. The 06 film's world (pinned before this date)
+  is unchanged; the Family Tree draws the four homes as carried.
+
 ## A town is a file, and the platform carries what it does not model (2026-12-17)
 
 Owner, 2026-12-17: the towns are data, never part of the platform ("ZERO references to any trademark IP in the public

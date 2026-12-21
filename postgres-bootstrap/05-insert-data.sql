@@ -15103,6 +15103,90 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('tree-out', '“{kind}” is not in this world''s ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-title', 'Family Map') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-lede', 'Where the world''s family lives, drawn as a map: the city, the country and the lake, each person in front of the place the world says they live. Whoever the world says is visiting a place rides there in the car of their home. The sky follows the world''s own clock, and a place with visiting hours says whether it is open now, as the world works it out from that clock. Click somebody to light every ancestor the world says they have, wherever they live; drag somebody onto a place or onto another person to say something new.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-none', '{world} has nobody who lives anywhere: no {place} the world says somebody lives in. Everything it holds is listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-carried', 'Not drawn here') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-carried-title', 'The Family Map has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-carried-item', '{name}: the Family Map has no drawing for this. Click to see its card.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-carried-kinds', 'Carried facts') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-carried-kinds-title', 'Kinds of fact this world says that the Family Map does not draw: kept, and shown by the other visualizers.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-region-city', 'City') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-region-country', 'Country') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-region-lake', 'By the lake') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-region-elsewhere', 'Elsewhere') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-cloud', 'Not on the map') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-cloud-title', 'People the world says nothing of where they live. The map does not guess where they are.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-visiting', 'visiting') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-hours', 'Visiting {from} to {until}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-open', 'OPEN') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-closed', 'CLOSED') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-open-title', 'Whether {place} is open for visits now is worked out by the world from its own clock ({property}), on every engine.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-car-title', 'The car of {home}: whoever the world says is visiting a place rides in it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-menu-lives', '{a} lives in {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-menu-visits', '{a} is visiting {b}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-menu-home', '{a} goes home') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-lineage-hint', 'Click somebody to light every ancestor the world says they have, wherever they live.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-oldest', 'Oldest ancestor born in') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-oldest-title', 'Worked out by the world ({property}): the earliest year any of their ancestors was born. Blank while the world knows of none of their ancestors, or of none of their years.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-oldest-none', 'not known') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-clash', '{a} {first} {b} and {second} {b}: these cannot both hold') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('props-kinds', 'Kinds of thing') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)

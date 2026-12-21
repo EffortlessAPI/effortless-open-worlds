@@ -4,7 +4,7 @@
 // be true throughout all of the visualizers"). One implementation, app/public/v2/street/scene/pick.js: a click picks a thing and it stays picked (it
 // wears .picked, its links stay drawn), its edit pencil opens its card (the click opens none), a click on nothing lets it go, and the graph beside the
 // stop picks the same one, both ways (erb-select through the stop's page).
-// Run: node --test testing/app/visualizers-pick.test.mjs        (ports 44101-44108)
+// Run: node --test testing/app/visualizers-pick.test.mjs        (ports 44101-44108, and 43468)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -33,6 +33,7 @@ const CASES = [
   { name: 'Railway', file: 'valley-line.town.json', page: '/v2/railway/', ready: 'window.railway?.plan() && document.querySelectorAll(".train").length > 0', thing: '.train .loco', api: 'railway', port: 44103, prep: 'window.railway.hold(true)' },
   { name: 'Workflow', file: 'brake-job.town.json', page: '/v2/workflow/', ready: 'window.workflow && document.querySelectorAll(".step").length > 0', thing: '.step h3', api: 'workflow', port: 44104 },
   { name: 'Family Tree', file: 'linden-family.town.json', page: '/v2/family-tree/', ready: 'window.familyTree?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person .ring', api: 'familyTree', port: 44106 },
+  { name: 'Family Map', file: 'linden-family.town.json', page: '/v2/family-map/', ready: 'window.familyMap?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Hugo"] .ring', id: 'Hugo', api: 'familyMap', port: 43468 },
   { name: 'Town Hall', file: 'town-hall.town.json', page: '/v2/town-hall/', ready: 'window.townHall?.plan?.() && document.querySelectorAll(".static-thing").length > 0', thing: '.static-thing.business', api: 'townHall', port: 44108 },
   { name: 'Fair', file: 'family-fair.town.json', page: '/v2/fair/', ready: 'window.fair?.plan() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Nora"] .ring', id: 'Nora', api: 'fair', port: 44105 },
 ];

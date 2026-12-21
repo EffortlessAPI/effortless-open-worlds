@@ -65,7 +65,11 @@ test('every built-in town lays over this build: small enough to reason about, ev
     // A world of type Town is reasoned step by step while it is small: at most 10 individuals, people and places together (the rules' work grows about
     // as the fifth power of that). A world of type Administration (the platform's own catalog; 2026-12-19) may be larger: past 12 individuals a world
     // is reasoned by its tables (app/lib/candidates.mjs, __meta__ step-by-step-reasoning-up-to), which scale (testing/scale/scale.test.mjs: 257 is fine).
-    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= 10, `${t.id}: ${individuals.length} individuals; a built-in town is at most 10, people and places together (the rules' work grows about as the fifth power of that)`);
+    // One town is let past it, by name (2026-12-21): the Linden Family, whose four homes the Family Map draws (14 individuals, 16 with both who could
+    // join). Past 12 a world has no candidate rows and is reasoned by its tables; the measured cost, and the three engines held to ten seconds and to
+    // each other at 16, are in testing/app/family-map-visualizer.test.mjs. Any other town past 10 is a decision to make the same way, never a number raised here.
+    const cap = { 'linden-family': 14 }[t.id] ?? 10;
+    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in town is at most ${cap}, people and places together (the rules' work grows about as the fifth power of that)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);

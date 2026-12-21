@@ -59,7 +59,7 @@ in the world's file). The **+** after the last tab offers every view the world d
 added to any world. A view that cannot draw something lists it beside the picture as carried.
 
 **Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
-Railway, Kitchen, Family tree, Town hall, and one example hosted on another site.
+Railway, Kitchen, Family tree, Family map, Town hall, and one example hosted on another site.
 
 **Standard views, on every world:** Graph, OWL and SHACL, LinkML, the Ontology editor, the Concept editor, the
 Postgres tables, the rulebook editor, Excel, Docs and Discuss.

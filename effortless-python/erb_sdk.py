@@ -2942,7 +2942,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 591, 'key': 'town_text_id',
+    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 619, 'key': 'town_text_id',
      'compute': compute_town_texts_fields,
      'fields': ['town_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

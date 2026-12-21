@@ -59,7 +59,8 @@ function drawRelated() {
     // its words on the outer side of its own line.
     const vx = B.x - A.x, vy = B.y - A.y, len = Math.hypot(vx, vy) || 1, px = -vy / len, py = vx / len;
     const fan = (line.i - (line.n - 1) / 2) * 32;
-    const c = { x: (A.x + B.x) / 2 + px * fan * 2, y: (A.y + B.y) / 2 + py * fan * 2 };
+    // (a scene whose things stand in one row bends each line up over them by scene.bowOf(A, B): the Family Map; none says nothing, a straight line)
+    const c = { x: (A.x + B.x) / 2 + px * fan * 2, y: (A.y + B.y) / 2 + py * fan * 2 - (S.bowOf?.(A, B) ?? 0) };
     const toward = (from, to, by) => { const d = Math.hypot(to.x - from.x, to.y - from.y) || 1; return { x: from.x + ((to.x - from.x) / d) * by, y: from.y + ((to.y - from.y) / d) * by }; };
     const a = toward(A, c, A.r), b = toward(B, c, B.r), [from, to] = line.s === line.first ? [a, b] : [b, a];
     const d = `M${from.x.toFixed(1)} ${from.y.toFixed(1)}Q${c.x.toFixed(1)} ${c.y.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;

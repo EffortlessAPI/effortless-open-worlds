@@ -38,7 +38,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
     // The generations are the parent links' (Desmond and Iris married in, Gus is a sibling of Finn: each stands in the row of who places them).
     assert.deepEqual(await genOf(page), { Ada: 0, Bruno: 0, Carla: 1, Desmond: 1, Ella: 2, Finn: 2, Gus: 2, Iris: 2, Hugo: 3 });
     const p = await plan(page);
-    assert.deepEqual(p.carried.map((c) => c.id), ['Pip'], 'the dog is no person: carried');
+    assert.deepEqual(p.carried.map((c) => c.id), ['Pip', 'Flat4B', 'Flat7A', 'HollyFarm', 'MapleCourt'], 'the dog is no person, and the four homes (the Family Map\'s) are places: carried');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isPetOf'), 'and whose pet it is, a kind of fact the tree does not draw');
     // Symmetric: each marriage is stated once; the other way round is concluded, so both stand side by side, and Iris (no parents, no children) is placed only by it.
     assert.deepEqual(p.couples.map((c) => [c.a, c.b, c.ab, c.ba]), [['Ada', 'Bruno', 'stated', 'concluded'], ['Carla', 'Desmond', 'stated', 'concluded'], ['Ella', 'Iris', 'stated', 'concluded']]);
@@ -107,7 +107,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
     await shot(page, 'family-tree-no-inverse.png');
     // Symmetric off: Iris and Gus are said to be somebody's spouse and sibling only from the other end: nothing places them, nothing says they are people.
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: true }, { op: 'rule', rule: 'symmetric', on: false }] });
-    await page.until('window.familyTree.plan().carried.map((c) => c.id).sort().join() === "Gus,Iris,Pip"', 'Iris and Gus carried');
+    await page.until('window.familyTree.plan().carried.map((c) => c.id).sort().join() === "Flat4B,Flat7A,Gus,HollyFarm,Iris,MapleCourt,Pip"', 'Iris and Gus carried');
     assert.deepEqual((await plan(page)).couples.map((c) => [c.a, c.b, c.ab, c.ba]), [['Ada', 'Bruno', 'stated', null], ['Carla', 'Desmond', 'stated', null]], 'each marriage one way only');
     assert.equal(await page.run('document.querySelectorAll(".bond.one-way").length'), 2, 'drawn as one way, with an arrow');
     await new Promise((r) => setTimeout(r, 1500));

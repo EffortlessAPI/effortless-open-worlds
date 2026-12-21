@@ -26,6 +26,7 @@ import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
 import { picking } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
+import { worldNowOf } from '../street/scene/clock.js';
 import { fairPlan, SEATS } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -686,12 +687,7 @@ async function moveTo(id, { ride, vendor, green }) {
   if ((boarding || waiting) && now && (q?.where === 'riding' || q?.where === 'no-start') && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: now }]);
 }
 // The world's now, to the second: the engine's reading of its clock (the town's WorldNow), moved on at the clock's speed since the page looked (drawing).
-function worldNow() {
-  const c = view?.clock;
-  if (!c?.now) return null;
-  const t = Date.parse(c.now) + (c.running ? (Date.now() - lookedAt) * (Number(c.speed) || 0) : 0);
-  return new Date(Math.floor(t / 1000) * 1000).toISOString().replace('.000Z', 'Z');
-}
+function worldNow() { return worldNowOf(view?.clock, lookedAt); }
 async function edit(ops) {
   const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();

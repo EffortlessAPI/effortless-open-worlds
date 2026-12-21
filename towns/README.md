@@ -189,7 +189,9 @@ One of:
 A town is a teaching tool: each rule should have something to show, and nothing should be there by accident.
 
 - **Small.** (A world of type Town; an Administration world may be larger, because past 12 individuals a world is
-  reasoned by its tables, which scale.) At most 10 individuals in all, people and places together. Every pair of individuals is a row for each
+  reasoned by its tables, which scale.) At most 10 individuals in all, people and places together (the one built-in
+  exception, by name, is the Linden Family: its four homes for the Family Map make 14, measured in
+  `testing/app/family-map-visualizer.test.mjs`). Every pair of individuals is a row for each
   kind of link the platform has, and every three of them a row for each two-step rule, so a town half as big again
   is several times the work (at 15 the build's own tools give up). A kind of link the town brings costs only its
   facts, so carry as many as the story wants.

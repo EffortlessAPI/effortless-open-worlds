@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Family Map</title>
+<link rel="stylesheet" href="family-map.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Family Map, a visualizer of a world of type Town: where a family lives, drawn as a map (the city, the country, by the lake), from the world's own
+     answer (GET /api/town). Which classes and kinds of fact it draws are the catalog's (GET /api/visualizers/FamilyMap: its widgets and the terms each
+     binds); plan.js works out who stands in front of which place and who rides in which car from the facts that hold, and family-map.js draws them and
+     keeps them moving: a car drives whoever is visiting from their home to the place they visit, the sky follows the world's own clock, and a place with
+     visiting hours shows its clock and whether the world says it is open now. It states nothing, except when somebody is dragged onto a place (lives in,
+     is visiting, goes home) or onto another person (a parent, a child, a spouse). Every word it shows is a TownTexts row (map-*, and the tree's lineage
+     and link words, tree-*). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- What the world holds that the map has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns map-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <!-- Somebody dropped on a place or on somebody: what can be stated between them. -->
+    <div id="link-menu" class="link-menu" role="menu" hidden></div>
+    <svg id="map" role="img" aria-label="The family's map: the city, the country and the lake, each person in front of the place they live" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <!-- Who is picked, their ancestors wherever they live, and the year their oldest ancestor was born (worked out by the world). -->
+  <p id="lineage" class="lineage" role="status" hidden></p>
+</main>
+<script type="module" src="family-map.js"></script>
+</body>
+</html>

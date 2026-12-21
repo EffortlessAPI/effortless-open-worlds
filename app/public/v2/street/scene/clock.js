@@ -17,3 +17,11 @@ export const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT,
 // How light it is, 0 at night to 1 by day: the ground, the sidewalks, the road, the mountains and the plants go dark with the sky.
 export const DAY = [[0, 0], [5, 0], [6.5, 0.55], [8, 1], [16, 1], [17.8, 0.55], [19.3, 0], [24, 0]];
 export const daylight = (hour) => { const h = hour % 24; for (let i = 1; i < DAY.length; i++) if (h <= DAY[i][0]) { const [h0, f0] = DAY[i - 1], [h1, f1] = DAY[i]; return f0 + ((h - h0) / (h1 - h0)) * (f1 - f0); } return 0; };
+// The world's own now, to the second, as a page draws it (never a value of the world): the engine's reading of the world's clock (the answer's `clock`:
+// its WorldNow, whether it runs, its speed), moved on at the clock's speed since the page read it (`readAt`, the time outside, in ms). Null for a world
+// with no clock. Shared by every visualizer that draws the world's time (the Fair's rides, the Family Map's clock), never copied.
+export const worldNowOf = (clock, readAt) => {
+  if (!clock?.now) return null;
+  const t = Date.parse(clock.now) + (clock.running ? (Date.now() - readAt) * (Number(clock.speed) || 0) : 0);
+  return new Date(Math.floor(t / 1000) * 1000).toISOString().replace('.000Z', 'Z');
+};
