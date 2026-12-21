@@ -141,6 +141,9 @@ test('the Garage draws the job: a red ring counting how late, still while the cl
     await edit(port, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true }, { op: 'rule', rule: 'transitive', on: false });
     await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'not-safe'`, 'NOT SAFE TO DRIVE');
     assert.ok((await page.run(`window.garage.at('AnnsCar').lift`)) > 60, 'and stays up on the lift');
+    // The sign says the class's own words (a defined class is no individual of the world's classes: its label is the definition's), and clears the ring.
+    assert.equal(await page.run(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign text').textContent`), 'NOT SAFE TO DRIVE');
+    assert.equal(await page.run(`(() => { const a = document.querySelector('[data-vehicle="AnnsCar"] .job-sign rect').getBoundingClientRect(), b = document.querySelector('[data-job="AnnsCar"]').getBoundingClientRect(); return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top; })()`), true, 'the sign does not sit over the ring');
     // Done right: the car is ready to go, and comes down off the lift; its ring goes.
     await edit(port, { op: 'rule', rule: 'transitive', on: true }, { op: 'unstate', subject: 'TestDrive', property: 'isDone', value: true });
     await edit(port, { op: 'state', subject: 'ReplacePads', property: 'isDone', value: true }, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true });

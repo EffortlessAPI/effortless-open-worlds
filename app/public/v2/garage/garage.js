@@ -66,7 +66,7 @@ const words = (key, values) => {
   return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t;
 };
 const labelOf = (id) => view.individuals.find((i) => i.id === id)?.label ?? id;
-const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? id;
+const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? view.definitions?.find((d) => d.ClassDefinitionId === id)?.Label ?? id;   // (a defined class is a definition's row, not one of the world's classes)
 
 // Where everything stands: the garages from the left (each a bench, its bays and its waiting room), then the bays no garage has, then the lot.
 function layout() {
@@ -421,7 +421,7 @@ function jobSign(t, v) {
   had?.remove();
   if (!want) return;
   const text = classLabel(want === 'not-safe' ? plan.terms.notSafe : plan.terms.readyToGo).toUpperCase();
-  const g = mk('g', { class: `job-sign ${want}`, 'data-sign': want, transform: `translate(0 ${v.kind === 'truck' ? -118 : -106})` }, t.g);
+  const g = mk('g', { class: `job-sign ${want}`, 'data-sign': want, transform: `translate(-48 ${v.kind === 'truck' ? -118 : -106})` }, t.g);   // (left of the car's middle: the job's ring stands to its right)
   const w = text.length * 8.6 + 22;
   mk('rect', { x: -w / 2, y: -13, width: w, height: 24, rx: 5 }, g);
   const tx = mk('text', { y: 4 }, g); tx.textContent = text;
