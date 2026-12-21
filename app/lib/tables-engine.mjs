@@ -48,7 +48,7 @@ const inSchema = (url) => {
   return u.toString();
 };
 
-export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, effortless, databaseUrl, engineRows }) {
+export function createTablesEngine({ tables, ws, projectDir, workDir, effortless, databaseUrl, engineRows }) {
   const built = path.join(projectDir, 'town-tables');
   const compilerHome = path.join(projectDir, 'effortless-typescript');
   const myDatabase = inSchema(databaseUrl);
@@ -95,7 +95,7 @@ export function createTablesEngine({ tables, ws, projectDir, repoRoot, workDir, 
     const sheet = sheetOf(parseHub(text, rulebookFile));
     const was = home;
     home = { key, dir, isBuild, rulebookFile, sheet, parts: new Map(),
-      engines: createEngines({ ws: sheet, projectDir: dir, repoRoot, databaseUrl: myDatabase, engineRows, rulebookFile, settingsDir: projectDir }) };
+      engines: createEngines({ ws: sheet, projectDir: dir, databaseUrl: myDatabase, engineRows, rulebookFile, settingsDir: projectDir }) };
     answers.clear();
     if (was) was.engines.close().catch(() => {});       // the fields changed: the database of the old ones is let go of
     return home;

@@ -33,7 +33,6 @@ import { portraitImage } from './lib/portraits.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
-const REPO = path.resolve(PROJECT, '../..');
 const SLUG = path.basename(PROJECT);
 // The rulebook file. RULEBOOK_PATH points the app at another copy of the SAME rulebook
 // (the tests save into a temporary copy, never into the project's file).
@@ -83,10 +82,10 @@ function rememberFile(hub) {
   rows.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = '1';
   first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
-const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
+const engines = createEngines({ ws, projectDir: PROJECT, databaseUrl: DATABASE_URL });
 // (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
 const explainer = createExplainer({ ws, definedSwitches: () => ws.rows('ClassDefinitions').filter((d) => d.SwitchField).map((d) => d.SwitchField) });       // (the switch of each class the town works out: its own row names it)
-const concepts = createConcepts({ ws, repoRoot: REPO });
+const concepts = createConcepts({ ws });
 const owl = createOwl({ ws, concepts, townFacts: (engine, id) => tablesEngine.facts(engine, id) });
 const tables = createTables({ concepts, owl });
 // A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
@@ -794,12 +793,10 @@ app.post('/api/town-admin/jobs/rebuild', route(async () => {
   fs.mkdirSync(RUN_DIR, { recursive: true });
   return startJob('rebuild', async () => {
     const log = fs.createWriteStream(BUILD_LOG);
-    // The build's last step (init-db) fails when the CLI drops the reset script's
-    // executable bit (cr-20-02); the database is loaded by the shared runner instead.
-    await spawnLogged('effortless', ['build'], PROJECT, log);
-    const code = await spawnLogged('python3', [path.join(REPO, 'scripts/erb_project.py'), SLUG, '--reset-db'], REPO, log);
+    // tools/build.sh runs every step (the database's last: tools/reset-db.py) and fails when one failed.
+    const code = await spawnLogged('bash', [path.join(PROJECT, 'tools/build.sh')], PROJECT, log);
     log.end();
-    if (code !== 0) throw new Error(`Loading the database exited ${code}; see ${path.relative(PROJECT, BUILD_LOG)}`);
+    if (code !== 0) throw new Error(`The build exited ${code}; see ${path.relative(PROJECT, BUILD_LOG)}`);
     // The database was loaded again from the file: the versions after 1 went with it.
     await write(async () => { startFromFiles(); engines.forgetSchema(); });
   });
@@ -1392,7 +1389,7 @@ const FORMS = {
 // saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
 // The town's tables computed by the request's engine, the way the stored rulebook is (lib/tables-engine.mjs): the facts
 // that hold in them, which are conclusions, the checks that fail and the totals; and every table with every computed value.
-const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, repoRoot: REPO, workDir: path.join(RUN_DIR, 'tables-engine'), effortless, databaseUrl: DATABASE_URL, engineRows: () => ws.rows('Engines') });
+const tablesEngine = createTablesEngine({ tables, ws, projectDir: PROJECT, workDir: path.join(RUN_DIR, 'tables-engine'), effortless, databaseUrl: DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const engineIdOf = (req) => req.get('X-ERB-Backend') || req.query.backend || runningEngine();
 // (the words of the pages that show the town: the app's own, and any the rulebook file has that the running app lacks, as textsOf does for PageTexts)
 const townTexts = () => ({ ...wordsOfFile(HUB, 'TownTexts', 'TownTextId'), ...Object.fromEntries(ws.rows('TownTexts').map((r) => [r.TownTextId, r.Text])) });
@@ -2689,6 +2686,6 @@ app.use('/', express.static(path.join(HERE, 'public')));
 // The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from
 // outside the container, so it is started with HOST=0.0.0.0.
 app.listen(PORT, process.env.HOST || '127.0.0.1', () => {
-  console.log(`Effortless Open Worlds on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`);
+  console.log(`Effortless Open Worlds on http://localhost:${PORT} (rulebook ${path.relative(PROJECT, HUB) || HUB}, database ${DATABASE_URL})`);
   if (AS_TOWN) bootChecks().catch((e) => console.error(`getting ready: ${e.message}`));
 });

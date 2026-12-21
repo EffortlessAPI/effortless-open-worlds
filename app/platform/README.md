@@ -1,8 +1,8 @@
-# Copies of platform scripts
+# The Python the app and the build run
 
-A published site has only this project's folder, so what the app runs through Python is carried here,
-in the repository's own layout (each runner finds its neighbours from its own place), with
-`"needs": ["python3"]` in `effortless-app.json`:
+Everything the app and the build run through Python is here (each runner finds its neighbours from its own
+place), with `"needs": ["python3"]` in `effortless-app.json`. The app, the build steps in `tools/` and the tests
+use this folder and nothing outside the repository (`testing/app/standalone.test.mjs`):
 
 - the concept form: `orchestration/ontology_form.py`, and the rulebook's file layout `scripts/rulebook_layout.py`;
 - the ontology as OWL, in and out, and HermiT's reading of it: `orchestration/ontology_owl.py` and
@@ -14,7 +14,8 @@ in the repository's own layout (each runner finds its neighbours from its own pl
 - `orchestration/compare_values.py`: the value comparison of `orchestration/test-orchestrator.py` (lines
   from `_NULL_STRINGS` to the end of `compare_values`, unchanged), which cannot come whole because the harness needs Postgres at import.
 
-They are copies: change them in the repository root and copy them here (`testing/app/platform-copies.test.mjs`
-fails when they differ). `app/lib/engines.mjs` uses the platform's runner where the repository is checked
-out and this copy where it is not. OWL also needs the Python packages rdflib and pyoxigraph: where Python
-lacks them, the app installs them once into a temporary folder (`ensurePythonPackages`).
+They began as copies of the Effortless platform's scripts (effortless-rulebooks) and are this repository's own
+now: change them here. `orchestration/rulebook-to-ontology/runtime/` is the catalog tool `rulebook-to-ontology`'s
+own Python, as the tool hands it back with `-p runtime=true`: change the tool, never that folder. OWL also needs
+the Python packages rdflib and pyoxigraph: where Python lacks them, the app installs them once into a temporary
+folder (`ensurePythonPackages`).

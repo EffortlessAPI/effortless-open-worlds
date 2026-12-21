@@ -38,7 +38,7 @@ const TABLES = 'town-tables/effortless-rulebook.rulebook.json';
 const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
 const HUB = committedHub();
 const ws = new Workspace(HUB);
-const hubEngine = createEngines({ ws, projectDir: PROJECT, repoRoot: path.resolve(PROJECT, '../..'), databaseUrl: null }).get('typescript');
+const hubEngine = createEngines({ ws, projectDir: PROJECT, databaseUrl: null }).get('typescript');
 
 // A folder of this run inside the project (the CLI looks for the project above it), removed when the run ends.
 const scratch = path.join(PROJECT, '.run', `tables-test-${process.pid}`);

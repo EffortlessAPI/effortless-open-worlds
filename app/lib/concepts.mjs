@@ -21,15 +21,14 @@ import { rulebookWithRows } from './hub.mjs';
 import { syncCandidates } from './candidates.mjs';
 import { pythonEnv } from './engines.mjs';
 
-export function createConcepts({ ws, repoRoot }) {
-  // The platform's mapping where the repository is checked out; this project's own copy (app/platform/) where
-  // it is not (a published site). The copy reads the town rulebook from the file the app runs on.
+export function createConcepts({ ws }) {
+  // This repository's own Python (app/platform/), everywhere the app runs. The form's definition is the rulebook
+  // the app runs on.
   const ownFolder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/orchestration');
-  const useOwn = !!process.env.CONCEPTS_USE_OWN_COPY || !fs.existsSync(path.join(repoRoot, 'orchestration', 'ontology_form.py'));
-  // One of the platform's scripts about the ontology form (the mapping itself, the form as OWL, a reasoner's reading of it).
-  const scriptOf = (name) => path.join(useOwn ? ownFolder : path.join(repoRoot, 'orchestration'), name);
+  // One of the scripts about the ontology form (the mapping itself, the form as OWL, a reasoner's reading of it).
+  const scriptOf = (name) => path.join(ownFolder, name);
   const script = scriptOf('ontology_form.py');
-  const env = { ...process.env, ...(useOwn ? { ONTOLOGY_FORM_TEMPLATE: ws.hub.path } : {}) };
+  const env = { ...process.env, ONTOLOGY_FORM_TEMPLATE: ws.hub.path };
 
   // Whether the mapping can run here at all: python3 has to be there. Looked at once. (CONCEPTS_UNAVAILABLE=1 says no, for the tests.)
   let can = null;

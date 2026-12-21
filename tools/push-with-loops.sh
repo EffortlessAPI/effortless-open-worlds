@@ -16,10 +16,10 @@ set -e
 REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$REPO"
 # The project is its own repository (EffortlessAPI/talismans-towns, since 2026-12-17), so the rulebook is at its root. The one layout of a rulebook file is
-# the platform's (effortless-rulebooks' scripts/rulebook_layout.py), reached two folders up, where this repository sits as a sub-repo of that one.
-B=effortless-loops-talismans-towns; F=effortless-rulebook/effortless-rulebook.json; LAYOUT="$REPO/../../scripts/rulebook_layout.py"
+# this repository's own (app/platform/scripts/rulebook_layout.py).
+B=effortless-loops-talismans-towns; F=effortless-rulebook/effortless-rulebook.json; LAYOUT="$REPO/app/platform/scripts/rulebook_layout.py"
 stop() { echo "$*" >&2; exit 1; }
-[ -f "$LAYOUT" ] || stop "$LAYOUT is not there: this checkout is not inside effortless-rulebooks, where the rulebook's layout script is"
+[ -f "$LAYOUT" ] || stop "$LAYOUT is not there"
 [ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || stop "this checkout is on $(git rev-parse --abbrev-ref HEAD), not $B"
 OLD=$(git rev-parse -q --verify "origin/$B" || true)
 git fetch -q origin

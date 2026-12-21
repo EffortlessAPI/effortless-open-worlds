@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT.parent.parent / "scripts"))
+sys.path.insert(0, str(PROJECT / "app" / "platform" / "scripts"))
 import rulebook_layout  # noqa: E402  the platform's one rulebook file layout
 
 import os  # noqa: E402
