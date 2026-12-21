@@ -512,7 +512,7 @@ function showMenu(a, onto, e) {
       ? [['home', words('map-menu-home', { a: A, b: B }), visits]]
       : [['visits', words('map-menu-visits', { a: A, b: B }), [...visits.filter((v) => v.object !== onto.place), { op: 'state', subject: a, property: T.visiting, object: onto.place }]],
         ['lives', words('map-menu-lives', { a: A, b: B }), [{ op: 'state', subject: a, property: T.livesIn, object: onto.place }]]];
-    choices = choices.filter((c) => c[2].length);
+    choices = choices.filter((c) => c[2].length && c[2].every((o) => o.property));     // (a word the catalog does not bind is not offered)
   } else {
     const b = onto.person, B = labelOf(b);
     title = words('tree-menu-title', { a: A, b: B });
@@ -520,7 +520,7 @@ function showMenu(a, onto, e) {
       ['parent', words('tree-menu-parent', { a: A, b: B }), [{ op: 'state', subject: a, property: T.parentOf, object: b }]],
       ['child', words('tree-menu-child', { a: A, b: B }), [{ op: 'state', subject: b, property: T.parentOf, object: a }]],
       ['spouse', words('tree-menu-spouse', { a: A, b: B }), [{ op: 'state', subject: a, property: T.spouseOf, object: b }]],
-    ];
+    ].filter((c) => c[2].every((o) => o.property));     // (a word the catalog does not bind is not offered)
   }
   menu.innerHTML = `<h3>${esc(title)}</h3>` + choices.map(([k, text]) => `<button type="button" data-choice="${k}">${esc(text)}</button>`).join('')
     + `<button type="button" class="cancel" data-choice="">${esc(words('tree-menu-cancel'))}</button>`;

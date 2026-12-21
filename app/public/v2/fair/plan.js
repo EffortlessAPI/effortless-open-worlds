@@ -29,8 +29,9 @@ export const SEATS = { wheel: 8, coaster: 4, carousel: 6, ride: 4 };
 
 export function fairPlan(view, bindings) {
   const term = (widget, role) => {
-    const t = bindings?.[widget]?.roles?.[role];
-    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+    if (!bindings?.[widget]) return null;                    // (a widget the catalog does not say this picture implements: not drawn, what it would draw is carried)
+    const t = bindings[widget].roles?.[role];
+    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}, which it says this picture implements`);
     return t;
   };
   const T = {

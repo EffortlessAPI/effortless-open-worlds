@@ -17,8 +17,9 @@
 // at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
 export function railwayPlan(view, bindings) {
   const term = (widget, role) => {
-    const t = bindings?.[widget]?.roles?.[role];
-    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+    if (!bindings?.[widget]) return null;                    // (a widget the catalog does not say this picture implements: not drawn, what it would draw is carried)
+    const t = bindings[widget].roles?.[role];
+    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}, which it says this picture implements`);
     return t;
   };
   const T = {
