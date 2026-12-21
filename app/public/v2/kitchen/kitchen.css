@@ -115,3 +115,13 @@ html.in-frame #message:empty { display: none; }
 .window { fill: #6b7a8a; stroke: #5a3a2a; stroke-width: 1; }
 .window.lit { fill: #ffe08a; animation: glow 4s ease-in-out infinite alternate; }
 .street-light, .door-light { filter: drop-shadow(0 0 8px #ffd37a); animation: glow 3s ease-in-out infinite alternate; }
+
+/* A crate on a van is dragged to the bin (the supplier no longer supplies it) or to another van; the pantry's ingredient dropped on a van is its to supply. */
+.van .crate { cursor: grab; }
+.van.drop .van-body { filter: drop-shadow(0 0 8px rgb(75 50 195 / 0.9)); }
+.van.drop .crate rect { stroke: #4b32c3; }
+
+/* The free stove at the end of the line, while somebody new waits in the list: dashed, and lit when they are over it. */
+.free-stove path, .free-stove rect { fill: rgb(255 255 255 / 0.35); stroke: #4b32c3; stroke-width: 2.5; stroke-dasharray: 9 6; }
+.free-stove .sign rect { fill: #fffdf5; stroke: #4b32c3; stroke-dasharray: none; stroke-width: 2; }
+.free-stove.drop path, .free-stove.drop > rect { fill: rgb(75 50 195 / 0.22); stroke-width: 4; }

@@ -1,0 +1,91 @@
+// The Kitchen's two gestures made for the film "One Late Van" (series 28): the picture is the editor of who supplies what and of who is taken on.
+//   - a crate dragged off a van into the bin takes back "supplies" (whichever end the world states it from); an ingredient dragged from the pantry onto a van
+//     states that it supplies it; a crate dropped on the other van moves it.
+//   - somebody new (nothing said of them) waits in the list of what is not drawn, a free stove stands at the end of the line, and dropped on it they are a
+//     line cook (one fact), so they get a stove of their own; a cook dragged onto a dish then cooks it.
+// Run: node --test testing/app/kitchen-supply-and-hire.test.mjs        (ports 44055-44056)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { openPage } from './browser.mjs';
+
+function cornerKitchen() {
+  const hubPath = path.join(tempDir('kitchen-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'corner-kitchen.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const plan = (page) => page.run('window.kitchen.plan()');
+const dishOf = async (page, id) => (await plan(page)).dishes.find((d) => d.id === id);
+const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+
+test('a crate dragged off a van into the bin takes back what it supplies; the pantry onto a van states it; a crate moves to the other van', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44055, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44055/v2/kitchen/');
+  await page.size(1500, 900);
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
+    // The bakery's one sentence, "Crumb Bakery supplies Pastry", dragged out of its van into the bin: the pastry comes from nobody known, the tart has no bakery.
+    const crate = await centre(page, '.van[data-supplier=CrumbBakery] [data-crate=Pastry]');
+    const bin = await centre(page, '.bin path');
+    await page.drag(crate[0], crate[1], bin[0], bin[1], { steps: 16 });
+    await page.until('!window.kitchen.plan().suppliers.find((s) => s.id === "CrumbBakery").supplies.length', 'the van with no crate');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
+    let town = await app.api('GET', '/api/town');
+    assert.ok(!town.links.some((l) => l.property === 'supplies' && l.subject === 'CrumbBakery' && l.stated), 'taken back in the world');
+    assert.match(await page.run('document.querySelector(".ingredient[data-ingredient=Pastry] .item-from").textContent'), /nobody known/);
+    // The pantry's pastry dropped on the bakery's van: it supplies it again, and the tart depends on the bakery again.
+    const pastry = await centre(page, '.ingredient[data-ingredient=Pastry] .jar');
+    const van = await centre(page, '.van[data-supplier=CrumbBakery] .van-body');
+    await page.drag(pastry[0], pastry[1], van[0], van[1], { steps: 16 });
+    await page.until('window.kitchen.plan().suppliers.find((s) => s.id === "CrumbBakery").supplies.includes("Pastry")', 'the crate back on the van');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
+    // Eggs are said from the ingredient's end (comes from): the crate on the farm's van taken to the bin takes back that fact, whichever end it is said from.
+    const eggs = await centre(page, '.van[data-supplier=GreenAcre] [data-crate=Eggs]');
+    const bin2 = await centre(page, '.bin path');
+    await page.drag(eggs[0], eggs[1], bin2[0], bin2[1], { steps: 16 });
+    await page.until('!window.kitchen.plan().suppliers.find((s) => s.id === "GreenAcre").supplies.includes("Eggs")', 'no crate of eggs');
+    town = await app.api('GET', '/api/town');
+    assert.ok(!town.links.some((l) => l.stated && ((l.property === 'comesFrom' && l.subject === 'Eggs') || (l.property === 'supplies' && l.object === 'Eggs'))), 'no stated fact that eggs come from a supplier');
+    // A crate dropped on the other van moves it: the eggs are the bakery's now.
+    const stray = await centre(page, '.ingredient[data-ingredient=Eggs] .jar');
+    const bakery = await centre(page, '.van[data-supplier=CrumbBakery] .van-body');
+    await page.drag(stray[0], stray[1], bakery[0], bakery[1], { steps: 16 });
+    await page.until('window.kitchen.plan().suppliers.find((s) => s.id === "CrumbBakery").supplies.includes("Eggs")', 'eggs on the bakery\'s van');
+    const crate2 = await centre(page, '.van[data-supplier=CrumbBakery] [data-crate=Eggs]');
+    const farm = await centre(page, '.van[data-supplier=GreenAcre] .van-body');
+    await page.drag(crate2[0], crate2[1], farm[0], farm[1], { steps: 16 });
+    await page.until('window.kitchen.plan().suppliers.find((s) => s.id === "GreenAcre").supplies.includes("Eggs") && !window.kitchen.plan().suppliers.find((s) => s.id === "CrumbBakery").supplies.includes("Eggs")', 'the crate moved back to the farm');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('somebody new waits in the list, a free stove stands at the end of the line, and dropped on it they are a line cook with a stove of their own', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44056, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44056/v2/kitchen/');
+  await page.size(1500, 900);
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    assert.equal(await page.run('document.querySelectorAll(".free-stove").length'), 0, 'no free stove while nobody is waiting');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Ines', portrait: 'Ines' }] });
+    await page.until('document.querySelector(".free-stove") && window.kitchen.plan().newcomers.join() === "Ines"', 'the free stove and Ines in the list');
+    const face = await centre(page, '#carried [data-unknown=Ines]');
+    const stove = await centre(page, '.free-stove rect');
+    await page.drag(face[0], face[1], stove[0], stove[1], { steps: 16 });
+    await page.until('window.kitchen.plan().cooks.some((c) => c.id === "Ines" && c.kind === "lineCook")', 'Ines at a stove');
+    assert.equal(await page.run('document.querySelectorAll(".free-stove").length'), 0, 'the stove is taken');
+    const town = await app.api('GET', '/api/town');
+    assert.ok(town.isA.some((m) => m.individual === 'Ines' && m.class === 'LineCook' && m.stated), 'one stated fact: Ines is a line cook');
+    // A cook dragged onto a dish cooks it.
+    const ines = await centre(page, '.cook[data-cook=Ines] .ring'), omelette = await centre(page, '.dish[data-dish=Omelette] .plate image');
+    await page.drag(ines[0], ines[1], omelette[0], omelette[1], { steps: 16 });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "Omelette").cookedBy.join() === "Ines"', 'the omelette is Ines\'s');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

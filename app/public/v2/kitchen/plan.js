@@ -11,6 +11,7 @@
 //   Pass          a dish (dish), drawn as what it most specifically is (soup, main, dessert, or a plain dish), up on the pass under its cook's stove, with a
 //                 ticket: its table (table), who it is cooked by (cookedBy), what it needs (needs) and the suppliers it depends on (dependsOn)
 //   Pantry        an ingredient (ingredient) on the pantry's shelves, with the suppliers it comes from (comesFrom)
+//   FreeStove     (not a widget: what the Stove binds as lineCook) an empty stove at the end of the line while somebody newly arrived waits in the list of what is not drawn
 //   DeliveryDoor  a supplier (supplier), drawn as a farm's or a bakery's van when the world says so (farm, bakery), outside the delivery door with the
 //                 crates of what it supplies (supplies)
 //
@@ -64,6 +65,9 @@ export function kitchenPlan(view, bindings) {
   const risks = Object.fromEntries(suppliers.map((s) => [s.id, atRisk(s.id)]));
 
   const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
+  // A newcomer is carried and nothing at all is said of them: no class, no link, no value. The kitchen offers them a free stove (drop them on it: they are a line cook).
+  const touched = new Set([...view.links.flatMap((l) => [l.subject, l.object]), ...view.values.map((v) => v.individual)]);
+  const newcomers = carried.filter((c) => !classes.has(c.id) && !touched.has(c.id)).map((c) => c.id);
   const read = new Set(Object.values(T));
   const kinds = new Map();
   for (const f of [...view.links, ...view.values]) {
@@ -71,6 +75,6 @@ export function kitchenPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, carriedKinds: [...kinds.values()],
+  return { terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, newcomers, carriedKinds: [...kinds.values()],
     none: !dishes.length && !cooks.length && !ingredients.length && !suppliers.length, drawn: [...taken] };
 }

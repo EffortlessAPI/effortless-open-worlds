@@ -96,6 +96,9 @@ function layout() {
     x += w;
     return s;
   });
+  // while somebody new waits in the list (nothing said of them), a free stove at the end of the line: drop them on it and they are a line cook
+  const free = plan.newcomers.length && plan.cooks.length ? { x, w: STOVE_MIN, cx: x + STOVE_MIN / 2 } : null;
+  if (free) x += free.w;
   const loose = under(null);
   const spare = loose.length ? { id: null, x, w: Math.max(200, loose.length * SLOT + 40), dishes: loose, first: x + 20 } : null;
   if (spare) { spare.cx = spare.x + spare.w / 2; x += spare.w; }
@@ -111,7 +114,7 @@ function layout() {
   const shelves = Math.max(2, Math.ceil(n / perShelf));
   plan.ingredients.forEach((g, i) => target.set(g.id, { x: PANTRY_X + 18 + itemW * (i % perShelf) + itemW / 2, y: shelfY(Math.floor(i / perShelf), shelves) }));
   plan.suppliers.forEach((s, i) => target.set(s.id, { x: yard.x + 40 + i * VAN_COL + 100, y: 640 }));
-  L = { W, K0, KX1, stoves, spare, door, yard, target, itemW, shelves, perShelf };
+  L = { W, K0, KX1, stoves, free, spare, door, yard, target, itemW, shelves, perShelf };
 }
 
 // ------------------------------------------------------------------------------------------------ the static scene
@@ -173,6 +176,7 @@ function drawStatic() {
 
   // A stove for each cook: a hood with the station's sign, the rail of what they need, the cooktop with a pot for each dish they cook, the oven glowing.
   for (const s of L.stoves) drawStove(s);
+  if (L.free) drawFreeStove(L.free);
   if (L.spare) {
     const t = mk('text', { class: 'stove-none', x: L.spare.cx, y: 300 }, layers.stoves); t.textContent = words('kitchen-no-cook');
   }
@@ -225,6 +229,16 @@ function sign(parent, x, y, text, cls) {
   mk('rect', { x: -w / 2, y: -15, width: w, height: 30, rx: 7 }, g);
   const t = mk('text', { y: 5.5 }, g); t.textContent = text;
   return g;
+}
+
+// An empty stove at the end of the line, dashed: somebody new from the list of what is not drawn dropped on it is taken on as a line cook (one fact: is a line cook).
+function drawFreeStove(s) {
+  const g = mk('g', { class: 'free-stove', 'data-free-stove': 'true' }, layers.stoves), sx = s.x + 26, sw = s.w - 52;
+  mk('path', { d: `M${sx + 20} ${CEIL}H${sx + sw - 20}V${CEIL + 26}L${sx + sw} ${CEIL + 82}H${sx}L${sx + 20} ${CEIL + 26}Z` }, g);
+  mk('rect', { x: sx, y: 318, width: sw, height: FLOOR - 318, rx: 4 }, g);
+  mk('rect', { x: sx + 20, y: 352, width: sw - 40, height: 72, rx: 6 }, g);
+  sign(g, s.cx, CEIL + 54, words('kitchen-free-stove'), 'sign station');
+  mk('title', {}, g).textContent = words('kitchen-free-stove-title', { cook: classLabel(plan.terms.lineCook) });
 }
 
 function drawStove(s) {
@@ -507,12 +521,13 @@ const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).
 function wire(id, t) {
   t.g.addEventListener('pointerenter', () => { if (!drag) point(id); });
   t.g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
-  t.g.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ingredient-chip')) startDrag(id, t, e); });
+  t.g.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ingredient-chip, .crate')) startDrag(id, t, e); });
 }
 // An ingredient on a ticket is dragged on its own (off the dish, or to another one).
 svg.addEventListener('pointerdown', (e) => {
-  const chip = e.target.closest?.('.ingredient-chip');
+  const chip = e.target.closest?.('.ingredient-chip'), crate = e.target.closest?.('.crate');
   if (chip) startDrag(chip.dataset.chip, null, e, { from: chip.dataset.of });
+  else if (crate) startDrag(crate.dataset.crate, null, e, { from: crate.closest('[data-supplier]').dataset.supplier, role: 'crate' });
 });
 // (a press on a cook, a dish or an ingredient is the scene's until it ends, so the click after it is the scene's own: that press picked, or was a drag)
 svg.addEventListener('click', (e) => {
@@ -523,14 +538,13 @@ svg.addEventListener('click', (e) => {
 
 // What a drag carries: a cook (the cook moves), an ingredient from the pantry or off a ticket (a copy of its picture follows the pointer).
 let drag = null;
-function startDrag(id, t, e, { from = null } = {}) {
+function startDrag(id, t, e, { from = null, role = t?.role ?? 'chip' } = {}) {
   if (e.button !== 0 || drag) return;
   e.preventDefault(); e.stopPropagation();
-  const role = t?.role ?? 'chip';
   drag = { id, t, role, from, pointer: e.pointerId, start: toSvg(e), at: toSvg(e), origin: t ? { x: t.x, y: t.y } : null, moved: false, ghost: null };
   svg.setPointerCapture(e.pointerId);
 }
-const draggable = (d) => d.role === 'cook' || d.role === 'ingredient' || d.role === 'chip';
+const draggable = (d) => d.role === 'cook' || d.role === 'ingredient' || d.role === 'chip' || d.role === 'crate';
 svg.addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.pointer) return;
   const at = toSvg(e), dx = at.x - drag.start.x, dy = at.y - drag.start.y;
@@ -548,9 +562,12 @@ svg.addEventListener('pointermove', (e) => {
   if (!drag.moved) return;
   if (drag.role === 'cook') { drag.t.x = drag.origin.x + dx; drag.t.y = drag.origin.y + dy; }
   else drag.ghost.setAttribute('transform', `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
-  const dish = under(e, '[data-dish]')?.dataset.dish ?? null;
-  for (const el of svg.querySelectorAll('[data-dish]')) el.classList.toggle('drop', el.dataset.dish === dish && dish !== drag.from);
-  svg.querySelector('.bin')?.classList.toggle('drop', drag.role === 'chip' && !dish);
+  const dish = under(e, '[data-dish]')?.dataset.dish ?? null, van = under(e, '.van')?.dataset.supplier ?? null;
+  const toDish = drag.role !== 'crate' && drag.role !== 'cook' ? dish : drag.role === 'cook' ? dish : null;
+  for (const el of svg.querySelectorAll('[data-dish]')) el.classList.toggle('drop', el.dataset.dish === toDish && toDish !== drag.from);
+  // an ingredient from the pantry, or a crate off a van, dropped on a van is that supplier's to supply; a crate dropped on the bin is not supplied by anybody
+  for (const el of svg.querySelectorAll('.van')) el.classList.toggle('drop', (drag.role === 'ingredient' || drag.role === 'crate') && el.dataset.supplier === van && van !== drag.from);
+  svg.querySelector('.bin')?.classList.toggle('drop', (drag.role === 'chip' && !dish) || (drag.role === 'crate' && !van && !!under(e, '.bin')));
 });
 async function endDrag(e) {
   if (!drag || e.pointerId !== drag.pointer) return;
@@ -566,7 +583,11 @@ async function endDrag(e) {
     return Pick.pick(id);
   }
   const dish = e.type === 'pointerup' ? (under(e, '[data-dish]')?.dataset.dish ?? null) : null;
+  const van = e.type === 'pointerup' ? (under(e, '.van')?.dataset.supplier ?? null) : null, inBin = e.type === 'pointerup' && !!under(e, '.bin');
   try {
+    if (role === 'ingredient' && van) return await edit(suppliesOps(van, id, true));
+    if (role === 'crate' && (van || inBin) && van !== from) return await edit([...suppliesOps(from, id, false), ...(van ? suppliesOps(van, id, true) : [])]);
+    if (role === 'crate') return;
     if (role === 'cook' && dish) await giveDish(id, dish);
     if (role === 'ingredient' && dish) await needs(dish, id, true);
     if (role === 'chip' && e.type === 'pointerup' && dish !== from) {
@@ -585,6 +606,15 @@ function needsOps(dish, ingredient, on) {
   return have.filter((l) => l.stated).map(() => ({ op: 'unstate', subject: dish, property: term, object: ingredient }));
 }
 const needs = (dish, ingredient, on) => edit(needsOps(dish, ingredient, on));
+// What a supplier supplies: said from the supplier's end (supplies), or from the ingredient's (comes from), whichever the world states. A crate taken off a van
+// takes back whichever is stated; the other end, if it holds, is the Inverse rule's.
+function suppliesOps(supplier, ingredient, on) {
+  const { supplies, comesFrom } = plan.terms;
+  const has = view.links.some((l) => (l.property === supplies && l.subject === supplier && l.object === ingredient) || (l.property === comesFrom && l.subject === ingredient && l.object === supplier));
+  if (on) return has ? [] : [{ op: 'state', subject: supplier, property: supplies, object: ingredient }];
+  return view.links.filter((l) => l.stated && ((l.property === supplies && l.subject === supplier && l.object === ingredient) || (l.property === comesFrom && l.subject === ingredient && l.object === supplier)))
+    .map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
+}
 // A cook dropped on a dish cooks it, and nobody else does: whoever else is stated to cook it (from either end) is taken back.
 async function giveDish(cook, dish) {
   const { cooks, cookedBy } = plan.terms, ops = [];
@@ -605,11 +635,35 @@ async function edit(ops) {
 }
 
 // ------------------------------------------------------------------------------------------------ the list of what is not drawn
+// Somebody new in the list is dragged onto the free stove: taken on as a line cook (one fact: is a line cook). A press that does not move opens their card.
+function fromList(b, e) {
+  if (e.button !== 0) return;
+  const id = b.dataset.unknown;
+  if (!plan.newcomers.includes(id)) return Card.show(id, b);
+  e.preventDefault();
+  const start = { x: e.clientX, y: e.clientY }, ghost = b.cloneNode(true);
+  ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
+  let moved = false;
+  const onFree = (ev) => !!document.elementsFromPoint(ev.clientX, ev.clientY).some((el) => el.closest?.('.free-stove'));
+  const move = (ev) => {
+    if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 5) { moved = true; ghost.hidden = false; }
+    if (!moved) return;
+    ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`;
+    svg.querySelector('.free-stove')?.classList.toggle('drop', onFree(ev));
+  };
+  const up = async (ev) => {
+    for (const t of ['pointermove', 'pointerup', 'pointercancel']) document.removeEventListener(t, t === 'pointermove' ? move : up);
+    ghost.remove(); svg.querySelector('.free-stove')?.classList.remove('drop');
+    if (!moved) return Card.show(id, b);
+    if (ev.type === 'pointerup' && onFree(ev)) try { await edit([{ op: 'state', subject: id, property: 'isA', object: plan.terms.lineCook }]); } catch (err) { console.error(err); say(err.message); }
+  };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');
   unknownsInto($('carried-things'), plan.carried, {
     heading: words('kitchen-carried'), headingTitle: words('kitchen-carried-title'),
-    itemTitle: (p) => words('kitchen-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) Card.show(b.dataset.unknown, b); },
+    itemTitle: (p) => words('kitchen-carried-item', { name: p.label }), onPress: fromList,
   });
   kinds.innerHTML = plan.carriedKinds.length ? `<h3 class="not-drawn" title="${esc(words('kitchen-carried-kinds-title'))}">${esc(words('kitchen-carried-kinds'))}</h3>`
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
