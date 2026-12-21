@@ -27,49 +27,64 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Has Role | Um atributo definido. | _hasRole._ |
 | Is Juggler | Verdadeiro quando uma cadeia vazia. | _isJuggler._ |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
-| Is Bandstand | Verdadeiro quando o indicador “stated bandstand” está ativado. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
+| Bandstand Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class Bandstand is part of the ontology._ |
+| Is Bandstand | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “bandstand class is in” está ativado e o indicador “stated bandstand” está ativado. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
 | Attends As Object Count | O número de attends links do individual que satisfazem: holds. | _How many attends facts hold with this individual as their object._ |
 | Domain Range is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
 | Is School by Domain | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o attends as object count é maior que 0. | _TRUE when a property whose domain or range is School is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is School | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “stated school” está ativado ou o indicador “school by domain” está ativado. | _TRUE when this individual is a School: stated, or concluded._ |
+| School Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class School is part of the ontology._ |
+| Is School | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “school class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated school” está ativado ou o indicador “school by domain” está ativado. | _TRUE when this individual is a School: stated, or concluded._ |
 | Attends As Subject Count | O número de attends links do individual que satisfazem: holds. | _How many attends facts hold with this individual as their subject._ |
 | Is Student by Domain | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o attends as subject count é maior que 0; o has grade level tem valor; ou o has role tem valor. | _TRUE when a property whose domain or range is Student is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Student | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “stated student” está ativado ou o indicador “student by domain” está ativado. | _TRUE when this individual is a Student: stated, or concluded._ |
+| Student Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class Student is part of the ontology._ |
+| Is Student | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “student class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated student” está ativado ou o indicador “student by domain” está ativado. | _TRUE when this individual is a Student: stated, or concluded._ |
 | Big School Min Size | Obtido do reasoning vinculado. | _The setting BigSchoolMinSize, from the one row of Reasoning._ |
 | Big School Count | O número de attends links do individual que satisfazem: holds e são subject is student. | _How many attends facts to it whose other end is a Student hold: what BigSchool is defined by._ |
-| Is Big School | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “school” está ativado e o big school count é pelo menos o big school min size. | _TRUE when this individual is what BigSchool is defined as._ |
+| Big School Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class BigSchool is part of the ontology._ |
+| Is Big School | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “big school class is in” está ativado e tudo o que segue é verdadeiro: o indicador “school” está ativado e o big school count é pelo menos o big school min size. | _TRUE when this individual is what BigSchool is defined as._ |
 | Big School Student Count | O número de attends links do individual que satisfazem: holds e são object is big school. | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
-| Is Big School Student | Verdadeiro quando o big school student count é maior que 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
+| Big School Student Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class BigSchoolStudent is part of the ontology._ |
+| Is Big School Student | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “big school student class is in” está ativado e o big school student count é maior que 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
 | Is Building by Subclass | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “school” está ativado. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
-| Is Building | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado. | _TRUE when this individual is a Building: stated, or concluded._ |
+| Building Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class Building is part of the ontology._ |
+| Is Building | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “building class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | O número de attends links do individual que satisfazem: holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
-| Is Empty Building | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Empty Building Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class EmptyBuilding is part of the ontology._ |
+| Is Empty Building | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “empty building class is in” está ativado e tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Parent of As Subject Count | O número de is parent of links do individual que são parent of holds. | _How many isParentOf facts hold with this individual as their subject._ |
 | Is Sibling of As Subject Count | O número de is sibling of links do individual que são sibling of holds. | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Spouse of As Subject Count | O número de is spouse of links do individual que são spouse of holds. | _How many isSpouseOf facts hold with this individual as their subject._ |
 | Is Parent of As Object Count | O número de is parent of links do individual que são parent of holds. | _How many isParentOf facts hold with this individual as their object._ |
 | Is Person by Domain | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o is parent of as object count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Is Person by Subclass | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “student” está ativado. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
-| Is Person | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “stated person” está ativado; o indicador “person by domain” está ativado; ou o indicador “person by subclass” está ativado. | _TRUE when this individual is a Person: stated, or concluded._ |
-| Is Teacher | Verdadeiro quando o indicador “stated teacher” está ativado. | _TRUE when this individual is a Teacher: stated, or concluded._ |
+| Person Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class Person is part of the ontology._ |
+| Is Person | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “person class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated person” está ativado; o indicador “person by domain” está ativado; ou o indicador “person by subclass” está ativado. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Teacher Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class Teacher is part of the ontology._ |
+| Is Teacher | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “teacher class is in” está ativado e o indicador “stated teacher” está ativado. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “bandstand” está ativado e o indicador “stated bandstand” não está ativado. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “building” está ativado e o indicador “stated building” não está ativado. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “person” está ativado e o indicador “stated person” não está ativado. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
 | Is School Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “school” está ativado e o indicador “stated school” não está ativado. | _TRUE when this individual is a School and nobody stated it: a conclusion._ |
 | Is Student Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “student” está ativado e o indicador “stated student” não está ativado. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “teacher” está ativado e o indicador “stated teacher” não está ativado. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
+| Is Stated Bandstand and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated bandstand” está ativado e o indicador “bandstand class is in” está ativado. | _TRUE when this individual is stated to be a Bandstand and Bandstand is part of the ontology._ |
+| Is Stated Building and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated building” está ativado e o indicador “building class is in” está ativado. | _TRUE when this individual is stated to be a Building and Building is part of the ontology._ |
+| Is Stated Person and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated person” está ativado e o indicador “person class is in” está ativado. | _TRUE when this individual is stated to be a Person and Person is part of the ontology._ |
+| Is Stated School and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated school” está ativado e o indicador “school class is in” está ativado. | _TRUE when this individual is stated to be a School and School is part of the ontology._ |
+| Is Stated Student and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated student” está ativado e o indicador “student class is in” está ativado. | _TRUE when this individual is stated to be a Student and Student is part of the ontology._ |
+| Is Stated Teacher and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated teacher” está ativado e o indicador “teacher class is in” está ativado. | _TRUE when this individual is stated to be a Teacher and Teacher is part of the ontology._ |
 | Conclusion Count | Calculado como o número das seguintes condições que se verificam: o indicador “bandstand concluded” está ativado; o indicador “big school” está ativado; o indicador “big school student” está ativado; o indicador “building concluded” está ativado; o indicador “empty building” está ativado; o indicador “person concluded” está ativado; o indicador “school concluded” está ativado; o indicador “student concluded” está ativado; e o indicador “teacher concluded” está ativado. | _How many conclusions are counted on this row._ |
-| Stated Count | Calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand” está ativado; o indicador “stated building” está ativado; o indicador “stated person” está ativado; o indicador “stated school” está ativado; o indicador “stated student” está ativado; o indicador “stated teacher” está ativado; o has address tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor. | _How many facts this row states._ |
+| Stated Count | Calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand and in” está ativado; o indicador “stated building and in” está ativado; o indicador “stated person and in” está ativado; o indicador “stated school and in” está ativado; o indicador “stated student and in” está ativado; o indicador “stated teacher and in” está ativado; o has address tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor. | _How many facts this row states._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | 0 | 0 | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | 0 | 1 | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 0 | 1 | 0 | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 2 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | 4 | true | — | 0 | 0 | 0 | 0 | false | false | true | — | true | — | — | true | — | true | — | — | false | false | false | false | false | false | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | 0 | true | — | 0 | 0 | 1 | 0 | true | false | true | true | true | — | — | — | true | — | — | — | false | false | false | false | false | false | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | 0 | true | — | 0 | 1 | 0 | 1 | true | true | true | true | true | — | — | — | true | — | true | — | false | false | false | false | false | false | 3 | 2 |
 
 _ƒ marca uma coluna calculada._
 
@@ -526,6 +541,15 @@ _ƒ marca uma coluna calculada._
 | Is Spouse of is in | Verdadeiro quando uma cadeia vazia. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Verdadeiro quando uma cadeia vazia. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | Verdadeiro quando uma cadeia vazia. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | Um atributo definido. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | Um atributo definido. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
 | Clock is Running | Verdadeiro quando uma cadeia vazia. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
@@ -564,9 +588,9 @@ _ƒ marca uma coluna calculada._
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
 
 _ƒ marca uma coluna calculada._
 
@@ -732,211 +756,226 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | ID | Regra declarativa |
 |----|------------------|
 | **DR-1 Name** | O campo “name” do individual é determinado pela seguinte prioridade:<br>1. o individual ID, se o label está vazio;<br>2. em todos os outros casos, o label. |
-| **DR-2 Is Bandstand** | Um individual é considerado um bandstand somente se o individual é considerado um stated bandstand. |
-| **DR-3 Attends As Object Count** | Um individual: attends as object count é o número de attends links do individual que satisfazem: holds. |
-| **DR-4 Domain Range is on** | Um individual: domain range is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-5 Is School by Domain** | Um individual é considerado um school by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o attends as object count é maior que 0. |
-| **DR-6 Is School** | Um individual é considerado um school se pelo menos uma das seguintes é verdadeira: o indicador “stated school” está ativado ou o indicador “school by domain” está ativado. |
-| **DR-7 Attends As Subject Count** | Um individual: attends as subject count é o número de attends links do individual que satisfazem: holds. |
-| **DR-8 Is Student by Domain** | Um individual é considerado um student by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o attends as subject count é maior que 0; o has grade level tem valor; ou o has role tem valor. |
-| **DR-9 Is Student** | Um individual é considerado um student se pelo menos uma das seguintes é verdadeira: o indicador “stated student” está ativado ou o indicador “student by domain” está ativado. |
-| **DR-10 Big School Min Size** | Um individual: big school min size — obtido do reasoning vinculado. |
-| **DR-11 Big School Count** | Um individual: big school count é o número de attends links do individual que satisfazem: holds e são subject is student. |
-| **DR-12 Is Big School** | Um individual é considerado um big school se tudo o que segue é verdadeiro: o indicador “school” está ativado e o big school count é pelo menos o big school min size. |
-| **DR-13 Big School Student Count** | Um individual: big school student count é o número de attends links do individual que satisfazem: holds e são object is big school. |
-| **DR-14 Is Big School Student** | Um individual é considerado um big school student se o big school student count é maior que 0. |
-| **DR-15 Subclass is on** | Um individual: subclass is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-16 Is Building by Subclass** | Um individual é considerado um building by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “school” está ativado. |
-| **DR-17 Is Building** | Um individual é considerado building se pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado. |
-| **DR-18 Empty Building Count** | Um individual: empty building count é o número de attends links do individual que satisfazem: holds. |
-| **DR-19 Is Empty Building** | Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0. |
-| **DR-20 Is Parent of As Subject Count** | Um individual: is parent of as subject count é o número de is parent of links do individual que são parent of holds. |
-| **DR-21 Is Sibling of As Subject Count** | Um individual: is sibling of as subject count é o número de is sibling of links do individual que são sibling of holds. |
-| **DR-22 Is Spouse of As Subject Count** | Um individual: is spouse of as subject count é o número de is spouse of links do individual que são spouse of holds. |
-| **DR-23 Is Parent of As Object Count** | Um individual: is parent of as object count é o número de is parent of links do individual que são parent of holds. |
-| **DR-24 Is Person by Domain** | Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o is parent of as object count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor. |
-| **DR-25 Is Person by Subclass** | Um individual é considerado um person by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “student” está ativado. |
-| **DR-26 Is Person** | Um individual é considerado um person se pelo menos uma das seguintes é verdadeira: o indicador “stated person” está ativado; o indicador “person by domain” está ativado; ou o indicador “person by subclass” está ativado. |
-| **DR-27 Is Teacher** | Um individual é considerado um teacher somente se o individual é considerado um stated teacher. |
-| **DR-28 Is Bandstand Concluded** | Um individual é considerado bandstand concluded se tudo o que segue é verdadeiro: o indicador “bandstand” está ativado e o indicador “stated bandstand” não está ativado. |
-| **DR-29 Is Building Concluded** | Um individual é considerado building concluded se tudo o que segue é verdadeiro: o indicador “building” está ativado e o indicador “stated building” não está ativado. |
-| **DR-30 Is Person Concluded** | Um individual é considerado person concluded se tudo o que segue é verdadeiro: o indicador “person” está ativado e o indicador “stated person” não está ativado. |
-| **DR-31 Is School Concluded** | Um individual é considerado school concluded se tudo o que segue é verdadeiro: o indicador “school” está ativado e o indicador “stated school” não está ativado. |
-| **DR-32 Is Student Concluded** | Um individual é considerado student concluded se tudo o que segue é verdadeiro: o indicador “student” está ativado e o indicador “stated student” não está ativado. |
-| **DR-33 Is Teacher Concluded** | Um individual é considerado teacher concluded se tudo o que segue é verdadeiro: o indicador “teacher” está ativado e o indicador “stated teacher” não está ativado. |
-| **DR-34 Conclusion Count** | Um individual: conclusion count é calculado como o número das seguintes condições que se verificam: o indicador “bandstand concluded” está ativado; o indicador “big school” está ativado; o indicador “big school student” está ativado; o indicador “building concluded” está ativado; o indicador “empty building” está ativado; o indicador “person concluded” está ativado; o indicador “school concluded” está ativado; o indicador “student concluded” está ativado; e o indicador “teacher concluded” está ativado. |
-| **DR-35 Stated Count** | Um individual: stated count é calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand” está ativado; o indicador “stated building” está ativado; o indicador “stated person” está ativado; o indicador “stated school” está ativado; o indicador “stated student” está ativado; o indicador “stated teacher” está ativado; o has address tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor. |
-| **DR-36 Name** | Um is parent of links: name é calculado como o subject label, seguido de “ is parent of ”, seguido de o object label. |
-| **DR-37 Is Child of is in** | Um is parent of links: is child of is in é verdadeiro quando o reasoning vinculado é um child of is in. |
-| **DR-38 Is Parent of is in** | Um is parent of links: is parent of is in é verdadeiro quando o reasoning vinculado é um parent of is in. |
-| **DR-39 Inverse is on** | Um is parent of links: inverse is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-40 Is Child of Holds Reversed** | Um is parent of links é considerado child of holds reversed se pelo menos uma das seguintes é verdadeira: tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “child of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “inverse is on” está ativado; e o subject não é o object ou tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado e o indicador “child of is in” está ativado. |
-| **DR-41 Is Parent of Holds** | Um is parent of links é considerado um parent of holds se pelo menos uma das seguintes é verdadeira: tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent of is in” está ativado ou tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado; o indicador “child of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “inverse is on” está ativado; e o subject não é o object. |
-| **DR-42 Is Ancestor of is in** | Um is parent of links: is ancestor of is in é verdadeiro quando o reasoning vinculado é um ancestor of is in. |
-| **DR-43 Subproperty is on** | Um is parent of links: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-44 Is Ancestor of Holds** | Um is parent of links é considerado um ancestor of holds se pelo menos uma das seguintes é verdadeira: tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “ancestor of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object ou tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado; o indicador “ancestor of is in” está ativado; o indicador “child of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “inverse is on” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. |
-| **DR-45 Is Child of is Concluded Reversed** | Um is parent of links é considerado child of is concluded reversed se tudo o que segue é verdadeiro: o indicador “child of holds reversed” está ativado e o indicador “stated as inverse” não está ativado. |
-| **DR-46 Is Parent of is Concluded** | Um is parent of links é considerado parent of is concluded se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-47 Is Parent of Meets is Spouse of Count** | Um is parent of links: is parent of meets is spouse of count é o número de is spouse of links relacionados a o is parent of links. |
-| **DR-48 Disjoint is on** | Um is parent of links: disjoint is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-49 Is Parent of Clashes is Spouse of** | Um is parent of links é considerado um parent of clashes is spouse of se tudo o que segue é verdadeiro: o indicador “disjoint is on” está ativado; o indicador “parent of holds” está ativado; e o is parent of meets is spouse of count é maior que 0. |
-| **DR-50 Subject Label** | Um is parent of links: subject label é o name do subject vinculado. |
-| **DR-51 Object Label** | Um is parent of links: object label é o name do object vinculado. |
-| **DR-52 Is Child of is Stated and in** | Um is parent of links é considerado um child of is stated and in se tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado e o indicador “child of is in” está ativado. |
-| **DR-53 Is Parent of is Stated and in** | Um is parent of links é considerado um parent of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent of is in” está ativado. |
-| **DR-54 Conclusion Count** | Um is parent of links: conclusion count é calculado como o número das seguintes condições que se verificam: o indicador “child of is concluded reversed” está ativado e o indicador “parent of is concluded” está ativado. |
-| **DR-55 Contradiction Count** | O campo “contradiction count” do is parent of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “parent of clashes is spouse of” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-56 Stated Count** | Um is parent of links: stated count é calculado como o número das seguintes condições que se verificam: o indicador “child of is stated and in” está ativado e o indicador “parent of is stated and in” está ativado. |
-| **DR-57 Name** | Um is spouse of links: name é calculado como o subject label, seguido de “ is spouse of ”, seguido de o object label. |
-| **DR-58 Is Spouse of is in** | Um is spouse of links: is spouse of is in é verdadeiro quando o reasoning vinculado é um spouse of is in. |
-| **DR-59 Is Spouse of Stated Here** | Um is spouse of links é considerado um spouse of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado. |
-| **DR-60 Symmetric is on** | Um is spouse of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-61 Is Spouse of Holds Reversed** | Um is spouse of links é considerado spouse of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “spouse of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
-| **DR-62 Is Spouse of From is Spouse of Links Reversed Count** | Um is spouse of links: is spouse of from is spouse of links reversed count é o número de is spouse of links relacionados a o is spouse of links. |
-| **DR-63 Is Spouse of Holds** | Um is spouse of links é considerado um spouse of holds se pelo menos uma das seguintes é verdadeira: o indicador “spouse of stated here” está ativado ou o is spouse of from is spouse of links reversed count é maior que 0. |
-| **DR-64 Is Spouse of is Concluded** | Um is spouse of links é considerado spouse of is concluded se tudo o que segue é verdadeiro: o indicador “spouse of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-65 Subject Label** | Um is spouse of links: subject label é o name do subject vinculado. |
-| **DR-66 Object Label** | Um is spouse of links: object label é o name do object vinculado. |
-| **DR-67 Is Spouse of is Stated and in** | Um is spouse of links é considerado um spouse of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado. |
-| **DR-68 Conclusion Count** | O campo “conclusion count” do is spouse of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-69 Stated Count** | O campo “stated count” do is spouse of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-70 Name** | Um attends link: name é calculado como o subject label, seguido de “ attends ”, seguido de o object label. |
-| **DR-71 Attends is in** | Um attends link: attends is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-72 Attends Holds** | Um attends link é considerado como satisfazendo: holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “attends is in” está ativado. |
-| **DR-73 Subject is Student** | Um attends link: subject is student é verdadeiro quando o subject vinculado é um student. |
-| **DR-74 Object is Big School** | Um attends link: object is big school é verdadeiro quando o object vinculado é um big school. |
-| **DR-75 Attends is Concluded** | Um attends link é considerado como satisfazendo: is concluded se tudo o que segue é verdadeiro: o indicador “attends holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-76 Subject Label** | Um attends link: subject label é o name do subject vinculado. |
-| **DR-77 Object Label** | Um attends link: object label é o name do object vinculado. |
-| **DR-78 Attends is Stated and in** | Um attends link é considerado como satisfazendo: is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “attends is in” está ativado. |
-| **DR-79 Conclusion Count** | O campo “conclusion count” do attends link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “attends is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-80 Stated Count** | O campo “stated count” do attends link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “attends is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-81 Name** | Um is friend of links: name é calculado como o subject label, seguido de “ is friend of ”, seguido de o object label. |
-| **DR-82 Is Friend of is in** | Um is friend of links: is friend of is in é verdadeiro quando o reasoning vinculado é um friend of is in. |
-| **DR-83 Is Friend of Stated Here** | Um is friend of links é considerado um friend of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado. |
-| **DR-84 Symmetric is on** | Um is friend of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-85 Is Friend of Holds Reversed** | Um is friend of links é considerado friend of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “friend of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
-| **DR-86 Is Friend of From is Friend of Links Reversed Count** | Um is friend of links: is friend of from is friend of links reversed count é o número de is friend of links relacionados a o is friend of links. |
-| **DR-87 Is Friend of Holds** | Um is friend of links é considerado um friend of holds se pelo menos uma das seguintes é verdadeira: o indicador “friend of stated here” está ativado ou o is friend of from is friend of links reversed count é maior que 0. |
-| **DR-88 Is Friend of is Concluded** | Um is friend of links é considerado friend of is concluded se tudo o que segue é verdadeiro: o indicador “friend of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-89 Subject Label** | Um is friend of links: subject label é o name do subject vinculado. |
-| **DR-90 Object Label** | Um is friend of links: object label é o name do object vinculado. |
-| **DR-91 Is Friend of is Stated and in** | Um is friend of links é considerado um friend of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado. |
-| **DR-92 Conclusion Count** | O campo “conclusion count” do is friend of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “friend of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-93 Stated Count** | O campo “stated count” do is friend of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “friend of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-94 Name** | Um is grandparent of links: name é calculado como o subject label, seguido de “ is grandparent of ”, seguido de o object label. |
-| **DR-95 Is Grandparent of is in** | Um is grandparent of links: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
-| **DR-96 Is Grandparent of Stated Here** | Um is grandparent of links é considerado um grandparent of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “grandparent of is in” está ativado. |
-| **DR-97 Is Grandparent of From is Grandparent of Paths Count** | Um is grandparent of links: is grandparent of from is grandparent of paths count é o número de is grandparent of paths relacionados a o is grandparent of links. |
-| **DR-98 Is Grandparent of Holds** | Um is grandparent of links é considerado um grandparent of holds se pelo menos uma das seguintes é verdadeira: o indicador “grandparent of stated here” está ativado ou o is grandparent of from is grandparent of paths count é maior que 0. |
-| **DR-99 Is Grandparent of is Concluded** | Um is grandparent of links é considerado grandparent of is concluded se tudo o que segue é verdadeiro: o indicador “grandparent of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-100 Subject Label** | Um is grandparent of links: subject label é o name do subject vinculado. |
-| **DR-101 Object Label** | Um is grandparent of links: object label é o name do object vinculado. |
-| **DR-102 Is Grandparent of is Stated and in** | Um is grandparent of links é considerado um grandparent of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “grandparent of is in” está ativado. |
-| **DR-103 Conclusion Count** | O campo “conclusion count” do is grandparent of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “grandparent of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-104 Stated Count** | O campo “stated count” do is grandparent of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “grandparent of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-105 Name** | Um is sibling of links: name é calculado como o subject label, seguido de “ is sibling of ”, seguido de o object label. |
-| **DR-106 Is Sibling of is in** | Um is sibling of links: is sibling of is in é verdadeiro quando o reasoning vinculado é um sibling of is in. |
-| **DR-107 Is Sibling of Stated Here** | Um is sibling of links é considerado um sibling of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “sibling of is in” está ativado. |
-| **DR-108 Symmetric is on** | Um is sibling of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-109 Is Sibling of Holds Reversed** | Um is sibling of links é considerado sibling of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “sibling of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
-| **DR-110 Is Sibling of From is Sibling of Links Reversed Count** | Um is sibling of links: is sibling of from is sibling of links reversed count é o número de is sibling of links relacionados a o is sibling of links. |
-| **DR-111 Is Sibling of Holds** | Um is sibling of links é considerado um sibling of holds se pelo menos uma das seguintes é verdadeira: o indicador “sibling of stated here” está ativado ou o is sibling of from is sibling of links reversed count é maior que 0. |
-| **DR-112 Is Sibling of is Concluded** | Um is sibling of links é considerado sibling of is concluded se tudo o que segue é verdadeiro: o indicador “sibling of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-113 Subject Label** | Um is sibling of links: subject label é o name do subject vinculado. |
-| **DR-114 Object Label** | Um is sibling of links: object label é o name do object vinculado. |
-| **DR-115 Is Sibling of is Stated and in** | Um is sibling of links é considerado um sibling of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “sibling of is in” está ativado. |
-| **DR-116 Conclusion Count** | O campo “conclusion count” do is sibling of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “sibling of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-117 Stated Count** | O campo “stated count” do is sibling of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “sibling of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-118 Name** | Um is ancestor of links: name é calculado como o subject label, seguido de “ is ancestor of ”, seguido de o object label. |
-| **DR-119 Is Ancestor of is in** | Um is ancestor of links: is ancestor of is in é verdadeiro quando o reasoning vinculado é um ancestor of is in. |
-| **DR-120 Is Ancestor of Stated Here** | Um is ancestor of links é considerado um ancestor of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “ancestor of is in” está ativado. |
-| **DR-121 Is Ancestor of From is Parent of Links Count** | Um is ancestor of links: is ancestor of from is parent of links count é o número de is parent of links relacionados a o is ancestor of links. |
-| **DR-122 Holds Directly** | Um is ancestor of links é considerado como satisfazendo: directly se pelo menos uma das seguintes é verdadeira: o indicador “ancestor of stated here” está ativado ou o is ancestor of from is parent of links count é maior que 0. |
-| **DR-123 Is Ancestor of Reach Count** | Um is ancestor of links: is ancestor of reach count é o número de vw is ancestor of links closure where holds directly relacionados a o is ancestor of links. |
-| **DR-124 Transitive is on** | Um is ancestor of links: transitive is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-125 Is Ancestor of Holds** | Um is ancestor of links é considerado um ancestor of holds se pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado e o is ancestor of reach count é maior que 0. |
-| **DR-126 Is Ancestor of is Concluded** | Um is ancestor of links é considerado ancestor of is concluded se tudo o que segue é verdadeiro: o indicador “ancestor of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-127 Subject Label** | Um is ancestor of links: subject label é o name do subject vinculado. |
-| **DR-128 Object Label** | Um is ancestor of links: object label é o name do object vinculado. |
-| **DR-129 Is Ancestor of is Stated and in** | Um is ancestor of links é considerado um ancestor of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “ancestor of is in” está ativado. |
-| **DR-130 Conclusion Count** | O campo “conclusion count” do is ancestor of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “ancestor of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-131 Stated Count** | O campo “stated count” do is ancestor of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “ancestor of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-132 Name** | Um is classmate of links: name é calculado como o subject label, seguido de “ is classmate of ”, seguido de o object label. |
-| **DR-133 Is Classmate of is in** | Um is classmate of links: is classmate of is in é verdadeiro quando o reasoning vinculado é um classmate of is in. |
-| **DR-134 Is Classmate of Stated Here** | Um is classmate of links é considerado um classmate of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
-| **DR-135 Symmetric is on** | Um is classmate of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-136 Is Classmate of Holds Reversed** | Um is classmate of links é considerado classmate of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “classmate of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
-| **DR-137 Is Classmate of From is Classmate of Links Reversed Count** | Um is classmate of links: is classmate of from is classmate of links reversed count é o número de is classmate of links relacionados a o is classmate of links. |
-| **DR-138 Is Classmate of Holds** | Um is classmate of links é considerado um classmate of holds se pelo menos uma das seguintes é verdadeira: o indicador “classmate of stated here” está ativado ou o is classmate of from is classmate of links reversed count é maior que 0. |
-| **DR-139 Is Classmate of is Concluded** | Um is classmate of links é considerado classmate of is concluded se tudo o que segue é verdadeiro: o indicador “classmate of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-140 Subject Label** | Um is classmate of links: subject label é o name do subject vinculado. |
-| **DR-141 Object Label** | Um is classmate of links: object label é o name do object vinculado. |
-| **DR-142 Is Classmate of is Stated and in** | Um is classmate of links é considerado um classmate of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
-| **DR-143 Conclusion Count** | O campo “conclusion count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-144 Stated Count** | O campo “stated count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-145 Name** | Um plays at link: name é calculado como o subject label, seguido de “ plays at ”, seguido de o object label. |
-| **DR-146 Plays At is in** | Um plays at link: plays at is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-147 Plays At Holds** | Um plays at link é considerado como satisfazendo: at holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “plays at is in” está ativado. |
-| **DR-148 Plays At is Concluded** | Um plays at link é considerado como satisfazendo: at is concluded se tudo o que segue é verdadeiro: o indicador “plays at holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-149 Subject Label** | Um plays at link: subject label é o name do subject vinculado. |
-| **DR-150 Object Label** | Um plays at link: object label é o name do object vinculado. |
-| **DR-151 Plays At is Stated and in** | Um plays at link é considerado como satisfazendo: at is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “plays at is in” está ativado. |
-| **DR-152 Conclusion Count** | O campo “conclusion count” do plays at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “plays at is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-153 Stated Count** | O campo “stated count” do plays at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “plays at is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-154 Name** | Um teaches link: name é calculado como o subject label, seguido de “ teaches ”, seguido de o object label. |
-| **DR-155 Teaches is in** | Um teaches link: teaches is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-156 Teaches Holds** | Um teaches link é considerado como satisfazendo: holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “teaches is in” está ativado. |
-| **DR-157 Teaches is Concluded** | Um teaches link é considerado como satisfazendo: is concluded se tudo o que segue é verdadeiro: o indicador “teaches holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-158 Subject Label** | Um teaches link: subject label é o name do subject vinculado. |
-| **DR-159 Object Label** | Um teaches link: object label é o name do object vinculado. |
-| **DR-160 Teaches is Stated and in** | Um teaches link é considerado como satisfazendo: is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “teaches is in” está ativado. |
-| **DR-161 Conclusion Count** | O campo “conclusion count” do teaches link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “teaches is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-162 Stated Count** | O campo “stated count” do teaches link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “teaches is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-163 World Now** | Um reasoning: world now é calculado como o número de segundos de o clock set at até a data e hora atuais vezes o clock speed arredondado para 0 casa(s) decimal(is) segundos depois de o clock instant se tudo o que segue é verdadeiro: o indicador “clock is running” está ativado e o clock set at tem valor, em todos os outros casos o clock instant se o clock instant tem valor, em todos os outros casos nenhum valor. ⚠︎ mecânica <!-- rulespeak:reword --> |
-| **DR-164 Attends Links Conclusion Count** | Um reasoning: attends links conclusion count é o total de conclusion count entre os attends links relacionados a o reasoning. |
-| **DR-165 Attends Links Stated Count** | Um reasoning: attends links stated count é o total de stated count entre os attends links relacionados a o reasoning. |
-| **DR-166 Individuals Conclusion Count** | Um reasoning: individuals conclusion count é o total de conclusion count entre os individuals relacionados a o reasoning. |
-| **DR-167 Individuals Stated Count** | Um reasoning: individuals stated count é o total de stated count entre os individuals relacionados a o reasoning. |
-| **DR-168 Is Ancestor of Links Conclusion Count** | Um reasoning: is ancestor of links conclusion count é o total de conclusion count entre os is ancestor of links relacionados a o reasoning. |
-| **DR-169 Is Ancestor of Links Stated Count** | Um reasoning: is ancestor of links stated count é o total de stated count entre os is ancestor of links relacionados a o reasoning. |
-| **DR-170 Is Classmate of Links Conclusion Count** | Um reasoning: is classmate of links conclusion count é o total de conclusion count entre os is classmate of links relacionados a o reasoning. |
-| **DR-171 Is Classmate of Links Stated Count** | Um reasoning: is classmate of links stated count é o total de stated count entre os is classmate of links relacionados a o reasoning. |
-| **DR-172 Is Friend of Links Conclusion Count** | Um reasoning: is friend of links conclusion count é o total de conclusion count entre os is friend of links relacionados a o reasoning. |
-| **DR-173 Is Friend of Links Stated Count** | Um reasoning: is friend of links stated count é o total de stated count entre os is friend of links relacionados a o reasoning. |
-| **DR-174 Is Grandparent of Links Conclusion Count** | Um reasoning: is grandparent of links conclusion count é o total de conclusion count entre os is grandparent of links relacionados a o reasoning. |
-| **DR-175 Is Grandparent of Links Stated Count** | Um reasoning: is grandparent of links stated count é o total de stated count entre os is grandparent of links relacionados a o reasoning. |
-| **DR-176 Is Parent of Links Conclusion Count** | Um reasoning: is parent of links conclusion count é o total de conclusion count entre os is parent of links relacionados a o reasoning. |
-| **DR-177 Is Parent of Links Contradiction Count** | Um reasoning: is parent of links contradiction count é o total de contradiction count entre os is parent of links relacionados a o reasoning. |
-| **DR-178 Is Parent of Links Stated Count** | Um reasoning: is parent of links stated count é o total de stated count entre os is parent of links relacionados a o reasoning. |
-| **DR-179 Is Sibling of Links Conclusion Count** | Um reasoning: is sibling of links conclusion count é o total de conclusion count entre os is sibling of links relacionados a o reasoning. |
-| **DR-180 Is Sibling of Links Stated Count** | Um reasoning: is sibling of links stated count é o total de stated count entre os is sibling of links relacionados a o reasoning. |
-| **DR-181 Is Spouse of Links Conclusion Count** | Um reasoning: is spouse of links conclusion count é o total de conclusion count entre os is spouse of links relacionados a o reasoning. |
-| **DR-182 Is Spouse of Links Stated Count** | Um reasoning: is spouse of links stated count é o total de stated count entre os is spouse of links relacionados a o reasoning. |
-| **DR-183 Plays At Links Conclusion Count** | Um reasoning: plays at links conclusion count é o total de conclusion count entre os plays at links relacionados a o reasoning. |
-| **DR-184 Plays At Links Stated Count** | Um reasoning: plays at links stated count é o total de stated count entre os plays at links relacionados a o reasoning. |
-| **DR-185 Teaches Links Conclusion Count** | Um reasoning: teaches links conclusion count é o total de conclusion count entre os teaches links relacionados a o reasoning. |
-| **DR-186 Teaches Links Stated Count** | Um reasoning: teaches links stated count é o total de stated count entre os teaches links relacionados a o reasoning. |
-| **DR-187 Count of Stated Facts** | Um reasoning: count of stated facts é calculado como o attends links stated count mais o individuals stated count mais o is ancestor of links stated count mais o is classmate of links stated count mais o is friend of links stated count mais o is grandparent of links stated count mais o is parent of links stated count mais o is sibling of links stated count mais o is spouse of links stated count mais o plays at links stated count mais o teaches links stated count. |
-| **DR-188 Count of Conclusions** | Um reasoning: count of conclusions é calculado como o attends links conclusion count mais o individuals conclusion count mais o is ancestor of links conclusion count mais o is classmate of links conclusion count mais o is friend of links conclusion count mais o is grandparent of links conclusion count mais o is parent of links conclusion count mais o is sibling of links conclusion count mais o is spouse of links conclusion count mais o plays at links conclusion count mais o teaches links conclusion count. |
-| **DR-189 Count of Contradictions** | Um reasoning: count of contradictions é igual a is parent of links contradiction count. |
-| **DR-190 Count of Violations** | Um reasoning: count of violations é calculado como 0. |
-| **DR-191 Is Consistent** | Um reasoning é considerado consistent se tudo o que segue é verdadeiro: o count of contradictions é 0 e o count of violations é 0. |
-| **DR-192 Name** | Um is grandparent of paths: name é calculado como o path start label, seguido de “ is grandparent of ”, seguido de o path end label, seguido de “ through ”, seguido de o middle label. |
-| **DR-193 Path Start** | Um is grandparent of paths: path start é o subject do upper vinculado. |
-| **DR-194 Middle** | Um is grandparent of paths: middle é o object do upper vinculado. |
-| **DR-195 Lower Start** | Um is grandparent of paths: lower start é o subject do lower vinculado. |
-| **DR-196 Path End** | Um is grandparent of paths: path end é o object do lower vinculado. |
-| **DR-197 Upper Holds** | Um is grandparent of paths: upper holds é verdadeiro quando o upper vinculado é um parent of holds. |
-| **DR-198 Lower Holds** | Um is grandparent of paths: lower holds é verdadeiro quando o lower vinculado é um parent of holds. |
-| **DR-199 Meets** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o middle é o lower start e o path start não é o path end. |
-| **DR-200 Chain is on** | Um is grandparent of paths: chain is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-201 Holds** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. |
-| **DR-202 Is Grandparent of is in** | Um is grandparent of paths: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
-| **DR-203 Is Grandparent of Holds** | Um is grandparent of paths é considerado um grandparent of holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “grandparent of is in” está ativado. |
-| **DR-204 Path Start Label** | Um is grandparent of paths: path start label é o subject label do upper vinculado. |
-| **DR-205 Middle Label** | Um is grandparent of paths: middle label é o object label do upper vinculado. |
-| **DR-206 Path End Label** | Um is grandparent of paths: path end label é o object label do lower vinculado. |
+| **DR-2 Bandstand Class is in** | Um individual: bandstand class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-3 Is Bandstand** | Um individual é considerado um bandstand se tudo o que segue é verdadeiro: o indicador “bandstand class is in” está ativado e o indicador “stated bandstand” está ativado. |
+| **DR-4 Attends As Object Count** | Um individual: attends as object count é o número de attends links do individual que satisfazem: holds. |
+| **DR-5 Domain Range is on** | Um individual: domain range is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-6 Is School by Domain** | Um individual é considerado um school by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o attends as object count é maior que 0. |
+| **DR-7 School Class is in** | Um individual: school class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-8 Is School** | Um individual é considerado um school se tudo o que segue é verdadeiro: o indicador “school class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated school” está ativado ou o indicador “school by domain” está ativado. |
+| **DR-9 Attends As Subject Count** | Um individual: attends as subject count é o número de attends links do individual que satisfazem: holds. |
+| **DR-10 Is Student by Domain** | Um individual é considerado um student by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o attends as subject count é maior que 0; o has grade level tem valor; ou o has role tem valor. |
+| **DR-11 Student Class is in** | Um individual: student class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-12 Is Student** | Um individual é considerado um student se tudo o que segue é verdadeiro: o indicador “student class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated student” está ativado ou o indicador “student by domain” está ativado. |
+| **DR-13 Big School Min Size** | Um individual: big school min size — obtido do reasoning vinculado. |
+| **DR-14 Big School Count** | Um individual: big school count é o número de attends links do individual que satisfazem: holds e são subject is student. |
+| **DR-15 Big School Class is in** | Um individual: big school class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-16 Is Big School** | Um individual é considerado um big school se tudo o que segue é verdadeiro: o indicador “big school class is in” está ativado e tudo o que segue é verdadeiro: o indicador “school” está ativado e o big school count é pelo menos o big school min size. |
+| **DR-17 Big School Student Count** | Um individual: big school student count é o número de attends links do individual que satisfazem: holds e são object is big school. |
+| **DR-18 Big School Student Class is in** | Um individual: big school student class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-19 Is Big School Student** | Um individual é considerado um big school student se tudo o que segue é verdadeiro: o indicador “big school student class is in” está ativado e o big school student count é maior que 0. |
+| **DR-20 Subclass is on** | Um individual: subclass is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-21 Is Building by Subclass** | Um individual é considerado um building by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “school” está ativado. |
+| **DR-22 Building Class is in** | Um individual: building class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-23 Is Building** | Um individual é considerado building se tudo o que segue é verdadeiro: o indicador “building class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado. |
+| **DR-24 Empty Building Count** | Um individual: empty building count é o número de attends links do individual que satisfazem: holds. |
+| **DR-25 Empty Building Class is in** | Um individual: empty building class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-26 Is Empty Building** | Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “empty building class is in” está ativado e tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0. |
+| **DR-27 Is Parent of As Subject Count** | Um individual: is parent of as subject count é o número de is parent of links do individual que são parent of holds. |
+| **DR-28 Is Sibling of As Subject Count** | Um individual: is sibling of as subject count é o número de is sibling of links do individual que são sibling of holds. |
+| **DR-29 Is Spouse of As Subject Count** | Um individual: is spouse of as subject count é o número de is spouse of links do individual que são spouse of holds. |
+| **DR-30 Is Parent of As Object Count** | Um individual: is parent of as object count é o número de is parent of links do individual que são parent of holds. |
+| **DR-31 Is Person by Domain** | Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o is parent of as object count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor. |
+| **DR-32 Is Person by Subclass** | Um individual é considerado um person by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “student” está ativado. |
+| **DR-33 Person Class is in** | Um individual: person class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-34 Is Person** | Um individual é considerado um person se tudo o que segue é verdadeiro: o indicador “person class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated person” está ativado; o indicador “person by domain” está ativado; ou o indicador “person by subclass” está ativado. |
+| **DR-35 Teacher Class is in** | Um individual: teacher class is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-36 Is Teacher** | Um individual é considerado um teacher se tudo o que segue é verdadeiro: o indicador “teacher class is in” está ativado e o indicador “stated teacher” está ativado. |
+| **DR-37 Is Bandstand Concluded** | Um individual é considerado bandstand concluded se tudo o que segue é verdadeiro: o indicador “bandstand” está ativado e o indicador “stated bandstand” não está ativado. |
+| **DR-38 Is Building Concluded** | Um individual é considerado building concluded se tudo o que segue é verdadeiro: o indicador “building” está ativado e o indicador “stated building” não está ativado. |
+| **DR-39 Is Person Concluded** | Um individual é considerado person concluded se tudo o que segue é verdadeiro: o indicador “person” está ativado e o indicador “stated person” não está ativado. |
+| **DR-40 Is School Concluded** | Um individual é considerado school concluded se tudo o que segue é verdadeiro: o indicador “school” está ativado e o indicador “stated school” não está ativado. |
+| **DR-41 Is Student Concluded** | Um individual é considerado student concluded se tudo o que segue é verdadeiro: o indicador “student” está ativado e o indicador “stated student” não está ativado. |
+| **DR-42 Is Teacher Concluded** | Um individual é considerado teacher concluded se tudo o que segue é verdadeiro: o indicador “teacher” está ativado e o indicador “stated teacher” não está ativado. |
+| **DR-43 Is Stated Bandstand and in** | Um individual é considerado um stated bandstand and in se tudo o que segue é verdadeiro: o indicador “stated bandstand” está ativado e o indicador “bandstand class is in” está ativado. |
+| **DR-44 Is Stated Building and in** | Um individual é considerado um stated building and in se tudo o que segue é verdadeiro: o indicador “stated building” está ativado e o indicador “building class is in” está ativado. |
+| **DR-45 Is Stated Person and in** | Um individual é considerado um stated person and in se tudo o que segue é verdadeiro: o indicador “stated person” está ativado e o indicador “person class is in” está ativado. |
+| **DR-46 Is Stated School and in** | Um individual é considerado um stated school and in se tudo o que segue é verdadeiro: o indicador “stated school” está ativado e o indicador “school class is in” está ativado. |
+| **DR-47 Is Stated Student and in** | Um individual é considerado um stated student and in se tudo o que segue é verdadeiro: o indicador “stated student” está ativado e o indicador “student class is in” está ativado. |
+| **DR-48 Is Stated Teacher and in** | Um individual é considerado um stated teacher and in se tudo o que segue é verdadeiro: o indicador “stated teacher” está ativado e o indicador “teacher class is in” está ativado. |
+| **DR-49 Conclusion Count** | Um individual: conclusion count é calculado como o número das seguintes condições que se verificam: o indicador “bandstand concluded” está ativado; o indicador “big school” está ativado; o indicador “big school student” está ativado; o indicador “building concluded” está ativado; o indicador “empty building” está ativado; o indicador “person concluded” está ativado; o indicador “school concluded” está ativado; o indicador “student concluded” está ativado; e o indicador “teacher concluded” está ativado. |
+| **DR-50 Stated Count** | Um individual: stated count é calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand and in” está ativado; o indicador “stated building and in” está ativado; o indicador “stated person and in” está ativado; o indicador “stated school and in” está ativado; o indicador “stated student and in” está ativado; o indicador “stated teacher and in” está ativado; o has address tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor. |
+| **DR-51 Name** | Um is parent of links: name é calculado como o subject label, seguido de “ is parent of ”, seguido de o object label. |
+| **DR-52 Is Child of is in** | Um is parent of links: is child of is in é verdadeiro quando o reasoning vinculado é um child of is in. |
+| **DR-53 Is Parent of is in** | Um is parent of links: is parent of is in é verdadeiro quando o reasoning vinculado é um parent of is in. |
+| **DR-54 Inverse is on** | Um is parent of links: inverse is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-55 Is Child of Holds Reversed** | Um is parent of links é considerado child of holds reversed se pelo menos uma das seguintes é verdadeira: tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “child of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “inverse is on” está ativado; e o subject não é o object ou tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado e o indicador “child of is in” está ativado. |
+| **DR-56 Is Parent of Holds** | Um is parent of links é considerado um parent of holds se pelo menos uma das seguintes é verdadeira: tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent of is in” está ativado ou tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado; o indicador “child of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “inverse is on” está ativado; e o subject não é o object. |
+| **DR-57 Is Ancestor of is in** | Um is parent of links: is ancestor of is in é verdadeiro quando o reasoning vinculado é um ancestor of is in. |
+| **DR-58 Subproperty is on** | Um is parent of links: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-59 Is Ancestor of Holds** | Um is parent of links é considerado um ancestor of holds se pelo menos uma das seguintes é verdadeira: tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “ancestor of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object ou tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado; o indicador “ancestor of is in” está ativado; o indicador “child of is in” está ativado; o indicador “parent of is in” está ativado; o indicador “inverse is on” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. |
+| **DR-60 Is Child of is Concluded Reversed** | Um is parent of links é considerado child of is concluded reversed se tudo o que segue é verdadeiro: o indicador “child of holds reversed” está ativado e o indicador “stated as inverse” não está ativado. |
+| **DR-61 Is Parent of is Concluded** | Um is parent of links é considerado parent of is concluded se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-62 Is Parent of Meets is Spouse of Count** | Um is parent of links: is parent of meets is spouse of count é o número de is spouse of links relacionados a o is parent of links. |
+| **DR-63 Disjoint is on** | Um is parent of links: disjoint is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-64 Is Parent of Clashes is Spouse of** | Um is parent of links é considerado um parent of clashes is spouse of se tudo o que segue é verdadeiro: o indicador “disjoint is on” está ativado; o indicador “parent of holds” está ativado; e o is parent of meets is spouse of count é maior que 0. |
+| **DR-65 Subject Label** | Um is parent of links: subject label é o name do subject vinculado. |
+| **DR-66 Object Label** | Um is parent of links: object label é o name do object vinculado. |
+| **DR-67 Is Child of is Stated and in** | Um is parent of links é considerado um child of is stated and in se tudo o que segue é verdadeiro: o indicador “stated as inverse” está ativado e o indicador “child of is in” está ativado. |
+| **DR-68 Is Parent of is Stated and in** | Um is parent of links é considerado um parent of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent of is in” está ativado. |
+| **DR-69 Conclusion Count** | Um is parent of links: conclusion count é calculado como o número das seguintes condições que se verificam: o indicador “child of is concluded reversed” está ativado e o indicador “parent of is concluded” está ativado. |
+| **DR-70 Contradiction Count** | O campo “contradiction count” do is parent of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “parent of clashes is spouse of” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-71 Stated Count** | Um is parent of links: stated count é calculado como o número das seguintes condições que se verificam: o indicador “child of is stated and in” está ativado e o indicador “parent of is stated and in” está ativado. |
+| **DR-72 Name** | Um is spouse of links: name é calculado como o subject label, seguido de “ is spouse of ”, seguido de o object label. |
+| **DR-73 Is Spouse of is in** | Um is spouse of links: is spouse of is in é verdadeiro quando o reasoning vinculado é um spouse of is in. |
+| **DR-74 Is Spouse of Stated Here** | Um is spouse of links é considerado um spouse of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado. |
+| **DR-75 Symmetric is on** | Um is spouse of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-76 Is Spouse of Holds Reversed** | Um is spouse of links é considerado spouse of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “spouse of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
+| **DR-77 Is Spouse of From is Spouse of Links Reversed Count** | Um is spouse of links: is spouse of from is spouse of links reversed count é o número de is spouse of links relacionados a o is spouse of links. |
+| **DR-78 Is Spouse of Holds** | Um is spouse of links é considerado um spouse of holds se pelo menos uma das seguintes é verdadeira: o indicador “spouse of stated here” está ativado ou o is spouse of from is spouse of links reversed count é maior que 0. |
+| **DR-79 Is Spouse of is Concluded** | Um is spouse of links é considerado spouse of is concluded se tudo o que segue é verdadeiro: o indicador “spouse of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-80 Subject Label** | Um is spouse of links: subject label é o name do subject vinculado. |
+| **DR-81 Object Label** | Um is spouse of links: object label é o name do object vinculado. |
+| **DR-82 Is Spouse of is Stated and in** | Um is spouse of links é considerado um spouse of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado. |
+| **DR-83 Conclusion Count** | O campo “conclusion count” do is spouse of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-84 Stated Count** | O campo “stated count” do is spouse of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-85 Name** | Um attends link: name é calculado como o subject label, seguido de “ attends ”, seguido de o object label. |
+| **DR-86 Attends is in** | Um attends link: attends is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-87 Attends Holds** | Um attends link é considerado como satisfazendo: holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “attends is in” está ativado. |
+| **DR-88 Subject is Student** | Um attends link: subject is student é verdadeiro quando o subject vinculado é um student. |
+| **DR-89 Object is Big School** | Um attends link: object is big school é verdadeiro quando o object vinculado é um big school. |
+| **DR-90 Attends is Concluded** | Um attends link é considerado como satisfazendo: is concluded se tudo o que segue é verdadeiro: o indicador “attends holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-91 Subject Label** | Um attends link: subject label é o name do subject vinculado. |
+| **DR-92 Object Label** | Um attends link: object label é o name do object vinculado. |
+| **DR-93 Attends is Stated and in** | Um attends link é considerado como satisfazendo: is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “attends is in” está ativado. |
+| **DR-94 Conclusion Count** | O campo “conclusion count” do attends link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “attends is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-95 Stated Count** | O campo “stated count” do attends link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “attends is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-96 Name** | Um is friend of links: name é calculado como o subject label, seguido de “ is friend of ”, seguido de o object label. |
+| **DR-97 Is Friend of is in** | Um is friend of links: is friend of is in é verdadeiro quando o reasoning vinculado é um friend of is in. |
+| **DR-98 Is Friend of Stated Here** | Um is friend of links é considerado um friend of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado. |
+| **DR-99 Symmetric is on** | Um is friend of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-100 Is Friend of Holds Reversed** | Um is friend of links é considerado friend of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “friend of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
+| **DR-101 Is Friend of From is Friend of Links Reversed Count** | Um is friend of links: is friend of from is friend of links reversed count é o número de is friend of links relacionados a o is friend of links. |
+| **DR-102 Is Friend of Holds** | Um is friend of links é considerado um friend of holds se pelo menos uma das seguintes é verdadeira: o indicador “friend of stated here” está ativado ou o is friend of from is friend of links reversed count é maior que 0. |
+| **DR-103 Is Friend of is Concluded** | Um is friend of links é considerado friend of is concluded se tudo o que segue é verdadeiro: o indicador “friend of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-104 Subject Label** | Um is friend of links: subject label é o name do subject vinculado. |
+| **DR-105 Object Label** | Um is friend of links: object label é o name do object vinculado. |
+| **DR-106 Is Friend of is Stated and in** | Um is friend of links é considerado um friend of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado. |
+| **DR-107 Conclusion Count** | O campo “conclusion count” do is friend of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “friend of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-108 Stated Count** | O campo “stated count” do is friend of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “friend of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-109 Name** | Um is grandparent of links: name é calculado como o subject label, seguido de “ is grandparent of ”, seguido de o object label. |
+| **DR-110 Is Grandparent of is in** | Um is grandparent of links: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
+| **DR-111 Is Grandparent of Stated Here** | Um is grandparent of links é considerado um grandparent of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “grandparent of is in” está ativado. |
+| **DR-112 Is Grandparent of From is Grandparent of Paths Count** | Um is grandparent of links: is grandparent of from is grandparent of paths count é o número de is grandparent of paths relacionados a o is grandparent of links. |
+| **DR-113 Is Grandparent of Holds** | Um is grandparent of links é considerado um grandparent of holds se pelo menos uma das seguintes é verdadeira: o indicador “grandparent of stated here” está ativado ou o is grandparent of from is grandparent of paths count é maior que 0. |
+| **DR-114 Is Grandparent of is Concluded** | Um is grandparent of links é considerado grandparent of is concluded se tudo o que segue é verdadeiro: o indicador “grandparent of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-115 Subject Label** | Um is grandparent of links: subject label é o name do subject vinculado. |
+| **DR-116 Object Label** | Um is grandparent of links: object label é o name do object vinculado. |
+| **DR-117 Is Grandparent of is Stated and in** | Um is grandparent of links é considerado um grandparent of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “grandparent of is in” está ativado. |
+| **DR-118 Conclusion Count** | O campo “conclusion count” do is grandparent of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “grandparent of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-119 Stated Count** | O campo “stated count” do is grandparent of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “grandparent of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-120 Name** | Um is sibling of links: name é calculado como o subject label, seguido de “ is sibling of ”, seguido de o object label. |
+| **DR-121 Is Sibling of is in** | Um is sibling of links: is sibling of is in é verdadeiro quando o reasoning vinculado é um sibling of is in. |
+| **DR-122 Is Sibling of Stated Here** | Um is sibling of links é considerado um sibling of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “sibling of is in” está ativado. |
+| **DR-123 Symmetric is on** | Um is sibling of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-124 Is Sibling of Holds Reversed** | Um is sibling of links é considerado sibling of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “sibling of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
+| **DR-125 Is Sibling of From is Sibling of Links Reversed Count** | Um is sibling of links: is sibling of from is sibling of links reversed count é o número de is sibling of links relacionados a o is sibling of links. |
+| **DR-126 Is Sibling of Holds** | Um is sibling of links é considerado um sibling of holds se pelo menos uma das seguintes é verdadeira: o indicador “sibling of stated here” está ativado ou o is sibling of from is sibling of links reversed count é maior que 0. |
+| **DR-127 Is Sibling of is Concluded** | Um is sibling of links é considerado sibling of is concluded se tudo o que segue é verdadeiro: o indicador “sibling of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-128 Subject Label** | Um is sibling of links: subject label é o name do subject vinculado. |
+| **DR-129 Object Label** | Um is sibling of links: object label é o name do object vinculado. |
+| **DR-130 Is Sibling of is Stated and in** | Um is sibling of links é considerado um sibling of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “sibling of is in” está ativado. |
+| **DR-131 Conclusion Count** | O campo “conclusion count” do is sibling of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “sibling of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-132 Stated Count** | O campo “stated count” do is sibling of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “sibling of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-133 Name** | Um is ancestor of links: name é calculado como o subject label, seguido de “ is ancestor of ”, seguido de o object label. |
+| **DR-134 Is Ancestor of is in** | Um is ancestor of links: is ancestor of is in é verdadeiro quando o reasoning vinculado é um ancestor of is in. |
+| **DR-135 Is Ancestor of Stated Here** | Um is ancestor of links é considerado um ancestor of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “ancestor of is in” está ativado. |
+| **DR-136 Is Ancestor of From is Parent of Links Count** | Um is ancestor of links: is ancestor of from is parent of links count é o número de is parent of links relacionados a o is ancestor of links. |
+| **DR-137 Holds Directly** | Um is ancestor of links é considerado como satisfazendo: directly se pelo menos uma das seguintes é verdadeira: o indicador “ancestor of stated here” está ativado ou o is ancestor of from is parent of links count é maior que 0. |
+| **DR-138 Is Ancestor of Reach Count** | Um is ancestor of links: is ancestor of reach count é o número de vw is ancestor of links closure where holds directly relacionados a o is ancestor of links. |
+| **DR-139 Transitive is on** | Um is ancestor of links: transitive is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-140 Is Ancestor of Holds** | Um is ancestor of links é considerado um ancestor of holds se pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado e o is ancestor of reach count é maior que 0. |
+| **DR-141 Is Ancestor of is Concluded** | Um is ancestor of links é considerado ancestor of is concluded se tudo o que segue é verdadeiro: o indicador “ancestor of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-142 Subject Label** | Um is ancestor of links: subject label é o name do subject vinculado. |
+| **DR-143 Object Label** | Um is ancestor of links: object label é o name do object vinculado. |
+| **DR-144 Is Ancestor of is Stated and in** | Um is ancestor of links é considerado um ancestor of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “ancestor of is in” está ativado. |
+| **DR-145 Conclusion Count** | O campo “conclusion count” do is ancestor of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “ancestor of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-146 Stated Count** | O campo “stated count” do is ancestor of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “ancestor of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-147 Name** | Um is classmate of links: name é calculado como o subject label, seguido de “ is classmate of ”, seguido de o object label. |
+| **DR-148 Is Classmate of is in** | Um is classmate of links: is classmate of is in é verdadeiro quando o reasoning vinculado é um classmate of is in. |
+| **DR-149 Is Classmate of Stated Here** | Um is classmate of links é considerado um classmate of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
+| **DR-150 Symmetric is on** | Um is classmate of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-151 Is Classmate of Holds Reversed** | Um is classmate of links é considerado classmate of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “classmate of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
+| **DR-152 Is Classmate of From is Classmate of Links Reversed Count** | Um is classmate of links: is classmate of from is classmate of links reversed count é o número de is classmate of links relacionados a o is classmate of links. |
+| **DR-153 Is Classmate of Holds** | Um is classmate of links é considerado um classmate of holds se pelo menos uma das seguintes é verdadeira: o indicador “classmate of stated here” está ativado ou o is classmate of from is classmate of links reversed count é maior que 0. |
+| **DR-154 Is Classmate of is Concluded** | Um is classmate of links é considerado classmate of is concluded se tudo o que segue é verdadeiro: o indicador “classmate of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-155 Subject Label** | Um is classmate of links: subject label é o name do subject vinculado. |
+| **DR-156 Object Label** | Um is classmate of links: object label é o name do object vinculado. |
+| **DR-157 Is Classmate of is Stated and in** | Um is classmate of links é considerado um classmate of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
+| **DR-158 Conclusion Count** | O campo “conclusion count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-159 Stated Count** | O campo “stated count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-160 Name** | Um plays at link: name é calculado como o subject label, seguido de “ plays at ”, seguido de o object label. |
+| **DR-161 Plays At is in** | Um plays at link: plays at is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-162 Plays At Holds** | Um plays at link é considerado como satisfazendo: at holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “plays at is in” está ativado. |
+| **DR-163 Plays At is Concluded** | Um plays at link é considerado como satisfazendo: at is concluded se tudo o que segue é verdadeiro: o indicador “plays at holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-164 Subject Label** | Um plays at link: subject label é o name do subject vinculado. |
+| **DR-165 Object Label** | Um plays at link: object label é o name do object vinculado. |
+| **DR-166 Plays At is Stated and in** | Um plays at link é considerado como satisfazendo: at is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “plays at is in” está ativado. |
+| **DR-167 Conclusion Count** | O campo “conclusion count” do plays at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “plays at is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-168 Stated Count** | O campo “stated count” do plays at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “plays at is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-169 Name** | Um teaches link: name é calculado como o subject label, seguido de “ teaches ”, seguido de o object label. |
+| **DR-170 Teaches is in** | Um teaches link: teaches is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-171 Teaches Holds** | Um teaches link é considerado como satisfazendo: holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “teaches is in” está ativado. |
+| **DR-172 Teaches is Concluded** | Um teaches link é considerado como satisfazendo: is concluded se tudo o que segue é verdadeiro: o indicador “teaches holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-173 Subject Label** | Um teaches link: subject label é o name do subject vinculado. |
+| **DR-174 Object Label** | Um teaches link: object label é o name do object vinculado. |
+| **DR-175 Teaches is Stated and in** | Um teaches link é considerado como satisfazendo: is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “teaches is in” está ativado. |
+| **DR-176 Conclusion Count** | O campo “conclusion count” do teaches link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “teaches is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-177 Stated Count** | O campo “stated count” do teaches link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “teaches is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-178 World Now** | Um reasoning: world now é calculado como o número de segundos de o clock set at até a data e hora atuais vezes o clock speed arredondado para 0 casa(s) decimal(is) segundos depois de o clock instant se tudo o que segue é verdadeiro: o indicador “clock is running” está ativado e o clock set at tem valor, em todos os outros casos o clock instant se o clock instant tem valor, em todos os outros casos nenhum valor. ⚠︎ mecânica <!-- rulespeak:reword --> |
+| **DR-179 Attends Links Conclusion Count** | Um reasoning: attends links conclusion count é o total de conclusion count entre os attends links relacionados a o reasoning. |
+| **DR-180 Attends Links Stated Count** | Um reasoning: attends links stated count é o total de stated count entre os attends links relacionados a o reasoning. |
+| **DR-181 Individuals Conclusion Count** | Um reasoning: individuals conclusion count é o total de conclusion count entre os individuals relacionados a o reasoning. |
+| **DR-182 Individuals Stated Count** | Um reasoning: individuals stated count é o total de stated count entre os individuals relacionados a o reasoning. |
+| **DR-183 Is Ancestor of Links Conclusion Count** | Um reasoning: is ancestor of links conclusion count é o total de conclusion count entre os is ancestor of links relacionados a o reasoning. |
+| **DR-184 Is Ancestor of Links Stated Count** | Um reasoning: is ancestor of links stated count é o total de stated count entre os is ancestor of links relacionados a o reasoning. |
+| **DR-185 Is Classmate of Links Conclusion Count** | Um reasoning: is classmate of links conclusion count é o total de conclusion count entre os is classmate of links relacionados a o reasoning. |
+| **DR-186 Is Classmate of Links Stated Count** | Um reasoning: is classmate of links stated count é o total de stated count entre os is classmate of links relacionados a o reasoning. |
+| **DR-187 Is Friend of Links Conclusion Count** | Um reasoning: is friend of links conclusion count é o total de conclusion count entre os is friend of links relacionados a o reasoning. |
+| **DR-188 Is Friend of Links Stated Count** | Um reasoning: is friend of links stated count é o total de stated count entre os is friend of links relacionados a o reasoning. |
+| **DR-189 Is Grandparent of Links Conclusion Count** | Um reasoning: is grandparent of links conclusion count é o total de conclusion count entre os is grandparent of links relacionados a o reasoning. |
+| **DR-190 Is Grandparent of Links Stated Count** | Um reasoning: is grandparent of links stated count é o total de stated count entre os is grandparent of links relacionados a o reasoning. |
+| **DR-191 Is Parent of Links Conclusion Count** | Um reasoning: is parent of links conclusion count é o total de conclusion count entre os is parent of links relacionados a o reasoning. |
+| **DR-192 Is Parent of Links Contradiction Count** | Um reasoning: is parent of links contradiction count é o total de contradiction count entre os is parent of links relacionados a o reasoning. |
+| **DR-193 Is Parent of Links Stated Count** | Um reasoning: is parent of links stated count é o total de stated count entre os is parent of links relacionados a o reasoning. |
+| **DR-194 Is Sibling of Links Conclusion Count** | Um reasoning: is sibling of links conclusion count é o total de conclusion count entre os is sibling of links relacionados a o reasoning. |
+| **DR-195 Is Sibling of Links Stated Count** | Um reasoning: is sibling of links stated count é o total de stated count entre os is sibling of links relacionados a o reasoning. |
+| **DR-196 Is Spouse of Links Conclusion Count** | Um reasoning: is spouse of links conclusion count é o total de conclusion count entre os is spouse of links relacionados a o reasoning. |
+| **DR-197 Is Spouse of Links Stated Count** | Um reasoning: is spouse of links stated count é o total de stated count entre os is spouse of links relacionados a o reasoning. |
+| **DR-198 Plays At Links Conclusion Count** | Um reasoning: plays at links conclusion count é o total de conclusion count entre os plays at links relacionados a o reasoning. |
+| **DR-199 Plays At Links Stated Count** | Um reasoning: plays at links stated count é o total de stated count entre os plays at links relacionados a o reasoning. |
+| **DR-200 Teaches Links Conclusion Count** | Um reasoning: teaches links conclusion count é o total de conclusion count entre os teaches links relacionados a o reasoning. |
+| **DR-201 Teaches Links Stated Count** | Um reasoning: teaches links stated count é o total de stated count entre os teaches links relacionados a o reasoning. |
+| **DR-202 Count of Stated Facts** | Um reasoning: count of stated facts é calculado como o attends links stated count mais o individuals stated count mais o is ancestor of links stated count mais o is classmate of links stated count mais o is friend of links stated count mais o is grandparent of links stated count mais o is parent of links stated count mais o is sibling of links stated count mais o is spouse of links stated count mais o plays at links stated count mais o teaches links stated count. |
+| **DR-203 Count of Conclusions** | Um reasoning: count of conclusions é calculado como o attends links conclusion count mais o individuals conclusion count mais o is ancestor of links conclusion count mais o is classmate of links conclusion count mais o is friend of links conclusion count mais o is grandparent of links conclusion count mais o is parent of links conclusion count mais o is sibling of links conclusion count mais o is spouse of links conclusion count mais o plays at links conclusion count mais o teaches links conclusion count. |
+| **DR-204 Count of Contradictions** | Um reasoning: count of contradictions é igual a is parent of links contradiction count. |
+| **DR-205 Count of Violations** | Um reasoning: count of violations é calculado como 0. |
+| **DR-206 Is Consistent** | Um reasoning é considerado consistent se tudo o que segue é verdadeiro: o count of contradictions é 0 e o count of violations é 0. |
+| **DR-207 Name** | Um is grandparent of paths: name é calculado como o path start label, seguido de “ is grandparent of ”, seguido de o path end label, seguido de “ through ”, seguido de o middle label. |
+| **DR-208 Path Start** | Um is grandparent of paths: path start é o subject do upper vinculado. |
+| **DR-209 Middle** | Um is grandparent of paths: middle é o object do upper vinculado. |
+| **DR-210 Lower Start** | Um is grandparent of paths: lower start é o subject do lower vinculado. |
+| **DR-211 Path End** | Um is grandparent of paths: path end é o object do lower vinculado. |
+| **DR-212 Upper Holds** | Um is grandparent of paths: upper holds é verdadeiro quando o upper vinculado é um parent of holds. |
+| **DR-213 Lower Holds** | Um is grandparent of paths: lower holds é verdadeiro quando o lower vinculado é um parent of holds. |
+| **DR-214 Meets** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o middle é o lower start e o path start não é o path end. |
+| **DR-215 Chain is on** | Um is grandparent of paths: chain is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-216 Holds** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. |
+| **DR-217 Is Grandparent of is in** | Um is grandparent of paths: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
+| **DR-218 Is Grandparent of Holds** | Um is grandparent of paths é considerado um grandparent of holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “grandparent of is in” está ativado. |
+| **DR-219 Path Start Label** | Um is grandparent of paths: path start label é o subject label do upper vinculado. |
+| **DR-220 Middle Label** | Um is grandparent of paths: middle label é o object label do upper vinculado. |
+| **DR-221 Path End Label** | Um is grandparent of paths: path end label é o object label do lower vinculado. |
 
 ## 5 Rastreabilidade ao esquema
 
@@ -946,40 +985,55 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | Elemento do esquema | Tipo | Expressão |
 |----------------|------|------------|
 | **Individuals.Name** | fórmula | `If(Label = "", IndividualId, Label)` |
-| **Individuals.IsBandstand** | fórmula | `If(IsStatedBandstand, True())` |
+| **Individuals.BandstandClassIsIn** | consulta | `Lookup(Reasoning.BandstandClassIsIn via Reasoning)` |
+| **Individuals.IsBandstand** | fórmula | `If(And(BandstandClassIsIn, IsStatedBandstand), True())` |
 | **Individuals.AttendsAsObjectCount** | agregado | `Count(AttendsLinks via Object)` |
 | **Individuals.DomainRangeIsOn** | consulta | `Lookup(Reasoning.DomainRangeIsOn via Reasoning)` |
 | **Individuals.IsSchoolByDomain** | fórmula | `And(DomainRangeIsOn, AttendsAsObjectCount > 0)` |
-| **Individuals.IsSchool** | fórmula | `If(Or(IsStatedSchool, IsSchoolByDomain), True())` |
+| **Individuals.SchoolClassIsIn** | consulta | `Lookup(Reasoning.SchoolClassIsIn via Reasoning)` |
+| **Individuals.IsSchool** | fórmula | `If(And(SchoolClassIsIn, Or(IsStatedSchool, IsSchoolByDomain)), True())` |
 | **Individuals.AttendsAsSubjectCount** | agregado | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsStudentByDomain** | fórmula | `And(DomainRangeIsOn, Or(AttendsAsSubjectCount > 0, HasGradeLevel <> "", HasRole <> ""))` |
-| **Individuals.IsStudent** | fórmula | `If(Or(IsStatedStudent, IsStudentByDomain), True())` |
+| **Individuals.StudentClassIsIn** | consulta | `Lookup(Reasoning.StudentClassIsIn via Reasoning)` |
+| **Individuals.IsStudent** | fórmula | `If(And(StudentClassIsIn, Or(IsStatedStudent, IsStudentByDomain)), True())` |
 | **Individuals.BigSchoolMinSize** | consulta | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
 | **Individuals.BigSchoolCount** | agregado | `Count(AttendsLinks via Object)` |
-| **Individuals.IsBigSchool** | fórmula | `If(And(IsSchool, BigSchoolCount >= BigSchoolMinSize), True())` |
+| **Individuals.BigSchoolClassIsIn** | consulta | `Lookup(Reasoning.BigSchoolClassIsIn via Reasoning)` |
+| **Individuals.IsBigSchool** | fórmula | `If(And(BigSchoolClassIsIn, And(IsSchool, BigSchoolCount >= BigSchoolMinSize)), True())` |
 | **Individuals.BigSchoolStudentCount** | agregado | `Count(AttendsLinks via Subject)` |
-| **Individuals.IsBigSchoolStudent** | fórmula | `If(BigSchoolStudentCount > 0, True())` |
+| **Individuals.BigSchoolStudentClassIsIn** | consulta | `Lookup(Reasoning.BigSchoolStudentClassIsIn via Reasoning)` |
+| **Individuals.IsBigSchoolStudent** | fórmula | `If(And(BigSchoolStudentClassIsIn, BigSchoolStudentCount > 0), True())` |
 | **Individuals.SubclassIsOn** | consulta | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
 | **Individuals.IsBuildingBySubclass** | fórmula | `And(SubclassIsOn, IsSchool)` |
-| **Individuals.IsBuilding** | fórmula | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
+| **Individuals.BuildingClassIsIn** | consulta | `Lookup(Reasoning.BuildingClassIsIn via Reasoning)` |
+| **Individuals.IsBuilding** | fórmula | `If(And(BuildingClassIsIn, Or(IsStatedBuilding, IsBuildingBySubclass)), True())` |
 | **Individuals.EmptyBuildingCount** | agregado | `Count(AttendsLinks via Object)` |
-| **Individuals.IsEmptyBuilding** | fórmula | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
+| **Individuals.EmptyBuildingClassIsIn** | consulta | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
+| **Individuals.IsEmptyBuilding** | fórmula | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
 | **Individuals.IsParentOfAsSubjectCount** | agregado | `Count(IsParentOfLinks via Subject)` |
 | **Individuals.IsSiblingOfAsSubjectCount** | agregado | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsSpouseOfAsSubjectCount** | agregado | `Count(IsSpouseOfLinks via Subject)` |
 | **Individuals.IsParentOfAsObjectCount** | agregado | `Count(IsParentOfLinks via Object)` |
 | **Individuals.IsPersonByDomain** | fórmula | `And(DomainRangeIsOn, Or(IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsParentOfAsObjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.IsPersonBySubclass** | fórmula | `And(SubclassIsOn, IsStudent)` |
-| **Individuals.IsPerson** | fórmula | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
-| **Individuals.IsTeacher** | fórmula | `If(IsStatedTeacher, True())` |
+| **Individuals.PersonClassIsIn** | consulta | `Lookup(Reasoning.PersonClassIsIn via Reasoning)` |
+| **Individuals.IsPerson** | fórmula | `If(And(PersonClassIsIn, Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass)), True())` |
+| **Individuals.TeacherClassIsIn** | consulta | `Lookup(Reasoning.TeacherClassIsIn via Reasoning)` |
+| **Individuals.IsTeacher** | fórmula | `If(And(TeacherClassIsIn, IsStatedTeacher), True())` |
 | **Individuals.IsBandstandConcluded** | fórmula | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | fórmula | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | fórmula | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
 | **Individuals.IsSchoolConcluded** | fórmula | `If(And(IsSchool, Not(IsStatedSchool)), True())` |
 | **Individuals.IsStudentConcluded** | fórmula | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | fórmula | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
+| **Individuals.IsStatedBandstandAndIn** | fórmula | `And(IsStatedBandstand, BandstandClassIsIn)` |
+| **Individuals.IsStatedBuildingAndIn** | fórmula | `And(IsStatedBuilding, BuildingClassIsIn)` |
+| **Individuals.IsStatedPersonAndIn** | fórmula | `And(IsStatedPerson, PersonClassIsIn)` |
+| **Individuals.IsStatedSchoolAndIn** | fórmula | `And(IsStatedSchool, SchoolClassIsIn)` |
+| **Individuals.IsStatedStudentAndIn** | fórmula | `And(IsStatedStudent, StudentClassIsIn)` |
+| **Individuals.IsStatedTeacherAndIn** | fórmula | `And(IsStatedTeacher, TeacherClassIsIn)` |
 | **Individuals.ConclusionCount** | fórmula | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | fórmula | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | fórmula | `If(IsStatedBandstandAndIn, 1, 0) + If(IsStatedBuildingAndIn, 1, 0) + If(IsStatedPersonAndIn, 1, 0) + If(IsStatedSchoolAndIn, 1, 0) + If(IsStatedStudentAndIn, 1, 0) + If(IsStatedTeacherAndIn, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | fórmula | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | consulta | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | consulta | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

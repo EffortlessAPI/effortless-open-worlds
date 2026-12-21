@@ -633,6 +633,9 @@ classes:
       IsCarried:
         description: 'For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform''s own classes and for individuals.'
         range: boolean
+      IsOutOfOntology:
+        description: 'For a class: it has been taken out of this world''s ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.'
+        range: boolean
       Badge:
         description: 'For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals.'
         range: string

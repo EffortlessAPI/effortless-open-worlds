@@ -78,6 +78,10 @@ a courthouse, who teaches whom).
 - **`uses`**: which kinds of fact are part of this town's ontology. Every kind the platform has is in unless the town
   says `false`; a kind the town brought (`properties`) is out unless the town says `true`, so it arrives switched
   off. A kind that is out keeps its facts; none of them is in effect, and one tick in the town's panel brings it in.
+  **A class is named here too**: every class, the platform's (`Person`, `Building`, `School`, `Student`) and the
+  town's own, is in unless the town says `false` (a garage: `"School": false, "Student": false`). Nobody is of a class
+  that is out, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept.
+  A kind of fact that is in needs the classes it is said of (its domain and range): the gear brings them in with it.
 - **`settings`**: fields of the town's one world row, by name. `BigSchoolMinSize` (a school with at least this many
   students is big), `StreetSpeed` (1, 2, 4 or 10), the street's switches (`StreetJugglerIsOn`, ...) and **the world's
   own clock**: `ClockInstant` (the time it showed when it was last set), `ClockSetAt` (the time outside when it was

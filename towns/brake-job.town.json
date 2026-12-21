@@ -284,7 +284,8 @@
     "attends": false,
     "hasGradeLevel": false,
     "hasAddress": false,
-    "isSiblingOf": false
+    "isSiblingOf": false,
+    "Person": false, "Building": false, "School": false, "Student": false
   },
   "settings": {
     "BigSchoolIsOn": false,

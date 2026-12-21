@@ -37,40 +37,55 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "HasRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "hasRole."},
       {"name": "IsJuggler", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "isJuggler."},
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsBandstand", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Bandstand: stated, or concluded.", "formula": "=IF({{IsStatedBandstand}}, TRUE())", "Cache": true},
+      {"name": "BandstandClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Bandstand is part of the ontology.", "formula": "=INDEX(Reasoning!{{BandstandClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsBandstand", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Bandstand: stated, or concluded.", "formula": "=IF(AND({{BandstandClassIsIn}}, {{IsStatedBandstand}}), TRUE())", "Cache": true},
       {"name": "AttendsAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts hold with this individual as their object.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
       {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes.", "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsSchoolByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is School is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, {{AttendsAsObjectCount}} > 0)"},
-      {"name": "IsSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a School: stated, or concluded.", "formula": "=IF(OR({{IsStatedSchool}}, {{IsSchoolByDomain}}), TRUE())", "Cache": true},
+      {"name": "SchoolClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class School is part of the ontology.", "formula": "=INDEX(Reasoning!{{SchoolClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a School: stated, or concluded.", "formula": "=IF(AND({{SchoolClassIsIn}}, OR({{IsStatedSchool}}, {{IsSchoolByDomain}})), TRUE())", "Cache": true},
       {"name": "AttendsAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts hold with this individual as their subject.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
       {"name": "IsStudentByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Student is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{AttendsAsSubjectCount}} > 0, {{HasGradeLevel}} <> \"\", {{HasRole}} <> \"\"))"},
-      {"name": "IsStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Student: stated, or concluded.", "formula": "=IF(OR({{IsStatedStudent}}, {{IsStudentByDomain}}), TRUE())", "Cache": true},
+      {"name": "StudentClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Student is part of the ontology.", "formula": "=INDEX(Reasoning!{{StudentClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Student: stated, or concluded.", "formula": "=IF(AND({{StudentClassIsIn}}, OR({{IsStatedStudent}}, {{IsStudentByDomain}})), TRUE())", "Cache": true},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "The setting BigSchoolMinSize, from the one row of Reasoning.", "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "BigSchoolCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it whose other end is a Student hold: what BigSchool is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{SubjectIsStudent}}, TRUE())", "Cache": true},
-      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchool is defined as.", "formula": "=IF(AND({{IsSchool}}, {{BigSchoolCount}} >= {{BigSchoolMinSize}}), TRUE())", "Cache": true},
+      {"name": "BigSchoolClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class BigSchool is part of the ontology.", "formula": "=INDEX(Reasoning!{{BigSchoolClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchool is defined as.", "formula": "=IF(AND({{BigSchoolClassIsIn}}, AND({{IsSchool}}, {{BigSchoolCount}} >= {{BigSchoolMinSize}})), TRUE())", "Cache": true},
       {"name": "BigSchoolStudentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Subject}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE(), AttendsLinks!{{ObjectIsBigSchool}}, TRUE())", "Cache": true},
-      {"name": "IsBigSchoolStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchoolStudent is defined as.", "formula": "=IF({{BigSchoolStudentCount}} > 0, TRUE())", "Cache": true},
+      {"name": "BigSchoolStudentClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class BigSchoolStudent is part of the ontology.", "formula": "=INDEX(Reasoning!{{BigSchoolStudentClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsBigSchoolStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what BigSchoolStudent is defined as.", "formula": "=IF(AND({{BigSchoolStudentClassIsIn}}, {{BigSchoolStudentCount}} > 0), TRUE())", "Cache": true},
       {"name": "SubclassIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.", "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsBuildingBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsSchool}})"},
-      {"name": "IsBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building: stated, or concluded.", "formula": "=IF(OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}}), TRUE())", "Cache": true},
+      {"name": "BuildingClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Building is part of the ontology.", "formula": "=INDEX(Reasoning!{{BuildingClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building: stated, or concluded.", "formula": "=IF(AND({{BuildingClassIsIn}}, OR({{IsStatedBuilding}}, {{IsBuildingBySubclass}})), TRUE())", "Cache": true},
       {"name": "EmptyBuildingCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
-      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0), TRUE())", "Cache": true},
+      {"name": "EmptyBuildingClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class EmptyBuilding is part of the ontology.", "formula": "=INDEX(Reasoning!{{EmptyBuildingClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{EmptyBuildingClassIsIn}}, AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0)), TRUE())", "Cache": true},
       {"name": "IsParentOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsSpouseOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSpouseOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsParentOfAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their object.", "formula": "=COUNTIFS(IsParentOfLinks!{{Object}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
       {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"},
-      {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}}), TRUE())", "Cache": true},
-      {"name": "IsTeacher", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher: stated, or concluded.", "formula": "=IF({{IsStatedTeacher}}, TRUE())", "Cache": true},
+      {"name": "PersonClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Person is part of the ontology.", "formula": "=INDEX(Reasoning!{{PersonClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(AND({{PersonClassIsIn}}, OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}})), TRUE())", "Cache": true},
+      {"name": "TeacherClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Teacher is part of the ontology.", "formula": "=INDEX(Reasoning!{{TeacherClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsTeacher", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher: stated, or concluded.", "formula": "=IF(AND({{TeacherClassIsIn}}, {{IsStatedTeacher}}), TRUE())", "Cache": true},
       {"name": "IsBandstandConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Bandstand and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsBandstand}}, NOT({{IsStatedBandstand}})), TRUE())", "Cache": true},
       {"name": "IsBuildingConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Building and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsBuilding}}, NOT({{IsStatedBuilding}})), TRUE())", "Cache": true},
       {"name": "IsPersonConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsPerson}}, NOT({{IsStatedPerson}})), TRUE())", "Cache": true},
       {"name": "IsSchoolConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a School and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsSchool}}, NOT({{IsStatedSchool}})), TRUE())", "Cache": true},
       {"name": "IsStudentConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Student and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsStudent}}, NOT({{IsStatedStudent}})), TRUE())", "Cache": true},
       {"name": "IsTeacherConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Teacher and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsTeacher}}, NOT({{IsStatedTeacher}})), TRUE())", "Cache": true},
+      {"name": "IsStatedBandstandAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is stated to be a Bandstand and Bandstand is part of the ontology.", "formula": "=AND({{IsStatedBandstand}}, {{BandstandClassIsIn}})"},
+      {"name": "IsStatedBuildingAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is stated to be a Building and Building is part of the ontology.", "formula": "=AND({{IsStatedBuilding}}, {{BuildingClassIsIn}})"},
+      {"name": "IsStatedPersonAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is stated to be a Person and Person is part of the ontology.", "formula": "=AND({{IsStatedPerson}}, {{PersonClassIsIn}})"},
+      {"name": "IsStatedSchoolAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is stated to be a School and School is part of the ontology.", "formula": "=AND({{IsStatedSchool}}, {{SchoolClassIsIn}})"},
+      {"name": "IsStatedStudentAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is stated to be a Student and Student is part of the ontology.", "formula": "=AND({{IsStatedStudent}}, {{StudentClassIsIn}})"},
+      {"name": "IsStatedTeacherAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is stated to be a Teacher and Teacher is part of the ontology.", "formula": "=AND({{IsStatedTeacher}}, {{TeacherClassIsIn}})"},
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsBandstandConcluded}}, 1, 0) + IF({{IsBigSchool}}, 1, 0) + IF({{IsBigSchoolStudent}}, 1, 0) + IF({{IsBuildingConcluded}}, 1, 0) + IF({{IsEmptyBuilding}}, 1, 0) + IF({{IsPersonConcluded}}, 1, 0) + IF({{IsSchoolConcluded}}, 1, 0) + IF({{IsStudentConcluded}}, 1, 0) + IF({{IsTeacherConcluded}}, 1, 0)"},
-      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsStatedBandstand}}, 1, 0) + IF({{IsStatedBuilding}}, 1, 0) + IF({{IsStatedPerson}}, 1, 0) + IF({{IsStatedSchool}}, 1, 0) + IF({{IsStatedStudent}}, 1, 0) + IF({{IsStatedTeacher}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"}
+      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsStatedBandstandAndIn}}, 1, 0) + IF({{IsStatedBuildingAndIn}}, 1, 0) + IF({{IsStatedPersonAndIn}}, 1, 0) + IF({{IsStatedSchoolAndIn}}, 1, 0) + IF({{IsStatedStudentAndIn}}, 1, 0) + IF({{IsStatedTeacherAndIn}}, 1, 0) + IF({{HasAddress}} <> \"\", 1, 0) + IF({{HasFavoriteColor}} <> \"\", 1, 0) + IF({{HasGradeLevel}} <> \"\", 1, 0) + IF({{HasRole}} <> \"\", 1, 0) + IF(CONCAT({{IsJuggler}}, \"\") <> \"\", 1, 0)"}
     ],
     "data": [
       {"IndividualId": "BremenElementary", "Label": "Bremen Elementary", "SeeAlso": "town:bremen-musician-town", "HasAddress": null, "HasFavoriteColor": null, "HasGradeLevel": null, "HasRole": null, "IsJuggler": null, "Reasoning": "world", "IsStatedBandstand": null, "IsStatedBuilding": null, "IsStatedPerson": null, "IsStatedSchool": null, "IsStatedStudent": null, "IsStatedTeacher": null},
@@ -500,25 +515,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "AttendsLinks.AttendsIsIn", "ERBTable": "AttendsLinks", "FieldName": "AttendsIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.AttendsHolds", "ERBTable": "AttendsLinks", "FieldName": "AttendsHolds", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.BandstandClassIsIn", "ERBTable": "Individuals", "FieldName": "BandstandClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBandstand", "ERBTable": "Individuals", "FieldName": "IsBandstand", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.AttendsAsObjectCount", "ERBTable": "Individuals", "FieldName": "AttendsAsObjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.DomainRangeIsOn", "ERBTable": "Individuals", "FieldName": "DomainRangeIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSchoolByDomain", "ERBTable": "Individuals", "FieldName": "IsSchoolByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.SchoolClassIsIn", "ERBTable": "Individuals", "FieldName": "SchoolClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSchool", "ERBTable": "Individuals", "FieldName": "IsSchool", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.AttendsAsSubjectCount", "ERBTable": "Individuals", "FieldName": "AttendsAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStudentByDomain", "ERBTable": "Individuals", "FieldName": "IsStudentByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.StudentClassIsIn", "ERBTable": "Individuals", "FieldName": "StudentClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsStudent", "ERBTable": "Individuals", "FieldName": "IsStudent", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.SubjectIsStudent", "ERBTable": "AttendsLinks", "FieldName": "SubjectIsStudent", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.BigSchoolMinSize", "ERBTable": "Individuals", "FieldName": "BigSchoolMinSize", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.BigSchoolCount", "ERBTable": "Individuals", "FieldName": "BigSchoolCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.BigSchoolClassIsIn", "ERBTable": "Individuals", "FieldName": "BigSchoolClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBigSchool", "ERBTable": "Individuals", "FieldName": "IsBigSchool", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.ObjectIsBigSchool", "ERBTable": "AttendsLinks", "FieldName": "ObjectIsBigSchool", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.BigSchoolStudentCount", "ERBTable": "Individuals", "FieldName": "BigSchoolStudentCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.BigSchoolStudentClassIsIn", "ERBTable": "Individuals", "FieldName": "BigSchoolStudentClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBigSchoolStudent", "ERBTable": "Individuals", "FieldName": "IsBigSchoolStudent", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.SubclassIsOn", "ERBTable": "Individuals", "FieldName": "SubclassIsOn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBuildingBySubclass", "ERBTable": "Individuals", "FieldName": "IsBuildingBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.BuildingClassIsIn", "ERBTable": "Individuals", "FieldName": "BuildingClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBuilding", "ERBTable": "Individuals", "FieldName": "IsBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.EmptyBuildingCount", "ERBTable": "Individuals", "FieldName": "EmptyBuildingCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.EmptyBuildingClassIsIn", "ERBTable": "Individuals", "FieldName": "EmptyBuildingClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsEmptyBuilding", "ERBTable": "Individuals", "FieldName": "IsEmptyBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsParentOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSiblingOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSiblingOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -526,7 +548,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Individuals.IsParentOfAsObjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsObjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonByDomain", "ERBTable": "Individuals", "FieldName": "IsPersonByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonBySubclass", "ERBTable": "Individuals", "FieldName": "IsPersonBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.PersonClassIsIn", "ERBTable": "Individuals", "FieldName": "PersonClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPerson", "ERBTable": "Individuals", "FieldName": "IsPerson", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.TeacherClassIsIn", "ERBTable": "Individuals", "FieldName": "TeacherClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsTeacher", "ERBTable": "Individuals", "FieldName": "IsTeacher", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBandstandConcluded", "ERBTable": "Individuals", "FieldName": "IsBandstandConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsBuildingConcluded", "ERBTable": "Individuals", "FieldName": "IsBuildingConcluded", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -590,6 +614,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn", "ERBTable": "IsSpouseOfLinks", "FieldName": "IsSpouseOfIsStatedAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "PlaysAtLinks.PlaysAtIsStatedAndIn", "ERBTable": "PlaysAtLinks", "FieldName": "PlaysAtIsStatedAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "TeachesLinks.TeachesIsStatedAndIn", "ERBTable": "TeachesLinks", "FieldName": "TeachesIsStatedAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedBandstandAndIn", "ERBTable": "Individuals", "FieldName": "IsStatedBandstandAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedBuildingAndIn", "ERBTable": "Individuals", "FieldName": "IsStatedBuildingAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedPersonAndIn", "ERBTable": "Individuals", "FieldName": "IsStatedPersonAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedSchoolAndIn", "ERBTable": "Individuals", "FieldName": "IsStatedSchoolAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedStudentAndIn", "ERBTable": "Individuals", "FieldName": "IsStatedStudentAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsStatedTeacherAndIn", "ERBTable": "Individuals", "FieldName": "IsStatedTeacherAndIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.ConclusionCount", "ERBTable": "AttendsLinks", "FieldName": "ConclusionCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.StatedCount", "ERBTable": "AttendsLinks", "FieldName": "StatedCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.ConclusionCount", "ERBTable": "Individuals", "FieldName": "ConclusionCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -688,6 +718,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsSpouseOfIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
       {"name": "PlaysAtIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
       {"name": "TeachesIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."},
+      {"name": "BandstandClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded."},
+      {"name": "BigSchoolClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded."},
+      {"name": "BigSchoolStudentClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded."},
+      {"name": "BuildingClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded."},
+      {"name": "EmptyBuildingClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded."},
+      {"name": "PersonClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded."},
+      {"name": "SchoolClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded."},
+      {"name": "StudentClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded."},
+      {"name": "TeacherClassIsIn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded."},
       {"name": "ClockInstant", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)."},
       {"name": "ClockSetAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "The time outside the world (the engine's NOW()) when the clock was last set."},
       {"name": "ClockIsRunning", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the world's clock runs. Stopped, the world's now stays at ClockInstant."},
@@ -724,7 +763,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when nothing that must not hold does.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"}
     ],
     "data": [
-      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "PlaysAtIsIn": false, "TeachesIsIn": false, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolMinSize": 3}
+      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "PlaysAtIsIn": false, "TeachesIsIn": false, "BandstandClassIsIn": true, "BigSchoolClassIsIn": true, "BigSchoolStudentClassIsIn": true, "BuildingClassIsIn": true, "EmptyBuildingClassIsIn": true, "PersonClassIsIn": true, "SchoolClassIsIn": true, "StudentClassIsIn": true, "TeacherClassIsIn": true, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolMinSize": 3}
     ]
   },
   "IsGrandparentOfPaths": {
@@ -899,20 +938,69 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         }
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's bandstand class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "An individual is considered a bandstand only if the individual is considered a stated bandstand.",
+        "rule": "An individual is considered a bandstand if all of the following hold: the bandstand class is in flag is set and the stated bandstand flag is set.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a bandstand if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the bandstand class is in flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated bandstand flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -1003,13 +1091,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's school class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "An individual is considered a school if at least one of the following holds: the stated school flag is set or the school by domain flag is set.",
+        "rule": "An individual is considered a school if all of the following hold: the school class is in flag is set and at least one of the following holds: the stated school flag is set or the school by domain flag is set.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -1023,19 +1141,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "An individual is considered a school if any of the following:",
+          "headline": "An individual is considered a school if all of the following:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the stated school flag is set"
+                  "text": "the school class is in flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the school by domain flag is set"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the stated school flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the school by domain flag is set"
+                    }
+                  ]
                 }
               ]
             }
@@ -1129,13 +1256,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's student class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "An individual is considered a student if at least one of the following holds: the stated student flag is set or the student by domain flag is set.",
+        "rule": "An individual is considered a student if all of the following hold: the student class is in flag is set and at least one of the following holds: the stated student flag is set or the student by domain flag is set.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -1149,19 +1306,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "An individual is considered a student if any of the following:",
+          "headline": "An individual is considered a student if all of the following:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the stated student flag is set"
+                  "text": "the student class is in flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the student by domain flag is set"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the stated student flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the student by domain flag is set"
+                    }
+                  ]
                 }
               ]
             }
@@ -1223,13 +1389,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's big school class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "An individual is considered a big school if all of the following hold: the school flag is set and the big school count is at least the big school min size.",
+        "rule": "An individual is considered a big school if all of the following hold: the big school class is in flag is set and all of the following hold: the school flag is set and the big school count is at least the big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -1256,11 +1452,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the school flag is set"
+                  "text": "the big school class is in flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the big school count is at least the big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the school flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the big school count is at least the big school min size"
+                    }
+                  ]
                 }
               ]
             }
@@ -1297,20 +1502,69 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's big school student class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "An individual is considered a big school student if the big school student count is greater than 0.",
+        "rule": "An individual is considered a big school student if all of the following hold: the big school student class is in flag is set and the big school student count is greater than 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a big school student if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the big school student class is in flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the big school student count is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -1376,13 +1630,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's building class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "An individual is considered building if at least one of the following holds: the stated building flag is set or the building by subclass flag is set.",
+        "rule": "An individual is considered building if all of the following hold: the building class is in flag is set and at least one of the following holds: the stated building flag is set or the building by subclass flag is set.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -1396,19 +1680,28 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "An individual is considered building if any of the following:",
+          "headline": "An individual is considered building if all of the following:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the stated building flag is set"
+                  "text": "the building class is in flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the building by subclass flag is set"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the stated building flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the building by subclass flag is set"
+                    }
+                  ]
                 }
               ]
             }
@@ -1440,13 +1733,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's empty building class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "An individual is considered empty-building if all of the following hold: the building flag is set and the empty building count is 0.",
+        "rule": "An individual is considered empty-building if all of the following hold: the empty building class is in flag is set and all of the following hold: the building flag is set and the empty building count is 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -1468,11 +1791,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the building flag is set"
+                  "text": "the empty building class is in flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the empty building count is 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the building flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the empty building count is 0"
+                    }
+                  ]
                 }
               ]
             }
@@ -1716,13 +2048,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's person class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "An individual is considered a person if at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set.",
+        "rule": "An individual is considered a person if all of the following hold: the person class is in flag is set and at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -1741,43 +2103,101 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "An individual is considered a person if any of the following:",
+          "headline": "An individual is considered a person if all of the following:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the stated person flag is set"
+                  "text": "the person class is in flag is set"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "the person by domain flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the person by subclass flag is set"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the stated person flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the person by domain flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the person by subclass flag is set"
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
       },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "An individual's teacher class is in when the linked reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "An individual is considered a teacher only if the individual is considered a stated teacher.",
+        "rule": "An individual is considered a teacher if all of the following hold: the teacher class is in flag is set and the stated teacher flag is set.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a teacher if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the teacher class is in flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated teacher flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -2013,6 +2433,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "An individual is considered a stated bandstand and in if all of the following hold: the stated bandstand flag is set and the bandstand class is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a stated bandstand and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated bandstand flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the bandstand class is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "An individual is considered a stated building and in if all of the following hold: the stated building flag is set and the building class is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a stated building and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated building flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the building class is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "An individual is considered a stated person and in if all of the following hold: the stated person flag is set and the person class is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a stated person and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated person flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the person class is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "An individual is considered a stated school and in if all of the following hold: the stated school flag is set and the school class is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a stated school and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated school flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the school class is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "An individual is considered a stated student and in if all of the following hold: the stated student flag is set and the student class is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a stated student and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated student flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the student class is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "An individual is considered a stated teacher and in if all of the following hold: the stated teacher flag is set and the teacher class is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a stated teacher and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated teacher flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the teacher class is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -2072,38 +2726,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "An individual's stated count is computed as the count of the following that hold: the stated bandstand flag is set; the stated building flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value.",
+        "rule": "An individual's stated count is computed as the count of the following that hold: the stated bandstand and in flag is set; the stated building and in flag is set; the stated person and in flag is set; the stated school and in flag is set; the stated student and in flag is set; the stated teacher and in flag is set; the has address has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -7688,21 +8342,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ label هو \"\" فالناتج individual ID، وإلا فالناتج label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «bandstand class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «bandstand class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «bandstand» فقط إذا كان سجل «individual» نفسه يُصنّف على أنه «stated bandstand».",
+        "rule": "يُصنّف سجل «individual» على أنه «bandstand» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «bandstand class is in» مفعّلة وعلامة «stated bandstand» مفعّلة.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "إذا تحقق أنّ is stated bandstand فالناتج true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «bandstand» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «bandstand class is in» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated bandstand» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ bandstand class is in وis stated bandstand فالناتج true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -7796,13 +8500,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on وattends as object count أكبر من 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «school class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «school class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «school» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated school» مفعّلة أو علامة «school by domain» مفعّلة.",
+        "rule": "يُصنّف سجل «individual» على أنه «school» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school class is in» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «stated school» مفعّلة أو علامة «school by domain» مفعّلة.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -7816,25 +8551,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "يُصنّف سجل «individual» على أنه «school» إذا تحقق واحد على الأقل مما يلي:",
+          "headline": "يُصنّف سجل «individual» على أنه «school» إذا تحقق جميع ما يلي:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «stated school» مفعّلة"
+                  "text": "علامة «school class is in» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "علامة «school by domain» مفعّلة"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «stated school» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «school by domain» مفعّلة"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is stated school أو is school by domain فالناتج true()"
+        "plain": "إذا تحقق أنّ school class is in وis stated school أو is school by domain فالناتج true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -7925,13 +8669,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on؛ وattends as subject count أكبر من 0، أو has grade level لا يساوي \"\"، أو has role لا يساوي \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «student class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «student class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «student» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated student» مفعّلة أو علامة «student by domain» مفعّلة.",
+        "rule": "يُصنّف سجل «individual» على أنه «student» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «student class is in» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «stated student» مفعّلة أو علامة «student by domain» مفعّلة.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -7945,25 +8720,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "يُصنّف سجل «individual» على أنه «student» إذا تحقق واحد على الأقل مما يلي:",
+          "headline": "يُصنّف سجل «individual» على أنه «student» إذا تحقق جميع ما يلي:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «stated student» مفعّلة"
+                  "text": "علامة «student class is in» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "علامة «student by domain» مفعّلة"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «stated student» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «student by domain» مفعّلة"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is stated student أو is student by domain فالناتج true()"
+        "plain": "إذا تحقق أنّ student class is in وis stated student أو is student by domain فالناتج true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -8022,13 +8806,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "عدد سجلات «attends links» التي يتحقق فيها أنّ حقل «object» يساوي individual ID، وحقل «attends holds» يساوي true()، وحقل «subject is student» يساوي true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «big school class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «big school class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «big school» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «big school count» لا يقل عن حقل «big school min size».",
+        "rule": "يُصنّف سجل «individual» على أنه «big school» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «big school class is in» مفعّلة؛ وجميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «big school count» لا يقل عن حقل «big school min size».",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -8055,17 +8870,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «school» مفعّلة"
+                  "text": "علامة «big school class is in» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "حقل «big school count» لا يقل عن حقل «big school min size»"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «school» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "حقل «big school count» لا يقل عن حقل «big school min size»"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is school وbig school count لا يقل عن big school min size فالناتج true()"
+        "plain": "إذا تحقق أنّ big school class is in وis school وbig school count لا يقل عن big school min size فالناتج true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -8098,21 +8922,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "عدد سجلات «attends links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID، وحقل «attends holds» يساوي true()، وحقل «object is big school» يساوي true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «big school student class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «big school student class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «big school student» إذا تحقق أنّ حقل «big school student count» أكبر من 0.",
+        "rule": "يُصنّف سجل «individual» على أنه «big school student» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «big school student class is in» مفعّلة وحقل «big school student count» أكبر من 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "إذا تحقق أنّ big school student count أكبر من 0 فالناتج true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «big school student» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «big school student class is in» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «big school student count» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ big school student class is in وbig school student count أكبر من 0 فالناتج true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -8180,13 +9054,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on وis school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «building class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «building class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «building» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated building» مفعّلة أو علامة «building by subclass» مفعّلة.",
+        "rule": "يُصنّف سجل «individual» على أنه «building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building class is in» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «stated building» مفعّلة أو علامة «building by subclass» مفعّلة.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -8200,25 +9105,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "يُصنّف سجل «individual» على أنه «building» إذا تحقق واحد على الأقل مما يلي:",
+          "headline": "يُصنّف سجل «individual» على أنه «building» إذا تحقق جميع ما يلي:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «stated building» مفعّلة"
+                  "text": "علامة «building class is in» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "علامة «building by subclass» مفعّلة"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «stated building» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «building by subclass» مفعّلة"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is stated building أو is building by subclass فالناتج true()"
+        "plain": "إذا تحقق أنّ building class is in وis stated building أو is building by subclass فالناتج true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -8246,13 +9160,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "عدد سجلات «attends links» التي يتحقق فيها أنّ حقل «object» يساوي individual ID وحقل «attends holds» يساوي true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «empty building class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «empty building class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «building» مفعّلة وحقل «empty building count» يساوي 0.",
+        "rule": "يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «empty building class is in» مفعّلة؛ وجميع الشروط الآتية متحققة: علامة «building» مفعّلة وحقل «empty building count» يساوي 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -8274,17 +9219,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «building» مفعّلة"
+                  "text": "علامة «empty building class is in» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "حقل «empty building count» يساوي 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «building» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "حقل «empty building count» يساوي 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is building وempty building count يساوي 0 فالناتج true()"
+        "plain": "إذا تحقق أنّ empty building class is in وis building وempty building count يساوي 0 فالناتج true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -8529,13 +9483,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on وis student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «person class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «person class is in» من السجل المرتبط عبر «reasoning»"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «person» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated person» مفعّلة، أو علامة «person by domain» مفعّلة، أو علامة «person by subclass» مفعّلة.",
+        "rule": "يُصنّف سجل «individual» على أنه «person» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «person class is in» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «stated person» مفعّلة، أو علامة «person by domain» مفعّلة، أو علامة «person by subclass» مفعّلة.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -8554,45 +9539,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "يُصنّف سجل «individual» على أنه «person» إذا تحقق واحد على الأقل مما يلي:",
+          "headline": "يُصنّف سجل «individual» على أنه «person» إذا تحقق جميع ما يلي:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "علامة «stated person» مفعّلة"
+                  "text": "علامة «person class is in» مفعّلة"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "علامة «person by domain» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «person by subclass» مفعّلة"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «stated person» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «person by domain» مفعّلة"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "علامة «person by subclass» مفعّلة"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "إذا تحقق أنّ is stated person، أو is person by domain، أو is person by subclass فالناتج true()"
+        "plain": "إذا تحقق أنّ person class is in؛ وis stated person، أو is person by domain، أو is person by subclass فالناتج true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "حقل «teacher class is in» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «teacher class is in» من السجل المرتبط عبر «reasoning»"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «teacher» فقط إذا كان سجل «individual» نفسه يُصنّف على أنه «stated teacher».",
+        "rule": "يُصنّف سجل «individual» على أنه «teacher» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «teacher class is in» مفعّلة وعلامة «stated teacher» مفعّلة.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "إذا تحقق أنّ is stated teacher فالناتج true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «teacher» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «teacher class is in» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated teacher» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ teacher class is in وis stated teacher فالناتج true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -8834,6 +9878,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ is teacher والشرط (is stated teacher) غير متحقق فالناتج true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «stated bandstand and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated bandstand» مفعّلة وعلامة «bandstand class is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «stated bandstand and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated bandstand» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «bandstand class is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand وbandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «stated building and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated building» مفعّلة وعلامة «building class is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «stated building and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated building» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «building class is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building وbuilding class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «stated person and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated person» مفعّلة وعلامة «person class is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «stated person and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated person» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «person class is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person وperson class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «stated school and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated school» مفعّلة وعلامة «school class is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «stated school and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated school» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «school class is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school وschool class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «stated student and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated student» مفعّلة وعلامة «student class is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «stated student and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated student» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «student class is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student وstudent class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «individual» على أنه «stated teacher and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated teacher» مفعّلة وعلامة «teacher class is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «individual» على أنه «stated teacher and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated teacher» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «teacher class is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher وteacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -8894,38 +10178,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "حقل «stated count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand» مفعّلة؛ وعلامة «stated building» مفعّلة؛ وعلامة «stated person» مفعّلة؛ وعلامة «stated school» مفعّلة؛ وعلامة «stated student» مفعّلة؛ وعلامة «stated teacher» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة.",
+        "rule": "حقل «stated count» في سجل «individual» يُحسب على النحو الآتي: عدد ما يتحقق من الشروط الآتية: علامة «stated bandstand and in» مفعّلة؛ وعلامة «stated building and in» مفعّلة؛ وعلامة «stated person and in» مفعّلة؛ وعلامة «stated school and in» مفعّلة؛ وعلامة «stated student and in» مفعّلة؛ وعلامة «stated teacher and in» مفعّلة؛ وحقل «has address» له قيمة؛ وحقل «has favorite color» له قيمة؛ وحقل «has grade level» له قيمة؛ وحقل «has role» له قيمة؛ وحقل «is juggler»، ثم نص فارغ له قيمة.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -8954,7 +10238,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((إذا تحقق أنّ is stated bandstand فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is stated building فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated person فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated school فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated student فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated teacher فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has address لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has favorite color لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has grade level لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has role لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is juggler ثم \"\" لا يساوي \"\" فالناتج 1، وإلا فالناتج 0"
+        "plain": "(((((((((إذا تحقق أنّ is stated bandstand and in فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is stated building and in فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated person and in فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated school and in فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated student and in فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is stated teacher and in فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has address لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has favorite color لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has grade level لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ has role لا يساوي \"\" فالناتج 1، وإلا فالناتج 0) زائد إذا تحقق أنّ is juggler ثم \"\" لا يساوي \"\" فالناتج 1، وإلا فالناتج 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -14682,21 +15966,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Label ist \"\", dann Individual ID, andernfalls Label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Bandstand Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Bandstand Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Bandstand nur dann, wenn der Individual gilt als ein Stated Bandstand.",
+        "rule": "Ein Individual gilt als ein Bandstand, wenn alles Folgende gilt: das Kennzeichen „Bandstand Class is in“ gesetzt ist und das Kennzeichen „Is Stated Bandstand“ gesetzt ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Wenn Is Stated Bandstand, dann true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Bandstand, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Bandstand Class is in“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Bandstand“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Bandstand Class is in und Is Stated Bandstand, dann true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -14790,13 +16124,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain Range is on und Attends As Object Count größer als 0 ist"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: School Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der School Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein School, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated School“ gesetzt ist oder das Kennzeichen „Is School by Domain“ gesetzt ist.",
+        "rule": "Ein Individual gilt als ein School, wenn alles Folgende gilt: das Kennzeichen „School Class is in“ gesetzt ist und mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated School“ gesetzt ist oder das Kennzeichen „Is School by Domain“ gesetzt ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -14810,25 +16175,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Ein Individual gilt als ein School, wenn mindestens eines des Folgenden gilt:",
+          "headline": "Ein Individual gilt als ein School, wenn alles Folgende gilt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated School“ gesetzt ist"
+                  "text": "das Kennzeichen „School Class is in“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is School by Domain“ gesetzt ist"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Stated School“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is School by Domain“ gesetzt ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Wenn Is Stated School oder Is School by Domain, dann true()"
+        "plain": "Wenn School Class is in und Is Stated School oder Is School by Domain, dann true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -14919,13 +16293,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain Range is on und Attends As Subject Count größer als 0 ist, Has Grade Level nicht \"\" ist, oder Has Role nicht \"\" ist"
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Student Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Student Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Student, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Student“ gesetzt ist oder das Kennzeichen „Is Student by Domain“ gesetzt ist.",
+        "rule": "Ein Individual gilt als ein Student, wenn alles Folgende gilt: das Kennzeichen „Student Class is in“ gesetzt ist und mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Student“ gesetzt ist oder das Kennzeichen „Is Student by Domain“ gesetzt ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -14939,25 +16344,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Ein Individual gilt als ein Student, wenn mindestens eines des Folgenden gilt:",
+          "headline": "Ein Individual gilt als ein Student, wenn alles Folgende gilt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated Student“ gesetzt ist"
+                  "text": "das Kennzeichen „Student Class is in“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Student by Domain“ gesetzt ist"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Stated Student“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Student by Domain“ gesetzt ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Wenn Is Stated Student oder Is Student by Domain, dann true()"
+        "plain": "Wenn Student Class is in und Is Stated Student oder Is Student by Domain, dann true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -15016,13 +16430,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Anzahl der Attends Links, deren Object ist Individual ID, Attends Holds ist true(), und Subject is Student ist true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Big School Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Big School Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Big School, wenn alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Big School Count mindestens die Big School Min Size ist.",
+        "rule": "Ein Individual gilt als ein Big School, wenn alles Folgende gilt: das Kennzeichen „Big School Class is in“ gesetzt ist und alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Big School Count mindestens die Big School Min Size ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -15049,17 +16494,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is School“ gesetzt ist"
+                  "text": "das Kennzeichen „Big School Class is in“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "der Big School Count mindestens die Big School Min Size ist"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is School“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "der Big School Count mindestens die Big School Min Size ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Wenn Is School und Big School Count mindestens Big School Min Size ist, dann true()"
+        "plain": "Wenn Big School Class is in und Is School und Big School Count mindestens Big School Min Size ist, dann true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -15092,21 +16546,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Anzahl der Attends Links, deren Subject ist Individual ID, Attends Holds ist true(), und Object is Big School ist true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Big School Student Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Big School Student Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Big School Student, wenn der Big School Student Count größer ist als 0.",
+        "rule": "Ein Individual gilt als ein Big School Student, wenn alles Folgende gilt: das Kennzeichen „Big School Student Class is in“ gesetzt ist und der Big School Student Count größer ist als 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Wenn Big School Student Count größer als 0 ist, dann true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Big School Student, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Big School Student Class is in“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Big School Student Count größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Big School Student Class is in und Big School Student Count größer als 0 ist, dann true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -15174,13 +16678,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on und Is School"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Building Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Building Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Ein Individual gilt als building, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Building“ gesetzt ist oder das Kennzeichen „Is Building by Subclass“ gesetzt ist.",
+        "rule": "Ein Individual gilt als building, wenn alles Folgende gilt: das Kennzeichen „Building Class is in“ gesetzt ist und mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Building“ gesetzt ist oder das Kennzeichen „Is Building by Subclass“ gesetzt ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -15194,25 +16729,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Ein Individual gilt als building, wenn mindestens eines des Folgenden gilt:",
+          "headline": "Ein Individual gilt als building, wenn alles Folgende gilt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated Building“ gesetzt ist"
+                  "text": "das Kennzeichen „Building Class is in“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Building by Subclass“ gesetzt ist"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Stated Building“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Building by Subclass“ gesetzt ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Wenn Is Stated Building oder Is Building by Subclass, dann true()"
+        "plain": "Wenn Building Class is in und Is Stated Building oder Is Building by Subclass, dann true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -15240,13 +16784,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Anzahl der Attends Links, deren Object ist Individual ID und Attends Holds ist true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Empty Building Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Empty Building Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Ein Individual gilt als empty building, wenn alles Folgende gilt: das Kennzeichen „Is Building“ gesetzt ist und der Empty Building Count 0 ist.",
+        "rule": "Ein Individual gilt als empty building, wenn alles Folgende gilt: das Kennzeichen „Empty Building Class is in“ gesetzt ist und alles Folgende gilt: das Kennzeichen „Is Building“ gesetzt ist und der Empty Building Count 0 ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -15268,17 +16843,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is Building“ gesetzt ist"
+                  "text": "das Kennzeichen „Empty Building Class is in“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "der Empty Building Count 0 ist"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Building“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "der Empty Building Count 0 ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Wenn Is Building und Empty Building Count gleich 0 ist, dann true()"
+        "plain": "Wenn Empty Building Class is in und Is Building und Empty Building Count gleich 0 ist, dann true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -15523,13 +17107,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on und Is Student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Person Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Person Class is in des verknüpften Reasoning"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Person, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Person“ gesetzt ist; das Kennzeichen „Is Person by Domain“ gesetzt ist; oder das Kennzeichen „Is Person by Subclass“ gesetzt ist.",
+        "rule": "Ein Individual gilt als ein Person, wenn alles Folgende gilt: das Kennzeichen „Person Class is in“ gesetzt ist und mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated Person“ gesetzt ist; das Kennzeichen „Is Person by Domain“ gesetzt ist; oder das Kennzeichen „Is Person by Subclass“ gesetzt ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -15548,45 +17163,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Ein Individual gilt als ein Person, wenn mindestens eines des Folgenden gilt:",
+          "headline": "Ein Individual gilt als ein Person, wenn alles Folgende gilt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated Person“ gesetzt ist"
+                  "text": "das Kennzeichen „Person Class is in“ gesetzt ist"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Person by Domain“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Person by Subclass“ gesetzt ist"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Stated Person“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Person by Domain“ gesetzt ist"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "das Kennzeichen „Is Person by Subclass“ gesetzt ist"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Wenn Is Stated Person, Is Person by Domain, oder Is Person by Subclass, dann true()"
+        "plain": "Wenn Person Class is in und Is Stated Person, Is Person by Domain, oder Is Person by Subclass, dann true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Ein Individual: Teacher Class is in ist wahr, wenn der zugehörige Reasoning des Individual ist in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Teacher Class is in des verknüpften Reasoning"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Teacher nur dann, wenn der Individual gilt als ein Stated Teacher.",
+        "rule": "Ein Individual gilt als ein Teacher, wenn alles Folgende gilt: das Kennzeichen „Teacher Class is in“ gesetzt ist und das Kennzeichen „Is Stated Teacher“ gesetzt ist.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Wenn Is Stated Teacher, dann true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Teacher, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Teacher Class is in“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Teacher“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Teacher Class is in und Is Stated Teacher, dann true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -15828,6 +17502,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Is Teacher und nicht Is Stated Teacher, dann true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Stated Bandstand and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated Bandstand“ gesetzt ist und das Kennzeichen „Bandstand Class is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Stated Bandstand and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Bandstand“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Bandstand Class is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated Bandstand und Bandstand Class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Stated Building and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated Building“ gesetzt ist und das Kennzeichen „Building Class is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Stated Building and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Building“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Building Class is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated Building und Building Class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Stated Person and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated Person“ gesetzt ist und das Kennzeichen „Person Class is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Stated Person and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Person“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Person Class is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated Person und Person Class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Stated School and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated School“ gesetzt ist und das Kennzeichen „School Class is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Stated School and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated School“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „School Class is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated School und School Class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Stated Student and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated Student“ gesetzt ist und das Kennzeichen „Student Class is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Stated Student and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Student“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Student Class is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated Student und Student Class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Ein Individual gilt als ein Stated Teacher and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated Teacher“ gesetzt ist und das Kennzeichen „Teacher Class is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Individual gilt als ein Stated Teacher and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated Teacher“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Teacher Class is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated Teacher und Teacher Class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -15888,38 +17802,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Ein Individual: Stated Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Stated Bandstand“ gesetzt ist; das Kennzeichen „Is Stated Building“ gesetzt ist; das Kennzeichen „Is Stated Person“ gesetzt ist; das Kennzeichen „Is Stated School“ gesetzt ist; das Kennzeichen „Is Stated Student“ gesetzt ist; das Kennzeichen „Is Stated Teacher“ gesetzt ist; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; der Has Grade Level einen Wert hat; die Has Role einen Wert hat; und der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
+        "rule": "Ein Individual: Stated Count wird berechnet als die Anzahl der folgenden zutreffenden Bedingungen: das Kennzeichen „Is Stated Bandstand and in“ gesetzt ist; das Kennzeichen „Is Stated Building and in“ gesetzt ist; das Kennzeichen „Is Stated Person and in“ gesetzt ist; das Kennzeichen „Is Stated School and in“ gesetzt ist; das Kennzeichen „Is Stated Student and in“ gesetzt ist; das Kennzeichen „Is Stated Teacher and in“ gesetzt ist; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; der Has Grade Level einen Wert hat; die Has Role einen Wert hat; und der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -15948,7 +17862,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((wenn Is Stated Bandstand, dann 1, andernfalls 0 plus wenn Is Stated Building, dann 1, andernfalls 0) plus wenn Is Stated Person, dann 1, andernfalls 0) plus wenn Is Stated School, dann 1, andernfalls 0) plus wenn Is Stated Student, dann 1, andernfalls 0) plus wenn Is Stated Teacher, dann 1, andernfalls 0) plus wenn Has Address nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Favorite Color nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Grade Level nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Role nicht \"\" ist, dann 1, andernfalls 0) plus wenn Is Juggler verbunden mit \"\" nicht \"\" ist, dann 1, andernfalls 0"
+        "plain": "(((((((((wenn Is Stated Bandstand and in, dann 1, andernfalls 0 plus wenn Is Stated Building and in, dann 1, andernfalls 0) plus wenn Is Stated Person and in, dann 1, andernfalls 0) plus wenn Is Stated School and in, dann 1, andernfalls 0) plus wenn Is Stated Student and in, dann 1, andernfalls 0) plus wenn Is Stated Teacher and in, dann 1, andernfalls 0) plus wenn Has Address nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Favorite Color nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Grade Level nicht \"\" ist, dann 1, andernfalls 0) plus wenn Has Role nicht \"\" ist, dann 1, andernfalls 0) plus wenn Is Juggler verbunden mit \"\" nicht \"\" ist, dann 1, andernfalls 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -21676,21 +23590,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si label es \"\", entonces individual ID, de lo contrario label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: bandstand class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El bandstand class is in del reasoning vinculado"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Un individual se considera un bandstand solo si el individual se considera un stated bandstand.",
+        "rule": "Un individual se considera un bandstand si se cumple todo lo siguiente: el indicador «bandstand class is in» está activado y el indicador «stated bandstand» está activado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Si is stated bandstand, entonces true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un bandstand si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «bandstand class is in» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated bandstand» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si bandstand class is in y is stated bandstand, entonces true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -21784,13 +23748,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on y attends as object count es mayor que 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: school class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El school class is in del reasoning vinculado"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Un individual se considera un school si se cumple al menos una de las siguientes: el indicador «stated school» está activado o el indicador «school by domain» está activado.",
+        "rule": "Un individual se considera un school si se cumple todo lo siguiente: el indicador «school class is in» está activado y se cumple al menos una de las siguientes: el indicador «stated school» está activado o el indicador «school by domain» está activado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -21804,25 +23799,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual se considera un school si se cumple al menos una de las siguientes:",
+          "headline": "Un individual se considera un school si se cumple todo lo siguiente:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «stated school» está activado"
+                  "text": "el indicador «school class is in» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el indicador «school by domain» está activado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «stated school» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «school by domain» está activado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated school o is school by domain, entonces true()"
+        "plain": "Si school class is in y is stated school o is school by domain, entonces true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -21913,13 +23917,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on y attends as subject count es mayor que 0, has grade level no es \"\", o has role no es \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: student class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El student class is in del reasoning vinculado"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Un individual se considera un student si se cumple al menos una de las siguientes: el indicador «stated student» está activado o el indicador «student by domain» está activado.",
+        "rule": "Un individual se considera un student si se cumple todo lo siguiente: el indicador «student class is in» está activado y se cumple al menos una de las siguientes: el indicador «stated student» está activado o el indicador «student by domain» está activado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -21933,25 +23968,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual se considera un student si se cumple al menos una de las siguientes:",
+          "headline": "Un individual se considera un student si se cumple todo lo siguiente:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «stated student» está activado"
+                  "text": "el indicador «student class is in» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el indicador «student by domain» está activado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «stated student» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «student by domain» está activado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated student o is student by domain, entonces true()"
+        "plain": "Si student class is in y is stated student o is student by domain, entonces true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -22010,13 +24054,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Recuento de attends links cuyo object es individual ID, attends holds es true(), y subject is student es true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: big school class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El big school class is in del reasoning vinculado"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Un individual se considera un big school si se cumple todo lo siguiente: el indicador «school» está activado y el big school count es al menos el big school min size.",
+        "rule": "Un individual se considera un big school si se cumple todo lo siguiente: el indicador «big school class is in» está activado y se cumple todo lo siguiente: el indicador «school» está activado y el big school count es al menos el big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -22043,17 +24118,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «school» está activado"
+                  "text": "el indicador «big school class is in» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el big school count es al menos el big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «school» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el big school count es al menos el big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is school y big school count es al menos big school min size, entonces true()"
+        "plain": "Si big school class is in y is school y big school count es al menos big school min size, entonces true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -22086,21 +24170,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Recuento de attends links cuyo subject es individual ID, attends holds es true(), y object is big school es true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: big school student class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El big school student class is in del reasoning vinculado"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Un individual se considera un big school student si el big school student count es mayor que 0.",
+        "rule": "Un individual se considera un big school student si se cumple todo lo siguiente: el indicador «big school student class is in» está activado y el big school student count es mayor que 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Si big school student count es mayor que 0, entonces true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un big school student si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «big school student class is in» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el big school student count es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si big school student class is in y big school student count es mayor que 0, entonces true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -22168,13 +24302,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on y is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: building class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El building class is in del reasoning vinculado"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Un individual se considera building si se cumple al menos una de las siguientes: el indicador «stated building» está activado o el indicador «building by subclass» está activado.",
+        "rule": "Un individual se considera building si se cumple todo lo siguiente: el indicador «building class is in» está activado y se cumple al menos una de las siguientes: el indicador «stated building» está activado o el indicador «building by subclass» está activado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -22188,25 +24353,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual se considera building si se cumple al menos una de las siguientes:",
+          "headline": "Un individual se considera building si se cumple todo lo siguiente:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «stated building» está activado"
+                  "text": "el indicador «building class is in» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el indicador «building by subclass» está activado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «stated building» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «building by subclass» está activado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated building o is building by subclass, entonces true()"
+        "plain": "Si building class is in y is stated building o is building by subclass, entonces true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -22234,13 +24408,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Recuento de attends links cuyo object es individual ID y attends holds es true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: empty building class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El empty building class is in del reasoning vinculado"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Un individual se considera empty building si se cumple todo lo siguiente: el indicador «building» está activado y el empty building count es 0.",
+        "rule": "Un individual se considera empty building si se cumple todo lo siguiente: el indicador «empty building class is in» está activado y se cumple todo lo siguiente: el indicador «building» está activado y el empty building count es 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -22262,17 +24467,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «building» está activado"
+                  "text": "el indicador «empty building class is in» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el empty building count es 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «building» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el empty building count es 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is building y empty building count es igual a 0, entonces true()"
+        "plain": "Si empty building class is in y is building y empty building count es igual a 0, entonces true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -22517,13 +24731,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on y is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: person class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El person class is in del reasoning vinculado"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Un individual se considera un person si se cumple al menos una de las siguientes: el indicador «stated person» está activado; el indicador «person by domain» está activado; o el indicador «person by subclass» está activado.",
+        "rule": "Un individual se considera un person si se cumple todo lo siguiente: el indicador «person class is in» está activado y se cumple al menos una de las siguientes: el indicador «stated person» está activado; el indicador «person by domain» está activado; o el indicador «person by subclass» está activado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -22542,45 +24787,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual se considera un person si se cumple al menos una de las siguientes:",
+          "headline": "Un individual se considera un person si se cumple todo lo siguiente:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "el indicador «stated person» está activado"
+                  "text": "el indicador «person class is in» está activado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "el indicador «person by domain» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «person by subclass» está activado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «stated person» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «person by domain» está activado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el indicador «person by subclass» está activado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated person, is person by domain, o is person by subclass, entonces true()"
+        "plain": "Si person class is in y is stated person, is person by domain, o is person by subclass, entonces true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: teacher class is in es verdadero cuando el reasoning vinculado es in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El teacher class is in del reasoning vinculado"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Un individual se considera un teacher solo si el individual se considera un stated teacher.",
+        "rule": "Un individual se considera un teacher si se cumple todo lo siguiente: el indicador «teacher class is in» está activado y el indicador «stated teacher» está activado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Si is stated teacher, entonces true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un teacher si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «teacher class is in» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated teacher» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si teacher class is in y is stated teacher, entonces true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -22822,6 +25126,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is teacher y no is stated teacher, entonces true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Un individual se considera un stated bandstand and in si se cumple todo lo siguiente: el indicador «stated bandstand» está activado y el indicador «bandstand class is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un stated bandstand and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated bandstand» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «bandstand class is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand y bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Un individual se considera un stated building and in si se cumple todo lo siguiente: el indicador «stated building» está activado y el indicador «building class is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un stated building and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated building» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «building class is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building y building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Un individual se considera un stated person and in si se cumple todo lo siguiente: el indicador «stated person» está activado y el indicador «person class is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un stated person and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated person» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «person class is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person y person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Un individual se considera un stated school and in si se cumple todo lo siguiente: el indicador «stated school» está activado y el indicador «school class is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un stated school and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated school» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «school class is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school y school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Un individual se considera un stated student and in si se cumple todo lo siguiente: el indicador «stated student» está activado y el indicador «student class is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un stated student and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated student» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «student class is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student y student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Un individual se considera un stated teacher and in si se cumple todo lo siguiente: el indicador «stated teacher» está activado y el indicador «teacher class is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual se considera un stated teacher and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated teacher» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «teacher class is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher y teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -22882,38 +25426,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Un individual: stated count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand» está activado; el indicador «stated building» está activado; el indicador «stated person» está activado; el indicador «stated school» está activado; el indicador «stated student» está activado; el indicador «stated teacher» está activado; el has address tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor.",
+        "rule": "Un individual: stated count se calcula como el número de las siguientes condiciones que se cumplen: el indicador «stated bandstand and in» está activado; el indicador «stated building and in» está activado; el indicador «stated person and in» está activado; el indicador «stated school and in» está activado; el indicador «stated student and in» está activado; el indicador «stated teacher and in» está activado; el has address tiene valor; el has favorite color tiene valor; el has grade level tiene valor; el has role tiene valor; y el is juggler, seguido de una cadena vacía tiene valor.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -22942,7 +25486,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((si is stated bandstand, entonces 1, de lo contrario 0 más si is stated building, entonces 1, de lo contrario 0) más si is stated person, entonces 1, de lo contrario 0) más si is stated school, entonces 1, de lo contrario 0) más si is stated student, entonces 1, de lo contrario 0) más si is stated teacher, entonces 1, de lo contrario 0) más si has address no es \"\", entonces 1, de lo contrario 0) más si has favorite color no es \"\", entonces 1, de lo contrario 0) más si has grade level no es \"\", entonces 1, de lo contrario 0) más si has role no es \"\", entonces 1, de lo contrario 0) más si is juggler unido con \"\" no es \"\", entonces 1, de lo contrario 0"
+        "plain": "(((((((((si is stated bandstand and in, entonces 1, de lo contrario 0 más si is stated building and in, entonces 1, de lo contrario 0) más si is stated person and in, entonces 1, de lo contrario 0) más si is stated school and in, entonces 1, de lo contrario 0) más si is stated student and in, entonces 1, de lo contrario 0) más si is stated teacher and in, entonces 1, de lo contrario 0) más si has address no es \"\", entonces 1, de lo contrario 0) más si has favorite color no es \"\", entonces 1, de lo contrario 0) más si has grade level no es \"\", entonces 1, de lo contrario 0) más si has role no es \"\", entonces 1, de lo contrario 0) más si is juggler unido con \"\" no es \"\", entonces 1, de lo contrario 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -28670,21 +31214,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si label est \"\", alors individual ID, sinon label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : bandstand class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le bandstand class is in du reasoning lié"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un bandstand seulement si l'individual est considéré comme un stated bandstand.",
+        "rule": "Un individual est considéré comme un bandstand si tout ce qui suit est vrai : l'indicateur « bandstand class is in » est activé et l'indicateur « stated bandstand » est activé.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Si is stated bandstand, alors true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un bandstand si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « bandstand class is in » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated bandstand » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si bandstand class is in et is stated bandstand, alors true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -28778,13 +31372,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on et attends as object count est supérieur à 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : school class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le school class is in du reasoning lié"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un school si au moins une des conditions suivantes est vraie : l'indicateur « stated school » est activé ou l'indicateur « school by domain » est activé.",
+        "rule": "Un individual est considéré comme un school si tout ce qui suit est vrai : l'indicateur « school class is in » est activé et au moins une des conditions suivantes est vraie : l'indicateur « stated school » est activé ou l'indicateur « school by domain » est activé.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -28798,25 +31423,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual est considéré comme un school si au moins une des conditions suivantes est vraie :",
+          "headline": "Un individual est considéré comme un school si tout ce qui suit est vrai :",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « stated school » est activé"
+                  "text": "l'indicateur « school class is in » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicateur « school by domain » est activé"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « stated school » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « school by domain » est activé"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated school ou is school by domain, alors true()"
+        "plain": "Si school class is in et is stated school ou is school by domain, alors true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -28907,13 +31541,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on et attends as subject count est supérieur à 0, has grade level n'est pas \"\", ou has role n'est pas \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : student class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le student class is in du reasoning lié"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un student si au moins une des conditions suivantes est vraie : l'indicateur « stated student » est activé ou l'indicateur « student by domain » est activé.",
+        "rule": "Un individual est considéré comme un student si tout ce qui suit est vrai : l'indicateur « student class is in » est activé et au moins une des conditions suivantes est vraie : l'indicateur « stated student » est activé ou l'indicateur « student by domain » est activé.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -28927,25 +31592,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual est considéré comme un student si au moins une des conditions suivantes est vraie :",
+          "headline": "Un individual est considéré comme un student si tout ce qui suit est vrai :",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « stated student » est activé"
+                  "text": "l'indicateur « student class is in » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicateur « student by domain » est activé"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « stated student » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « student by domain » est activé"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated student ou is student by domain, alors true()"
+        "plain": "Si student class is in et is stated student ou is student by domain, alors true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -29004,13 +31678,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Décompte des attends links dont object est individual ID, attends holds est true(), et subject is student est true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : big school class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le big school class is in du reasoning lié"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un big school si tout ce qui suit est vrai : l'indicateur « school » est activé et le big school count est au moins le big school min size.",
+        "rule": "Un individual est considéré comme un big school si tout ce qui suit est vrai : l'indicateur « big school class is in » est activé et tout ce qui suit est vrai : l'indicateur « school » est activé et le big school count est au moins le big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -29037,17 +31742,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « school » est activé"
+                  "text": "l'indicateur « big school class is in » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "le big school count est au moins le big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « school » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "le big school count est au moins le big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is school et big school count est au moins big school min size, alors true()"
+        "plain": "Si big school class is in et is school et big school count est au moins big school min size, alors true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -29080,21 +31794,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Décompte des attends links dont subject est individual ID, attends holds est true(), et object is big school est true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : big school student class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le big school student class is in du reasoning lié"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un big school student si le big school student count est supérieur à 0.",
+        "rule": "Un individual est considéré comme un big school student si tout ce qui suit est vrai : l'indicateur « big school student class is in » est activé et le big school student count est supérieur à 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Si big school student count est supérieur à 0, alors true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un big school student si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « big school student class is in » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le big school student count est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si big school student class is in et big school student count est supérieur à 0, alors true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -29162,13 +31926,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on et is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : building class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le building class is in du reasoning lié"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Un individual est considéré comme building si au moins une des conditions suivantes est vraie : l'indicateur « stated building » est activé ou l'indicateur « building by subclass » est activé.",
+        "rule": "Un individual est considéré comme building si tout ce qui suit est vrai : l'indicateur « building class is in » est activé et au moins une des conditions suivantes est vraie : l'indicateur « stated building » est activé ou l'indicateur « building by subclass » est activé.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -29182,25 +31977,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual est considéré comme building si au moins une des conditions suivantes est vraie :",
+          "headline": "Un individual est considéré comme building si tout ce qui suit est vrai :",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « stated building » est activé"
+                  "text": "l'indicateur « building class is in » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicateur « building by subclass » est activé"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « stated building » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « building by subclass » est activé"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated building ou is building by subclass, alors true()"
+        "plain": "Si building class is in et is stated building ou is building by subclass, alors true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -29228,13 +32032,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Décompte des attends links dont object est individual ID et attends holds est true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : empty building class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le empty building class is in du reasoning lié"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Un individual est considéré comme empty building si tout ce qui suit est vrai : l'indicateur « building » est activé et l'empty building count est 0.",
+        "rule": "Un individual est considéré comme empty building si tout ce qui suit est vrai : l'indicateur « empty building class is in » est activé et tout ce qui suit est vrai : l'indicateur « building » est activé et l'empty building count est 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -29256,17 +32091,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « building » est activé"
+                  "text": "l'indicateur « empty building class is in » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'empty building count est 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « building » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'empty building count est 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is building et empty building count est égal à 0, alors true()"
+        "plain": "Si empty building class is in et is building et empty building count est égal à 0, alors true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -29511,13 +32355,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on et is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : person class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le person class is in du reasoning lié"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un person si au moins une des conditions suivantes est vraie : l'indicateur « stated person » est activé; l'indicateur « person by domain » est activé; ou l'indicateur « person by subclass » est activé.",
+        "rule": "Un individual est considéré comme un person si tout ce qui suit est vrai : l'indicateur « person class is in » est activé et au moins une des conditions suivantes est vraie : l'indicateur « stated person » est activé; l'indicateur « person by domain » est activé; ou l'indicateur « person by subclass » est activé.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -29536,45 +32411,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual est considéré comme un person si au moins une des conditions suivantes est vraie :",
+          "headline": "Un individual est considéré comme un person si tout ce qui suit est vrai :",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicateur « stated person » est activé"
+                  "text": "l'indicateur « person class is in » est activé"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicateur « person by domain » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « person by subclass » est activé"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « stated person » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « person by domain » est activé"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicateur « person by subclass » est activé"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Si is stated person, is person by domain, ou is person by subclass, alors true()"
+        "plain": "Si person class is in et is stated person, is person by domain, ou is person by subclass, alors true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual : teacher class is in est vrai lorsque le reasoning lié est in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le teacher class is in du reasoning lié"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un teacher seulement si l'individual est considéré comme un stated teacher.",
+        "rule": "Un individual est considéré comme un teacher si tout ce qui suit est vrai : l'indicateur « teacher class is in » est activé et l'indicateur « stated teacher » est activé.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Si is stated teacher, alors true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un teacher si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « teacher class is in » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated teacher » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si teacher class is in et is stated teacher, alors true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -29816,6 +32750,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si is teacher et non is stated teacher, alors true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un stated bandstand and in si tout ce qui suit est vrai : l'indicateur « stated bandstand » est activé et l'indicateur « bandstand class is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un stated bandstand and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated bandstand » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « bandstand class is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand et bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un stated building and in si tout ce qui suit est vrai : l'indicateur « stated building » est activé et l'indicateur « building class is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un stated building and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated building » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « building class is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building et building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un stated person and in si tout ce qui suit est vrai : l'indicateur « stated person » est activé et l'indicateur « person class is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un stated person and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated person » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « person class is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person et person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un stated school and in si tout ce qui suit est vrai : l'indicateur « stated school » est activé et l'indicateur « school class is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un stated school and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated school » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « school class is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school et school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un stated student and in si tout ce qui suit est vrai : l'indicateur « stated student » est activé et l'indicateur « student class is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un stated student and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated student » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « student class is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student et student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Un individual est considéré comme un stated teacher and in si tout ce qui suit est vrai : l'indicateur « stated teacher » est activé et l'indicateur « teacher class is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual est considéré comme un stated teacher and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated teacher » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « teacher class is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher et teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -29876,38 +33050,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Un individual : stated count est calculé comme le nombre des conditions suivantes qui sont remplies : l'indicateur « stated bandstand » est activé; l'indicateur « stated building » est activé; l'indicateur « stated person » est activé; l'indicateur « stated school » est activé; l'indicateur « stated student » est activé; l'indicateur « stated teacher » est activé; l'has address a une valeur; l'has favorite color a une valeur; l'has grade level a une valeur; l'has role a une valeur; et l'is juggler, suivi de une chaîne vide a une valeur.",
+        "rule": "Un individual : stated count est calculé comme le nombre des conditions suivantes qui sont remplies : l'indicateur « stated bandstand and in » est activé; l'indicateur « stated building and in » est activé; l'indicateur « stated person and in » est activé; l'indicateur « stated school and in » est activé; l'indicateur « stated student and in » est activé; l'indicateur « stated teacher and in » est activé; l'has address a une valeur; l'has favorite color a une valeur; l'has grade level a une valeur; l'has role a une valeur; et l'is juggler, suivi de une chaîne vide a une valeur.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -29936,7 +33110,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((si is stated bandstand, alors 1, sinon 0 plus si is stated building, alors 1, sinon 0) plus si is stated person, alors 1, sinon 0) plus si is stated school, alors 1, sinon 0) plus si is stated student, alors 1, sinon 0) plus si is stated teacher, alors 1, sinon 0) plus si has address n'est pas \"\", alors 1, sinon 0) plus si has favorite color n'est pas \"\", alors 1, sinon 0) plus si has grade level n'est pas \"\", alors 1, sinon 0) plus si has role n'est pas \"\", alors 1, sinon 0) plus si is juggler joint à \"\" n'est pas \"\", alors 1, sinon 0"
+        "plain": "(((((((((si is stated bandstand and in, alors 1, sinon 0 plus si is stated building and in, alors 1, sinon 0) plus si is stated person and in, alors 1, sinon 0) plus si is stated school and in, alors 1, sinon 0) plus si is stated student and in, alors 1, sinon 0) plus si is stated teacher and in, alors 1, sinon 0) plus si has address n'est pas \"\", alors 1, sinon 0) plus si has favorite color n'est pas \"\", alors 1, sinon 0) plus si has grade level n'est pas \"\", alors 1, sinon 0) plus si has role n'est pas \"\", alors 1, sinon 0) plus si is juggler joint à \"\" n'est pas \"\", alors 1, sinon 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -35664,21 +38838,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि label \"\" है, तो individual ID, अन्यथा label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “bandstand class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का bandstand class is in"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "individual “bandstand” माना जाता है, केवल तभी जब individual “stated bandstand” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “bandstand class is in” ध्वज लगा हुआ है और “stated bandstand” ध्वज लगा हुआ है, तो individual “bandstand” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "यदि is stated bandstand, तो true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “bandstand” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“bandstand class is in” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated bandstand” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि bandstand class is in और is stated bandstand, तो true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -35772,13 +38996,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on और attends as object count 0 से अधिक है"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “school class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का school class is in"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “stated school” ध्वज लगा हुआ है या “school by domain” ध्वज लगा हुआ है, तो individual “school” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “school class is in” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “stated school” ध्वज लगा हुआ है या “school by domain” ध्वज लगा हुआ है, तो individual “school” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -35792,25 +39047,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "individual “school” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "headline": "individual “school” माना जाता है, यदि निम्नलिखित सभी सही हों:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated school” ध्वज लगा हुआ है"
+                  "text": "“school class is in” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“school by domain” ध्वज लगा हुआ है"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated school” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“school by domain” ध्वज लगा हुआ है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "यदि is stated school या is school by domain, तो true()"
+        "plain": "यदि school class is in और is stated school या is school by domain, तो true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -35901,13 +39165,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on और attends as subject count 0 से अधिक है, has grade level \"\" नहीं है या has role \"\" नहीं है"
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “student class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का student class is in"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “stated student” ध्वज लगा हुआ है या “student by domain” ध्वज लगा हुआ है, तो individual “student” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “student class is in” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “stated student” ध्वज लगा हुआ है या “student by domain” ध्वज लगा हुआ है, तो individual “student” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -35921,25 +39216,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "individual “student” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "headline": "individual “student” माना जाता है, यदि निम्नलिखित सभी सही हों:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated student” ध्वज लगा हुआ है"
+                  "text": "“student class is in” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“student by domain” ध्वज लगा हुआ है"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated student” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“student by domain” ध्वज लगा हुआ है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "यदि is stated student या is student by domain, तो true()"
+        "plain": "यदि student class is in और is stated student या is student by domain, तो true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -35998,13 +39302,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "उन “attends links” की संख्या, जिनका object individual ID है, attends holds true() है और subject is student true() है"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “big school class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का big school class is in"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और big school count कम से कम big school min size है, तो individual “big school” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “big school class is in” ध्वज लगा हुआ है और निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और big school count कम से कम big school min size है, तो individual “big school” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -36031,17 +39366,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“school” ध्वज लगा हुआ है"
+                  "text": "“big school class is in” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "big school count कम से कम big school min size है"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“school” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "big school count कम से कम big school min size है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "यदि is school और big school count कम से कम big school min size है, तो true()"
+        "plain": "यदि big school class is in और is school और big school count कम से कम big school min size है, तो true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -36074,21 +39418,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "उन “attends links” की संख्या, जिनका subject individual ID है, attends holds true() है और object is big school true() है"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “big school student class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का big school student class is in"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "यदि big school student count 0 से अधिक है, तो individual “big school student” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “big school student class is in” ध्वज लगा हुआ है और big school student count 0 से अधिक है, तो individual “big school student” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "यदि big school student count 0 से अधिक है, तो true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “big school student” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“big school student class is in” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "big school student count 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि big school student class is in और big school student count 0 से अधिक है, तो true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -36156,13 +39550,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on और is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “building class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का building class is in"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “stated building” ध्वज लगा हुआ है या “building by subclass” ध्वज लगा हुआ है, तो individual “building” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “building class is in” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “stated building” ध्वज लगा हुआ है या “building by subclass” ध्वज लगा हुआ है, तो individual “building” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -36176,25 +39601,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "individual “building” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "headline": "individual “building” माना जाता है, यदि निम्नलिखित सभी सही हों:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated building” ध्वज लगा हुआ है"
+                  "text": "“building class is in” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“building by subclass” ध्वज लगा हुआ है"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated building” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“building by subclass” ध्वज लगा हुआ है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "यदि is stated building या is building by subclass, तो true()"
+        "plain": "यदि building class is in और is stated building या is building by subclass, तो true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -36222,13 +39656,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "उन “attends links” की संख्या, जिनका object individual ID है और attends holds true() है"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “empty building class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का empty building class is in"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और empty building count 0 है, तो individual “empty building” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “empty building class is in” ध्वज लगा हुआ है और निम्नलिखित सभी सही हैं: “building” ध्वज लगा हुआ है और empty building count 0 है, तो individual “empty building” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -36250,17 +39715,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“building” ध्वज लगा हुआ है"
+                  "text": "“empty building class is in” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "empty building count 0 है"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“building” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "empty building count 0 है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "यदि is building और empty building count 0 के बराबर है, तो true()"
+        "plain": "यदि empty building class is in और is building और empty building count 0 के बराबर है, तो true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -36505,13 +39979,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on और is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “person class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का person class is in"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “stated person” ध्वज लगा हुआ है, “person by domain” ध्वज लगा हुआ है या “person by subclass” ध्वज लगा हुआ है, तो individual “person” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “person class is in” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “stated person” ध्वज लगा हुआ है, “person by domain” ध्वज लगा हुआ है या “person by subclass” ध्वज लगा हुआ है, तो individual “person” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -36530,45 +40035,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "individual “person” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "headline": "individual “person” माना जाता है, यदि निम्नलिखित सभी सही हों:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated person” ध्वज लगा हुआ है"
+                  "text": "“person class is in” ध्वज लगा हुआ है"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“person by domain” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“person by subclass” ध्वज लगा हुआ है"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated person” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“person by domain” ध्वज लगा हुआ है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“person by subclass” ध्वज लगा हुआ है"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "यदि is stated person, is person by domain या is person by subclass, तो true()"
+        "plain": "यदि person class is in और is stated person, is person by domain या is person by subclass, तो true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "individual का “teacher class is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का teacher class is in"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "individual “teacher” माना जाता है, केवल तभी जब individual “stated teacher” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “teacher class is in” ध्वज लगा हुआ है और “stated teacher” ध्वज लगा हुआ है, तो individual “teacher” माना जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "यदि is stated teacher, तो true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “teacher” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“teacher class is in” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated teacher” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि teacher class is in और is stated teacher, तो true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -36810,6 +40374,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि is teacher और is stated teacher नहीं, तो true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated bandstand” ध्वज लगा हुआ है और “bandstand class is in” ध्वज लगा हुआ है, तो individual “stated bandstand and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “stated bandstand and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated bandstand” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“bandstand class is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand और bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated building” ध्वज लगा हुआ है और “building class is in” ध्वज लगा हुआ है, तो individual “stated building and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “stated building and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated building” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“building class is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building और building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated person” ध्वज लगा हुआ है और “person class is in” ध्वज लगा हुआ है, तो individual “stated person and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “stated person and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated person” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“person class is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person और person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated school” ध्वज लगा हुआ है और “school class is in” ध्वज लगा हुआ है, तो individual “stated school and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “stated school and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated school” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“school class is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school और school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated student” ध्वज लगा हुआ है और “student class is in” ध्वज लगा हुआ है, तो individual “stated student and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “stated student and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated student” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“student class is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student और student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated teacher” ध्वज लगा हुआ है और “teacher class is in” ध्वज लगा हुआ है, तो individual “stated teacher and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "individual “stated teacher and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated teacher” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“teacher class is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher और teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -36870,38 +40674,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "individual का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand” ध्वज लगा हुआ है, “stated building” ध्वज लगा हुआ है, “stated person” ध्वज लगा हुआ है, “stated school” ध्वज लगा हुआ है, “stated student” ध्वज लगा हुआ है, “stated teacher” ध्वज लगा हुआ है, has address में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है।",
+        "rule": "individual का “stated count” निम्नलिखित में से सही सिद्ध होने वालों की संख्या: “stated bandstand and in” ध्वज लगा हुआ है, “stated building and in” ध्वज लगा हुआ है, “stated person and in” ध्वज लगा हुआ है, “stated school and in” ध्वज लगा हुआ है, “stated student and in” ध्वज लगा हुआ है, “stated teacher and in” ध्वज लगा हुआ है, has address में कोई मान है, has favorite color में कोई मान है, has grade level में कोई मान है, has role में कोई मान है और is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है के रूप में गणना किया जाता है।",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -36930,7 +40734,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((यदि is stated bandstand, तो 1, अन्यथा 0 जोड़ यदि is stated building, तो 1, अन्यथा 0) जोड़ यदि is stated person, तो 1, अन्यथा 0) जोड़ यदि is stated school, तो 1, अन्यथा 0) जोड़ यदि is stated student, तो 1, अन्यथा 0) जोड़ यदि is stated teacher, तो 1, अन्यथा 0) जोड़ यदि has address \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has favorite color \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has grade level \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has role \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि is juggler से जुड़ा हुआ \"\" \"\" नहीं है, तो 1, अन्यथा 0"
+        "plain": "(((((((((यदि is stated bandstand and in, तो 1, अन्यथा 0 जोड़ यदि is stated building and in, तो 1, अन्यथा 0) जोड़ यदि is stated person and in, तो 1, अन्यथा 0) जोड़ यदि is stated school and in, तो 1, अन्यथा 0) जोड़ यदि is stated student and in, तो 1, अन्यथा 0) जोड़ यदि is stated teacher and in, तो 1, अन्यथा 0) जोड़ यदि has address \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has favorite color \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has grade level \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि has role \"\" नहीं है, तो 1, अन्यथा 0) जोड़ यदि is juggler से जुड़ा हुआ \"\" \"\" नहीं है, तो 1, अन्यथा 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -42658,21 +46462,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika label adalah \"\" maka individual ID, selain itu label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, bandstand class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bandstand class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “bandstand” hanya jika individual tersebut dianggap “stated bandstand”.",
+        "rule": "Setiap individual dianggap “bandstand” jika semua kondisi berikut terpenuhi: penanda “bandstand class is in” aktif dan penanda “stated bandstand” aktif.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Jika is stated bandstand maka true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “bandstand” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “bandstand class is in” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated bandstand” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika bandstand class is in dan is stated bandstand maka true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -42766,13 +46620,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on dan attends as object count lebih dari 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, school class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "School class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “school” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated school” aktif atau penanda “school by domain” aktif.",
+        "rule": "Setiap individual dianggap “school” jika semua kondisi berikut terpenuhi: penanda “school class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated school” aktif atau penanda “school by domain” aktif.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -42786,25 +46671,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Setiap individual dianggap “school” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "headline": "Setiap individual dianggap “school” jika semua kondisi berikut terpenuhi:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “stated school” aktif"
+                  "text": "penanda “school class is in” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "penanda “school by domain” aktif"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “stated school” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “school by domain” aktif"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Jika is stated school atau is school by domain maka true()"
+        "plain": "Jika school class is in dan is stated school atau is school by domain maka true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -42895,13 +46789,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on dan attends as subject count lebih dari 0, has grade level tidak sama dengan \"\", atau has role tidak sama dengan \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, student class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Student class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “student” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated student” aktif atau penanda “student by domain” aktif.",
+        "rule": "Setiap individual dianggap “student” jika semua kondisi berikut terpenuhi: penanda “student class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated student” aktif atau penanda “student by domain” aktif.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -42915,25 +46840,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Setiap individual dianggap “student” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "headline": "Setiap individual dianggap “student” jika semua kondisi berikut terpenuhi:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “stated student” aktif"
+                  "text": "penanda “student class is in” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "penanda “student by domain” aktif"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “stated student” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “student by domain” aktif"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Jika is stated student atau is student by domain maka true()"
+        "plain": "Jika student class is in dan is stated student atau is student by domain maka true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -42992,13 +46926,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jumlah attends links dengan syarat object adalah individual ID, attends holds adalah true(), dan subject is student adalah true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, big school class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Big school class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “big school” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan big school count tidak kurang dari big school min size.",
+        "rule": "Setiap individual dianggap “big school” jika semua kondisi berikut terpenuhi: penanda “big school class is in” aktif dan semua kondisi berikut terpenuhi: penanda “school” aktif dan big school count tidak kurang dari big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -43025,17 +46990,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “school” aktif"
+                  "text": "penanda “big school class is in” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "big school count tidak kurang dari big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “school” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "big school count tidak kurang dari big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Jika is school dan big school count tidak kurang dari big school min size maka true()"
+        "plain": "Jika big school class is in dan is school dan big school count tidak kurang dari big school min size maka true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -43068,21 +47042,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jumlah attends links dengan syarat subject adalah individual ID, attends holds adalah true(), dan object is big school adalah true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, big school student class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Big school student class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “big school student” jika big school student count lebih dari 0.",
+        "rule": "Setiap individual dianggap “big school student” jika semua kondisi berikut terpenuhi: penanda “big school student class is in” aktif dan big school student count lebih dari 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Jika big school student count lebih dari 0 maka true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “big school student” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “big school student class is in” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "big school student count lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika big school student class is in dan big school student count lebih dari 0 maka true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -43150,13 +47174,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on dan is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, building class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Building class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “building” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated building” aktif atau penanda “building by subclass” aktif.",
+        "rule": "Setiap individual dianggap “building” jika semua kondisi berikut terpenuhi: penanda “building class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated building” aktif atau penanda “building by subclass” aktif.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -43170,25 +47225,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Setiap individual dianggap “building” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "headline": "Setiap individual dianggap “building” jika semua kondisi berikut terpenuhi:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “stated building” aktif"
+                  "text": "penanda “building class is in” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "penanda “building by subclass” aktif"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “stated building” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “building by subclass” aktif"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Jika is stated building atau is building by subclass maka true()"
+        "plain": "Jika building class is in dan is stated building atau is building by subclass maka true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -43216,13 +47280,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jumlah attends links dengan syarat object adalah individual ID dan attends holds adalah true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, empty building class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Empty building class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0.",
+        "rule": "Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “empty building class is in” aktif dan semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -43244,17 +47339,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “building” aktif"
+                  "text": "penanda “empty building class is in” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "empty building count adalah 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “building” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "empty building count adalah 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Jika is building dan empty building count sama dengan 0 maka true()"
+        "plain": "Jika empty building class is in dan is building dan empty building count sama dengan 0 maka true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -43499,13 +47603,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on dan is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, person class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Person class is in dari reasoning yang tertaut"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “person” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated person” aktif, penanda “person by domain” aktif, atau penanda “person by subclass” aktif.",
+        "rule": "Setiap individual dianggap “person” jika semua kondisi berikut terpenuhi: penanda “person class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated person” aktif, penanda “person by domain” aktif, atau penanda “person by subclass” aktif.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -43524,45 +47659,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Setiap individual dianggap “person” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "headline": "Setiap individual dianggap “person” jika semua kondisi berikut terpenuhi:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "penanda “stated person” aktif"
+                  "text": "penanda “person class is in” aktif"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "penanda “person by domain” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “person by subclass” aktif"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “stated person” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “person by domain” aktif"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "penanda “person by subclass” aktif"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Jika is stated person, is person by domain, atau is person by subclass maka true()"
+        "plain": "Jika person class is in dan is stated person, is person by domain, atau is person by subclass maka true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap individual, teacher class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Teacher class is in dari reasoning yang tertaut"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “teacher” hanya jika individual tersebut dianggap “stated teacher”.",
+        "rule": "Setiap individual dianggap “teacher” jika semua kondisi berikut terpenuhi: penanda “teacher class is in” aktif dan penanda “stated teacher” aktif.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Jika is stated teacher maka true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “teacher” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “teacher class is in” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated teacher” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika teacher class is in dan is stated teacher maka true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -43804,6 +47998,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika is teacher dan tidak benar bahwa is stated teacher maka true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “stated bandstand and in” jika semua kondisi berikut terpenuhi: penanda “stated bandstand” aktif dan penanda “bandstand class is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “stated bandstand and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated bandstand” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “bandstand class is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand dan bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “stated building and in” jika semua kondisi berikut terpenuhi: penanda “stated building” aktif dan penanda “building class is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “stated building and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated building” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “building class is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building dan building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “stated person and in” jika semua kondisi berikut terpenuhi: penanda “stated person” aktif dan penanda “person class is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “stated person and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated person” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “person class is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person dan person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “stated school and in” jika semua kondisi berikut terpenuhi: penanda “stated school” aktif dan penanda “school class is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “stated school and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated school” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “school class is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school dan school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “stated student and in” jika semua kondisi berikut terpenuhi: penanda “stated student” aktif dan penanda “student class is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “stated student and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated student” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “student class is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student dan student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Setiap individual dianggap “stated teacher and in” jika semua kondisi berikut terpenuhi: penanda “stated teacher” aktif dan penanda “teacher class is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap individual dianggap “stated teacher and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated teacher” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “teacher class is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher dan teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -43864,38 +48298,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand” aktif; penanda “stated building” aktif; penanda “stated person” aktif; penanda “stated school” aktif; penanda “stated student” aktif; penanda “stated teacher” aktif; has address memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai.",
+        "rule": "Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand and in” aktif; penanda “stated building and in” aktif; penanda “stated person and in” aktif; penanda “stated school and in” aktif; penanda “stated student and in” aktif; penanda “stated teacher and in” aktif; has address memiliki nilai; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; dan is juggler, diikuti teks kosong memiliki nilai.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -43924,7 +48358,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((jika is stated bandstand maka 1, selain itu 0 ditambah jika is stated building maka 1, selain itu 0) ditambah jika is stated person maka 1, selain itu 0) ditambah jika is stated school maka 1, selain itu 0) ditambah jika is stated student maka 1, selain itu 0) ditambah jika is stated teacher maka 1, selain itu 0) ditambah jika has address tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has favorite color tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has grade level tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has role tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika is juggler digabung dengan \"\" tidak sama dengan \"\" maka 1, selain itu 0"
+        "plain": "(((((((((jika is stated bandstand and in maka 1, selain itu 0 ditambah jika is stated building and in maka 1, selain itu 0) ditambah jika is stated person and in maka 1, selain itu 0) ditambah jika is stated school and in maka 1, selain itu 0) ditambah jika is stated student and in maka 1, selain itu 0) ditambah jika is stated teacher and in maka 1, selain itu 0) ditambah jika has address tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has favorite color tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has grade level tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika has role tidak sama dengan \"\" maka 1, selain itu 0) ditambah jika is juggler digabung dengan \"\" tidak sama dengan \"\" maka 1, selain itu 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -49652,21 +54086,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se label è \"\", allora individual ID, altrimenti label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: bandstand class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il bandstand class is in del reasoning collegato"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Un individual è considerato un bandstand solo se l'individual è considerato un stated bandstand.",
+        "rule": "Un individual è considerato un bandstand se vale tutto quanto segue: l'indicatore “bandstand class is in” è attivo e l'indicatore “stated bandstand” è attivo.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Se is stated bandstand, allora true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un bandstand se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “bandstand class is in” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated bandstand” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se bandstand class is in e is stated bandstand, allora true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -49760,13 +54244,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on e attends as object count è maggiore di 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: school class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il school class is in del reasoning collegato"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Un individual è considerato un school se vale almeno una delle seguenti: l'indicatore “stated school” è attivo o l'indicatore “school by domain” è attivo.",
+        "rule": "Un individual è considerato un school se vale tutto quanto segue: l'indicatore “school class is in” è attivo e vale almeno una delle seguenti: l'indicatore “stated school” è attivo o l'indicatore “school by domain” è attivo.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -49780,25 +54295,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual è considerato un school se vale almeno una delle seguenti:",
+          "headline": "Un individual è considerato un school se vale tutto quanto segue:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “stated school” è attivo"
+                  "text": "l'indicatore “school class is in” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicatore “school by domain” è attivo"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “stated school” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “school by domain” è attivo"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated school o is school by domain, allora true()"
+        "plain": "Se school class is in e is stated school o is school by domain, allora true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -49889,13 +54413,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on e attends as subject count è maggiore di 0, has grade level non è \"\", o has role non è \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: student class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il student class is in del reasoning collegato"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Un individual è considerato un student se vale almeno una delle seguenti: l'indicatore “stated student” è attivo o l'indicatore “student by domain” è attivo.",
+        "rule": "Un individual è considerato un student se vale tutto quanto segue: l'indicatore “student class is in” è attivo e vale almeno una delle seguenti: l'indicatore “stated student” è attivo o l'indicatore “student by domain” è attivo.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -49909,25 +54464,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual è considerato un student se vale almeno una delle seguenti:",
+          "headline": "Un individual è considerato un student se vale tutto quanto segue:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “stated student” è attivo"
+                  "text": "l'indicatore “student class is in” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicatore “student by domain” è attivo"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “stated student” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “student by domain” è attivo"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated student o is student by domain, allora true()"
+        "plain": "Se student class is in e is stated student o is student by domain, allora true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -49986,13 +54550,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Conteggio dei attends links il cui object è individual ID, attends holds è true(), e subject is student è true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: big school class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il big school class is in del reasoning collegato"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Un individual è considerato un big school se vale tutto quanto segue: l'indicatore “school” è attivo e il big school count è almeno il big school min size.",
+        "rule": "Un individual è considerato un big school se vale tutto quanto segue: l'indicatore “big school class is in” è attivo e vale tutto quanto segue: l'indicatore “school” è attivo e il big school count è almeno il big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -50019,17 +54614,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “school” è attivo"
+                  "text": "l'indicatore “big school class is in” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "il big school count è almeno il big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “school” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "il big school count è almeno il big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is school e big school count è almeno big school min size, allora true()"
+        "plain": "Se big school class is in e is school e big school count è almeno big school min size, allora true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -50062,21 +54666,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Conteggio dei attends links il cui subject è individual ID, attends holds è true(), e object is big school è true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: big school student class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il big school student class is in del reasoning collegato"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Un individual è considerato un big school student se il big school student count è maggiore di 0.",
+        "rule": "Un individual è considerato un big school student se vale tutto quanto segue: l'indicatore “big school student class is in” è attivo e il big school student count è maggiore di 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Se big school student count è maggiore di 0, allora true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un big school student se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “big school student class is in” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il big school student count è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se big school student class is in e big school student count è maggiore di 0, allora true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -50144,13 +54798,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on e is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: building class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il building class is in del reasoning collegato"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Un individual è considerato building se vale almeno una delle seguenti: l'indicatore “stated building” è attivo o l'indicatore “building by subclass” è attivo.",
+        "rule": "Un individual è considerato building se vale tutto quanto segue: l'indicatore “building class is in” è attivo e vale almeno una delle seguenti: l'indicatore “stated building” è attivo o l'indicatore “building by subclass” è attivo.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -50164,25 +54849,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual è considerato building se vale almeno una delle seguenti:",
+          "headline": "Un individual è considerato building se vale tutto quanto segue:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “stated building” è attivo"
+                  "text": "l'indicatore “building class is in” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicatore “building by subclass” è attivo"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “stated building” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “building by subclass” è attivo"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated building o is building by subclass, allora true()"
+        "plain": "Se building class is in e is stated building o is building by subclass, allora true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -50210,13 +54904,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Conteggio dei attends links il cui object è individual ID e attends holds è true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: empty building class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il empty building class is in del reasoning collegato"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Un individual è considerato empty building se vale tutto quanto segue: l'indicatore “building” è attivo e l'empty building count è 0.",
+        "rule": "Un individual è considerato empty building se vale tutto quanto segue: l'indicatore “empty building class is in” è attivo e vale tutto quanto segue: l'indicatore “building” è attivo e l'empty building count è 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -50238,17 +54963,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “building” è attivo"
+                  "text": "l'indicatore “empty building class is in” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'empty building count è 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “building” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'empty building count è 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is building e empty building count è uguale a 0, allora true()"
+        "plain": "Se empty building class is in e is building e empty building count è uguale a 0, allora true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -50493,13 +55227,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on e is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: person class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il person class is in del reasoning collegato"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Un individual è considerato un person se vale almeno una delle seguenti: l'indicatore “stated person” è attivo; l'indicatore “person by domain” è attivo; o l'indicatore “person by subclass” è attivo.",
+        "rule": "Un individual è considerato un person se vale tutto quanto segue: l'indicatore “person class is in” è attivo e vale almeno una delle seguenti: l'indicatore “stated person” è attivo; l'indicatore “person by domain” è attivo; o l'indicatore “person by subclass” è attivo.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -50518,45 +55283,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Un individual è considerato un person se vale almeno una delle seguenti:",
+          "headline": "Un individual è considerato un person se vale tutto quanto segue:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "l'indicatore “stated person” è attivo"
+                  "text": "l'indicatore “person class is in” è attivo"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "l'indicatore “person by domain” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “person by subclass” è attivo"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “stated person” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “person by domain” è attivo"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'indicatore “person by subclass” è attivo"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated person, is person by domain, o is person by subclass, allora true()"
+        "plain": "Se person class is in e is stated person, is person by domain, o is person by subclass, allora true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Un individual: teacher class is in è vero quando il reasoning collegato è in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il teacher class is in del reasoning collegato"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Un individual è considerato un teacher solo se l'individual è considerato un stated teacher.",
+        "rule": "Un individual è considerato un teacher se vale tutto quanto segue: l'indicatore “teacher class is in” è attivo e l'indicatore “stated teacher” è attivo.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Se is stated teacher, allora true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un teacher se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “teacher class is in” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated teacher” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se teacher class is in e is stated teacher, allora true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -50798,6 +55622,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is teacher e non is stated teacher, allora true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Un individual è considerato un stated bandstand and in se vale tutto quanto segue: l'indicatore “stated bandstand” è attivo e l'indicatore “bandstand class is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un stated bandstand and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated bandstand” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “bandstand class is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand e bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Un individual è considerato un stated building and in se vale tutto quanto segue: l'indicatore “stated building” è attivo e l'indicatore “building class is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un stated building and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated building” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “building class is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building e building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Un individual è considerato un stated person and in se vale tutto quanto segue: l'indicatore “stated person” è attivo e l'indicatore “person class is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un stated person and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated person” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “person class is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person e person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Un individual è considerato un stated school and in se vale tutto quanto segue: l'indicatore “stated school” è attivo e l'indicatore “school class is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un stated school and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated school” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “school class is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school e school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Un individual è considerato un stated student and in se vale tutto quanto segue: l'indicatore “stated student” è attivo e l'indicatore “student class is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un stated student and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated student” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “student class is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student e student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Un individual è considerato un stated teacher and in se vale tutto quanto segue: l'indicatore “stated teacher” è attivo e l'indicatore “teacher class is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un individual è considerato un stated teacher and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated teacher” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “teacher class is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher e teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -50858,38 +55922,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Un individual: stated count è calcolato come il numero delle seguenti condizioni soddisfatte: l'indicatore “stated bandstand” è attivo; l'indicatore “stated building” è attivo; l'indicatore “stated person” è attivo; l'indicatore “stated school” è attivo; l'indicatore “stated student” è attivo; l'indicatore “stated teacher” è attivo; il has address ha un valore; il has favorite color ha un valore; il has grade level ha un valore; il has role ha un valore; e l'is juggler, seguito da una stringa vuota ha un valore.",
+        "rule": "Un individual: stated count è calcolato come il numero delle seguenti condizioni soddisfatte: l'indicatore “stated bandstand and in” è attivo; l'indicatore “stated building and in” è attivo; l'indicatore “stated person and in” è attivo; l'indicatore “stated school and in” è attivo; l'indicatore “stated student and in” è attivo; l'indicatore “stated teacher and in” è attivo; il has address ha un valore; il has favorite color ha un valore; il has grade level ha un valore; il has role ha un valore; e l'is juggler, seguito da una stringa vuota ha un valore.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -50918,7 +55982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((se is stated bandstand, allora 1, altrimenti 0 più se is stated building, allora 1, altrimenti 0) più se is stated person, allora 1, altrimenti 0) più se is stated school, allora 1, altrimenti 0) più se is stated student, allora 1, altrimenti 0) più se is stated teacher, allora 1, altrimenti 0) più se has address non è \"\", allora 1, altrimenti 0) più se has favorite color non è \"\", allora 1, altrimenti 0) più se has grade level non è \"\", allora 1, altrimenti 0) più se has role non è \"\", allora 1, altrimenti 0) più se is juggler unito a \"\" non è \"\", allora 1, altrimenti 0"
+        "plain": "(((((((((se is stated bandstand and in, allora 1, altrimenti 0 più se is stated building and in, allora 1, altrimenti 0) più se is stated person and in, allora 1, altrimenti 0) più se is stated school and in, allora 1, altrimenti 0) più se is stated student and in, allora 1, altrimenti 0) più se is stated teacher and in, allora 1, altrimenti 0) più se has address non è \"\", allora 1, altrimenti 0) più se has favorite color non è \"\", allora 1, altrimenti 0) più se has grade level non è \"\", allora 1, altrimenti 0) più se has role non è \"\", allora 1, altrimenti 0) più se is juggler unito a \"\" non è \"\", allora 1, altrimenti 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -56646,21 +61710,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Label は \"\"なら individual ID、そうでなければ label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「bandstand class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の bandstand class is in"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "individualがは「Stated Bandstand」と見なされます場合に限り、individualは「Bandstand」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「bandstand class is in」が設定されているおよびフラグ「stated bandstand」が設定されている場合、individualは「Bandstand」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Is stated bandstandなら true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Bandstand」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「bandstand class is in」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated bandstand」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Bandstand class is inおよびis stated bandstandなら true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -56754,13 +61868,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is onおよびattends as object count が 0 より大きい"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「school class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の school class is in"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "次のいずれかが成り立つ: フラグ「stated school」が設定されているまたはフラグ「school by domain」が設定されている場合、individualは「School」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「school class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated school」が設定されているまたはフラグ「school by domain」が設定されている場合、individualは「School」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -56774,25 +61919,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "次のいずれかが成り立つ場合、individualは「School」と見なされます:",
+          "headline": "次のすべてが成り立つ場合、individualは「School」と見なされます:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「stated school」が設定されている"
+                  "text": "フラグ「school class is in」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "フラグ「school by domain」が設定されている"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「stated school」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「school by domain」が設定されている"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated schoolまたはis school by domainなら true()"
+        "plain": "School class is inおよびis stated schoolまたはis school by domainなら true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -56883,13 +62037,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is onおよびattends as subject count が 0 より大きい、has grade level が \"\" でない、またはhas role が \"\" でない"
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「student class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の student class is in"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "次のいずれかが成り立つ: フラグ「stated student」が設定されているまたはフラグ「student by domain」が設定されている場合、individualは「Student」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「student class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated student」が設定されているまたはフラグ「student by domain」が設定されている場合、individualは「Student」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -56903,25 +62088,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "次のいずれかが成り立つ場合、individualは「Student」と見なされます:",
+          "headline": "次のすべてが成り立つ場合、individualは「Student」と見なされます:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「stated student」が設定されている"
+                  "text": "フラグ「student class is in」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "フラグ「student by domain」が設定されている"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「stated student」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「student by domain」が設定されている"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated studentまたはis student by domainなら true()"
+        "plain": "Student class is inおよびis stated studentまたはis student by domainなら true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -56980,13 +62174,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Object が individual ID、attends holds が true()、およびsubject is student が true() である「attends links」の件数"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「big school class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の big school class is in"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「school」が設定されているおよびbig school count が big school min size 以上である場合、individualは「Big School」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「big school class is in」が設定されているおよび次のすべてが成り立つ: フラグ「school」が設定されているおよびbig school count が big school min size 以上である場合、individualは「Big School」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -57013,17 +62238,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「school」が設定されている"
+                  "text": "フラグ「big school class is in」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "big school count が big school min size 以上である"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「school」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "big school count が big school min size 以上である"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is schoolおよびbig school count が big school min size 以上なら true()"
+        "plain": "Big school class is inおよびis schoolおよびbig school count が big school min size 以上なら true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -57056,21 +62290,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject が individual ID、attends holds が true()、およびobject is big school が true() である「attends links」の件数"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「big school student class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の big school student class is in"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "big school student count が 0 より大きい場合、individualは「Big School Student」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「big school student class is in」が設定されているおよびbig school student count が 0 より大きい場合、individualは「Big School Student」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Big school student count が 0 より大きいなら true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Big School Student」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「big school student class is in」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "big school student count が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Big school student class is inおよびbig school student count が 0 より大きいなら true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -57138,13 +62422,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is onおよびis school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「building class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の building class is in"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "次のいずれかが成り立つ: フラグ「stated building」が設定されているまたはフラグ「building by subclass」が設定されている場合、individualは「Building」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「building class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated building」が設定されているまたはフラグ「building by subclass」が設定されている場合、individualは「Building」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -57158,25 +62473,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "次のいずれかが成り立つ場合、individualは「Building」と見なされます:",
+          "headline": "次のすべてが成り立つ場合、individualは「Building」と見なされます:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「stated building」が設定されている"
+                  "text": "フラグ「building class is in」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "フラグ「building by subclass」が設定されている"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「stated building」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「building by subclass」が設定されている"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated buildingまたはis building by subclassなら true()"
+        "plain": "Building class is inおよびis stated buildingまたはis building by subclassなら true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -57204,13 +62528,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Object が individual IDおよびattends holds が true() である「attends links」の件数"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「empty building class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の empty building class is in"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「building」が設定されているおよびempty building count が 0 である場合、individualは「Empty Building」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「empty building class is in」が設定されているおよび次のすべてが成り立つ: フラグ「building」が設定されているおよびempty building count が 0 である場合、individualは「Empty Building」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -57232,17 +62587,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「building」が設定されている"
+                  "text": "フラグ「empty building class is in」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "empty building count が 0 である"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「building」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "empty building count が 0 である"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is buildingおよびempty building count が 0 と等しいなら true()"
+        "plain": "Empty building class is inおよびis buildingおよびempty building count が 0 と等しいなら true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -57487,13 +62851,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is onおよびis student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「person class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の person class is in"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されている場合、individualは「Person」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「person class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated person」が設定されている、フラグ「person by domain」が設定されている、またはフラグ「person by subclass」が設定されている場合、individualは「Person」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -57512,45 +62907,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "次のいずれかが成り立つ場合、individualは「Person」と見なされます:",
+          "headline": "次のすべてが成り立つ場合、individualは「Person」と見なされます:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "フラグ「stated person」が設定されている"
+                  "text": "フラグ「person class is in」が設定されている"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "フラグ「person by domain」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「person by subclass」が設定されている"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「stated person」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「person by domain」が設定されている"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "フラグ「person by subclass」が設定されている"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated person、is person by domain、またはis person by subclassなら true()"
+        "plain": "Person class is inおよびis stated person、is person by domain、またはis person by subclassなら true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "individualの「teacher class is in」は、リンクされた「reasoning」が「In」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の teacher class is in"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "individualがは「Stated Teacher」と見なされます場合に限り、individualは「Teacher」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「teacher class is in」が設定されているおよびフラグ「stated teacher」が設定されている場合、individualは「Teacher」と見なされます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Is stated teacherなら true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Teacher」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「teacher class is in」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated teacher」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Teacher class is inおよびis stated teacherなら true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -57792,6 +63246,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is teacherおよびis stated teacher でないなら true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated bandstand」が設定されているおよびフラグ「bandstand class is in」が設定されている場合、individualは「Stated Bandstand and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Stated Bandstand and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated bandstand」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「bandstand class is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstandおよびbandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated building」が設定されているおよびフラグ「building class is in」が設定されている場合、individualは「Stated Building and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Stated Building and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated building」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「building class is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated buildingおよびbuilding class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated person」が設定されているおよびフラグ「person class is in」が設定されている場合、individualは「Stated Person and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Stated Person and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated person」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「person class is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated personおよびperson class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated school」が設定されているおよびフラグ「school class is in」が設定されている場合、individualは「Stated School and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Stated School and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated school」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「school class is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated schoolおよびschool class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated student」が設定されているおよびフラグ「student class is in」が設定されている場合、individualは「Stated Student and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Stated Student and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated student」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「student class is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated studentおよびstudent class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated teacher」が設定されているおよびフラグ「teacher class is in」が設定されている場合、individualは「Stated Teacher and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、individualは「Stated Teacher and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated teacher」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「teacher class is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacherおよびteacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -57852,38 +63546,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand」が設定されている、フラグ「stated building」が設定されている、フラグ「stated person」が設定されている、フラグ「stated school」が設定されている、フラグ「stated student」が設定されている、フラグ「stated teacher」が設定されている、has address に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。",
+        "rule": "individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand and in」が設定されている、フラグ「stated building and in」が設定されている、フラグ「stated person and in」が設定されている、フラグ「stated school and in」が設定されている、フラグ「stated student and in」が設定されている、フラグ「stated teacher and in」が設定されている、has address に値がある、has favorite color に値がある、has grade level に値がある、has role に値がある、およびis juggler、続いて 空文字列 に値がある として計算されます。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -57912,7 +63606,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((is stated bandstandなら 1、そうでなければ 0 たす is stated buildingなら 1、そうでなければ 0) たす is stated personなら 1、そうでなければ 0) たす is stated schoolなら 1、そうでなければ 0) たす is stated studentなら 1、そうでなければ 0) たす is stated teacherなら 1、そうでなければ 0) たす has address が \"\" でないなら 1、そうでなければ 0) たす has favorite color が \"\" でないなら 1、そうでなければ 0) たす has grade level が \"\" でないなら 1、そうでなければ 0) たす has role が \"\" でないなら 1、そうでなければ 0) たす is jugglerと連結して\"\" が \"\" でないなら 1、そうでなければ 0"
+        "plain": "(((((((((is stated bandstand and inなら 1、そうでなければ 0 たす is stated building and inなら 1、そうでなければ 0) たす is stated person and inなら 1、そうでなければ 0) たす is stated school and inなら 1、そうでなければ 0) たす is stated student and inなら 1、そうでなければ 0) たす is stated teacher and inなら 1、そうでなければ 0) たす has address が \"\" でないなら 1、そうでなければ 0) たす has favorite color が \"\" でないなら 1、そうでなければ 0) たす has grade level が \"\" でないなら 1、そうでなければ 0) たす has role が \"\" でないなら 1、そうでなければ 0) たす is jugglerと連結して\"\" が \"\" でないなら 1、そうでなければ 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -63640,21 +69334,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(label 값이 \"\"임)이 성립하면 individual ID, 그렇지 않으면 label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘bandstand class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 bandstand class is in"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "‘individual’ 레코드는 ‘stated bandstand’에 해당하는 것으로 간주되는 경우에만 ‘bandstand’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘bandstand class is in’ 플래그가 설정된 경우 및 ‘stated bandstand’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘bandstand’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "조건(is stated bandstand)이 성립하면 true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘bandstand’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘bandstand class is in’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘stated bandstand’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(bandstand class is in 및 is stated bandstand)이 성립하면 true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -63748,13 +69492,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on 및 attends as object count 값이 0보다 큼"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘school class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 school class is in"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "다음 중 하나 이상에 해당하는 경우(‘stated school’ 플래그가 설정된 경우 또는 ‘school by domain’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘school’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘school class is in’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘stated school’ 플래그가 설정된 경우 또는 ‘school by domain’ 플래그가 설정된 경우)), ‘individual’ 레코드는 ‘school’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -63768,25 +69543,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "다음 중 하나 이상에 해당하는 경우, ‘individual’ 레코드는 ‘school’에 해당하는 것으로 간주됩니다:",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘school’에 해당하는 것으로 간주됩니다:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘stated school’ 플래그가 설정된 경우"
+                  "text": "‘school class is in’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘school by domain’ 플래그가 설정된 경우"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘stated school’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘school by domain’ 플래그가 설정된 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "조건(is stated school 또는 is school by domain)이 성립하면 true()"
+        "plain": "조건(school class is in 및 is stated school 또는 is school by domain)이 성립하면 true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -63877,13 +69661,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on 및 attends as subject count 값이 0보다 큼, has grade level 값이 \"\" 값과 다름 또는 has role 값이 \"\" 값과 다름"
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘student class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 student class is in"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "다음 중 하나 이상에 해당하는 경우(‘stated student’ 플래그가 설정된 경우 또는 ‘student by domain’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘student class is in’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘stated student’ 플래그가 설정된 경우 또는 ‘student by domain’ 플래그가 설정된 경우)), ‘individual’ 레코드는 ‘student’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -63897,25 +69712,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "다음 중 하나 이상에 해당하는 경우, ‘individual’ 레코드는 ‘student’에 해당하는 것으로 간주됩니다:",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘student’에 해당하는 것으로 간주됩니다:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘stated student’ 플래그가 설정된 경우"
+                  "text": "‘student class is in’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘student by domain’ 플래그가 설정된 경우"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘stated student’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘student by domain’ 플래그가 설정된 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "조건(is stated student 또는 is student by domain)이 성립하면 true()"
+        "plain": "조건(student class is in 및 is stated student 또는 is student by domain)이 성립하면 true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -63974,13 +69798,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(object 값이 individual ID임, attends holds 값이 true()임 및 subject is student 값이 true()임)에 맞는 attends links 레코드의 개수"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘big school class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 big school class is in"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘big school count’ 값이 ‘big school min size’ 이상인 경우), ‘individual’ 레코드는 ‘big school’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘big school class is in’ 플래그가 설정된 경우 및 다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘big school count’ 값이 ‘big school min size’ 이상인 경우)), ‘individual’ 레코드는 ‘big school’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -64007,17 +69862,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘school’ 플래그가 설정된 경우"
+                  "text": "‘big school class is in’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘big school count’ 값이 ‘big school min size’ 이상인 경우"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘school’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘big school count’ 값이 ‘big school min size’ 이상인 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "조건(is school 및 big school count 값이 big school min size 이상임)이 성립하면 true()"
+        "plain": "조건(big school class is in 및 is school 및 big school count 값이 big school min size 이상임)이 성립하면 true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -64050,21 +69914,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(subject 값이 individual ID임, attends holds 값이 true()임 및 object is big school 값이 true()임)에 맞는 attends links 레코드의 개수"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘big school student class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 big school student class is in"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "‘big school student count’ 값이 0보다 큰 경우, ‘individual’ 레코드는 ‘big school student’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘big school student class is in’ 플래그가 설정된 경우 및 ‘big school student count’ 값이 0보다 큰 경우), ‘individual’ 레코드는 ‘big school student’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "조건(big school student count 값이 0보다 큼)이 성립하면 true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘big school student’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘big school student class is in’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘big school student count’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(big school student class is in 및 big school student count 값이 0보다 큼)이 성립하면 true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -64132,13 +70046,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on 및 is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘building class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 building class is in"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "다음 중 하나 이상에 해당하는 경우(‘stated building’ 플래그가 설정된 경우 또는 ‘building by subclass’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘building’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘building class is in’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘stated building’ 플래그가 설정된 경우 또는 ‘building by subclass’ 플래그가 설정된 경우)), ‘individual’ 레코드는 ‘building’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -64152,25 +70097,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "다음 중 하나 이상에 해당하는 경우, ‘individual’ 레코드는 ‘building’에 해당하는 것으로 간주됩니다:",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘building’에 해당하는 것으로 간주됩니다:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘stated building’ 플래그가 설정된 경우"
+                  "text": "‘building class is in’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘building by subclass’ 플래그가 설정된 경우"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘stated building’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘building by subclass’ 플래그가 설정된 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "조건(is stated building 또는 is building by subclass)이 성립하면 true()"
+        "plain": "조건(building class is in 및 is stated building 또는 is building by subclass)이 성립하면 true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -64198,13 +70152,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(object 값이 individual ID임 및 attends holds 값이 true()임)에 맞는 attends links 레코드의 개수"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘empty building class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 empty building class is in"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘building’ 플래그가 설정된 경우 및 ‘empty building count’ 값이 0인 경우), ‘individual’ 레코드는 ‘empty building’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘empty building class is in’ 플래그가 설정된 경우 및 다음 모두에 해당하는 경우(‘building’ 플래그가 설정된 경우 및 ‘empty building count’ 값이 0인 경우)), ‘individual’ 레코드는 ‘empty building’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -64226,17 +70211,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘building’ 플래그가 설정된 경우"
+                  "text": "‘empty building class is in’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘empty building count’ 값이 0인 경우"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘building’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘empty building count’ 값이 0인 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "조건(is building 및 empty building count 값이 0 값과 같음)이 성립하면 true()"
+        "plain": "조건(empty building class is in 및 is building 및 empty building count 값이 0 값과 같음)이 성립하면 true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -64481,13 +70475,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on 및 is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘person class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 person class is in"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "다음 중 하나 이상에 해당하는 경우(‘stated person’ 플래그가 설정된 경우, ‘person by domain’ 플래그가 설정된 경우 또는 ‘person by subclass’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘person class is in’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘stated person’ 플래그가 설정된 경우, ‘person by domain’ 플래그가 설정된 경우 또는 ‘person by subclass’ 플래그가 설정된 경우)), ‘individual’ 레코드는 ‘person’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -64506,45 +70531,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "다음 중 하나 이상에 해당하는 경우, ‘individual’ 레코드는 ‘person’에 해당하는 것으로 간주됩니다:",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘person’에 해당하는 것으로 간주됩니다:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "‘stated person’ 플래그가 설정된 경우"
+                  "text": "‘person class is in’ 플래그가 설정된 경우"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "‘person by domain’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘person by subclass’ 플래그가 설정된 경우"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "‘stated person’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘person by domain’ 플래그가 설정된 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘person by subclass’ 플래그가 설정된 경우"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "조건(is stated person, is person by domain 또는 is person by subclass)이 성립하면 true()"
+        "plain": "조건(person class is in 및 is stated person, is person by domain 또는 is person by subclass)이 성립하면 true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "‘individual’ 레코드의 ‘teacher class is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 teacher class is in"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "‘individual’ 레코드는 ‘stated teacher’에 해당하는 것으로 간주되는 경우에만 ‘teacher’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘teacher class is in’ 플래그가 설정된 경우 및 ‘stated teacher’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘teacher’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "조건(is stated teacher)이 성립하면 true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘teacher’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘teacher class is in’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘stated teacher’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(teacher class is in 및 is stated teacher)이 성립하면 true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -64786,6 +70870,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(is teacher 및 조건(is stated teacher)이 성립하지 않음)이 성립하면 true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated bandstand’ 플래그가 설정된 경우 및 ‘bandstand class is in’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘stated bandstand and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘stated bandstand and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated bandstand’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘bandstand class is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand 및 bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated building’ 플래그가 설정된 경우 및 ‘building class is in’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘stated building and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘stated building and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated building’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘building class is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building 및 building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated person’ 플래그가 설정된 경우 및 ‘person class is in’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘stated person and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘stated person and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated person’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘person class is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person 및 person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated school’ 플래그가 설정된 경우 및 ‘school class is in’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘stated school and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘stated school and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated school’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘school class is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school 및 school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated student’ 플래그가 설정된 경우 및 ‘student class is in’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘stated student and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘stated student and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated student’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘student class is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student 및 student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated teacher’ 플래그가 설정된 경우 및 ‘teacher class is in’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘stated teacher and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘individual’ 레코드는 ‘stated teacher and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated teacher’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘teacher class is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher 및 teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -64846,38 +71170,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "‘individual’ 레코드의 ‘stated count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘stated bandstand’ 플래그가 설정된 경우, ‘stated building’ 플래그가 설정된 경우, ‘stated person’ 플래그가 설정된 경우, ‘stated school’ 플래그가 설정된 경우, ‘stated student’ 플래그가 설정된 경우, ‘stated teacher’ 플래그가 설정된 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우, ‘has grade level’ 값이 있는 경우, ‘has role’ 값이 있는 경우 및 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우).",
+        "rule": "‘individual’ 레코드의 ‘stated count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘stated bandstand and in’ 플래그가 설정된 경우, ‘stated building and in’ 플래그가 설정된 경우, ‘stated person and in’ 플래그가 설정된 경우, ‘stated school and in’ 플래그가 설정된 경우, ‘stated student and in’ 플래그가 설정된 경우, ‘stated teacher and in’ 플래그가 설정된 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우, ‘has grade level’ 값이 있는 경우, ‘has role’ 값이 있는 경우 및 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우).",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -64906,7 +71230,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((조건(is stated bandstand)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is stated building)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated person)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated school)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated student)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated teacher)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has address 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has favorite color 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has grade level 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has role 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is juggler 이어서 \"\" 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0"
+        "plain": "(((((((((조건(is stated bandstand and in)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is stated building and in)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated person and in)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated school and in)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated student and in)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is stated teacher and in)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has address 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has favorite color 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has grade level 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(has role 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0) 더하기 조건(is juggler 이어서 \"\" 값이 \"\" 값과 다름)이 성립하면 1, 그렇지 않으면 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -70634,21 +76958,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als label is \"\", dan individual ID, anders label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: bandstand class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De bandstand class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Een individual geldt als een bandstand alleen als de individual geldt als een stated bandstand.",
+        "rule": "Een individual geldt als een bandstand als al het volgende geldt: de vlag ‘bandstand class is in’ is gezet en de vlag ‘stated bandstand’ is gezet.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Als is stated bandstand, dan true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een bandstand als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘bandstand class is in’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated bandstand’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als bandstand class is in en is stated bandstand, dan true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -70742,13 +77116,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on en attends as object count is groter dan 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: school class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De school class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Een individual geldt als een school als ten minste één van het volgende geldt: de vlag ‘stated school’ is gezet of de vlag ‘school by domain’ is gezet.",
+        "rule": "Een individual geldt als een school als al het volgende geldt: de vlag ‘school class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated school’ is gezet of de vlag ‘school by domain’ is gezet.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -70762,25 +77167,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Een individual geldt als een school als ten minste één van het volgende geldt:",
+          "headline": "Een individual geldt als een school als al het volgende geldt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘stated school’ is gezet"
+                  "text": "de vlag ‘school class is in’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de vlag ‘school by domain’ is gezet"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘stated school’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘school by domain’ is gezet"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Als is stated school of is school by domain, dan true()"
+        "plain": "Als school class is in en is stated school of is school by domain, dan true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -70871,13 +77285,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on en attends as subject count is groter dan 0, has grade level is niet \"\", of has role is niet \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: student class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De student class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Een individual geldt als een student als ten minste één van het volgende geldt: de vlag ‘stated student’ is gezet of de vlag ‘student by domain’ is gezet.",
+        "rule": "Een individual geldt als een student als al het volgende geldt: de vlag ‘student class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated student’ is gezet of de vlag ‘student by domain’ is gezet.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -70891,25 +77336,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Een individual geldt als een student als ten minste één van het volgende geldt:",
+          "headline": "Een individual geldt als een student als al het volgende geldt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘stated student’ is gezet"
+                  "text": "de vlag ‘student class is in’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de vlag ‘student by domain’ is gezet"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘stated student’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘student by domain’ is gezet"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Als is stated student of is student by domain, dan true()"
+        "plain": "Als student class is in en is stated student of is student by domain, dan true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -70968,13 +77422,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Aantal attends links waarvan object is individual ID, attends holds is true(), en subject is student is true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: big school class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De big school class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Een individual geldt als een big school als al het volgende geldt: de vlag ‘school’ is gezet en de big school count ten minste de big school min size is.",
+        "rule": "Een individual geldt als een big school als al het volgende geldt: de vlag ‘big school class is in’ is gezet en al het volgende geldt: de vlag ‘school’ is gezet en de big school count ten minste de big school min size is.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -71001,17 +77486,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘school’ is gezet"
+                  "text": "de vlag ‘big school class is in’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de big school count ten minste de big school min size is"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘school’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de big school count ten minste de big school min size is"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Als is school en big school count is ten minste big school min size, dan true()"
+        "plain": "Als big school class is in en is school en big school count is ten minste big school min size, dan true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -71044,21 +77538,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Aantal attends links waarvan subject is individual ID, attends holds is true(), en object is big school is true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: big school student class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De big school student class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Een individual geldt als een big school student als de big school student count groter is dan 0.",
+        "rule": "Een individual geldt als een big school student als al het volgende geldt: de vlag ‘big school student class is in’ is gezet en de big school student count groter is dan 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Als big school student count is groter dan 0, dan true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een big school student als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘big school student class is in’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de big school student count groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als big school student class is in en big school student count is groter dan 0, dan true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -71126,13 +77670,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on en is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: building class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De building class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Een individual geldt als building als ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet.",
+        "rule": "Een individual geldt als building als al het volgende geldt: de vlag ‘building class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -71146,25 +77721,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Een individual geldt als building als ten minste één van het volgende geldt:",
+          "headline": "Een individual geldt als building als al het volgende geldt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘stated building’ is gezet"
+                  "text": "de vlag ‘building class is in’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de vlag ‘building by subclass’ is gezet"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘stated building’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘building by subclass’ is gezet"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Als is stated building of is building by subclass, dan true()"
+        "plain": "Als building class is in en is stated building of is building by subclass, dan true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -71192,13 +77776,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Aantal attends links waarvan object is individual ID en attends holds is true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: empty building class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De empty building class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Een individual geldt als empty building als al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is.",
+        "rule": "Een individual geldt als empty building als al het volgende geldt: de vlag ‘empty building class is in’ is gezet en al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -71220,17 +77835,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘building’ is gezet"
+                  "text": "de vlag ‘empty building class is in’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de empty building count 0 is"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘building’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de empty building count 0 is"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Als is building en empty building count is gelijk aan 0, dan true()"
+        "plain": "Als empty building class is in en is building en empty building count is gelijk aan 0, dan true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -71475,13 +78099,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on en is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: person class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De person class is in van de gekoppelde reasoning"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Een individual geldt als een person als ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet.",
+        "rule": "Een individual geldt als een person als al het volgende geldt: de vlag ‘person class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -71500,45 +78155,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Een individual geldt als een person als ten minste één van het volgende geldt:",
+          "headline": "Een individual geldt als een person als al het volgende geldt:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "de vlag ‘stated person’ is gezet"
+                  "text": "de vlag ‘person class is in’ is gezet"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "de vlag ‘person by domain’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘person by subclass’ is gezet"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘stated person’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘person by domain’ is gezet"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de vlag ‘person by subclass’ is gezet"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Als is stated person, is person by domain, of is person by subclass, dan true()"
+        "plain": "Als person class is in en is stated person, is person by domain, of is person by subclass, dan true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Een individual: teacher class is in geldt wanneer de gekoppelde reasoning is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De teacher class is in van de gekoppelde reasoning"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Een individual geldt als een teacher alleen als de individual geldt als een stated teacher.",
+        "rule": "Een individual geldt als een teacher als al het volgende geldt: de vlag ‘teacher class is in’ is gezet en de vlag ‘stated teacher’ is gezet.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Als is stated teacher, dan true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een teacher als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘teacher class is in’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated teacher’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als teacher class is in en is stated teacher, dan true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -71780,6 +78494,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als is teacher en niet is stated teacher, dan true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Een individual geldt als een stated bandstand and in als al het volgende geldt: de vlag ‘stated bandstand’ is gezet en de vlag ‘bandstand class is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een stated bandstand and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated bandstand’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘bandstand class is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand en bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Een individual geldt als een stated building and in als al het volgende geldt: de vlag ‘stated building’ is gezet en de vlag ‘building class is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een stated building and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated building’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘building class is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building en building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Een individual geldt als een stated person and in als al het volgende geldt: de vlag ‘stated person’ is gezet en de vlag ‘person class is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een stated person and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated person’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘person class is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person en person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Een individual geldt als een stated school and in als al het volgende geldt: de vlag ‘stated school’ is gezet en de vlag ‘school class is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een stated school and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated school’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘school class is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school en school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Een individual geldt als een stated student and in als al het volgende geldt: de vlag ‘stated student’ is gezet en de vlag ‘student class is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een stated student and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated student’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘student class is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student en student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Een individual geldt als een stated teacher and in als al het volgende geldt: de vlag ‘stated teacher’ is gezet en de vlag ‘teacher class is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een individual geldt als een stated teacher and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated teacher’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘teacher class is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher en teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -71840,38 +78794,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand’ is gezet; de vlag ‘stated building’ is gezet; de vlag ‘stated person’ is gezet; de vlag ‘stated school’ is gezet; de vlag ‘stated student’ is gezet; de vlag ‘stated teacher’ is gezet; de has address een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
+        "rule": "Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand and in’ is gezet; de vlag ‘stated building and in’ is gezet; de vlag ‘stated person and in’ is gezet; de vlag ‘stated school and in’ is gezet; de vlag ‘stated student and in’ is gezet; de vlag ‘stated teacher and in’ is gezet; de has address een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -71900,7 +78854,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((als is stated bandstand, dan 1, anders 0 plus als is stated building, dan 1, anders 0) plus als is stated person, dan 1, anders 0) plus als is stated school, dan 1, anders 0) plus als is stated student, dan 1, anders 0) plus als is stated teacher, dan 1, anders 0) plus als has address is niet \"\", dan 1, anders 0) plus als has favorite color is niet \"\", dan 1, anders 0) plus als has grade level is niet \"\", dan 1, anders 0) plus als has role is niet \"\", dan 1, anders 0) plus als is juggler samengevoegd met \"\" is niet \"\", dan 1, anders 0"
+        "plain": "(((((((((als is stated bandstand and in, dan 1, anders 0 plus als is stated building and in, dan 1, anders 0) plus als is stated person and in, dan 1, anders 0) plus als is stated school and in, dan 1, anders 0) plus als is stated student and in, dan 1, anders 0) plus als is stated teacher and in, dan 1, anders 0) plus als has address is niet \"\", dan 1, anders 0) plus als has favorite color is niet \"\", dan 1, anders 0) plus als has grade level is niet \"\", dan 1, anders 0) plus als has role is niet \"\", dan 1, anders 0) plus als is juggler samengevoegd met \"\" is niet \"\", dan 1, anders 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -77628,21 +84582,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se label é \"\", então individual ID, caso contrário label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: bandstand class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O bandstand class is in do reasoning vinculado"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Um individual é considerado um bandstand somente se o individual é considerado um stated bandstand.",
+        "rule": "Um individual é considerado um bandstand se tudo o que segue é verdadeiro: o indicador “bandstand class is in” está ativado e o indicador “stated bandstand” está ativado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Se is stated bandstand, então true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um bandstand se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “bandstand class is in” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated bandstand” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se bandstand class is in e is stated bandstand, então true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -77736,13 +84740,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on e attends as object count é maior que 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: school class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O school class is in do reasoning vinculado"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Um individual é considerado um school se pelo menos uma das seguintes é verdadeira: o indicador “stated school” está ativado ou o indicador “school by domain” está ativado.",
+        "rule": "Um individual é considerado um school se tudo o que segue é verdadeiro: o indicador “school class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated school” está ativado ou o indicador “school by domain” está ativado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -77756,25 +84791,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Um individual é considerado um school se pelo menos um dos seguintes for verdadeiro:",
+          "headline": "Um individual é considerado um school se tudo o que segue for verdadeiro:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “stated school” está ativado"
+                  "text": "o indicador “school class is in” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o indicador “school by domain” está ativado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “stated school” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “school by domain” está ativado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated school ou is school by domain, então true()"
+        "plain": "Se school class is in e is stated school ou is school by domain, então true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -77865,13 +84909,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on e attends as subject count é maior que 0, has grade level não é \"\", ou has role não é \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: student class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O student class is in do reasoning vinculado"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Um individual é considerado um student se pelo menos uma das seguintes é verdadeira: o indicador “stated student” está ativado ou o indicador “student by domain” está ativado.",
+        "rule": "Um individual é considerado um student se tudo o que segue é verdadeiro: o indicador “student class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated student” está ativado ou o indicador “student by domain” está ativado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -77885,25 +84960,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Um individual é considerado um student se pelo menos um dos seguintes for verdadeiro:",
+          "headline": "Um individual é considerado um student se tudo o que segue for verdadeiro:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “stated student” está ativado"
+                  "text": "o indicador “student class is in” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o indicador “student by domain” está ativado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “stated student” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “student by domain” está ativado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated student ou is student by domain, então true()"
+        "plain": "Se student class is in e is stated student ou is student by domain, então true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -77962,13 +85046,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Contagem de attends links cujo object é individual ID, attends holds é true(), e subject is student é true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: big school class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O big school class is in do reasoning vinculado"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Um individual é considerado um big school se tudo o que segue é verdadeiro: o indicador “school” está ativado e o big school count é pelo menos o big school min size.",
+        "rule": "Um individual é considerado um big school se tudo o que segue é verdadeiro: o indicador “big school class is in” está ativado e tudo o que segue é verdadeiro: o indicador “school” está ativado e o big school count é pelo menos o big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -77995,17 +85110,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “school” está ativado"
+                  "text": "o indicador “big school class is in” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o big school count é pelo menos o big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “school” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o big school count é pelo menos o big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is school e big school count é pelo menos big school min size, então true()"
+        "plain": "Se big school class is in e is school e big school count é pelo menos big school min size, então true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -78038,21 +85162,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Contagem de attends links cujo subject é individual ID, attends holds é true(), e object is big school é true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: big school student class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O big school student class is in do reasoning vinculado"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Um individual é considerado um big school student se o big school student count é maior que 0.",
+        "rule": "Um individual é considerado um big school student se tudo o que segue é verdadeiro: o indicador “big school student class is in” está ativado e o big school student count é maior que 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Se big school student count é maior que 0, então true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um big school student se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “big school student class is in” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o big school student count é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se big school student class is in e big school student count é maior que 0, então true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -78120,13 +85294,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on e is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: building class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O building class is in do reasoning vinculado"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Um individual é considerado building se pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado.",
+        "rule": "Um individual é considerado building se tudo o que segue é verdadeiro: o indicador “building class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated building” está ativado ou o indicador “building by subclass” está ativado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -78140,25 +85345,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Um individual é considerado building se pelo menos um dos seguintes for verdadeiro:",
+          "headline": "Um individual é considerado building se tudo o que segue for verdadeiro:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “stated building” está ativado"
+                  "text": "o indicador “building class is in” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o indicador “building by subclass” está ativado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “stated building” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “building by subclass” está ativado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated building ou is building by subclass, então true()"
+        "plain": "Se building class is in e is stated building ou is building by subclass, então true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -78186,13 +85400,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Contagem de attends links cujo object é individual ID e attends holds é true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: empty building class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O empty building class is in do reasoning vinculado"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0.",
+        "rule": "Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “empty building class is in” está ativado e tudo o que segue é verdadeiro: o indicador “building” está ativado e o empty building count é 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -78214,17 +85459,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “building” está ativado"
+                  "text": "o indicador “empty building class is in” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o empty building count é 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “building” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o empty building count é 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is building e empty building count é igual a 0, então true()"
+        "plain": "Se empty building class is in e is building e empty building count é igual a 0, então true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -78469,13 +85723,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on e is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: person class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O person class is in do reasoning vinculado"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Um individual é considerado um person se pelo menos uma das seguintes é verdadeira: o indicador “stated person” está ativado; o indicador “person by domain” está ativado; ou o indicador “person by subclass” está ativado.",
+        "rule": "Um individual é considerado um person se tudo o que segue é verdadeiro: o indicador “person class is in” está ativado e pelo menos uma das seguintes é verdadeira: o indicador “stated person” está ativado; o indicador “person by domain” está ativado; ou o indicador “person by subclass” está ativado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -78494,45 +85779,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Um individual é considerado um person se pelo menos um dos seguintes for verdadeiro:",
+          "headline": "Um individual é considerado um person se tudo o que segue for verdadeiro:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "o indicador “stated person” está ativado"
+                  "text": "o indicador “person class is in” está ativado"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "o indicador “person by domain” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “person by subclass” está ativado"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “stated person” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “person by domain” está ativado"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o indicador “person by subclass” está ativado"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Se is stated person, is person by domain, ou is person by subclass, então true()"
+        "plain": "Se person class is in e is stated person, is person by domain, ou is person by subclass, então true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Um individual: teacher class is in é verdadeiro quando o reasoning vinculado é in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O teacher class is in do reasoning vinculado"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Um individual é considerado um teacher somente se o individual é considerado um stated teacher.",
+        "rule": "Um individual é considerado um teacher se tudo o que segue é verdadeiro: o indicador “teacher class is in” está ativado e o indicador “stated teacher” está ativado.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Se is stated teacher, então true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um teacher se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “teacher class is in” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated teacher” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se teacher class is in e is stated teacher, então true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -78774,6 +86118,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se is teacher e não is stated teacher, então true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Um individual é considerado um stated bandstand and in se tudo o que segue é verdadeiro: o indicador “stated bandstand” está ativado e o indicador “bandstand class is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um stated bandstand and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated bandstand” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “bandstand class is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand e bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Um individual é considerado um stated building and in se tudo o que segue é verdadeiro: o indicador “stated building” está ativado e o indicador “building class is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um stated building and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated building” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “building class is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building e building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Um individual é considerado um stated person and in se tudo o que segue é verdadeiro: o indicador “stated person” está ativado e o indicador “person class is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um stated person and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated person” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “person class is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person e person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Um individual é considerado um stated school and in se tudo o que segue é verdadeiro: o indicador “stated school” está ativado e o indicador “school class is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um stated school and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated school” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “school class is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school e school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Um individual é considerado um stated student and in se tudo o que segue é verdadeiro: o indicador “stated student” está ativado e o indicador “student class is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um stated student and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated student” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “student class is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student e student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Um individual é considerado um stated teacher and in se tudo o que segue é verdadeiro: o indicador “stated teacher” está ativado e o indicador “teacher class is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um individual é considerado um stated teacher and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated teacher” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “teacher class is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher e teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -78834,38 +86418,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Um individual: stated count é calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand” está ativado; o indicador “stated building” está ativado; o indicador “stated person” está ativado; o indicador “stated school” está ativado; o indicador “stated student” está ativado; o indicador “stated teacher” está ativado; o has address tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor.",
+        "rule": "Um individual: stated count é calculado como o número das seguintes condições que se verificam: o indicador “stated bandstand and in” está ativado; o indicador “stated building and in” está ativado; o indicador “stated person and in” está ativado; o indicador “stated school and in” está ativado; o indicador “stated student and in” está ativado; o indicador “stated teacher and in” está ativado; o has address tem valor; o has favorite color tem valor; o has grade level tem valor; o has role tem valor; e o is juggler, seguido de uma cadeia vazia tem valor.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -78894,7 +86478,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((se is stated bandstand, então 1, caso contrário 0 mais se is stated building, então 1, caso contrário 0) mais se is stated person, então 1, caso contrário 0) mais se is stated school, então 1, caso contrário 0) mais se is stated student, então 1, caso contrário 0) mais se is stated teacher, então 1, caso contrário 0) mais se has address não é \"\", então 1, caso contrário 0) mais se has favorite color não é \"\", então 1, caso contrário 0) mais se has grade level não é \"\", então 1, caso contrário 0) mais se has role não é \"\", então 1, caso contrário 0) mais se is juggler unido a \"\" não é \"\", então 1, caso contrário 0"
+        "plain": "(((((((((se is stated bandstand and in, então 1, caso contrário 0 mais se is stated building and in, então 1, caso contrário 0) mais se is stated person and in, então 1, caso contrário 0) mais se is stated school and in, então 1, caso contrário 0) mais se is stated student and in, então 1, caso contrário 0) mais se is stated teacher and in, então 1, caso contrário 0) mais se has address não é \"\", então 1, caso contrário 0) mais se has favorite color não é \"\", então 1, caso contrário 0) mais se has grade level não é \"\", então 1, caso contrário 0) mais se has role não é \"\", então 1, caso contrário 0) mais se is juggler unido a \"\" não é \"\", então 1, caso contrário 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -84622,21 +92206,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если label равно \"\", то individual ID, иначе label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «bandstand class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bandstand class is in связанного «reasoning»"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Individual считается «bandstand» только если individual считается «stated bandstand».",
+        "rule": "Individual считается «bandstand», если выполняется всё следующее: признак «bandstand class is in» установлен и признак «stated bandstand» установлен.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Если is stated bandstand, то true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «bandstand», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «bandstand class is in» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated bandstand» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если bandstand class is in и is stated bandstand, то true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -84730,13 +92364,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on и attends as object count больше 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «school class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "School class is in связанного «reasoning»"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Individual считается «school», если выполняется хотя бы одно из следующего: признак «stated school» установлен или признак «school by domain» установлен.",
+        "rule": "Individual считается «school», если выполняется всё следующее: признак «school class is in» установлен и выполняется хотя бы одно из следующего: признак «stated school» установлен или признак «school by domain» установлен.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -84750,25 +92415,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Individual считается «school», если выполняется хотя бы одно из следующего:",
+          "headline": "Individual считается «school», если выполняется всё следующее:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «stated school» установлен"
+                  "text": "признак «school class is in» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "признак «school by domain» установлен"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «stated school» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «school by domain» установлен"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Если is stated school или is school by domain, то true()"
+        "plain": "Если school class is in и is stated school или is school by domain, то true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -84859,13 +92533,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on и attends as subject count больше 0, has grade level не равно \"\", или has role не равно \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «student class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Student class is in связанного «reasoning»"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Individual считается «student», если выполняется хотя бы одно из следующего: признак «stated student» установлен или признак «student by domain» установлен.",
+        "rule": "Individual считается «student», если выполняется всё следующее: признак «student class is in» установлен и выполняется хотя бы одно из следующего: признак «stated student» установлен или признак «student by domain» установлен.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -84879,25 +92584,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Individual считается «student», если выполняется хотя бы одно из следующего:",
+          "headline": "Individual считается «student», если выполняется всё следующее:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «stated student» установлен"
+                  "text": "признак «student class is in» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "признак «student by domain» установлен"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «stated student» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «student by domain» установлен"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Если is stated student или is student by domain, то true()"
+        "plain": "Если student class is in и is stated student или is student by domain, то true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -84956,13 +92670,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Число «attends links», у которых object равно individual ID, attends holds равно true(), и subject is student равно true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «big school class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Big school class is in связанного «reasoning»"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Individual считается «big school», если выполняется всё следующее: признак «school» установлен и big school count не меньше big school min size.",
+        "rule": "Individual считается «big school», если выполняется всё следующее: признак «big school class is in» установлен и выполняется всё следующее: признак «school» установлен и big school count не меньше big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -84989,17 +92734,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «school» установлен"
+                  "text": "признак «big school class is in» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "big school count не меньше big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «school» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "big school count не меньше big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Если is school и big school count не меньше big school min size, то true()"
+        "plain": "Если big school class is in и is school и big school count не меньше big school min size, то true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -85032,21 +92786,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Число «attends links», у которых subject равно individual ID, attends holds равно true(), и object is big school равно true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «big school student class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Big school student class is in связанного «reasoning»"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Individual считается «big school student», если big school student count больше 0.",
+        "rule": "Individual считается «big school student», если выполняется всё следующее: признак «big school student class is in» установлен и big school student count больше 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Если big school student count больше 0, то true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «big school student», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «big school student class is in» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "big school student count больше 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если big school student class is in и big school student count больше 0, то true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -85114,13 +92918,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on и is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «building class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Building class is in связанного «reasoning»"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Individual считается «building», если выполняется хотя бы одно из следующего: признак «stated building» установлен или признак «building by subclass» установлен.",
+        "rule": "Individual считается «building», если выполняется всё следующее: признак «building class is in» установлен и выполняется хотя бы одно из следующего: признак «stated building» установлен или признак «building by subclass» установлен.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -85134,25 +92969,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Individual считается «building», если выполняется хотя бы одно из следующего:",
+          "headline": "Individual считается «building», если выполняется всё следующее:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «stated building» установлен"
+                  "text": "признак «building class is in» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "признак «building by subclass» установлен"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «stated building» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «building by subclass» установлен"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Если is stated building или is building by subclass, то true()"
+        "plain": "Если building class is in и is stated building или is building by subclass, то true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -85180,13 +93024,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Число «attends links», у которых object равно individual ID и attends holds равно true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «empty building class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Empty building class is in связанного «reasoning»"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Individual считается «empty building», если выполняется всё следующее: признак «building» установлен и empty building count равно 0.",
+        "rule": "Individual считается «empty building», если выполняется всё следующее: признак «empty building class is in» установлен и выполняется всё следующее: признак «building» установлен и empty building count равно 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -85208,17 +93083,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «building» установлен"
+                  "text": "признак «empty building class is in» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "empty building count равно 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «building» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "empty building count равно 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Если is building и empty building count равно 0, то true()"
+        "plain": "Если empty building class is in и is building и empty building count равно 0, то true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -85463,13 +93347,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on и is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «person class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Person class is in связанного «reasoning»"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Individual считается «person», если выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен.",
+        "rule": "Individual считается «person», если выполняется всё следующее: признак «person class is in» установлен и выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -85488,45 +93403,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Individual считается «person», если выполняется хотя бы одно из следующего:",
+          "headline": "Individual считается «person», если выполняется всё следующее:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "признак «stated person» установлен"
+                  "text": "признак «person class is in» установлен"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "признак «person by domain» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «person by subclass» установлен"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "признак «stated person» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «person by domain» установлен"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "признак «person by subclass» установлен"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Если is stated person, is person by domain, или is person by subclass, то true()"
+        "plain": "Если person class is in и is stated person, is person by domain, или is person by subclass, то true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Individual: «teacher class is in» истинно, когда связанный «reasoning» является «in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Teacher class is in связанного «reasoning»"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Individual считается «teacher» только если individual считается «stated teacher».",
+        "rule": "Individual считается «teacher», если выполняется всё следующее: признак «teacher class is in» установлен и признак «stated teacher» установлен.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Если is stated teacher, то true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «teacher», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «teacher class is in» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated teacher» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если teacher class is in и is stated teacher, то true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -85768,6 +93742,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если is teacher и не is stated teacher, то true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Individual считается «stated bandstand and in», если выполняется всё следующее: признак «stated bandstand» установлен и признак «bandstand class is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «stated bandstand and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated bandstand» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «bandstand class is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand и bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Individual считается «stated building and in», если выполняется всё следующее: признак «stated building» установлен и признак «building class is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «stated building and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated building» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «building class is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building и building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Individual считается «stated person and in», если выполняется всё следующее: признак «stated person» установлен и признак «person class is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «stated person and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated person» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «person class is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person и person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Individual считается «stated school and in», если выполняется всё следующее: признак «stated school» установлен и признак «school class is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «stated school and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated school» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «school class is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school и school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Individual считается «stated student and in», если выполняется всё следующее: признак «stated student» установлен и признак «student class is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «stated student and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated student» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «student class is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student и student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Individual считается «stated teacher and in», если выполняется всё следующее: признак «stated teacher» установлен и признак «teacher class is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Individual считается «stated teacher and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated teacher» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «teacher class is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher и teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -85828,38 +94042,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand» установлен; признак «stated building» установлен; признак «stated person» установлен; признак «stated school» установлен; признак «stated student» установлен; признак «stated teacher» установлен; has address имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение.",
+        "rule": "Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand and in» установлен; признак «stated building and in» установлен; признак «stated person and in» установлен; признак «stated school and in» установлен; признак «stated student and in» установлен; признак «stated teacher and in» установлен; has address имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -85888,7 +94102,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((если is stated bandstand, то 1, иначе 0 плюс если is stated building, то 1, иначе 0) плюс если is stated person, то 1, иначе 0) плюс если is stated school, то 1, иначе 0) плюс если is stated student, то 1, иначе 0) плюс если is stated teacher, то 1, иначе 0) плюс если has address не равно \"\", то 1, иначе 0) плюс если has favorite color не равно \"\", то 1, иначе 0) плюс если has grade level не равно \"\", то 1, иначе 0) плюс если has role не равно \"\", то 1, иначе 0) плюс если is juggler соединено с \"\" не равно \"\", то 1, иначе 0"
+        "plain": "(((((((((если is stated bandstand and in, то 1, иначе 0 плюс если is stated building and in, то 1, иначе 0) плюс если is stated person and in, то 1, иначе 0) плюс если is stated school and in, то 1, иначе 0) плюс если is stated student and in, то 1, иначе 0) плюс если is stated teacher and in, то 1, иначе 0) плюс если has address не равно \"\", то 1, иначе 0) плюс если has favorite color не равно \"\", то 1, иначе 0) плюс если has grade level не равно \"\", то 1, иначе 0) плюс если has role не равно \"\", то 1, иначе 0) плюс если is juggler соединено с \"\" не равно \"\", то 1, иначе 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -91616,21 +99830,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Label, \"\" değerine eşit ise individual ID, aksi takdirde label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “bandstand class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının bandstand class is in değeri"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "“individual” kaydı, yalnızca “individual” kaydı “stated bandstand” sayılır ise “bandstand” sayılır.",
+        "rule": "“individual” kaydı, “bandstand class is in” bayrağı etkin ve “stated bandstand” bayrağı etkin ise “bandstand” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Is stated bandstand ise true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “bandstand” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“bandstand class is in” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated bandstand” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Bandstand class is in ve is stated bandstand ise true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -91724,13 +99988,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on ve attends as object count, 0 değerinden büyük"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “school class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının school class is in değeri"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "“individual” kaydı, “stated school” bayrağı etkin veya “school by domain” bayrağı etkin ise “school” sayılır.",
+        "rule": "“individual” kaydı, “school class is in” bayrağı etkin ve (“stated school” bayrağı etkin veya “school by domain” bayrağı etkin) ise “school” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -91744,25 +100039,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "“individual” kaydı, aşağıdakilerden en az biri sağlanıyor ise “school” sayılır:",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “school” sayılır:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated school” bayrağı etkin"
+                  "text": "“school class is in” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“school by domain” bayrağı etkin"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated school” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“school by domain” bayrağı etkin"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated school veya is school by domain ise true()"
+        "plain": "School class is in ve (is stated school veya is school by domain) ise true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -91853,13 +100157,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on ve (attends as subject count, 0 değerinden büyük; has grade level, \"\" değerine eşit değil veya has role, \"\" değerine eşit değil)"
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “student class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının student class is in değeri"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "“individual” kaydı, “stated student” bayrağı etkin veya “student by domain” bayrağı etkin ise “student” sayılır.",
+        "rule": "“individual” kaydı, “student class is in” bayrağı etkin ve (“stated student” bayrağı etkin veya “student by domain” bayrağı etkin) ise “student” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -91873,25 +100208,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "“individual” kaydı, aşağıdakilerden en az biri sağlanıyor ise “student” sayılır:",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “student” sayılır:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated student” bayrağı etkin"
+                  "text": "“student class is in” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“student by domain” bayrağı etkin"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated student” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“student by domain” bayrağı etkin"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated student veya is student by domain ise true()"
+        "plain": "Student class is in ve (is stated student veya is student by domain) ise true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -91950,13 +100294,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Object değeri individual ID, attends holds değeri true() ve subject is student değeri true() olan attends links kayıtlarının sayısı"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “big school class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının big school class is in değeri"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "“individual” kaydı, “school” bayrağı etkin ve “big school count” alanı en az “big school min size” alanı değerinde ise “big school” sayılır.",
+        "rule": "“individual” kaydı, “big school class is in” bayrağı etkin ve “school” bayrağı etkin ve “big school count” alanı en az “big school min size” alanı değerinde ise “big school” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -91983,17 +100358,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“school” bayrağı etkin"
+                  "text": "“big school class is in” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“big school count” alanı en az “big school min size” alanı değerinde"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“school” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“big school count” alanı en az “big school min size” alanı değerinde"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is school ve big school count, en az big school min size değerinde ise true()"
+        "plain": "Big school class is in ve is school ve big school count, en az big school min size değerinde ise true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -92026,21 +100410,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject değeri individual ID, attends holds değeri true() ve object is big school değeri true() olan attends links kayıtlarının sayısı"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “big school student class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının big school student class is in değeri"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "“individual” kaydı, “big school student count” alanı 0 değerinden büyük ise “big school student” sayılır.",
+        "rule": "“individual” kaydı, “big school student class is in” bayrağı etkin ve “big school student count” alanı 0 değerinden büyük ise “big school student” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Big school student count, 0 değerinden büyük ise true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “big school student” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“big school student class is in” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“big school student count” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Big school student class is in ve big school student count, 0 değerinden büyük ise true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -92108,13 +100542,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on ve is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “building class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının building class is in değeri"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "“individual” kaydı, “stated building” bayrağı etkin veya “building by subclass” bayrağı etkin ise “building” sayılır.",
+        "rule": "“individual” kaydı, “building class is in” bayrağı etkin ve (“stated building” bayrağı etkin veya “building by subclass” bayrağı etkin) ise “building” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -92128,25 +100593,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "“individual” kaydı, aşağıdakilerden en az biri sağlanıyor ise “building” sayılır:",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “building” sayılır:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated building” bayrağı etkin"
+                  "text": "“building class is in” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“building by subclass” bayrağı etkin"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated building” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“building by subclass” bayrağı etkin"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated building veya is building by subclass ise true()"
+        "plain": "Building class is in ve (is stated building veya is building by subclass) ise true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -92174,13 +100648,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Object değeri individual ID ve attends holds değeri true() olan attends links kayıtlarının sayısı"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “empty building class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının empty building class is in değeri"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "“individual” kaydı, “building” bayrağı etkin ve “empty building count” alanı 0 değerine eşit ise “empty building” sayılır.",
+        "rule": "“individual” kaydı, “empty building class is in” bayrağı etkin ve “building” bayrağı etkin ve “empty building count” alanı 0 değerine eşit ise “empty building” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -92202,17 +100707,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“building” bayrağı etkin"
+                  "text": "“empty building class is in” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“empty building count” alanı 0 değerine eşit"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“building” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“empty building count” alanı 0 değerine eşit"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is building ve empty building count, 0 değerine eşit ise true()"
+        "plain": "Empty building class is in ve is building ve empty building count, 0 değerine eşit ise true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -92457,13 +100971,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on ve is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “person class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının person class is in değeri"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "“individual” kaydı, “stated person” bayrağı etkin, “person by domain” bayrağı etkin veya “person by subclass” bayrağı etkin ise “person” sayılır.",
+        "rule": "“individual” kaydı, “person class is in” bayrağı etkin ve (“stated person” bayrağı etkin, “person by domain” bayrağı etkin veya “person by subclass” bayrağı etkin) ise “person” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -92482,45 +101027,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "“individual” kaydı, aşağıdakilerden en az biri sağlanıyor ise “person” sayılır:",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “person” sayılır:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "“stated person” bayrağı etkin"
+                  "text": "“person class is in” bayrağı etkin"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "“person by domain” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“person by subclass” bayrağı etkin"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "“stated person” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“person by domain” bayrağı etkin"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“person by subclass” bayrağı etkin"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Is stated person, is person by domain veya is person by subclass ise true()"
+        "plain": "Person class is in ve (is stated person, is person by domain veya is person by subclass) ise true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "“individual” kaydının “teacher class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının teacher class is in değeri"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "“individual” kaydı, yalnızca “individual” kaydı “stated teacher” sayılır ise “teacher” sayılır.",
+        "rule": "“individual” kaydı, “teacher class is in” bayrağı etkin ve “stated teacher” bayrağı etkin ise “teacher” sayılır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Is stated teacher ise true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “teacher” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“teacher class is in” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated teacher” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Teacher class is in ve is stated teacher ise true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -92762,6 +101366,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Is teacher ve (is stated teacher) koşulu sağlanmıyor ise true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated bandstand” bayrağı etkin ve “bandstand class is in” bayrağı etkin ise “stated bandstand and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “stated bandstand and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated bandstand” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“bandstand class is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand ve bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated building” bayrağı etkin ve “building class is in” bayrağı etkin ise “stated building and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “stated building and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated building” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“building class is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building ve building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated person” bayrağı etkin ve “person class is in” bayrağı etkin ise “stated person and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “stated person and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated person” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“person class is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person ve person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated school” bayrağı etkin ve “school class is in” bayrağı etkin ise “stated school and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “stated school and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated school” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“school class is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school ve school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated student” bayrağı etkin ve “student class is in” bayrağı etkin ise “stated student and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “stated student and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated student” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“student class is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student ve student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "“individual” kaydı, “stated teacher” bayrağı etkin ve “teacher class is in” bayrağı etkin ise “stated teacher and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“individual” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “stated teacher and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated teacher” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“teacher class is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher ve teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -92822,38 +101666,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "“individual” kaydının “stated count” alanı, (“stated bandstand” bayrağı etkin; “stated building” bayrağı etkin; “stated person” bayrağı etkin; “stated school” bayrağı etkin; “stated student” bayrağı etkin; “stated teacher” bayrağı etkin; “has address” alanı boş değil; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil ve “is juggler” alanı, ardından boş metin boş değil) koşullarından sağlananların sayısı olarak hesaplanır.",
+        "rule": "“individual” kaydının “stated count” alanı, (“stated bandstand and in” bayrağı etkin; “stated building and in” bayrağı etkin; “stated person and in” bayrağı etkin; “stated school and in” bayrağı etkin; “stated student and in” bayrağı etkin; “stated teacher and in” bayrağı etkin; “has address” alanı boş değil; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil ve “is juggler” alanı, ardından boş metin boş değil) koşullarından sağlananların sayısı olarak hesaplanır.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -92882,7 +101726,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((is stated bandstand ise 1, aksi takdirde 0 artı is stated building ise 1, aksi takdirde 0) artı is stated person ise 1, aksi takdirde 0) artı is stated school ise 1, aksi takdirde 0) artı is stated student ise 1, aksi takdirde 0) artı is stated teacher ise 1, aksi takdirde 0) artı has address, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has favorite color, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has grade level, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has role, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı is juggler ve ardından \"\", \"\" değerine eşit değil ise 1, aksi takdirde 0"
+        "plain": "(((((((((is stated bandstand and in ise 1, aksi takdirde 0 artı is stated building and in ise 1, aksi takdirde 0) artı is stated person and in ise 1, aksi takdirde 0) artı is stated school and in ise 1, aksi takdirde 0) artı is stated student and in ise 1, aksi takdirde 0) artı is stated teacher and in ise 1, aksi takdirde 0) artı has address, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has favorite color, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has grade level, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı has role, \"\" değerine eşit değil ise 1, aksi takdirde 0) artı is juggler ve ardından \"\", \"\" değerine eşit değil ise 1, aksi takdirde 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -98610,21 +107454,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu label là \"\" thì individual ID, nếu không thì label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “bandstand class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bandstand class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “bandstand” chỉ khi individual đó được coi là “stated bandstand”.",
+        "rule": "Mỗi individual được coi là “bandstand” nếu tất cả các điều kiện sau đều đúng: cờ “bandstand class is in” được bật và cờ “stated bandstand” được bật.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "Nếu is stated bandstand thì true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “bandstand” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “bandstand class is in” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated bandstand” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu bandstand class is in và is stated bandstand thì true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -98718,13 +107612,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on và attends as object count lớn hơn 0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “school class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "School class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “school” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated school” được bật hoặc cờ “school by domain” được bật.",
+        "rule": "Mỗi individual được coi là “school” nếu tất cả các điều kiện sau đều đúng: cờ “school class is in” được bật và ít nhất một trong các điều kiện sau đúng: cờ “stated school” được bật hoặc cờ “school by domain” được bật.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -98738,25 +107663,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Mỗi individual được coi là “school” nếu ít nhất một trong các điều kiện sau đúng:",
+          "headline": "Mỗi individual được coi là “school” nếu tất cả các điều kiện sau đều đúng:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “stated school” được bật"
+                  "text": "cờ “school class is in” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "cờ “school by domain” được bật"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “stated school” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “school by domain” được bật"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Nếu is stated school hoặc is school by domain thì true()"
+        "plain": "Nếu school class is in và is stated school hoặc is school by domain thì true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -98847,13 +107781,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on và attends as subject count lớn hơn 0, has grade level khác \"\" hoặc has role khác \"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “student class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Student class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “student” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated student” được bật hoặc cờ “student by domain” được bật.",
+        "rule": "Mỗi individual được coi là “student” nếu tất cả các điều kiện sau đều đúng: cờ “student class is in” được bật và ít nhất một trong các điều kiện sau đúng: cờ “stated student” được bật hoặc cờ “student by domain” được bật.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -98867,25 +107832,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Mỗi individual được coi là “student” nếu ít nhất một trong các điều kiện sau đúng:",
+          "headline": "Mỗi individual được coi là “student” nếu tất cả các điều kiện sau đều đúng:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “stated student” được bật"
+                  "text": "cờ “student class is in” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "cờ “student by domain” được bật"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “stated student” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “student by domain” được bật"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Nếu is stated student hoặc is student by domain thì true()"
+        "plain": "Nếu student class is in và is stated student hoặc is student by domain thì true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -98944,13 +107918,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Số lượng attends links có object là individual ID, attends holds là true() và subject is student là true()"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “big school class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Big school class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “big school” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và big school count không nhỏ hơn big school min size.",
+        "rule": "Mỗi individual được coi là “big school” nếu tất cả các điều kiện sau đều đúng: cờ “big school class is in” được bật và tất cả các điều kiện sau đều đúng: cờ “school” được bật và big school count không nhỏ hơn big school min size.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -98977,17 +107982,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “school” được bật"
+                  "text": "cờ “big school class is in” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "big school count không nhỏ hơn big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “school” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "big school count không nhỏ hơn big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Nếu is school và big school count không nhỏ hơn big school min size thì true()"
+        "plain": "Nếu big school class is in và is school và big school count không nhỏ hơn big school min size thì true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -99020,21 +108034,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Số lượng attends links có subject là individual ID, attends holds là true() và object is big school là true()"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “big school student class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Big school student class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “big school student” nếu big school student count lớn hơn 0.",
+        "rule": "Mỗi individual được coi là “big school student” nếu tất cả các điều kiện sau đều đúng: cờ “big school student class is in” được bật và big school student count lớn hơn 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "Nếu big school student count lớn hơn 0 thì true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “big school student” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “big school student class is in” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "big school student count lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu big school student class is in và big school student count lớn hơn 0 thì true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -99102,13 +108166,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on và is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “building class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Building class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “building” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated building” được bật hoặc cờ “building by subclass” được bật.",
+        "rule": "Mỗi individual được coi là “building” nếu tất cả các điều kiện sau đều đúng: cờ “building class is in” được bật và ít nhất một trong các điều kiện sau đúng: cờ “stated building” được bật hoặc cờ “building by subclass” được bật.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -99122,25 +108217,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Mỗi individual được coi là “building” nếu ít nhất một trong các điều kiện sau đúng:",
+          "headline": "Mỗi individual được coi là “building” nếu tất cả các điều kiện sau đều đúng:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “stated building” được bật"
+                  "text": "cờ “building class is in” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "cờ “building by subclass” được bật"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “stated building” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “building by subclass” được bật"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Nếu is stated building hoặc is building by subclass thì true()"
+        "plain": "Nếu building class is in và is stated building hoặc is building by subclass thì true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -99168,13 +108272,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Số lượng attends links có object là individual ID và attends holds là true()"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “empty building class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Empty building class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “building” được bật và empty building count là 0.",
+        "rule": "Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “empty building class is in” được bật và tất cả các điều kiện sau đều đúng: cờ “building” được bật và empty building count là 0.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -99196,17 +108331,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “building” được bật"
+                  "text": "cờ “empty building class is in” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "empty building count là 0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “building” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "empty building count là 0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Nếu is building và empty building count bằng 0 thì true()"
+        "plain": "Nếu empty building class is in và is building và empty building count bằng 0 thì true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -99451,13 +108595,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on và is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “person class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Person class is in của bản ghi liên kết qua reasoning"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật.",
+        "rule": "Mỗi individual được coi là “person” nếu tất cả các điều kiện sau đều đúng: cờ “person class is in” được bật và ít nhất một trong các điều kiện sau đúng: cờ “stated person” được bật, cờ “person by domain” được bật hoặc cờ “person by subclass” được bật.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -99476,45 +108651,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng:",
+          "headline": "Mỗi individual được coi là “person” nếu tất cả các điều kiện sau đều đúng:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "cờ “stated person” được bật"
+                  "text": "cờ “person class is in” được bật"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "cờ “person by domain” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “person by subclass” được bật"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “stated person” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “person by domain” được bật"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "cờ “person by subclass” được bật"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "Nếu is stated person, is person by domain hoặc is person by subclass thì true()"
+        "plain": "Nếu person class is in và is stated person, is person by domain hoặc is person by subclass thì true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "Trường “teacher class is in” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Teacher class is in của bản ghi liên kết qua reasoning"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “teacher” chỉ khi individual đó được coi là “stated teacher”.",
+        "rule": "Mỗi individual được coi là “teacher” nếu tất cả các điều kiện sau đều đúng: cờ “teacher class is in” được bật và cờ “stated teacher” được bật.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "Nếu is stated teacher thì true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “teacher” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “teacher class is in” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated teacher” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu teacher class is in và is stated teacher thì true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -99756,6 +108990,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu is teacher và không phải is stated teacher thì true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “stated bandstand and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated bandstand” được bật và cờ “bandstand class is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “stated bandstand and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated bandstand” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “bandstand class is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand và bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “stated building and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated building” được bật và cờ “building class is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “stated building and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated building” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “building class is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building và building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “stated person and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated person” được bật và cờ “person class is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “stated person and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated person” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “person class is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person và person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “stated school and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated school” được bật và cờ “school class is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “stated school and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated school” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “school class is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school và school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “stated student and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated student” được bật và cờ “student class is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “stated student and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated student” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “student class is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student và student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "Mỗi individual được coi là “stated teacher and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated teacher” được bật và cờ “teacher class is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi individual được coi là “stated teacher and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated teacher” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “teacher class is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher và teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -99816,38 +109290,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand” được bật; cờ “stated building” được bật; cờ “stated person” được bật; cờ “stated school” được bật; cờ “stated student” được bật; cờ “stated teacher” được bật; has address có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị.",
+        "rule": "Trường “stated count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “stated bandstand and in” được bật; cờ “stated building and in” được bật; cờ “stated person and in” được bật; cờ “stated school and in” được bật; cờ “stated student and in” được bật; cờ “stated teacher and in” được bật; has address có giá trị; has favorite color có giá trị; has grade level có giá trị; has role có giá trị; và is juggler, tiếp theo là chuỗi rỗng có giá trị.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -99876,7 +109350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((nếu is stated bandstand thì 1, nếu không thì 0 cộng nếu is stated building thì 1, nếu không thì 0) cộng nếu is stated person thì 1, nếu không thì 0) cộng nếu is stated school thì 1, nếu không thì 0) cộng nếu is stated student thì 1, nếu không thì 0) cộng nếu is stated teacher thì 1, nếu không thì 0) cộng nếu has address khác \"\" thì 1, nếu không thì 0) cộng nếu has favorite color khác \"\" thì 1, nếu không thì 0) cộng nếu has grade level khác \"\" thì 1, nếu không thì 0) cộng nếu has role khác \"\" thì 1, nếu không thì 0) cộng nếu is juggler nối với \"\" khác \"\" thì 1, nếu không thì 0"
+        "plain": "(((((((((nếu is stated bandstand and in thì 1, nếu không thì 0 cộng nếu is stated building and in thì 1, nếu không thì 0) cộng nếu is stated person and in thì 1, nếu không thì 0) cộng nếu is stated school and in thì 1, nếu không thì 0) cộng nếu is stated student and in thì 1, nếu không thì 0) cộng nếu is stated teacher and in thì 1, nếu không thì 0) cộng nếu has address khác \"\" thì 1, nếu không thì 0) cộng nếu has favorite color khác \"\" thì 1, nếu không thì 0) cộng nếu has grade level khác \"\" thì 1, nếu không thì 0) cộng nếu has role khác \"\" thì 1, nếu không thì 0) cộng nếu is juggler nối với \"\" khác \"\" thì 1, nếu không thì 0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -105604,21 +115078,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若label为\"\",则individual ID,否则label"
       },
+      "Individuals.BandstandClassIsIn": {
+        "table": "Individuals",
+        "field": "BandstandClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“bandstand class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的bandstand class is in"
+      },
       "Individuals.IsBandstand": {
         "table": "Individuals",
         "field": "IsBandstand",
         "kind": "formula",
-        "rule": "仅当individual被视为“Stated Bandstand”时,individual被视为“Bandstand”。",
+        "rule": "当以下全部成立:标志“bandstand class is in”已设置且标志“stated bandstand”已设置时,individual被视为“Bandstand”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBandstand",
             "label": "is stated bandstand"
           }
         ],
-        "structure": null,
-        "plain": "若is stated bandstand,则true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Bandstand”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“bandstand class is in”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated bandstand”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若bandstand class is in且is stated bandstand,则true()"
       },
       "Individuals.AttendsAsObjectCount": {
         "table": "Individuals",
@@ -105712,13 +115236,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on且attends as object count大于0"
       },
+      "Individuals.SchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "SchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“school class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的school class is in"
+      },
       "Individuals.IsSchool": {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "当以下至少一项成立:标志“stated school”已设置或标志“school by domain”已设置时,individual被视为“School”。",
+        "rule": "当以下全部成立:标志“school class is in”已设置且以下至少一项成立:标志“stated school”已设置或标志“school by domain”已设置时,individual被视为“School”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedSchool",
@@ -105732,25 +115287,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "当以下任一成立时,individual被视为“School”:",
+          "headline": "当以下全部成立时,individual被视为“School”:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“stated school”已设置"
+                  "text": "标志“school class is in”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "标志“school by domain”已设置"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“stated school”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“school by domain”已设置"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "若is stated school或is school by domain,则true()"
+        "plain": "若school class is in且is stated school或is school by domain,则true()"
       },
       "Individuals.AttendsAsSubjectCount": {
         "table": "Individuals",
@@ -105841,13 +115405,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Domain range is on且attends as subject count大于0、has grade level不为\"\",或has role不为\"\""
       },
+      "Individuals.StudentClassIsIn": {
+        "table": "Individuals",
+        "field": "StudentClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“student class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的student class is in"
+      },
       "Individuals.IsStudent": {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "当以下至少一项成立:标志“stated student”已设置或标志“student by domain”已设置时,individual被视为“Student”。",
+        "rule": "当以下全部成立:标志“student class is in”已设置且以下至少一项成立:标志“stated student”已设置或标志“student by domain”已设置时,individual被视为“Student”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedStudent",
@@ -105861,25 +115456,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "当以下任一成立时,individual被视为“Student”:",
+          "headline": "当以下全部成立时,individual被视为“Student”:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“stated student”已设置"
+                  "text": "标志“student class is in”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "标志“student by domain”已设置"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“stated student”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“student by domain”已设置"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "若is stated student或is student by domain,则true()"
+        "plain": "若student class is in且is stated student或is student by domain,则true()"
       },
       "Individuals.BigSchoolMinSize": {
         "table": "Individuals",
@@ -105938,13 +115542,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Object为individual ID、attends holds为true(),且subject is student为true()的“attends links”的数量"
       },
+      "Individuals.BigSchoolClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“big school class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的big school class is in"
+      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“school”已设置且big school count不小于big school min size时,individual被视为“Big School”。",
+        "rule": "当以下全部成立:标志“big school class is in”已设置且以下全部成立:标志“school”已设置且big school count不小于big school min size时,individual被视为“Big School”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolClassIsIn",
+            "label": "big school class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -105971,17 +115606,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“school”已设置"
+                  "text": "标志“big school class is in”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "big school count不小于big school min size"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“school”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "big school count不小于big school min size"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "若is school且big school count不小于big school min size,则true()"
+        "plain": "若big school class is in且is school且big school count不小于big school min size,则true()"
       },
       "Individuals.BigSchoolStudentCount": {
         "table": "Individuals",
@@ -106014,21 +115658,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject为individual ID、attends holds为true(),且object is big school为true()的“attends links”的数量"
       },
+      "Individuals.BigSchoolStudentClassIsIn": {
+        "table": "Individuals",
+        "field": "BigSchoolStudentClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“big school student class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的big school student class is in"
+      },
       "Individuals.IsBigSchoolStudent": {
         "table": "Individuals",
         "field": "IsBigSchoolStudent",
         "kind": "formula",
-        "rule": "当big school student count大于0时,individual被视为“Big School Student”。",
+        "rule": "当以下全部成立:标志“big school student class is in”已设置且big school student count大于0时,individual被视为“Big School Student”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolStudentClassIsIn",
+            "label": "big school student class is in"
+          },
           {
             "table": "Individuals",
             "field": "BigSchoolStudentCount",
             "label": "big school student count"
           }
         ],
-        "structure": null,
-        "plain": "若big school student count大于0,则true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Big School Student”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“big school student class is in”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "big school student count大于0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若big school student class is in且big school student count大于0,则true()"
       },
       "Individuals.SubclassIsOn": {
         "table": "Individuals",
@@ -106096,13 +115790,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on且is school"
       },
+      "Individuals.BuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "BuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“building class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的building class is in"
+      },
       "Individuals.IsBuilding": {
         "table": "Individuals",
         "field": "IsBuilding",
         "kind": "formula",
-        "rule": "当以下至少一项成立:标志“stated building”已设置或标志“building by subclass”已设置时,individual被视为“Building”。",
+        "rule": "当以下全部成立:标志“building class is in”已设置且以下至少一项成立:标志“stated building”已设置或标志“building by subclass”已设置时,individual被视为“Building”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedBuilding",
@@ -106116,25 +115841,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "当以下任一成立时,individual被视为“Building”:",
+          "headline": "当以下全部成立时,individual被视为“Building”:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“stated building”已设置"
+                  "text": "标志“building class is in”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "标志“building by subclass”已设置"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“stated building”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“building by subclass”已设置"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "若is stated building或is building by subclass,则true()"
+        "plain": "若building class is in且is stated building或is building by subclass,则true()"
       },
       "Individuals.EmptyBuildingCount": {
         "table": "Individuals",
@@ -106162,13 +115896,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Object为individual ID且attends holds为true()的“attends links”的数量"
       },
+      "Individuals.EmptyBuildingClassIsIn": {
+        "table": "Individuals",
+        "field": "EmptyBuildingClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“empty building class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的empty building class is in"
+      },
       "Individuals.IsEmptyBuilding": {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“building”已设置且empty building count为0时,individual被视为“Empty Building”。",
+        "rule": "当以下全部成立:标志“empty building class is in”已设置且以下全部成立:标志“building”已设置且empty building count为0时,individual被视为“Empty Building”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "EmptyBuildingClassIsIn",
+            "label": "empty building class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsBuilding",
@@ -106190,17 +115955,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“building”已设置"
+                  "text": "标志“empty building class is in”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "empty building count为0"
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“building”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "empty building count为0"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "若is building且empty building count等于0,则true()"
+        "plain": "若empty building class is in且is building且empty building count等于0,则true()"
       },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
@@ -106445,13 +116219,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Subclass is on且is student"
       },
+      "Individuals.PersonClassIsIn": {
+        "table": "Individuals",
+        "field": "PersonClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“person class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的person class is in"
+      },
       "Individuals.IsPerson": {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "当以下至少一项成立:标志“stated person”已设置、标志“person by domain”已设置,或标志“person by subclass”已设置时,individual被视为“Person”。",
+        "rule": "当以下全部成立:标志“person class is in”已设置且以下至少一项成立:标志“stated person”已设置、标志“person by domain”已设置,或标志“person by subclass”已设置时,individual被视为“Person”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedPerson",
@@ -106470,45 +116275,104 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "当以下任一成立时,individual被视为“Person”:",
+          "headline": "当以下全部成立时,individual被视为“Person”:",
           "cases": [],
           "children": [
             {
-              "kind": "any",
+              "kind": "all",
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "标志“stated person”已设置"
+                  "text": "标志“person class is in”已设置"
                 },
                 {
-                  "kind": "leaf",
-                  "text": "标志“person by domain”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“person by subclass”已设置"
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "标志“stated person”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“person by domain”已设置"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "标志“person by subclass”已设置"
+                    }
+                  ]
                 }
               ]
             }
           ]
         },
-        "plain": "若is stated person、is person by domain,或is person by subclass,则true()"
+        "plain": "若person class is in且is stated person、is person by domain,或is person by subclass,则true()"
+      },
+      "Individuals.TeacherClassIsIn": {
+        "table": "Individuals",
+        "field": "TeacherClassIsIn",
+        "kind": "lookup",
+        "rule": "individual的“teacher class is in”在所关联的“reasoning”是“In”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的teacher class is in"
       },
       "Individuals.IsTeacher": {
         "table": "Individuals",
         "field": "IsTeacher",
         "kind": "formula",
-        "rule": "仅当individual被视为“Stated Teacher”时,individual被视为“Teacher”。",
+        "rule": "当以下全部成立:标志“teacher class is in”已设置且标志“stated teacher”已设置时,individual被视为“Teacher”。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          },
           {
             "table": "Individuals",
             "field": "IsStatedTeacher",
             "label": "is stated teacher"
           }
         ],
-        "structure": null,
-        "plain": "若is stated teacher,则true()"
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Teacher”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“teacher class is in”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated teacher”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若teacher class is in且is stated teacher,则true()"
       },
       "Individuals.IsBandstandConcluded": {
         "table": "Individuals",
@@ -106750,6 +116614,246 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若is teacher且并非is stated teacher,则true()"
       },
+      "Individuals.IsStatedBandstandAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBandstandAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated bandstand”已设置且标志“bandstand class is in”已设置时,individual被视为“Stated Bandstand and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBandstand",
+            "label": "is stated bandstand"
+          },
+          {
+            "table": "Individuals",
+            "field": "BandstandClassIsIn",
+            "label": "bandstand class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Stated Bandstand and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated bandstand”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“bandstand class is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated bandstand且bandstand class is in"
+      },
+      "Individuals.IsStatedBuildingAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedBuildingAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated building”已设置且标志“building class is in”已设置时,individual被视为“Stated Building and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedBuilding",
+            "label": "is stated building"
+          },
+          {
+            "table": "Individuals",
+            "field": "BuildingClassIsIn",
+            "label": "building class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Stated Building and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated building”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“building class is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated building且building class is in"
+      },
+      "Individuals.IsStatedPersonAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedPersonAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated person”已设置且标志“person class is in”已设置时,individual被视为“Stated Person and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedPerson",
+            "label": "is stated person"
+          },
+          {
+            "table": "Individuals",
+            "field": "PersonClassIsIn",
+            "label": "person class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Stated Person and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated person”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“person class is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated person且person class is in"
+      },
+      "Individuals.IsStatedSchoolAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedSchoolAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated school”已设置且标志“school class is in”已设置时,individual被视为“Stated School and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedSchool",
+            "label": "is stated school"
+          },
+          {
+            "table": "Individuals",
+            "field": "SchoolClassIsIn",
+            "label": "school class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Stated School and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated school”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“school class is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated school且school class is in"
+      },
+      "Individuals.IsStatedStudentAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedStudentAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated student”已设置且标志“student class is in”已设置时,individual被视为“Stated Student and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedStudent",
+            "label": "is stated student"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentClassIsIn",
+            "label": "student class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Stated Student and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated student”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“student class is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated student且student class is in"
+      },
+      "Individuals.IsStatedTeacherAndIn": {
+        "table": "Individuals",
+        "field": "IsStatedTeacherAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated teacher”已设置且标志“teacher class is in”已设置时,individual被视为“Stated Teacher and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsStatedTeacher",
+            "label": "is stated teacher"
+          },
+          {
+            "table": "Individuals",
+            "field": "TeacherClassIsIn",
+            "label": "teacher class is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,individual被视为“Stated Teacher and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated teacher”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“teacher class is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated teacher且teacher class is in"
+      },
       "Individuals.ConclusionCount": {
         "table": "Individuals",
         "field": "ConclusionCount",
@@ -106810,38 +116914,38 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "StatedCount",
         "kind": "formula",
-        "rule": "individual的“stated count”按 以下条件中成立的数量:标志“stated bandstand”已设置、标志“stated building”已设置、标志“stated person”已设置、标志“stated school”已设置、标志“stated student”已设置、标志“stated teacher”已设置、has address有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。",
+        "rule": "individual的“stated count”按 以下条件中成立的数量:标志“stated bandstand and in”已设置、标志“stated building and in”已设置、标志“stated person and in”已设置、标志“stated school and in”已设置、标志“stated student and in”已设置、标志“stated teacher and in”已设置、has address有值、has favorite color有值、has grade level有值、has role有值,且is juggler,接着是空字符串有值 计算。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
-            "field": "IsStatedBandstand",
-            "label": "is stated bandstand"
+            "field": "IsStatedBandstandAndIn",
+            "label": "is stated bandstand and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedBuilding",
-            "label": "is stated building"
+            "field": "IsStatedBuildingAndIn",
+            "label": "is stated building and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedPerson",
-            "label": "is stated person"
+            "field": "IsStatedPersonAndIn",
+            "label": "is stated person and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedSchool",
-            "label": "is stated school"
+            "field": "IsStatedSchoolAndIn",
+            "label": "is stated school and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedStudent",
-            "label": "is stated student"
+            "field": "IsStatedStudentAndIn",
+            "label": "is stated student and in"
           },
           {
             "table": "Individuals",
-            "field": "IsStatedTeacher",
-            "label": "is stated teacher"
+            "field": "IsStatedTeacherAndIn",
+            "label": "is stated teacher and in"
           },
           {
             "table": "Individuals",
@@ -106870,7 +116974,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "(((((((((若is stated bandstand,则1,否则0加若is stated building,则1,否则0)加若is stated person,则1,否则0)加若is stated school,则1,否则0)加若is stated student,则1,否则0)加若is stated teacher,则1,否则0)加若has address不为\"\",则1,否则0)加若has favorite color不为\"\",则1,否则0)加若has grade level不为\"\",则1,否则0)加若has role不为\"\",则1,否则0)加若is juggler拼接\"\"不为\"\",则1,否则0"
+        "plain": "(((((((((若is stated bandstand and in,则1,否则0加若is stated building and in,则1,否则0)加若is stated person and in,则1,否则0)加若is stated school and in,则1,否则0)加若is stated student and in,则1,否则0)加若is stated teacher and in,则1,否则0)加若has address不为\"\",则1,否则0)加若has favorite color不为\"\",则1,否则0)加若has grade level不为\"\",则1,否则0)加若has role不为\"\",则1,否则0)加若is juggler拼接\"\"不为\"\",则1,否则0"
       },
       "IsParentOfLinks.Name": {
         "table": "IsParentOfLinks",
@@ -112558,4 +122662,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "20102e1394edc6e4" };
+}, stamp: "b286d66249d03ffd" };

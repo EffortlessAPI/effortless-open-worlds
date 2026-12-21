@@ -9,7 +9,7 @@
 //
 // Nothing here draws, and nothing here decides a fact: which rule a kind of fact needs is read from the rows (a rule's
 // AxiomColumn and IsRequired, the tables' Schema rows, the PickLinks rows), never listed in code. A pick is named as
-// the PickLinks rows name it: a property's id, `rule:<RuleId>` or `class:<ClassDefinitionId>`.
+// the PickLinks rows name it: a property's id, `rule:<RuleId>` or `class:<ClassDefinitionId>`; a class the world includes or leaves out is `type:<ThingId>`.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.TownTools = factory(); })(this, function () {
   const blank = (v) => v === null || v === undefined || v === '';
   const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
@@ -61,6 +61,9 @@
 
   // ---- the picks: the kinds of fact the town keeps (links and values), its rules, and the classes it works out
   const CARRIED = '(carried)';
+  // The kinds of thing the world includes (owner, 2026-12-20: a world that is no school has no School and no Student): one pick per class there
+  // is, `type:<ThingId>` (the classes the town works out are their own picks, class:<ClassDefinitionId>). They lead, in a group of their own.
+  const KINDS = '(kinds)';
   function picks(view) {
     const world = view.world || {}, tables = view.schema?.tables || [], fields = view.schema?.fields || [];
     const properties = need(view, 'properties'), rules = need(view, 'rules'), definitions = need(view, 'definitions');
@@ -69,6 +72,7 @@
       ...properties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind === 'object' ? 'link' : 'value', label: p.Label, on: p.IsOutOfOntology !== true, group: p.IsCarried === true ? CARRIED : p.PickGroup ?? '', row: p })),
       ...rules.map((r) => ({ id: `rule:${r.RuleId}`, kind: 'rule', label: r.Label, on: r.IsEnabled === true, group: r.PickGroup ?? '', glyph: r.Glyph || '', about: r.Explanation || '', row: r })),
       ...definitions.filter((d) => !blank(d.SwitchField)).map((d) => ({ id: `class:${d.ClassDefinitionId}`, kind: 'class', label: d.Label, on: world[d.SwitchField] !== false, group: d.PickGroup ?? '', about: d.Meaning || '', row: d })),
+      ...(view.classes || []).filter((c) => !definitions.some((d) => d.ClassDefinitionId === c.id)).map((c) => ({ id: `type:${c.id}`, kind: 'type', label: c.label, on: c.in !== false, group: KINDS, about: '', row: c })),
     ];
     const byId = new Map(all.map((p) => [p.id, p]));
     // What the tables say a property is in the ontology: its own Schema row (a table's, or a column's), or the row of the link it is the other end of.
@@ -93,10 +97,11 @@
       })).map((r) => `rule:${r.RuleId}`);
     };
     const linkNeeds = (id) => (view.picks?.links || []).filter((l) => l.FromPick === id && l.IsRequired === true && byId.has(l.ToPick)).map((l) => l.ToPick);
+    const classNeeds = (id) => { const p = byId.get(id); return p && (p.kind === 'link' || p.kind === 'value') ? [p.row.DomainClass, p.row.RangeClass].filter((c) => !blank(c) && byId.has(`type:${c}`)).map((c) => `type:${c}`) : []; };
     const requiredOf = (id, seen = new Set()) => {
       if (seen.has(id)) return [];
       seen.add(id);
-      const pick = byId.get(id), direct = [...(pick && pick.kind !== 'rule' && pick.kind !== 'class' ? ruleNeeds(id) : []), ...linkNeeds(id)], out = new Set();
+      const pick = byId.get(id), direct = [...(pick && pick.kind !== 'rule' && pick.kind !== 'class' && pick.kind !== 'type' ? ruleNeeds(id) : []), ...classNeeds(id), ...linkNeeds(id)], out = new Set();
       for (const t of direct) { out.add(t); for (const u of requiredOf(t, seen)) out.add(u); }
       return [...out];
     };
@@ -105,10 +110,10 @@
     for (const p of all) p.heldBy = all.filter((x) => x.id !== p.id && x.on && x.needs.includes(p.id)).map((x) => x.label);
     const named = (view.picks?.groups || []).map((g) => ({ id: g.PickGroupId, label: g.Label, about: g.Description || '', sort: Number(g.SortOrder) || 0 })).sort((a, b) => a.sort - b.sort);
     const known = new Set(named.map((g) => g.id));
-    const groups = [...named, ...(all.some((p) => p.group === CARRIED) ? [{ id: CARRIED, label: null, about: '' }] : []), ...(all.some((p) => p.group !== CARRIED && !known.has(p.group)) ? [{ id: '', label: null, about: '' }] : [])]
-      .map((g) => { const mine = all.filter((p) => (g.id === '' ? p.group !== CARRIED && !known.has(p.group) : p.group === g.id)); return { ...g, facts: mine.filter((p) => p.kind === 'link' || p.kind === 'value'), rules: mine.filter((p) => p.kind === 'rule'), classes: mine.filter((p) => p.kind === 'class') }; })
-      .filter((g) => g.facts.length + g.rules.length + g.classes.length);
-    return { all, groups, byId, CARRIED };
+    const groups = [...(all.some((p) => p.group === KINDS) ? [{ id: KINDS, label: null, about: '' }] : []), ...named, ...(all.some((p) => p.group === CARRIED) ? [{ id: CARRIED, label: null, about: '' }] : []), ...(all.some((p) => p.group !== CARRIED && !known.has(p.group)) ? [{ id: '', label: null, about: '' }] : [])]
+      .map((g) => { const mine = all.filter((p) => (g.id === '' ? p.group !== CARRIED && p.group !== KINDS && !known.has(p.group) : p.group === g.id)); return { ...g, facts: mine.filter((p) => p.kind === 'link' || p.kind === 'value'), rules: mine.filter((p) => p.kind === 'rule'), classes: mine.filter((p) => p.kind === 'class'), kinds: mine.filter((p) => p.kind === 'type') }; })
+      .filter((g) => g.facts.length + g.rules.length + g.classes.length + g.kinds.length);
+    return { all, groups, byId, CARRIED, KINDS };
   }
   // Picks switched on or off, as one change. On: with everything they need (a friend link brings Symmetric; Big school brings attends and Domain and
   // range). Off: only what was unticked; every rule stays as it is (owner, 2026-12-19, reversing "the rules follow along from their properties" of
@@ -124,6 +129,7 @@
       if (!mainly) also.push(p.label);
       if (p.kind === 'rule') ops.push({ op: 'rule', rule: p.row.RuleId, on: value });
       else if (p.kind === 'class') values[p.row.SwitchField] = value;
+      else if (p.kind === 'type') ops.push({ op: 'uses', class: p.row.id, on: value });
       else ops.push({ op: 'property', property: p.id, on: value });
     };
     for (const id of ids) if (!byId.has(id)) throw new Error(`The town has no pick ${id}`);

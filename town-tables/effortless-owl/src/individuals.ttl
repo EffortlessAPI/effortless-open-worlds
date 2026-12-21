@@ -895,6 +895,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.Reasoning a effortless-t
     effortless-towns-with-a-rulebook-underneath:fieldName "Reasoning" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:Individuals.BandstandClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.BandstandClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.BandstandClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "BandstandClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:Individuals.IsBandstand a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsBandstand" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsBandstand" ;
@@ -923,6 +930,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsSchoolByDomain a effor
     effortless-towns-with-a-rulebook-underneath:fieldName "IsSchoolByDomain" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:Individuals.SchoolClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.SchoolClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.SchoolClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "SchoolClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:Individuals.IsSchool a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsSchool" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsSchool" ;
@@ -942,6 +956,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsStudentByDomain a effo
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStudentByDomain" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsStudentByDomain" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.StudentClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.StudentClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.StudentClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "StudentClassIsIn" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:Individuals.IsStudent a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -972,6 +993,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.BigSchoolCount a effortl
     effortless-towns-with-a-rulebook-underneath:fieldName "BigSchoolCount" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:Individuals.BigSchoolClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.BigSchoolClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.BigSchoolClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "BigSchoolClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:Individuals.IsBigSchool a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsBigSchool" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsBigSchool" ;
@@ -991,6 +1019,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.BigSchoolStudentCount a 
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.BigSchoolStudentCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "BigSchoolStudentCount" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.BigSchoolStudentClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.BigSchoolStudentClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.BigSchoolStudentClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "BigSchoolStudentClassIsIn" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:Individuals.IsBigSchoolStudent a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -1014,6 +1049,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsBuildingBySubclass a e
     effortless-towns-with-a-rulebook-underneath:fieldName "IsBuildingBySubclass" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:Individuals.BuildingClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.BuildingClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.BuildingClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "BuildingClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:Individuals.IsBuilding a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsBuilding" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsBuilding" ;
@@ -1026,6 +1068,13 @@ effortless-towns-with-a-rulebook-underneath:Individuals.EmptyBuildingCount a eff
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.EmptyBuildingCount" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "EmptyBuildingCount" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.EmptyBuildingClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.EmptyBuildingClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.EmptyBuildingClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "EmptyBuildingClassIsIn" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:Individuals.IsEmptyBuilding a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -1077,11 +1126,25 @@ effortless-towns-with-a-rulebook-underneath:Individuals.IsPersonBySubclass a eff
     effortless-towns-with-a-rulebook-underneath:fieldName "IsPersonBySubclass" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-towns-with-a-rulebook-underneath:Individuals.PersonClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.PersonClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.PersonClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "PersonClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-towns-with-a-rulebook-underneath:Individuals.IsPerson a effortless-towns-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.IsPerson" ;
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsPerson" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "IsPerson" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.TeacherClassIsIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.TeacherClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.TeacherClassIsIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "TeacherClassIsIn" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:Individuals.IsTeacher a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -1523,6 +1586,48 @@ effortless-towns-with-a-rulebook-underneath:TeachesLinks.TeachesIsStatedAndIn a 
     effortless-towns-with-a-rulebook-underneath:eRBFieldId "TeachesLinks.TeachesIsStatedAndIn" ;
     effortless-towns-with-a-rulebook-underneath:eRBTable "TeachesLinks" ;
     effortless-towns-with-a-rulebook-underneath:fieldName "TeachesIsStatedAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsStatedBandstandAndIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsStatedBandstandAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStatedBandstandAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsStatedBandstandAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsStatedBuildingAndIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsStatedBuildingAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStatedBuildingAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsStatedBuildingAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsStatedPersonAndIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsStatedPersonAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStatedPersonAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsStatedPersonAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsStatedSchoolAndIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsStatedSchoolAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStatedSchoolAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsStatedSchoolAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsStatedStudentAndIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsStatedStudentAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStatedStudentAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsStatedStudentAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-towns-with-a-rulebook-underneath:Individuals.IsStatedTeacherAndIn a effortless-towns-with-a-rulebook-underneath:ERBFields ;
+    erb:key "Individuals.IsStatedTeacherAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBFieldId "Individuals.IsStatedTeacherAndIn" ;
+    effortless-towns-with-a-rulebook-underneath:eRBTable "Individuals" ;
+    effortless-towns-with-a-rulebook-underneath:fieldName "IsStatedTeacherAndIn" ;
     effortless-towns-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-towns-with-a-rulebook-underneath:AttendsLinks.ConclusionCount a effortless-towns-with-a-rulebook-underneath:ERBFields ;
@@ -2151,6 +2256,15 @@ effortless-towns-with-a-rulebook-underneath:world a effortless-towns-with-a-rule
     effortless-towns-with-a-rulebook-underneath:isSpouseOfIsIn true ;
     effortless-towns-with-a-rulebook-underneath:playsAtIsIn false ;
     effortless-towns-with-a-rulebook-underneath:teachesIsIn false ;
+    effortless-towns-with-a-rulebook-underneath:bandstandClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:bigSchoolClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:bigSchoolStudentClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:buildingClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:emptyBuildingClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:personClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:schoolClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:studentClassIsIn true ;
+    effortless-towns-with-a-rulebook-underneath:teacherClassIsIn true ;
     effortless-towns-with-a-rulebook-underneath:clockInstant "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
     effortless-towns-with-a-rulebook-underneath:clockSetAt "2026-12-20T12:00:00+00:00"^^xsd:dateTime ;
     effortless-towns-with-a-rulebook-underneath:clockIsRunning true ;

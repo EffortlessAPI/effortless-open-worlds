@@ -712,6 +712,9 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 .props-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px 0 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 0.7rem; line-height: 1.55; cursor: pointer; }
 .props-chip input { margin: 0; width: 12px; height: 12px; accent-color: var(--fx); }
 .props-chip.on { border-color: var(--fx); }
+/* a kind of thing (a class) a kind of fact that is on needs: held in, and says by whom on hover */
+.props-chip.held { opacity: 0.75; cursor: not-allowed; }
+.props-group.kinds { padding-bottom: 4px; border-bottom: 1px dashed var(--line); margin-bottom: 4px; }
 
 /* (The graph's thumbnail gear is in the graph's bar, beside the plus: `.pop-open.gear` above. Its pop-up opens under the bar, at the right, as the plus's does.) */
 .props-chip.works { border-style: dashed; }

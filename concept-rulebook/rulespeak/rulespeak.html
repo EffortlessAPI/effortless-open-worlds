@@ -482,6 +482,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="en-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="en-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -500,6 +509,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -509,6 +519,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -516,12 +527,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -1409,6 +1422,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1444,15 +1466,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="en-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="en-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -1594,11 +1607,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -2246,6 +2259,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات boolean)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -2264,6 +2286,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -2273,6 +2296,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -2280,12 +2304,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -3173,6 +3199,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات boolean)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -3208,15 +3243,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="ar-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="بيانات أصلية">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات boolean)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="ar-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -3358,11 +3384,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -4010,6 +4036,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="de-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp boolean); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="de-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -4028,6 +4063,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -4037,6 +4073,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -4044,12 +4081,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -4937,6 +4976,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp boolean); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -4972,15 +5020,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="de-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Grundwahrheit">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp boolean); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="de-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -5122,11 +5161,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -5774,6 +5813,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="es-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo boolean); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="es-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -5792,6 +5840,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -5801,6 +5850,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -5808,12 +5858,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -6701,6 +6753,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo boolean); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -6736,15 +6797,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="es-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdad fundamental">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo boolean); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="es-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -6886,11 +6938,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -7538,6 +7590,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type boolean) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -7556,6 +7617,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -7565,6 +7627,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -7572,12 +7635,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -8465,6 +8530,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type boolean) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -8500,15 +8574,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="fr-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Vérité de base">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type boolean) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="fr-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -8650,11 +8715,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -9302,6 +9367,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार boolean); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -9320,6 +9394,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -9329,6 +9404,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -9336,12 +9412,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -10229,6 +10307,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार boolean); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -10264,15 +10351,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="hi-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार boolean); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="hi-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -10414,11 +10492,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -11066,6 +11144,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="id-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data boolean); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="id-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -11084,6 +11171,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -11093,6 +11181,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -11100,12 +11189,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -11993,6 +12084,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data boolean); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -12028,15 +12128,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="id-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Fakta dasar">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data boolean); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="id-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -12178,11 +12269,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -12830,6 +12921,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="it-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo boolean); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="it-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -12848,6 +12948,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -12857,6 +12958,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -12864,12 +12966,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -13757,6 +13861,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo boolean); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -13792,15 +13905,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="it-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Verità di base">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo boolean); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="it-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -13942,11 +14046,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -14594,6 +14698,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 boolean)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -14612,6 +14725,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -14621,6 +14735,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -14628,12 +14743,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -15521,6 +15638,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 boolean)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -15556,15 +15682,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="ja-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="グラウンドトゥルース">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 boolean)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="ja-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -15706,11 +15823,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -16358,6 +16475,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 boolean), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -16376,6 +16502,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -16385,6 +16512,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -16392,12 +16520,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -17285,6 +17415,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 boolean), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -17320,15 +17459,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="ko-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="원천 데이터">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 boolean), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="ko-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -17470,11 +17600,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -18122,6 +18252,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype boolean); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -18140,6 +18279,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -18149,6 +18289,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -18156,12 +18297,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -19049,6 +19192,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype boolean); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -19084,15 +19236,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="nl-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Grondwaarheid">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype boolean); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="nl-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -19234,11 +19377,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -19886,6 +20029,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo boolean); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -19904,6 +20056,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -19913,6 +20066,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -19920,12 +20074,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -20813,6 +20969,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo boolean); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -20848,15 +21013,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="pt-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdade fundamental">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo boolean); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="pt-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -20998,11 +21154,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -21650,6 +21806,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип boolean); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -21668,6 +21833,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -21677,6 +21843,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -21684,12 +21851,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -22577,6 +22746,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип boolean); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -22612,15 +22790,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="ru-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Первичная истина">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип boolean); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="ru-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -22762,11 +22931,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -23414,6 +23583,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü boolean); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -23432,6 +23610,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -23441,6 +23620,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -23448,12 +23628,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -24341,6 +24523,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü boolean); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -24376,15 +24567,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="tr-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Temel veri">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü boolean); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="tr-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -24526,11 +24708,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -25178,6 +25360,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu boolean); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -25196,6 +25387,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -25205,6 +25397,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -25212,12 +25405,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -26105,6 +26300,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu boolean); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -26140,15 +26344,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="vi-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="Dữ liệu gốc">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu boolean); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="vi-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -26290,11 +26485,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>
@@ -26942,6 +27137,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-things-isoutofontology" data-entity="Thing" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 boolean);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-things-badge" data-entity="Thing" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -26960,6 +27164,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
       </tr></thead>
       <tbody>
@@ -26969,6 +27174,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Martin</td>
@@ -26976,12 +27182,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>false</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Clara</td>
           <td>3</td>
           <td>—</td>
           <td>false</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>
@@ -27869,6 +28077,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Is Out of Ontology</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 boolean);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbtables-badge" data-entity="ERB Table" data-field="Badge">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -27904,15 +28121,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <span class="pill pill-muted">boolean</span>
     </div>
     <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
-    </article>
-  <article class="field tone-raw" id="zh-f-erbtables-isoutofontology" data-entity="ERB Table" data-field="Is Out of Ontology">
-    <div class="field-head">
-      <span class="field-glyph" title="基础事实">●</span>
-      <span class="field-name">Is Out of Ontology</span>
-      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 boolean);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
-      <span class="pill pill-muted">boolean</span>
-    </div>
-    <p class="field-note elem elem-desc">For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.</p>
     </article>
   <article class="field tone-raw" id="zh-f-erbtables-pickgroup" data-entity="ERB Table" data-field="Pick Group">
     <div class="field-head">
@@ -28054,11 +28262,11 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sub Class of</th>
         <th>Is Carried</th>
+        <th>Is Out of Ontology</th>
         <th>Badge</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
         <th>Is Transitive</th>
-        <th>Is Out of Ontology</th>
         <th>Pick Group</th>
         <th>Inverse Wording</th>
         <th>Lineage</th>

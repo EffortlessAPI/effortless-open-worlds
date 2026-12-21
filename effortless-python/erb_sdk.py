@@ -2719,7 +2719,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Things', 'file': 'things', 'rulebook_rows': 16, 'key': 'thing_id',
      'compute': compute_things_fields,
-     'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'sub_class_of', 'is_carried', 'badge', 'portrait_name', 'portrait_page', 'portrait_image', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
+     'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'sub_class_of', 'is_carried', 'is_out_of_ontology', 'badge', 'portrait_name', 'portrait_page', 'portrait_image', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
      'datatypes': {'portrait_name': 'string', 'portrait_page': 'string', 'portrait_image': 'string', 'name': 'string', 'node_key': 'string', 'count_of_children': 'integer', 'count_of_grandchildren': 'integer', 'count_of_descendants': 'integer', 'count_as_place': 'integer', 'count_as_subject': 'integer', 'count_as_object': 'integer', 'is_in_graph': 'boolean', 'node_kind': 'string'},
      'calculated': {'is_in_graph', 'name', 'node_key', 'node_kind'},
      'lookups': [
@@ -2942,7 +2942,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 587, 'key': 'town_text_id',
+    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 591, 'key': 'town_text_id',
      'compute': compute_town_texts_fields,
      'fields': ['town_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

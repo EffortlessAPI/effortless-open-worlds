@@ -23,7 +23,7 @@ import { createTables } from './lib/tables.mjs';
 import { createTablesEngine } from './lib/tables-engine.mjs';
 import { createDiscuss } from './lib/discuss.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
-import { layTown, layTownInto, dropOrphans, townTables } from './lib/laytown.mjs';
+import { layTown, layTownInto, dropOrphans, oneWorld, townTables } from './lib/laytown.mjs';
 import { createCopies, inTurn } from './lib/copies.mjs';
 import { createPeople } from './lib/people.mjs';
 import { rulebookWithRows, readHub, parseHub, storedRows, layOut, hashOnDisk } from './lib/hub.mjs';
@@ -1215,7 +1215,7 @@ const discuss = createDiscuss({
         const page = await explainer.page(engine), t = await townNow(req);
         return JSON.stringify({
           individuals: t.individuals.map((i) => ({ id: i.id, name: i.label, classes: [...new Set(t.isA.filter((m) => m.individual === i.id).map((m) => m.class))] })),
-          classes: t.classes.map((c) => ({ id: c.id, name: c.label, ...(c.subClassOf ? { kind_of: c.subClassOf } : {}) })),
+          classes: t.classes.map((c) => ({ id: c.id, name: c.label, ...(c.subClassOf ? { kind_of: c.subClassOf } : {}), ...(c.in === false ? { left_out_of_this_world: true } : {}) })),
           stated_facts: page.facts.filter((f) => f.is_in_effect).map((f) => ({ id: f.statement_id, sentence: sentence(f) })),
           rules: [...page.rules, ...page.addedRules].map((r) => ({ id: r.rule_id, name: r.label, on: r.is_enabled, says: r.explanation })),
           concluded: [...t.links.filter((l) => l.concluded && !l.stated).map((l) => `${l.subject}|${l.property}|${l.object}`), ...t.isA.filter((m) => m.concluded && !m.stated).map((m) => `${m.individual}|isA|${m.class}`)],
@@ -1237,6 +1237,12 @@ const discuss = createDiscuss({
       }),
       unstateFact: ({ statement_id }) => write(async () => { await explainer.switchFact(engine, statement_id, false); return `Switched off: ${statement_id}`; }),
       switchRule: ({ rule, on }) => write(async () => { explainer.switchRule(rule, on); return `The ${rule} rule is ${on ? 'on' : 'off'}`; }),
+      // What the world includes: a class (a kind of thing) or a property (a kind of fact), the pages' own change (changeTown, op uses).
+      includes: ({ class: cls, property, on }) => write(async () => {
+        await changeTown(req, [{ op: 'uses', ...(cls != null ? { class: cls } : { property }), on: on === true }]);
+        const label = cls != null ? explainer.classSaid(cls).Label : ws.need('Properties', String(property)).Label;
+        return `${label} is ${on === true ? 'part of this world now' : 'left out of this world now: its facts are kept, and none holds'}`;
+      }),
       addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
       // A class the town did not have, optionally a kind of another class: the pages' own change (changeTown, op class).
       addClass: ({ name, kind_of }) => write(async () => {
@@ -1305,7 +1311,7 @@ app.post('/api/discuss', route((req) => discuss.chat(req.body.messages, req)));
 // What the one Reasoning row of the town's tables says, set on the stored rulebook's own rows: a rule's switch, a
 // property's place in the ontology, a setting of the one world row (the same name in both). Only what differs is
 // written. Which field of the tables says which is the platform's to know (reasoning.py said); the rows are ours.
-function saidByTables({ rules, properties, settings }) {
+function saidByTables({ rules, properties, classes = {}, settings }) {
   for (const [id, on] of Object.entries(rules)) {
     const rule = ws.get('Rules', id);
     if (!rule) throw new Error(`The tables switch the rule ${id}, which the rulebook's Rules table does not have`);
@@ -1315,6 +1321,16 @@ function saidByTables({ rules, properties, settings }) {
     const property = ws.get('Properties', id);
     if (!property) throw new Error(`The tables switch the property ${id}, which the rulebook's Properties table does not have`);
     if ((property.IsOutOfOntology !== true) !== isIn) ws.patch('Properties', id, { IsOutOfOntology: !isIn });
+  }
+  for (const [id, isIn] of Object.entries(classes)) {
+    // (a class the world works out, a ClassDefinitions row, is in its tables too; it is switched on its own, by its SwitchField, never out of the ontology)
+    if (!ws.get('Things', id) && ws.get('ClassDefinitions', id)) {
+      if (isIn !== true) throw new Error(`The tables leave the class ${id} out of the ontology, and ${id} is a class the world works out (ClassDefinitions): it is switched by its own switch, never left out`);
+      continue;
+    }
+    const cls = ws.get('Things', id);
+    if (!cls || cls.Kind !== 'class') throw new Error(`The tables switch the class ${id}, which the rulebook's Things table has no class for`);
+    if ((cls.IsOutOfOntology !== true) !== isIn) ws.patch('Things', id, { IsOutOfOntology: !isIn });
   }
   const worlds = ws.rows('Graphs');
   if (worlds.length !== 1) throw new Error(`The rulebook's Graphs table holds ${worlds.length} rows; it describes exactly one world`);
@@ -1411,14 +1427,14 @@ async function townNow(req) {
   for (let asked = 1; ; asked++) {
     const at = ws.version;
     facts = await tablesEngine.facts(engine, engineIdOf(req));
-    things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf']);
+    things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf', 'IsOutOfOntology']);
     if (ws.version === at && facts.rowsAt === at) break;
     if (asked >= 6) throw new Error('The world changed six times while it was being computed: ask again in a moment');
   }
   const inOrder = (rows) => [...rows].sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
-    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null })),
+    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true })),
     links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, totalsAt: facts.totalsAt, kinds: facts.kinds, checkKinds: facts.checkKinds, gaps: facts.gaps, schema: facts.schema,
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
@@ -1498,6 +1514,17 @@ async function changeTown(req, ops) {
     } else if (op.op === 'view') await changeViews(op);
     else if (op.op === 'rule') explainer.switchRule(ws.need('Rules', String(op.rule)).RuleId, op.on === true);
     else if (op.op === 'property') ws.patch('Properties', ws.need('Properties', String(op.property)).PropertyId, { IsOutOfOntology: op.on !== true });
+    // What the world includes (owner, 2026-12-20: a world that is no school has no School and no Student): a class or a kind of fact, in or out of
+    // its ontology. A class that is out has nobody in it, stated or concluded, and its facts are kept (the tables' <Class>ClassIsIn).
+    else if (op.op === 'uses') {
+      if ((op.class == null) === (op.property == null)) throw new Error('Say what the world includes or leaves out: { op: \'uses\', class, on } or { op: \'uses\', property, on }');
+      if (op.property != null) ws.patch('Properties', ws.need('Properties', String(op.property)).PropertyId, { IsOutOfOntology: op.on !== true });
+      else {
+        const cls = explainer.classSaid(op.class);
+        if (!cls) throw new Error(`"${op.class}" is not a class of this world: the classes are ${ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => t.Label).join(', ')}`);
+        ws.patch('Things', cls.ThingId, { IsOutOfOntology: op.on !== true });
+      }
+    }
     else if (op.op === 'set') {
       const may = settable(), world = worldRow(), fields = ws.table('Graphs');
       for (const [name, value] of Object.entries(op.values || {})) {
@@ -1772,7 +1799,7 @@ async function takeParts(from, engine) {
 // Rows laid over the town as it is, table by table, with the candidate rows the rules read brought in line. Refused, by name, when a stated fact would be
 // left with no person or property to stand on. Unsaved, like any change. said: the words for that refusal ({part} of version {number}).
 async function layRows(sources, engine, said) {
-  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)])));
+  ws.replaceAll(oneWorld(ws, Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)]))));
   dropOrphans(ws, townTables(ws));                // what names somebody or something the mix does not have goes (laytown.mjs)
   const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
   if (lostStated.length) throw new Error(fill(explainer.text('versions-take-lost'), { ...said, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
@@ -1881,7 +1908,7 @@ async function pullFromVersion(n, { kinds = [], people = false }, engine) {
     for (const r of theirRows) {
       if (!r.IsStated && !r.IsListed) continue;
       ensureThing(r.Subject); ensureThing(r.ObjectThing);
-      if (!ws.get('Statements', r.StatementId)) ws.insert('Statements', { ...copy('Statements', r), IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
+      if (!ws.get('Statements', r.StatementId)) ws.insert('Statements', { ...copy('Statements', r), Graph: worldRow().GraphId, IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
       if (r.IsStated) ws.patch('Statements', r.StatementId, { IsListed: true, IsStated: true, ActivationSeq: next.seq++ });
       else if (r.IsListed && !ws.get('Statements', r.StatementId).IsListed) ws.patch('Statements', r.StatementId, { IsListed: true, SortOrder: next.listed++ });
     }

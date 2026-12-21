@@ -27,49 +27,64 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Has Role | A defined attribute. | _hasRole._ |
 | Is Juggler | True when an empty string. | _isJuggler._ |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
-| Is Bandstand | True when the stated bandstand flag is set. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
+| Bandstand Class is in | True when the linked reasoning is in. | _Whether the class Bandstand is part of the ontology._ |
+| Is Bandstand | True when all of the following hold: the bandstand class is in flag is set and the stated bandstand flag is set. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
 | Attends As Object Count | The number of the individual's attends links that attend a holds. | _How many attends facts hold with this individual as their object._ |
 | Domain Range is on | True when the linked reasoning is on. | _Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
 | Is School by Domain | True when all of the following hold: the domain range is on flag is set and the attends as object count is greater than 0. | _TRUE when a property whose domain or range is School is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is School | True when at least one of the following holds: the stated school flag is set or the school by domain flag is set. | _TRUE when this individual is a School: stated, or concluded._ |
+| School Class is in | True when the linked reasoning is in. | _Whether the class School is part of the ontology._ |
+| Is School | True when all of the following hold: the school class is in flag is set and at least one of the following holds: the stated school flag is set or the school by domain flag is set. | _TRUE when this individual is a School: stated, or concluded._ |
 | Attends As Subject Count | The number of the individual's attends links that attend a holds. | _How many attends facts hold with this individual as their subject._ |
 | Is Student by Domain | True when all of the following hold: the domain range is on flag is set and at least one of the following holds: the attends as subject count is greater than 0; the has grade level has a value; or the has role has a value. | _TRUE when a property whose domain or range is Student is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Student | True when at least one of the following holds: the stated student flag is set or the student by domain flag is set. | _TRUE when this individual is a Student: stated, or concluded._ |
+| Student Class is in | True when the linked reasoning is in. | _Whether the class Student is part of the ontology._ |
+| Is Student | True when all of the following hold: the student class is in flag is set and at least one of the following holds: the stated student flag is set or the student by domain flag is set. | _TRUE when this individual is a Student: stated, or concluded._ |
 | Big School Min Size | Taken from the linked reasoning. | _The setting BigSchoolMinSize, from the one row of Reasoning._ |
 | Big School Count | The number of the individual's attends links that attend a holds and are subject is student. | _How many attends facts to it whose other end is a Student hold: what BigSchool is defined by._ |
-| Is Big School | True when all of the following hold: the school flag is set and the big school count is at least the big school min size. | _TRUE when this individual is what BigSchool is defined as._ |
+| Big School Class is in | True when the linked reasoning is in. | _Whether the class BigSchool is part of the ontology._ |
+| Is Big School | True when all of the following hold: the big school class is in flag is set and all of the following hold: the school flag is set and the big school count is at least the big school min size. | _TRUE when this individual is what BigSchool is defined as._ |
 | Big School Student Count | The number of the individual's attends links that attend a holds and are object is big school. | _How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by._ |
-| Is Big School Student | True when the big school student count is greater than 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
+| Big School Student Class is in | True when the linked reasoning is in. | _Whether the class BigSchoolStudent is part of the ontology._ |
+| Is Big School Student | True when all of the following hold: the big school student class is in flag is set and the big school student count is greater than 0. | _TRUE when this individual is what BigSchoolStudent is defined as._ |
 | Subclass is on | True when the linked reasoning is on. | _Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of._ |
 | Is Building by Subclass | True when all of the following hold: the subclass is on flag is set and the school flag is set. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
-| Is Building | True when at least one of the following holds: the stated building flag is set or the building by subclass flag is set. | _TRUE when this individual is a Building: stated, or concluded._ |
+| Building Class is in | True when the linked reasoning is in. | _Whether the class Building is part of the ontology._ |
+| Is Building | True when all of the following hold: the building class is in flag is set and at least one of the following holds: the stated building flag is set or the building by subclass flag is set. | _TRUE when this individual is a Building: stated, or concluded._ |
 | Empty Building Count | The number of the individual's attends links that attend a holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
-| Is Empty Building | True when all of the following hold: the building flag is set and the empty building count is 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Empty Building Class is in | True when the linked reasoning is in. | _Whether the class EmptyBuilding is part of the ontology._ |
+| Is Empty Building | True when all of the following hold: the empty building class is in flag is set and all of the following hold: the building flag is set and the empty building count is 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Is Parent of As Subject Count | The number of the individual's is parent of links that are parent of holdses. | _How many isParentOf facts hold with this individual as their subject._ |
 | Is Sibling of As Subject Count | The number of the individual's is sibling of links that are sibling of holdses. | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Spouse of As Subject Count | The number of the individual's is spouse of links that are spouse of holdses. | _How many isSpouseOf facts hold with this individual as their subject._ |
 | Is Parent of As Object Count | The number of the individual's is parent of links that are parent of holdses. | _How many isParentOf facts hold with this individual as their object._ |
 | Is Person by Domain | True when all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the is parent of as object count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Is Person by Subclass | True when all of the following hold: the subclass is on flag is set and the student flag is set. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
-| Is Person | True when at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set. | _TRUE when this individual is a Person: stated, or concluded._ |
-| Is Teacher | True when the stated teacher flag is set. | _TRUE when this individual is a Teacher: stated, or concluded._ |
+| Person Class is in | True when the linked reasoning is in. | _Whether the class Person is part of the ontology._ |
+| Is Person | True when all of the following hold: the person class is in flag is set and at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Teacher Class is in | True when the linked reasoning is in. | _Whether the class Teacher is part of the ontology._ |
+| Is Teacher | True when all of the following hold: the teacher class is in flag is set and the stated teacher flag is set. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | True when all of the following hold: the bandstand flag is set and the stated bandstand flag is not set. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | True when all of the following hold: the building flag is set and the stated building flag is not set. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
 | Is Person Concluded | True when all of the following hold: the person flag is set and the stated person flag is not set. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
 | Is School Concluded | True when all of the following hold: the school flag is set and the stated school flag is not set. | _TRUE when this individual is a School and nobody stated it: a conclusion._ |
 | Is Student Concluded | True when all of the following hold: the student flag is set and the stated student flag is not set. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | True when all of the following hold: the teacher flag is set and the stated teacher flag is not set. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
+| Is Stated Bandstand and in | True when all of the following hold: the stated bandstand flag is set and the bandstand class is in flag is set. | _TRUE when this individual is stated to be a Bandstand and Bandstand is part of the ontology._ |
+| Is Stated Building and in | True when all of the following hold: the stated building flag is set and the building class is in flag is set. | _TRUE when this individual is stated to be a Building and Building is part of the ontology._ |
+| Is Stated Person and in | True when all of the following hold: the stated person flag is set and the person class is in flag is set. | _TRUE when this individual is stated to be a Person and Person is part of the ontology._ |
+| Is Stated School and in | True when all of the following hold: the stated school flag is set and the school class is in flag is set. | _TRUE when this individual is stated to be a School and School is part of the ontology._ |
+| Is Stated Student and in | True when all of the following hold: the stated student flag is set and the student class is in flag is set. | _TRUE when this individual is stated to be a Student and Student is part of the ontology._ |
+| Is Stated Teacher and in | True when all of the following hold: the stated teacher flag is set and the teacher class is in flag is set. | _TRUE when this individual is stated to be a Teacher and Teacher is part of the ontology._ |
 | Conclusion Count | Computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the building concluded flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set. | _How many conclusions are counted on this row._ |
-| Stated Count | Computed as the count of the following that hold: the stated bandstand flag is set; the stated building flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value. | _How many facts this row states._ |
+| Stated Count | Computed as the count of the following that hold: the stated bandstand and in flag is set; the stated building and in flag is set; the stated person and in flag is set; the stated school and in flag is set; the stated student and in flag is set; the stated teacher and in flag is set; the has address has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value. | _How many facts this row states._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Is Big School ƒ | Big School Student Count ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Is Building ƒ | Empty Building Count ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | — | 4 | true | true | true | 0 | false | — | 3 | 4 | true | 0 | — | true | true | true | 4 | — | 0 | 0 | 0 | 0 | false | false | — | — | — | true | — | true | — | — | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | — | 0 | true | false | — | 0 | false | — | 3 | 0 | — | 0 | — | true | false | — | 0 | — | 0 | 0 | 1 | 0 | true | false | true | — | — | — | true | — | — | — | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | — | 0 | true | false | — | 1 | true | true | 3 | 0 | — | 1 | true | true | false | — | 0 | — | 0 | 1 | 0 | 1 | true | true | true | — | — | — | true | — | true | — | 3 | 2 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | 4 | true | — | 0 | 0 | 0 | 0 | false | false | true | — | true | — | — | true | — | true | — | — | false | false | false | false | false | false | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | 0 | true | — | 0 | 0 | 1 | 0 | true | false | true | true | true | — | — | — | true | — | — | — | false | false | false | false | false | false | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | 0 | true | — | 0 | 1 | 0 | 1 | true | true | true | true | true | — | — | — | true | — | true | — | false | false | false | false | false | false | 3 | 2 |
 
 _ƒ marks a computed column._
 
@@ -526,6 +541,15 @@ _ƒ marks a computed column._
 | Is Spouse of is in | True when an empty string. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | True when an empty string. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | True when an empty string. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | True when an empty string. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | True when an empty string. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | True when an empty string. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | True when an empty string. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | True when an empty string. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | True when an empty string. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | True when an empty string. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | True when an empty string. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | True when an empty string. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | A defined attribute. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | A defined attribute. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
 | Clock is Running | True when an empty string. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
@@ -564,9 +588,9 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
 
 _ƒ marks a computed column._
 
@@ -731,211 +755,226 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | ID | Declarative rule |
 |----|------------------|
 | **DR-1 Name** | The individual's name is determined by the following priority:<br>1. the individual ID, if the label is blank;<br>2. in all other cases, the label. |
-| **DR-2 Is Bandstand** | An individual is considered a bandstand only if the individual is considered a stated bandstand. |
-| **DR-3 Attends As Object Count** | An individual's attends as object count is the number of the individual's attends links that attend a holds. |
-| **DR-4 Domain Range is on** | An individual's domain range is on when the linked reasoning is on. |
-| **DR-5 Is School by Domain** | An individual is considered a school by domain if all of the following hold: the domain range is on flag is set and the attends as object count is greater than 0. |
-| **DR-6 Is School** | An individual is considered a school if at least one of the following holds: the stated school flag is set or the school by domain flag is set. |
-| **DR-7 Attends As Subject Count** | An individual's attends as subject count is the number of the individual's attends links that attend a holds. |
-| **DR-8 Is Student by Domain** | An individual is considered a student by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the attends as subject count is greater than 0; the has grade level has a value; or the has role has a value. |
-| **DR-9 Is Student** | An individual is considered a student if at least one of the following holds: the stated student flag is set or the student by domain flag is set. |
-| **DR-10 Big School Min Size** | An individual's big school min size — taken from the linked reasoning. |
-| **DR-11 Big School Count** | An individual's big school count is the number of the individual's attends links that attend a holds and are subject is student. |
-| **DR-12 Is Big School** | An individual is considered a big school if all of the following hold: the school flag is set and the big school count is at least the big school min size. |
-| **DR-13 Big School Student Count** | An individual's big school student count is the number of the individual's attends links that attend a holds and are object is big school. |
-| **DR-14 Is Big School Student** | An individual is considered a big school student if the big school student count is greater than 0. |
-| **DR-15 Subclass is on** | An individual's subclass is on when the linked reasoning is on. |
-| **DR-16 Is Building by Subclass** | An individual is considered a building by subclass if all of the following hold: the subclass is on flag is set and the school flag is set. |
-| **DR-17 Is Building** | An individual is considered building if at least one of the following holds: the stated building flag is set or the building by subclass flag is set. |
-| **DR-18 Empty Building Count** | An individual's empty building count is the number of the individual's attends links that attend a holds. |
-| **DR-19 Is Empty Building** | An individual is considered empty-building if all of the following hold: the building flag is set and the empty building count is 0. |
-| **DR-20 Is Parent of As Subject Count** | An individual's is parent of as subject count is the number of the individual's is parent of links that are parent of holdses. |
-| **DR-21 Is Sibling of As Subject Count** | An individual's is sibling of as subject count is the number of the individual's is sibling of links that are sibling of holdses. |
-| **DR-22 Is Spouse of As Subject Count** | An individual's is spouse of as subject count is the number of the individual's is spouse of links that are spouse of holdses. |
-| **DR-23 Is Parent of As Object Count** | An individual's is parent of as object count is the number of the individual's is parent of links that are parent of holdses. |
-| **DR-24 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the is parent of as object count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value. |
-| **DR-25 Is Person by Subclass** | An individual is considered a person by subclass if all of the following hold: the subclass is on flag is set and the student flag is set. |
-| **DR-26 Is Person** | An individual is considered a person if at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set. |
-| **DR-27 Is Teacher** | An individual is considered a teacher only if the individual is considered a stated teacher. |
-| **DR-28 Is Bandstand Concluded** | An individual is considered bandstand-concluded if all of the following hold: the bandstand flag is set and the stated bandstand flag is not set. |
-| **DR-29 Is Building Concluded** | An individual is considered building-concluded if all of the following hold: the building flag is set and the stated building flag is not set. |
-| **DR-30 Is Person Concluded** | An individual is considered person-concluded if all of the following hold: the person flag is set and the stated person flag is not set. |
-| **DR-31 Is School Concluded** | An individual is considered school-concluded if all of the following hold: the school flag is set and the stated school flag is not set. |
-| **DR-32 Is Student Concluded** | An individual is considered student-concluded if all of the following hold: the student flag is set and the stated student flag is not set. |
-| **DR-33 Is Teacher Concluded** | An individual is considered teacher-concluded if all of the following hold: the teacher flag is set and the stated teacher flag is not set. |
-| **DR-34 Conclusion Count** | An individual's conclusion count is computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the building concluded flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set. |
-| **DR-35 Stated Count** | An individual's stated count is computed as the count of the following that hold: the stated bandstand flag is set; the stated building flag is set; the stated person flag is set; the stated school flag is set; the stated student flag is set; the stated teacher flag is set; the has address has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value. |
-| **DR-36 Name** | An is parent of links's name is computed as the subject label, followed by “ is parent of ”, followed by the object label. |
-| **DR-37 Is Child of is in** | An is parent of links's is child of is in is true when the is parent of links's reasoning is a child of is in. |
-| **DR-38 Is Parent of is in** | An is parent of links's is parent of is in when the linked reasoning is a parent of is in. |
-| **DR-39 Inverse is on** | An is parent of links's inverse is on when the linked reasoning is on. |
-| **DR-40 Is Child of Holds Reversed** | An is parent of links is considered child-of-holds-reversed if at least one of the following holds: all of the following hold: the stated flag is set; the child of is in flag is set; the parent of is in flag is set; the inverse is on flag is set; and the subject is not the object or all of the following hold: the stated as inverse flag is set and the child of is in flag is set. |
-| **DR-41 Is Parent of Holds** | An is parent of links is considered a parent of holds if at least one of the following holds: all of the following hold: the stated flag is set and the parent of is in flag is set or all of the following hold: the stated as inverse flag is set; the child of is in flag is set; the parent of is in flag is set; the inverse is on flag is set; and the subject is not the object. |
-| **DR-42 Is Ancestor of is in** | An is parent of links's is ancestor of is in when the linked reasoning is an ancestor of is in. |
-| **DR-43 Subproperty is on** | An is parent of links's subproperty is on when the linked reasoning is on. |
-| **DR-44 Is Ancestor of Holds** | An is parent of links is considered an ancestor of holds if at least one of the following holds: all of the following hold: the stated flag is set; the ancestor of is in flag is set; the parent of is in flag is set; the subproperty is on flag is set; and the subject is not the object or all of the following hold: the stated as inverse flag is set; the ancestor of is in flag is set; the child of is in flag is set; the parent of is in flag is set; the inverse is on flag is set; the subproperty is on flag is set; and the subject is not the object. |
-| **DR-45 Is Child of is Concluded Reversed** | An is parent of links is considered child-of-is-concluded-reversed if all of the following hold: the child of holds reversed flag is set and the stated as inverse flag is not set. |
-| **DR-46 Is Parent of is Concluded** | An is parent of links is considered parent-of-is-concluded if all of the following hold: the parent of holds flag is set and the stated flag is not set. |
-| **DR-47 Is Parent of Meets is Spouse of Count** | An is parent of links's is parent of meets is spouse of count is the number of is spouse of links related to the is parent of links. |
-| **DR-48 Disjoint is on** | An is parent of links's disjoint is on when the linked reasoning is on. |
-| **DR-49 Is Parent of Clashes is Spouse of** | An is parent of links is considered a parent of clashes is spouse of if all of the following hold: the disjoint is on flag is set; the parent of holds flag is set; and the is parent of meets is spouse of count is greater than 0. |
-| **DR-50 Subject Label** | An is parent of links's subject label is the name of the is parent of links's subject. |
-| **DR-51 Object Label** | An is parent of links's object label is the name of the is parent of links's object. |
-| **DR-52 Is Child of is Stated and in** | An is parent of links is considered a child of is stated and in if all of the following hold: the stated as inverse flag is set and the child of is in flag is set. |
-| **DR-53 Is Parent of is Stated and in** | An is parent of links is considered a parent of is stated and in if all of the following hold: the stated flag is set and the parent of is in flag is set. |
-| **DR-54 Conclusion Count** | An is parent of links's conclusion count is computed as the count of the following that hold: the child of is concluded reversed flag is set and the parent of is concluded flag is set. |
-| **DR-55 Contradiction Count** | The is parent of links's contradiction count is determined by the following priority:<br>1. 1, if the parent of clashes is spouse of flag is set;<br>2. in all other cases, 0. |
-| **DR-56 Stated Count** | An is parent of links's stated count is computed as the count of the following that hold: the child of is stated and in flag is set and the parent of is stated and in flag is set. |
-| **DR-57 Name** | An is spouse of links's name is computed as the subject label, followed by “ is spouse of ”, followed by the object label. |
-| **DR-58 Is Spouse of is in** | An is spouse of links's is spouse of is in is true when the is spouse of links's reasoning is a spouse of is in. |
-| **DR-59 Is Spouse of Stated Here** | An is spouse of links is considered a spouse of stated here if all of the following hold: the stated flag is set and the spouse of is in flag is set. |
-| **DR-60 Symmetric is on** | An is spouse of links's symmetric is on when the linked reasoning is on. |
-| **DR-61 Is Spouse of Holds Reversed** | An is spouse of links is considered spouse-of-holds-reversed if all of the following hold: the stated flag is set; the spouse of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
-| **DR-62 Is Spouse of From is Spouse of Links Reversed Count** | An is spouse of links's is spouse of from is spouse of links reversed count is the number of is spouse of links related to the is spouse of links. |
-| **DR-63 Is Spouse of Holds** | An is spouse of links is considered a spouse of holds if at least one of the following holds: the spouse of stated here flag is set or the is spouse of from is spouse of links reversed count is greater than 0. |
-| **DR-64 Is Spouse of is Concluded** | An is spouse of links is considered spouse-of-is-concluded if all of the following hold: the spouse of holds flag is set and the stated flag is not set. |
-| **DR-65 Subject Label** | An is spouse of links's subject label is the name of the is spouse of links's subject. |
-| **DR-66 Object Label** | An is spouse of links's object label is the name of the is spouse of links's object. |
-| **DR-67 Is Spouse of is Stated and in** | An is spouse of links is considered a spouse of is stated and in if all of the following hold: the stated flag is set and the spouse of is in flag is set. |
-| **DR-68 Conclusion Count** | The is spouse of links's conclusion count is determined by the following priority:<br>1. 1, if the spouse of is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-69 Stated Count** | The is spouse of links's stated count is determined by the following priority:<br>1. 1, if the spouse of is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-70 Name** | An attends link's name is computed as the subject label, followed by “ attends ”, followed by the object label. |
-| **DR-71 Attends is in** | An attends link's attends is in when the linked reasoning is in. |
-| **DR-72 Attends Holds** | An attends link is considered to attend a holds if all of the following hold: the stated flag is set and the attends is in flag is set. |
-| **DR-73 Subject is Student** | An attends link's subject is student is true when the attends link's subject is a student. |
-| **DR-74 Object is Big School** | An attends link's object is big school is true when the attends link's object is a big school. |
-| **DR-75 Attends is Concluded** | An attends link is considered to attend is concluded if all of the following hold: the attends holds flag is set and the stated flag is not set. |
-| **DR-76 Subject Label** | An attends link's subject label is the name of the attends link's subject. |
-| **DR-77 Object Label** | An attends link's object label is the name of the attends link's object. |
-| **DR-78 Attends is Stated and in** | An attends link is considered to attend is stated and in if all of the following hold: the stated flag is set and the attends is in flag is set. |
-| **DR-79 Conclusion Count** | The attends link's conclusion count is determined by the following priority:<br>1. 1, if the attends is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-80 Stated Count** | The attends link's stated count is determined by the following priority:<br>1. 1, if the attends is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-81 Name** | An is friend of links's name is computed as the subject label, followed by “ is friend of ”, followed by the object label. |
-| **DR-82 Is Friend of is in** | An is friend of links's is friend of is in is true when the is friend of links's reasoning is a friend of is in. |
-| **DR-83 Is Friend of Stated Here** | An is friend of links is considered a friend of stated here if all of the following hold: the stated flag is set and the friend of is in flag is set. |
-| **DR-84 Symmetric is on** | An is friend of links's symmetric is on when the linked reasoning is on. |
-| **DR-85 Is Friend of Holds Reversed** | An is friend of links is considered friend-of-holds-reversed if all of the following hold: the stated flag is set; the friend of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
-| **DR-86 Is Friend of From is Friend of Links Reversed Count** | An is friend of links's is friend of from is friend of links reversed count is the number of is friend of links related to the is friend of links. |
-| **DR-87 Is Friend of Holds** | An is friend of links is considered a friend of holds if at least one of the following holds: the friend of stated here flag is set or the is friend of from is friend of links reversed count is greater than 0. |
-| **DR-88 Is Friend of is Concluded** | An is friend of links is considered friend-of-is-concluded if all of the following hold: the friend of holds flag is set and the stated flag is not set. |
-| **DR-89 Subject Label** | An is friend of links's subject label is the name of the is friend of links's subject. |
-| **DR-90 Object Label** | An is friend of links's object label is the name of the is friend of links's object. |
-| **DR-91 Is Friend of is Stated and in** | An is friend of links is considered a friend of is stated and in if all of the following hold: the stated flag is set and the friend of is in flag is set. |
-| **DR-92 Conclusion Count** | The is friend of links's conclusion count is determined by the following priority:<br>1. 1, if the friend of is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-93 Stated Count** | The is friend of links's stated count is determined by the following priority:<br>1. 1, if the friend of is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-94 Name** | An is grandparent of links's name is computed as the subject label, followed by “ is grandparent of ”, followed by the object label. |
-| **DR-95 Is Grandparent of is in** | An is grandparent of links's is grandparent of is in when the linked reasoning is a grandparent of is in. |
-| **DR-96 Is Grandparent of Stated Here** | An is grandparent of links is considered a grandparent of stated here if all of the following hold: the stated flag is set and the grandparent of is in flag is set. |
-| **DR-97 Is Grandparent of From is Grandparent of Paths Count** | An is grandparent of links's is grandparent of from is grandparent of paths count is the number of is grandparent of paths related to the is grandparent of links. |
-| **DR-98 Is Grandparent of Holds** | An is grandparent of links is considered a grandparent of holds if at least one of the following holds: the grandparent of stated here flag is set or the is grandparent of from is grandparent of paths count is greater than 0. |
-| **DR-99 Is Grandparent of is Concluded** | An is grandparent of links is considered grandparent-of-is-concluded if all of the following hold: the grandparent of holds flag is set and the stated flag is not set. |
-| **DR-100 Subject Label** | An is grandparent of links's subject label is the name of the is grandparent of links's subject. |
-| **DR-101 Object Label** | An is grandparent of links's object label is the name of the is grandparent of links's object. |
-| **DR-102 Is Grandparent of is Stated and in** | An is grandparent of links is considered a grandparent of is stated and in if all of the following hold: the stated flag is set and the grandparent of is in flag is set. |
-| **DR-103 Conclusion Count** | The is grandparent of links's conclusion count is determined by the following priority:<br>1. 1, if the grandparent of is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-104 Stated Count** | The is grandparent of links's stated count is determined by the following priority:<br>1. 1, if the grandparent of is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-105 Name** | An is sibling of links's name is computed as the subject label, followed by “ is sibling of ”, followed by the object label. |
-| **DR-106 Is Sibling of is in** | An is sibling of links's is sibling of is in is true when the is sibling of links's reasoning is a sibling of is in. |
-| **DR-107 Is Sibling of Stated Here** | An is sibling of links is considered a sibling of stated here if all of the following hold: the stated flag is set and the sibling of is in flag is set. |
-| **DR-108 Symmetric is on** | An is sibling of links's symmetric is on when the linked reasoning is on. |
-| **DR-109 Is Sibling of Holds Reversed** | An is sibling of links is considered sibling-of-holds-reversed if all of the following hold: the stated flag is set; the sibling of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
-| **DR-110 Is Sibling of From is Sibling of Links Reversed Count** | An is sibling of links's is sibling of from is sibling of links reversed count is the number of is sibling of links related to the is sibling of links. |
-| **DR-111 Is Sibling of Holds** | An is sibling of links is considered a sibling of holds if at least one of the following holds: the sibling of stated here flag is set or the is sibling of from is sibling of links reversed count is greater than 0. |
-| **DR-112 Is Sibling of is Concluded** | An is sibling of links is considered sibling-of-is-concluded if all of the following hold: the sibling of holds flag is set and the stated flag is not set. |
-| **DR-113 Subject Label** | An is sibling of links's subject label is the name of the is sibling of links's subject. |
-| **DR-114 Object Label** | An is sibling of links's object label is the name of the is sibling of links's object. |
-| **DR-115 Is Sibling of is Stated and in** | An is sibling of links is considered a sibling of is stated and in if all of the following hold: the stated flag is set and the sibling of is in flag is set. |
-| **DR-116 Conclusion Count** | The is sibling of links's conclusion count is determined by the following priority:<br>1. 1, if the sibling of is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-117 Stated Count** | The is sibling of links's stated count is determined by the following priority:<br>1. 1, if the sibling of is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-118 Name** | An is ancestor of links's name is computed as the subject label, followed by “ is ancestor of ”, followed by the object label. |
-| **DR-119 Is Ancestor of is in** | An is ancestor of links's is ancestor of is in when the linked reasoning is an ancestor of is in. |
-| **DR-120 Is Ancestor of Stated Here** | An is ancestor of links is considered an ancestor of stated here if all of the following hold: the stated flag is set and the ancestor of is in flag is set. |
-| **DR-121 Is Ancestor of From is Parent of Links Count** | An is ancestor of links's is ancestor of from is parent of links count is the number of is parent of links related to the is ancestor of links. |
-| **DR-122 Holds Directly** | An is ancestor of links is considered to hold a directly if at least one of the following holds: the ancestor of stated here flag is set or the is ancestor of from is parent of links count is greater than 0. |
-| **DR-123 Is Ancestor of Reach Count** | An is ancestor of links's is ancestor of reach count is the number of vw is ancestor of links closure where holds directly related to the is ancestor of links. |
-| **DR-124 Transitive is on** | An is ancestor of links's transitive is on when the linked reasoning is on. |
-| **DR-125 Is Ancestor of Holds** | An is ancestor of links is considered an ancestor of holds if at least one of the following holds: the holds directly flag is set or all of the following hold: the transitive is on flag is set and the is ancestor of reach count is greater than 0. |
-| **DR-126 Is Ancestor of is Concluded** | An is ancestor of links is considered ancestor-of-is-concluded if all of the following hold: the ancestor of holds flag is set and the stated flag is not set. |
-| **DR-127 Subject Label** | An is ancestor of links's subject label is the name of the is ancestor of links's subject. |
-| **DR-128 Object Label** | An is ancestor of links's object label is the name of the is ancestor of links's object. |
-| **DR-129 Is Ancestor of is Stated and in** | An is ancestor of links is considered an ancestor of is stated and in if all of the following hold: the stated flag is set and the ancestor of is in flag is set. |
-| **DR-130 Conclusion Count** | The is ancestor of links's conclusion count is determined by the following priority:<br>1. 1, if the ancestor of is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-131 Stated Count** | The is ancestor of links's stated count is determined by the following priority:<br>1. 1, if the ancestor of is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-132 Name** | An is classmate of links's name is computed as the subject label, followed by “ is classmate of ”, followed by the object label. |
-| **DR-133 Is Classmate of is in** | An is classmate of links's is classmate of is in when the linked reasoning is a classmate of is in. |
-| **DR-134 Is Classmate of Stated Here** | An is classmate of links is considered a classmate of stated here if all of the following hold: the stated flag is set and the classmate of is in flag is set. |
-| **DR-135 Symmetric is on** | An is classmate of links's symmetric is on when the linked reasoning is on. |
-| **DR-136 Is Classmate of Holds Reversed** | An is classmate of links is considered classmate-of-holds-reversed if all of the following hold: the stated flag is set; the classmate of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
-| **DR-137 Is Classmate of From is Classmate of Links Reversed Count** | An is classmate of links's is classmate of from is classmate of links reversed count is the number of is classmate of links related to the is classmate of links. |
-| **DR-138 Is Classmate of Holds** | An is classmate of links is considered a classmate of holds if at least one of the following holds: the classmate of stated here flag is set or the is classmate of from is classmate of links reversed count is greater than 0. |
-| **DR-139 Is Classmate of is Concluded** | An is classmate of links is considered classmate-of-is-concluded if all of the following hold: the classmate of holds flag is set and the stated flag is not set. |
-| **DR-140 Subject Label** | An is classmate of links's subject label is the name of the is classmate of links's subject. |
-| **DR-141 Object Label** | An is classmate of links's object label is the name of the is classmate of links's object. |
-| **DR-142 Is Classmate of is Stated and in** | An is classmate of links is considered a classmate of is stated and in if all of the following hold: the stated flag is set and the classmate of is in flag is set. |
-| **DR-143 Conclusion Count** | The is classmate of links's conclusion count is determined by the following priority:<br>1. 1, if the classmate of is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-144 Stated Count** | The is classmate of links's stated count is determined by the following priority:<br>1. 1, if the classmate of is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-145 Name** | A plays at link's name is computed as the subject label, followed by “ plays at ”, followed by the object label. |
-| **DR-146 Plays At is in** | A plays at link's plays at is in when the linked reasoning is in. |
-| **DR-147 Plays At Holds** | A plays at link is considered to play at holds if all of the following hold: the stated flag is set and the plays at is in flag is set. |
-| **DR-148 Plays At is Concluded** | A plays at link is considered to play at is concluded if all of the following hold: the plays at holds flag is set and the stated flag is not set. |
-| **DR-149 Subject Label** | A plays at link's subject label is the name of the plays at link's subject. |
-| **DR-150 Object Label** | A plays at link's object label is the name of the plays at link's object. |
-| **DR-151 Plays At is Stated and in** | A plays at link is considered to play at is stated and in if all of the following hold: the stated flag is set and the plays at is in flag is set. |
-| **DR-152 Conclusion Count** | The plays at link's conclusion count is determined by the following priority:<br>1. 1, if the plays at is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-153 Stated Count** | The plays at link's stated count is determined by the following priority:<br>1. 1, if the plays at is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-154 Name** | A teaches link's name is computed as the subject label, followed by “ teaches ”, followed by the object label. |
-| **DR-155 Teaches is in** | A teaches link's teaches is in when the linked reasoning is in. |
-| **DR-156 Teaches Holds** | A teaches link is considered to teache a holds if all of the following hold: the stated flag is set and the teaches is in flag is set. |
-| **DR-157 Teaches is Concluded** | A teaches link is considered to teache is concluded if all of the following hold: the teaches holds flag is set and the stated flag is not set. |
-| **DR-158 Subject Label** | A teaches link's subject label is the name of the teaches link's subject. |
-| **DR-159 Object Label** | A teaches link's object label is the name of the teaches link's object. |
-| **DR-160 Teaches is Stated and in** | A teaches link is considered to teache is stated and in if all of the following hold: the stated flag is set and the teaches is in flag is set. |
-| **DR-161 Conclusion Count** | The teaches link's conclusion count is determined by the following priority:<br>1. 1, if the teaches is concluded flag is set;<br>2. in all other cases, 0. |
-| **DR-162 Stated Count** | The teaches link's stated count is determined by the following priority:<br>1. 1, if the teaches is stated and in flag is set;<br>2. in all other cases, 0. |
-| **DR-163 World Now** | A reasoning's world now is computed as the number of seconds from the clock set at to the current date and time times the clock speed rounded to 0 decimal place(s) seconds after the clock instant if all of the following hold: the clock is running flag is set and the clock set at has a value, in all other cases the clock instant if the clock instant has a value, in all other cases no value. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-164 Attends Links Conclusion Count** | A reasoning's attends links conclusion count is the total conclusion count across the attends links related to the reasoning. |
-| **DR-165 Attends Links Stated Count** | A reasoning's attends links stated count is the total stated count across the attends links related to the reasoning. |
-| **DR-166 Individuals Conclusion Count** | A reasoning's individuals conclusion count is the total conclusion count across the individuals related to the reasoning. |
-| **DR-167 Individuals Stated Count** | A reasoning's individuals stated count is the total stated count across the individuals related to the reasoning. |
-| **DR-168 Is Ancestor of Links Conclusion Count** | A reasoning's is ancestor of links conclusion count is the total conclusion count across the is ancestor of links related to the reasoning. |
-| **DR-169 Is Ancestor of Links Stated Count** | A reasoning's is ancestor of links stated count is the total stated count across the is ancestor of links related to the reasoning. |
-| **DR-170 Is Classmate of Links Conclusion Count** | A reasoning's is classmate of links conclusion count is the total conclusion count across the is classmate of links related to the reasoning. |
-| **DR-171 Is Classmate of Links Stated Count** | A reasoning's is classmate of links stated count is the total stated count across the is classmate of links related to the reasoning. |
-| **DR-172 Is Friend of Links Conclusion Count** | A reasoning's is friend of links conclusion count is the total conclusion count across the is friend of links related to the reasoning. |
-| **DR-173 Is Friend of Links Stated Count** | A reasoning's is friend of links stated count is the total stated count across the is friend of links related to the reasoning. |
-| **DR-174 Is Grandparent of Links Conclusion Count** | A reasoning's is grandparent of links conclusion count is the total conclusion count across the is grandparent of links related to the reasoning. |
-| **DR-175 Is Grandparent of Links Stated Count** | A reasoning's is grandparent of links stated count is the total stated count across the is grandparent of links related to the reasoning. |
-| **DR-176 Is Parent of Links Conclusion Count** | A reasoning's is parent of links conclusion count is the total conclusion count across the is parent of links related to the reasoning. |
-| **DR-177 Is Parent of Links Contradiction Count** | A reasoning's is parent of links contradiction count is the total contradiction count across the is parent of links related to the reasoning. |
-| **DR-178 Is Parent of Links Stated Count** | A reasoning's is parent of links stated count is the total stated count across the is parent of links related to the reasoning. |
-| **DR-179 Is Sibling of Links Conclusion Count** | A reasoning's is sibling of links conclusion count is the total conclusion count across the is sibling of links related to the reasoning. |
-| **DR-180 Is Sibling of Links Stated Count** | A reasoning's is sibling of links stated count is the total stated count across the is sibling of links related to the reasoning. |
-| **DR-181 Is Spouse of Links Conclusion Count** | A reasoning's is spouse of links conclusion count is the total conclusion count across the is spouse of links related to the reasoning. |
-| **DR-182 Is Spouse of Links Stated Count** | A reasoning's is spouse of links stated count is the total stated count across the is spouse of links related to the reasoning. |
-| **DR-183 Plays At Links Conclusion Count** | A reasoning's plays at links conclusion count is the total conclusion count across the plays at links related to the reasoning. |
-| **DR-184 Plays At Links Stated Count** | A reasoning's plays at links stated count is the total stated count across the plays at links related to the reasoning. |
-| **DR-185 Teaches Links Conclusion Count** | A reasoning's teaches links conclusion count is the total conclusion count across the teaches links related to the reasoning. |
-| **DR-186 Teaches Links Stated Count** | A reasoning's teaches links stated count is the total stated count across the teaches links related to the reasoning. |
-| **DR-187 Count of Stated Facts** | A reasoning's count of stated facts is computed as the attends links stated count plus the individuals stated count plus the is ancestor of links stated count plus the is classmate of links stated count plus the is friend of links stated count plus the is grandparent of links stated count plus the is parent of links stated count plus the is sibling of links stated count plus the is spouse of links stated count plus the plays at links stated count plus the teaches links stated count. |
-| **DR-188 Count of Conclusions** | A reasoning's count of conclusions is computed as the attends links conclusion count plus the individuals conclusion count plus the is ancestor of links conclusion count plus the is classmate of links conclusion count plus the is friend of links conclusion count plus the is grandparent of links conclusion count plus the is parent of links conclusion count plus the is sibling of links conclusion count plus the is spouse of links conclusion count plus the plays at links conclusion count plus the teaches links conclusion count. |
-| **DR-189 Count of Contradictions** | A reasoning's count of contradictions is the same as its is parent of links contradiction count. |
-| **DR-190 Count of Violations** | A reasoning's count of violations is computed as 0. |
-| **DR-191 Is Consistent** | A reasoning is considered consistent if all of the following hold: the count of contradictions is 0 and the count of violations is 0. |
-| **DR-192 Name** | An is grandparent of paths's name is computed as the path start label, followed by “ is grandparent of ”, followed by the path end label, followed by “ through ”, followed by the middle label. |
-| **DR-193 Path Start** | An is grandparent of paths's path start is the subject of the is grandparent of paths's upper. |
-| **DR-194 Middle** | An is grandparent of paths's middle is the object of the is grandparent of paths's upper. |
-| **DR-195 Lower Start** | An is grandparent of paths's lower start is the subject of the is grandparent of paths's lower. |
-| **DR-196 Path End** | An is grandparent of paths's path end is the object of the is grandparent of paths's lower. |
-| **DR-197 Upper Holds** | An is grandparent of paths's upper holds is true when the is grandparent of paths's upper is a parent of holds. |
-| **DR-198 Lower Holds** | An is grandparent of paths's lower holds is true when the is grandparent of paths's lower is a parent of holds. |
-| **DR-199 Meets** | An is grandparent of paths is considered to meet if all of the following hold: the middle is the lower start and the path start is not the path end. |
-| **DR-200 Chain is on** | An is grandparent of paths's chain is on when the linked reasoning is on. |
-| **DR-201 Holds** | An is grandparent of paths is considered to hold if all of the following hold: the meets flag is set; the chain is on flag is set; the upper holds flag is set; and the lower holds flag is set. |
-| **DR-202 Is Grandparent of is in** | An is grandparent of paths's is grandparent of is in when the linked reasoning is a grandparent of is in. |
-| **DR-203 Is Grandparent of Holds** | An is grandparent of paths is considered a grandparent of holds if all of the following hold: the holds flag is set and the grandparent of is in flag is set. |
-| **DR-204 Path Start Label** | An is grandparent of paths's path start label is the subject label of the is grandparent of paths's upper. |
-| **DR-205 Middle Label** | An is grandparent of paths's middle label is the object label of the is grandparent of paths's upper. |
-| **DR-206 Path End Label** | An is grandparent of paths's path end label is the object label of the is grandparent of paths's lower. |
+| **DR-2 Bandstand Class is in** | An individual's bandstand class is in when the linked reasoning is in. |
+| **DR-3 Is Bandstand** | An individual is considered a bandstand if all of the following hold: the bandstand class is in flag is set and the stated bandstand flag is set. |
+| **DR-4 Attends As Object Count** | An individual's attends as object count is the number of the individual's attends links that attend a holds. |
+| **DR-5 Domain Range is on** | An individual's domain range is on when the linked reasoning is on. |
+| **DR-6 Is School by Domain** | An individual is considered a school by domain if all of the following hold: the domain range is on flag is set and the attends as object count is greater than 0. |
+| **DR-7 School Class is in** | An individual's school class is in when the linked reasoning is in. |
+| **DR-8 Is School** | An individual is considered a school if all of the following hold: the school class is in flag is set and at least one of the following holds: the stated school flag is set or the school by domain flag is set. |
+| **DR-9 Attends As Subject Count** | An individual's attends as subject count is the number of the individual's attends links that attend a holds. |
+| **DR-10 Is Student by Domain** | An individual is considered a student by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the attends as subject count is greater than 0; the has grade level has a value; or the has role has a value. |
+| **DR-11 Student Class is in** | An individual's student class is in when the linked reasoning is in. |
+| **DR-12 Is Student** | An individual is considered a student if all of the following hold: the student class is in flag is set and at least one of the following holds: the stated student flag is set or the student by domain flag is set. |
+| **DR-13 Big School Min Size** | An individual's big school min size — taken from the linked reasoning. |
+| **DR-14 Big School Count** | An individual's big school count is the number of the individual's attends links that attend a holds and are subject is student. |
+| **DR-15 Big School Class is in** | An individual's big school class is in when the linked reasoning is in. |
+| **DR-16 Is Big School** | An individual is considered a big school if all of the following hold: the big school class is in flag is set and all of the following hold: the school flag is set and the big school count is at least the big school min size. |
+| **DR-17 Big School Student Count** | An individual's big school student count is the number of the individual's attends links that attend a holds and are object is big school. |
+| **DR-18 Big School Student Class is in** | An individual's big school student class is in when the linked reasoning is in. |
+| **DR-19 Is Big School Student** | An individual is considered a big school student if all of the following hold: the big school student class is in flag is set and the big school student count is greater than 0. |
+| **DR-20 Subclass is on** | An individual's subclass is on when the linked reasoning is on. |
+| **DR-21 Is Building by Subclass** | An individual is considered a building by subclass if all of the following hold: the subclass is on flag is set and the school flag is set. |
+| **DR-22 Building Class is in** | An individual's building class is in when the linked reasoning is in. |
+| **DR-23 Is Building** | An individual is considered building if all of the following hold: the building class is in flag is set and at least one of the following holds: the stated building flag is set or the building by subclass flag is set. |
+| **DR-24 Empty Building Count** | An individual's empty building count is the number of the individual's attends links that attend a holds. |
+| **DR-25 Empty Building Class is in** | An individual's empty building class is in when the linked reasoning is in. |
+| **DR-26 Is Empty Building** | An individual is considered empty-building if all of the following hold: the empty building class is in flag is set and all of the following hold: the building flag is set and the empty building count is 0. |
+| **DR-27 Is Parent of As Subject Count** | An individual's is parent of as subject count is the number of the individual's is parent of links that are parent of holdses. |
+| **DR-28 Is Sibling of As Subject Count** | An individual's is sibling of as subject count is the number of the individual's is sibling of links that are sibling of holdses. |
+| **DR-29 Is Spouse of As Subject Count** | An individual's is spouse of as subject count is the number of the individual's is spouse of links that are spouse of holdses. |
+| **DR-30 Is Parent of As Object Count** | An individual's is parent of as object count is the number of the individual's is parent of links that are parent of holdses. |
+| **DR-31 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the is parent of as object count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value. |
+| **DR-32 Is Person by Subclass** | An individual is considered a person by subclass if all of the following hold: the subclass is on flag is set and the student flag is set. |
+| **DR-33 Person Class is in** | An individual's person class is in when the linked reasoning is in. |
+| **DR-34 Is Person** | An individual is considered a person if all of the following hold: the person class is in flag is set and at least one of the following holds: the stated person flag is set; the person by domain flag is set; or the person by subclass flag is set. |
+| **DR-35 Teacher Class is in** | An individual's teacher class is in when the linked reasoning is in. |
+| **DR-36 Is Teacher** | An individual is considered a teacher if all of the following hold: the teacher class is in flag is set and the stated teacher flag is set. |
+| **DR-37 Is Bandstand Concluded** | An individual is considered bandstand-concluded if all of the following hold: the bandstand flag is set and the stated bandstand flag is not set. |
+| **DR-38 Is Building Concluded** | An individual is considered building-concluded if all of the following hold: the building flag is set and the stated building flag is not set. |
+| **DR-39 Is Person Concluded** | An individual is considered person-concluded if all of the following hold: the person flag is set and the stated person flag is not set. |
+| **DR-40 Is School Concluded** | An individual is considered school-concluded if all of the following hold: the school flag is set and the stated school flag is not set. |
+| **DR-41 Is Student Concluded** | An individual is considered student-concluded if all of the following hold: the student flag is set and the stated student flag is not set. |
+| **DR-42 Is Teacher Concluded** | An individual is considered teacher-concluded if all of the following hold: the teacher flag is set and the stated teacher flag is not set. |
+| **DR-43 Is Stated Bandstand and in** | An individual is considered a stated bandstand and in if all of the following hold: the stated bandstand flag is set and the bandstand class is in flag is set. |
+| **DR-44 Is Stated Building and in** | An individual is considered a stated building and in if all of the following hold: the stated building flag is set and the building class is in flag is set. |
+| **DR-45 Is Stated Person and in** | An individual is considered a stated person and in if all of the following hold: the stated person flag is set and the person class is in flag is set. |
+| **DR-46 Is Stated School and in** | An individual is considered a stated school and in if all of the following hold: the stated school flag is set and the school class is in flag is set. |
+| **DR-47 Is Stated Student and in** | An individual is considered a stated student and in if all of the following hold: the stated student flag is set and the student class is in flag is set. |
+| **DR-48 Is Stated Teacher and in** | An individual is considered a stated teacher and in if all of the following hold: the stated teacher flag is set and the teacher class is in flag is set. |
+| **DR-49 Conclusion Count** | An individual's conclusion count is computed as the count of the following that hold: the bandstand concluded flag is set; the big school flag is set; the big school student flag is set; the building concluded flag is set; the empty building flag is set; the person concluded flag is set; the school concluded flag is set; the student concluded flag is set; and the teacher concluded flag is set. |
+| **DR-50 Stated Count** | An individual's stated count is computed as the count of the following that hold: the stated bandstand and in flag is set; the stated building and in flag is set; the stated person and in flag is set; the stated school and in flag is set; the stated student and in flag is set; the stated teacher and in flag is set; the has address has a value; the has favorite color has a value; the has grade level has a value; the has role has a value; and the is juggler, followed by an empty string has a value. |
+| **DR-51 Name** | An is parent of links's name is computed as the subject label, followed by “ is parent of ”, followed by the object label. |
+| **DR-52 Is Child of is in** | An is parent of links's is child of is in is true when the is parent of links's reasoning is a child of is in. |
+| **DR-53 Is Parent of is in** | An is parent of links's is parent of is in when the linked reasoning is a parent of is in. |
+| **DR-54 Inverse is on** | An is parent of links's inverse is on when the linked reasoning is on. |
+| **DR-55 Is Child of Holds Reversed** | An is parent of links is considered child-of-holds-reversed if at least one of the following holds: all of the following hold: the stated flag is set; the child of is in flag is set; the parent of is in flag is set; the inverse is on flag is set; and the subject is not the object or all of the following hold: the stated as inverse flag is set and the child of is in flag is set. |
+| **DR-56 Is Parent of Holds** | An is parent of links is considered a parent of holds if at least one of the following holds: all of the following hold: the stated flag is set and the parent of is in flag is set or all of the following hold: the stated as inverse flag is set; the child of is in flag is set; the parent of is in flag is set; the inverse is on flag is set; and the subject is not the object. |
+| **DR-57 Is Ancestor of is in** | An is parent of links's is ancestor of is in when the linked reasoning is an ancestor of is in. |
+| **DR-58 Subproperty is on** | An is parent of links's subproperty is on when the linked reasoning is on. |
+| **DR-59 Is Ancestor of Holds** | An is parent of links is considered an ancestor of holds if at least one of the following holds: all of the following hold: the stated flag is set; the ancestor of is in flag is set; the parent of is in flag is set; the subproperty is on flag is set; and the subject is not the object or all of the following hold: the stated as inverse flag is set; the ancestor of is in flag is set; the child of is in flag is set; the parent of is in flag is set; the inverse is on flag is set; the subproperty is on flag is set; and the subject is not the object. |
+| **DR-60 Is Child of is Concluded Reversed** | An is parent of links is considered child-of-is-concluded-reversed if all of the following hold: the child of holds reversed flag is set and the stated as inverse flag is not set. |
+| **DR-61 Is Parent of is Concluded** | An is parent of links is considered parent-of-is-concluded if all of the following hold: the parent of holds flag is set and the stated flag is not set. |
+| **DR-62 Is Parent of Meets is Spouse of Count** | An is parent of links's is parent of meets is spouse of count is the number of is spouse of links related to the is parent of links. |
+| **DR-63 Disjoint is on** | An is parent of links's disjoint is on when the linked reasoning is on. |
+| **DR-64 Is Parent of Clashes is Spouse of** | An is parent of links is considered a parent of clashes is spouse of if all of the following hold: the disjoint is on flag is set; the parent of holds flag is set; and the is parent of meets is spouse of count is greater than 0. |
+| **DR-65 Subject Label** | An is parent of links's subject label is the name of the is parent of links's subject. |
+| **DR-66 Object Label** | An is parent of links's object label is the name of the is parent of links's object. |
+| **DR-67 Is Child of is Stated and in** | An is parent of links is considered a child of is stated and in if all of the following hold: the stated as inverse flag is set and the child of is in flag is set. |
+| **DR-68 Is Parent of is Stated and in** | An is parent of links is considered a parent of is stated and in if all of the following hold: the stated flag is set and the parent of is in flag is set. |
+| **DR-69 Conclusion Count** | An is parent of links's conclusion count is computed as the count of the following that hold: the child of is concluded reversed flag is set and the parent of is concluded flag is set. |
+| **DR-70 Contradiction Count** | The is parent of links's contradiction count is determined by the following priority:<br>1. 1, if the parent of clashes is spouse of flag is set;<br>2. in all other cases, 0. |
+| **DR-71 Stated Count** | An is parent of links's stated count is computed as the count of the following that hold: the child of is stated and in flag is set and the parent of is stated and in flag is set. |
+| **DR-72 Name** | An is spouse of links's name is computed as the subject label, followed by “ is spouse of ”, followed by the object label. |
+| **DR-73 Is Spouse of is in** | An is spouse of links's is spouse of is in is true when the is spouse of links's reasoning is a spouse of is in. |
+| **DR-74 Is Spouse of Stated Here** | An is spouse of links is considered a spouse of stated here if all of the following hold: the stated flag is set and the spouse of is in flag is set. |
+| **DR-75 Symmetric is on** | An is spouse of links's symmetric is on when the linked reasoning is on. |
+| **DR-76 Is Spouse of Holds Reversed** | An is spouse of links is considered spouse-of-holds-reversed if all of the following hold: the stated flag is set; the spouse of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
+| **DR-77 Is Spouse of From is Spouse of Links Reversed Count** | An is spouse of links's is spouse of from is spouse of links reversed count is the number of is spouse of links related to the is spouse of links. |
+| **DR-78 Is Spouse of Holds** | An is spouse of links is considered a spouse of holds if at least one of the following holds: the spouse of stated here flag is set or the is spouse of from is spouse of links reversed count is greater than 0. |
+| **DR-79 Is Spouse of is Concluded** | An is spouse of links is considered spouse-of-is-concluded if all of the following hold: the spouse of holds flag is set and the stated flag is not set. |
+| **DR-80 Subject Label** | An is spouse of links's subject label is the name of the is spouse of links's subject. |
+| **DR-81 Object Label** | An is spouse of links's object label is the name of the is spouse of links's object. |
+| **DR-82 Is Spouse of is Stated and in** | An is spouse of links is considered a spouse of is stated and in if all of the following hold: the stated flag is set and the spouse of is in flag is set. |
+| **DR-83 Conclusion Count** | The is spouse of links's conclusion count is determined by the following priority:<br>1. 1, if the spouse of is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-84 Stated Count** | The is spouse of links's stated count is determined by the following priority:<br>1. 1, if the spouse of is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-85 Name** | An attends link's name is computed as the subject label, followed by “ attends ”, followed by the object label. |
+| **DR-86 Attends is in** | An attends link's attends is in when the linked reasoning is in. |
+| **DR-87 Attends Holds** | An attends link is considered to attend a holds if all of the following hold: the stated flag is set and the attends is in flag is set. |
+| **DR-88 Subject is Student** | An attends link's subject is student is true when the attends link's subject is a student. |
+| **DR-89 Object is Big School** | An attends link's object is big school is true when the attends link's object is a big school. |
+| **DR-90 Attends is Concluded** | An attends link is considered to attend is concluded if all of the following hold: the attends holds flag is set and the stated flag is not set. |
+| **DR-91 Subject Label** | An attends link's subject label is the name of the attends link's subject. |
+| **DR-92 Object Label** | An attends link's object label is the name of the attends link's object. |
+| **DR-93 Attends is Stated and in** | An attends link is considered to attend is stated and in if all of the following hold: the stated flag is set and the attends is in flag is set. |
+| **DR-94 Conclusion Count** | The attends link's conclusion count is determined by the following priority:<br>1. 1, if the attends is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-95 Stated Count** | The attends link's stated count is determined by the following priority:<br>1. 1, if the attends is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-96 Name** | An is friend of links's name is computed as the subject label, followed by “ is friend of ”, followed by the object label. |
+| **DR-97 Is Friend of is in** | An is friend of links's is friend of is in is true when the is friend of links's reasoning is a friend of is in. |
+| **DR-98 Is Friend of Stated Here** | An is friend of links is considered a friend of stated here if all of the following hold: the stated flag is set and the friend of is in flag is set. |
+| **DR-99 Symmetric is on** | An is friend of links's symmetric is on when the linked reasoning is on. |
+| **DR-100 Is Friend of Holds Reversed** | An is friend of links is considered friend-of-holds-reversed if all of the following hold: the stated flag is set; the friend of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
+| **DR-101 Is Friend of From is Friend of Links Reversed Count** | An is friend of links's is friend of from is friend of links reversed count is the number of is friend of links related to the is friend of links. |
+| **DR-102 Is Friend of Holds** | An is friend of links is considered a friend of holds if at least one of the following holds: the friend of stated here flag is set or the is friend of from is friend of links reversed count is greater than 0. |
+| **DR-103 Is Friend of is Concluded** | An is friend of links is considered friend-of-is-concluded if all of the following hold: the friend of holds flag is set and the stated flag is not set. |
+| **DR-104 Subject Label** | An is friend of links's subject label is the name of the is friend of links's subject. |
+| **DR-105 Object Label** | An is friend of links's object label is the name of the is friend of links's object. |
+| **DR-106 Is Friend of is Stated and in** | An is friend of links is considered a friend of is stated and in if all of the following hold: the stated flag is set and the friend of is in flag is set. |
+| **DR-107 Conclusion Count** | The is friend of links's conclusion count is determined by the following priority:<br>1. 1, if the friend of is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-108 Stated Count** | The is friend of links's stated count is determined by the following priority:<br>1. 1, if the friend of is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-109 Name** | An is grandparent of links's name is computed as the subject label, followed by “ is grandparent of ”, followed by the object label. |
+| **DR-110 Is Grandparent of is in** | An is grandparent of links's is grandparent of is in when the linked reasoning is a grandparent of is in. |
+| **DR-111 Is Grandparent of Stated Here** | An is grandparent of links is considered a grandparent of stated here if all of the following hold: the stated flag is set and the grandparent of is in flag is set. |
+| **DR-112 Is Grandparent of From is Grandparent of Paths Count** | An is grandparent of links's is grandparent of from is grandparent of paths count is the number of is grandparent of paths related to the is grandparent of links. |
+| **DR-113 Is Grandparent of Holds** | An is grandparent of links is considered a grandparent of holds if at least one of the following holds: the grandparent of stated here flag is set or the is grandparent of from is grandparent of paths count is greater than 0. |
+| **DR-114 Is Grandparent of is Concluded** | An is grandparent of links is considered grandparent-of-is-concluded if all of the following hold: the grandparent of holds flag is set and the stated flag is not set. |
+| **DR-115 Subject Label** | An is grandparent of links's subject label is the name of the is grandparent of links's subject. |
+| **DR-116 Object Label** | An is grandparent of links's object label is the name of the is grandparent of links's object. |
+| **DR-117 Is Grandparent of is Stated and in** | An is grandparent of links is considered a grandparent of is stated and in if all of the following hold: the stated flag is set and the grandparent of is in flag is set. |
+| **DR-118 Conclusion Count** | The is grandparent of links's conclusion count is determined by the following priority:<br>1. 1, if the grandparent of is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-119 Stated Count** | The is grandparent of links's stated count is determined by the following priority:<br>1. 1, if the grandparent of is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-120 Name** | An is sibling of links's name is computed as the subject label, followed by “ is sibling of ”, followed by the object label. |
+| **DR-121 Is Sibling of is in** | An is sibling of links's is sibling of is in is true when the is sibling of links's reasoning is a sibling of is in. |
+| **DR-122 Is Sibling of Stated Here** | An is sibling of links is considered a sibling of stated here if all of the following hold: the stated flag is set and the sibling of is in flag is set. |
+| **DR-123 Symmetric is on** | An is sibling of links's symmetric is on when the linked reasoning is on. |
+| **DR-124 Is Sibling of Holds Reversed** | An is sibling of links is considered sibling-of-holds-reversed if all of the following hold: the stated flag is set; the sibling of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
+| **DR-125 Is Sibling of From is Sibling of Links Reversed Count** | An is sibling of links's is sibling of from is sibling of links reversed count is the number of is sibling of links related to the is sibling of links. |
+| **DR-126 Is Sibling of Holds** | An is sibling of links is considered a sibling of holds if at least one of the following holds: the sibling of stated here flag is set or the is sibling of from is sibling of links reversed count is greater than 0. |
+| **DR-127 Is Sibling of is Concluded** | An is sibling of links is considered sibling-of-is-concluded if all of the following hold: the sibling of holds flag is set and the stated flag is not set. |
+| **DR-128 Subject Label** | An is sibling of links's subject label is the name of the is sibling of links's subject. |
+| **DR-129 Object Label** | An is sibling of links's object label is the name of the is sibling of links's object. |
+| **DR-130 Is Sibling of is Stated and in** | An is sibling of links is considered a sibling of is stated and in if all of the following hold: the stated flag is set and the sibling of is in flag is set. |
+| **DR-131 Conclusion Count** | The is sibling of links's conclusion count is determined by the following priority:<br>1. 1, if the sibling of is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-132 Stated Count** | The is sibling of links's stated count is determined by the following priority:<br>1. 1, if the sibling of is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-133 Name** | An is ancestor of links's name is computed as the subject label, followed by “ is ancestor of ”, followed by the object label. |
+| **DR-134 Is Ancestor of is in** | An is ancestor of links's is ancestor of is in when the linked reasoning is an ancestor of is in. |
+| **DR-135 Is Ancestor of Stated Here** | An is ancestor of links is considered an ancestor of stated here if all of the following hold: the stated flag is set and the ancestor of is in flag is set. |
+| **DR-136 Is Ancestor of From is Parent of Links Count** | An is ancestor of links's is ancestor of from is parent of links count is the number of is parent of links related to the is ancestor of links. |
+| **DR-137 Holds Directly** | An is ancestor of links is considered to hold a directly if at least one of the following holds: the ancestor of stated here flag is set or the is ancestor of from is parent of links count is greater than 0. |
+| **DR-138 Is Ancestor of Reach Count** | An is ancestor of links's is ancestor of reach count is the number of vw is ancestor of links closure where holds directly related to the is ancestor of links. |
+| **DR-139 Transitive is on** | An is ancestor of links's transitive is on when the linked reasoning is on. |
+| **DR-140 Is Ancestor of Holds** | An is ancestor of links is considered an ancestor of holds if at least one of the following holds: the holds directly flag is set or all of the following hold: the transitive is on flag is set and the is ancestor of reach count is greater than 0. |
+| **DR-141 Is Ancestor of is Concluded** | An is ancestor of links is considered ancestor-of-is-concluded if all of the following hold: the ancestor of holds flag is set and the stated flag is not set. |
+| **DR-142 Subject Label** | An is ancestor of links's subject label is the name of the is ancestor of links's subject. |
+| **DR-143 Object Label** | An is ancestor of links's object label is the name of the is ancestor of links's object. |
+| **DR-144 Is Ancestor of is Stated and in** | An is ancestor of links is considered an ancestor of is stated and in if all of the following hold: the stated flag is set and the ancestor of is in flag is set. |
+| **DR-145 Conclusion Count** | The is ancestor of links's conclusion count is determined by the following priority:<br>1. 1, if the ancestor of is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-146 Stated Count** | The is ancestor of links's stated count is determined by the following priority:<br>1. 1, if the ancestor of is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-147 Name** | An is classmate of links's name is computed as the subject label, followed by “ is classmate of ”, followed by the object label. |
+| **DR-148 Is Classmate of is in** | An is classmate of links's is classmate of is in when the linked reasoning is a classmate of is in. |
+| **DR-149 Is Classmate of Stated Here** | An is classmate of links is considered a classmate of stated here if all of the following hold: the stated flag is set and the classmate of is in flag is set. |
+| **DR-150 Symmetric is on** | An is classmate of links's symmetric is on when the linked reasoning is on. |
+| **DR-151 Is Classmate of Holds Reversed** | An is classmate of links is considered classmate-of-holds-reversed if all of the following hold: the stated flag is set; the classmate of is in flag is set; the symmetric is on flag is set; and the subject is not the object. |
+| **DR-152 Is Classmate of From is Classmate of Links Reversed Count** | An is classmate of links's is classmate of from is classmate of links reversed count is the number of is classmate of links related to the is classmate of links. |
+| **DR-153 Is Classmate of Holds** | An is classmate of links is considered a classmate of holds if at least one of the following holds: the classmate of stated here flag is set or the is classmate of from is classmate of links reversed count is greater than 0. |
+| **DR-154 Is Classmate of is Concluded** | An is classmate of links is considered classmate-of-is-concluded if all of the following hold: the classmate of holds flag is set and the stated flag is not set. |
+| **DR-155 Subject Label** | An is classmate of links's subject label is the name of the is classmate of links's subject. |
+| **DR-156 Object Label** | An is classmate of links's object label is the name of the is classmate of links's object. |
+| **DR-157 Is Classmate of is Stated and in** | An is classmate of links is considered a classmate of is stated and in if all of the following hold: the stated flag is set and the classmate of is in flag is set. |
+| **DR-158 Conclusion Count** | The is classmate of links's conclusion count is determined by the following priority:<br>1. 1, if the classmate of is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-159 Stated Count** | The is classmate of links's stated count is determined by the following priority:<br>1. 1, if the classmate of is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-160 Name** | A plays at link's name is computed as the subject label, followed by “ plays at ”, followed by the object label. |
+| **DR-161 Plays At is in** | A plays at link's plays at is in when the linked reasoning is in. |
+| **DR-162 Plays At Holds** | A plays at link is considered to play at holds if all of the following hold: the stated flag is set and the plays at is in flag is set. |
+| **DR-163 Plays At is Concluded** | A plays at link is considered to play at is concluded if all of the following hold: the plays at holds flag is set and the stated flag is not set. |
+| **DR-164 Subject Label** | A plays at link's subject label is the name of the plays at link's subject. |
+| **DR-165 Object Label** | A plays at link's object label is the name of the plays at link's object. |
+| **DR-166 Plays At is Stated and in** | A plays at link is considered to play at is stated and in if all of the following hold: the stated flag is set and the plays at is in flag is set. |
+| **DR-167 Conclusion Count** | The plays at link's conclusion count is determined by the following priority:<br>1. 1, if the plays at is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-168 Stated Count** | The plays at link's stated count is determined by the following priority:<br>1. 1, if the plays at is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-169 Name** | A teaches link's name is computed as the subject label, followed by “ teaches ”, followed by the object label. |
+| **DR-170 Teaches is in** | A teaches link's teaches is in when the linked reasoning is in. |
+| **DR-171 Teaches Holds** | A teaches link is considered to teache a holds if all of the following hold: the stated flag is set and the teaches is in flag is set. |
+| **DR-172 Teaches is Concluded** | A teaches link is considered to teache is concluded if all of the following hold: the teaches holds flag is set and the stated flag is not set. |
+| **DR-173 Subject Label** | A teaches link's subject label is the name of the teaches link's subject. |
+| **DR-174 Object Label** | A teaches link's object label is the name of the teaches link's object. |
+| **DR-175 Teaches is Stated and in** | A teaches link is considered to teache is stated and in if all of the following hold: the stated flag is set and the teaches is in flag is set. |
+| **DR-176 Conclusion Count** | The teaches link's conclusion count is determined by the following priority:<br>1. 1, if the teaches is concluded flag is set;<br>2. in all other cases, 0. |
+| **DR-177 Stated Count** | The teaches link's stated count is determined by the following priority:<br>1. 1, if the teaches is stated and in flag is set;<br>2. in all other cases, 0. |
+| **DR-178 World Now** | A reasoning's world now is computed as the number of seconds from the clock set at to the current date and time times the clock speed rounded to 0 decimal place(s) seconds after the clock instant if all of the following hold: the clock is running flag is set and the clock set at has a value, in all other cases the clock instant if the clock instant has a value, in all other cases no value. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-179 Attends Links Conclusion Count** | A reasoning's attends links conclusion count is the total conclusion count across the attends links related to the reasoning. |
+| **DR-180 Attends Links Stated Count** | A reasoning's attends links stated count is the total stated count across the attends links related to the reasoning. |
+| **DR-181 Individuals Conclusion Count** | A reasoning's individuals conclusion count is the total conclusion count across the individuals related to the reasoning. |
+| **DR-182 Individuals Stated Count** | A reasoning's individuals stated count is the total stated count across the individuals related to the reasoning. |
+| **DR-183 Is Ancestor of Links Conclusion Count** | A reasoning's is ancestor of links conclusion count is the total conclusion count across the is ancestor of links related to the reasoning. |
+| **DR-184 Is Ancestor of Links Stated Count** | A reasoning's is ancestor of links stated count is the total stated count across the is ancestor of links related to the reasoning. |
+| **DR-185 Is Classmate of Links Conclusion Count** | A reasoning's is classmate of links conclusion count is the total conclusion count across the is classmate of links related to the reasoning. |
+| **DR-186 Is Classmate of Links Stated Count** | A reasoning's is classmate of links stated count is the total stated count across the is classmate of links related to the reasoning. |
+| **DR-187 Is Friend of Links Conclusion Count** | A reasoning's is friend of links conclusion count is the total conclusion count across the is friend of links related to the reasoning. |
+| **DR-188 Is Friend of Links Stated Count** | A reasoning's is friend of links stated count is the total stated count across the is friend of links related to the reasoning. |
+| **DR-189 Is Grandparent of Links Conclusion Count** | A reasoning's is grandparent of links conclusion count is the total conclusion count across the is grandparent of links related to the reasoning. |
+| **DR-190 Is Grandparent of Links Stated Count** | A reasoning's is grandparent of links stated count is the total stated count across the is grandparent of links related to the reasoning. |
+| **DR-191 Is Parent of Links Conclusion Count** | A reasoning's is parent of links conclusion count is the total conclusion count across the is parent of links related to the reasoning. |
+| **DR-192 Is Parent of Links Contradiction Count** | A reasoning's is parent of links contradiction count is the total contradiction count across the is parent of links related to the reasoning. |
+| **DR-193 Is Parent of Links Stated Count** | A reasoning's is parent of links stated count is the total stated count across the is parent of links related to the reasoning. |
+| **DR-194 Is Sibling of Links Conclusion Count** | A reasoning's is sibling of links conclusion count is the total conclusion count across the is sibling of links related to the reasoning. |
+| **DR-195 Is Sibling of Links Stated Count** | A reasoning's is sibling of links stated count is the total stated count across the is sibling of links related to the reasoning. |
+| **DR-196 Is Spouse of Links Conclusion Count** | A reasoning's is spouse of links conclusion count is the total conclusion count across the is spouse of links related to the reasoning. |
+| **DR-197 Is Spouse of Links Stated Count** | A reasoning's is spouse of links stated count is the total stated count across the is spouse of links related to the reasoning. |
+| **DR-198 Plays At Links Conclusion Count** | A reasoning's plays at links conclusion count is the total conclusion count across the plays at links related to the reasoning. |
+| **DR-199 Plays At Links Stated Count** | A reasoning's plays at links stated count is the total stated count across the plays at links related to the reasoning. |
+| **DR-200 Teaches Links Conclusion Count** | A reasoning's teaches links conclusion count is the total conclusion count across the teaches links related to the reasoning. |
+| **DR-201 Teaches Links Stated Count** | A reasoning's teaches links stated count is the total stated count across the teaches links related to the reasoning. |
+| **DR-202 Count of Stated Facts** | A reasoning's count of stated facts is computed as the attends links stated count plus the individuals stated count plus the is ancestor of links stated count plus the is classmate of links stated count plus the is friend of links stated count plus the is grandparent of links stated count plus the is parent of links stated count plus the is sibling of links stated count plus the is spouse of links stated count plus the plays at links stated count plus the teaches links stated count. |
+| **DR-203 Count of Conclusions** | A reasoning's count of conclusions is computed as the attends links conclusion count plus the individuals conclusion count plus the is ancestor of links conclusion count plus the is classmate of links conclusion count plus the is friend of links conclusion count plus the is grandparent of links conclusion count plus the is parent of links conclusion count plus the is sibling of links conclusion count plus the is spouse of links conclusion count plus the plays at links conclusion count plus the teaches links conclusion count. |
+| **DR-204 Count of Contradictions** | A reasoning's count of contradictions is the same as its is parent of links contradiction count. |
+| **DR-205 Count of Violations** | A reasoning's count of violations is computed as 0. |
+| **DR-206 Is Consistent** | A reasoning is considered consistent if all of the following hold: the count of contradictions is 0 and the count of violations is 0. |
+| **DR-207 Name** | An is grandparent of paths's name is computed as the path start label, followed by “ is grandparent of ”, followed by the path end label, followed by “ through ”, followed by the middle label. |
+| **DR-208 Path Start** | An is grandparent of paths's path start is the subject of the is grandparent of paths's upper. |
+| **DR-209 Middle** | An is grandparent of paths's middle is the object of the is grandparent of paths's upper. |
+| **DR-210 Lower Start** | An is grandparent of paths's lower start is the subject of the is grandparent of paths's lower. |
+| **DR-211 Path End** | An is grandparent of paths's path end is the object of the is grandparent of paths's lower. |
+| **DR-212 Upper Holds** | An is grandparent of paths's upper holds is true when the is grandparent of paths's upper is a parent of holds. |
+| **DR-213 Lower Holds** | An is grandparent of paths's lower holds is true when the is grandparent of paths's lower is a parent of holds. |
+| **DR-214 Meets** | An is grandparent of paths is considered to meet if all of the following hold: the middle is the lower start and the path start is not the path end. |
+| **DR-215 Chain is on** | An is grandparent of paths's chain is on when the linked reasoning is on. |
+| **DR-216 Holds** | An is grandparent of paths is considered to hold if all of the following hold: the meets flag is set; the chain is on flag is set; the upper holds flag is set; and the lower holds flag is set. |
+| **DR-217 Is Grandparent of is in** | An is grandparent of paths's is grandparent of is in when the linked reasoning is a grandparent of is in. |
+| **DR-218 Is Grandparent of Holds** | An is grandparent of paths is considered a grandparent of holds if all of the following hold: the holds flag is set and the grandparent of is in flag is set. |
+| **DR-219 Path Start Label** | An is grandparent of paths's path start label is the subject label of the is grandparent of paths's upper. |
+| **DR-220 Middle Label** | An is grandparent of paths's middle label is the object label of the is grandparent of paths's upper. |
+| **DR-221 Path End Label** | An is grandparent of paths's path end label is the object label of the is grandparent of paths's lower. |
 
 ## 5 Traceability to Schema
 
@@ -945,40 +984,55 @@ the same logic the rulebook stores, written for a business reader._
 | Schema element | Kind | Expression |
 |----------------|------|------------|
 | **Individuals.Name** | formula | `If(Label = "", IndividualId, Label)` |
-| **Individuals.IsBandstand** | formula | `If(IsStatedBandstand, True())` |
+| **Individuals.BandstandClassIsIn** | lookup | `Lookup(Reasoning.BandstandClassIsIn via Reasoning)` |
+| **Individuals.IsBandstand** | formula | `If(And(BandstandClassIsIn, IsStatedBandstand), True())` |
 | **Individuals.AttendsAsObjectCount** | rollup | `Count(AttendsLinks via Object)` |
 | **Individuals.DomainRangeIsOn** | lookup | `Lookup(Reasoning.DomainRangeIsOn via Reasoning)` |
 | **Individuals.IsSchoolByDomain** | formula | `And(DomainRangeIsOn, AttendsAsObjectCount > 0)` |
-| **Individuals.IsSchool** | formula | `If(Or(IsStatedSchool, IsSchoolByDomain), True())` |
+| **Individuals.SchoolClassIsIn** | lookup | `Lookup(Reasoning.SchoolClassIsIn via Reasoning)` |
+| **Individuals.IsSchool** | formula | `If(And(SchoolClassIsIn, Or(IsStatedSchool, IsSchoolByDomain)), True())` |
 | **Individuals.AttendsAsSubjectCount** | rollup | `Count(AttendsLinks via Subject)` |
 | **Individuals.IsStudentByDomain** | formula | `And(DomainRangeIsOn, Or(AttendsAsSubjectCount > 0, HasGradeLevel <> "", HasRole <> ""))` |
-| **Individuals.IsStudent** | formula | `If(Or(IsStatedStudent, IsStudentByDomain), True())` |
+| **Individuals.StudentClassIsIn** | lookup | `Lookup(Reasoning.StudentClassIsIn via Reasoning)` |
+| **Individuals.IsStudent** | formula | `If(And(StudentClassIsIn, Or(IsStatedStudent, IsStudentByDomain)), True())` |
 | **Individuals.BigSchoolMinSize** | lookup | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
 | **Individuals.BigSchoolCount** | rollup | `Count(AttendsLinks via Object)` |
-| **Individuals.IsBigSchool** | formula | `If(And(IsSchool, BigSchoolCount >= BigSchoolMinSize), True())` |
+| **Individuals.BigSchoolClassIsIn** | lookup | `Lookup(Reasoning.BigSchoolClassIsIn via Reasoning)` |
+| **Individuals.IsBigSchool** | formula | `If(And(BigSchoolClassIsIn, And(IsSchool, BigSchoolCount >= BigSchoolMinSize)), True())` |
 | **Individuals.BigSchoolStudentCount** | rollup | `Count(AttendsLinks via Subject)` |
-| **Individuals.IsBigSchoolStudent** | formula | `If(BigSchoolStudentCount > 0, True())` |
+| **Individuals.BigSchoolStudentClassIsIn** | lookup | `Lookup(Reasoning.BigSchoolStudentClassIsIn via Reasoning)` |
+| **Individuals.IsBigSchoolStudent** | formula | `If(And(BigSchoolStudentClassIsIn, BigSchoolStudentCount > 0), True())` |
 | **Individuals.SubclassIsOn** | lookup | `Lookup(Reasoning.SubclassIsOn via Reasoning)` |
 | **Individuals.IsBuildingBySubclass** | formula | `And(SubclassIsOn, IsSchool)` |
-| **Individuals.IsBuilding** | formula | `If(Or(IsStatedBuilding, IsBuildingBySubclass), True())` |
+| **Individuals.BuildingClassIsIn** | lookup | `Lookup(Reasoning.BuildingClassIsIn via Reasoning)` |
+| **Individuals.IsBuilding** | formula | `If(And(BuildingClassIsIn, Or(IsStatedBuilding, IsBuildingBySubclass)), True())` |
 | **Individuals.EmptyBuildingCount** | rollup | `Count(AttendsLinks via Object)` |
-| **Individuals.IsEmptyBuilding** | formula | `If(And(IsBuilding, EmptyBuildingCount = 0), True())` |
+| **Individuals.EmptyBuildingClassIsIn** | lookup | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
+| **Individuals.IsEmptyBuilding** | formula | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
 | **Individuals.IsParentOfAsSubjectCount** | rollup | `Count(IsParentOfLinks via Subject)` |
 | **Individuals.IsSiblingOfAsSubjectCount** | rollup | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsSpouseOfAsSubjectCount** | rollup | `Count(IsSpouseOfLinks via Subject)` |
 | **Individuals.IsParentOfAsObjectCount** | rollup | `Count(IsParentOfLinks via Object)` |
 | **Individuals.IsPersonByDomain** | formula | `And(DomainRangeIsOn, Or(IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsParentOfAsObjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.IsPersonBySubclass** | formula | `And(SubclassIsOn, IsStudent)` |
-| **Individuals.IsPerson** | formula | `If(Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass), True())` |
-| **Individuals.IsTeacher** | formula | `If(IsStatedTeacher, True())` |
+| **Individuals.PersonClassIsIn** | lookup | `Lookup(Reasoning.PersonClassIsIn via Reasoning)` |
+| **Individuals.IsPerson** | formula | `If(And(PersonClassIsIn, Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass)), True())` |
+| **Individuals.TeacherClassIsIn** | lookup | `Lookup(Reasoning.TeacherClassIsIn via Reasoning)` |
+| **Individuals.IsTeacher** | formula | `If(And(TeacherClassIsIn, IsStatedTeacher), True())` |
 | **Individuals.IsBandstandConcluded** | formula | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | formula | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
 | **Individuals.IsPersonConcluded** | formula | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
 | **Individuals.IsSchoolConcluded** | formula | `If(And(IsSchool, Not(IsStatedSchool)), True())` |
 | **Individuals.IsStudentConcluded** | formula | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | formula | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
+| **Individuals.IsStatedBandstandAndIn** | formula | `And(IsStatedBandstand, BandstandClassIsIn)` |
+| **Individuals.IsStatedBuildingAndIn** | formula | `And(IsStatedBuilding, BuildingClassIsIn)` |
+| **Individuals.IsStatedPersonAndIn** | formula | `And(IsStatedPerson, PersonClassIsIn)` |
+| **Individuals.IsStatedSchoolAndIn** | formula | `And(IsStatedSchool, SchoolClassIsIn)` |
+| **Individuals.IsStatedStudentAndIn** | formula | `And(IsStatedStudent, StudentClassIsIn)` |
+| **Individuals.IsStatedTeacherAndIn** | formula | `And(IsStatedTeacher, TeacherClassIsIn)` |
 | **Individuals.ConclusionCount** | formula | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | formula | `If(IsStatedBandstand, 1, 0) + If(IsStatedBuilding, 1, 0) + If(IsStatedPerson, 1, 0) + If(IsStatedSchool, 1, 0) + If(IsStatedStudent, 1, 0) + If(IsStatedTeacher, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.StatedCount** | formula | `If(IsStatedBandstandAndIn, 1, 0) + If(IsStatedBuildingAndIn, 1, 0) + If(IsStatedPersonAndIn, 1, 0) + If(IsStatedSchoolAndIn, 1, 0) + If(IsStatedStudentAndIn, 1, 0) + If(IsStatedTeacherAndIn, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | formula | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | lookup | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | lookup | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |

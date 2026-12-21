@@ -57,7 +57,8 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 test('the graph gear lists grandparent, unticking it takes grandparents off the graph, and All and None switch everything it lists', async () => {
   const app = await startApp({ engine: 'typescript', port: 43282, env: env() });
   const page = await openPage('http://127.0.0.1:43282/v2/graph.html?frame=graph&backend=typescript');
-  const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]')]`;
+  // (All and None are the kinds of fact and the classes the town works out; the kinds of thing the world includes, data-class-in, are switched one by one)
+  const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]:not([data-class-in])')]`;
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');

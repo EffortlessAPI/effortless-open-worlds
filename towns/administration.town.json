@@ -4264,7 +4264,8 @@
     "hasGradeLevel": false,
     "hasAddress": false,
     "isSiblingOf": false,
-    "showsGraphBeside": true
+    "showsGraphBeside": true,
+    "Person": false, "Building": false, "School": false, "Student": false
   },
   "settings": {
     "BigSchoolMinSize": 3,

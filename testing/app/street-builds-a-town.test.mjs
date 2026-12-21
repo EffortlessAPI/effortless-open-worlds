@@ -55,22 +55,25 @@ test('what the town offers to change it with is read from its own answer: who co
     // what a pick needs is read from rows: a child link is the Inverse rule's other end, and a parent link does not need Inverse; a friend link is
     // symmetric; a class the town works out needs what it reads. A link whose subject is of a class needs Domain and range: attends, and since
     // 2026-12-19 (owner: "Parent of should be a subclass of person", "same for spouse of") a parent link and a spouse link, whose domain is Person.
+    // And since 2026-12-20 a kind of fact needs the classes it is said of, which the world then includes: Person (type:Person).
     const P = Tools.picks(view), needs = (id) => P.byId.get(id).needs.slice().sort();
-    assert.deepEqual(needs('isParentOf'), ['rule:domain']);
-    assert.deepEqual(needs('isSpouseOf'), ['rule:domain', 'rule:symmetric']);
+    assert.deepEqual(needs('isParentOf'), ['rule:domain', 'type:Person']);
+    assert.deepEqual(needs('isSpouseOf'), ['rule:domain', 'rule:symmetric', 'type:Person']);
     assert.deepEqual(needs('isChildOf'), ['rule:inverse']);
     assert.deepEqual(needs('isFriendOf'), ['rule:symmetric']);
-    assert.deepEqual(needs('attends'), ['rule:domain']);
-    assert.deepEqual(needs('class:BigSchoolStudent'), ['attends', 'class:BigSchool', 'rule:domain']);
+    assert.deepEqual(needs('attends'), ['rule:domain', 'type:School', 'type:Student']);
+    assert.deepEqual(needs('class:BigSchoolStudent'), ['attends', 'class:BigSchool', 'rule:domain', 'type:School', 'type:Student']);
     assert.ok(P.byId.get('rule:inverse').heldBy.includes('is child of'), 'a rule something ticked needs says by what it is held');
-    assert.deepEqual(P.groups.map((g) => g.id).filter((id) => id && id !== P.CARRIED), view.picks.groups.map((g) => g.PickGroupId), 'grouped as the town\'s rows group them');
-    assert.equal(P.all.length, view.properties.length + view.rules.length + view.definitions.length, 'every kind of fact, every rule and every defined class is a pick');
+    assert.deepEqual(P.groups.map((g) => g.id).filter((id) => id && id !== P.CARRIED && id !== P.KINDS), view.picks.groups.map((g) => g.PickGroupId), 'grouped as the town\'s rows group them');
+    assert.equal(P.groups[0].id, P.KINDS, 'the kinds of thing the world includes lead');
+    const kindsOfThing = view.classes.filter((c) => !view.definitions.some((d) => d.ClassDefinitionId === c.id));
+    assert.equal(P.all.length, view.properties.length + view.rules.length + view.definitions.length + kindsOfThing.length, 'every kind of fact, every rule, every defined class and every class is a pick');
 
     // switched off, a pick takes nothing with it: every rule stays as it is, and is switched off by its own tick (owner, 2026-12-19: "Can we have all of
     // the types of rules enabled by default?"); switched on, a pick brings what it needs
     const friendsOff = Tools.pickOps(view, ['isFriendOf'], false);
     assert.deepEqual(friendsOff.ops, [{ op: 'property', property: 'isFriendOf', on: false }], 'Symmetric stays');
-    const allOff = Tools.pickOps(view, P.all.filter((p) => p.kind !== 'rule').map((p) => p.id), false);
+    const allOff = Tools.pickOps(view, P.all.filter((p) => p.kind !== 'rule' && p.kind !== 'type').map((p) => p.id), false);
     const kept = (await edit(app, allOff.ops)).view;
     const enabled = (v) => v.rules.filter((r) => r.IsEnabled).map((r) => r.RuleId);
     assert.ok(kept.properties.every((p) => p.IsOutOfOntology === true), 'every kind of fact is out of the ontology');
@@ -126,9 +129,10 @@ test('a town is built on the street from nothing: everyone leaves, the town keep
     await page.until(`document.querySelector('#street-settings [data-picks-mode]')`, 'the relationships');
     await page.run(`document.querySelector('#street-settings [data-picks-mode="advanced"]').click()`);          // the rules are listed in the advanced view (the simple one shows the links alone)
     await page.until(`document.querySelectorAll('#street-settings input[data-pick]').length > 10`, 'the town\'s picks in the gear');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#street-settings .pk-name')].map((b) => b.textContent)`), first.picks.groups.map((g) => g.Label));
+    // (the kinds of thing the world includes lead: TownTools.picks)
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#street-settings .pk-name')].map((b) => b.textContent)`), ['Kinds of thing', ...first.picks.groups.map((g) => g.Label)]);
     await page.run(`document.querySelector('#street-settings [data-picks-none]').click()`);
-    await page.until(`[...document.querySelectorAll('#street-settings input[data-pick]')].every((i) => !i.checked || i.closest('.pk-rule'))`, 'no kind of fact is kept');
+    await page.until(`[...document.querySelectorAll('#street-settings input[data-pick]')].every((i) => !i.checked || i.closest('.pk-rule') || i.closest('.pk-type'))`, 'no kind of fact is kept');
     assert.ok((await townNow(app)).properties.every((p) => p.IsOutOfOntology === true));
     await page.run(`document.querySelector('#street-settings input[data-pick="isParentOf"]').click()`);
     await page.until(`document.querySelector('#street-settings input[data-pick="isParentOf"]').checked`, 'parents are kept');
