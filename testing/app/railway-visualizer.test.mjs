@@ -322,7 +322,10 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
       await page.click(at.x, at.y);
       await page.until('document.getElementById("rail-menu").hidden', 'the menu closed');
     };
-    const drag = async (fromSel, to) => { const a = await page.run(box(fromSel)); const b = typeof to === 'string' ? await page.run(box(to)) : to; await page.drag(a.x, a.y, b.x, b.y, { steps: 14 }); };
+    const drag = async (fromSel, to) => {
+      await page.size(1500, 1150);              // (the whole map on screen: the depot is at its foot)
+      const a = await page.run(box(fromSel)); const b = typeof to === 'string' ? await page.run(box(to)) : await to(); await page.drag(a.x, a.y, b.x, b.y, { steps: 14 });
+    };
     const ground = async (station, dx, y) => { const p = await page.run(`window.railway.stationAt(${JSON.stringify(station)})`); return page.run(onScreen(p.x + dx, y)); };
 
     // Ashford: the old stretch taken up, then new track dragged out of Millbrook onto open ground, and Ashford picked for its far end. The world knows
@@ -330,7 +333,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     const [M0, H0] = await page.run('[window.railway.stationAt("Millbrook"), window.railway.stationAt("HollowEnd")]');
     await page.run('window.railway.cut("Millbrook", "HollowEnd")');
     await page.until('document.querySelectorAll(".track").length === 0', 'the old stretch taken up');
-    await drag('.station[data-station="Millbrook"] .board', await ground('Millbrook', 115, 600));
+    await drag('.station[data-station="Millbrook"] .board', () => ground('Millbrook', 115, 600));
     await choose('Ashford');
     let now = await day.api('GET', '/api/town');
     assert.ok(now.links.some((l) => l.subject === 'Millbrook' && l.property === 'isTrackTo' && l.object === 'Ashford' && l.stated), 'the new track is one stated fact');
@@ -354,7 +357,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
 
     // Pinecrest, dragged out of Ashford onto the hillside: Ashford is a junction by definition (three pieces of track). Old Bess dragged out of the depot
     // onto Pinecrest is at Pinecrest, and runs, with no departure.
-    await drag('.station[data-station="Ashford"] .board', await ground('Ashford', 150, 330));
+    await drag('.station[data-station="Ashford"] .board', () => ground('Ashford', 150, 330));
     await choose('Pinecrest');
     await page.until('window.railway.plan().stations.find((s) => s.id === "Ashford")?.kind === "junction"', 'Ashford a junction, concluded from its three pieces of track');
     assert.deepEqual(await page.run('["Millbrook", "Ashford", "HollowEnd"].map((s) => window.railway.stationAt(s))'), [M1, A1, H1], 'the branch moved nothing');
