@@ -10,8 +10,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 // (the street's plan is a page's script that also answers Node: read as the page reads it, and handed the town's own answer, GET /api/town)
-const { plan } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+const { plan: planWith } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+// The street reads the words the catalog binds its widgets to (GET /api/visualizers/Street), as the page hands them over.
+const BINDINGS = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8')));
+const plan = (view, options = {}) => planWith(view, { bindings: BINDINGS, ...options });
 import { openPage } from './browser.mjs';
+import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { townOf, change, ruleIsOn, isIn, linksOf, are, everybody, townSays, CLASS_SWITCHES } from './town.mjs';
 
 const PORT = 43611;
@@ -272,9 +276,10 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     assert.match(await line('rule:domain'), /attends ⇥ Student → School/);
     assert.equal(await line('rule:subclass'), 'School ⊑ Building; Student ⊑ Person', 'a rule on a class reads the OWL rows');
     // a link carries a badge per rule that acts on it
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop li[data-pick="rel:isParentOf"] .rule-badge')].map((b) => b.dataset.badge).sort()`), ['rule:chain', 'rule:disjoint', 'rule:inverse', 'rule:subproperty']);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop li[data-pick="rel:isParentOf"] .rule-badge')].map((b) => b.dataset.badge).sort()`), ['rule:chain', 'rule:disjoint', 'rule:domain', 'rule:inverse', 'rule:subproperty'], 'is parent of has a domain and a range (Person: owner, 2026-12-19), so Domain and range acts on it');
     // a rule is ticked in one place: Symmetric also acts on is spouse of (Family), where it is a ghost line, and the ghost jumps to it
-    assert.equal(await page.run(`document.querySelectorAll('#town-pop .pick-group[data-group="family"] li.rule-tab.ghost').length`), 1);
+    // (Domain and range is a ghost here too since is parent of and is spouse of have the domain Person: owner, 2026-12-19)
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop .pick-group[data-group="family"] li.rule-tab.ghost')].map((li) => li.dataset.pick).sort()`), ['rule:domain', 'rule:symmetric']);
     assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-rule="symmetric"]').length`), 1, 'one switch, never ticked twice');
     // pointing at a rule keeps its links and dims the rest
     await page.run(`document.querySelector('#town-pop li[data-pick="rule:inverse"] label').dispatchEvent(new PointerEvent('pointerover', { bubbles: true })); true`);

@@ -22,15 +22,25 @@ export function picking({ root = document, selector = '[data-thing]', idOf = (el
     mark(); draw();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && picked) { picked = null; mark(); draw(); tell(); } });
+  // A thing drawn again under a still pointer is a new element, which never hears that the pointer leaves it (the old one is gone and the new one was
+  // never entered): so after a drawing (sync) the thing pointed at stays pointed at only while the pointer is on it, and the first move off it lets it go.
+  let redrawn = false;
+  const under = (x, y) => { const el = document.elementFromPoint(x, y)?.closest?.(selector); return el && root.contains(el) ? idOf(el) : null; };
+  document.addEventListener('pointermove', (e) => {
+    if (!redrawn || hovered == null) return;
+    if (under(e.clientX, e.clientY) !== hovered) { redrawn = false; hovered = null; draw(); }
+  }, { capture: true, passive: true });
   return {
     // a click on a thing: picked, or let go when it was the one picked; pick(null) lets go
     pick(id) { picked = id != null && String(id) !== picked ? String(id) : null; mark(); draw(); tell(); },
     // the pointer is on a thing (null: on none)
-    point(id) { hovered = id ?? null; draw(); },
-    // after the things are drawn again: one gone from the world is let go (has(id) says whether it is still drawn); the rest wear .picked again
+    point(id) { hovered = id ?? null; redrawn = false; draw(); },
+    // after the things are drawn again: one gone from the world is let go (has(id) says whether it is still drawn), the one pointed at until the pointer
+    // moves off it; the rest wear .picked again
     sync(has = null) {
       if (picked && has && !has(picked)) { picked = null; tell(); }
       if (hovered && has && !has(hovered)) hovered = null;
+      redrawn = hovered != null;
       mark(); draw();
     },
     picked: () => picked,
