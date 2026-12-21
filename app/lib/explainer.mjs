@@ -228,6 +228,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     const k = String(text ?? '').trim().toLowerCase();
     return classes().find((c) => String(c.Label).toLowerCase() === k || String(c.ThingId).toLowerCase() === k) ?? null;
   }
+  // A class and every class it is a kind of, in the world's ontology (Things.IsOutOfOntology): a class out of it has nobody in it.
+  function bringIn(cls) {
+    for (let c = cls, steps = 0; c && steps < 100; c = c.SubClassOf ? ws.get('Things', c.SubClassOf) : null, steps++) if (c.IsOutOfOntology === true) ws.patch('Things', c.ThingId, { IsOutOfOntology: false });
+  }
   const notAClass = (text) => new Error(`"${text}" is not a class of this world. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
 
   // A class a reader adds: a row like the ones a town file brings (townfile.mjs: Kind class, carried with the town, and so written into its
@@ -251,6 +255,7 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       if (!broader) throw notAClass(said);
     }
     const order = Math.max(0, ...ws.rows('Things').map((thing) => Number(thing.SortOrder) || 0)) + 1;
+    if (broader) bringIn(broader);                       // (a Mechanic is a kind of Person: a world with no Person gets it back)
     return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });
   }
 
@@ -299,6 +304,8 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       const object = ws.need('Things', objectId);
       if (prop.PropertyKind === 'type' && object.Kind !== 'class') throw notAClass(object.Label);
       if (prop.PropertyKind !== 'type' && object.Kind !== 'individual') throw new Error(`${object.Label} is a ${object.Kind}, not somebody or something in the world: "${prop.Label}" links two individuals`);
+      // Saying that somebody IS one brings the class into the world's ontology, as pulling a kind of fact brings its property in.
+      if (prop.PropertyKind === 'type') bringIn(object);
     }
     const id = `${subjectId}|${prop.PropertyId}|${objectId ?? value}`;
     let candidates = null;

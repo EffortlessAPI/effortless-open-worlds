@@ -265,6 +265,23 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   field of the tables, and the Subclass rule reads its `SubClassOf` on every engine. What the street does with whoever is one is the next rule but one (a Person, a School, a Building, or unknown). A name typed for the object of "is a" is a class there is
   (by name or id, whatever the case), never a newcomer. `node --test testing/app/discuss.test.mjs` and `testing/tables/tables-engines.test.mjs`
   (the three engines on a town with a class added) hold it.
+- **A world includes classes as it includes kinds of fact** (owner, 2026-12-20, approving the class switch: a world that is no school has
+  no School and no Student). `Things.IsOutOfOntology` on a class row switches it out, as `Properties.IsOutOfOntology` does a kind of fact:
+  nobody is one, stated or concluded, nothing follows from being one (a class it is a kind of, a definition that reads it), and the facts
+  that say somebody is one are kept. The tables carry it as `Reasoning.<Class>ClassIsIn` (rulebook-to-ontology `reasoning.py` `gated`;
+  `said` gives it back, `saidByTables` sets the row), the OWL HermiT is asked about leaves the class out (`without_properties_out`), a
+  town file says `"uses": { "<Class>": false }` (a class is in unless it says false; `townfile.mjs`), `layTownInto` keeps the WORLD'S
+  switch on the platform's own class rows (a town saved before it has every class in), `/api/town` says `classes[].in`, a page's pick is
+  `type:<ThingId>` (TownTools: a kind of fact that is on needs the classes of its domain and range, so ticking one brings them in and
+  they are held while it is on), the op is `{ op: 'uses', class, on }` (`property` for a kind of fact), the conversation's tool `include`.
+  Saying somebody IS one brings the class in (`explainer.stateFact`), and so does adding a class that is a kind of one (`classNamed`).
+  The stored rulebook's own engine does not read it (`Statements.IsInEffect` reads only the property's switch): what a page shows is the
+  tables'. The built-in worlds that are no school say `School` and `Student` false (and `Person`, `Building` where nothing is one).
+  `node --test testing/app/world-includes-classes.test.mjs`.
+- **The world row's id is `world`** (2026-12-21; it was `town`, and the town's tables already said `world`): `Graphs.GraphId` and the `Graph`
+  of every Statements, DisjointChecks and Scenarios row. A version saved before keeps `town` when it is opened alone; rows put together from
+  two versions (a mix, a house dropped on another, facts pulled from a version) name the world of the rows they are laid into (`oneWorld` in
+  `laytown.mjs`, called by `layTownInto` and `layRows`). `node --test testing/app/one-world.test.mjs`.
 - **The street draws a Person, a School and a Building, each only once the town concludes it; everything else is unknown** (owner,
   2026-12-19: "we should be able to make the person, school, building the main things that the UI can handle. If it is not any of those
   things - then it's unknown - but as soon as one of those things can be concluded, then it should show that thing in a house, or as a

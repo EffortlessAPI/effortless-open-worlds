@@ -138,17 +138,22 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   for (const p of pictured) for (const words of [p.label, p.name, p.id]) if (words && !aliases.has(String(words).toLowerCase())) aliases.set(String(words).toLowerCase(), p.id);
   town.PortraitAliases = [...aliases].map(([alias, portrait]) => ({ PortraitAliasId: alias, Portrait: portrait }));
   const order = Math.max(0, ...platformClasses.map((t) => t.SortOrder ?? 0));
+  // Which kinds of thing are part of the world's ontology (owner, 2026-12-20: a world that is no school has no School and no Student): every class,
+  // the platform's and the town's, is in unless the file's "uses" says false; one that is out has nobody in it, stated or concluded, and its facts are kept.
+  const uses = map(file.uses, 'uses');
+  const classIn = (id) => (uses[id] === false ? { IsOutOfOntology: true } : {});
   town.Things = [
     ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false })),
-    ...platformClasses.map((t) => ({ ...t })),
-    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, IsCarried: true })),
+    ...platformClasses.map((t) => ({ ...t, IsOutOfOntology: null, ...classIn(t.ThingId) })),
+    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, IsCarried: true, ...classIn(c.id) })),
   ];
+  if (town.Things.some((t) => t.IsOutOfOntology === true) && !ws.table('Things').byName.IsOutOfOntology) fail("says a class is out of its ontology, and this build's Things has no IsOutOfOntology to hold it");
 
   // Which kinds of fact are part of the town's ontology: every one of the platform's unless the file says no, and a
-  // kind the town brought only when the file says yes (it arrives switched off, its facts kept).
-  const uses = map(file.uses, 'uses');
-  const known = new Set([...platformProperties.map((p) => p.PropertyId), ...their.properties.map((p) => p.id)]);
-  for (const id of Object.keys(uses)) if (!known.has(id)) fail(`says whether it uses ${id}, which is no kind of fact of the platform's or of the town's`);
+  // kind the town brought only when the file says yes (it arrives switched off, its facts kept). (A class is in unless it says no: above.)
+  const known = new Set([...platformProperties.map((p) => p.PropertyId), ...their.properties.map((p) => p.id), ...classIds]);
+  for (const id of Object.keys(uses)) if (!known.has(id)) fail(`says whether it uses ${id}, which is no kind of fact, and no class, of the platform's or of the town's`);
+  for (const [id, said] of Object.entries(uses)) if (classIds.has(id) && said !== false && said !== true) fail(`says whether it uses the class ${id} with ${JSON.stringify(said)}: true or false`);
   const last = Math.max(0, ...platformProperties.map((p) => p.SortOrder ?? 0));
   // (what a kind of fact is said of, and what its other end is: a class of the platform's or of the town's)
   const classOf = (p, end) => { if (p[end] == null) return null; if (!classIds.has(p[end])) fail(`says the ${end} of ${p.id} is ${p[end]}, which is no class of the platform's or of the town's`); return p[end]; };
@@ -275,7 +280,8 @@ export function townFile(ws, as = {}) {
     portraits: [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort).map((p) => ({ id: p.PortraitId, name: p.DisplayName, portrait: pictureOf(p) })),
     facts: ws.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || bySort(a, b)).map((r) => [r.Subject, r.Property, valueOf(r)]),
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),
-    uses: Object.fromEntries(properties.sort(bySort).filter((p) => (own(p) ? p.IsOutOfOntology !== true : true)).map((p) => [p.PropertyId, p.IsOutOfOntology !== true])),
+    uses: Object.fromEntries([...properties.sort(bySort).filter((p) => (own(p) ? p.IsOutOfOntology !== true : true)).map((p) => [p.PropertyId, p.IsOutOfOntology !== true]),
+      ...things.filter((t) => t.Kind === 'class' && t.IsOutOfOntology === true).sort(bySort).map((t) => [t.ThingId, false])]),
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
     views: JSON.parse(ws.get('__meta__', 'world-views')?.JsonValue ?? '[]'),
     picture: JSON.parse(ws.get('__meta__', 'world-picture')?.JsonValue ?? 'null') ?? undefined,

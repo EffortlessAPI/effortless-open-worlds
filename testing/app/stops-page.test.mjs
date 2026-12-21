@@ -430,7 +430,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
     // What somebody is, is a node of its own, as on her page: stated, or concluded by Domain and range (a dashed line).
     assert.equal(await page.run(town(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
-    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'attends', ObjectThing: 'BremenElementary', IsStated: true });
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'world', Subject: 'Donny', Property: 'attends', ObjectThing: 'BremenElementary', IsStated: true });
     await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Donny|attends|BremenElementary"]')`), 'Donny attends the school');
     await page.run(town(`d.querySelector('#rules input[data-rule="domain"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Donny"][data-o="class:Student"]')`), 'Student is a node, and Donny is one by a dashed line');
@@ -472,7 +472,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/i);
     await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]') && true`));
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
-    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'hasGradeLevel', ObjectValue: '10', IsStated: true });
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'world', Subject: 'Donny', Property: 'hasGradeLevel', ObjectValue: '10', IsStated: true });
     await page.until(town(`d.querySelector('#graph [data-node="Donny"] title').textContent.includes('10')`), 'Donny has an age');
     assert.equal(await page.run(town(`d.querySelector('#graph .node-values')`)), null, 'nobody is picked: no values are drawn');
     const stanNow = await page.run(centre('Donny'));

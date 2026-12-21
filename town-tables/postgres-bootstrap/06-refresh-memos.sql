@@ -9,26 +9,35 @@
 CREATE OR REPLACE FUNCTION erb_refresh_memos() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
   DELETE FROM erb_memo_pending;
+  DELETE FROM erb_memo_individuals_bandstand_class_is_in;
   DELETE FROM erb_memo_individuals_is_bandstand;
   DELETE FROM erb_memo_individuals_attends_as_object_count;
   DELETE FROM erb_memo_individuals_domain_range_is_on;
+  DELETE FROM erb_memo_individuals_school_class_is_in;
   DELETE FROM erb_memo_individuals_is_school;
   DELETE FROM erb_memo_individuals_attends_as_subject_count;
+  DELETE FROM erb_memo_individuals_student_class_is_in;
   DELETE FROM erb_memo_individuals_is_student;
   DELETE FROM erb_memo_individuals_big_school_min_size;
   DELETE FROM erb_memo_individuals_big_school_count;
+  DELETE FROM erb_memo_individuals_big_school_class_is_in;
   DELETE FROM erb_memo_individuals_is_big_school;
   DELETE FROM erb_memo_individuals_big_school_student_count;
+  DELETE FROM erb_memo_individuals_big_school_student_class_is_in;
   DELETE FROM erb_memo_individuals_is_big_school_student;
   DELETE FROM erb_memo_individuals_subclass_is_on;
+  DELETE FROM erb_memo_individuals_building_class_is_in;
   DELETE FROM erb_memo_individuals_is_building;
   DELETE FROM erb_memo_individuals_empty_building_count;
+  DELETE FROM erb_memo_individuals_empty_building_class_is_in;
   DELETE FROM erb_memo_individuals_is_empty_building;
   DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_parent_of_as_object_count;
+  DELETE FROM erb_memo_individuals_person_class_is_in;
   DELETE FROM erb_memo_individuals_is_person;
+  DELETE FROM erb_memo_individuals_teacher_class_is_in;
   DELETE FROM erb_memo_individuals_is_teacher;
   DELETE FROM erb_memo_individuals_is_bandstand_concluded;
   DELETE FROM erb_memo_individuals_is_building_concluded;
@@ -145,10 +154,19 @@ BEGIN
   DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label;
   DELETE FROM erb_memo_filled WHERE name = 'vw_is_ancestor_of_links_closure_where_holds_directly';
   DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly;
+  INSERT INTO erb_memo_individuals_bandstand_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_bandstand_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_bandstand(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_domain_range_is_on(id, val) SELECT c.individual_id::text, calc_individuals_domain_range_is_on__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_school_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_school_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_student_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_student_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_big_school_min_size(id, val) SELECT c.individual_id::text, calc_individuals_big_school_min_size__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_big_school_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_big_school_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_big_school_student_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_big_school_student_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_subclass_is_on(id, val) SELECT c.individual_id::text, calc_individuals_subclass_is_on__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_building_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_empty_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_empty_building_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_person_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_person_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_teacher_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_teacher_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_teacher(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_bandstand_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand_concluded__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_teacher_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher_concluded__compute(c.individual_id) FROM individuals c;
@@ -285,17 +303,44 @@ END $$;
 
 CREATE OR REPLACE FUNCTION erb_refresh_memos_missing() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.bandstand_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_bandstand_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_bandstand_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_bandstand_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_bandstand') THEN
     INSERT INTO erb_memo_individuals_is_bandstand(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_bandstand m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.domain_range_is_on') THEN
     INSERT INTO erb_memo_individuals_domain_range_is_on(id, val) SELECT c.individual_id::text, calc_individuals_domain_range_is_on__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_domain_range_is_on m WHERE m.id = c.individual_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.school_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_school_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_school_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_school_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.student_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_student_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_student_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_student_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.big_school_min_size') THEN
     INSERT INTO erb_memo_individuals_big_school_min_size(id, val) SELECT c.individual_id::text, calc_individuals_big_school_min_size__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_big_school_min_size m WHERE m.id = c.individual_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.big_school_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_big_school_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_big_school_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_big_school_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.big_school_student_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_big_school_student_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_big_school_student_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_big_school_student_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.subclass_is_on') THEN
     INSERT INTO erb_memo_individuals_subclass_is_on(id, val) SELECT c.individual_id::text, calc_individuals_subclass_is_on__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_subclass_is_on m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.building_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_building_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_building_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.empty_building_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_empty_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_empty_building_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_empty_building_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.person_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_person_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_person_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_person_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.teacher_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_teacher_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_teacher_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_teacher_class_is_in m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_teacher') THEN
     INSERT INTO erb_memo_individuals_is_teacher(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher m WHERE m.id = c.individual_id::text);

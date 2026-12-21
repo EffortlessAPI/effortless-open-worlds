@@ -666,6 +666,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_carried FROM things WHERE thing_id = p_thing_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_things_is_out_of_ontology
+-- Helper function: Get IsOutOfOntology from Things by ThingId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_things_is_out_of_ontology(p_thing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_out_of_ontology FROM things WHERE thing_id = p_thing_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_things_badge
 -- Helper function: Get Badge from Things by ThingId
 -- Used for join-free cross-table references in aggregations

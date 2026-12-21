@@ -56,23 +56,30 @@ SELECT
   t.has_role,                                                                   -- hasRole.
   t.is_juggler,                                                                 -- isJuggler.
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_individuals_bandstand_class_is_in(t.individual_id) AS bandstand_class_is_in,-- Whether the class Bandstand is part of the ontology.
   calc_individuals_is_bandstand(t.individual_id) AS is_bandstand,               -- TRUE when this individual is a Bandstand: stated, or concluded.
   calc_individuals_attends_as_object_count(t.individual_id) AS attends_as_object_count,-- How many attends facts hold with this individual as their object.
   calc_individuals_domain_range_is_on(t.individual_id) AS domain_range_is_on,   -- Whether the rule is switched on. Domain and range: what a property is said of, and what it links to, is of the property's classes.
   calc_individuals_is_school_by_domain(t.individual_id) AS is_school_by_domain, -- TRUE when a property whose domain or range is School is said of, or links to, this individual, and the Domain and range rule is on.
+  calc_individuals_school_class_is_in(t.individual_id) AS school_class_is_in,   -- Whether the class School is part of the ontology.
   calc_individuals_is_school(t.individual_id) AS is_school,                     -- TRUE when this individual is a School: stated, or concluded.
   calc_individuals_attends_as_subject_count(t.individual_id) AS attends_as_subject_count,-- How many attends facts hold with this individual as their subject.
   calc_individuals_is_student_by_domain(t.individual_id) AS is_student_by_domain,-- TRUE when a property whose domain or range is Student is said of, or links to, this individual, and the Domain and range rule is on.
+  calc_individuals_student_class_is_in(t.individual_id) AS student_class_is_in, -- Whether the class Student is part of the ontology.
   calc_individuals_is_student(t.individual_id) AS is_student,                   -- TRUE when this individual is a Student: stated, or concluded.
   calc_individuals_big_school_min_size(t.individual_id) AS big_school_min_size, -- The setting BigSchoolMinSize, from the one row of Reasoning.
   calc_individuals_big_school_count(t.individual_id) AS big_school_count,       -- How many attends facts to it whose other end is a Student hold: what BigSchool is defined by.
+  calc_individuals_big_school_class_is_in(t.individual_id) AS big_school_class_is_in,-- Whether the class BigSchool is part of the ontology.
   calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- TRUE when this individual is what BigSchool is defined as.
   calc_individuals_big_school_student_count(t.individual_id) AS big_school_student_count,-- How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by.
+  calc_individuals_big_school_student_class_is_in(t.individual_id) AS big_school_student_class_is_in,-- Whether the class BigSchoolStudent is part of the ontology.
   calc_individuals_is_big_school_student(t.individual_id) AS is_big_school_student,-- TRUE when this individual is what BigSchoolStudent is defined as.
   calc_individuals_subclass_is_on(t.individual_id) AS subclass_is_on,           -- Whether the rule is switched on. Subclass: a member of a class is a member of each class it is a kind of.
   calc_individuals_is_building_by_subclass(t.individual_id) AS is_building_by_subclass,-- TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on.
+  calc_individuals_building_class_is_in(t.individual_id) AS building_class_is_in,-- Whether the class Building is part of the ontology.
   calc_individuals_is_building(t.individual_id) AS is_building,                 -- TRUE when this individual is a Building: stated, or concluded.
   calc_individuals_empty_building_count(t.individual_id) AS empty_building_count,-- How many attends facts to it hold: what EmptyBuilding is defined by.
+  calc_individuals_empty_building_class_is_in(t.individual_id) AS empty_building_class_is_in,-- Whether the class EmptyBuilding is part of the ontology.
   calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).
   calc_individuals_is_parent_of_as_subject_count(t.individual_id) AS is_parent_of_as_subject_count,-- How many isParentOf facts hold with this individual as their subject.
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
@@ -80,7 +87,9 @@ SELECT
   calc_individuals_is_parent_of_as_object_count(t.individual_id) AS is_parent_of_as_object_count,-- How many isParentOf facts hold with this individual as their object.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
+  calc_individuals_person_class_is_in(t.individual_id) AS person_class_is_in,   -- Whether the class Person is part of the ontology.
   calc_individuals_is_person(t.individual_id) AS is_person,                     -- TRUE when this individual is a Person: stated, or concluded.
+  calc_individuals_teacher_class_is_in(t.individual_id) AS teacher_class_is_in, -- Whether the class Teacher is part of the ontology.
   calc_individuals_is_teacher(t.individual_id) AS is_teacher,                   -- TRUE when this individual is a Teacher: stated, or concluded.
   calc_individuals_is_bandstand_concluded(t.individual_id) AS is_bandstand_concluded,-- TRUE when this individual is a Bandstand and nobody stated it: a conclusion.
   calc_individuals_is_building_concluded(t.individual_id) AS is_building_concluded,-- TRUE when this individual is a Building and nobody stated it: a conclusion.
@@ -88,6 +97,12 @@ SELECT
   calc_individuals_is_school_concluded(t.individual_id) AS is_school_concluded, -- TRUE when this individual is a School and nobody stated it: a conclusion.
   calc_individuals_is_student_concluded(t.individual_id) AS is_student_concluded,-- TRUE when this individual is a Student and nobody stated it: a conclusion.
   calc_individuals_is_teacher_concluded(t.individual_id) AS is_teacher_concluded,-- TRUE when this individual is a Teacher and nobody stated it: a conclusion.
+  calc_individuals_is_stated_bandstand_and_in(t.individual_id) AS is_stated_bandstand_and_in,-- TRUE when this individual is stated to be a Bandstand and Bandstand is part of the ontology.
+  calc_individuals_is_stated_building_and_in(t.individual_id) AS is_stated_building_and_in,-- TRUE when this individual is stated to be a Building and Building is part of the ontology.
+  calc_individuals_is_stated_person_and_in(t.individual_id) AS is_stated_person_and_in,-- TRUE when this individual is stated to be a Person and Person is part of the ontology.
+  calc_individuals_is_stated_school_and_in(t.individual_id) AS is_stated_school_and_in,-- TRUE when this individual is stated to be a School and School is part of the ontology.
+  calc_individuals_is_stated_student_and_in(t.individual_id) AS is_stated_student_and_in,-- TRUE when this individual is stated to be a Student and Student is part of the ontology.
+  calc_individuals_is_stated_teacher_and_in(t.individual_id) AS is_stated_teacher_and_in,-- TRUE when this individual is stated to be a Teacher and Teacher is part of the ontology.
   calc_individuals_conclusion_count(t.individual_id) AS conclusion_count,       -- How many conclusions are counted on this row.
   calc_individuals_stated_count(t.individual_id) AS stated_count                -- How many facts this row states.
 FROM individuals t;
@@ -496,6 +511,15 @@ SELECT
   t.is_spouse_of_is_in,                                                         -- Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.plays_at_is_in,                                                             -- Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.teaches_is_in,                                                              -- Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.bandstand_class_is_in,                                                      -- Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.
+  t.big_school_class_is_in,                                                     -- Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded.
+  t.big_school_student_class_is_in,                                             -- Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded.
+  t.building_class_is_in,                                                       -- Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded.
+  t.empty_building_class_is_in,                                                 -- Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded.
+  t.person_class_is_in,                                                         -- Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded.
+  t.school_class_is_in,                                                         -- Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded.
+  t.student_class_is_in,                                                        -- Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded.
+  t.teacher_class_is_in,                                                        -- Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded.
   t.clock_instant,                                                              -- The world's clock: the time it showed when it was last set (paused, run, sped up or wound back).
   t.clock_set_at,                                                               -- The time outside the world (the engine's NOW()) when the clock was last set.
   t.clock_is_running,                                                           -- Whether the world's clock runs. Stopped, the world's now stays at ClockInstant.

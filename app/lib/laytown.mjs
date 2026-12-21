@@ -76,6 +76,21 @@ export function layNamespace(ws) {
   for (const [key, value] of Object.entries(wanted)) if (ws.get('__meta__', key)?.StringValue !== value) ws.patch('__meta__', key, { StringValue: value });
 }
 
+// A town describes exactly one world (its one Graphs row), and every row that names a world names that one. Rows put together from two versions
+// (a mix, a house dropped on another, facts pulled from a version) may name the world each came from: a version saved while the world row's id was
+// "town" (until 2026-12-21) and one saved after, "world". Each such row is the world's of the rows it is laid into. rows: { table: [rows] }.
+export function oneWorld(ws, rows) {
+  const worlds = rows.Graphs ?? ws.rows('Graphs');
+  if (worlds.length !== 1) throw new Error(`A town describes exactly one world, and these rows have ${worlds.length} Graphs rows`);
+  const id = worlds[0][ws.table('Graphs').key];
+  for (const name of Object.keys(ws.tables)) {
+    const links = ws.table(name).fields.filter((f) => f.type === 'relationship' && f.relatedTo === 'Graphs').map((f) => f.name);
+    if (!links.length || !Array.isArray(rows[name])) continue;
+    if (rows[name].some((r) => links.some((f) => r[f] != null && r[f] !== id))) rows[name] = rows[name].map((r) => (links.some((f) => r[f] != null && r[f] !== id) ? { ...r, ...Object.fromEntries(links.filter((f) => r[f] != null).map((f) => [f, id])) } : r));
+  }
+  return rows;
+}
+
 // A town laid over the rows of a workspace (ws), in memory: the same as layTown below without the files. The front lays an admin's house into its own
 // running rows this way (server.js: an admin's towns run in the site itself, and its files stay the build's). Returns what was laid.
 export function layTownInto(ws, town) {
@@ -91,15 +106,19 @@ export function layTownInto(ws, town) {
     const t = ws.table(name);
     rows[name] = town[name].data.map((theirs) => {
       const ours = ws.get(name, theirs[t.key]);
-      return Object.fromEntries(t.stored.map((f) => [f, f in theirs ? theirs[f] : ours ? ours[f] : null]));
+      // (a field the town's rows do not have keeps the row's value here, a field added since; but whether a class is in its world is the world's
+      // own, never the world laid before it: a town saved before classes could be switched out has every class in)
+      return Object.fromEntries(t.stored.map((f) => [f, f in theirs ? theirs[f] : name === 'Things' && f === 'IsOutOfOntology' ? null : ours ? ours[f] : null]));
     });
   }
   {
     const t = ws.table('Things'), mine = new Map(platformClasses.map((c) => [c[t.key], c]));
     let last = Math.max(0, ...rows.Things.map((thing) => Number(thing.SortOrder) || 0));
-    rows.Things = rows.Things.map((thing) => (mine.has(thing[t.key]) ? Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? thing.SortOrder : mine.get(thing[t.key])[f] ?? null])) : thing));
+    // (whether the world includes the class, IsOutOfOntology, is the world's own say: the town's row's, and a class the town has no row for is in)
+    const worlds = (f) => f === 'SortOrder' || f === 'IsOutOfOntology';
+    rows.Things = rows.Things.map((thing) => (mine.has(thing[t.key]) ? Object.fromEntries(t.stored.map((f) => [f, worlds(f) ? thing[f] ?? null : mine.get(thing[t.key])[f] ?? null])) : thing));
     const has = new Set(rows.Things.map((thing) => thing[t.key]));
-    for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : c[f] ?? null])));
+    for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : f === 'IsOutOfOntology' ? null : c[f] ?? null])));
   }
   // What a kind of fact of the platform's own says its subject and its object are (Properties.DomainClass, RangeClass) is this BUILD's wherever the
   // town's own row names no class (owner, 2026-12-19: "Parent of should be a subclass of person", and the spouse link the same): a town saved before
@@ -147,6 +166,7 @@ export function layTownInto(ws, town) {
     for (const row of theirs) if (row.IsCarried === true) laid.set(row[t.key], stored(row));
     rows.ClassDefinitions = [...laid.values()].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
   }
+  oneWorld(ws, rows);
   ws.replaceAll(rows);
   layNamespace(ws);
   layViewMeta(ws, town);

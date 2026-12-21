@@ -1477,10 +1477,8 @@ effortless-towns:isOptional a owl:DatatypeProperty ;
     rdfs:comment "True lets the customer leave the line out." .
 
 effortless-towns:isOutOfOntology a owl:DatatypeProperty ;
-    rdfs:domain effortless-towns:Properties ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsOutOfOntology" ;
-    rdfs:comment "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in." .
+    rdfs:label "IsOutOfOntology" .
 
 effortless-towns:isPrimary a owl:DatatypeProperty ;
     rdfs:domain effortless-towns:Scenarios ;

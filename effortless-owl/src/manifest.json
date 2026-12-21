@@ -117,6 +117,7 @@
         "Portrait": "https://example.org/effortless-towns#portrait",
         "SubClassOf": "https://example.org/effortless-towns#subClassOf",
         "IsCarried": "https://example.org/effortless-towns#isCarried",
+        "IsOutOfOntology": "https://example.org/effortless-towns#isOutOfOntology",
         "Badge": "https://example.org/effortless-towns#badge",
         "PortraitName": "https://example.org/effortless-towns#portraitName",
         "PortraitPage": "https://example.org/effortless-towns#portraitPage",

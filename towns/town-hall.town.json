@@ -115,7 +115,8 @@
     "isChildOf": false,
     "isSpouseOf": false,
     "attends": false,
-    "hasGradeLevel": false
+    "hasGradeLevel": false,
+    "School": false, "Student": false
   },
   "settings": { "BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": false, "ClockSpeed": 1,
     "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },

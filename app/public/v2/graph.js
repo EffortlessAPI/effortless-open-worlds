@@ -92,7 +92,8 @@
     link: () => V.properties.filter((p) => p.PropertyKind === 'object').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'link', Property: p.PropertyId, Wording: p.Label, InverseWording: p.InverseWording ?? null, lineage: p.Lineage ?? null })),
     value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean',
       formula: isBlank(p.ValueFormula) ? null : String(p.ValueFormula) })),     // (a value worked out by a formula, Properties.ValueFormula: computed by the town, never stated)
-    class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id)).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Label: c.label ?? c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
+    // (a class the world leaves out of its ontology is offered nowhere: nobody is one, stated or concluded)
+    class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id) && c.in !== false).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Label: c.label ?? c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
     defined: () => V.definitions.map((d) => ({ FactPatternId: `class:${d.ClassDefinitionId}`, Kind: 'defined', Property: typeProperty().PropertyId, ObjectClass: d.ClassDefinitionId, Wording: typeProperty().Label, SwitchField: d.SwitchField ?? null, Badge: d.Badge ?? null, PickGroup: d.PickGroup ?? null, row: d })),
     switch: () => V.rules.map((r) => ({ FactPatternId: `rule:${r.RuleId}`, Kind: 'switch', Property: r.RuleId, Wording: r.Label, description: r.Explanation ?? '', on: r.IsEnabled === true, IsAddition: r.IsAddition === true, RuleGlyph: r.Glyph ?? null, PickGroup: r.PickGroup ?? null, AxiomColumn: r.AxiomColumn ?? null, IsRequired: r.IsRequired === true })),
     setting: () => [...new Set(V.definitions.map((d) => d.MinCountFrom).filter((x) => !isBlank(x)).map((x) => String(x).split('.').pop()))].map((field) => ({ FactPatternId: `setting:${field}`, Kind: 'setting', ObjectField: field })),
@@ -864,7 +865,7 @@
   // Symmetric) or names a class (attends, Domain and range); the link a cell names as its OTHER end is not needed by it (is parent of works without Inverse).
   // (read by the shared town tools; on this page a link is the pick `rel:<id>`, there it is the bare id)
   const toTool = (pickId) => (pickId.startsWith('rel:') ? pickId.slice(4) : pickId);
-  const fromTool = (id) => (/^(rule|class):/.test(id) ? id : `rel:${id}`);
+  const fromTool = (id) => (/^(rule|class|type):/.test(id) ? id : `rel:${id}`);
   let picksOf = null, picksAre = null;
   const townPicks = () => { if (picksOf !== V) { picksOf = V; picksAre = Tools.picks(V); } return picksAre; };
   const needsOf = (d) => { const needs = townPicks().byId.get(d.id)?.needs ?? []; return kind('switch').filter((r) => needs.includes(r.FactPatternId)); };
@@ -890,8 +891,8 @@
   const pickLinkRows = () => V.picks.links.map((r) => ({ from: r.FromPick, to: r.ToPick, relation: r.Relation, required: r.IsRequired === true }));
   // A pick named in a pick link: a rule or a defined class (its own id), a relationship (the pick `rel:<id>`), a setting, or a class name (not a pick: null).
   const asPick = (x) => (patternOf(x) || String(x).startsWith('setting:') ? x : definitions().some((d) => d.id === x) ? relPick(x) : null);
-  const isPickOn = (pickId) => { if (pickId.startsWith('rel:')) return !!definitions().find((d) => d.id === pickId.slice(4))?.on; const p = patternOf(pickId); return !!p && (p.Kind === 'switch' ? p.on : world()[p.SwitchField] === true); };
-  const pickLabel = (pickId) => (pickId.startsWith('rel:') ? labelOfRel(pickId.slice(4)) : patternOf(pickId) ? (patternOf(pickId).Kind === 'switch' ? patternOf(pickId).Wording : className(patternOf(pickId))) : pickId);
+  const isPickOn = (pickId) => { if (pickId.startsWith('type:')) return V.classes.find((c) => c.id === pickId.slice(5))?.in !== false; if (pickId.startsWith('rel:')) return !!definitions().find((d) => d.id === pickId.slice(4))?.on; const p = patternOf(pickId); return !!p && (p.Kind === 'switch' ? p.on : world()[p.SwitchField] === true); };
+  const pickLabel = (pickId) => (pickId.startsWith('type:') ? (V.classes.find((c) => c.id === pickId.slice(5))?.label ?? pickId.slice(5)) : pickId.startsWith('rel:') ? labelOfRel(pickId.slice(4)) : patternOf(pickId) ? (patternOf(pickId).Kind === 'switch' ? patternOf(pickId).Wording : className(patternOf(pickId))) : pickId);
   // What a pick cannot work without (transitively): the required rule of a link, and the pick links that are required.
   const requiredOf = (pickId) => (townPicks().byId.get(toTool(pickId))?.needs ?? []).map(fromTool);
   // Who holds a pick on: the ticked picks that need it. A pick that is held cannot be switched off (it is locked, and says by whom).
@@ -1147,8 +1148,12 @@
     const known = new Set(groups.map((g) => g.id));
     const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
       .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
+    // The kinds of thing the world includes (owner, 2026-12-20): one chip per class there is, the classes the town works out apart. One switched off
+    // has nobody in it, stated or concluded; a kind of fact that is on holds the classes it is said of (TownTools: it needs them).
+    const kinds = townPicks().all.filter((p) => p.kind === 'type');
+    const kindsHtml = kinds.length ? `<div class="props-group kinds" title="${esc(T('props-kinds-title'))}"><span class="props-name">${esc(T('props-kinds'))}</span>${kinds.map((p) => { const held = p.on && p.heldBy.length > 0; return `<label class="props-chip kind${p.on ? ' on' : ''}${held ? ' held' : ''}" title="${esc(held ? T('pick-locked', { links: p.heldBy.join(', ') }) : T(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }))}"><input type="checkbox" data-class-in="${esc(p.row.id)}" ${p.on ? 'checked' : ''}${held ? ' disabled' : ''}>${esc(p.label)}</label>`; }).join('')}</div>` : '';
     list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span>` +
-      `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + sections.map((g) =>
+      `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + kindsHtml + sections.map((g) =>
       `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('') + settingsHtml();
     // Everyone leaves town from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
     const here = things().length;
@@ -1487,6 +1492,7 @@
     // The thumbnail's relationship: ticking it switches on the rules it needs, in the same change.
     if (BARRED && el.dataset.prop) return togglePick(relPick(el.dataset.prop), el.checked);
     if (BARRED && el.dataset.propPick) return togglePick(el.dataset.propPick, el.checked);
+    if (BARRED && el.dataset.classIn) return togglePick(`type:${el.dataset.classIn}`, el.checked);
     // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
     if (TOWN && (el.dataset.define || el.dataset.rule || el.dataset.world) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'rule', rule: el.dataset.rule, on: el.checked }]);

@@ -652,7 +652,7 @@ const termOf = (widget, role) => {
   const pickAbout = (p) => {
     if (p.heldBy.length && p.on) return words('pick-locked', { links: p.heldBy.join(', ') });
     const needs = p.needs.map((id) => lastPicks.byId.get(id)?.label).filter(Boolean);
-    const about = p.about || (p.on ? '' : words('town-off-means'));
+    const about = p.kind === 'type' ? words(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }) : p.about || (p.on ? '' : words('town-off-means'));
     return [about, needs.length && p.kind !== 'rule' ? words('town-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
   };
   let lastPicks = null;
@@ -673,14 +673,15 @@ const termOf = (widget, role) => {
   const pickMode = () => { try { return localStorage.getItem('towns.street.picks') === 'advanced' ? 'advanced' : 'simple'; } catch { return 'simple'; } };
   const picksHtml = () => {
     if (!lastView?.properties || !lastView.rules || !lastView.definitions) return '';
-    const P = lastPicks = Tools.picks(lastView), kept = P.all.filter((p) => p.kind !== 'rule');
+    // (the count, All and None are the kinds of fact and the classes the town works out: a kind of thing the world includes is switched by its own tick)
+    const P = lastPicks = Tools.picks(lastView), kept = P.all.filter((p) => p.kind !== 'rule' && p.kind !== 'type');
     const chip = (p) => { const held = p.on && p.heldBy.length > 0; return `<label class="pk pk-${p.kind}${p.on ? ' on' : ''}${held ? ' held' : ''}" title="${esc(pickAbout(p))}"><input type="checkbox" data-pick="${esc(p.id)}" ${p.on ? 'checked' : ''} ${held ? 'disabled' : ''}>${p.kind === 'rule' ? `<i>${esc(p.glyph)}</i>` : p.kind === 'class' ? '<i>≡</i>' : ''}${esc(p.label)}</label>`; };
     // No labels: a link is a round teal pill, a rule a small light-blue one (80% of its size) on a blue rail, a class the town works out a small dashed lavender one on a violet
     // rail. A person who only wants the basic settings sees the links alone (the rules still apply; they are just not listed).
     const advanced = pickMode() === 'advanced';
     const band = (kind, items) => (items.length ? `<div class="pk-row pk-row-${kind}">${items.map(chip).join('')}</div>` : '');
     return `<div class="ss-picks"><div class="ss-head"><b>${esc(words('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="ss-count">${kept.filter((p) => p.on).length} of ${kept.length}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-picks-all title="${esc(words('props-all-title'))}">${esc(words('town-group-all'))}</button><button type="button" class="linkish" data-picks-none title="${esc(words('props-none-title'))}">${esc(words('town-group-none'))}</button></span></div><span class="ss-mode" role="group" aria-label="${esc(wordsOr('street-picks-mode', 'How much to show'))}"><button type="button" data-picks-mode="simple" aria-pressed="${!advanced}">${esc(wordsOr('street-picks-simple', 'Simple'))}</button><button type="button" data-picks-mode="advanced" aria-pressed="${advanced}">${esc(wordsOr('street-picks-advanced', 'Advanced'))}</button></span>` +
-      P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('town-group-carried-about') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'town-group-carried' : 'town-group-other'))}</b>${band('links', g.facts)}${advanced ? band('rules', g.rules) + band('classes', g.classes) : ''}</div>`).join('') + '</div>';
+      P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('town-group-carried-about') : g.id === P.KINDS ? words('props-kinds-title') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'town-group-carried' : g.id === P.KINDS ? 'props-kinds' : 'town-group-other'))}</b>${band('kinds', g.kinds)}${band('links', g.facts)}${advanced ? band('rules', g.rules) + band('classes', g.classes) : ''}</div>`).join('') + '</div>';
   };
   const togglePicks = (ids, on) => {
     const { ops } = Tools.pickOps(lastView, ids, on);
@@ -714,7 +715,7 @@ const termOf = (widget, role) => {
     if (t.closest('[data-gleave-yes]')) { gearLeaveArmed = false; settingsOpen = false; renderSettings(); return everyoneLeaves(); }
     const mode = t.closest('[data-picks-mode]'); if (mode) { try { localStorage.setItem('towns.street.picks', mode.dataset.picksMode); } catch { /* not kept */ } return renderSettings(); }
     const pk = t.closest('input[data-pick]'); if (pk) return pk.disabled ? undefined : togglePicks([pk.dataset.pick], pk.checked);
-    if (t.closest('[data-picks-all], [data-picks-none]')) return togglePicks(lastPicks.all.filter((p) => p.kind !== 'rule').map((p) => p.id), !!t.closest('[data-picks-all]'));
+    if (t.closest('[data-picks-all], [data-picks-none]')) return togglePicks(lastPicks.all.filter((p) => p.kind !== 'rule' && p.kind !== 'type').map((p) => p.id), !!t.closest('[data-picks-all]'));
     if (t.closest('[data-saved]')) { fromAddress = false; off = townOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
     if (fromAddress) return;
     if (t.closest('[data-all]')) return setOff([]);

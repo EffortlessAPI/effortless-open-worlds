@@ -61,7 +61,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
       'what was done is listed, the one that failed as a failure, and the reading of the town is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 15 && /one town/.test(model.seen[0].body.system), 'the tools, a derived value and the world\'s clock among them');
+    assert.ok(model.seen[0].body.tools.length === 16 && model.seen[0].body.tools.some((t) => t.name === 'include') && /one town/.test(model.seen[0].body.system), 'the tools, a derived value, the world\'s clock and what the world includes among them');
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
