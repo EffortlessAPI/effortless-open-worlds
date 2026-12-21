@@ -126,7 +126,7 @@ as OWL 2 by a tool; the whole of it, with the facts stated about each individual
 (Turtle), ready for Protégé or a reasoner.</p>
 <p>{f'It began as a rebuild of the explainer that goes with <a href="{e(source)}">this article</a>' + (f' by {e(author)}' if author else '') + ', and is not the author’s own file. ' if source else ''}Every
 term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one fits, to schema.org, FOAF or RELATIONSHIP. The project, its rulebook and its tests are at
-<a href="https://github.com/EffortlessAPI/talismans-towns">github.com/EffortlessAPI/talismans-towns</a>.</p>
+<a href="https://github.com/EffortlessAPI/effortless-open-worlds">github.com/EffortlessAPI/effortless-open-worlds</a>.</p>
 <h2>Classes</h2>
 {''.join(classes)}
 <h2>Properties</h2>

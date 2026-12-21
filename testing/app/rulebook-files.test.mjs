@@ -18,7 +18,7 @@ import { committedHub, tempDir } from '../her-app/lib.mjs';
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LAYOUT = path.resolve(PROJECT, '../../scripts/rulebook_layout.py');
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
-const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'talismans-towns-concepts.json');
+const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'effortless-open-worlds-concepts.json');
 
 const inLayout = (text) => execFileSync('python3', [LAYOUT, '-'], { input: text, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) === text;
 

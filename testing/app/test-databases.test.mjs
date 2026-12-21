@@ -2,7 +2,7 @@
 //
 // Every app a test starts runs on a database of its own (freshDatabase, loadDatabase in
 // testing/her-app/lib.mjs), and nothing dropped them: on 2026-12-17 this machine held 170 of them
-// (erb_talismans_towns_test_<port>, ..._test_copy_<port>, erb_town_model_test_<port>), and the
+// (erb_effortless_open_worlds_test_<port>, ..._test_copy_<port>, erb_town_model_test_<port>), and the
 // owner had them removed by hand. Now each one is dropped when the test's process ends, the way tempDir's folders are
 // removed; a copy of the site started as a process (copy-as-process/start-copy.mjs) outlives the process that made it,
 // so its database is dropped by stop-copy.mjs instead.
@@ -17,7 +17,7 @@ import { PROJECT } from '../her-app/lib.mjs';
 const exists = (db) => execFileSync('psql', ['-d', 'postgres', '-qAt', '-c', `SELECT count(*) FROM pg_database WHERE datname = '${db}'`], { encoding: 'utf8' }).trim() === '1';
 
 test('a database a test asked for is gone when its process has ended; one it was told to keep is not', () => {
-  const [gone, kept] = ['erb_talismans_towns_test_leak_check', 'erb_talismans_towns_test_keep_check'];
+  const [gone, kept] = ['erb_effortless_open_worlds_test_leak_check', 'erb_effortless_open_worlds_test_keep_check'];
   const script = `import { freshDatabase } from ${JSON.stringify(path.join(PROJECT, 'testing/her-app/lib.mjs'))};
     freshDatabase(${JSON.stringify(gone)}); freshDatabase(${JSON.stringify(kept)}, { keep: true });`;
   execFileSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8' });

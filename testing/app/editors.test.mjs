@@ -33,7 +33,7 @@ function copyOfHub() {
   fs.copyFileSync(HUB, file);
   return file;
 }
-const conceptFileOf = (hub) => path.join(path.dirname(hub), 'talismans-towns-concepts.json');
+const conceptFileOf = (hub) => path.join(path.dirname(hub), 'effortless-open-worlds-concepts.json');
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const versionIn = (document) => document.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

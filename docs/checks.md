@@ -32,7 +32,7 @@ python3 ../../scripts/tests/test_live_substrates.py
 ```
 
 The app tests run their own server on their own database
-(`erb_talismans_towns_test`, created on first use), so they never disturb a
+(`erb_effortless_open_worlds_test`, created on first use), so they never disturb a
 running app, and they save only into temporary copies of the rulebook.
 
 ## Conformance
@@ -50,7 +50,7 @@ Two levels, one rule for when two values are equal (`test-orchestrator.compare_v
   against the OWL generator in the root rulebook (`cr-27-04`: a sum with a blank operand and
   a lookup through an empty link come out blank in the generated OWL rules; the formulas
   here were rewritten to avoid both).
-- **The repo's harness.** `python3 ../../scripts/run-conformance.py talismans-towns --reset-db --skip-build`
+- **The repo's harness.** `python3 ../../scripts/run-conformance.py effortless-open-worlds --reset-db --skip-build`
   grades each built substrate against the answer keys baked into the rulebook. For the OWL substrate it also asks
   HermiT (through ROBOT, in Docker) whether the generated file is OWL 2 DL and consistent. That file is the
   substrate's encoding of the rulebook's tables, with no axiom of the town in it, so the verdict says the encoding is

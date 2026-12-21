@@ -84,7 +84,7 @@ published: from the project root the page was missing there. The step is still n
 forwards to (the forwarder could not hand back all 16 languages until 2026-12-01, root finding `cr-29-03`).
 
 The build's last step (`init-db`) loads the database: `scripts/reset-project-db.py` drops
-`erb_talismans_towns`, creates it again and runs the generated reset script with
+`erb_effortless_open_worlds`, creates it again and runs the generated reset script with
 `bash`. `erb_project.py --reset-db` does the same by hand.
 
 **What needs the network, and what does not.** `effortless build` calls the hosted Effortless

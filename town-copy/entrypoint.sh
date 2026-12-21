@@ -30,7 +30,7 @@ PG_LOG="$STATE/postgres.log"
 PG_PORT=5432
 PG_START_LIMIT=30          # seconds Postgres is given to accept connections
 DB_LOAD_LIMIT=300          # seconds one database's SQL is given to load
-ONTOLOGY_DB=erb_talismans_towns
+ONTOLOGY_DB=erb_effortless_open_worlds
 url_of() { printf 'postgresql://postgres@127.0.0.1:%s/%s' "$PG_PORT" "$1"; }
 
 # ---------------------------------------------------------------------------------------------- what must be here

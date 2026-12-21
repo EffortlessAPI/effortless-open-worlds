@@ -16,7 +16,7 @@
   // Each form's rulebook, as the rows here make it and as its file is saved, where the app serves them.
   const FORMS = {
     ontology: { file: '/rulebook/effortless-rulebook.json', live: '/api/rulebook.json' },
-    concept: { file: '/concept-rulebook/talismans-towns-concepts.json', live: '/api/concepts/rulebook.json' },
+    concept: { file: '/concept-rulebook/effortless-open-worlds-concepts.json', live: '/api/concepts/rulebook.json' },
     // (the town's tables are written from the rows by the platform: `file` is what the build wrote from version 1)
     tables: { file: '/town-tables/effortless-rulebook.rulebook.json', live: '/api/tables/rulebook.json' },
   };

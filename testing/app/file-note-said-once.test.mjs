@@ -16,7 +16,7 @@ test('the concept file changed on disk is said once on the LinkML stop, by the s
   const dir = tempDir('towns-file-note-');
   const hub = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(townHub(), hub);
-  fs.writeFileSync(path.join(dir, 'talismans-towns-concepts.json'), '{"not": "this"}');
+  fs.writeFileSync(path.join(dir, 'effortless-open-worlds-concepts.json'), '{"not": "this"}');
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=linkml`);
   try {
@@ -41,7 +41,7 @@ test('the concept file changed on disk is said once on the LinkML stop, by the s
 // file, written from it, was held as "saved from the rulebook file as it was before". A concept file that says what the rows say waits for nobody.
 test('a concept file that says what the rows say, written after the rulebook file was taken in, waits for nobody', { timeout: 5 * 60 * 1000 }, async () => {
   const dir = tempDir('towns-file-level-');
-  const hub = path.join(dir, 'effortless-rulebook.json'), conceptFile = path.join(dir, 'talismans-towns-concepts.json');
+  const hub = path.join(dir, 'effortless-rulebook.json'), conceptFile = path.join(dir, 'effortless-open-worlds-concepts.json');
   fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

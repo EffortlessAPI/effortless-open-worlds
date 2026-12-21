@@ -16,7 +16,7 @@ const hub = path.join(dir, path.basename(committedHub()));
 fs.copyFileSync(committedHub(), hub);
 const log = fs.openSync(path.join(dir, 'copy.log'), 'a');
 // The copy outlives this process, so its database is kept here and dropped by stop-copy.mjs (the name is written beside the pid).
-const db = `erb_talismans_towns_test_copy_${port}`;
+const db = `erb_effortless_open_worlds_test_copy_${port}`;
 fs.writeFileSync(path.join(dir, 'db'), db);
 const child = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), detached: true, stdio: ['ignore', log, log],
   env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1',

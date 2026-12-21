@@ -25,8 +25,8 @@ const sorted = (answers) => Object.fromEntries(Object.entries(answers).map(([t, 
 
 test('a change of one row, with every table laid again, writes that row and no other, and every view says what a fresh load says', async () => {
   const ws = new Workspace(townHub());
-  const url = freshDatabase('erb_talismans_towns_writes_what_changed');
-  const engine = mirrorOf({ ws, databaseUrl: url, slug: 'talismans-towns' });
+  const url = freshDatabase('erb_effortless_open_worlds_writes_what_changed');
+  const engine = mirrorOf({ ws, databaseUrl: url, slug: 'effortless-open-worlds' });
   const fresh = [];
   try {
     await engine.answers();                                        // the rows mirrored once
@@ -46,7 +46,7 @@ test('a change of one row, with every table laid again, writes that row and no o
     assert.deepEqual(rewritten.map((r) => r.t), ['rules'], `rows written by the change: ${rewritten.length} of ${total} (${[...new Set(rewritten.map((r) => r.t))].join(', ')})`);
 
     // What the views say is what they say over a database loaded with the same rows from nothing.
-    const other = mirrorOf({ ws, databaseUrl: freshDatabase('erb_talismans_towns_writes_what_changed_fresh'), slug: 'talismans-towns' });
+    const other = mirrorOf({ ws, databaseUrl: freshDatabase('erb_effortless_open_worlds_writes_what_changed_fresh'), slug: 'effortless-open-worlds' });
     fresh.push(other);
     assert.deepEqual(sorted(after), sorted(await other.answers()));
   } finally { await engine.pool.end(); for (const e of fresh) await e.pool.end(); }
