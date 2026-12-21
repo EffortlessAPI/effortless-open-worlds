@@ -12,7 +12,7 @@ the two forms of the rulebook and the candidate rows.
 | The Concepts stop | The individuals, each class's members, each property's facts, and the vocabulary itself: a new class, relationship, value property or column; what a link points at (domain and range); symmetric, inverse of, chain, disjoint | At once, on every engine: each edit is written as the matching change of the rulebook's things, properties and statements |
 | Excel | The stored rows, in a workbook where every rule is a live formula | As unsaved changes, to review and save. A changed formula, field or table is reported, not applied |
 | The rulebook editor (its link is in More) | Tables, fields, formulas, rows | Its Save writes the rulebook file, and the app takes the file in within a few seconds, as the new version 1. A changed formula, field or table also needs a rebuild |
-| The concept rulebook editor (the concept form's link) | The concept rulebook: a column added to a class, a new class or property table, rows | Its Save rewrites `concept-rulebook/talismans-towns-concepts.json`, and the app lays that file over the ontology and saves it as the next version, in its database. No rebuild: a new column there is a new property row here |
+| The concept rulebook editor (the concept form's link) | The concept rulebook: a column added to a class, a new class or property table, rows | Its Save rewrites `concept-rulebook/effortless-open-worlds-concepts.json`, and the app lays that file over the ontology and saves it as the next version, in its database. No rebuild: a new column there is a new property row here |
 | The rulebook file | Anything | Rebuild |
 
 **Save** (in the header) keeps the stored rows as the next version, a row of the app's
@@ -115,7 +115,7 @@ form. A fact removed from a concept table is switched off and stays in the page'
 
 The concept rulebook is also a document, with the tools any rulebook has:
 
-- **A file**, `concept-rulebook/talismans-towns-concepts.json`. The build writes
+- **A file**, `concept-rulebook/effortless-open-worlds-concepts.json`. The build writes
   it (the `concept-rulebook` step, after `compile-rulebook`) and so does Save, from the saved
   rows. **Open the concept rulebook** gives the live one as JSON.
 - **Its own rulebook editor**, the link on the concept form (ports 43621 to 43623): the same

@@ -23,7 +23,7 @@ import path from 'node:path';
 import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const SLUG = 'talismans-towns';
+const SLUG = 'effortless-open-worlds';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
   fs.copyFileSync(townHub(), file);

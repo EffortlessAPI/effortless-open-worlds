@@ -33,7 +33,7 @@ TABLES_EDITOR_API_PORT="${TABLES_EDITOR_API_PORT:-43661}"
 TABLES_EDITOR_UI_PORT="${TABLES_EDITOR_UI_PORT:-43662}"
 TABLES_EDITOR_PG_PORT="${TABLES_EDITOR_PG_PORT:-43663}"
 TABLES_EDITOR_VITE_PORT="${TABLES_EDITOR_VITE_PORT:-43664}"
-export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_talismans_towns}"
+export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_effortless_open_worlds}"
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -82,10 +82,10 @@ fi
 if [[ "${1:-}" == "--concept-editor" ]]; then
   [[ -f "$PROJECT_ROOT/concept-rulebook/edit-rulebook.sh" ]] \
     || fail "The concept rulebook editor is not generated: run 'effortless build' in $PROJECT_ROOT"
-  [[ -f "$PROJECT_ROOT/concept-rulebook/talismans-towns-concepts.json" ]] \
+  [[ -f "$PROJECT_ROOT/concept-rulebook/effortless-open-worlds-concepts.json" ]] \
     || fail "There is no concept rulebook yet: run 'effortless build' in $PROJECT_ROOT, or Save in the app"
   printf '%s\n' "Concept rulebook editor: http://localhost:${CONCEPT_EDITOR_UI_PORT}  (API http://localhost:${CONCEPT_EDITOR_API_PORT})" \
-    "Its Save rewrites concept-rulebook/talismans-towns-concepts.json; the app takes that file into the ontology as the rulebook's next version."
+    "Its Save rewrites concept-rulebook/effortless-open-worlds-concepts.json; the app takes that file into the ontology as the rulebook's next version."
   run_editor "$PROJECT_ROOT/concept-rulebook" "$CONCEPT_EDITOR_API_PORT" "$CONCEPT_EDITOR_UI_PORT" "$CONCEPT_EDITOR_PG_PORT" "$CONCEPT_EDITOR_VITE_PORT"
 fi
 

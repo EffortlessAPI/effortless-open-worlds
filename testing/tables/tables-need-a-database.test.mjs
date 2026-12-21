@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { startApp, freshDatabase } from '../her-app/lib.mjs';
 
-const PORT = 43887, DB = `erb_talismans_towns_test_${PORT}`, ROLE = 'towns_test_no_createdb';
+const PORT = 43887, DB = `erb_effortless_open_worlds_test_${PORT}`, ROLE = 'towns_test_no_createdb';
 const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
 const ask = async (url, engine) => { const r = await fetch(`http://127.0.0.1:${PORT}${url}`, { headers: { 'X-ERB-Backend': engine } }); return { status: r.status, body: await r.json() }; };
 const linksOf = (town) => town.links.map((l) => `${l.subject}|${l.property}|${l.object}|${l.stated}|${l.concluded}`).sort();

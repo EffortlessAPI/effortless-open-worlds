@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { startApp, loadDatabase, tempDir, townConcepts, townHub } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
-const CONCEPT_NAME = 'talismans-towns-concepts.json';
+const CONCEPT_NAME = 'effortless-open-worlds-concepts.json';
 // Version 1 is the file, and its name is the file's own (a row of its __meta__): whatever the build's file is named, never a name kept here.
 const V1_NAME = JSON.parse(fs.readFileSync(townHub(), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'version-name')?.StringValue ?? null;
 // The tests' own town (testing/fixtures/full-town.json): 21 stated facts, every rule on. So a change to a rule is the rule switched OFF, and

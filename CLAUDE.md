@@ -1,4 +1,4 @@
-# talismans-towns (public name: effortless-open-worlds)
+# effortless-open-worlds (it was talismans-towns until 2026-12-20)
 
 This project follows the Effortless Rulebook (ERB) methodology. Load the
 `effortless-orchestrator` skill first, and read the repo root's `CLAUDE.md`.
@@ -7,7 +7,11 @@ This project follows the Effortless Rulebook (ERB) methodology. Load the
 
 Owner, 2026-12-19: "Don't rename the repository locally or on git - but make a note of it and update the full repo to frame it as that name - not the previous one." The project is **Effortless Open Worlds**: every world is open (facts stated, rules that conclude, views that show them, engines that compute them: TypeScript, Postgres, OWL rules), and a world has a *type*. **Town** is the first type (families, schools, the street), **Administration** the second (the platform's own visualizers, widgets, stories and engines as a world, `towns/administration.town.json`). **Process** the third (2026-12-20: no street, houses or people as such: steps, the skills they need, what leads to what; A Brake Job, `towns/brake-job.town.json`, terms under `.../ns/process#`). A type is declared in four places, held level by `testing/app/namespaces.test.mjs`: `WORLD_TYPES` in `app/lib/townfile.mjs`, `__meta__` `type-namespaces`, a `WorldType` individual of the catalog (with the visualizers that `shows` it and the one it `opensIn`, stop 1's first tab), and the published page under `docs/ns/` (`tools/publish-namespace.py`). The Street and the Board show every type (any facts go through the platform's general visualizers, carried where they cannot be drawn); a visualizer made for one kind of world shows its type. Home's cards say how many are in a world in the words of its type (`PageTexts` `world-in-<type>`). Two visualizers so far: the Street (`/v2/street/`) and the Board (`/v2/board/`, any world).
 
-- **Not renamed, on purpose**: the folder `talismans-towns`, GitHub `EffortlessAPI/talismans-towns`, the database `erb_talismans_towns`, the namespace IRI (`.../ns/towns#`, prefix `towns`), the Loops branch `effortless-loops-talismans-towns`. Paths, links and commands keep working; rename them only when the owner says so (`TOWNS-PLAN.md`, "Still carrying an old name").
+- **The folder, the database and the concept file follow the name since 2026-12-20** (owner: "Move this folder to be effortless-open-worlds"):
+  `rulebook-examples/effortless-open-worlds`, `erb_effortless_open_worlds`, `concept-rulebook/effortless-open-worlds-concepts.json`, the GitHub
+  repository `EffortlessAPI/effortless-open-worlds`, and the Claude sessions' folder `~/.claude/projects/...-rulebook-examples-effortless-open-worlds`
+  (a link from the old one). **Not renamed, on purpose**: the namespace IRI (`.../ns/towns#`, prefix `towns`) and the Loops branch
+  `effortless-loops-talismans-towns` (the effortlessapi.com project is tied to it); rename them only when the owner says so.
 - New text, titles and docs say Effortless Open Worlds. "Town" is the word for a world of type Town, never for the platform. On 2026-12-20 the
   platform's words were renamed (`brand`, `brand-v2`, home's `home-your-towns` "Your worlds", the panel's `town-button` "World v<n>", and every `PageTexts`/`TownTexts` row where "the town" meant any world). **The product a person uses is the Open World
   Editor** (owner, 2026-12-20: "What we are creating is an Open World Editor. SO we're preparing the worlds, and teaching the platform about the
@@ -521,7 +525,7 @@ from his terminal; restart it yourself only for your own checks, and say that it
 - (`two-rulebooks.test.mjs` held the hand-written model to this rulebook until the model was deleted on 2026-12-18; what holds the
   town's tables to this rulebook is `testing/tables/town-tables.test.mjs`.)
 - The app tests use databases of their own and a temporary copy of the rulebook
-  (`RULEBOOK_PATH`). `erb_talismans_towns_test` is loaded from the build, and each
+  (`RULEBOOK_PATH`). `erb_effortless_open_worlds_test` is loaded from the build, and each
   app a test starts runs on a copy of it named for its port (`freshDatabase` in
   `testing/her-app/lib.mjs`): the app keeps its versions in its database, so two apps on one
   would number each other's Saves. `loadDatabase` makes one again the way a build does.
@@ -751,7 +755,7 @@ them there. See "Two forms of one rulebook" in the README.
   per field, the module's own columns first), with the ontology's attributes as further
   columns. Rows about other tables and fields are the mirror; the mapping reads only the rows
   of classes, properties and property columns.
-- **The concept rulebook is also a file**, `concept-rulebook/talismans-towns-concepts.json`:
+- **The concept rulebook is also a file**, `concept-rulebook/effortless-open-worlds-concepts.json`:
   a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`): the
   concept form of version 1, which Make v1 also writes (Save never does). An editor's Save of it
   that the app takes in is the next version, in the database; `conceptFileVersion` in `server.js`
@@ -1540,7 +1544,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
 - **Loading the database**: the build's last step (`init-db`, `scripts/reset-project-db.py`) drops, creates and
-  loads `erb_talismans_towns`; `python3 ../../scripts/erb_project.py talismans-towns --reset-db`
+  loads `erb_effortless_open_worlds`; `python3 ../../scripts/erb_project.py effortless-open-worlds --reset-db`
   does the same without a build. (Until 2026-11-26 the step failed on most builds; this note said so until 2026-12-01.)
 - **The documentation step writes inside the app's folder** (`app/public/rulespeak/`, served at `/rulespeak/`): the
   28 MB page is not committed, and a published stage has only what is committed plus what the steps inside the app's

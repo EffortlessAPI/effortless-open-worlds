@@ -11,8 +11,8 @@ Every view that can change the world changes the same rows.
 > LinkML and Excel both ways, and HermiT. It needs no build, because what the build generates is committed. Only
 > the build itself (needed after a change to the rules) does not run from a clone yet: 25 of its 28 steps are
 > hosted catalog tools, and 3 still call scripts of effortless-rulebooks ([Building and running](docs/building.md)).
-> `main` holds one squashed commit per day. The repository is named `effortless-open-worlds` on GitHub. Its folder, its database
-> (`erb_talismans_towns`) and its namespace still say `talismans-towns` / `towns`.
+> `main` holds one squashed commit per day. The repository is named `effortless-open-worlds` on GitHub. Its folder is
+> `effortless-open-worlds` and its database `erb_effortless_open_worlds` (since 2026-12-20); its namespace still says `towns`.
 
 ![The street on the left, the world's graph on the right, and the row of views above them](assets/the-street-and-the-graph.png)
 
@@ -118,17 +118,17 @@ It needs Node, Python 3 and a local Postgres that lets the user `postgres` in on
 Last checked from a fresh clone on 2026-12-17.
 
 ```bash
-git clone https://github.com/EffortlessAPI/effortless-open-worlds.git talismans-towns
-cd talismans-towns
+git clone https://github.com/EffortlessAPI/effortless-open-worlds.git
+cd effortless-open-worlds
 unset DATABASE_URL    # the reset script below would use it in place of the address it is given
 
-createdb -h localhost -U postgres erb_talismans_towns
-bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:5432/erb_talismans_towns
+createdb -h localhost -U postgres erb_effortless_open_worlds
+bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:5432/erb_effortless_open_worlds
 
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```
 
-The database is named after the folder (`erb_<folder>`), so the clone above names its folder `talismans-towns`.
+The database is named after the folder (`erb_<folder>`), so a clone keeps the folder's name `effortless-open-worlds`.
 Pick who you are at the door, then start a world. The Excel and LinkML files need the network; Discuss needs
 `ANTHROPIC_API_KEY`.
 
